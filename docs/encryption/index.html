@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التشفير | توثيق Laravel بالعربية</title>
+<meta name="description" content="توفّر خدمات التشفير في Laravel واجهة (interface) بسيطة ومريحة لتشفير النصوص وفك تشفيرها عبر OpenSSL باستخدام التشفير AES-256 وAES-128. وجميع القيم المشفّرة في Laravel…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/encryption/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/encryption/">
+<meta property="og:title" content="التشفير | توثيق Laravel بالعربية">
+<meta property="og:description" content="توفّر خدمات التشفير في Laravel واجهة (interface) بسيطة ومريحة لتشفير النصوص وفك تشفيرها عبر OpenSSL باستخدام التشفير AES-256 وAES-128. وجميع القيم المشفّرة في Laravel…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/encryption" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details open><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/" aria-current="page">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الأمان</p>
+<article data-pagefind-body data-pagefind-meta="section:الأمان">
+<h1>التشفير</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#configuration">الإعدادات</a>
+<ul>
+<li><a href="#gracefully-rotating-encryption-keys">تدوير مفاتيح التشفير بسلاسة</a></li>
+</ul>
+</li>
+<li><a href="#using-the-encrypter">استخدام المشفّر</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>توفّر خدمات التشفير في Laravel واجهة (interface) بسيطة ومريحة لتشفير النصوص وفك تشفيرها عبر OpenSSL باستخدام التشفير AES-256 وAES-128. وجميع القيم المشفّرة في Laravel موقّعة برمز مصادقة الرسالة (MAC)، بحيث لا يمكن تعديل القيمة الأصلية أو العبث بها بعد تشفيرها.</p>
+
+<h2 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قبل استخدام المشفّر في Laravel، يجب أن تضبط خيار الإعدادات <code dir="ltr">key</code> في ملف الإعدادات <code dir="ltr">config/app.php</code>. وتُستمد قيمة هذا الخيار من متغير البيئة <code dir="ltr">APP_KEY</code>. ينبغي أن تستخدم الأمر <code dir="ltr">php artisan key:generate</code> لتوليد قيمة هذا المتغير، لأن الأمر <code dir="ltr">key:generate</code> يستخدم مولّد البايتات العشوائية الآمن في PHP لبناء مفتاح آمن تشفيريًا لتطبيقك. وعادةً ما تُولَّد قيمة متغير البيئة <code dir="ltr">APP_KEY</code> لك أثناء <a href="/php-docs-ar/docs/installation/">تثبيت Laravel</a>.</p>
+
+<h3 id="gracefully-rotating-encryption-keys">تدوير مفاتيح التشفير بسلاسة<a class="anchor" href="#gracefully-rotating-encryption-keys" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا غيّرت مفتاح التشفير في تطبيقك، فسيُسجَّل خروج جميع المستخدمين المصادَق عليهم من تطبيقك. ويحدث ذلك لأن Laravel يشفّر كل ملفات تعريف الارتباط (cookies)، بما فيها ملفات تعريف ارتباط الجلسة. وإضافةً إلى ذلك، لن يكون ممكنًا فك تشفير أي بيانات شُفّرت بمفتاح التشفير السابق.</p>
+<p>وللتخفيف من هذه المشكلة، يتيح لك Laravel إدراج مفاتيح التشفير السابقة في متغير البيئة <code dir="ltr">APP_PREVIOUS_KEYS</code> الخاص بتطبيقك. ويمكن أن يحتوي هذا المتغير على قائمة بجميع مفاتيح التشفير السابقة تفصل بينها فواصل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">APP_KEY</span><span class="k2">=</span><span class="k4">"base64:J63qRTDLub5NuZvP+kb8YIorGS6qFYHKVo6u7179stY="</span></span>
+<span class="line"><span class="k0">APP_PREVIOUS_KEYS</span><span class="k2">=</span><span class="k4">"base64:2nLsGFGzyoae2ax3EF2Lyq/hH6QghBGLIq5uL+Gp8/w="</span></span></code></pre></div>
+<p>عندما تضبط متغير البيئة هذا، سيستخدم Laravel دائمًا مفتاح التشفير «الحالي» عند تشفير القيم. أما عند فك التشفير، فسيجرّب Laravel المفتاح الحالي أولًا، وإذا فشل فك التشفير به، فسيجرّب جميع المفاتيح السابقة إلى أن ينجح أحدها في فك تشفير القيمة.</p>
+<p>بفضل هذا الأسلوب السلس في فك التشفير، يمكن للمستخدمين مواصلة استخدام تطبيقك دون انقطاع حتى لو جرى تدوير مفتاح التشفير.</p>
+
+<h2 id="using-the-encrypter">استخدام المشفّر<a class="anchor" href="#using-the-encrypter" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h4 id="encrypting-a-value">تشفير قيمة<a class="anchor" href="#encrypting-a-value" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك تشفير قيمة باستخدام التابع <code dir="ltr">encryptString</code> الذي توفره الواجهة الساكنة (facade) <code dir="ltr">Crypt</code>. وتُشفَّر جميع القيم باستخدام OpenSSL والخوارزمية AES-256-CBC. كما أن جميع القيم المشفّرة موقّعة برمز مصادقة الرسالة (MAC). ويمنع رمز مصادقة الرسالة المدمج فك تشفير أي قيم عبث بها مستخدمون خبيثون:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\RedirectResponse</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Crypt</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> DigitalOceanTokenController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Store a DigitalOcean API token for the user.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> store</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request)</span><span class="k0">:</span><span class="k1"> RedirectResponse</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">fill</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">            'token'</span><span class="k0"> =></span><span class="k1"> Crypt</span><span class="k0">::</span><span class="k3">encryptString</span><span class="k2">($request</span><span class="k0">-></span><span class="k2">token),</span></span>
+<span class="line"><span class="k2">        ])</span><span class="k0">-></span><span class="k3">save</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/secrets'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="decrypting-a-value">فك تشفير قيمة<a class="anchor" href="#decrypting-a-value" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك فك تشفير القيم باستخدام التابع <code dir="ltr">decryptString</code> الذي توفره الواجهة الساكنة <code dir="ltr">Crypt</code>. وإذا تعذّر فك تشفير القيمة بشكل صحيح، كأن يكون رمز مصادقة الرسالة غير صالح، فسيُرمى الاستثناء <code dir="ltr">Illuminate\Contracts\Encryption\DecryptException</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Encryption\DecryptException</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Crypt</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">try</span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    $decrypted </span><span class="k0">=</span><span class="k1"> Crypt</span><span class="k0">::</span><span class="k3">decryptString</span><span class="k2">($encryptedValue);</span></span>
+<span class="line"><span class="k2">} </span><span class="k0">catch</span><span class="k2"> (</span><span class="k1">DecryptException</span><span class="k2"> $e) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/verification/"><small>السابق</small>التحقق من البريد الإلكتروني</a><a class="next" href="/php-docs-ar/docs/hashing/"><small>التالي</small>التجزئة (Hashing)</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#configuration">الإعدادات</a>
+<ul>
+<li><a href="#gracefully-rotating-encryption-keys">تدوير مفاتيح التشفير بسلاسة</a></li>
+</ul>
+</li>
+<li><a href="#using-the-encrypter">استخدام المشفّر</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

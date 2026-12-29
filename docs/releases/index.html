@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملاحظات الإصدار | توثيق Laravel بالعربية</title>
+<meta name="description" content="يتبع Laravel وحزمه الرسمية الأخرى نظام الإصدارات الدلالية (Semantic Versioning). تصدر الإصدارات الرئيسية من إطار العمل كل عام (في الربع الأول تقريبًا)، بينما قد تصدر…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/releases/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/releases/">
+<meta property="og:title" content="ملاحظات الإصدار | توثيق Laravel بالعربية">
+<meta property="og:description" content="يتبع Laravel وحزمه الرسمية الأخرى نظام الإصدارات الدلالية (Semantic Versioning). تصدر الإصدارات الرئيسية من إطار العمل كل عام (في الربع الأول تقريبًا)، بينما قد تصدر…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/releases" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details open><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/" aria-current="page">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>مدخل</p>
+<article data-pagefind-body data-pagefind-meta="section:مدخل">
+<h1>ملاحظات الإصدار</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#versioning-scheme">نظام الإصدارات</a></li>
+<li><a href="#support-policy">سياسة الدعم</a></li>
+<li><bdi dir="ltr"><a href="#laravel-13" dir="ltr">Laravel 13</a></bdi></li>
+</ul></details>
+
+
+
+<h2 id="versioning-scheme">نظام الإصدارات<a class="anchor" href="#versioning-scheme" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتبع Laravel وحزمه الرسمية الأخرى نظام <a href="https://semver.org">الإصدارات الدلالية (Semantic Versioning)</a>. تصدر الإصدارات الرئيسية من إطار العمل كل عام (في الربع الأول تقريبًا)، بينما قد تصدر الإصدارات الفرعية وإصدارات الإصلاح بمعدل قد يصل إلى مرة كل أسبوع. ولا ينبغي <strong>أبدًا</strong> أن تتضمن الإصدارات الفرعية وإصدارات الإصلاح تغييرات كاسرة (breaking changes).</p>
+<p>عند الإشارة إلى إطار عمل Laravel أو أحد مكوّناته من تطبيقك أو من حزمتك، استخدم دائمًا قيد إصدار مثل <code dir="ltr">^13.0</code>، لأن الإصدارات الرئيسية من Laravel تتضمن فعلًا تغييرات كاسرة. ومع ذلك، نحرص دائمًا على أن تتمكن من الانتقال إلى إصدار رئيسي جديد في يوم واحد أو أقل.</p>
+
+<h4 id="named-arguments">الوسائط المسمّاة<a class="anchor" href="#named-arguments" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p><a href="https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments">الوسائط المسمّاة (Named arguments)</a> غير مشمولة بإرشادات التوافق مع الإصدارات السابقة في Laravel. فقد نختار إعادة تسمية معاملات الدوال عند الحاجة لتحسين شيفرة Laravel. لذلك ينبغي استخدام الوسائط المسمّاة عند استدعاء توابع Laravel بحذر، مع إدراك أن أسماء المعاملات قد تتغير في المستقبل.</p>
+
+<h2 id="support-policy">سياسة الدعم<a class="anchor" href="#support-policy" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لكل إصدارات Laravel، تُوفَّر إصلاحات الأخطاء لمدة 18 شهرًا، وتُوفَّر الإصلاحات الأمنية لمدة عامين. أما المكتبات الإضافية كلها، فلا يتلقى إصلاحات الأخطاء منها إلا أحدث إصدار رئيسي. كما نرجو منك مراجعة إصدارات قواعد البيانات <a href="/php-docs-ar/docs/database/#introduction">المدعومة في Laravel</a>.</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الإصدار</th>
+<th><bdi dir="ltr">PHP (*)</bdi></th>
+<th>تاريخ الإصدار</th>
+<th>إصلاحات الأخطاء حتى</th>
+<th>الإصلاحات الأمنية حتى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>8.1 - 8.3</td>
+<td>14 فبراير 2023</td>
+<td>6 أغسطس 2024</td>
+<td>4 فبراير 2025</td>
+</tr>
+<tr>
+<td>11</td>
+<td>8.2 - 8.4</td>
+<td>12 مارس 2024</td>
+<td>3 سبتمبر 2025</td>
+<td>12 مارس 2026</td>
+</tr>
+<tr>
+<td>12</td>
+<td>8.2 - 8.5</td>
+<td>24 فبراير 2025</td>
+<td>13 أغسطس 2026</td>
+<td>24 فبراير 2027</td>
+</tr>
+<tr>
+<td>13</td>
+<td>8.3 - 8.6</td>
+<td>17 مارس 2026</td>
+<td>الربع الثالث من 2027</td>
+<td>17 مارس 2028</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>(*) إصدارات PHP المدعومة</p>
+
+<h2 id="laravel-13"><bdi dir="ltr">Laravel 13</bdi><a class="anchor" href="#laravel-13" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يواصل Laravel 13 وتيرة الإصدار السنوية لـLaravel، مع التركيز على سير العمل المعتمد على الذكاء الاصطناعي، وقيم افتراضية أقوى، وواجهات برمجية للمطورين أكثر تعبيرًا. ويتضمن هذا الإصدار مكوّنات أساسية رسمية للذكاء الاصطناعي، وموارد JSON:API، وإمكانات البحث الدلالي / المتجهي، إضافةً إلى تحسينات تدريجية في قوائم الانتظار (queues) والتخزين المؤقت والأمان.</p>
+
+<h3 id="minimal-breaking-changes">الحد الأدنى من التغييرات الكاسرة<a class="anchor" href="#minimal-breaking-changes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>ركّزنا كثيرًا خلال دورة هذا الإصدار على تقليل التغييرات الكاسرة. وبدلًا من ذلك، كرّسنا جهدنا لتقديم تحسينات مستمرة في جودة الاستخدام على مدار العام، لا تكسر التطبيقات القائمة.</p>
+<p>لذلك يُعدّ الانتقال إلى Laravel 13 ترقية صغيرة نسبيًا من حيث الجهد، مع تقديمه إمكانات جديدة كبيرة. وعليه، يمكن لمعظم تطبيقات Laravel الانتقال إلى Laravel 13 دون تغيير الكثير من شيفرة التطبيق.</p>
+
+<h3 id="php-8"><bdi dir="ltr">PHP 8.3</bdi><a class="anchor" href="#php-8" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتطلب Laravel 13.x إصدار PHP 8.3 كحد أدنى.</p>
+
+<h3 id="ai-sdk"><bdi dir="ltr">Laravel AI SDK</bdi><a class="anchor" href="#ai-sdk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يقدّم Laravel 13 حزمة <a href="https://laravel.com/ai" dir="ltr">Laravel AI SDK</a> الرسمية، التي توفّر واجهة برمجية موحّدة لتوليد النصوص، والوكلاء (agents) الذين يستدعون الأدوات، والتضمينات (embeddings)، والصوت، والصور، والتكامل مع مخازن المتجهات.</p>
+<p>بفضل AI SDK يمكنك بناء ميزات ذكاء اصطناعي مستقلة عن المزوّد، مع الحفاظ على تجربة مطوّر متّسقة وأصيلة في Laravel.</p>
+<p>على سبيل المثال، يمكن إرسال موجّه نصي (prompt) إلى وكيل أساسي باستدعاء واحد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Ai\Agents\SalesCoach</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> SalesCoach</span><span class="k0">::</span><span class="k3">make</span><span class="k2">()</span><span class="k0">-></span><span class="k3">prompt</span><span class="k2">(</span><span class="k4">'Analyze this sales transcript...'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k2"> (</span><span class="k0">string</span><span class="k2">) $response;</span></span></code></pre></div>
+<p>كما يمكن لـLaravel AI SDK توليد الصور والصوت والتضمينات:</p>
+<p>في حالات استخدام التوليد البصري، توفّر الحزمة واجهة برمجية نظيفة لإنشاء الصور من موجّهات نصية مكتوبة بلغة عادية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Ai\Image</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k1"> Image</span><span class="k0">::</span><span class="k3">of</span><span class="k2">(</span><span class="k4">'A donut sitting on the kitchen counter'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">generate</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$rawContent </span><span class="k0">=</span><span class="k2"> (</span><span class="k0">string</span><span class="k2">) $image;</span></span></code></pre></div>
+<p>وفي التجارب الصوتية، يمكنك تحويل النص إلى صوت طبيعي للمساعدات الذكية والسرد الصوتي وميزات إتاحة الوصول:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Ai\Audio</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$audio </span><span class="k0">=</span><span class="k1"> Audio</span><span class="k0">::</span><span class="k3">of</span><span class="k2">(</span><span class="k4">'I love coding with Laravel.'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">generate</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$rawContent </span><span class="k0">=</span><span class="k2"> (</span><span class="k0">string</span><span class="k2">) $audio;</span></span></code></pre></div>
+<p>وفي سير عمل البحث الدلالي واسترجاع المعلومات، يمكنك توليد التضمينات مباشرةً من السلاسل النصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Str</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$embeddings </span><span class="k0">=</span><span class="k1"> Str</span><span class="k0">::</span><span class="k3">of</span><span class="k2">(</span><span class="k4">'Napa Valley has great wine.'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">toEmbeddings</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="json-api">موارد JSON:API<a class="anchor" href="#json-api" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتضمن Laravel الآن <a href="/php-docs-ar/docs/eloquent-resources/#jsonapi-resources">موارد JSON:API</a> الرسمية، مما يجعل إرجاع استجابات متوافقة مع مواصفة JSON:API أمرًا سهلًا.</p>
+<p>تتولى موارد JSON:API تسلسل كائنات الموارد، وتضمين العلاقات، والحقول الجزئية (sparse fieldsets)، والروابط، وترويسات الاستجابة المتوافقة مع JSON:API.</p>
+
+<h3 id="request-forgery-protection">الحماية من تزوير الطلبات<a class="anchor" href="#request-forgery-protection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لأغراض الأمان، جرى تحسين البرمجية الوسيطة (middleware) الخاصة <a href="/php-docs-ar/docs/csrf/#preventing-csrf-requests">بالحماية من تزوير الطلبات</a> في Laravel واعتمادها رسميًا باسم <code dir="ltr">PreventRequestForgery</code>، وهي تضيف تحققًا من الطلبات يراعي المصدر (origin)، مع الحفاظ على التوافق مع الحماية من CSRF المعتمدة على الرموز.</p>
+
+<h3 id="queue-routing">توجيه قوائم الانتظار<a class="anchor" href="#queue-routing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يضيف Laravel 13 <a href="/php-docs-ar/docs/queues/#queue-routing">توجيه قوائم الانتظار حسب الصنف</a> عبر <code dir="ltr">Queue::route(...)</code>، مما يتيح لك تعريف قواعد توجيه افتراضية لقائمة الانتظار / الاتصال لمهام محددة في مكان مركزي واحد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Queue</span><span class="k0">::</span><span class="k3">route</span><span class="k2">(</span><span class="k1">ProcessPodcast</span><span class="k0">::class</span><span class="k2">, </span><span class="k3">connection</span><span class="k2">: </span><span class="k4">'redis'</span><span class="k2">, </span><span class="k3">queue</span><span class="k2">: </span><span class="k4">'podcasts'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="php-attributes">توسيع سمات PHP<a class="anchor" href="#php-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يواصل Laravel 13 توسيع دعم سمات PHP (attributes) الرسمية في مختلف أجزاء إطار العمل، مما يجعل الإعدادات الشائعة والسلوكيات المتعلقة بها أكثر تصريحية وأقرب إلى الأصناف والتوابع التي تخصها.</p>
+<p>ومن الإضافات البارزة سمات المتحكّمات (controllers) والتفويض مثل <a href="/php-docs-ar/docs/controllers/#controller-middleware"><code dir="ltr">#[Middleware]</code></a> و<a href="/php-docs-ar/docs/controllers/#authorization-attributes"><code dir="ltr">#[Authorize]</code></a>، إضافةً إلى سمات التحكم في المهام الموجّهة لقوائم الانتظار مثل <a href="/php-docs-ar/docs/queues/#max-job-attempts-and-timeout"><code dir="ltr">#[Tries]</code></a> و<a href="/php-docs-ar/docs/queues/#dealing-with-failed-jobs"><code dir="ltr">#[Backoff]</code></a> و<a href="/php-docs-ar/docs/queues/#max-job-attempts-and-timeout"><code dir="ltr">#[Timeout]</code></a> و<a href="/php-docs-ar/docs/queues/#failing-on-timeout"><code dir="ltr">#[FailOnTimeout]</code></a>.</p>
+<p>على سبيل المثال، يمكن الآن تعريف البرمجيات الوسيطة للمتحكّم وفحوصات السياسات (policies) مباشرةً على الأصناف والتوابع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Comment</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Routing\Attributes\Controllers\Authorize</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Routing\Attributes\Controllers\Middleware</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Middleware</span><span class="k2">(</span><span class="k4">'auth'</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> CommentController</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k2">    #[</span><span class="k1">Middleware</span><span class="k2">(</span><span class="k4">'subscribed'</span><span class="k2">)]</span></span>
+<span class="line"><span class="k2">    #[</span><span class="k1">Authorize</span><span class="k2">(</span><span class="k4">'create'</span><span class="k2">, [</span><span class="k1">Comment</span><span class="k0">::class</span><span class="k2">, </span><span class="k4">'post'</span><span class="k2">])]</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> store</span><span class="k2">(</span><span class="k1">Post</span><span class="k2"> $post)</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وقد أُضيفت سمات أخرى أيضًا في واجهات Eloquent والأحداث والإشعارات والتحقق من الصحة والاختبار وتسلسل الموارد، لتمنحك خيارًا متّسقًا يعتمد على السمات أولًا في مزيد من مجالات إطار العمل.</p>
+
+<h3 id="cache-touch">تمديد مدة بقاء التخزين المؤقت<a class="anchor" href="#cache-touch" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتضمن Laravel الآن التابع <a href="/php-docs-ar/docs/cache/"><code dir="ltr">Cache::touch(...)</code></a>، الذي يتيح لك تمديد مدة البقاء (TTL) لعنصر موجود في ذاكرة التخزين المؤقت دون استرجاع قيمته وإعادة تخزينها.</p>
+
+<h3 id="semantic-search">البحث الدلالي / المتجهي<a class="anchor" href="#semantic-search" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يعمّق Laravel 13 إمكانات البحث الدلالي بدعم أصيل لاستعلامات المتجهات، وسير عمل التضمينات، وما يتصل بها من واجهات برمجية موثّقة في <a href="/php-docs-ar/docs/search/#semantic-vector-search">البحث</a> و<a href="/php-docs-ar/docs/queries/#vector-similarity-clauses">الاستعلامات</a> و<a href="/php-docs-ar/docs/ai-sdk/#embeddings" dir="ltr">AI SDK</a>.</p>
+<p>تسهّل هذه الميزات بناء تجارب بحث مدعومة بالذكاء الاصطناعي باستخدام PostgreSQL مع <code dir="ltr">pgvector</code>، بما في ذلك البحث بالتشابه مقابل تضمينات مولَّدة مباشرةً من السلاسل النصية.</p>
+<p>على سبيل المثال، يمكنك تنفيذ عمليات بحث دلالي بالتشابه مباشرةً من منشئ الاستعلامات (query builder):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$documents </span><span class="k0">=</span><span class="k1"> DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'documents'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">whereVectorSimilarTo</span><span class="k2">(</span><span class="k4">'embedding'</span><span class="k2">, </span><span class="k4">'Best wineries in Napa Valley'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">limit</span><span class="k2">(</span><span class="k1">10</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><span></span><a class="next" href="/php-docs-ar/docs/upgrade/"><small>التالي</small>دليل الترقية</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#versioning-scheme">نظام الإصدارات</a></li>
+<li><a href="#support-policy">سياسة الدعم</a></li>
+<li><bdi dir="ltr"><a href="#laravel-13" dir="ltr">Laravel 13</a></bdi></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

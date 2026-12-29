@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حزم البداية | توثيق Laravel بالعربية</title>
+<meta name="description" content="لمنحك انطلاقة سريعة في بناء تطبيق Laravel الجديد، يسعدنا أن نقدّم حزم بداية التطبيقات (starter kits). تمنحك هذه الحزم انطلاقة سريعة في بناء تطبيق Laravel القادم، وتتضمن…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/starter-kits/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/starter-kits/">
+<meta property="og:title" content="حزم البداية | توثيق Laravel بالعربية">
+<meta property="og:description" content="لمنحك انطلاقة سريعة في بناء تطبيق Laravel الجديد، يسعدنا أن نقدّم حزم بداية التطبيقات (starter kits). تمنحك هذه الحزم انطلاقة سريعة في بناء تطبيق Laravel القادم، وتتضمن…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/starter-kits" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details open><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/" aria-current="page">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>البداية</p>
+<article data-pagefind-body data-pagefind-meta="section:البداية">
+<h1>حزم البداية</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#creating-an-application">إنشاء تطبيق باستخدام حزمة بداية</a></li>
+<li><a href="#available-starter-kits">حزم البداية المتاحة</a>
+<ul>
+<li><bdi dir="ltr"><a href="#react" dir="ltr">React</a></bdi></li>
+<li><bdi dir="ltr"><a href="#svelte" dir="ltr">Svelte</a></bdi></li>
+<li><bdi dir="ltr"><a href="#vue" dir="ltr">Vue</a></bdi></li>
+<li><bdi dir="ltr"><a href="#livewire" dir="ltr">Livewire</a></bdi></li>
+<li><bdi dir="ltr"><a href="#agent-kit" dir="ltr">Agent Kit</a></bdi></li>
+</ul>
+</li>
+<li><a href="#starter-kit-customization">تخصيص حزمة البداية</a>
+<ul>
+<li><bdi dir="ltr"><a href="#react-customization" dir="ltr">React</a></bdi></li>
+<li><bdi dir="ltr"><a href="#svelte-customization" dir="ltr">Svelte</a></bdi></li>
+<li><bdi dir="ltr"><a href="#vue-customization" dir="ltr">Vue</a></bdi></li>
+<li><bdi dir="ltr"><a href="#livewire-customization" dir="ltr">Livewire</a></bdi></li>
+</ul>
+</li>
+<li><a href="#authentication">المصادقة</a>
+<ul>
+<li><a href="#enabling-and-disabling-features">تفعيل الميزات وتعطيلها</a></li>
+<li><a href="#customizing-actions">تخصيص إنشاء المستخدم وإعادة تعيين كلمة المرور</a></li>
+<li><a href="#two-factor-authentication">المصادقة الثنائية</a></li>
+<li><a href="#passkeys">مفاتيح المرور</a></li>
+<li><a href="#rate-limiting">تحديد المعدل</a></li>
+</ul>
+</li>
+<li><a href="#teams">الفرق</a></li>
+<li><a href="#workos">مصادقة WorkOS AuthKit</a>
+<ul>
+<li><a href="#configuring-your-workos-starter-kit">إعداد حزمة البداية الخاصة بـWorkOS</a></li>
+</ul>
+</li>
+<li><bdi dir="ltr"><a href="#inertia-ssr" dir="ltr">Inertia SSR</a></bdi></li>
+<li><a href="#community-maintained-starter-kits">حزم البداية التي يصونها المجتمع</a></li>
+<li><a href="#faqs">الأسئلة الشائعة</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لمنحك انطلاقة سريعة في بناء تطبيق Laravel الجديد، يسعدنا أن نقدّم <a href="https://laravel.com/starter-kits">حزم بداية التطبيقات (starter kits)</a>. تمنحك هذه الحزم انطلاقة سريعة في بناء تطبيق Laravel القادم، وتتضمن المسارات (routes) والمتحكّمات (controllers) والعروض (views) التي تحتاج إليها لتسجيل مستخدمي تطبيقك ومصادقتهم. وتستخدم حزم البداية <a href="/php-docs-ar/docs/fortify/" dir="ltr">Laravel Fortify</a> لتوفير المصادقة.</p>
+<p>ومع أنك مرحَّب بك في استخدام حزم البداية هذه، فإنها ليست إلزامية. يمكنك بناء تطبيقك الخاص من الصفر ببساطة عبر تثبيت نسخة جديدة من Laravel. وفي الحالتين، نحن على ثقة بأنك ستبني شيئًا رائعًا!</p>
+
+<h2 id="creating-an-application">إنشاء تطبيق باستخدام حزمة بداية<a class="anchor" href="#creating-an-application" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لإنشاء تطبيق Laravel جديد باستخدام إحدى حزم البداية لدينا، ينبغي أولًا <a href="/php-docs-ar/docs/installation/#installing-php">تثبيت PHP وأداة Laravel CLI</a>. وإذا كان PHP وComposer مثبّتين لديك بالفعل، فيمكنك تثبيت Laravel CLI مباشرةً:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c2t0" aria-controls="c2p0" aria-selected="true" data-value="macOS / Linux">macOS / Linux</button><button type="button" role="tab" id="c2t1" aria-controls="c2p1" aria-selected="false" tabindex="-1" data-value="Windows PowerShell">Windows PowerShell</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c2p0" aria-labelledby="c2t0" data-value="macOS / Linux"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">curl</span><span class="k1"> -fsSL</span><span class="k4"> https://laravel.com/install.sh</span><span class="k0"> |</span><span class="k3"> sh</span></span></code></pre></div><div role="tabpanel" id="c2p1" aria-labelledby="c2t1" data-value="Windows PowerShell" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">powershell </span><span class="k0">-</span><span class="k2">ExecutionPolicy Bypass </span><span class="k0">-</span><span class="k2">c </span><span class="k4">"irm https://laravel.com/install.ps1 | iex"</span></span></code></pre></div></div>
+<p>ثم أنشئ تطبيق Laravel جديدًا باستخدام Laravel CLI. ستطلب منك الأداة اختيار لغتك وحزمة البداية المفضلة لديك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">laravel</span><span class="k4"> new</span><span class="k4"> my-app</span></span></code></pre></div>
+<p>بعد إنشاء تطبيق Laravel، كل ما عليك هو تثبيت تبعيات الواجهة الأمامية (frontend) عبر NPM وتشغيل خادم التطوير في Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">cd</span><span class="k4"> my-app</span></span>
+<span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k2"> &#x26;&#x26; </span><span class="k3">npm</span><span class="k4"> run</span><span class="k4"> build</span></span>
+<span class="line"><span class="k3">composer</span><span class="k4"> run</span><span class="k4"> dev</span></span></code></pre></div>
+<p>بعد تشغيل خادم التطوير في Laravel، سيكون تطبيقك متاحًا في المتصفح على العنوان <a href="http://localhost:8000" dir="ltr">http://localhost:8000</a>.</p>
+
+<h2 id="available-starter-kits">حزم البداية المتاحة<a class="anchor" href="#available-starter-kits" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="react"><bdi dir="ltr">React</bdi><a class="anchor" href="#react" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>توفّر حزمة البداية الخاصة بـReact نقطة انطلاق متينة وحديثة لبناء تطبيقات Laravel بواجهة أمامية مبنية على React باستخدام <a href="https://inertiajs.com" dir="ltr">Inertia</a>.</p>
+<p>يتيح لك Inertia بناء تطبيقات React حديثة أحادية الصفحة (single-page) باستخدام التوجيه والمتحكّمات التقليدية في جانب الخادم. وبذلك تجمع بين قوة React في الواجهة الأمامية والإنتاجية المذهلة لـLaravel في الواجهة الخلفية والتصريف السريع جدًا عبر Vite.</p>
+<p>تستخدم حزمة البداية هذه React 19 وTypeScript وTailwind ومكتبة المكوّنات <a href="https://ui.shadcn.com" dir="ltr">shadcn/ui</a>.</p>
+
+<h3 id="svelte"><bdi dir="ltr">Svelte</bdi><a class="anchor" href="#svelte" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>توفّر حزمة البداية الخاصة بـSvelte نقطة انطلاق متينة وحديثة لبناء تطبيقات Laravel بواجهة أمامية مبنية على Svelte باستخدام <a href="https://inertiajs.com" dir="ltr">Inertia</a>.</p>
+<p>يتيح لك Inertia بناء تطبيقات Svelte حديثة أحادية الصفحة باستخدام التوجيه والمتحكّمات التقليدية في جانب الخادم. وبذلك تجمع بين قوة Svelte في الواجهة الأمامية والإنتاجية المذهلة لـLaravel في الواجهة الخلفية والتصريف السريع جدًا عبر Vite.</p>
+<p>تستخدم حزمة البداية هذه Svelte 5 وTypeScript وTailwind ومكتبة المكوّنات <a href="https://www.shadcn-svelte.com/" dir="ltr">shadcn-svelte</a>.</p>
+
+<h3 id="vue"><bdi dir="ltr">Vue</bdi><a class="anchor" href="#vue" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>توفّر حزمة البداية الخاصة بـVue نقطة انطلاق رائعة لبناء تطبيقات Laravel بواجهة أمامية مبنية على Vue باستخدام <a href="https://inertiajs.com" dir="ltr">Inertia</a>.</p>
+<p>يتيح لك Inertia بناء تطبيقات Vue حديثة أحادية الصفحة باستخدام التوجيه والمتحكّمات التقليدية في جانب الخادم. وبذلك تجمع بين قوة Vue في الواجهة الأمامية والإنتاجية المذهلة لـLaravel في الواجهة الخلفية والتصريف السريع جدًا عبر Vite.</p>
+<p>تستخدم حزمة Vue واجهة Vue Composition API وTypeScript وTailwind ومكتبة المكوّنات <a href="https://www.shadcn-vue.com/" dir="ltr">shadcn-vue</a>.</p>
+
+<h3 id="livewire"><bdi dir="ltr">Livewire</bdi><a class="anchor" href="#livewire" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>توفّر حزمة البداية الخاصة بـLivewire نقطة الانطلاق المثالية لبناء تطبيقات Laravel بواجهة أمامية مبنية على <a href="https://livewire.laravel.com" dir="ltr">Laravel Livewire</a>.</p>
+<p>Livewire طريقة قوية لبناء واجهات مستخدم ديناميكية وتفاعلية باستخدام PHP وحدها. وهي مناسبة جدًا للفرق التي تعتمد أساسًا على قوالب Blade وتبحث عن بديل أبسط لأطر SPA المعتمدة على JavaScript مثل React وSvelte وVue.</p>
+<p>تستخدم حزمة Livewire كلًّا من Livewire وTailwind ومكتبة المكوّنات <a href="https://fluxui.dev" dir="ltr">Flux UI</a>.</p>
+
+<h3 id="agent-kit"><bdi dir="ltr">Agent Kit</bdi><a class="anchor" href="#agent-kit" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p><a href="/php-docs-ar/docs/agent-kit/" dir="ltr">Agent Kit</a> حزمة بداية لبناء وكلاء ذكاء اصطناعي (AI agents) يعملون في Slack وTelegram وGitHub. وعلى عكس حزم البداية الأخرى، لا تتضمن واجهة ويب أمامية ولا مصادقة للمستخدمين. يمكنك إنشاء تطبيق Agent Kit باستخدام Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> create-project</span><span class="k4"> laravel/agent-kit</span><span class="k4"> my-agent</span></span></code></pre></div>
+
+<h2 id="starter-kit-customization">تخصيص حزمة البداية<a class="anchor" href="#starter-kit-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="react-customization"><bdi dir="ltr">React</bdi><a class="anchor" href="#react-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بُنيت حزمة البداية الخاصة بـReact باستخدام Inertia 3 وReact 19 وTailwind 4 و<a href="https://ui.shadcn.com" dir="ltr">shadcn/ui</a>. وكما في جميع حزم البداية لدينا، توجد جميع شيفرات الواجهة الخلفية والأمامية داخل تطبيقك، ما يتيح التخصيص الكامل.</p>
+<p>توجد غالبية شيفرة الواجهة الأمامية في المجلد <code dir="ltr">resources/js</code>. ولك مطلق الحرية في تعديل أي جزء من الشيفرة لتخصيص مظهر تطبيقك وسلوكه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>resources/js/</span></span>
+<span class="line"><span>├── components/    # Reusable React components</span></span>
+<span class="line"><span>├── hooks/         # React hooks</span></span>
+<span class="line"><span>├── layouts/       # Application layouts</span></span>
+<span class="line"><span>├── lib/           # Utility functions and configuration</span></span>
+<span class="line"><span>├── pages/         # Page components</span></span>
+<span class="line"><span>└── types/         # TypeScript definitions</span></span></code></pre></div>
+<p>لنشر مكوّنات shadcn إضافية، <a href="https://ui.shadcn.com">ابحث أولًا عن المكوّن الذي تريد نشره</a>. ثم انشر المكوّن باستخدام <code dir="ltr">npx</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npx</span><span class="k4"> shadcn@latest</span><span class="k4"> add</span><span class="k4"> switch</span></span></code></pre></div>
+<p>في هذا المثال، سينشر الأمر المكوّن Switch في <code dir="ltr">resources/js/components/ui/switch.tsx</code>. وبعد نشر المكوّن، يمكنك استخدامه في أي من صفحاتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { Switch } </span><span class="k0">from</span><span class="k4"> "@/components/ui/switch"</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k3"> MyPage</span><span class="k0"> =</span><span class="k2"> () </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k0">  return</span><span class="k2"> (</span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">      &#x3C;</span><span class="k1">Switch</span><span class="k2"> /></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">  );</span></span>
+<span class="line"><span class="k2">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k2"> MyPage;</span></span></code></pre></div>
+
+<h4 id="react-available-layouts">التخطيطات المتاحة<a class="anchor" href="#react-available-layouts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تتضمن حزمة React تخطيطين رئيسيين لتختار بينهما: تخطيط «الشريط الجانبي» (sidebar) وتخطيط «الترويسة» (header). تخطيط الشريط الجانبي هو الافتراضي، لكن يمكنك التحويل إلى تخطيط الترويسة بتعديل التخطيط المستورد في أعلى الملف <code dir="ltr">resources/js/layouts/app-layout.tsx</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line remove"><span class="k0">import</span><span class="k2"> AppLayoutTemplate </span><span class="k0">from</span><span class="k4"> '@/layouts/app/app-sidebar-layout'</span><span class="k2">;</span></span>
+<span class="line add"><span class="k0">import</span><span class="k2"> AppLayoutTemplate </span><span class="k0">from</span><span class="k4"> '@/layouts/app/app-header-layout'</span><span class="k2">;</span></span></code></pre></div>
+
+<h4 id="react-sidebar-variants">أنماط الشريط الجانبي<a class="anchor" href="#react-sidebar-variants" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتضمن تخطيط الشريط الجانبي ثلاثة أنماط مختلفة: النمط الافتراضي، والنمط «المضمَّن» (inset)، والنمط «العائم» (floating). يمكنك اختيار النمط الذي يعجبك أكثر بتعديل المكوّن <code dir="ltr">resources/js/components/app-sidebar.tsx</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line remove"><span>&#x3C;Sidebar collapsible="icon" variant="sidebar"></span></span>
+<span class="line add"><span>&#x3C;Sidebar collapsible="icon" variant="inset"></span></span></code></pre></div>
+
+<h4 id="react-authentication-page-layout-variants">أنماط تخطيط صفحات المصادقة<a class="anchor" href="#react-authentication-page-layout-variants" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تقدّم صفحات المصادقة المضمّنة في حزمة React، مثل صفحة تسجيل الدخول وصفحة التسجيل، ثلاثة أنماط مختلفة للتخطيط أيضًا: «بسيط» (simple) و«بطاقة» (card) و«مقسوم» (split).</p>
+<p>لتغيير تخطيط المصادقة، عدّل التخطيط المستورد في أعلى الملف <code dir="ltr">resources/js/layouts/auth-layout.tsx</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line remove"><span class="k0">import</span><span class="k2"> AuthLayoutTemplate </span><span class="k0">from</span><span class="k4"> '@/layouts/auth/auth-simple-layout'</span><span class="k2">;</span></span>
+<span class="line add"><span class="k0">import</span><span class="k2"> AuthLayoutTemplate </span><span class="k0">from</span><span class="k4"> '@/layouts/auth/auth-split-layout'</span><span class="k2">;</span></span></code></pre></div>
+
+<h3 id="svelte-customization"><bdi dir="ltr">Svelte</bdi><a class="anchor" href="#svelte-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بُنيت حزمة البداية الخاصة بـSvelte باستخدام Inertia 3 وSvelte 5 وTailwind و<a href="https://www.shadcn-svelte.com/" dir="ltr">shadcn-svelte</a>. وكما في جميع حزم البداية لدينا، توجد جميع شيفرات الواجهة الخلفية والأمامية داخل تطبيقك، ما يتيح التخصيص الكامل.</p>
+<p>توجد غالبية شيفرة الواجهة الأمامية في المجلد <code dir="ltr">resources/js</code>. ولك مطلق الحرية في تعديل أي جزء من الشيفرة لتخصيص مظهر تطبيقك وسلوكه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>resources/js/</span></span>
+<span class="line"><span>├── components/    # Reusable Svelte components</span></span>
+<span class="line"><span>├── layouts/       # Application layouts</span></span>
+<span class="line"><span>├── lib/           # Utility functions and configuration and Svelte rune modules</span></span>
+<span class="line"><span>├── pages/         # Page components</span></span>
+<span class="line"><span>└── types/         # TypeScript definitions</span></span></code></pre></div>
+<p>لنشر مكوّنات shadcn-svelte إضافية، <a href="https://www.shadcn-svelte.com">ابحث أولًا عن المكوّن الذي تريد نشره</a>. ثم انشر المكوّن باستخدام <code dir="ltr">npx</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npx</span><span class="k4"> shadcn-svelte@latest</span><span class="k4"> add</span><span class="k4"> switch</span></span></code></pre></div>
+<p>في هذا المثال، سينشر الأمر المكوّن Switch في <code dir="ltr">resources/js/components/ui/switch/switch.svelte</code>. وبعد نشر المكوّن، يمكنك استخدامه في أي من صفحاتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">    import</span><span class="k2"> { Switch } </span><span class="k0">from</span><span class="k4"> '@/components/ui/switch'</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k1">Switch</span><span class="k2"> /></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+
+<h4 id="svelte-available-layouts">التخطيطات المتاحة<a class="anchor" href="#svelte-available-layouts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تتضمن حزمة Svelte تخطيطين رئيسيين لتختار بينهما: تخطيط «الشريط الجانبي» (sidebar) وتخطيط «الترويسة» (header). تخطيط الشريط الجانبي هو الافتراضي، لكن يمكنك التحويل إلى تخطيط الترويسة بتعديل التخطيط المستورد في أعلى الملف <code dir="ltr">resources/js/layouts/AppLayout.svelte</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line remove"><span class="k0">import</span><span class="k2"> AppLayout </span><span class="k0">from</span><span class="k4"> '@/layouts/app/AppSidebarLayout.svelte'</span><span class="k2">;</span></span>
+<span class="line add"><span class="k0">import</span><span class="k2"> AppLayout </span><span class="k0">from</span><span class="k4"> '@/layouts/app/AppHeaderLayout.svelte'</span><span class="k2">;</span></span></code></pre></div>
+
+<h4 id="svelte-sidebar-variants">أنماط الشريط الجانبي<a class="anchor" href="#svelte-sidebar-variants" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتضمن تخطيط الشريط الجانبي ثلاثة أنماط مختلفة: النمط الافتراضي، والنمط «المضمَّن» (inset)، والنمط «العائم» (floating). يمكنك اختيار النمط الذي يعجبك أكثر بتعديل المكوّن <code dir="ltr">resources/js/components/AppSidebar.svelte</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line remove"><span>&#x3C;Sidebar collapsible="icon" variant="sidebar"></span></span>
+<span class="line add"><span>&#x3C;Sidebar collapsible="icon" variant="inset"></span></span></code></pre></div>
+
+<h4 id="svelte-authentication-page-layout-variants">أنماط تخطيط صفحات المصادقة<a class="anchor" href="#svelte-authentication-page-layout-variants" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تقدّم صفحات المصادقة المضمّنة في حزمة Svelte، مثل صفحة تسجيل الدخول وصفحة التسجيل، ثلاثة أنماط مختلفة للتخطيط أيضًا: «بسيط» (simple) و«بطاقة» (card) و«مقسوم» (split).</p>
+<p>لتغيير تخطيط المصادقة، عدّل التخطيط المستورد في أعلى الملف <code dir="ltr">resources/js/layouts/AuthLayout.svelte</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line remove"><span class="k0">import</span><span class="k2"> AuthLayout </span><span class="k0">from</span><span class="k4"> '@/layouts/auth/AuthSimpleLayout.svelte'</span><span class="k2">;</span></span>
+<span class="line add"><span class="k0">import</span><span class="k2"> AuthLayout </span><span class="k0">from</span><span class="k4"> '@/layouts/auth/AuthSplitLayout.svelte'</span><span class="k2">;</span></span></code></pre></div>
+
+<h3 id="vue-customization"><bdi dir="ltr">Vue</bdi><a class="anchor" href="#vue-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بُنيت حزمة البداية الخاصة بـVue باستخدام Inertia 3 وVue 3 Composition API وTailwind و<a href="https://www.shadcn-vue.com/" dir="ltr">shadcn-vue</a>. وكما في جميع حزم البداية لدينا، توجد جميع شيفرات الواجهة الخلفية والأمامية داخل تطبيقك، ما يتيح التخصيص الكامل.</p>
+<p>توجد غالبية شيفرة الواجهة الأمامية في المجلد <code dir="ltr">resources/js</code>. ولك مطلق الحرية في تعديل أي جزء من الشيفرة لتخصيص مظهر تطبيقك وسلوكه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>resources/js/</span></span>
+<span class="line"><span>├── components/    # Reusable Vue components</span></span>
+<span class="line"><span>├── composables/   # Vue composables / hooks</span></span>
+<span class="line"><span>├── layouts/       # Application layouts</span></span>
+<span class="line"><span>├── lib/           # Utility functions and configuration</span></span>
+<span class="line"><span>├── pages/         # Page components</span></span>
+<span class="line"><span>└── types/         # TypeScript definitions</span></span></code></pre></div>
+<p>لنشر مكوّنات shadcn-vue إضافية، <a href="https://www.shadcn-vue.com">ابحث أولًا عن المكوّن الذي تريد نشره</a>. ثم انشر المكوّن باستخدام <code dir="ltr">npx</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npx</span><span class="k4"> shadcn-vue@latest</span><span class="k4"> add</span><span class="k4"> switch</span></span></code></pre></div>
+<p>في هذا المثال، سينشر الأمر المكوّن Switch في <code dir="ltr">resources/js/components/ui/Switch.vue</code>. وبعد نشر المكوّن، يمكنك استخدامه في أي من صفحاتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { Switch } </span><span class="k0">from</span><span class="k4"> '@/components/ui/switch'</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">Switch</span><span class="k2"> /></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div>
+
+<h4 id="vue-available-layouts">التخطيطات المتاحة<a class="anchor" href="#vue-available-layouts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تتضمن حزمة Vue تخطيطين رئيسيين لتختار بينهما: تخطيط «الشريط الجانبي» (sidebar) وتخطيط «الترويسة» (header). تخطيط الشريط الجانبي هو الافتراضي، لكن يمكنك التحويل إلى تخطيط الترويسة بتعديل التخطيط المستورد في أعلى الملف <code dir="ltr">resources/js/layouts/AppLayout.vue</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line remove"><span class="k0">import</span><span class="k2"> AppLayout </span><span class="k0">from</span><span class="k4"> '@/layouts/app/AppSidebarLayout.vue'</span><span class="k2">;</span></span>
+<span class="line add"><span class="k0">import</span><span class="k2"> AppLayout </span><span class="k0">from</span><span class="k4"> '@/layouts/app/AppHeaderLayout.vue'</span><span class="k2">;</span></span></code></pre></div>
+
+<h4 id="vue-sidebar-variants">أنماط الشريط الجانبي<a class="anchor" href="#vue-sidebar-variants" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتضمن تخطيط الشريط الجانبي ثلاثة أنماط مختلفة: النمط الافتراضي، والنمط «المضمَّن» (inset)، والنمط «العائم» (floating). يمكنك اختيار النمط الذي يعجبك أكثر بتعديل المكوّن <code dir="ltr">resources/js/components/AppSidebar.vue</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line remove"><span>&#x3C;Sidebar collapsible="icon" variant="sidebar"></span></span>
+<span class="line add"><span>&#x3C;Sidebar collapsible="icon" variant="inset"></span></span></code></pre></div>
+
+<h4 id="vue-authentication-page-layout-variants">أنماط تخطيط صفحات المصادقة<a class="anchor" href="#vue-authentication-page-layout-variants" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تقدّم صفحات المصادقة المضمّنة في حزمة Vue، مثل صفحة تسجيل الدخول وصفحة التسجيل، ثلاثة أنماط مختلفة للتخطيط أيضًا: «بسيط» (simple) و«بطاقة» (card) و«مقسوم» (split).</p>
+<p>لتغيير تخطيط المصادقة، عدّل التخطيط المستورد في أعلى الملف <code dir="ltr">resources/js/layouts/AuthLayout.vue</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line remove"><span class="k0">import</span><span class="k2"> AuthLayout </span><span class="k0">from</span><span class="k4"> '@/layouts/auth/AuthSimpleLayout.vue'</span><span class="k2">;</span></span>
+<span class="line add"><span class="k0">import</span><span class="k2"> AuthLayout </span><span class="k0">from</span><span class="k4"> '@/layouts/auth/AuthSplitLayout.vue'</span><span class="k2">;</span></span></code></pre></div>
+
+<h3 id="livewire-customization"><bdi dir="ltr">Livewire</bdi><a class="anchor" href="#livewire-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بُنيت حزمة البداية الخاصة بـLivewire باستخدام Livewire 4 وTailwind و<a href="https://fluxui.dev/" dir="ltr">Flux UI</a>. وكما في جميع حزم البداية لدينا، توجد جميع شيفرات الواجهة الخلفية والأمامية داخل تطبيقك، ما يتيح التخصيص الكامل.</p>
+<p>توجد غالبية شيفرة الواجهة الأمامية في المجلد <code dir="ltr">resources/views</code>. ولك مطلق الحرية في تعديل أي جزء من الشيفرة لتخصيص مظهر تطبيقك وسلوكه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>resources/views</span></span>
+<span class="line"><span>├── components            # Reusable components</span></span>
+<span class="line"><span>├── flux                  # Customized Flux components</span></span>
+<span class="line"><span>├── layouts               # Application layouts</span></span>
+<span class="line"><span>├── pages                 # Livewire pages</span></span>
+<span class="line"><span>├── partials              # Reusable Blade partials</span></span>
+<span class="line"><span>├── dashboard.blade.php   # Authenticated user dashboard</span></span>
+<span class="line"><span>├── welcome.blade.php     # Guest user welcome page</span></span></code></pre></div>
+
+<h4 id="livewire-available-layouts">التخطيطات المتاحة<a class="anchor" href="#livewire-available-layouts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تتضمن حزمة Livewire تخطيطين رئيسيين لتختار بينهما: تخطيط «الشريط الجانبي» (sidebar) وتخطيط «الترويسة» (header). تخطيط الشريط الجانبي هو الافتراضي، لكن يمكنك التحويل إلى تخطيط الترويسة بتعديل التخطيط الذي يستخدمه الملف <code dir="ltr">resources/views/layouts/app.blade.php</code> في تطبيقك. وإضافةً إلى ذلك، ينبغي أن تضيف السمة <code dir="ltr">container</code> إلى مكوّن Flux الرئيسي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-layouts::app.header</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">flux:main</span><span class="k3"> container</span><span class="k2">></span></span>
+<span class="line"><span class="k1">        {{</span><span class="k2"> $slot </span><span class="k1">}}</span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">flux:main</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-layouts::app.header</span><span class="k2">></span></span></code></pre></div>
+
+<h4 id="livewire-authentication-page-layout-variants">أنماط تخطيط صفحات المصادقة<a class="anchor" href="#livewire-authentication-page-layout-variants" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تقدّم صفحات المصادقة المضمّنة في حزمة Livewire، مثل صفحة تسجيل الدخول وصفحة التسجيل، ثلاثة أنماط مختلفة للتخطيط أيضًا: «بسيط» (simple) و«بطاقة» (card) و«مقسوم» (split).</p>
+<p>لتغيير تخطيط المصادقة، عدّل التخطيط الذي يستخدمه الملف <code dir="ltr">resources/views/layouts/auth.blade.php</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-layouts::auth.split</span><span class="k2">></span></span>
+<span class="line"><span class="k1">    {{</span><span class="k2"> $slot </span><span class="k1">}}</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-layouts::auth.split</span><span class="k2">></span></span></code></pre></div>
+
+<h2 id="authentication">المصادقة<a class="anchor" href="#authentication" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تستخدم جميع حزم البداية <a href="/php-docs-ar/docs/fortify/" dir="ltr">Laravel Fortify</a> لمعالجة المصادقة. يوفّر Fortify المسارات والمتحكّمات والمنطق اللازم لتسجيل الدخول والتسجيل وإعادة تعيين كلمة المرور والتحقق من البريد الإلكتروني وغيرها.</p>
+<p>يسجّل Fortify تلقائيًا مسارات المصادقة التالية بحسب الميزات المفعّلة في ملف الإعدادات <code dir="ltr">config/fortify.php</code> في تطبيقك:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>المسار</th>
+<th>الفعل</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">/login</code></td>
+<td><code dir="ltr">GET</code></td>
+<td>عرض نموذج تسجيل الدخول</td>
+</tr>
+<tr>
+<td><code dir="ltr">/login</code></td>
+<td><code dir="ltr">POST</code></td>
+<td>مصادقة المستخدم</td>
+</tr>
+<tr>
+<td><code dir="ltr">/logout</code></td>
+<td><code dir="ltr">POST</code></td>
+<td>تسجيل خروج المستخدم</td>
+</tr>
+<tr>
+<td><code dir="ltr">/register</code></td>
+<td><code dir="ltr">GET</code></td>
+<td>عرض نموذج التسجيل</td>
+</tr>
+<tr>
+<td><code dir="ltr">/register</code></td>
+<td><code dir="ltr">POST</code></td>
+<td>إنشاء مستخدم جديد</td>
+</tr>
+<tr>
+<td><code dir="ltr">/forgot-password</code></td>
+<td><code dir="ltr">GET</code></td>
+<td>عرض نموذج طلب إعادة تعيين كلمة المرور</td>
+</tr>
+<tr>
+<td><code dir="ltr">/forgot-password</code></td>
+<td><code dir="ltr">POST</code></td>
+<td>إرسال رابط إعادة تعيين كلمة المرور</td>
+</tr>
+<tr>
+<td><code dir="ltr">/reset-password/{token}</code></td>
+<td><code dir="ltr">GET</code></td>
+<td>عرض نموذج إعادة تعيين كلمة المرور</td>
+</tr>
+<tr>
+<td><code dir="ltr">/reset-password</code></td>
+<td><code dir="ltr">POST</code></td>
+<td>تحديث كلمة المرور</td>
+</tr>
+<tr>
+<td><code dir="ltr">/email/verify</code></td>
+<td><code dir="ltr">GET</code></td>
+<td>عرض إشعار التحقق من البريد الإلكتروني</td>
+</tr>
+<tr>
+<td><code dir="ltr">/email/verify/{id}/{hash}</code></td>
+<td><code dir="ltr">GET</code></td>
+<td>التحقق من عنوان البريد الإلكتروني</td>
+</tr>
+<tr>
+<td><code dir="ltr">/email/verification-notification</code></td>
+<td><code dir="ltr">POST</code></td>
+<td>إعادة إرسال رسالة التحقق</td>
+</tr>
+<tr>
+<td><code dir="ltr">/user/confirm-password</code></td>
+<td><code dir="ltr">GET</code></td>
+<td>عرض نموذج تأكيد كلمة المرور</td>
+</tr>
+<tr>
+<td><code dir="ltr">/user/confirm-password</code></td>
+<td><code dir="ltr">POST</code></td>
+<td>تأكيد كلمة المرور</td>
+</tr>
+<tr>
+<td><code dir="ltr">/two-factor-challenge</code></td>
+<td><code dir="ltr">GET</code></td>
+<td>عرض نموذج تحدّي المصادقة الثنائية</td>
+</tr>
+<tr>
+<td><code dir="ltr">/two-factor-challenge</code></td>
+<td><code dir="ltr">POST</code></td>
+<td>التحقق من رمز المصادقة الثنائية</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>يمكن استخدام أمر Artisan المسمى <code dir="ltr">php artisan route:list</code> لعرض جميع المسارات في تطبيقك.</p>
+
+<h3 id="enabling-and-disabling-features">تفعيل الميزات وتعطيلها<a class="anchor" href="#enabling-and-disabling-features" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك التحكم في ميزات Fortify المفعّلة في تطبيقك من خلال ملف الإعدادات <code dir="ltr">config/fortify.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Fortify\Features</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k4">'features'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">    Features</span><span class="k0">::</span><span class="k3">registration</span><span class="k2">(),</span></span>
+<span class="line"><span class="k1">    Features</span><span class="k0">::</span><span class="k3">resetPasswords</span><span class="k2">(),</span></span>
+<span class="line"><span class="k1">    Features</span><span class="k0">::</span><span class="k3">emailVerification</span><span class="k2">(),</span></span>
+<span class="line"><span class="k1">    Features</span><span class="k0">::</span><span class="k3">twoFactorAuthentication</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'confirm'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'confirmPassword'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]),</span></span>
+<span class="line"><span class="k1">    Features</span><span class="k0">::</span><span class="k3">passkeys</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'confirmPassword'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]),</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>لتعطيل ميزة، حوّل مدخل هذه الميزة في المصفوفة <code dir="ltr">features</code> إلى تعليق أو احذفه. فعلى سبيل المثال، احذف <code dir="ltr">Features::registration()</code> لتعطيل التسجيل العام.</p>
+<p>عند استخدام حزم البداية <a href="#react" dir="ltr">React</a> أو <a href="#svelte" dir="ltr">Svelte</a> أو <a href="#vue" dir="ltr">Vue</a>، ستحتاج أيضًا إلى إزالة أي إشارات إلى مسارات الميزة المعطّلة في شيفرة الواجهة الأمامية. فعلى سبيل المثال، إذا عطّلت التحقق من البريد الإلكتروني، فينبغي أن تزيل عمليات الاستيراد والإشارات إلى مسارات <code dir="ltr">verification</code> في مكوّنات React أو Svelte أو Vue. وهذا ضروري لأن حزم البداية هذه تستخدم Wayfinder لتوجيه آمن من حيث الأنواع (type-safe)، يولّد تعريفات المسارات وقت البناء. وإذا أشرت إلى مسارات لم تعد موجودة، فسيفشل بناء تطبيقك.</p>
+
+<h3 id="customizing-actions">تخصيص إنشاء المستخدم وإعادة تعيين كلمة المرور<a class="anchor" href="#customizing-actions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عندما يسجّل مستخدم حسابًا أو يعيد تعيين كلمة مروره، يستدعي Fortify أصناف الإجراءات الموجودة في المجلد <code dir="ltr">app/Actions/Fortify</code> في تطبيقك:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">CreateNewUser.php</code></td>
+<td>يتحقق من صحة بيانات المستخدمين الجدد وينشئهم</td>
+</tr>
+<tr>
+<td><code dir="ltr">ResetUserPassword.php</code></td>
+<td>يتحقق من صحة كلمات مرور المستخدمين ويحدّثها</td>
+</tr>
+<tr>
+<td><code dir="ltr">PasswordValidationRules.php</code></td>
+<td>يعرّف قواعد التحقق من كلمة المرور</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>فعلى سبيل المثال، لتخصيص منطق التسجيل في تطبيقك، عدّل الإجراء <code dir="ltr">CreateNewUser</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> create</span><span class="k2">(</span><span class="k0">array</span><span class="k2"> $input)</span><span class="k0">:</span><span class="k1"> User</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Validator</span><span class="k0">::</span><span class="k3">make</span><span class="k2">($input, [</span></span>
+<span class="line"><span class="k4">        'name'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'required'</span><span class="k2">, </span><span class="k4">'string'</span><span class="k2">, </span><span class="k4">'max:255'</span><span class="k2">],</span></span>
+<span class="line"><span class="k4">        'email'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'required'</span><span class="k2">, </span><span class="k4">'email'</span><span class="k2">, </span><span class="k4">'max:255'</span><span class="k2">, </span><span class="k4">'unique:users'</span><span class="k2">],</span></span>
+<span class="line add"><span class="k4">        'phone'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'required'</span><span class="k2">, </span><span class="k4">'string'</span><span class="k2">, </span><span class="k4">'max:20'</span><span class="k2">],</span></span>
+<span class="line"><span class="k4">        'password'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">passwordRules</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">    ])</span><span class="k0">-></span><span class="k3">validate</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">create</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'name'</span><span class="k0"> =></span><span class="k2"> $input[</span><span class="k4">'name'</span><span class="k2">],</span></span>
+<span class="line"><span class="k4">        'email'</span><span class="k0"> =></span><span class="k2"> $input[</span><span class="k4">'email'</span><span class="k2">],</span></span>
+<span class="line add"><span class="k4">        'phone'</span><span class="k0"> =></span><span class="k2"> $input[</span><span class="k4">'phone'</span><span class="k2">],</span></span>
+<span class="line"><span class="k4">        'password'</span><span class="k0"> =></span><span class="k1"> Hash</span><span class="k0">::</span><span class="k3">make</span><span class="k2">($input[</span><span class="k4">'password'</span><span class="k2">]),</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="two-factor-authentication">المصادقة الثنائية<a class="anchor" href="#two-factor-authentication" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تتضمن حزم البداية مصادقة ثنائية (2FA) مدمجة، تتيح للمستخدمين تأمين حساباتهم باستخدام أي تطبيق مصادقة متوافق مع TOTP. وتكون المصادقة الثنائية مفعّلة افتراضيًا عبر <code dir="ltr">Features::twoFactorAuthentication()</code> في ملف الإعدادات <code dir="ltr">config/fortify.php</code> في تطبيقك.</p>
+<p>يتطلب الخيار <code dir="ltr">confirm</code> أن يؤكّد المستخدمون رمز تحقق قبل تفعيل المصادقة الثنائية بالكامل، بينما يتطلب الخيار <code dir="ltr">confirmPassword</code> تأكيد كلمة المرور قبل تفعيل المصادقة الثنائية أو تعطيلها. لمزيد من التفاصيل، راجع <a href="/php-docs-ar/docs/fortify/#two-factor-authentication">توثيق المصادقة الثنائية في Fortify</a>.</p>
+
+<h3 id="passkeys">مفاتيح المرور<a class="anchor" href="#passkeys" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تتضمن حزم البداية دعمًا مدمجًا لمفاتيح المرور (passkeys)، يتيح للمستخدمين تسجيل الدخول باستخدام Face ID أو Touch ID أو Windows Hello أو مفتاح أمان مادي بدلًا من كلمة المرور. وتكون مفاتيح المرور مفعّلة افتراضيًا عبر <code dir="ltr">Features::passkeys()</code> في ملف الإعدادات <code dir="ltr">config/fortify.php</code> في تطبيقك.</p>
+<p>يتطلب الخيار <code dir="ltr">confirmPassword</code> تأكيد كلمة المرور قبل أن يسجّل المستخدم مفتاح مرور أو يحذفه. لمزيد من التفاصيل، راجع <a href="/php-docs-ar/docs/fortify/#passkeys">توثيق مفاتيح المرور في Fortify</a>.</p>
+
+<h3 id="rate-limiting">تحديد المعدل<a class="anchor" href="#rate-limiting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمنع تحديد المعدل (rate limiting) هجمات التخمين بالقوة الغاشمة ومحاولات تسجيل الدخول المتكررة من إغراق نقاط نهاية المصادقة لديك. ويمكنك تخصيص سلوك تحديد المعدل في Fortify داخل <code dir="ltr">FortifyServiceProvider</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\RateLimiter</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Cache\RateLimiting\Limit</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">RateLimiter</span><span class="k0">::</span><span class="k3">for</span><span class="k2">(</span><span class="k4">'login'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> ($request) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> Limit</span><span class="k0">::</span><span class="k3">perMinute</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">by</span><span class="k2">($request</span><span class="k0">-></span><span class="k2">email</span><span class="k0">.</span><span class="k2">$request</span><span class="k0">-></span><span class="k3">ip</span><span class="k2">());</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h2 id="teams">الفرق<a class="anchor" href="#teams" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكن أيضًا توليد حزم البداية React وSvelte وVue وLivewire مع دعم الفرق. وعند تفعيل ميزة الفرق، ينتمي كل مستخدم إلى فريق واحد أو أكثر، ويكون له فريق حالي. وأثناء التسجيل، يُمنح المستخدمون الجدد فريقًا شخصيًا تلقائيًا. كما تتضمن حزم البداية شاشات لإدارة الفرق، لإنشاء الفرق، والتبديل بينها، ودعوة الأعضاء، وتحديث تفاصيل الفريق.</p>
+<p>عندما يكون المسار مقيّدًا بالفريق الحالي، يُضمَّن الاسم المختصر (slug) للفريق الحالي في رابط URL. فعلى سبيل المثال، يصبح مسار لوحة التحكم <code dir="ltr">/{current_team}/dashboard</code>، بينما تستخدم صفحات إدارة الفرق مسارات مثل <code dir="ltr">settings/teams/{team}</code>. وعند استخدام معاملَي المسار <code dir="ltr">{current_team}</code> و<code dir="ltr">{team}</code>، تتأكد حزم البداية تلقائيًا من أن المستخدم المصادَق عليه ينتمي إلى الفريق المطلوب قبل السماح له بالوصول إلى المسار.</p>
+<p>ولتسهيل توليد روابط URL المراعية للفرق، تسجّل حزم البداية قيمًا افتراضية لروابط URL تخص الفريق الحالي للمستخدم المصادَق عليه. وهذا يتيح لاستدعاءات الدوال المساعدة مثل <code dir="ltr">route('dashboard')</code> أن تضمّن الاسم المختصر للفريق الحالي تلقائيًا. وعندما يسجّل المستخدم الدخول أو ينشئ حسابًا أو يبدّل الفريق، تحدّث حزم البداية الفريق الحالي وتجدّد هذه القيم الافتراضية، حتى تواصل الروابط المولَّدة استخدام سياق الفريق الصحيح.</p>
+<p>وعند إنشاء فريق أو إعادة تسميته، تمنع حزم البداية أيضًا المستخدمين من اختيار أسماء محجوزة قد تنتج أجزاء مسار غير آمنة أو متعارضة. فعلى سبيل المثال، لا يمكن استخدام الأسماء التي قد تتعارض مع بادئات المسارات مثل <code dir="ltr">settings</code> أو <code dir="ltr">login</code> أو <code dir="ltr">dashboard</code>.</p>
+
+<h2 id="workos">مصادقة WorkOS AuthKit<a class="anchor" href="#workos" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>افتراضيًا، تستخدم حزم البداية React وSvelte وVue وLivewire جميعها نظام المصادقة المدمج في Laravel لتوفير تسجيل الدخول والتسجيل وإعادة تعيين كلمة المرور والتحقق من البريد الإلكتروني وغيرها. وإضافةً إلى ذلك، نقدّم لكل حزمة بداية نسخة بديلة تعمل بـ<a href="https://authkit.com" dir="ltr">WorkOS AuthKit</a> وتوفّر:</p>
+<div class="content-list" markdown="1">
+<ul>
+<li>المصادقة الاجتماعية (Google وMicrosoft وGitHub وApple)</li>
+<li>المصادقة بمفاتيح المرور</li>
+<li>«Magic Auth» المعتمدة على البريد الإلكتروني</li>
+<li><bdi dir="ltr">SSO</bdi></li>
+</ul>
+</div>
+<p>يتطلب استخدام WorkOS بوصفه مزوّد المصادقة <a href="https://workos.com">حسابًا في WorkOS</a>. وتقدّم WorkOS مصادقة مجانية للتطبيقات التي لا يتجاوز عدد مستخدميها النشطين شهريًا مليون مستخدم.</p>
+<p>لاستخدام WorkOS AuthKit بوصفه مزوّد المصادقة في تطبيقك، اختر خيار WorkOS عند إنشاء تطبيقك الجديد المعتمد على حزمة بداية عبر <code dir="ltr">laravel new</code>.</p>
+
+<h3 id="configuring-your-workos-starter-kit">إعداد حزمة البداية الخاصة بـWorkOS<a class="anchor" href="#configuring-your-workos-starter-kit" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد إنشاء تطبيق جديد باستخدام حزمة بداية تعمل بـWorkOS، ينبغي أن تضبط متغيرات البيئة <code dir="ltr">WORKOS_CLIENT_ID</code> و<code dir="ltr">WORKOS_API_KEY</code> و<code dir="ltr">WORKOS_REDIRECT_URL</code> في ملف <code dir="ltr">.env</code> الخاص بتطبيقك. ويجب أن تطابق هذه المتغيرات القيم التي توفّرها لك لوحة تحكم WorkOS لتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">WORKOS_CLIENT_ID</span><span class="k2">=your-client-id</span></span>
+<span class="line"><span class="k0">WORKOS_API_KEY</span><span class="k2">=your-api-key</span></span>
+<span class="line"><span class="k0">WORKOS_REDIRECT_URL</span><span class="k2">=</span><span class="k4">"${APP_URL}/authenticate"</span></span></code></pre></div>
+<p>وإضافةً إلى ذلك، ينبغي أن تضبط رابط URL للصفحة الرئيسية لتطبيقك في لوحة تحكم WorkOS. وهذا هو الرابط الذي سيُعاد توجيه المستخدمين إليه بعد تسجيل خروجهم من تطبيقك.</p>
+
+<h4 id="configuring-authkit-authentication-methods">إعداد طرق المصادقة في AuthKit<a class="anchor" href="#configuring-authkit-authentication-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استخدام حزمة بداية تعمل بـWorkOS، نوصي بتعطيل المصادقة بـ«البريد الإلكتروني + كلمة المرور» في إعدادات WorkOS AuthKit لتطبيقك، بحيث لا تجري مصادقة المستخدمين إلا عبر مزوّدي المصادقة الاجتماعية ومفاتيح المرور و«Magic Auth» وSSO. وبهذا يتجنب تطبيقك تمامًا التعامل مع كلمات مرور المستخدمين.</p>
+
+<h4 id="configuring-authkit-session-timeouts">إعداد مهلات الجلسة في AuthKit<a class="anchor" href="#configuring-authkit-session-timeouts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وإضافةً إلى ذلك، نوصي بضبط مهلة عدم النشاط للجلسة في WorkOS AuthKit بحيث تطابق حد مهلة الجلسة المضبوط في تطبيق Laravel لديك، وهو عادةً ساعتان.</p>
+
+<h3 id="inertia-ssr"><bdi dir="ltr">Inertia SSR</bdi><a class="anchor" href="#inertia-ssr" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>حزم البداية React وSvelte وVue متوافقة مع إمكانات <a href="https://inertiajs.com/server-side-rendering">التصيير في جانب الخادم (server-side rendering)</a> في Inertia. ولبناء حزمة (bundle) متوافقة مع Inertia SSR لتطبيقك، شغّل الأمر <code dir="ltr">build:ssr</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> run</span><span class="k4"> build:ssr</span></span></code></pre></div>
+<p>وللتسهيل، يتوفر أيضًا الأمر <code dir="ltr">composer dev:ssr</code>. يشغّل هذا الأمر خادم التطوير في Laravel وخادم Inertia SSR بعد بناء حزمة متوافقة مع SSR لتطبيقك، ما يتيح لك اختبار تطبيقك محليًا باستخدام محرك التصيير في جانب الخادم في Inertia:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> dev:ssr</span></span></code></pre></div>
+
+<h3 id="community-maintained-starter-kits">حزم البداية التي يصونها المجتمع<a class="anchor" href="#community-maintained-starter-kits" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند إنشاء تطبيق Laravel جديد باستخدام مثبّت Laravel (Laravel installer)، يمكنك تمرير أي حزمة بداية يصونها المجتمع ومتاحة على Packagist إلى الراية <code dir="ltr">--using</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">laravel</span><span class="k4"> new</span><span class="k4"> my-app</span><span class="k1"> --using=example/starter-kit</span></span></code></pre></div>
+
+<h4 id="creating-starter-kits">إنشاء حزم البداية<a class="anchor" href="#creating-starter-kits" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لضمان توفّر حزمة البداية للآخرين، ستحتاج إلى نشرها على <a href="https://packagist.org" dir="ltr">Packagist</a>. وينبغي أن تعرّف حزمة البداية متغيرات البيئة التي تحتاج إليها في ملف <code dir="ltr">.env.example</code> الخاص بها، وأن تُدرج أي أوامر لازمة بعد التثبيت في المصفوفة <code dir="ltr">post-create-project-cmd</code> في ملف <code dir="ltr">composer.json</code> الخاص بحزمة البداية.</p>
+
+<h3 id="faqs">الأسئلة الشائعة<a class="anchor" href="#faqs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="faq-upgrade">كيف أرقّي حزمة البداية؟<a class="anchor" href="#faq-upgrade" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تمنحك كل حزمة بداية نقطة انطلاق متينة لتطبيقك القادم. وبفضل ملكيتك الكاملة للشيفرة، يمكنك التعديل والتخصيص وبناء تطبيقك تمامًا كما تتصوره. ومع ذلك، لا حاجة إلى تحديث حزمة البداية نفسها.</p>
+
+<h4 id="faq-enable-email-verification">كيف أفعّل التحقق من البريد الإلكتروني؟<a class="anchor" href="#faq-enable-email-verification" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن إضافة التحقق من البريد الإلكتروني بإلغاء التعليق عن استيراد <code dir="ltr">MustVerifyEmail</code> في النموذج <code dir="ltr">App/Models/User.php</code> والتأكد من أن النموذج ينفّذ (implement) الواجهة <code dir="ltr">MustVerifyEmail</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Auth\MustVerifyEmail</span><span class="k2">;</span></span>
+<span class="line"><span class="k5">// ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> User</span><span class="k0"> extends</span><span class="k3"> Authenticatable</span><span class="k0"> implements</span><span class="k3"> MustVerifyEmail</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بعد التسجيل، سيتلقى المستخدمون رسالة بريد للتحقق. ولتقييد الوصول إلى مسارات معينة إلى أن يُتحقَّق من عنوان البريد الإلكتروني للمستخدم، أضِف البرمجية الوسيطة (middleware) <code dir="ltr">verified</code> إلى المسارات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">middleware</span><span class="k2">([</span><span class="k4">'auth'</span><span class="k2">, </span><span class="k4">'verified'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'dashboard'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> Inertia</span><span class="k0">::</span><span class="k3">render</span><span class="k2">(</span><span class="k4">'dashboard'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    })</span><span class="k0">-></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'dashboard'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>لا يُشترط التحقق من البريد الإلكتروني عند استخدام نسخة <a href="#workos" dir="ltr">WorkOS</a> من حزم البداية.</p>
+</div>
+
+<h4 id="faq-modify-email-template">كيف أعدّل قالب البريد الإلكتروني الافتراضي؟<a class="anchor" href="#faq-modify-email-template" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد ترغب في تخصيص قالب البريد الإلكتروني الافتراضي ليتوافق أكثر مع هوية تطبيقك. ولتعديل هذا القالب، انشر عروض البريد الإلكتروني في تطبيقك بالأمر التالي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --tag=laravel-mail</span></span></code></pre></div>
+<p>سيولّد هذا عدة ملفات في <code dir="ltr">resources/views/vendor/mail</code>. ويمكنك تعديل أي منها، إضافةً إلى الملف <code dir="ltr">resources/views/vendor/mail/themes/default.css</code>، لتغيير شكل قالب البريد الإلكتروني الافتراضي ومظهره.</p>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/frontend/"><small>السابق</small>الواجهة الأمامية</a><a class="next" href="/php-docs-ar/docs/deployment/"><small>التالي</small>النشر</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#creating-an-application">إنشاء تطبيق باستخدام حزمة بداية</a></li>
+<li><a href="#available-starter-kits">حزم البداية المتاحة</a>
+<ul>
+<li><bdi dir="ltr"><a href="#react" dir="ltr">React</a></bdi></li>
+<li><bdi dir="ltr"><a href="#svelte" dir="ltr">Svelte</a></bdi></li>
+<li><bdi dir="ltr"><a href="#vue" dir="ltr">Vue</a></bdi></li>
+<li><bdi dir="ltr"><a href="#livewire" dir="ltr">Livewire</a></bdi></li>
+<li><bdi dir="ltr"><a href="#agent-kit" dir="ltr">Agent Kit</a></bdi></li>
+</ul>
+</li>
+<li><a href="#starter-kit-customization">تخصيص حزمة البداية</a>
+<ul>
+<li><bdi dir="ltr"><a href="#react-customization" dir="ltr">React</a></bdi></li>
+<li><bdi dir="ltr"><a href="#svelte-customization" dir="ltr">Svelte</a></bdi></li>
+<li><bdi dir="ltr"><a href="#vue-customization" dir="ltr">Vue</a></bdi></li>
+<li><bdi dir="ltr"><a href="#livewire-customization" dir="ltr">Livewire</a></bdi></li>
+</ul>
+</li>
+<li><a href="#authentication">المصادقة</a>
+<ul>
+<li><a href="#enabling-and-disabling-features">تفعيل الميزات وتعطيلها</a></li>
+<li><a href="#customizing-actions">تخصيص إنشاء المستخدم وإعادة تعيين كلمة المرور</a></li>
+<li><a href="#two-factor-authentication">المصادقة الثنائية</a></li>
+<li><a href="#passkeys">مفاتيح المرور</a></li>
+<li><a href="#rate-limiting">تحديد المعدل</a></li>
+</ul>
+</li>
+<li><a href="#teams">الفرق</a></li>
+<li><a href="#workos">مصادقة WorkOS AuthKit</a>
+<ul>
+<li><a href="#configuring-your-workos-starter-kit">إعداد حزمة البداية الخاصة بـWorkOS</a></li>
+</ul>
+</li>
+<li><bdi dir="ltr"><a href="#inertia-ssr" dir="ltr">Inertia SSR</a></bdi></li>
+<li><a href="#community-maintained-starter-kits">حزم البداية التي يصونها المجتمع</a></li>
+<li><a href="#faqs">الأسئلة الشائعة</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

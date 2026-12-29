@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التخزين المؤقت | توثيق Laravel بالعربية</title>
+<meta name="description" content="قد تستهلك بعض مهام جلب البيانات أو معالجتها في تطبيقك موارد المعالج بكثافة أو تستغرق عدة ثوانٍ حتى تكتمل. وفي هذه الحالة، من الشائع تخزين البيانات المجلوبة مؤقتًا لفترة،…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/cache/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/cache/">
+<meta property="og:title" content="التخزين المؤقت | توثيق Laravel بالعربية">
+<meta property="og:description" content="قد تستهلك بعض مهام جلب البيانات أو معالجتها في تطبيقك موارد المعالج بكثافة أو تستغرق عدة ثوانٍ حتى تكتمل. وفي هذه الحالة، من الشائع تخزين البيانات المجلوبة مؤقتًا لفترة،…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/cache" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/" aria-current="page">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>التعمّق</p>
+<article data-pagefind-body data-pagefind-meta="section:التعمّق">
+<h1>التخزين المؤقت</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#configuration">الإعدادات</a>
+<ul>
+<li><a href="#driver-prerequisites">المتطلبات المسبقة للمشغّلات</a></li>
+</ul>
+</li>
+<li><a href="#cache-usage">استخدام التخزين المؤقت</a>
+<ul>
+<li><a href="#obtaining-a-cache-instance">الحصول على نسخة من المخزن المؤقت</a></li>
+<li><a href="#retrieving-items-from-the-cache">جلب العناصر من ذاكرة التخزين المؤقت</a></li>
+<li><a href="#storing-items-in-the-cache">تخزين العناصر في ذاكرة التخزين المؤقت</a></li>
+<li><a href="#extending-item-lifetime">تمديد عمر العنصر</a></li>
+<li><a href="#removing-items-from-the-cache">إزالة العناصر من ذاكرة التخزين المؤقت</a></li>
+<li><a href="#cache-memoization">حفظ نتائج التخزين المؤقت في الذاكرة (Memoization)</a></li>
+<li><a href="#the-cache-helper">الدالة المساعدة cache</a></li>
+</ul>
+</li>
+<li><a href="#cache-tags">وسوم التخزين المؤقت</a>
+<ul>
+<li><a href="#storing-tagged-cache-items">تخزين العناصر المؤقتة الموسومة</a></li>
+<li><a href="#accessing-tagged-cache-items">الوصول إلى العناصر المؤقتة الموسومة</a></li>
+<li><a href="#removing-tagged-cache-items">إزالة العناصر المؤقتة الموسومة</a></li>
+</ul>
+</li>
+<li><a href="#atomic-locks">الأقفال الذرّية</a>
+<ul>
+<li><a href="#managing-locks">إدارة الأقفال</a></li>
+<li><a href="#managing-locks-across-processes">إدارة الأقفال عبر العمليات</a></li>
+<li><a href="#refreshing-locks">تجديد الأقفال</a></li>
+<li><a href="#concurrency-limiting">تحديد التزامن</a></li>
+</ul>
+</li>
+<li><a href="#cache-failover">التبديل عند الفشل في التخزين المؤقت</a></li>
+<li><a href="#adding-custom-cache-drivers">إضافة مشغّلات تخزين مؤقت مخصصة</a>
+<ul>
+<li><a href="#writing-the-driver">كتابة المشغّل</a></li>
+<li><a href="#registering-the-driver">تسجيل المشغّل</a></li>
+</ul>
+</li>
+<li><a href="#events">الأحداث</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد تستهلك بعض مهام جلب البيانات أو معالجتها في تطبيقك موارد المعالج بكثافة أو تستغرق عدة ثوانٍ حتى تكتمل. وفي هذه الحالة، من الشائع تخزين البيانات المجلوبة مؤقتًا لفترة، لتُجلب بسرعة في الطلبات اللاحقة على البيانات نفسها. وعادةً ما تُخزَّن البيانات المؤقتة في مخزن بيانات سريع جدًا مثل <a href="https://memcached.org" dir="ltr">Memcached</a> أو <a href="https://redis.io" dir="ltr">Redis</a>.</p>
+<p>ولحسن الحظ، يوفّر Laravel واجهة برمجية موحّدة ومعبّرة لمختلف أنظمة التخزين المؤقت الخلفية، مما يتيح لك الاستفادة من سرعة جلب البيانات الفائقة فيها وتسريع تطبيق الويب الخاص بك.</p>
+
+<h2 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يقع ملف إعدادات التخزين المؤقت لتطبيقك في <code dir="ltr">config/cache.php</code>. وفي هذا الملف يمكنك تحديد المخزن (cache store) الذي تريد استخدامه افتراضيًا في أنحاء تطبيقك. ويدعم Laravel أنظمة التخزين المؤقت الخلفية الشائعة دون إعداد مسبق، مثل <a href="https://memcached.org" dir="ltr">Memcached</a> و<a href="https://redis.io" dir="ltr">Redis</a> و<a href="https://aws.amazon.com/dynamodb" dir="ltr">DynamoDB</a> وقواعد البيانات العلائقية وأقراص نظام الملفات. إضافةً إلى ذلك، يتوفر مشغّل (driver) تخزين مؤقت قائم على الملفات، بينما يوفّر المشغّلان <code dir="ltr">array</code> و<code dir="ltr">null</code> أنظمة تخزين مؤقت خلفية مناسبة لاختباراتك الآلية.</p>
+<p>ويحتوي ملف إعدادات التخزين المؤقت أيضًا على خيارات أخرى متنوعة يمكنك مراجعتها. وافتراضيًا، يُعدّ Laravel لاستخدام مشغّل التخزين المؤقت <code dir="ltr">database</code>، الذي يخزّن الكائنات المؤقتة المتسلسلة (serialized) في قاعدة بيانات تطبيقك.</p>
+
+<h3 id="driver-prerequisites">المتطلبات المسبقة للمشغّلات<a class="anchor" href="#driver-prerequisites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="prerequisites-database">قاعدة البيانات<a class="anchor" href="#prerequisites-database" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استخدام مشغّل التخزين المؤقت <code dir="ltr">database</code>، ستحتاج إلى جدول في قاعدة البيانات يحتوي على بيانات التخزين المؤقت. وعادةً ما يكون ذلك ضمن <a href="/php-docs-ar/docs/migrations/">تهجير قاعدة البيانات (migration)</a> الافتراضي في Laravel وهو <code dir="ltr">0001_01_01_000001_create_cache_table.php</code>؛ ومع ذلك، إذا لم يتضمن تطبيقك هذا التهجير، فيمكنك استخدام أمر Artisan <code dir="ltr">make:cache-table</code> لإنشائه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:cache-table</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span></span></code></pre></div>
+
+<h4 id="memcached"><bdi dir="ltr">Memcached</bdi><a class="anchor" href="#memcached" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتطلب استخدام مشغّل Memcached تثبيت <a href="https://pecl.php.net/package/memcached">حزمة Memcached PECL</a>. ويمكنك سرد جميع خوادم Memcached الخاصة بك في ملف الإعدادات <code dir="ltr">config/cache.php</code>. ويحتوي هذا الملف بالفعل على إدخال <code dir="ltr">memcached.servers</code> لتبدأ به:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'memcached'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k4">    'servers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k2">        [</span></span>
+<span class="line"><span class="k4">            'host'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MEMCACHED_HOST'</span><span class="k2">, </span><span class="k4">'127.0.0.1'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">            'port'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MEMCACHED_PORT'</span><span class="k2">, </span><span class="k1">11211</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">            'weight'</span><span class="k0"> =></span><span class="k1"> 100</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>وإذا لزم الأمر، يمكنك ضبط الخيار <code dir="ltr">host</code> على مسار مقبس UNIX. وفي هذه الحالة، ينبغي ضبط الخيار <code dir="ltr">port</code> على <code dir="ltr">0</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'memcached'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k4">    'servers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k2">        [</span></span>
+<span class="line"><span class="k4">            'host'</span><span class="k0"> =></span><span class="k4"> '/var/run/memcached/memcached.sock'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">            'port'</span><span class="k0"> =></span><span class="k1"> 0</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">            'weight'</span><span class="k0"> =></span><span class="k1"> 100</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h4 id="redis"><bdi dir="ltr">Redis</bdi><a class="anchor" href="#redis" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قبل استخدام التخزين المؤقت عبر Redis مع Laravel، ستحتاج إما إلى تثبيت امتداد PHP PhpRedis عبر PECL أو تثبيت الحزمة <code dir="ltr">predis/predis</code> عبر Composer. ويتضمن <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a> هذا الامتداد بالفعل. إضافةً إلى ذلك، تأتي منصات تطبيقات Laravel الرسمية مثل <a href="https://cloud.laravel.com" dir="ltr">Laravel Cloud</a> و<a href="https://forge.laravel.com" dir="ltr">Laravel Forge</a> وامتداد PhpRedis مثبّت فيها افتراضيًا.</p>
+<p>لمزيد من المعلومات حول إعداد Redis، راجع <a href="/php-docs-ar/docs/redis/#configuration">صفحته في توثيق Laravel</a>.</p>
+
+<h4 id="storage">التخزين<a class="anchor" href="#storage" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتيح لك مشغّل التخزين المؤقت <code dir="ltr">storage</code> تخزين القيم المؤقتة على أي من <a href="/php-docs-ar/docs/filesystem/">أقراص نظام الملفات</a> المُعدّة في تطبيقك. وقد يكون ذلك مفيدًا عندما تريد استخدام قرص (disk) موجود، مثل قرص S3، مخزنًا مؤقتًا بنظام مفتاح / قيمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'storage'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'storage'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'disk'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'CACHE_STORAGE_DISK'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'path'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'CACHE_STORAGE_PATH'</span><span class="k2">, </span><span class="k4">'framework/cache/data'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h4 id="dynamodb"><bdi dir="ltr">DynamoDB</bdi><a class="anchor" href="#dynamodb" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قبل استخدام مشغّل التخزين المؤقت <a href="https://aws.amazon.com/dynamodb" dir="ltr">DynamoDB</a>، يجب أن تنشئ جدول DynamoDB لتخزين جميع البيانات المؤقتة. وعادةً ما ينبغي تسمية هذا الجدول <code dir="ltr">cache</code>. ومع ذلك، ينبغي أن تسمّي الجدول بحسب قيمة الإعداد <code dir="ltr">stores.dynamodb.table</code> في ملف إعدادات <code dir="ltr">cache</code>. ويمكن أيضًا ضبط اسم الجدول عبر متغير البيئة <code dir="ltr">DYNAMODB_CACHE_TABLE</code>.</p>
+<p>وينبغي أن يحتوي هذا الجدول كذلك على مفتاح تقسيم (partition key) من نوع سلسلة نصية، يطابق اسمه قيمة عنصر الإعدادات <code dir="ltr">stores.dynamodb.attributes.key</code> في ملف إعدادات <code dir="ltr">cache</code> الخاص بتطبيقك. وافتراضيًا، ينبغي تسمية مفتاح التقسيم <code dir="ltr">key</code>.</p>
+<p>وعادةً لا يزيل DynamoDB العناصر المنتهية الصلاحية من الجدول بشكل استباقي. لذلك ينبغي <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html">تفعيل مدة البقاء (Time to Live, TTL)</a> على الجدول. وعند ضبط إعدادات TTL للجدول، ينبغي أن تحدّد اسم سمة TTL بالقيمة <code dir="ltr">expires_at</code>.</p>
+<p>بعد ذلك، ثبّت AWS SDK ليتمكن تطبيق Laravel من التواصل مع DynamoDB:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> aws/aws-sdk-php</span></span></code></pre></div>
+<p>إضافةً إلى ذلك، ينبغي أن تتأكد من توفير قيم لخيارات إعداد مخزن DynamoDB المؤقت. وعادةً ما ينبغي تعريف هذه الخيارات، مثل <code dir="ltr">AWS_ACCESS_KEY_ID</code> و<code dir="ltr">AWS_SECRET_ACCESS_KEY</code>، في ملف الإعدادات <code dir="ltr">.env</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'dynamodb'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'dynamodb'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'key'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_ACCESS_KEY_ID'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'secret'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_SECRET_ACCESS_KEY'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'region'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_DEFAULT_REGION'</span><span class="k2">, </span><span class="k4">'us-east-1'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'table'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'DYNAMODB_CACHE_TABLE'</span><span class="k2">, </span><span class="k4">'cache'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'endpoint'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'DYNAMODB_ENDPOINT'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h4 id="mongodb"><bdi dir="ltr">MongoDB</bdi><a class="anchor" href="#mongodb" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تستخدم MongoDB، فإن مشغّل التخزين المؤقت <code dir="ltr">mongodb</code> توفّره الحزمة الرسمية <code dir="ltr">mongodb/laravel-mongodb</code> ويمكن إعداده باستخدام اتصال قاعدة بيانات <code dir="ltr">mongodb</code>. ويدعم MongoDB فهارس TTL التي يمكن استخدامها لمسح عناصر التخزين المؤقت المنتهية الصلاحية تلقائيًا.</p>
+<p>لمزيد من المعلومات حول إعداد MongoDB، راجع <a href="https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/">توثيق التخزين المؤقت والأقفال</a> في MongoDB.</p>
+
+<h2 id="cache-usage">استخدام التخزين المؤقت<a class="anchor" href="#cache-usage" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="obtaining-a-cache-instance">الحصول على نسخة من المخزن المؤقت<a class="anchor" href="#obtaining-a-cache-instance" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>للحصول على نسخة من مخزن مؤقت، يمكنك استخدام الواجهة الساكنة <code dir="ltr">Cache</code>، وهي التي سنستخدمها في أنحاء هذا التوثيق. وتوفّر الواجهة الساكنة <code dir="ltr">Cache</code> وصولًا مريحًا وموجزًا إلى التنفيذات الأساسية لعقود (contracts) التخزين المؤقت في Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> UserController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Show a list of all users of the application.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> index</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">        ];</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="accessing-multiple-cache-stores">الوصول إلى عدة مخازن مؤقتة<a class="anchor" href="#accessing-multiple-cache-stores" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>باستخدام الواجهة الساكنة <code dir="ltr">Cache</code>، يمكنك الوصول إلى مخازن مؤقتة مختلفة عبر التابع <code dir="ltr">store</code>. وينبغي أن يطابق المفتاح الممرَّر إلى التابع <code dir="ltr">store</code> أحد المخازن المدرجة في مصفوفة الإعدادات <code dir="ltr">stores</code> في ملف إعدادات <code dir="ltr">cache</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">store</span><span class="k2">(</span><span class="k4">'file'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">store</span><span class="k2">(</span><span class="k4">'redis'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span><span class="k4">'bar'</span><span class="k2">, </span><span class="k4">'baz'</span><span class="k2">, </span><span class="k1">600</span><span class="k2">); </span><span class="k5">// 10 Minutes</span></span></code></pre></div>
+
+<h3 id="retrieving-items-from-the-cache">جلب العناصر من ذاكرة التخزين المؤقت<a class="anchor" href="#retrieving-items-from-the-cache" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يُستخدم التابع <code dir="ltr">get</code> في الواجهة الساكنة <code dir="ltr">Cache</code> لجلب العناصر من ذاكرة التخزين المؤقت. وإذا لم يكن العنصر موجودًا فيها، فسيُرجع <code dir="ltr">null</code>. ويمكنك إن شئت تمرير وسيط ثانٍ إلى التابع <code dir="ltr">get</code> تحدّد فيه القيمة الافتراضية التي تريد إرجاعها إذا لم يوجد العنصر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'default'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك حتى تمرير دالة مغلقة (closure) قيمةً افتراضية. وستُرجع نتيجة الدالة المغلقة إذا لم يوجد العنصر المحدد في ذاكرة التخزين المؤقت. ويتيح لك تمرير دالة مغلقة تأجيل جلب القيم الافتراضية من قاعدة بيانات أو خدمة خارجية أخرى:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="determining-item-existence">معرفة وجود العنصر<a class="anchor" href="#determining-item-existence" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابع <code dir="ltr">has</code> لمعرفة ما إذا كان العنصر موجودًا في ذاكرة التخزين المؤقت. ويُرجع هذا التابع <code dir="ltr">false</code> أيضًا إذا كان العنصر موجودًا لكن قيمته <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Cache</span><span class="k0">::</span><span class="k3">has</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="incrementing-decrementing-values">زيادة القيم / إنقاصها<a class="anchor" href="#incrementing-decrementing-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابعين <code dir="ltr">increment</code> و<code dir="ltr">decrement</code> لتعديل قيم العناصر من نوع الأعداد الصحيحة في ذاكرة التخزين المؤقت. ويقبل كلا التابعين وسيطًا ثانيًا اختياريًا يحدّد المقدار الذي تُزاد به قيمة العنصر أو تُنقص:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Initialize the value if it does not exist...</span></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">add</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k1">0</span><span class="k2">, </span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">hours</span><span class="k2">: </span><span class="k1">4</span><span class="k2">));</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Increment or decrement the value...</span></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">increment</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">increment</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, $amount);</span></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">decrement</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">decrement</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, $amount);</span></span></code></pre></div>
+
+<h4 id="retrieve-store">الجلب والتخزين<a class="anchor" href="#retrieve-store" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد ترغب أحيانًا في جلب عنصر من ذاكرة التخزين المؤقت، مع تخزين قيمة افتراضية إذا لم يوجد العنصر المطلوب. فمثلًا، قد ترغب في جلب جميع المستخدمين من ذاكرة التخزين المؤقت، أو جلبهم من قاعدة البيانات وإضافتهم إليها إن لم يكونوا موجودين. ويمكنك فعل ذلك باستخدام التابع <code dir="ltr">Cache::remember</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">remember</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, $seconds, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>إذا لم يوجد العنصر في ذاكرة التخزين المؤقت، فستُنفَّذ الدالة المغلقة الممرَّرة إلى التابع <code dir="ltr">remember</code> وستوضع نتيجتها في ذاكرة التخزين المؤقت.</p>
+<p>وإذا احتجت إلى معرفة ما إذا كان العنصر قد جُلب من ذاكرة التخزين المؤقت لا من تنفيذ الدالة المغلقة المعطاة، فيمكنك استخدام التابع <code dir="ltr">rememberWithWarmth</code>. يُرجع هذا التابع مصفوفة تحتوي على القيمة المؤقتة وقيمة منطقية تدل على ما إذا كان العنصر «دافئًا» (warm)، أي أنه جُلب من ذاكرة التخزين المؤقت ولم ينتج عن تنفيذ الدالة المغلقة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">[$value, $warm] </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">rememberWithWarmth</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, $seconds, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ويمكنك استخدام التابع <code dir="ltr">rememberForever</code> لجلب عنصر من ذاكرة التخزين المؤقت أو تخزينه إلى الأبد إذا لم يوجد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">rememberForever</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="swr">قدّم القديم أثناء إعادة التحقق (Stale While Revalidate)<a class="anchor" href="#swr" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استخدام التابع <code dir="ltr">Cache::remember</code>، قد يواجه بعض المستخدمين بطئًا في زمن الاستجابة إذا انتهت صلاحية القيمة المؤقتة. وفي أنواع معيّنة من البيانات، قد يكون من المفيد السماح بتقديم بيانات قديمة جزئيًا أثناء إعادة حساب القيمة المؤقتة في الخلفية، لمنع بعض المستخدمين من مواجهة بطء الاستجابة أثناء حساب القيم المؤقتة. ويُشار إلى هذا غالبًا بنمط «stale-while-revalidate»، ويوفّر التابع <code dir="ltr">Cache::flexible</code> تنفيذًا لهذا النمط.</p>
+<p>يقبل التابع <code dir="ltr">flexible</code> مصفوفة تحدّد المدة التي تُعدّ فيها القيمة المؤقتة «طازجة» (fresh) ومتى تصبح «قديمة» (stale). وتمثّل القيمة الأولى في المصفوفة عدد الثواني التي تُعدّ فيها القيمة المؤقتة طازجة، بينما تحدّد القيمة الثانية المدة التي يمكن خلالها تقديمها بوصفها بيانات قديمة قبل أن تلزم إعادة الحساب.</p>
+<p>فإذا ورد طلب خلال المدة الطازجة (قبل القيمة الأولى)، تُرجَع القيمة المؤقتة فورًا دون إعادة حساب. وإذا ورد طلب خلال المدة القديمة (بين القيمتين)، تُقدَّم القيمة القديمة إلى المستخدم، وتُسجَّل <a href="/php-docs-ar/docs/helpers/#deferred-functions">دالة مؤجلة (deferred function)</a> لتحديث القيمة المؤقتة بعد إرسال الاستجابة إلى المستخدم. وإذا ورد طلب بعد القيمة الثانية، تُعدّ القيمة المؤقتة منتهية الصلاحية، ويُعاد حسابها فورًا، مما قد يؤدي إلى استجابة أبطأ للمستخدم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">flexible</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, [</span><span class="k1">5</span><span class="k2">, </span><span class="k1">10</span><span class="k2">], </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="retrieve-delete">الجلب والحذف<a class="anchor" href="#retrieve-delete" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا احتجت إلى جلب عنصر من ذاكرة التخزين المؤقت ثم حذفه، فيمكنك استخدام التابع <code dir="ltr">pull</code>. وكما في التابع <code dir="ltr">get</code>، سيُرجع <code dir="ltr">null</code> إذا لم يوجد العنصر في ذاكرة التخزين المؤقت:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">pull</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">pull</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'default'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="storing-items-in-the-cache">تخزين العناصر في ذاكرة التخزين المؤقت<a class="anchor" href="#storing-items-in-the-cache" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك استخدام التابع <code dir="ltr">put</code> في الواجهة الساكنة <code dir="ltr">Cache</code> لتخزين العناصر في ذاكرة التخزين المؤقت:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">, $seconds </span><span class="k0">=</span><span class="k1"> 10</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا لم تُمرَّر مدة التخزين إلى التابع <code dir="ltr">put</code>، فسيُخزَّن العنصر إلى أجل غير مسمى:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">);</span></span></code></pre></div>
+<p>وبدلًا من تمرير عدد الثواني عددًا صحيحًا، يمكنك أيضًا تمرير نسخة <code dir="ltr">DateTime</code> تمثّل وقت انتهاء صلاحية العنصر المؤقت المطلوب:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">, </span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">minutes</span><span class="k2">: </span><span class="k1">10</span><span class="k2">));</span></span></code></pre></div>
+
+<h4 id="store-if-not-present">التخزين إذا لم يكن موجودًا<a class="anchor" href="#store-if-not-present" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لا يضيف التابع <code dir="ltr">add</code> العنصر إلى ذاكرة التخزين المؤقت إلا إذا لم يكن موجودًا فيها أصلًا. ويُرجع التابع <code dir="ltr">true</code> إذا أُضيف العنصر فعلًا إلى ذاكرة التخزين المؤقت، وإلا فيُرجع <code dir="ltr">false</code>. والتابع <code dir="ltr">add</code> عملية ذرّية (atomic):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">add</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">, $seconds);</span></span></code></pre></div>
+
+<h3 id="extending-item-lifetime">تمديد عمر العنصر<a class="anchor" href="#extending-item-lifetime" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتيح لك التابع <code dir="ltr">touch</code> تمديد عمر عنصر موجود في ذاكرة التخزين المؤقت، أي مدة بقائه (TTL). ويُرجع التابع <code dir="ltr">touch</code> القيمة <code dir="ltr">true</code> إذا كان العنصر موجودًا ومُدّد وقت انتهاء صلاحيته بنجاح. وإذا لم يكن العنصر موجودًا في ذاكرة التخزين المؤقت، فسيُرجع التابع <code dir="ltr">false</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">touch</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k1">3600</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك تمرير نسخة من <code dir="ltr">DateTimeInterface</code> أو <code dir="ltr">DateInterval</code> أو <code dir="ltr">Carbon</code> لتحديد وقت انتهاء صلاحية دقيق:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">touch</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">addHours</span><span class="k2">(</span><span class="k1">2</span><span class="k2">));</span></span></code></pre></div>
+
+<h4 id="storing-items-forever">تخزين العناصر إلى الأبد<a class="anchor" href="#storing-items-forever" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابع <code dir="ltr">forever</code> لتخزين عنصر في ذاكرة التخزين المؤقت بشكل دائم. وبما أن هذه العناصر لا تنتهي صلاحيتها، فيجب إزالتها من ذاكرة التخزين المؤقت يدويًا باستخدام التابع <code dir="ltr">forget</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">forever</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">);</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>إذا كنت تستخدم مشغّل Memcached، فقد تُزال العناصر المخزَّنة «إلى الأبد» عندما تبلغ ذاكرة التخزين المؤقت حدّها الأقصى للحجم.</p>
+</div>
+
+<h3 id="removing-items-from-the-cache">إزالة العناصر من ذاكرة التخزين المؤقت<a class="anchor" href="#removing-items-from-the-cache" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك إزالة العناصر من ذاكرة التخزين المؤقت باستخدام التابع <code dir="ltr">forget</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">forget</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إزالة العناصر بتمرير صفر أو عدد سالب لثواني انتهاء الصلاحية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">, </span><span class="k1">0</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">, </span><span class="k0">-</span><span class="k1">5</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك مسح ذاكرة التخزين المؤقت بالكامل باستخدام التابع <code dir="ltr">flush</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">flush</span><span class="k2">();</span></span></code></pre></div>
+<p>ويمكنك مسح جميع الأقفال الذرّية (atomic locks) في ذاكرة التخزين المؤقت باستخدام التابع <code dir="ltr">flushLocks</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">flushLocks</span><span class="k2">();</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لا يراعي مسح ذاكرة التخزين المؤقت «البادئة» (prefix) المُعدّة لديك، وسيزيل جميع الإدخالات منها. فكّر في ذلك بعناية عند مسح ذاكرة تخزين مؤقت تستخدمها تطبيقات أخرى أيضًا.</p>
+</div>
+
+<h3 id="cache-memoization">حفظ نتائج التخزين المؤقت في الذاكرة (Memoization)<a class="anchor" href="#cache-memoization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتيح لك مشغّل التخزين المؤقت <code dir="ltr">memo</code> في Laravel تخزين القيم المؤقتة المجلوبة في الذاكرة مؤقتًا أثناء طلب واحد أو تنفيذ مهمة واحدة. ويمنع ذلك تكرار الوصول إلى ذاكرة التخزين المؤقت داخل التنفيذ نفسه، مما يحسّن الأداء بشكل ملحوظ.</p>
+<p>لاستخدام ذاكرة التخزين المؤقت المحفوظة (memoized)، استدعِ التابع <code dir="ltr">memo</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">memo</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويقبل التابع <code dir="ltr">memo</code> اختياريًا اسم مخزن مؤقت، يحدّد المخزن الأساسي الذي سيغلّفه مشغّل الحفظ في الذاكرة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Using the default cache store...</span></span>
+<span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">memo</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Using the Redis cache store...</span></span>
+<span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">memo</span><span class="k2">(</span><span class="k4">'redis'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span></code></pre></div>
+<p>يجلب أول استدعاء لـ<code dir="ltr">get</code> لمفتاح معيّن القيمة من مخزنك المؤقت، لكن الاستدعاءات اللاحقة داخل الطلب أو المهمة نفسها ستجلب القيمة من الذاكرة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Hits the cache...</span></span>
+<span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">memo</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Does not hit the cache, returns memoized value...</span></span>
+<span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">memo</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span></code></pre></div>
+<p>وعند استدعاء التوابع التي تعدّل القيم المؤقتة (مثل <code dir="ltr">put</code> و<code dir="ltr">increment</code> و<code dir="ltr">remember</code> وغيرها)، تنسى ذاكرة التخزين المؤقت المحفوظة القيمة المحفوظة تلقائيًا وتفوّض استدعاء التابع المعدِّل إلى المخزن المؤقت الأساسي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">memo</span><span class="k2">()</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'Taylor'</span><span class="k2">); </span><span class="k5">// Writes to underlying cache...</span></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">memo</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);           </span><span class="k5">// Hits underlying cache...</span></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">memo</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);           </span><span class="k5">// Memoized, does not hit cache...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">memo</span><span class="k2">()</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'Tim'</span><span class="k2">);    </span><span class="k5">// Forgets memoized value, writes new value...</span></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">memo</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);           </span><span class="k5">// Hits underlying cache again...</span></span></code></pre></div>
+
+<h3 id="the-cache-helper">الدالة المساعدة cache<a class="anchor" href="#the-cache-helper" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إضافةً إلى استخدام الواجهة الساكنة <code dir="ltr">Cache</code>، يمكنك أيضًا استخدام الدالة العامة <code dir="ltr">cache</code> لجلب البيانات وتخزينها عبر ذاكرة التخزين المؤقت. وعند استدعاء الدالة <code dir="ltr">cache</code> بوسيط واحد من نوع سلسلة نصية، فإنها تُرجع قيمة المفتاح المعطى:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k3"> cache</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا مرّرت إلى الدالة مصفوفة من أزواج مفتاح / قيمة ومدة صلاحية، فستخزّن القيم في ذاكرة التخزين المؤقت طوال المدة المحددة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">cache</span><span class="k2">([</span><span class="k4">'key'</span><span class="k0"> =></span><span class="k4"> 'value'</span><span class="k2">], $seconds);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">cache</span><span class="k2">([</span><span class="k4">'key'</span><span class="k0"> =></span><span class="k4"> 'value'</span><span class="k2">], </span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">minutes</span><span class="k2">: </span><span class="k1">10</span><span class="k2">));</span></span></code></pre></div>
+<p>وعند استدعاء الدالة <code dir="ltr">cache</code> دون أي وسيط، تُرجع نسخة من تنفيذ <code dir="ltr">Illuminate\Contracts\Cache\Factory</code>، مما يتيح لك استدعاء توابع التخزين المؤقت الأخرى:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">cache</span><span class="k2">()</span><span class="k0">-></span><span class="k3">remember</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, $seconds, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>عند اختبار استدعاءات الدالة العامة <code dir="ltr">cache</code>، يمكنك استخدام التابع <code dir="ltr">Cache::shouldReceive</code> تمامًا كما لو كنت <a href="/php-docs-ar/docs/mocking/#mocking-facades">تختبر الواجهة الساكنة</a>.</p>
+</div>
+
+<h2 id="cache-tags">وسوم التخزين المؤقت<a class="anchor" href="#cache-tags" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لا تُدعم وسوم التخزين المؤقت عند استخدام مشغّلات التخزين المؤقت <code dir="ltr">file</code> أو <code dir="ltr">dynamodb</code> أو <code dir="ltr">database</code> أو <code dir="ltr">storage</code>.</p>
+</div>
+
+<h3 id="storing-tagged-cache-items">تخزين العناصر المؤقتة الموسومة<a class="anchor" href="#storing-tagged-cache-items" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تتيح لك وسوم التخزين المؤقت (cache tags) وسم العناصر ذات الصلة في ذاكرة التخزين المؤقت ثم مسح جميع القيم المؤقتة التي أُسند إليها وسم معيّن. ويمكنك الوصول إلى ذاكرة تخزين مؤقت موسومة بتمرير مصفوفة مرتبة من أسماء الوسوم. فمثلًا، لنصل إلى ذاكرة تخزين مؤقت موسومة ونستخدم <code dir="ltr">put</code> لوضع قيمة فيها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">tags</span><span class="k2">([</span><span class="k4">'people'</span><span class="k2">, </span><span class="k4">'artists'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span><span class="k4">'John'</span><span class="k2">, $john, $seconds);</span></span>
+<span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">tags</span><span class="k2">([</span><span class="k4">'people'</span><span class="k2">, </span><span class="k4">'authors'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span><span class="k4">'Anne'</span><span class="k2">, $anne, $seconds);</span></span></code></pre></div>
+
+<h3 id="accessing-tagged-cache-items">الوصول إلى العناصر المؤقتة الموسومة<a class="anchor" href="#accessing-tagged-cache-items" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لا يمكن الوصول إلى العناصر المخزَّنة عبر الوسوم دون توفير الوسوم نفسها التي استُخدمت في تخزين القيمة. ولجلب عنصر مؤقت موسوم، مرّر قائمة الوسوم المرتبة نفسها إلى التابع <code dir="ltr">tags</code>، ثم استدعِ التابع <code dir="ltr">get</code> مع المفتاح الذي تريد جلبه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$john </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">tags</span><span class="k2">([</span><span class="k4">'people'</span><span class="k2">, </span><span class="k4">'artists'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'John'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$anne </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">tags</span><span class="k2">([</span><span class="k4">'people'</span><span class="k2">, </span><span class="k4">'authors'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'Anne'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="removing-tagged-cache-items">إزالة العناصر المؤقتة الموسومة<a class="anchor" href="#removing-tagged-cache-items" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك مسح جميع العناصر التي أُسند إليها وسم أو قائمة وسوم. فمثلًا، ستزيل الشيفرة التالية جميع العناصر المؤقتة الموسومة بـ<code dir="ltr">people</code> أو <code dir="ltr">authors</code> أو بكليهما. وبذلك سيُزال كل من <code dir="ltr">Anne</code> و<code dir="ltr">John</code> من ذاكرة التخزين المؤقت:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">tags</span><span class="k2">([</span><span class="k4">'people'</span><span class="k2">, </span><span class="k4">'authors'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">flush</span><span class="k2">();</span></span></code></pre></div>
+<p>في المقابل، ستزيل الشيفرة التالية القيم المؤقتة الموسومة بـ<code dir="ltr">authors</code> فقط، لذا سيُزال <code dir="ltr">Anne</code> ولن يُزال <code dir="ltr">John</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">tags</span><span class="k2">(</span><span class="k4">'authors'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">flush</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="atomic-locks">الأقفال الذرّية<a class="anchor" href="#atomic-locks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لاستخدام هذه الميزة، يجب أن يستخدم تطبيقك أحد مشغّلات التخزين المؤقت <code dir="ltr">memcached</code> أو <code dir="ltr">redis</code> أو <code dir="ltr">dynamodb</code> أو <code dir="ltr">database</code> أو <code dir="ltr">file</code> أو <code dir="ltr">array</code> مشغّلًا افتراضيًا للتخزين المؤقت. إضافةً إلى ذلك، يجب أن تتواصل جميع الخوادم مع خادم التخزين المؤقت المركزي نفسه.</p>
+</div>
+
+<h3 id="managing-locks">إدارة الأقفال<a class="anchor" href="#managing-locks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تتيح الأقفال الذرّية التعامل مع الأقفال الموزَّعة دون القلق من حالات التسابق (race conditions). فمثلًا، يستخدم <a href="https://cloud.laravel.com" dir="ltr">Laravel Cloud</a> الأقفال الذرّية لضمان ألا تُنفَّذ على الخادم إلا مهمة بعيدة واحدة في الوقت نفسه. ويمكنك إنشاء الأقفال وإدارتها باستخدام التابع <code dir="ltr">Cache::lock</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$lock </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">, </span><span class="k1">10</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> ($lock</span><span class="k0">-></span><span class="k3">get</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k5">    // Lock acquired for 10 seconds...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $lock</span><span class="k0">-></span><span class="k3">release</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ويقبل التابع <code dir="ltr">get</code> أيضًا دالة مغلقة. وبعد تنفيذ الدالة المغلقة، سيحرّر Laravel القفل تلقائيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">, </span><span class="k1">10</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Lock acquired for 10 seconds and automatically released...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وإذا لم يكن القفل متاحًا لحظة طلبه، فيمكنك توجيه Laravel إلى الانتظار عددًا محددًا من الثواني. وإذا تعذّر الحصول على القفل خلال المهلة المحددة، فسيُرمى الاستثناء <code dir="ltr">Illuminate\Contracts\Cache\LockTimeoutException</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Cache\LockTimeoutException</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$lock </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">, </span><span class="k1">10</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">try</span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    $lock</span><span class="k0">-></span><span class="k3">block</span><span class="k2">(</span><span class="k1">5</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Lock acquired after waiting a maximum of 5 seconds...</span></span>
+<span class="line"><span class="k2">} </span><span class="k0">catch</span><span class="k2"> (</span><span class="k1">LockTimeoutException</span><span class="k2"> $e) {</span></span>
+<span class="line"><span class="k5">    // Unable to acquire lock...</span></span>
+<span class="line"><span class="k2">} </span><span class="k0">finally</span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    $lock</span><span class="k0">-></span><span class="k3">release</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ويمكن تبسيط المثال أعلاه بتمرير دالة مغلقة إلى التابع <code dir="ltr">block</code>. وعند تمرير دالة مغلقة إلى هذا التابع، سيحاول Laravel الحصول على القفل طوال عدد الثواني المحدد وسيحرّره تلقائيًا بمجرد تنفيذ الدالة المغلقة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">, </span><span class="k1">10</span><span class="k2">)</span><span class="k0">-></span><span class="k3">block</span><span class="k2">(</span><span class="k1">5</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Lock acquired for 10 seconds after waiting a maximum of 5 seconds...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="managing-locks-across-processes">إدارة الأقفال عبر العمليات<a class="anchor" href="#managing-locks-across-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في الحصول على قفل في عملية وتحريره في عملية أخرى. فمثلًا، قد تحصل على قفل أثناء طلب ويب وترغب في تحريره في نهاية مهمة (job) موضوعة في قائمة الانتظار يطلقها ذلك الطلب. في هذه الحالة، ينبغي أن تمرّر «رمز المالك» (owner token) المحدود بنطاق القفل إلى المهمة، لتتمكن المهمة من إعادة إنشاء القفل باستخدام الرمز المعطى.</p>
+<p>في المثال التالي، سنرسل مهمة إلى قائمة الانتظار إذا نجح الحصول على القفل. إضافةً إلى ذلك، سنمرّر رمز مالك القفل إلى المهمة عبر التابع <code dir="ltr">owner</code> في القفل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$podcast </span><span class="k0">=</span><span class="k1"> Podcast</span><span class="k0">::</span><span class="k3">find</span><span class="k2">($id);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$lock </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'processing'</span><span class="k2">, </span><span class="k1">120</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> ($lock</span><span class="k0">-></span><span class="k3">get</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k1">    ProcessPodcast</span><span class="k0">::</span><span class="k3">dispatch</span><span class="k2">($podcast, $lock</span><span class="k0">-></span><span class="k3">owner</span><span class="k2">());</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وداخل المهمة <code dir="ltr">ProcessPodcast</code> في تطبيقنا، يمكننا استعادة القفل وتحريره باستخدام رمز المالك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">restoreLock</span><span class="k2">(</span><span class="k4">'processing'</span><span class="k2">, </span><span class="k1">$this</span><span class="k0">-></span><span class="k2">owner)</span><span class="k0">-></span><span class="k3">release</span><span class="k2">();</span></span></code></pre></div>
+<p>وإذا أردت تحرير قفل دون مراعاة مالكه الحالي، فيمكنك استخدام التابع <code dir="ltr">forceRelease</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'processing'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">forceRelease</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="refreshing-locks">تجديد الأقفال<a class="anchor" href="#refreshing-locks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا احتجت إلى تمديد انتهاء صلاحية قفل تملكه حاليًا، فيمكنك استخدام التابع <code dir="ltr">refresh</code>. وإذا لم يُحدَّد عدد من الثواني، فستُستخدم المدة الأصلية للقفل. وهذا مفيد في العمليات طويلة التشغيل (long-running) التي تفضّل فيها الحصول على قفل قصير وتمديده دوريًا بدلًا من الحصول على قفل ذي مدة صلاحية طويلة جدًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$lock </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'generate-reports'</span><span class="k2">, </span><span class="k1">60</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> ($lock</span><span class="k0">-></span><span class="k3">get</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k0">    foreach</span><span class="k2"> ($reports </span><span class="k0">as</span><span class="k2"> $report) {</span></span>
+<span class="line"><span class="k2">        $report</span><span class="k0">-></span><span class="k3">generate</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Extend the lock for another 60 seconds...</span></span>
+<span class="line"><span class="k2">        $lock</span><span class="k0">-></span><span class="k3">refresh</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $lock</span><span class="k0">-></span><span class="k3">release</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="concurrency-limiting">تحديد التزامن<a class="anchor" href="#concurrency-limiting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>توفّر ميزة الأقفال الذرّية في Laravel أيضًا عدة طرق للحد من تنفيذ الدوال المغلقة بالتزامن (concurrently). استخدم <code dir="ltr">withoutOverlapping</code> عندما تريد السماح بنسخة واحدة قيد التشغيل فقط عبر بنيتك التحتية بأكملها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">withoutOverlapping</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Lock acquired after waiting a maximum of 10 seconds...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>افتراضيًا، يُحتفَظ بالقفل حتى تنتهي الدالة المغلقة من التنفيذ، وينتظر التابع مدة تصل إلى 10 ثوانٍ للحصول على القفل. ويمكنك تخصيص هذه القيم باستخدام وسائط إضافية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">withoutOverlapping</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Lock acquired for 120 seconds after waiting a maximum of 5 seconds...</span></span>
+<span class="line"><span class="k2">}, </span><span class="k3">lockFor</span><span class="k2">: </span><span class="k1">120</span><span class="k2">, </span><span class="k3">waitFor</span><span class="k2">: </span><span class="k1">5</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا تعذّر الحصول على القفل خلال مدة الانتظار المحددة، فسيُرمى الاستثناء <code dir="ltr">Illuminate\Contracts\Cache\LockTimeoutException</code>.</p>
+<p>وإذا أردت تزامنًا محكومًا، فاستخدم التابع <code dir="ltr">funnel</code> لتحديد حد أقصى لعدد عمليات التنفيذ بالتزامن. ويعمل التابع <code dir="ltr">funnel</code> مع أي مشغّل تخزين مؤقت يدعم الأقفال:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">funnel</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">limit</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">releaseAfter</span><span class="k2">(</span><span class="k1">60</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">block</span><span class="k2">(</span><span class="k1">10</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">then</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">        // Concurrency lock acquired...</span></span>
+<span class="line"><span class="k2">    }, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">        // Could not acquire concurrency lock...</span></span>
+<span class="line"><span class="k2">    });</span></span></code></pre></div>
+<p>يحدّد مفتاح <code dir="ltr">funnel</code> المورد الذي يُقيَّد. ويعرّف التابع <code dir="ltr">limit</code> الحد الأقصى لعمليات التنفيذ بالتزامن. ويضبط التابع <code dir="ltr">releaseAfter</code> مهلة أمان بالثواني قبل أن تُحرَّر الخانة المحجوزة تلقائيًا. ويحدّد التابع <code dir="ltr">block</code> عدد الثواني التي يُنتظر فيها توفر خانة.</p>
+<p>وإذا فضّلت معالجة انتهاء المهلة عبر الاستثناءات بدلًا من تمرير دالة مغلقة للفشل، فيمكنك حذف الدالة المغلقة الثانية. وسيُرمى الاستثناء <code dir="ltr">Illuminate\Cache\Limiters\LimiterTimeoutException</code> إذا تعذّر الحصول على القفل خلال مدة الانتظار المحددة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Cache\Limiters\LimiterTimeoutException</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">try</span><span class="k2"> {</span></span>
+<span class="line"><span class="k1">    Cache</span><span class="k0">::</span><span class="k3">funnel</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">limit</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">releaseAfter</span><span class="k2">(</span><span class="k1">60</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">block</span><span class="k2">(</span><span class="k1">10</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">then</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">            // Concurrency lock acquired...</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"><span class="k2">} </span><span class="k0">catch</span><span class="k2"> (</span><span class="k1">LimiterTimeoutException</span><span class="k2"> $e) {</span></span>
+<span class="line"><span class="k5">    // Unable to acquire concurrency lock...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا أردت استخدام مخزن مؤقت محدد لمحدِّد التزامن، فيمكنك استدعاء التابع <code dir="ltr">funnel</code> على المخزن المطلوب:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">store</span><span class="k2">(</span><span class="k4">'redis'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">funnel</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">limit</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">block</span><span class="k2">(</span><span class="k1">10</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">then</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">        // Concurrency lock acquired using the "redis" store...</span></span>
+<span class="line"><span class="k2">    });</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يتطلب التابع <code dir="ltr">funnel</code> أن ينفّذ المخزن المؤقت (implement) الواجهة <code dir="ltr">Illuminate\Contracts\Cache\LockProvider</code>. وإذا حاولت استخدام <code dir="ltr">funnel</code> مع مخزن مؤقت لا يدعم الأقفال، فسيُرمى الاستثناء <code dir="ltr">BadMethodCallException</code>.</p>
+</div>
+
+<h2 id="cache-failover">التبديل عند الفشل في التخزين المؤقت<a class="anchor" href="#cache-failover" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر مشغّل التخزين المؤقت <code dir="ltr">failover</code> وظيفة التبديل التلقائي عند الفشل (failover) عند التعامل مع ذاكرة التخزين المؤقت. فإذا فشل المخزن المؤقت الأساسي للمخزن <code dir="ltr">failover</code> لأي سبب، فسيحاول Laravel تلقائيًا استخدام المخزن التالي المُعدّ في القائمة. وهذا مفيد بشكل خاص لضمان التوافر العالي في بيئات الإنتاج التي تكون فيها موثوقية التخزين المؤقت أمرًا بالغ الأهمية.</p>
+<p>لإعداد مخزن مؤقت للتبديل عند الفشل، حدّد المشغّل <code dir="ltr">failover</code> ووفّر مصفوفة بأسماء المخازن التي تُجرَّب بالترتيب. وافتراضيًا، يتضمن Laravel مثالًا على إعداد التبديل عند الفشل في ملف الإعدادات <code dir="ltr">config/cache.php</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'failover'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'failover'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'stores'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        'database'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'array'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>وبعد إعداد مخزن يستخدم المشغّل <code dir="ltr">failover</code>، ستحتاج إلى ضبط مخزن التبديل عند الفشل مخزنًا مؤقتًا افتراضيًا في ملف <code dir="ltr">.env</code> الخاص بتطبيقك للاستفادة من وظيفة التبديل عند الفشل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">CACHE_STORE</span><span class="k2">=failover</span></span></code></pre></div>
+<p>وعندما تفشل عملية في مخزن مؤقت ويُفعَّل التبديل عند الفشل، سيُطلق Laravel الحدث <code dir="ltr">Illuminate\Cache\Events\CacheFailedOver</code>، مما يتيح لك الإبلاغ عن فشل مخزن مؤقت أو تسجيله.</p>
+
+<h2 id="adding-custom-cache-drivers">إضافة مشغّلات تخزين مؤقت مخصصة<a class="anchor" href="#adding-custom-cache-drivers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="writing-the-driver">كتابة المشغّل<a class="anchor" href="#writing-the-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإنشاء مشغّل التخزين المؤقت المخصص، نحتاج أولًا إلى تنفيذ (implement) <a href="/php-docs-ar/docs/contracts/">العقد (contract)</a> <code dir="ltr">Illuminate\Contracts\Cache\Store</code>. فقد يبدو تنفيذ التخزين المؤقت عبر MongoDB كما يلي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Extensions</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Cache\Store</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> MongoStore</span><span class="k0"> implements</span><span class="k3"> Store</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> get</span><span class="k2">($key) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> many</span><span class="k2">(</span><span class="k0">array</span><span class="k2"> $keys) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> put</span><span class="k2">($key, $value, $seconds) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> putMany</span><span class="k2">(</span><span class="k0">array</span><span class="k2"> $values, $seconds) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> increment</span><span class="k2">($key, $value </span><span class="k0">=</span><span class="k1"> 1</span><span class="k2">) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> decrement</span><span class="k2">($key, $value </span><span class="k0">=</span><span class="k1"> 1</span><span class="k2">) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> forever</span><span class="k2">($key, $value) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> touch</span><span class="k2">($key, $seconds) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> forget</span><span class="k2">($key) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> flush</span><span class="k2">() {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> getPrefix</span><span class="k2">() {}</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وكل ما علينا هو تنفيذ كل من هذه التوابع باستخدام اتصال MongoDB. وللاطلاع على مثال لكيفية تنفيذ كل منها، انظر <code dir="ltr">Illuminate\Cache\MemcachedStore</code> في <a href="https://github.com/laravel/framework">الشيفرة المصدرية لإطار عمل Laravel</a>. وبمجرد اكتمال التنفيذ، يمكننا إنهاء تسجيل مشغّلنا المخصص باستدعاء التابع <code dir="ltr">extend</code> في الواجهة الساكنة <code dir="ltr">Cache</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">extend</span><span class="k2">(</span><span class="k4">'mongo'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">repository</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> MongoStore</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>إذا كنت تتساءل أين تضع شيفرة مشغّل التخزين المؤقت المخصص، فيمكنك إنشاء مساحة أسماء (namespace) <code dir="ltr">Extensions</code> داخل المجلد <code dir="ltr">app</code>. ومع ذلك، تذكّر أن Laravel لا يفرض بنية صارمة للتطبيق، وأنك حر في تنظيم تطبيقك وفق تفضيلاتك.</p>
+</div>
+
+<h3 id="registering-the-driver">تسجيل المشغّل<a class="anchor" href="#registering-the-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لتسجيل مشغّل التخزين المؤقت المخصص في Laravel، سنستخدم التابع <code dir="ltr">extend</code> في الواجهة الساكنة <code dir="ltr">Cache</code>. وبما أن مزوّدي خدمات (service providers) آخرين قد يحاولون قراءة القيم المؤقتة داخل توابع <code dir="ltr">boot</code> الخاصة بهم، فسنسجّل مشغّلنا المخصص داخل دالة رد نداء (callback) من نوع <code dir="ltr">booting</code>. وباستخدام الدالة <code dir="ltr">booting</code>، نضمن تسجيل المشغّل المخصص قبل استدعاء التابع <code dir="ltr">boot</code> في مزوّدي الخدمات في تطبيقنا مباشرةً، وبعد استدعاء التابع <code dir="ltr">register</code> في جميع مزوّدي الخدمات. وسنسجّل دالة <code dir="ltr">booting</code> داخل التابع <code dir="ltr">register</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> في تطبيقنا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Extensions\MongoStore</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\ServiceProvider</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> AppServiceProvider</span><span class="k0"> extends</span><span class="k3"> ServiceProvider</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Register any application services.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> register</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        $this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">booting</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">             Cache</span><span class="k0">::</span><span class="k3">extend</span><span class="k2">(</span><span class="k4">'mongo'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">                 return</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">repository</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> MongoStore</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">             });</span></span>
+<span class="line"><span class="k2">         });</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>الوسيط الأول الممرَّر إلى التابع <code dir="ltr">extend</code> هو اسم المشغّل، ويطابق الخيار <code dir="ltr">driver</code> في ملف الإعدادات <code dir="ltr">config/cache.php</code>. أما الوسيط الثاني فهو دالة مغلقة ينبغي أن تُرجع نسخة من <code dir="ltr">Illuminate\Cache\Repository</code>. وتُمرَّر إلى الدالة المغلقة نسخة <code dir="ltr">$app</code>، وهي نسخة من <a href="/php-docs-ar/docs/container/">حاوية الخدمات (service container)</a>.</p>
+<p>وبمجرد تسجيل امتدادك، حدّث متغير البيئة <code dir="ltr">CACHE_STORE</code> أو الخيار <code dir="ltr">default</code> في ملف الإعدادات <code dir="ltr">config/cache.php</code> في تطبيقك إلى اسم امتدادك.</p>
+
+<h2 id="events">الأحداث<a class="anchor" href="#events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لتنفيذ شيفرة عند كل عملية تخزين مؤقت، يمكنك الاستماع إلى <a href="/php-docs-ar/docs/events/">أحداث</a> متنوعة تطلقها ذاكرة التخزين المؤقت:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>اسم الحدث</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\CacheFlushed</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\CacheFlushing</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\CacheFlushFailed</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\CacheLocksFlushed</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\CacheLocksFlushing</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\CacheLocksFlushFailed</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\CacheHit</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\CacheMissed</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\ForgettingKey</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\KeyForgetFailed</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\KeyForgotten</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\KeyWriteFailed</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\KeyWritten</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\RetrievingKey</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\RetrievingManyKeys</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\WritingKey</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Cache\Events\WritingManyKeys</code></td>
+</tr>
+</tbody>
+</table></div>
+
+<p>ولزيادة الأداء، يمكنك تعطيل أحداث التخزين المؤقت بضبط خيار الإعدادات <code dir="ltr">events</code> على <code dir="ltr">false</code> لمخزن مؤقت معيّن في ملف <code dir="ltr">config/cache.php</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'database'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'database'</span><span class="k2">,</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k4">    'events'</span><span class="k0"> =></span><span class="k1"> false</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/broadcasting/"><small>السابق</small>البث (Broadcasting)</a><a class="next" href="/php-docs-ar/docs/collections/"><small>التالي</small>المجموعات</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#configuration">الإعدادات</a>
+<ul>
+<li><a href="#driver-prerequisites">المتطلبات المسبقة للمشغّلات</a></li>
+</ul>
+</li>
+<li><a href="#cache-usage">استخدام التخزين المؤقت</a>
+<ul>
+<li><a href="#obtaining-a-cache-instance">الحصول على نسخة من المخزن المؤقت</a></li>
+<li><a href="#retrieving-items-from-the-cache">جلب العناصر من ذاكرة التخزين المؤقت</a></li>
+<li><a href="#storing-items-in-the-cache">تخزين العناصر في ذاكرة التخزين المؤقت</a></li>
+<li><a href="#extending-item-lifetime">تمديد عمر العنصر</a></li>
+<li><a href="#removing-items-from-the-cache">إزالة العناصر من ذاكرة التخزين المؤقت</a></li>
+<li><a href="#cache-memoization">حفظ نتائج التخزين المؤقت في الذاكرة (Memoization)</a></li>
+<li><a href="#the-cache-helper">الدالة المساعدة cache</a></li>
+</ul>
+</li>
+<li><a href="#cache-tags">وسوم التخزين المؤقت</a>
+<ul>
+<li><a href="#storing-tagged-cache-items">تخزين العناصر المؤقتة الموسومة</a></li>
+<li><a href="#accessing-tagged-cache-items">الوصول إلى العناصر المؤقتة الموسومة</a></li>
+<li><a href="#removing-tagged-cache-items">إزالة العناصر المؤقتة الموسومة</a></li>
+</ul>
+</li>
+<li><a href="#atomic-locks">الأقفال الذرّية</a>
+<ul>
+<li><a href="#managing-locks">إدارة الأقفال</a></li>
+<li><a href="#managing-locks-across-processes">إدارة الأقفال عبر العمليات</a></li>
+<li><a href="#refreshing-locks">تجديد الأقفال</a></li>
+<li><a href="#concurrency-limiting">تحديد التزامن</a></li>
+</ul>
+</li>
+<li><a href="#cache-failover">التبديل عند الفشل في التخزين المؤقت</a></li>
+<li><a href="#adding-custom-cache-drivers">إضافة مشغّلات تخزين مؤقت مخصصة</a>
+<ul>
+<li><a href="#writing-the-driver">كتابة المشغّل</a></li>
+<li><a href="#registering-the-driver">تسجيل المشغّل</a></li>
+</ul>
+</li>
+<li><a href="#events">الأحداث</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

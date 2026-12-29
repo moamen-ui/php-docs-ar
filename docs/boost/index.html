@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Boost | توثيق Laravel بالعربية</title>
+<meta name="description" content="يسرّع Laravel Boost التطوير بمساعدة الذكاء الاصطناعي، إذ يوفّر الإرشادات الأساسية ومهارات الوكلاء (agent skills) التي تساعد وكلاء الذكاء الاصطناعي على كتابة تطبيقات…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/boost/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/boost/">
+<meta property="og:title" content="Laravel Boost | توثيق Laravel بالعربية">
+<meta property="og:description" content="يسرّع Laravel Boost التطوير بمساعدة الذكاء الاصطناعي، إذ يوفّر الإرشادات الأساسية ومهارات الوكلاء (agent skills) التي تساعد وكلاء الذكاء الاصطناعي على كتابة تطبيقات…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/boost" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details open><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/" aria-current="page"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الذكاء الاصطناعي</p>
+<article data-pagefind-body data-pagefind-meta="section:الذكاء الاصطناعي">
+<h1><bdi dir="ltr">Laravel Boost</bdi></h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a>
+<ul>
+<li><a href="#set-up-your-agents">إعداد الوكلاء</a></li>
+<li><a href="#keeping-boost-resources-updated">إبقاء موارد Boost محدّثة</a></li>
+</ul>
+</li>
+<li><a href="#mcp-server">خادم MCP</a>
+<ul>
+<li><a href="#available-mcp-tools">أدوات MCP المتاحة</a></li>
+<li><a href="#manually-registering-the-mcp-server">تسجيل خادم MCP يدويًا</a></li>
+</ul>
+</li>
+<li><a href="#ai-guidelines">إرشادات الذكاء الاصطناعي</a>
+<ul>
+<li><a href="#available-ai-guidelines">إرشادات الذكاء الاصطناعي المتاحة</a></li>
+<li><a href="#adding-custom-ai-guidelines">إضافة إرشادات ذكاء اصطناعي مخصصة</a></li>
+<li><a href="#overriding-boost-ai-guidelines">تجاوز إرشادات الذكاء الاصطناعي في Boost</a></li>
+<li><a href="#third-party-package-ai-guidelines">إرشادات الذكاء الاصطناعي لحزم الأطراف الثالثة</a></li>
+</ul>
+</li>
+<li><a href="#agent-skills">مهارات الوكلاء</a>
+<ul>
+<li><a href="#available-skills">المهارات المتاحة</a></li>
+<li><a href="#custom-skills">مهارات مخصصة</a></li>
+<li><a href="#overriding-skills">تجاوز المهارات</a></li>
+<li><a href="#third-party-package-skills">مهارات حزم الأطراف الثالثة</a></li>
+</ul>
+</li>
+<li><a href="#guidelines-vs-skills">الإرشادات مقابل المهارات</a></li>
+<li><a href="#project-rules">قواعد المشروع</a>
+<ul>
+<li><a href="#recording-rules">تسجيل القواعد</a></li>
+<li><a href="#inferring-your-applications-conventions">استنتاج أعراف تطبيقك</a></li>
+<li><a href="#disabling-project-rules">تعطيل قواعد المشروع</a></li>
+</ul>
+</li>
+<li><a href="#documentation-api">واجهة التوثيق البرمجية</a></li>
+<li><a href="#extending-boost">توسيع Boost</a>
+<ul>
+<li><a href="#adding-support-for-other-ides-ai-agents">إضافة دعم لبيئات تطوير ووكلاء ذكاء اصطناعي أخرى</a></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يسرّع Laravel Boost التطوير بمساعدة الذكاء الاصطناعي، إذ يوفّر الإرشادات الأساسية ومهارات الوكلاء (agent skills) التي تساعد وكلاء الذكاء الاصطناعي على كتابة تطبيقات Laravel عالية الجودة تلتزم بأفضل ممارسات Laravel.</p>
+<p>كما يوفّر Boost واجهة برمجية قوية لتوثيق منظومة Laravel، تجمع بين أداة MCP مضمّنة وقاعدة معرفية واسعة تضم أكثر من 17,000 معلومة خاصة بـLaravel، وكلها معزَّزة بإمكانات البحث الدلالي باستخدام التضمينات (embeddings) للحصول على نتائج دقيقة تراعي السياق. ويوجّه Boost وكلاء الذكاء الاصطناعي مثل Claude Code وCursor إلى استخدام هذه الواجهة للتعرف على أحدث ميزات Laravel وأفضل ممارساته.</p>
+
+<h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكن تثبيت Laravel Boost عبر Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/boost</span><span class="k1"> --dev</span></span></code></pre></div>
+<p>بعد ذلك، ثبّت خادم MCP وإرشادات البرمجة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> boost:install</span></span></code></pre></div>
+<p>سيولّد الأمر <code dir="ltr">boost:install</code> ملفات الإرشادات والمهارات المناسبة لوكلاء البرمجة الذين اخترتهم أثناء عملية التثبيت. وإذا كان ملف إرشادات مثل <code dir="ltr">CLAUDE.md</code> أو <code dir="ltr">AGENTS.md</code> موجودًا مسبقًا، فإن Boost يستبدل فقط المحتوى الموجود داخل الكتلة <code dir="ltr">&lt;laravel-boost-guidelines></code>، وبذلك يبقى كل ما كتبته خارج تلك الكتلة محفوظًا.</p>
+<p>وبعد تثبيت Laravel Boost، تكون جاهزًا لبدء البرمجة باستخدام Cursor أو Claude Code أو أي وكيل ذكاء اصطناعي تفضّله.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يمكنك إضافة ملف إعدادات MCP المولَّد (<code dir="ltr">.mcp.json</code>)، وملفات الإرشادات (<code dir="ltr">CLAUDE.md</code> و<code dir="ltr">AGENTS.md</code> و<code dir="ltr">junie/</code> وغيرها)، وملف الإعدادات <code dir="ltr">boost.json</code> إلى ملف <code dir="ltr">.gitignore</code> في تطبيقك، لأن هذه الملفات يُعاد توليدها تلقائيًا عند تشغيل <code dir="ltr">boost:install</code> و<code dir="ltr">boost:update</code>.</p>
+</div>
+
+<h3 id="set-up-your-agents">إعداد الوكلاء<a class="anchor" href="#set-up-your-agents" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c70t0" aria-controls="c70p0" aria-selected="true" data-value="Cursor">Cursor</button><button type="button" role="tab" id="c70t1" aria-controls="c70p1" aria-selected="false" tabindex="-1" data-value="Claude Code">Claude Code</button><button type="button" role="tab" id="c70t2" aria-controls="c70p2" aria-selected="false" tabindex="-1" data-value="Codex">Codex</button><button type="button" role="tab" id="c70t3" aria-controls="c70p3" aria-selected="false" tabindex="-1" data-value="GitHub Copilot (VS Code)">GitHub Copilot (VS Code)</button><button type="button" role="tab" id="c70t4" aria-controls="c70p4" aria-selected="false" tabindex="-1" data-value="Junie">Junie</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c70p0" aria-labelledby="c70t0" data-value="Cursor"><pre dir="ltr" tabindex="0"><code><span class="line"><span>1. Open the command palette (`Cmd+Shift+P` or `Ctrl+Shift+P`)</span></span>
+<span class="line"><span>2. Press `enter` on "/open MCP Settings"</span></span>
+<span class="line"><span>3. Turn the toggle on for `laravel-boost`</span></span></code></pre></div><div role="tabpanel" id="c70p1" aria-labelledby="c70t1" data-value="Claude Code" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span>Claude Code support is typically enabled automatically. If you find it isn't, open a shell in the project's directory and run the following command:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>claude mcp add -s local -t stdio laravel-boost php artisan boost:mcp</span></span></code></pre></div><div role="tabpanel" id="c70p2" aria-labelledby="c70t2" data-value="Codex" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span>Codex support is typically enabled automatically. If you find it isn't, open a shell in the project's directory and run the following command:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>codex mcp add laravel-boost -- php "artisan" "boost:mcp"</span></span></code></pre></div><div role="tabpanel" id="c70p3" aria-labelledby="c70t3" data-value="GitHub Copilot (VS Code)" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span>1. Open the command palette (`Cmd+Shift+P` or `Ctrl+Shift+P`)</span></span>
+<span class="line"><span>2. Press `enter` on "MCP: List Servers"</span></span>
+<span class="line"><span>3. Arrow to `laravel-boost` and press `enter`</span></span>
+<span class="line"><span>4. Choose "Start server"</span></span></code></pre></div><div role="tabpanel" id="c70p4" aria-labelledby="c70t4" data-value="Junie" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span>1. Press `shift` twice to open the command palette</span></span>
+<span class="line"><span>2. Search "MCP Settings" and press `enter`</span></span>
+<span class="line"><span>3. Check the box next to `laravel-boost`</span></span>
+<span class="line"><span>4. Click "Apply" at the bottom right</span></span></code></pre></div></div>
+
+<h3 id="keeping-boost-resources-updated">إبقاء موارد Boost محدّثة<a class="anchor" href="#keeping-boost-resources-updated" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب في تحديث موارد Boost المحلية (إرشادات الذكاء الاصطناعي والمهارات) دوريًا لتعكس أحدث إصدارات حزم منظومة Laravel المثبتة لديك. ولفعل ذلك يمكنك استخدام أمر Artisan <code dir="ltr">boost:update</code>.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> boost:update</span></span></code></pre></div>
+<p>ويمكنك أيضًا أتمتة هذه العملية بإضافتها إلى سكربتات Composer «post-update-cmd»:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">  "scripts"</span><span class="k2">: {</span></span>
+<span class="line"><span class="k1">    "post-update-cmd"</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">      "@php artisan boost:update --ansi"</span></span>
+<span class="line"><span class="k2">    ]</span></span>
+<span class="line"><span class="k2">  }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>افتراضيًا، سيفحص الأمر <code dir="ltr">boost:update</code> تطبيقك أيضًا بحثًا عن أي حزم ثُبّتت حديثًا، ويعرض نشر الإرشادات والمهارات المقابلة لها. ويُتخطى هذا السؤال التفاعلي (prompt) عندما يعمل الأمر بلا تفاعل، كما في حالة تشغيله من سكربت Composer. وإذا أردت أن يحدّث Boost موارده الموجودة فقط والمنشورة أصلًا في تطبيقك، فيمكنك استخدام الخيار <code dir="ltr">--no-discover</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> boost:update</span><span class="k1"> --no-discover</span></span></code></pre></div>
+
+<h2 id="mcp-server">خادم MCP<a class="anchor" href="#mcp-server" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر Laravel Boost خادم MCP (بروتوكول سياق النموذج، Model Context Protocol) يتيح أدوات يتفاعل بها وكلاء الذكاء الاصطناعي مع تطبيق Laravel الخاص بك. تمنح هذه الأدوات الوكلاء القدرة على فحص بنية تطبيقك، والاستعلام من قاعدة البيانات، وتنفيذ الشيفرة، وغير ذلك.</p>
+
+<h3 id="available-mcp-tools">أدوات MCP المتاحة<a class="anchor" href="#available-mcp-tools" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الاسم</th>
+<th>الملاحظات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi dir="ltr">Browser Logs</bdi></td>
+<td>قراءة السجلات والأخطاء من المتصفح</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Database Connections</bdi></td>
+<td>فحص اتصالات قاعدة البيانات المتاحة، بما فيها الاتصال الافتراضي</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Database Query</bdi></td>
+<td>تنفيذ استعلام على قاعدة البيانات</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Database Schema</bdi></td>
+<td>قراءة مخطط قاعدة البيانات</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Get Absolute URL</bdi></td>
+<td>تحويل URI ذات المسار النسبي (path) إلى مطلقة ليولّد الوكلاء روابط صالحة</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Last Error</bdi></td>
+<td>قراءة آخر خطأ من ملفات سجل التطبيق</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Read Log Entries</bdi></td>
+<td>قراءة آخر N من إدخالات السجل، ويمكن اختيار قناة سجل محددة</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Record Rule</bdi></td>
+<td>تسجيل <a href="#project-rules">قاعدة مشروع</a> دائمة في <code dir="ltr">.ai/rules</code> ليرثها الوكلاء لاحقًا</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Search Docs</bdi></td>
+<td>الاستعلام من خدمة واجهة التوثيق المستضافة لـLaravel لجلب التوثيق بحسب الحزم المثبتة</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<h3 id="manually-registering-the-mcp-server">تسجيل خادم MCP يدويًا<a class="anchor" href="#manually-registering-the-mcp-server" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تحتاج أحيانًا إلى تسجيل خادم Laravel Boost MCP يدويًا في المحرر الذي تفضّله. يجب أن تسجّل خادم MCP باستخدام التفاصيل التالية:</p>
+<div class="table" tabindex="0"><table>
+<tbody><tr><td><strong>الأمر</strong></td><td><code dir="ltr">php</code></td></tr>
+<tr><td><strong>الوسائط</strong></td><td><code dir="ltr">artisan boost:mcp</code></td></tr>
+</tbody></table></div>
+<p>مثال JSON:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    "mcpServers"</span><span class="k2">: {</span></span>
+<span class="line"><span class="k1">        "laravel-boost"</span><span class="k2">: {</span></span>
+<span class="line"><span class="k1">            "command"</span><span class="k2">: </span><span class="k4">"php"</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">            "args"</span><span class="k2">: [</span><span class="k4">"artisan"</span><span class="k2">, </span><span class="k4">"boost:mcp"</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="ai-guidelines">إرشادات الذكاء الاصطناعي<a class="anchor" href="#ai-guidelines" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إرشادات الذكاء الاصطناعي هي ملفات تعليمات قابلة للتركيب تُحمَّل مسبقًا لتزويد وكلاء الذكاء الاصطناعي بسياق أساسي عن حزم منظومة Laravel. تحتوي هذه الإرشادات على الأعراف الأساسية وأفضل الممارسات وأنماط خاصة بإطار العمل، تساعد الوكلاء على توليد شيفرة متسقة وعالية الجودة.</p>
+
+<h3 id="available-ai-guidelines">إرشادات الذكاء الاصطناعي المتاحة<a class="anchor" href="#available-ai-guidelines" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتضمن Laravel Boost إرشادات ذكاء اصطناعي للحزم وأطر العمل التالية. توفّر إرشادات <code dir="ltr">core</code> نصائح عامة وشاملة للذكاء الاصطناعي بخصوص الحزمة المعنية، وتنطبق على جميع الإصدارات.</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الحزمة</th>
+<th>الإصدارات المدعومة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi dir="ltr">Core &amp; Boost</bdi></td>
+<td><bdi dir="ltr">core</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Laravel Framework</bdi></td>
+<td><bdi dir="ltr">core, 10.x, 11.x, 12.x, 13.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Livewire</bdi></td>
+<td><bdi dir="ltr">core, 2.x, 3.x, 4.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Flux UI</bdi></td>
+<td><bdi dir="ltr">core, free, pro</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Folio</bdi></td>
+<td><bdi dir="ltr">core</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Herd</bdi></td>
+<td><bdi dir="ltr">core</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Inertia Laravel</bdi></td>
+<td><bdi dir="ltr">core, 1.x, 2.x, 3.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Inertia React</bdi></td>
+<td><bdi dir="ltr">core, 1.x, 2.x, 3.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Inertia Vue</bdi></td>
+<td><bdi dir="ltr">core, 1.x, 2.x, 3.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Inertia Svelte</bdi></td>
+<td><bdi dir="ltr">core, 1.x, 2.x, 3.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">MCP</bdi></td>
+<td><bdi dir="ltr">core</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Pennant</bdi></td>
+<td><bdi dir="ltr">core</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Pest</bdi></td>
+<td><bdi dir="ltr">core, 3.x, 4.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">PHPUnit</bdi></td>
+<td><bdi dir="ltr">core</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Pint</bdi></td>
+<td><bdi dir="ltr">core</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Sail</bdi></td>
+<td><bdi dir="ltr">core</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Tailwind CSS</bdi></td>
+<td><bdi dir="ltr">core, 3.x, 4.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Livewire Volt</bdi></td>
+<td><bdi dir="ltr">core</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Wayfinder</bdi></td>
+<td><bdi dir="ltr">core</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Enforce Tests</bdi></td>
+<td>مشروط</td>
+</tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>ملاحظة:</strong> لإبقاء إرشادات الذكاء الاصطناعي محدّثة، راجع قسم <a href="#keeping-boost-resources-updated">إبقاء موارد Boost محدّثة</a>.</p>
+</blockquote>
+
+<h3 id="adding-custom-ai-guidelines">إضافة إرشادات ذكاء اصطناعي مخصصة<a class="anchor" href="#adding-custom-ai-guidelines" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لتعزيز Laravel Boost بإرشادات ذكاء اصطناعي مخصصة تكتبها بنفسك، أضف ملفات <code dir="ltr">.blade.php</code> أو <code dir="ltr">.md</code> إلى المجلد <code dir="ltr">.ai/guidelines/*</code> في تطبيقك. ستُضمَّن هذه الملفات تلقائيًا مع إرشادات Laravel Boost عند تشغيل <code dir="ltr">boost:install</code>.</p>
+
+<h3 id="overriding-boost-ai-guidelines">تجاوز إرشادات الذكاء الاصطناعي في Boost<a class="anchor" href="#overriding-boost-ai-guidelines" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تجاوز (override) إرشادات الذكاء الاصطناعي المضمّنة في Boost بإنشاء إرشاداتك المخصصة بمسارات ملفات مطابقة. فعندما تنشئ إرشادًا مخصصًا يطابق مسار إرشاد موجود في Boost، سيستخدم Boost نسختك المخصصة بدلًا من المضمّنة.</p>
+<p>فعلى سبيل المثال، لتجاوز إرشادات «Inertia React v2 Form Guidance» في Boost، أنشئ ملفًا في <code dir="ltr">.ai/guidelines/inertia-react/2/forms.blade.php</code>. وعند تشغيل <code dir="ltr">boost:install</code>، سيضمّن Boost إرشادك المخصص بدلًا من الإرشاد الافتراضي.</p>
+
+<h3 id="third-party-package-ai-guidelines">إرشادات الذكاء الاصطناعي لحزم الأطراف الثالثة<a class="anchor" href="#third-party-package-ai-guidelines" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كنت تتولى صيانة حزمة من حزم الأطراف الثالثة وتريد أن يضمّن Boost إرشادات الذكاء الاصطناعي الخاصة بها، فيمكنك ذلك بإضافة الملف <code dir="ltr">resources/boost/guidelines/core.blade.php</code> إلى حزمتك. وعندما يشغّل مستخدمو حزمتك الأمر <code dir="ltr">php artisan boost:install</code>، سيحمّل Boost إرشاداتك تلقائيًا.</p>
+<p>ينبغي أن تقدّم إرشادات الذكاء الاصطناعي نظرة موجزة عمّا تفعله حزمتك، وتوضّح أي بنية ملفات أو أعراف مطلوبة، وتشرح كيفية إنشاء ميزاتها الرئيسية أو استخدامها (مع أوامر أو مقتطفات شيفرة توضيحية). اجعلها موجزة وقابلة للتنفيذ ومركّزة على أفضل الممارسات ليتمكن الذكاء الاصطناعي من توليد شيفرة صحيحة لمستخدمي حزمتك. وهذا مثال على ذلك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k11">## Package Name</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">This package provides [brief description of functionality].</span></span>
+<span class="line"></span>
+<span class="line"><span class="k11">### Features</span></span>
+<span class="line"></span>
+<span class="line"><span class="k7">-</span><span class="k2"> Feature 1: [clear &#x26; short description].</span></span>
+<span class="line"><span class="k7">-</span><span class="k2"> Feature 2: [clear &#x26; short description]. Example usage:</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">@verbatim</span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">code-snippet</span><span class="k3"> name</span><span class="k2">=</span><span class="k4">"How to use Feature 2"</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"php"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">$result = PackageName::featureTwo($param1, $param2);</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">code-snippet</span><span class="k2">></span></span>
+<span class="line"><span class="k2">@endverbatim</span></span></code></pre></div>
+
+<h2 id="agent-skills">مهارات الوكلاء<a class="anchor" href="#agent-skills" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p><a href="https://agentskills.io/home">مهارات الوكلاء</a> (Agent Skills) هي وحدات معرفية خفيفة ومحددة الهدف، يمكن للوكلاء تفعيلها عند الطلب أثناء العمل على مجالات معينة. وعلى خلاف الإرشادات التي تُحمَّل مسبقًا، تتيح المهارات تحميل الأنماط التفصيلية وأفضل الممارسات عند الحاجة إليها فقط، مما يقلل تضخم السياق ويحسّن صلة الشيفرة التي يولّدها الذكاء الاصطناعي بالمهمة.</p>
+<p>عندما تشغّل <code dir="ltr">boost:install</code> وتختار المهارات ضمن الميزات، تُثبَّت المهارات تلقائيًا بحسب الحزم المكتشفة في ملف <code dir="ltr">composer.json</code>. فمثلًا، إذا كان مشروعك يتضمن <code dir="ltr">livewire/livewire</code>، فستُثبَّت المهارة <code dir="ltr">livewire-development</code> تلقائيًا. أما المهارات المضمّنة مع Boost، مثل <code dir="ltr">infer-conventions</code>، فتُثبَّت بغض النظر عن الحزم التي لديك.</p>
+
+<h3 id="available-skills">المهارات المتاحة<a class="anchor" href="#available-skills" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>المهارة</th>
+<th>الحزمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi dir="ltr">fluxui-development</bdi></td>
+<td><bdi dir="ltr">Flux UI</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">folio-routing</bdi></td>
+<td><bdi dir="ltr">Folio</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">infer-conventions</bdi></td>
+<td><bdi dir="ltr">Boost</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">inertia-react-development</bdi></td>
+<td><bdi dir="ltr">Inertia React</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">inertia-svelte-development</bdi></td>
+<td><bdi dir="ltr">Inertia Svelte</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">inertia-vue-development</bdi></td>
+<td><bdi dir="ltr">Inertia Vue</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">livewire-development</bdi></td>
+<td><bdi dir="ltr">Livewire</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">mcp-development</bdi></td>
+<td><bdi dir="ltr">MCP</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">pennant-development</bdi></td>
+<td><bdi dir="ltr">Pennant</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">pest-testing</bdi></td>
+<td><bdi dir="ltr">Pest</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">tailwindcss-development</bdi></td>
+<td><bdi dir="ltr">Tailwind CSS</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">volt-development</bdi></td>
+<td><bdi dir="ltr">Volt</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">wayfinder-development</bdi></td>
+<td><bdi dir="ltr">Wayfinder</bdi></td>
+</tr>
+</tbody>
+</table></div>
+
+<blockquote>
+<p><strong>ملاحظة:</strong> لإبقاء مهاراتك محدّثة، راجع قسم <a href="#keeping-boost-resources-updated">إبقاء موارد Boost محدّثة</a>.</p>
+</blockquote>
+
+<h3 id="custom-skills">مهارات مخصصة<a class="anchor" href="#custom-skills" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإنشاء مهاراتك المخصصة، أضف ملف <code dir="ltr">SKILL.md</code> إلى المجلد <code dir="ltr">.ai/skills/{skill-name}/</code> في تطبيقك. وعند تشغيل <code dir="ltr">boost:update</code>، ستُثبَّت مهاراتك المخصصة إلى جانب المهارات المضمّنة في Boost.</p>
+<p>فعلى سبيل المثال، لإنشاء مهارة مخصصة لمنطق مجال تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>.ai/skills/creating-invoices/SKILL.md</span></span></code></pre></div>
+
+<h3 id="overriding-skills">تجاوز المهارات<a class="anchor" href="#overriding-skills" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تجاوز المهارات المضمّنة في Boost بإنشاء مهاراتك المخصصة بأسماء مطابقة. فعندما تنشئ مهارة مخصصة تطابق اسم مهارة موجودة في Boost، سيستخدم Boost نسختك المخصصة بدلًا من المضمّنة.</p>
+<p>فعلى سبيل المثال، لتجاوز المهارة <code dir="ltr">livewire-development</code> في Boost، أنشئ ملفًا في <code dir="ltr">.ai/skills/livewire-development/SKILL.md</code>. وعند تشغيل <code dir="ltr">boost:update</code>، سيضمّن Boost مهارتك المخصصة بدلًا من الافتراضية.</p>
+
+<h3 id="third-party-package-skills">مهارات حزم الأطراف الثالثة<a class="anchor" href="#third-party-package-skills" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كنت تتولى صيانة حزمة من حزم الأطراف الثالثة وتريد أن يضمّن Boost مهارات خاصة بها، فيمكنك ذلك بإضافة الملف <code dir="ltr">resources/boost/skills/{skill-name}/SKILL.md</code> إلى حزمتك. وعندما يشغّل مستخدمو حزمتك الأمر <code dir="ltr">php artisan boost:install</code>، سيثبّت Boost مهاراتك تلقائيًا بحسب تفضيل المستخدم.</p>
+<p>تدعم مهارات Boost <a href="https://agentskills.io/what-are-skills">صيغة Agent Skills</a>، وينبغي أن تُبنى على شكل مجلد يحتوي على ملف <code dir="ltr">SKILL.md</code> فيه YAML frontmatter وتعليمات Markdown. ويجب أن يتضمن الملف <code dir="ltr">SKILL.md</code> بيانات frontmatter المطلوبة (<code dir="ltr">name</code> و<code dir="ltr">description</code>)، ويمكن أن يتضمن اختياريًا سكربتات وقوالب ومواد مرجعية.</p>
+<p>وينبغي أن توضّح المهارات أي بنية ملفات أو أعراف مطلوبة، وتشرح كيفية إنشاء ميزاتها الرئيسية أو استخدامها (مع أوامر أو مقتطفات شيفرة توضيحية). اجعلها موجزة وقابلة للتنفيذ ومركّزة على أفضل الممارسات ليتمكن الذكاء الاصطناعي من توليد شيفرة صحيحة لمستخدمي حزمتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">---</span></span>
+<span class="line"><span class="k6">name</span><span class="k2">: </span><span class="k4">package-name-development</span></span>
+<span class="line"><span class="k6">description</span><span class="k2">: </span><span class="k4">Build and work with PackageName features, including components and workflows.</span></span>
+<span class="line"><span class="k2">---</span></span>
+<span class="line"></span>
+<span class="line"><span class="k11"># Package Name Development</span></span>
+<span class="line"></span>
+<span class="line"><span class="k11">## When to use this skill</span></span>
+<span class="line"><span class="k2">Use this skill when working with PackageName features...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k11">## Features</span></span>
+<span class="line"></span>
+<span class="line"><span class="k7">-</span><span class="k2"> Feature 1: [clear &#x26; short description].</span></span>
+<span class="line"><span class="k7">-</span><span class="k2"> Feature 2: [clear &#x26; short description]. Example usage:</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result = PackageName::featureTwo($param1, $param2);</span></span></code></pre></div>
+
+<h2 id="guidelines-vs-skills">الإرشادات مقابل المهارات<a class="anchor" href="#guidelines-vs-skills" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر Laravel Boost طريقتين مختلفتين لإعطاء وكلاء الذكاء الاصطناعي سياقًا عن تطبيقك: <strong>الإرشادات</strong> و<strong>المهارات</strong>.</p>
+<p><strong>الإرشادات</strong> تُحمَّل مسبقًا عند بدء وكيل الذكاء الاصطناعي، وتقدّم سياقًا أساسيًا عن أعراف Laravel وأفضل ممارساته التي تنطبق على نطاق واسع في شيفرتك.</p>
+<p><strong>المهارات</strong> تُفعَّل عند الطلب أثناء العمل على مهام محددة، وتحتوي على أنماط تفصيلية لمجالات بعينها (مثل مكوّنات Livewire أو اختبارات Pest). ويقلل تحميل المهارات عند الحاجة فقط تضخم السياق ويحسّن جودة الشيفرة.</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الجانب</th>
+<th>الإرشادات</th>
+<th>المهارات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>التحميل</strong></td>
+<td>مسبقًا، وحاضرة دائمًا</td>
+<td>عند الطلب، حين تلزم</td>
+</tr>
+<tr>
+<td><strong>النطاق</strong></td>
+<td>واسع وتأسيسي</td>
+<td>مركّز ومحدد بالمهمة</td>
+</tr>
+<tr>
+<td><strong>الغرض</strong></td>
+<td>الأعراف الأساسية وأفضل الممارسات</td>
+<td>أنماط التنفيذ التفصيلية</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>تصف الإرشادات والمهارات معًا منظومة Laravel. ولتوثيق أعراف تطبيقك أنت، ينبغي أن تستخدم <a href="#project-rules">قواعد المشروع</a>.</p>
+
+<h2 id="project-rules">قواعد المشروع<a class="anchor" href="#project-rules" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>بينما تعلّم الإرشادات والمهارات الوكلاء كيف يكتبون Laravel، فإن قواعد المشروع تعلّمهم كيف يكتبون تطبيقك أنت. القاعدة هي أي شيء كنت ستضطر إلى شرحه من جديد في كل جلسة جديدة:</p>
+<div class="content-list" markdown="1">
+<ul>
+<li>القرارات التي اتخذتها أنت أو وكلاؤك أو زملاؤك أثناء العمل.</li>
+<li>إرشادات الأسلوب والتفضيلات التي يصعب جعل الوكيل يلتزم بها.</li>
+<li>الفخاخ والقيود التي لا يمكن استنتاجها من الشيفرة المحيطة.</li>
+</ul>
+</div>
+<p>تُخزَّن القواعد في ملفات Markdown داخل المجلد <code dir="ltr">.ai/rules</code> في تطبيقك، وينبغي إيداعها في نظام التحكم بالإصدارات. وعلى خلاف ذاكرة الوكيل نفسه التي تكون شخصية ومقصورة على الجلسة، فإن قواعدك مشتركة مع فريقك ومع كل وكيل يعمل على تطبيقك.</p>
+<p>يحدد كل ملف قاعدة أنماط الملفات (globs) التي ينطبق عليها ضمن بيانات frontmatter فيه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">---</span></span>
+<span class="line"><span class="k6">paths</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">  - </span><span class="k4">app/Http/Controllers/**</span></span>
+<span class="line"><span class="k2">---</span></span>
+<span class="line"></span>
+<span class="line"><span class="k11"># Http Controllers</span></span>
+<span class="line"></span>
+<span class="line"><span class="k11">## Extend BaseController for tenant scoping</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">All controllers must extend </span><span class="k1">`App\Http\Controllers\BaseController`</span><span class="k2">, which applies the</span></span>
+<span class="line"><span class="k2">current tenant's query scope. Extending Laravel's base controller directly will leak</span></span>
+<span class="line"><span class="k2">data across tenants.</span></span></code></pre></div>
+<p>بالإضافة إلى ذلك، يحتفظ Boost بملف <code dir="ltr">.ai/rules/index.md</code> يربط أنماط الملفات بملفات قواعدها. ويُوجَّه الوكلاء إلى الرجوع إلى هذا الفهرس قبل التخطيط لتعديل أي ملف أو تعديله، بحيث لا تُحمَّل القاعدة إلا عندما تكون ذات صلة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k11"># Project Rules Index</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">Before planning or editing, find the row whose globs match the file's path and read that rule file.</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">| Applies to | Rule file |</span></span>
+<span class="line"><span class="k2">| --- | --- |</span></span>
+<span class="line"><span class="k2">| app/Http/Controllers/** | .ai/rules/controllers.md |</span></span>
+<span class="line"><span class="k2">| app/Models/** | .ai/rules/models.md |</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>على خلاف الملف <code dir="ltr">.mcp.json</code> وملفات الإرشادات المولَّدة، ينبغي إيداع المجلد <code dir="ltr">.ai/rules</code> في نظام التحكم بالإصدارات لتكون قواعدك مشتركة مع فريقك.</p>
+</div>
+
+<h3 id="recording-rules">تسجيل القواعد<a class="anchor" href="#recording-rules" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لتسجيل قاعدة، يمكنك ببساطة أن تطلب من وكيلك تذكّرها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>Remember that all money values are stored as integer cents, never as floats.</span></span></code></pre></div>
+<p>سيستدعي الوكيل أداة MCP الخاصة بـBoost واسمها <code dir="ltr">record-rule</code> مع <code dir="ltr">glob</code> و<code dir="ltr">title</code> قصير و<code dir="ltr">note</code>. وبعد ذلك سيُدرج Boost القاعدة تحت المجال المطابق، وينشئ ملف القاعدة إن لزم، ويحدّث الفهرس.</p>
+<p>ينبغي دائمًا أن تسجّل القواعد باستخدام الأداة <code dir="ltr">record-rule</code> بدلًا من إنشاء ملفات القواعد يدويًا، إذ يعيد Boost توليد <code dir="ltr">.ai/rules/index.md</code> ضمن عملية تسجيل القاعدة، ويعتمد الوكلاء على ذلك الفهرس لاكتشاف القواعد التي تنطبق على الملف الذي يعملون عليه. أما ملف القاعدة المضاف يدويًا فلن يُكتشف إلى أن يُعاد توليد الفهرس في المرة التالية.</p>
+
+<h3 id="inferring-your-applications-conventions">استنتاج أعراف تطبيقك<a class="anchor" href="#inferring-your-applications-conventions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تسجيل القواعد واحدةً تلو الأخرى مناسب من الآن فصاعدًا؛ لكن التطبيق القائم يحتوي أصلًا على أعراف تراكمت عبر سنوات. وتتولى المهارة <code dir="ltr">infer-conventions</code> بناء قواعدك الأولى من الشيفرة التي كتبتها بالفعل. وللبدء، اطلب من وكيلك استخدام هذه المهارة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>Use the infer-conventions skill</span></span></code></pre></div>
+<p>ستمسح المهارة تطبيقك وفق قائمة تدقيق لأبعاد أعراف Laravel، تشمل التحقق من الصحة، والمتحكّمات، والتفويض، والنماذج، والبنية المعمارية، والاختبار، والواجهة الأمامية، وقاعدة البيانات، وسطر الأوامر، ثم تجري جولة بحث مفتوحة عن أنماط مثل الأصناف الأساسية والسمات (traits) المشتركة وتنظيمات الوحدات.</p>
+<p>توثّق المهارة ما تفعله شيفرتك فعلًا لا ما ينبغي أن تفعله. فهي لا تسجّل إلا الأعراف المدعومة جيدًا وغير الافتراضية، وتتخطى ما هو افتراضي في إطار العمل وكل ما يفرضه Pint أو Rector أصلًا، وتبلّغ عن الأنماط المختلطة فعلًا بدلًا من تسجيلها. وقبل كتابة أي قواعد، ستعرض المهارة عليك كل عرف اكتشفته مع الأدلة التي تدعمه لتوافق عليه. وإذا أردت أن تسجّل المهارة جميع الأعراف المكتشفة دون تأكيد، فيمكنك أن تطلب منها ذلك بقول «yolo».</p>
+
+<h3 id="disabling-project-rules">تعطيل قواعد المشروع<a class="anchor" href="#disabling-project-rules" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قواعد المشروع مفعّلة افتراضيًا. ولتعطيلها بالكامل، عرّف متغير البيئة التالي. يزيل ذلك أداة MCP المسماة <code dir="ltr">record-rule</code> ويوقف Boost عن إدارة المجلد <code dir="ltr">.ai/rules</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">BOOST_RULES_ENABLED</span><span class="k2">=false</span></span></code></pre></div>
+
+<h2 id="documentation-api">واجهة التوثيق البرمجية<a class="anchor" href="#documentation-api" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتضمن Laravel Boost واجهة توثيق برمجية (Documentation API) تتيح لوكلاء الذكاء الاصطناعي الوصول إلى قاعدة معرفية واسعة تضم أكثر من 17,000 معلومة خاصة بـLaravel. وتستخدم الواجهة البحث الدلالي بالتضمينات لتقديم نتائج دقيقة تراعي السياق.</p>
+<p>تتيح أداة MCP المسماة <code dir="ltr">Search Docs</code> للوكلاء الاستعلام من خدمة واجهة التوثيق المستضافة لـLaravel لجلب التوثيق بحسب الحزم المثبتة لديك. وستوجّه إرشادات الذكاء الاصطناعي ومهارات Boost وكيل البرمجة لديك تلقائيًا إلى استخدام هذه الواجهة.</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الحزمة</th>
+<th>الإصدارات المدعومة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi dir="ltr">Laravel Framework</bdi></td>
+<td><bdi dir="ltr">10.x, 11.x, 12.x, 13.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Filament</bdi></td>
+<td><bdi dir="ltr">2.x, 3.x, 4.x, 5.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Flux UI</bdi></td>
+<td><bdi dir="ltr">2.x Free, 2.x Pro</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Inertia</bdi></td>
+<td><bdi dir="ltr">1.x, 2.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Livewire</bdi></td>
+<td><bdi dir="ltr">1.x, 2.x, 3.x, 4.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Nova</bdi></td>
+<td><bdi dir="ltr">4.x, 5.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Pest</bdi></td>
+<td><bdi dir="ltr">3.x, 4.x</bdi></td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Tailwind CSS</bdi></td>
+<td><bdi dir="ltr">3.x, 4.x</bdi></td>
+</tr>
+</tbody>
+</table></div>
+
+
+<h2 id="extending-boost">توسيع Boost<a class="anchor" href="#extending-boost" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يعمل Boost مع كثير من بيئات التطوير المتكاملة (IDEs) الشائعة ووكلاء الذكاء الاصطناعي الشائعين دون إعداد مسبق. وإذا لم تكن أداة البرمجة التي تستخدمها مدعومة بعد، فيمكنك إنشاء وكيلك الخاص ودمجه مع Boost.</p>
+
+<h3 id="adding-support-for-other-ides-ai-agents">إضافة دعم لبيئات تطوير ووكلاء ذكاء اصطناعي أخرى<a class="anchor" href="#adding-support-for-other-ides-ai-agents" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإضافة دعم لبيئة تطوير أو وكيل ذكاء اصطناعي جديد، أنشئ صنفًا يوسّع <code dir="ltr">Laravel\Boost\Install\Agents\Agent</code> ونفّذ (implement) واحدًا أو أكثر من العقود (contracts) التالية بحسب حاجتك:</p>
+<ul>
+<li><code dir="ltr">Laravel\Boost\Contracts\SupportsGuidelines</code> - يضيف دعم إرشادات الذكاء الاصطناعي.</li>
+<li><code dir="ltr">Laravel\Boost\Contracts\SupportsMcp</code> - يضيف دعم MCP.</li>
+<li><code dir="ltr">Laravel\Boost\Contracts\SupportsSkills</code> - يضيف دعم مهارات الوكلاء (Agent Skills).</li>
+</ul>
+
+<h4 id="writing-the-agent">كتابة الوكيل<a class="anchor" href="#writing-the-agent" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">declare</span><span class="k2">(</span><span class="k1">strict_types</span><span class="k0">=</span><span class="k1">1</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Boost\Contracts\SupportsGuidelines</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Boost\Contracts\SupportsMcp</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Boost\Contracts\SupportsSkills</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Boost\Install\Agents\Agent</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> CustomAgent</span><span class="k0"> extends</span><span class="k3"> Agent</span><span class="k0"> implements</span><span class="k3"> SupportsGuidelines</span><span class="k2">, </span><span class="k3">SupportsMcp</span><span class="k2">, </span><span class="k3">SupportsSkills</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // Your implementation...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>للاطلاع على مثال للتنفيذ، راجع <a href="https://github.com/laravel/boost/blob/main/src/Install/Agents/ClaudeCode.php" dir="ltr">ClaudeCode.php</a>.</p>
+
+<h4 id="registering-the-agent">تسجيل الوكيل<a class="anchor" href="#registering-the-agent" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>سجّل وكيلك المخصص في التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Boost\Boost</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Boost</span><span class="k0">::</span><span class="k3">registerAgent</span><span class="k2">(</span><span class="k4">'customagent'</span><span class="k2">, </span><span class="k1">CustomAgent</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بعد التسجيل، سيكون وكيلك متاحًا للاختيار عند تشغيل <code dir="ltr">php artisan boost:install</code>.</p>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/mcp/"><small>السابق</small><bdi dir="ltr">Laravel MCP</bdi></a><a class="next" href="/php-docs-ar/docs/agent-kit/"><small>التالي</small><bdi dir="ltr">Agent Kit</bdi></a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a>
+<ul>
+<li><a href="#set-up-your-agents">إعداد الوكلاء</a></li>
+<li><a href="#keeping-boost-resources-updated">إبقاء موارد Boost محدّثة</a></li>
+</ul>
+</li>
+<li><a href="#mcp-server">خادم MCP</a>
+<ul>
+<li><a href="#available-mcp-tools">أدوات MCP المتاحة</a></li>
+<li><a href="#manually-registering-the-mcp-server">تسجيل خادم MCP يدويًا</a></li>
+</ul>
+</li>
+<li><a href="#ai-guidelines">إرشادات الذكاء الاصطناعي</a>
+<ul>
+<li><a href="#available-ai-guidelines">إرشادات الذكاء الاصطناعي المتاحة</a></li>
+<li><a href="#adding-custom-ai-guidelines">إضافة إرشادات ذكاء اصطناعي مخصصة</a></li>
+<li><a href="#overriding-boost-ai-guidelines">تجاوز إرشادات الذكاء الاصطناعي في Boost</a></li>
+<li><a href="#third-party-package-ai-guidelines">إرشادات الذكاء الاصطناعي لحزم الأطراف الثالثة</a></li>
+</ul>
+</li>
+<li><a href="#agent-skills">مهارات الوكلاء</a>
+<ul>
+<li><a href="#available-skills">المهارات المتاحة</a></li>
+<li><a href="#custom-skills">مهارات مخصصة</a></li>
+<li><a href="#overriding-skills">تجاوز المهارات</a></li>
+<li><a href="#third-party-package-skills">مهارات حزم الأطراف الثالثة</a></li>
+</ul>
+</li>
+<li><a href="#guidelines-vs-skills">الإرشادات مقابل المهارات</a></li>
+<li><a href="#project-rules">قواعد المشروع</a>
+<ul>
+<li><a href="#recording-rules">تسجيل القواعد</a></li>
+<li><a href="#inferring-your-applications-conventions">استنتاج أعراف تطبيقك</a></li>
+<li><a href="#disabling-project-rules">تعطيل قواعد المشروع</a></li>
+</ul>
+</li>
+<li><a href="#documentation-api">واجهة التوثيق البرمجية</a></li>
+<li><a href="#extending-boost">توسيع Boost</a>
+<ul>
+<li><a href="#adding-support-for-other-ides-ai-agents">إضافة دعم لبيئات تطوير ووكلاء ذكاء اصطناعي أخرى</a></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

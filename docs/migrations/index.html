@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قاعدة البيانات: التهجيرات | توثيق Laravel بالعربية</title>
+<meta name="description" content="التهجيرات (migrations) أشبه بنظام التحكم في الإصدارات لقاعدة بياناتك، فهي تتيح لفريقك تعريف مخطط (schema) قاعدة بيانات التطبيق ومشاركته. إذا اضطررت يومًا إلى أن تطلب من…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/migrations/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/migrations/">
+<meta property="og:title" content="قاعدة البيانات: التهجيرات | توثيق Laravel بالعربية">
+<meta property="og:description" content="التهجيرات (migrations) أشبه بنظام التحكم في الإصدارات لقاعدة بياناتك، فهي تتيح لفريقك تعريف مخطط (schema) قاعدة بيانات التطبيق ومشاركته. إذا اضطررت يومًا إلى أن تطلب من…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/migrations" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details open><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/" aria-current="page">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>قاعدة البيانات</p>
+<article data-pagefind-body data-pagefind-meta="section:قاعدة البيانات">
+<h1>قاعدة البيانات: التهجيرات</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#generating-migrations">إنشاء التهجيرات</a>
+<ul>
+<li><a href="#squashing-migrations">دمج التهجيرات</a></li>
+</ul>
+</li>
+<li><a href="#migration-structure">بنية التهجير</a></li>
+<li><a href="#running-migrations">تنفيذ التهجيرات</a>
+<ul>
+<li><a href="#rolling-back-migrations">التراجع عن التهجيرات</a></li>
+</ul>
+</li>
+<li><a href="#tables">الجداول</a>
+<ul>
+<li><a href="#creating-tables">إنشاء الجداول</a></li>
+<li><a href="#updating-tables">تحديث الجداول</a></li>
+<li><a href="#renaming-and-dropping-tables">إعادة تسمية الجداول وحذفها</a></li>
+</ul>
+</li>
+<li><a href="#columns">الأعمدة</a>
+<ul>
+<li><a href="#creating-columns">إنشاء الأعمدة</a></li>
+<li><a href="#available-column-types">أنواع الأعمدة المتاحة</a></li>
+<li><a href="#column-modifiers">معدّلات الأعمدة</a></li>
+<li><a href="#modifying-columns">تعديل الأعمدة</a></li>
+<li><a href="#renaming-columns">إعادة تسمية الأعمدة</a></li>
+<li><a href="#dropping-columns">حذف الأعمدة</a></li>
+</ul>
+</li>
+<li><a href="#indexes">الفهارس</a>
+<ul>
+<li><a href="#creating-indexes">إنشاء الفهارس</a></li>
+<li><a href="#renaming-indexes">إعادة تسمية الفهارس</a></li>
+<li><a href="#dropping-indexes">حذف الفهارس</a></li>
+<li><a href="#foreign-key-constraints">قيود المفاتيح الأجنبية</a></li>
+</ul>
+</li>
+<li><a href="#events">الأحداث</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>التهجيرات (migrations) أشبه بنظام التحكم في الإصدارات لقاعدة بياناتك، فهي تتيح لفريقك تعريف مخطط (schema) قاعدة بيانات التطبيق ومشاركته. إذا اضطررت يومًا إلى أن تطلب من زميل أن يضيف عمودًا يدويًا إلى مخطط قاعدة بياناته المحلية بعد سحب تغييراتك من نظام التحكم في المصدر، فقد واجهت المشكلة التي تحلّها تهجيرات قاعدة البيانات.</p>
+<p>توفّر <a href="/php-docs-ar/docs/facades/">الواجهة الساكنة (facade)</a> المسماة <code dir="ltr">Schema</code> في Laravel دعمًا لإنشاء الجداول والتعامل معها بصورة مستقلة عن نوع قاعدة البيانات، وذلك في جميع أنظمة قواعد البيانات التي يدعمها Laravel. وعادةً تستخدم التهجيرات هذه الواجهة الساكنة لإنشاء جداول قاعدة البيانات وأعمدتها وتعديلها.</p>
+
+<h2 id="generating-migrations">إنشاء التهجيرات<a class="anchor" href="#generating-migrations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك استخدام <a href="/php-docs-ar/docs/artisan/">أمر Artisan</a> المسمى <code dir="ltr">make:migration</code> لإنشاء تهجير لقاعدة البيانات. سيوضع التهجير الجديد في المجلد <code dir="ltr">database/migrations</code>. ويحتوي اسم كل ملف تهجير على طابع زمني يتيح لـLaravel تحديد ترتيب التهجيرات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:migration</span><span class="k4"> create_flights_table</span></span></code></pre></div>
+<p>سيستخدم Laravel اسم التهجير لمحاولة تخمين اسم الجدول، وتخمين ما إذا كان التهجير سينشئ جدولًا جديدًا. فإن استطاع Laravel استنتاج اسم الجدول من اسم التهجير، فسيضع هذا الجدول مسبقًا في ملف التهجير المُنشأ. وإلا فيمكنك ببساطة تحديد الجدول يدويًا في ملف التهجير.</p>
+<p>إذا أردت تحديد مسار مخصص للتهجير المُنشأ، فيمكنك استخدام الخيار <code dir="ltr">--path</code> عند تنفيذ الأمر <code dir="ltr">make:migration</code>. ويجب أن يكون المسار المعطى نسبيًا إلى المسار الأساسي لتطبيقك.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يمكن تخصيص الملفات النموذجية (stubs) الخاصة بالتهجيرات باستخدام <a href="/php-docs-ar/docs/artisan/#stub-customization">نشر الملفات النموذجية</a>.</p>
+</div>
+
+<h3 id="squashing-migrations">دمج التهجيرات<a class="anchor" href="#squashing-migrations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>أثناء تطوير تطبيقك، قد تتراكم لديك تهجيرات أكثر فأكثر مع الوقت. وقد يؤدي ذلك إلى تضخم المجلد <code dir="ltr">database/migrations</code> بمئات التهجيرات. وإذا شئت، يمكنك «دمج» (squash) تهجيراتك في ملف SQL واحد. للبدء، نفّذ الأمر <code dir="ltr">schema:dump</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> schema:dump</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># Dump the current database schema and prune all existing migrations...</span></span>
+<span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> schema:dump</span><span class="k1"> --prune</span></span></code></pre></div>
+<p>عند تنفيذ هذا الأمر سيكتب Laravel ملف «مخطط» (schema) في المجلد <code dir="ltr">database/schema</code> داخل تطبيقك. ويطابق اسم ملف المخطط اسم اتصال قاعدة البيانات. وعندئذ، حين تحاول تهجير قاعدة بياناتك ولم يكن قد نُفّذ أي تهجير آخر، سينفّذ Laravel أولًا عبارات SQL الموجودة في ملف المخطط الخاص باتصال قاعدة البيانات الذي تستخدمه. وبعد تنفيذ عبارات SQL في ملف المخطط، سينفّذ Laravel ما تبقّى من التهجيرات التي لم تكن جزءًا من تفريغ المخطط.</p>
+<p>إذا كانت اختبارات تطبيقك تستخدم اتصال قاعدة بيانات مختلفًا عن الذي تستخدمه عادةً أثناء التطوير المحلي، فتأكد من أنك فرّغت ملف مخطط باستخدام ذلك الاتصال حتى تتمكن اختباراتك من بناء قاعدة بياناتك. وقد يناسبك فعل ذلك بعد تفريغ اتصال قاعدة البيانات الذي تستخدمه عادةً أثناء التطوير المحلي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> schema:dump</span></span>
+<span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> schema:dump</span><span class="k1"> --database=testing</span><span class="k1"> --prune</span></span></code></pre></div>
+<p>يجب أن تُودع ملف مخطط قاعدة بياناتك في نظام التحكم في المصدر، حتى يتمكن المطورون الجدد في فريقك من إنشاء البنية الأولية لقاعدة بيانات تطبيقك بسرعة.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>دمج التهجيرات متاح فقط لقواعد بيانات MariaDB وMySQL وPostgreSQL وSQLite، ويستخدم عميل سطر الأوامر الخاص بقاعدة البيانات.</p>
+</div>
+
+<h2 id="migration-structure">بنية التهجير<a class="anchor" href="#migration-structure" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يحتوي صنف التهجير على تابعين: <code dir="ltr">up</code> و<code dir="ltr">down</code>. يُستخدم التابع <code dir="ltr">up</code> لإضافة جداول أو أعمدة أو فهارس جديدة إلى قاعدة بياناتك، بينما يجب أن يعكس التابع <code dir="ltr">down</code> العمليات التي نفّذها التابع <code dir="ltr">up</code>.</p>
+<p>وداخل كلا التابعين يمكنك استخدام منشئ المخططات (schema builder) في Laravel لإنشاء الجداول وتعديلها بصياغة معبّرة. ولمعرفة جميع التوابع المتاحة في منشئ <code dir="ltr">Schema</code>، <a href="#creating-tables">اطّلع على توثيقه</a>. فعلى سبيل المثال، ينشئ التهجير التالي جدولًا اسمه <code dir="ltr">flights</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Migrations\Migration</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Schema\Blueprint</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schema</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k0"> new</span><span class="k0"> class</span><span class="k0"> extends</span><span class="k3"> Migration</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Run the migrations.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> up</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Schema</span><span class="k0">::</span><span class="k3">create</span><span class="k2">(</span><span class="k4">'flights'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">            $table</span><span class="k0">-></span><span class="k3">id</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">            $table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">            $table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'airline'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">            $table</span><span class="k0">-></span><span class="k3">timestamps</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Reverse the migrations.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> down</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Schema</span><span class="k0">::</span><span class="k3">drop</span><span class="k2">(</span><span class="k4">'flights'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">};</span></span></code></pre></div>
+
+<h4 id="setting-the-migration-connection">تحديد اتصال التهجير<a class="anchor" href="#setting-the-migration-connection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان تهجيرك سيتعامل مع اتصال قاعدة بيانات غير اتصال قاعدة البيانات الافتراضي في تطبيقك، فيجب أن تضبط الخاصية <code dir="ltr">$connection</code> في التهجير:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * The database connection that should be used by the migration.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@var</span><span class="k0"> string</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">protected</span><span class="k2"> $connection </span><span class="k0">=</span><span class="k4"> 'pgsql'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Run the migrations.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> up</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="skipping-migrations">تخطي التهجيرات<a class="anchor" href="#skipping-migrations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>أحيانًا يكون التهجير مخصصًا لدعم ميزة لم تُفعَّل بعد، ولا تريد تنفيذه الآن. في هذه الحالة يمكنك تعريف التابع <code dir="ltr">shouldRun</code> في التهجير. فإذا أرجع التابع <code dir="ltr">shouldRun</code> القيمة <code dir="ltr">false</code>، فسيُتخطّى التهجير:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Flight</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Determine if this migration should run.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> shouldRun</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> bool</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> Feature</span><span class="k0">::</span><span class="k3">active</span><span class="k2">(</span><span class="k1">Flight</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="running-migrations">تنفيذ التهجيرات<a class="anchor" href="#running-migrations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لتنفيذ جميع التهجيرات المعلّقة لديك، نفّذ أمر Artisan المسمى <code dir="ltr">migrate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span></span></code></pre></div>
+<p>إذا أردت معرفة التهجيرات التي نُفّذت بالفعل والتي ما زالت معلّقة، فيمكنك استخدام أمر Artisan المسمى <code dir="ltr">migrate:status</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:status</span></span></code></pre></div>
+<p>إذا مرّرت الخيار <code dir="ltr">--step</code> إلى الأمر <code dir="ltr">migrate</code>، فسينفّذ الأمر كل تهجير في دفعة (batch) مستقلة، مما يتيح لك لاحقًا التراجع عن تهجيرات فردية باستخدام الأمر <code dir="ltr">migrate:rollback</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span><span class="k1"> --step</span></span></code></pre></div>
+<p>إذا أردت الاطلاع على عبارات SQL التي ستنفّذها التهجيرات دون تنفيذها فعليًا، فيمكنك تمرير الراية <code dir="ltr">--pretend</code> إلى الأمر <code dir="ltr">migrate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span><span class="k1"> --pretend</span></span></code></pre></div>
+
+<h4 id="isolating-migration-execution">عزل تنفيذ التهجيرات<a class="anchor" href="#isolating-migration-execution" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تنشر تطبيقك على عدة خوادم وتنفّذ التهجيرات ضمن عملية النشر، فمن المرجح أنك لا تريد أن يحاول خادمان تهجير قاعدة البيانات في الوقت نفسه. ولتجنب ذلك، يمكنك استخدام الخيار <code dir="ltr">isolated</code> عند استدعاء الأمر <code dir="ltr">migrate</code>.</p>
+<p>عند تمرير الخيار <code dir="ltr">isolated</code>، سيحصل Laravel على قفل ذرّي (atomic lock) باستخدام مشغّل (driver) ذاكرة التخزين المؤقت في تطبيقك قبل محاولة تنفيذ التهجيرات. وأي محاولات أخرى لتنفيذ الأمر <code dir="ltr">migrate</code> أثناء بقاء هذا القفل لن تُنفَّذ، لكن الأمر سينتهي مع ذلك برمز خروج يدل على النجاح:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span><span class="k1"> --isolated</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لاستخدام هذه الميزة، يجب أن يكون مشغّل ذاكرة التخزين المؤقت الافتراضي في تطبيقك <code dir="ltr">memcached</code> أو <code dir="ltr">redis</code> أو <code dir="ltr">dynamodb</code> أو <code dir="ltr">database</code> أو <code dir="ltr">file</code> أو <code dir="ltr">array</code>. إضافةً إلى ذلك، يجب أن تتصل جميع الخوادم بخادم ذاكرة التخزين المؤقت المركزي نفسه.</p>
+</div>
+
+<h4 id="forcing-migrations-to-run-in-production">فرض تنفيذ التهجيرات في بيئة الإنتاج<a class="anchor" href="#forcing-migrations-to-run-in-production" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعض عمليات التهجير مدمّرة، أي إنها قد تتسبب في فقدان البيانات. وحمايةً لك من تنفيذ هذه الأوامر على قاعدة بيانات بيئة الإنتاج، سيُطلب منك تأكيد التنفيذ قبل تشغيلها. ولفرض تنفيذ الأوامر دون هذا السؤال، استخدم الراية <code dir="ltr">--force</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span><span class="k1"> --force</span></span></code></pre></div>
+
+<h3 id="rolling-back-migrations">التراجع عن التهجيرات<a class="anchor" href="#rolling-back-migrations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>للتراجع عن آخر عملية تهجير، يمكنك استخدام أمر Artisan المسمى <code dir="ltr">rollback</code>. يتراجع هذا الأمر عن آخر «دفعة» (batch) من التهجيرات، وقد تضم عدة ملفات تهجير:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:rollback</span></span></code></pre></div>
+<p>يمكنك التراجع عن عدد محدود من التهجيرات بتمرير الخيار <code dir="ltr">step</code> إلى الأمر <code dir="ltr">rollback</code>. فعلى سبيل المثال، سيتراجع الأمر التالي عن آخر خمسة تهجيرات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:rollback</span><span class="k1"> --step=5</span></span></code></pre></div>
+<p>ويمكنك التراجع عن «دفعة» معينة من التهجيرات بتمرير الخيار <code dir="ltr">batch</code> إلى الأمر <code dir="ltr">rollback</code>، حيث يقابل الخيار <code dir="ltr">batch</code> قيمة دفعة في جدول <code dir="ltr">migrations</code> بقاعدة بيانات تطبيقك. فعلى سبيل المثال، سيتراجع الأمر التالي عن جميع تهجيرات الدفعة الثالثة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:rollback</span><span class="k1"> --batch=3</span></span></code></pre></div>
+<p>إذا أردت الاطلاع على عبارات SQL التي ستنفّذها التهجيرات دون تنفيذها فعليًا، فيمكنك تمرير الراية <code dir="ltr">--pretend</code> إلى الأمر <code dir="ltr">migrate:rollback</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:rollback</span><span class="k1"> --pretend</span></span></code></pre></div>
+<p>يتراجع الأمر <code dir="ltr">migrate:reset</code> عن جميع تهجيرات تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:reset</span></span></code></pre></div>
+
+<h4 id="roll-back-migrate-using-a-single-command">التراجع وإعادة التهجير بأمر واحد<a class="anchor" href="#roll-back-migrate-using-a-single-command" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتراجع الأمر <code dir="ltr">migrate:refresh</code> عن جميع تهجيراتك ثم ينفّذ الأمر <code dir="ltr">migrate</code>. وهذا الأمر يعيد عمليًا إنشاء قاعدة بياناتك بالكامل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:refresh</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># Refresh the database and run all database seeds...</span></span>
+<span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:refresh</span><span class="k1"> --seed</span></span></code></pre></div>
+<p>يمكنك التراجع عن عدد محدود من التهجيرات وإعادة تنفيذها بتمرير الخيار <code dir="ltr">step</code> إلى الأمر <code dir="ltr">refresh</code>. فعلى سبيل المثال، سيتراجع الأمر التالي عن آخر خمسة تهجيرات ثم يعيد تنفيذها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:refresh</span><span class="k1"> --step=5</span></span></code></pre></div>
+
+<h4 id="drop-all-tables-migrate">حذف جميع الجداول ثم التهجير<a class="anchor" href="#drop-all-tables-migrate" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يحذف الأمر <code dir="ltr">migrate:fresh</code> جميع الجداول من قاعدة البيانات ثم ينفّذ الأمر <code dir="ltr">migrate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:fresh</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:fresh</span><span class="k1"> --seed</span></span></code></pre></div>
+<p>افتراضيًا لا يحذف الأمر <code dir="ltr">migrate:fresh</code> إلا جداول اتصال قاعدة البيانات الافتراضي. ومع ذلك يمكنك استخدام الخيار <code dir="ltr">--database</code> لتحديد اتصال قاعدة البيانات الذي يجب تهجيره. ويجب أن يطابق اسم الاتصال اتصالًا معرّفًا في <a href="/php-docs-ar/docs/configuration/">ملف إعدادات</a> قاعدة البيانات <code dir="ltr">database</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate:fresh</span><span class="k1"> --database=admin</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>يحذف الأمر <code dir="ltr">migrate:fresh</code> جميع جداول قاعدة البيانات بغض النظر عن بادئتها. لذا يجب استخدام هذا الأمر بحذر عند التطوير على قاعدة بيانات مشتركة مع تطبيقات أخرى.</p>
+</div>
+
+<h2 id="tables">الجداول<a class="anchor" href="#tables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="creating-tables">إنشاء الجداول<a class="anchor" href="#creating-tables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإنشاء جدول جديد في قاعدة البيانات، استخدم التابع <code dir="ltr">create</code> في الواجهة الساكنة <code dir="ltr">Schema</code>. يقبل التابع <code dir="ltr">create</code> وسيطين: الأول اسم الجدول، والثاني دالة مغلقة (closure) تستقبل كائن <code dir="ltr">Blueprint</code> يمكن استخدامه لتعريف الجدول الجديد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Schema\Blueprint</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schema</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">create</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">id</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">timestamps</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>عند إنشاء الجدول، يمكنك استخدام أي من <a href="#creating-columns">توابع الأعمدة</a> في منشئ المخططات لتعريف أعمدة الجدول.</p>
+
+<h4 id="determining-table-column-existence">التحقق من وجود جدول أو عمود<a class="anchor" href="#determining-table-column-existence" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك التحقق من وجود جدول أو عمود أو فهرس باستخدام التوابع <code dir="ltr">hasTable</code> و<code dir="ltr">hasColumn</code> و<code dir="ltr">hasIndex</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Schema</span><span class="k0">::</span><span class="k3">hasTable</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // The "users" table exists...</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Schema</span><span class="k0">::</span><span class="k3">hasColumn</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k4">'email'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // The "users" table exists and has an "email" column...</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Schema</span><span class="k0">::</span><span class="k3">hasIndex</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, [</span><span class="k4">'email'</span><span class="k2">], </span><span class="k4">'unique'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // The "users" table exists and has a unique index on the "email" column...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="database-connection-table-options">اتصال قاعدة البيانات وخيارات الجدول<a class="anchor" href="#database-connection-table-options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تنفيذ عملية على المخطط عبر اتصال قاعدة بيانات غير الاتصال الافتراضي في تطبيقك، فاستخدم التابع <code dir="ltr">connection</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">connection</span><span class="k2">(</span><span class="k4">'sqlite'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">create</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">id</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>إضافةً إلى ذلك، يمكن استخدام عدد من الخصائص والتوابع الأخرى لتحديد جوانب أخرى من إنشاء الجدول. فيمكن استخدام الخاصية <code dir="ltr">engine</code> لتحديد محرك التخزين للجدول عند استخدام MariaDB أو MySQL:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">create</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">engine</span><span class="k2">(</span><span class="k4">'InnoDB'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ويمكن استخدام الخاصيتين <code dir="ltr">charset</code> و<code dir="ltr">collation</code> لتحديد مجموعة المحارف وترتيب المقارنة للجدول المُنشأ عند استخدام MariaDB أو MySQL:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">create</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">charset</span><span class="k2">(</span><span class="k4">'utf8mb4'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">collation</span><span class="k2">(</span><span class="k4">'utf8mb4_unicode_ci'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ويمكن استخدام التابع <code dir="ltr">temporary</code> للإشارة إلى أن الجدول يجب أن يكون «مؤقتًا». والجداول المؤقتة لا تظهر إلا لجلسة قاعدة البيانات الخاصة بالاتصال الحالي، وتُحذف تلقائيًا عند إغلاق الاتصال:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">create</span><span class="k2">(</span><span class="k4">'calculations'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">temporary</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>إذا أردت إضافة «تعليق» إلى جدول في قاعدة البيانات، فيمكنك استدعاء التابع <code dir="ltr">comment</code> على نسخة الجدول. وتعليقات الجداول مدعومة حاليًا في MariaDB وMySQL وPostgreSQL فقط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">create</span><span class="k2">(</span><span class="k4">'calculations'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">comment</span><span class="k2">(</span><span class="k4">'Business calculations'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="updating-tables">تحديث الجداول<a class="anchor" href="#updating-tables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام التابع <code dir="ltr">table</code> في الواجهة الساكنة <code dir="ltr">Schema</code> لتحديث الجداول الموجودة. وكالتابع <code dir="ltr">create</code>، يقبل التابع <code dir="ltr">table</code> وسيطين: اسم الجدول، ودالة مغلقة تستقبل نسخة من <code dir="ltr">Blueprint</code> يمكنك استخدامها لإضافة أعمدة أو فهارس إلى الجدول:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Schema\Blueprint</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schema</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">integer</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="renaming-and-dropping-tables">إعادة تسمية الجداول وحذفها<a class="anchor" href="#renaming-and-dropping-tables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإعادة تسمية جدول موجود في قاعدة البيانات، استخدم التابع <code dir="ltr">rename</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schema</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">rename</span><span class="k2">($from, $to);</span></span></code></pre></div>
+<p>ولحذف جدول موجود، يمكنك استخدام التابع <code dir="ltr">drop</code> أو <code dir="ltr">dropIfExists</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">drop</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">dropIfExists</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="renaming-tables-with-foreign-keys">إعادة تسمية الجداول التي تحتوي على مفاتيح أجنبية<a class="anchor" href="#renaming-tables-with-foreign-keys" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قبل إعادة تسمية جدول، تأكد من أن أي قيود مفاتيح أجنبية في الجدول لها اسم صريح في ملفات التهجير، بدلًا من ترك Laravel يعيّن اسمًا مبنيًا على الاصطلاح. وإلا فسيشير اسم قيد المفتاح الأجنبي إلى اسم الجدول القديم.</p>
+
+<h2 id="columns">الأعمدة<a class="anchor" href="#columns" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="creating-columns">إنشاء الأعمدة<a class="anchor" href="#creating-columns" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام التابع <code dir="ltr">table</code> في الواجهة الساكنة <code dir="ltr">Schema</code> لتحديث الجداول الموجودة. وكالتابع <code dir="ltr">create</code>، يقبل التابع <code dir="ltr">table</code> وسيطين: اسم الجدول، ودالة مغلقة تستقبل نسخة من <code dir="ltr">Illuminate\Database\Schema\Blueprint</code> يمكنك استخدامها لإضافة أعمدة إلى الجدول:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Schema\Blueprint</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schema</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">integer</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="available-column-types">أنواع الأعمدة المتاحة<a class="anchor" href="#available-column-types" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يوفّر مخطط الجدول (blueprint) في منشئ المخططات توابع متنوعة تقابل أنواع الأعمدة المختلفة التي يمكنك إضافتها إلى جداول قاعدة بياناتك. وجميع التوابع المتاحة مدرجة في الجدول أدناه:</p>
+
+
+<h4 id="booleans-method-list">الأنواع المنطقية<a class="anchor" href="#booleans-method-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="collection-method-list" markdown="1" dir="ltr">
+<p><bdi dir="ltr"><a href="#column-method-boolean" dir="ltr">boolean</a></bdi></p>
+</div>
+
+<h4 id="strings-and-texts-method-list">أنواع السلاسل النصية والنصوص<a class="anchor" href="#strings-and-texts-method-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="collection-method-list" markdown="1" dir="ltr">
+<p><bdi dir="ltr"><a href="#column-method-char" dir="ltr">char</a>
+<a href="#column-method-longText" dir="ltr">longText</a>
+<a href="#column-method-mediumText" dir="ltr">mediumText</a>
+<a href="#column-method-string" dir="ltr">string</a>
+<a href="#column-method-text" dir="ltr">text</a>
+<a href="#column-method-tinyText" dir="ltr">tinyText</a></bdi></p>
+</div>
+
+<h4 id="numbers--method-list">الأنواع الرقمية<a class="anchor" href="#numbers--method-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="collection-method-list" markdown="1" dir="ltr">
+<p><bdi dir="ltr"><a href="#column-method-bigIncrements" dir="ltr">bigIncrements</a>
+<a href="#column-method-bigInteger" dir="ltr">bigInteger</a>
+<a href="#column-method-decimal" dir="ltr">decimal</a>
+<a href="#column-method-double" dir="ltr">double</a>
+<a href="#column-method-float" dir="ltr">float</a>
+<a href="#column-method-id" dir="ltr">id</a>
+<a href="#column-method-increments" dir="ltr">increments</a>
+<a href="#column-method-integer" dir="ltr">integer</a>
+<a href="#column-method-mediumIncrements" dir="ltr">mediumIncrements</a>
+<a href="#column-method-mediumInteger" dir="ltr">mediumInteger</a>
+<a href="#column-method-smallIncrements" dir="ltr">smallIncrements</a>
+<a href="#column-method-smallInteger" dir="ltr">smallInteger</a>
+<a href="#column-method-tinyIncrements" dir="ltr">tinyIncrements</a>
+<a href="#column-method-tinyInteger" dir="ltr">tinyInteger</a>
+<a href="#column-method-unsignedBigInteger" dir="ltr">unsignedBigInteger</a>
+<a href="#column-method-unsignedInteger" dir="ltr">unsignedInteger</a>
+<a href="#column-method-unsignedMediumInteger" dir="ltr">unsignedMediumInteger</a>
+<a href="#column-method-unsignedSmallInteger" dir="ltr">unsignedSmallInteger</a>
+<a href="#column-method-unsignedTinyInteger" dir="ltr">unsignedTinyInteger</a></bdi></p>
+</div>
+
+<h4 id="dates-and-times-method-list">أنواع التاريخ والوقت<a class="anchor" href="#dates-and-times-method-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="collection-method-list" markdown="1" dir="ltr">
+<p><bdi dir="ltr"><a href="#column-method-dateTime" dir="ltr">dateTime</a>
+<a href="#column-method-dateTimeTz" dir="ltr">dateTimeTz</a>
+<a href="#column-method-date" dir="ltr">date</a>
+<a href="#column-method-time" dir="ltr">time</a>
+<a href="#column-method-timeTz" dir="ltr">timeTz</a>
+<a href="#column-method-timestamp" dir="ltr">timestamp</a>
+<a href="#column-method-timestamps" dir="ltr">timestamps</a>
+<a href="#column-method-timestampsTz" dir="ltr">timestampsTz</a>
+<a href="#column-method-softDeletes" dir="ltr">softDeletes</a>
+<a href="#column-method-softDeletesTz" dir="ltr">softDeletesTz</a>
+<a href="#column-method-year" dir="ltr">year</a></bdi></p>
+</div>
+
+<h4 id="binaries-method-list">الأنواع الثنائية<a class="anchor" href="#binaries-method-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="collection-method-list" markdown="1" dir="ltr">
+<p><bdi dir="ltr"><a href="#column-method-binary" dir="ltr">binary</a></bdi></p>
+</div>
+
+<h4 id="object-and-jsons-method-list">أنواع الكائنات وJSON<a class="anchor" href="#object-and-jsons-method-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="collection-method-list" markdown="1" dir="ltr">
+<p><bdi dir="ltr"><a href="#column-method-json" dir="ltr">json</a>
+<a href="#column-method-jsonb" dir="ltr">jsonb</a></bdi></p>
+</div>
+
+<h4 id="uuids-and-ulids-method-list">أنواع UUID وULID<a class="anchor" href="#uuids-and-ulids-method-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="collection-method-list" markdown="1" dir="ltr">
+<p><bdi dir="ltr"><a href="#column-method-ulid" dir="ltr">ulid</a>
+<a href="#column-method-ulidMorphs" dir="ltr">ulidMorphs</a>
+<a href="#column-method-uuid" dir="ltr">uuid</a>
+<a href="#column-method-uuidMorphs" dir="ltr">uuidMorphs</a>
+<a href="#column-method-nullableUlidMorphs" dir="ltr">nullableUlidMorphs</a>
+<a href="#column-method-nullableUuidMorphs" dir="ltr">nullableUuidMorphs</a></bdi></p>
+</div>
+
+<h4 id="spatials-method-list">الأنواع المكانية<a class="anchor" href="#spatials-method-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="collection-method-list" markdown="1" dir="ltr">
+<p><bdi dir="ltr"><a href="#column-method-geography" dir="ltr">geography</a>
+<a href="#column-method-geometry" dir="ltr">geometry</a></bdi></p>
+</div>
+
+<h4 id="relationship-method-list">أنواع العلاقات<a class="anchor" href="#relationship-method-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="collection-method-list" markdown="1" dir="ltr">
+<p><bdi dir="ltr"><a href="#column-method-foreignId" dir="ltr">foreignId</a>
+<a href="#column-method-foreignIdFor" dir="ltr">foreignIdFor</a>
+<a href="#column-method-foreignUlid" dir="ltr">foreignUlid</a>
+<a href="#column-method-foreignUuid" dir="ltr">foreignUuid</a>
+<a href="#column-method-foreignUuidFor" dir="ltr">foreignUuidFor</a>
+<a href="#column-method-morphs" dir="ltr">morphs</a>
+<a href="#column-method-nullableMorphs" dir="ltr">nullableMorphs</a></bdi></p>
+</div>
+
+<h4 id="specifics-method-list">الأنواع الخاصة<a class="anchor" href="#specifics-method-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="collection-method-list" markdown="1" dir="ltr">
+<p><bdi dir="ltr"><a href="#column-method-enum" dir="ltr">enum</a>
+<a href="#column-method-set" dir="ltr">set</a>
+<a href="#column-method-macAddress" dir="ltr">macAddress</a>
+<a href="#column-method-ipAddress" dir="ltr">ipAddress</a>
+<a href="#column-method-rememberToken" dir="ltr">rememberToken</a>
+<a href="#column-method-vector" dir="ltr">vector</a></bdi></p>
+</div>
+
+<h4 id="column-method-bigIncrements" class="collection-method first-collection-method"><code dir="ltr">bigIncrements()</code><a class="anchor" href="#column-method-bigIncrements" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">bigIncrements</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED BIGINT</code> (مفتاح أساسي) ذا ترقيم تلقائي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">bigIncrements</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-bigInteger" class="collection-method"><code dir="ltr">bigInteger()</code><a class="anchor" href="#column-method-bigInteger" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">bigInteger</code> عمودًا مكافئًا لـ<code dir="ltr">BIGINT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">bigInteger</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-binary" class="collection-method"><code dir="ltr">binary()</code><a class="anchor" href="#column-method-binary" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">binary</code> عمودًا مكافئًا لـ<code dir="ltr">BLOB</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">binary</span><span class="k2">(</span><span class="k4">'photo'</span><span class="k2">);</span></span></code></pre></div>
+<p>عند استخدام MySQL أو MariaDB أو SQL Server، يمكنك تمرير الوسيطين <code dir="ltr">length</code> و<code dir="ltr">fixed</code> لإنشاء عمود مكافئ لـ<code dir="ltr">VARBINARY</code> أو <code dir="ltr">BINARY</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">binary</span><span class="k2">(</span><span class="k4">'data'</span><span class="k2">, </span><span class="k3">length</span><span class="k2">: </span><span class="k1">16</span><span class="k2">); </span><span class="k5">// VARBINARY(16)</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">binary</span><span class="k2">(</span><span class="k4">'data'</span><span class="k2">, </span><span class="k3">length</span><span class="k2">: </span><span class="k1">16</span><span class="k2">, </span><span class="k3">fixed</span><span class="k2">: </span><span class="k1">true</span><span class="k2">); </span><span class="k5">// BINARY(16)</span></span></code></pre></div>
+
+<h4 id="column-method-boolean" class="collection-method"><code dir="ltr">boolean()</code><a class="anchor" href="#column-method-boolean" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">boolean</code> عمودًا مكافئًا لـ<code dir="ltr">BOOLEAN</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">boolean</span><span class="k2">(</span><span class="k4">'confirmed'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-char" class="collection-method"><code dir="ltr">char()</code><a class="anchor" href="#column-method-char" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">char</code> عمودًا مكافئًا لـ<code dir="ltr">CHAR</code> بطول معيّن:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">char</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k3">length</span><span class="k2">: </span><span class="k1">100</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-dateTimeTz" class="collection-method"><code dir="ltr">dateTimeTz()</code><a class="anchor" href="#column-method-dateTimeTz" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">dateTimeTz</code> عمودًا مكافئًا لـ<code dir="ltr">DATETIME</code> (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">dateTimeTz</span><span class="k2">(</span><span class="k4">'created_at'</span><span class="k2">, </span><span class="k3">precision</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-dateTime" class="collection-method"><code dir="ltr">dateTime()</code><a class="anchor" href="#column-method-dateTime" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">dateTime</code> عمودًا مكافئًا لـ<code dir="ltr">DATETIME</code> بدقة اختيارية لأجزاء الثانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">dateTime</span><span class="k2">(</span><span class="k4">'created_at'</span><span class="k2">, </span><span class="k3">precision</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-date" class="collection-method"><code dir="ltr">date()</code><a class="anchor" href="#column-method-date" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">date</code> عمودًا مكافئًا لـ<code dir="ltr">DATE</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">date</span><span class="k2">(</span><span class="k4">'created_at'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-decimal" class="collection-method"><code dir="ltr">decimal()</code><a class="anchor" href="#column-method-decimal" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">decimal</code> عمودًا مكافئًا لـ<code dir="ltr">DECIMAL</code> بالدقة (إجمالي الأرقام) والمقياس (المنازل العشرية) المعطيين:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">decimal</span><span class="k2">(</span><span class="k4">'amount'</span><span class="k2">, </span><span class="k3">total</span><span class="k2">: </span><span class="k1">8</span><span class="k2">, </span><span class="k3">places</span><span class="k2">: </span><span class="k1">2</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-double" class="collection-method"><code dir="ltr">double()</code><a class="anchor" href="#column-method-double" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">double</code> عمودًا مكافئًا لـ<code dir="ltr">DOUBLE</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">double</span><span class="k2">(</span><span class="k4">'amount'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-enum" class="collection-method"><code dir="ltr">enum()</code><a class="anchor" href="#column-method-enum" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">enum</code> عمودًا مكافئًا لـ<code dir="ltr">ENUM</code> بالقيم الصالحة المعطاة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">enum</span><span class="k2">(</span><span class="k4">'difficulty'</span><span class="k2">, [</span><span class="k4">'easy'</span><span class="k2">, </span><span class="k4">'hard'</span><span class="k2">]);</span></span></code></pre></div>
+<p>وبالطبع يمكنك استخدام التابع <code dir="ltr">Enum::cases()</code> بدلًا من تعريف مصفوفة القيم المسموح بها يدويًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Enums\Difficulty</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">enum</span><span class="k2">(</span><span class="k4">'difficulty'</span><span class="k2">, </span><span class="k1">Difficulty</span><span class="k0">::</span><span class="k3">cases</span><span class="k2">());</span></span></code></pre></div>
+
+<h4 id="column-method-float" class="collection-method"><code dir="ltr">float()</code><a class="anchor" href="#column-method-float" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">float</code> عمودًا مكافئًا لـ<code dir="ltr">FLOAT</code> بالدقة المعطاة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">float</span><span class="k2">(</span><span class="k4">'amount'</span><span class="k2">, </span><span class="k3">precision</span><span class="k2">: </span><span class="k1">53</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-foreignId" class="collection-method"><code dir="ltr">foreignId()</code><a class="anchor" href="#column-method-foreignId" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">foreignId</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED BIGINT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">foreignId</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-foreignIdFor" class="collection-method"><code dir="ltr">foreignIdFor()</code><a class="anchor" href="#column-method-foreignIdFor" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يضيف التابع <code dir="ltr">foreignIdFor</code> عمودًا مكافئًا باسم <code dir="ltr">{column}_id</code> لصنف نموذج معيّن. ويكون نوع العمود <code dir="ltr">UNSIGNED BIGINT</code> أو <code dir="ltr">CHAR(36)</code> أو <code dir="ltr">CHAR(26)</code> بحسب نوع مفتاح النموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">foreignIdFor</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-foreignUlid" class="collection-method"><code dir="ltr">foreignUlid()</code><a class="anchor" href="#column-method-foreignUlid" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">foreignUlid</code> عمودًا مكافئًا لـ<code dir="ltr">ULID</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">foreignUlid</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-foreignUuid" class="collection-method"><code dir="ltr">foreignUuid()</code><a class="anchor" href="#column-method-foreignUuid" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">foreignUuid</code> عمودًا مكافئًا لـ<code dir="ltr">UUID</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">foreignUuid</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-foreignUuidFor" class="collection-method"><code dir="ltr">foreignUuidFor()</code><a class="anchor" href="#column-method-foreignUuidFor" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يضيف التابع <code dir="ltr">foreignUuidFor</code> عمودًا مكافئًا لـUUID باسم <code dir="ltr">{column}_id</code> لصنف نموذج معيّن:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">foreignUuidFor</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-geography" class="collection-method"><code dir="ltr">geography()</code><a class="anchor" href="#column-method-geography" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">geography</code> عمودًا مكافئًا لـ<code dir="ltr">GEOGRAPHY</code> بالنوع المكاني ومعرّف SRID (معرّف النظام المرجعي المكاني) المعطيين:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">geography</span><span class="k2">(</span><span class="k4">'coordinates'</span><span class="k2">, </span><span class="k3">subtype</span><span class="k2">: </span><span class="k4">'point'</span><span class="k2">, </span><span class="k3">srid</span><span class="k2">: </span><span class="k1">4326</span><span class="k2">);</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يعتمد دعم الأنواع المكانية على مشغّل (driver) قاعدة بياناتك. يُرجى مراجعة توثيق قاعدة بياناتك. وإذا كان تطبيقك يستخدم قاعدة بيانات PostgreSQL، فيجب تثبيت الامتداد <a href="https://postgis.net" dir="ltr">PostGIS</a> قبل أن تتمكن من استخدام التابع <code dir="ltr">geography</code>.</p>
+</div>
+
+<h4 id="column-method-geometry" class="collection-method"><code dir="ltr">geometry()</code><a class="anchor" href="#column-method-geometry" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">geometry</code> عمودًا مكافئًا لـ<code dir="ltr">GEOMETRY</code> بالنوع المكاني ومعرّف SRID (معرّف النظام المرجعي المكاني) المعطيين:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">geometry</span><span class="k2">(</span><span class="k4">'positions'</span><span class="k2">, </span><span class="k3">subtype</span><span class="k2">: </span><span class="k4">'point'</span><span class="k2">, </span><span class="k3">srid</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يعتمد دعم الأنواع المكانية على مشغّل قاعدة بياناتك. يُرجى مراجعة توثيق قاعدة بياناتك. وإذا كان تطبيقك يستخدم قاعدة بيانات PostgreSQL، فيجب تثبيت الامتداد <a href="https://postgis.net" dir="ltr">PostGIS</a> قبل أن تتمكن من استخدام التابع <code dir="ltr">geometry</code>.</p>
+</div>
+
+<h4 id="column-method-id" class="collection-method"><code dir="ltr">id()</code><a class="anchor" href="#column-method-id" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>التابع <code dir="ltr">id</code> اسم مستعار (alias) للتابع <code dir="ltr">bigIncrements</code>. وافتراضيًا سينشئ التابع عمودًا باسم <code dir="ltr">id</code>، لكن يمكنك تمرير اسم عمود إذا أردت إعطاء العمود اسمًا مختلفًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">id</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="column-method-increments" class="collection-method"><code dir="ltr">increments()</code><a class="anchor" href="#column-method-increments" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">increments</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED INTEGER</code> ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">increments</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-integer" class="collection-method"><code dir="ltr">integer()</code><a class="anchor" href="#column-method-integer" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">integer</code> عمودًا مكافئًا لـ<code dir="ltr">INTEGER</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">integer</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-ipAddress" class="collection-method"><code dir="ltr">ipAddress()</code><a class="anchor" href="#column-method-ipAddress" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">ipAddress</code> عمودًا مكافئًا لـ<code dir="ltr">VARCHAR</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">ipAddress</span><span class="k2">(</span><span class="k4">'visitor'</span><span class="k2">);</span></span></code></pre></div>
+<p>وعند استخدام PostgreSQL سيُنشأ عمود من النوع <code dir="ltr">INET</code>.</p>
+
+<h4 id="column-method-json" class="collection-method"><code dir="ltr">json()</code><a class="anchor" href="#column-method-json" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">json</code> عمودًا مكافئًا لـ<code dir="ltr">JSON</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">json</span><span class="k2">(</span><span class="k4">'options'</span><span class="k2">);</span></span></code></pre></div>
+<p>وعند استخدام SQLite سيُنشأ عمود من النوع <code dir="ltr">TEXT</code>.</p>
+
+<h4 id="column-method-jsonb" class="collection-method"><code dir="ltr">jsonb()</code><a class="anchor" href="#column-method-jsonb" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">jsonb</code> عمودًا مكافئًا لـ<code dir="ltr">JSONB</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">jsonb</span><span class="k2">(</span><span class="k4">'options'</span><span class="k2">);</span></span></code></pre></div>
+<p>وعند استخدام SQLite سيُنشأ عمود من النوع <code dir="ltr">TEXT</code>.</p>
+
+<h4 id="column-method-longText" class="collection-method"><code dir="ltr">longText()</code><a class="anchor" href="#column-method-longText" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">longText</code> عمودًا مكافئًا لـ<code dir="ltr">LONGTEXT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">longText</span><span class="k2">(</span><span class="k4">'description'</span><span class="k2">);</span></span></code></pre></div>
+<p>وعند استخدام MySQL أو MariaDB، يمكنك تطبيق مجموعة المحارف <code dir="ltr">binary</code> على العمود لإنشاء عمود مكافئ لـ<code dir="ltr">LONGBLOB</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">longText</span><span class="k2">(</span><span class="k4">'data'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">charset</span><span class="k2">(</span><span class="k4">'binary'</span><span class="k2">); </span><span class="k5">// LONGBLOB</span></span></code></pre></div>
+
+<h4 id="column-method-macAddress" class="collection-method"><code dir="ltr">macAddress()</code><a class="anchor" href="#column-method-macAddress" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">macAddress</code> عمودًا مخصصًا لتخزين عنوان MAC. وفي بعض أنظمة قواعد البيانات، مثل PostgreSQL، يوجد نوع عمود مخصص لهذا النوع من البيانات، بينما تستخدم أنظمة أخرى عمودًا مكافئًا للسلسلة النصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">macAddress</span><span class="k2">(</span><span class="k4">'device'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-mediumIncrements" class="collection-method"><code dir="ltr">mediumIncrements()</code><a class="anchor" href="#column-method-mediumIncrements" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">mediumIncrements</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED MEDIUMINT</code> ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">mediumIncrements</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-mediumInteger" class="collection-method"><code dir="ltr">mediumInteger()</code><a class="anchor" href="#column-method-mediumInteger" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">mediumInteger</code> عمودًا مكافئًا لـ<code dir="ltr">MEDIUMINT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">mediumInteger</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-mediumText" class="collection-method"><code dir="ltr">mediumText()</code><a class="anchor" href="#column-method-mediumText" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">mediumText</code> عمودًا مكافئًا لـ<code dir="ltr">MEDIUMTEXT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">mediumText</span><span class="k2">(</span><span class="k4">'description'</span><span class="k2">);</span></span></code></pre></div>
+<p>وعند استخدام MySQL أو MariaDB، يمكنك تطبيق مجموعة المحارف <code dir="ltr">binary</code> على العمود لإنشاء عمود مكافئ لـ<code dir="ltr">MEDIUMBLOB</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">mediumText</span><span class="k2">(</span><span class="k4">'data'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">charset</span><span class="k2">(</span><span class="k4">'binary'</span><span class="k2">); </span><span class="k5">// MEDIUMBLOB</span></span></code></pre></div>
+
+<h4 id="column-method-morphs" class="collection-method"><code dir="ltr">morphs()</code><a class="anchor" href="#column-method-morphs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>التابع <code dir="ltr">morphs</code> تابع مساعد يضيف عمودًا مكافئًا لـ<code dir="ltr">VARCHAR</code> باسم <code dir="ltr">{column}_type</code> وعمودًا مكافئًا باسم <code dir="ltr">{column}_id</code>. ويكون نوع العمود <code dir="ltr">{column}_id</code> هو <code dir="ltr">UNSIGNED BIGINT</code> أو <code dir="ltr">CHAR(36)</code> أو <code dir="ltr">CHAR(26)</code> بحسب نوع مفتاح النموذج.</p>
+<p>هذا التابع مخصص لتعريف الأعمدة اللازمة لـ<a href="/php-docs-ar/docs/eloquent-relationships/">علاقة Eloquent</a> متعددة الأشكال (polymorphic). في المثال التالي سيُنشأ العمودان <code dir="ltr">taggable_type</code> و<code dir="ltr">taggable_id</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">morphs</span><span class="k2">(</span><span class="k4">'taggable'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-nullableMorphs" class="collection-method"><code dir="ltr">nullableMorphs()</code><a class="anchor" href="#column-method-nullableMorphs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>هذا التابع مشابه للتابع <a href="#column-method-morphs" dir="ltr">morphs</a>، لكن الأعمدة التي ينشئها تقبل القيمة <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">nullableMorphs</span><span class="k2">(</span><span class="k4">'taggable'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-nullableUlidMorphs" class="collection-method"><code dir="ltr">nullableUlidMorphs()</code><a class="anchor" href="#column-method-nullableUlidMorphs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>هذا التابع مشابه للتابع <a href="#column-method-ulidMorphs" dir="ltr">ulidMorphs</a>، لكن الأعمدة التي ينشئها تقبل القيمة <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">nullableUlidMorphs</span><span class="k2">(</span><span class="k4">'taggable'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-nullableUuidMorphs" class="collection-method"><code dir="ltr">nullableUuidMorphs()</code><a class="anchor" href="#column-method-nullableUuidMorphs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>هذا التابع مشابه للتابع <a href="#column-method-uuidMorphs" dir="ltr">uuidMorphs</a>، لكن الأعمدة التي ينشئها تقبل القيمة <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">nullableUuidMorphs</span><span class="k2">(</span><span class="k4">'taggable'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-rememberToken" class="collection-method"><code dir="ltr">rememberToken()</code><a class="anchor" href="#column-method-rememberToken" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">rememberToken</code> عمودًا يقبل <code dir="ltr">null</code> ومكافئًا لـ<code dir="ltr">VARCHAR(100)</code>، مخصصًا لتخزين <a href="/php-docs-ar/docs/authentication/#remembering-users">رمز المصادقة</a> الحالي الخاص بميزة «تذكّرني»:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">rememberToken</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="column-method-set" class="collection-method"><code dir="ltr">set()</code><a class="anchor" href="#column-method-set" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">set</code> عمودًا مكافئًا لـ<code dir="ltr">SET</code> بقائمة القيم الصالحة المعطاة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">set</span><span class="k2">(</span><span class="k4">'flavors'</span><span class="k2">, [</span><span class="k4">'strawberry'</span><span class="k2">, </span><span class="k4">'vanilla'</span><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="column-method-smallIncrements" class="collection-method"><code dir="ltr">smallIncrements()</code><a class="anchor" href="#column-method-smallIncrements" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">smallIncrements</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED SMALLINT</code> ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">smallIncrements</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-smallInteger" class="collection-method"><code dir="ltr">smallInteger()</code><a class="anchor" href="#column-method-smallInteger" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">smallInteger</code> عمودًا مكافئًا لـ<code dir="ltr">SMALLINT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">smallInteger</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-softDeletesTz" class="collection-method"><code dir="ltr">softDeletesTz()</code><a class="anchor" href="#column-method-softDeletesTz" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يضيف التابع <code dir="ltr">softDeletesTz</code> عمودًا باسم <code dir="ltr">deleted_at</code> يقبل <code dir="ltr">null</code> ومكافئًا لـ<code dir="ltr">TIMESTAMP</code> (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية. وهذا العمود مخصص لتخزين الطابع الزمني <code dir="ltr">deleted_at</code> اللازم لوظيفة «الحذف الناعم» (soft delete) في Eloquent:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">softDeletesTz</span><span class="k2">(</span><span class="k4">'deleted_at'</span><span class="k2">, </span><span class="k3">precision</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-softDeletes" class="collection-method"><code dir="ltr">softDeletes()</code><a class="anchor" href="#column-method-softDeletes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يضيف التابع <code dir="ltr">softDeletes</code> عمودًا باسم <code dir="ltr">deleted_at</code> يقبل <code dir="ltr">null</code> ومكافئًا لـ<code dir="ltr">TIMESTAMP</code> بدقة اختيارية لأجزاء الثانية. وهذا العمود مخصص لتخزين الطابع الزمني <code dir="ltr">deleted_at</code> اللازم لوظيفة «الحذف الناعم» في Eloquent:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">softDeletes</span><span class="k2">(</span><span class="k4">'deleted_at'</span><span class="k2">, </span><span class="k3">precision</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-string" class="collection-method"><code dir="ltr">string()</code><a class="anchor" href="#column-method-string" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">string</code> عمودًا مكافئًا لـ<code dir="ltr">VARCHAR</code> بالطول المعطى:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k3">length</span><span class="k2">: </span><span class="k1">100</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-text" class="collection-method"><code dir="ltr">text()</code><a class="anchor" href="#column-method-text" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">text</code> عمودًا مكافئًا لـ<code dir="ltr">TEXT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">text</span><span class="k2">(</span><span class="k4">'description'</span><span class="k2">);</span></span></code></pre></div>
+<p>وعند استخدام MySQL أو MariaDB، يمكنك تطبيق مجموعة المحارف <code dir="ltr">binary</code> على العمود لإنشاء عمود مكافئ لـ<code dir="ltr">BLOB</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">text</span><span class="k2">(</span><span class="k4">'data'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">charset</span><span class="k2">(</span><span class="k4">'binary'</span><span class="k2">); </span><span class="k5">// BLOB</span></span></code></pre></div>
+
+<h4 id="column-method-timeTz" class="collection-method"><code dir="ltr">timeTz()</code><a class="anchor" href="#column-method-timeTz" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">timeTz</code> عمودًا مكافئًا لـ<code dir="ltr">TIME</code> (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">timeTz</span><span class="k2">(</span><span class="k4">'sunrise'</span><span class="k2">, </span><span class="k3">precision</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-time" class="collection-method"><code dir="ltr">time()</code><a class="anchor" href="#column-method-time" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">time</code> عمودًا مكافئًا لـ<code dir="ltr">TIME</code> بدقة اختيارية لأجزاء الثانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">time</span><span class="k2">(</span><span class="k4">'sunrise'</span><span class="k2">, </span><span class="k3">precision</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-timestampTz" class="collection-method"><code dir="ltr">timestampTz()</code><a class="anchor" href="#column-method-timestampTz" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">timestampTz</code> عمودًا مكافئًا لـ<code dir="ltr">TIMESTAMP</code> (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">timestampTz</span><span class="k2">(</span><span class="k4">'added_at'</span><span class="k2">, </span><span class="k3">precision</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-timestamp" class="collection-method"><code dir="ltr">timestamp()</code><a class="anchor" href="#column-method-timestamp" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">timestamp</code> عمودًا مكافئًا لـ<code dir="ltr">TIMESTAMP</code> بدقة اختيارية لأجزاء الثانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">timestamp</span><span class="k2">(</span><span class="k4">'added_at'</span><span class="k2">, </span><span class="k3">precision</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-timestampsTz" class="collection-method"><code dir="ltr">timestampsTz()</code><a class="anchor" href="#column-method-timestampsTz" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">timestampsTz</code> العمودين <code dir="ltr">created_at</code> و<code dir="ltr">updated_at</code> المكافئين لـ<code dir="ltr">TIMESTAMP</code> (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">timestampsTz</span><span class="k2">(</span><span class="k3">precision</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-timestamps" class="collection-method"><code dir="ltr">timestamps()</code><a class="anchor" href="#column-method-timestamps" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">timestamps</code> العمودين <code dir="ltr">created_at</code> و<code dir="ltr">updated_at</code> المكافئين لـ<code dir="ltr">TIMESTAMP</code> بدقة اختيارية لأجزاء الثانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">timestamps</span><span class="k2">(</span><span class="k3">precision</span><span class="k2">: </span><span class="k1">0</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-tinyIncrements" class="collection-method"><code dir="ltr">tinyIncrements()</code><a class="anchor" href="#column-method-tinyIncrements" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">tinyIncrements</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED TINYINT</code> ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">tinyIncrements</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-tinyInteger" class="collection-method"><code dir="ltr">tinyInteger()</code><a class="anchor" href="#column-method-tinyInteger" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">tinyInteger</code> عمودًا مكافئًا لـ<code dir="ltr">TINYINT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">tinyInteger</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-tinyText" class="collection-method"><code dir="ltr">tinyText()</code><a class="anchor" href="#column-method-tinyText" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">tinyText</code> عمودًا مكافئًا لـ<code dir="ltr">TINYTEXT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">tinyText</span><span class="k2">(</span><span class="k4">'notes'</span><span class="k2">);</span></span></code></pre></div>
+<p>وعند استخدام MySQL أو MariaDB، يمكنك تطبيق مجموعة المحارف <code dir="ltr">binary</code> على العمود لإنشاء عمود مكافئ لـ<code dir="ltr">TINYBLOB</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">tinyText</span><span class="k2">(</span><span class="k4">'data'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">charset</span><span class="k2">(</span><span class="k4">'binary'</span><span class="k2">); </span><span class="k5">// TINYBLOB</span></span></code></pre></div>
+
+<h4 id="column-method-unsignedBigInteger" class="collection-method"><code dir="ltr">unsignedBigInteger()</code><a class="anchor" href="#column-method-unsignedBigInteger" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">unsignedBigInteger</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED BIGINT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">unsignedBigInteger</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-unsignedInteger" class="collection-method"><code dir="ltr">unsignedInteger()</code><a class="anchor" href="#column-method-unsignedInteger" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">unsignedInteger</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED INTEGER</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">unsignedInteger</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-unsignedMediumInteger" class="collection-method"><code dir="ltr">unsignedMediumInteger()</code><a class="anchor" href="#column-method-unsignedMediumInteger" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">unsignedMediumInteger</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED MEDIUMINT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">unsignedMediumInteger</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-unsignedSmallInteger" class="collection-method"><code dir="ltr">unsignedSmallInteger()</code><a class="anchor" href="#column-method-unsignedSmallInteger" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">unsignedSmallInteger</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED SMALLINT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">unsignedSmallInteger</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-unsignedTinyInteger" class="collection-method"><code dir="ltr">unsignedTinyInteger()</code><a class="anchor" href="#column-method-unsignedTinyInteger" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">unsignedTinyInteger</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED TINYINT</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">unsignedTinyInteger</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-ulidMorphs" class="collection-method"><code dir="ltr">ulidMorphs()</code><a class="anchor" href="#column-method-ulidMorphs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>التابع <code dir="ltr">ulidMorphs</code> تابع مساعد يضيف عمودًا مكافئًا لـ<code dir="ltr">VARCHAR</code> باسم <code dir="ltr">{column}_type</code> وعمودًا مكافئًا لـ<code dir="ltr">CHAR(26)</code> باسم <code dir="ltr">{column}_id</code>.</p>
+<p>هذا التابع مخصص لتعريف الأعمدة اللازمة لـ<a href="/php-docs-ar/docs/eloquent-relationships/">علاقة Eloquent</a> متعددة الأشكال (polymorphic) تستخدم معرّفات ULID. في المثال التالي سيُنشأ العمودان <code dir="ltr">taggable_type</code> و<code dir="ltr">taggable_id</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">ulidMorphs</span><span class="k2">(</span><span class="k4">'taggable'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-uuidMorphs" class="collection-method"><code dir="ltr">uuidMorphs()</code><a class="anchor" href="#column-method-uuidMorphs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>التابع <code dir="ltr">uuidMorphs</code> تابع مساعد يضيف عمودًا مكافئًا لـ<code dir="ltr">VARCHAR</code> باسم <code dir="ltr">{column}_type</code> وعمودًا مكافئًا لـ<code dir="ltr">CHAR(36)</code> باسم <code dir="ltr">{column}_id</code>.</p>
+<p>هذا التابع مخصص لتعريف الأعمدة اللازمة لـ<a href="/php-docs-ar/docs/eloquent-relationships/#polymorphic-relationships">علاقة Eloquent متعددة الأشكال</a> تستخدم معرّفات UUID. في المثال التالي سيُنشأ العمودان <code dir="ltr">taggable_type</code> و<code dir="ltr">taggable_id</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">uuidMorphs</span><span class="k2">(</span><span class="k4">'taggable'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-ulid" class="collection-method"><code dir="ltr">ulid()</code><a class="anchor" href="#column-method-ulid" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">ulid</code> عمودًا مكافئًا لـ<code dir="ltr">ULID</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">ulid</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-uuid" class="collection-method"><code dir="ltr">uuid()</code><a class="anchor" href="#column-method-uuid" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">uuid</code> عمودًا مكافئًا لـ<code dir="ltr">UUID</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">uuid</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="column-method-vector" class="collection-method"><code dir="ltr">vector()</code><a class="anchor" href="#column-method-vector" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">vector</code> عمودًا مكافئًا لـ<code dir="ltr">vector</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">vector</span><span class="k2">(</span><span class="k4">'embedding'</span><span class="k2">, </span><span class="k3">dimensions</span><span class="k2">: </span><span class="k1">1536</span><span class="k2">);</span></span></code></pre></div>
+<p>أعمدة المتجهات (vector) مدعومة في اتصالات PostgreSQL التي تستخدم الامتداد <code dir="ltr">pgvector</code>، وفي MariaDB الإصدار 11.7 أو الأحدث. وعند استخدام PostgreSQL، يجب تحميل <code dir="ltr">pgvector</code> قبل أن تتمكن من إنشاء أعمدة <code dir="ltr">vector</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">ensureVectorExtensionExists</span><span class="k2">();</span></span></code></pre></div>
+<p>ولتسريع <a href="/php-docs-ar/docs/queries/#vector-similarity-clauses">استعلامات تشابه المتجهات</a>، يمكنك إضافة فهرس متجهات إلى العمود. فاستدعاء التابع <code dir="ltr">index</code> على عمود <code dir="ltr">vector</code> ينشئ فهرس متجهات يستخدم مسافة جيب التمام (cosine distance):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">vector</span><span class="k2">(</span><span class="k4">'embedding'</span><span class="k2">, </span><span class="k3">dimensions</span><span class="k2">: </span><span class="k1">1536</span><span class="k2">)</span><span class="k0">-></span><span class="k3">index</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="column-method-year" class="collection-method"><code dir="ltr">year()</code><a class="anchor" href="#column-method-year" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشئ التابع <code dir="ltr">year</code> عمودًا مكافئًا لـ<code dir="ltr">YEAR</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">year</span><span class="k2">(</span><span class="k4">'birth_year'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="column-modifiers">معدّلات الأعمدة<a class="anchor" href="#column-modifiers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إضافةً إلى أنواع الأعمدة المذكورة أعلاه، توجد عدة «معدّلات» (modifiers) للأعمدة يمكنك استخدامها عند إضافة عمود إلى جدول في قاعدة البيانات. فعلى سبيل المثال، لجعل العمود «يقبل <code dir="ltr">null</code>» يمكنك استخدام التابع <code dir="ltr">nullable</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Schema\Blueprint</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schema</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">nullable</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يحتوي الجدول التالي على جميع معدّلات الأعمدة المتاحة. ولا تشمل هذه القائمة <a href="#creating-indexes">معدّلات الفهارس</a>:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>المعدّل</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">->after('column')</code></td>
+<td>يضع العمود «بعد» عمود آخر (MariaDB / MySQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->autoIncrement()</code></td>
+<td>يجعل أعمدة <code dir="ltr">INTEGER</code> ذات ترقيم تلقائي (مفتاح أساسي).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->charset('utf8mb4')</code></td>
+<td>يحدّد مجموعة محارف للعمود (MariaDB / MySQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->collation('utf8mb4_unicode_ci')</code></td>
+<td>يحدّد ترتيب مقارنة (collation) للعمود.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->comment('my comment')</code></td>
+<td>يضيف تعليقًا إلى عمود (MariaDB / MySQL / PostgreSQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->default($value)</code></td>
+<td>يحدّد قيمة «افتراضية» للعمود.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->first()</code></td>
+<td>يضع العمود «أولًا» في الجدول (MariaDB / MySQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->from($integer)</code></td>
+<td>يحدّد القيمة الابتدائية لحقل الترقيم التلقائي (MariaDB / MySQL / PostgreSQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->instant()</code></td>
+<td>يضيف العمود أو يعدّله بعملية فورية (MySQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->invisible()</code></td>
+<td>يجعل العمود «غير مرئي» لاستعلامات <code dir="ltr">SELECT *</code> (MariaDB / MySQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->lock($mode)</code></td>
+<td>يحدّد وضع القفل لعملية العمود (MySQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->nullable($value = true)</code></td>
+<td>يسمح بإدراج قيم <code dir="ltr">NULL</code> في العمود.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->storedAs($expression)</code></td>
+<td>ينشئ عمودًا مولّدًا مخزَّنًا (MariaDB / MySQL / PostgreSQL / SQLite).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->unsigned()</code></td>
+<td>يجعل أعمدة <code dir="ltr">INTEGER</code> من النوع <code dir="ltr">UNSIGNED</code> (MariaDB / MySQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->using($expression)</code></td>
+<td>يحدّد تعبير تحويل نوع عند تغيير نوع العمود (PostgreSQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->useCurrent()</code></td>
+<td>يجعل أعمدة <code dir="ltr">TIMESTAMP</code> تستخدم <code dir="ltr">CURRENT_TIMESTAMP</code> قيمةً افتراضية.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->useCurrentOnUpdate()</code></td>
+<td>يجعل أعمدة <code dir="ltr">TIMESTAMP</code> تستخدم <code dir="ltr">CURRENT_TIMESTAMP</code> عند تحديث السجل (MariaDB / MySQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->virtualAs($expression)</code></td>
+<td>ينشئ عمودًا مولّدًا افتراضيًا (virtual) (MariaDB / MySQL / SQLite).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->generatedAs($expression)</code></td>
+<td>ينشئ عمود هوية (identity) بخيارات تسلسل محددة (PostgreSQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">->always()</code></td>
+<td>يحدّد أسبقية قيم التسلسل على المدخلات في عمود الهوية (PostgreSQL).</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<h4 id="default-expressions">التعبيرات الافتراضية<a class="anchor" href="#default-expressions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يقبل المعدّل <code dir="ltr">default</code> قيمة أو نسخة من <code dir="ltr">Illuminate\Database\Query\Expression</code>. واستخدام نسخة <code dir="ltr">Expression</code> يمنع Laravel من وضع القيمة بين علامتي اقتباس، ويتيح لك استخدام دوال خاصة بقاعدة البيانات. ومن الحالات التي يفيد فيها ذلك بوجه خاص حين تحتاج إلى تعيين قيم افتراضية لأعمدة JSON:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schema</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Schema\Blueprint</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Query\Expression</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Migrations\Migration</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k0"> new</span><span class="k0"> class</span><span class="k0"> extends</span><span class="k3"> Migration</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Run the migrations.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> up</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Schema</span><span class="k0">::</span><span class="k3">create</span><span class="k2">(</span><span class="k4">'flights'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">            $table</span><span class="k0">-></span><span class="k3">id</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">            $table</span><span class="k0">-></span><span class="k3">json</span><span class="k2">(</span><span class="k4">'movies'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">default</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> Expression</span><span class="k2">(</span><span class="k4">'(JSON_ARRAY())'</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">            $table</span><span class="k0">-></span><span class="k3">timestamps</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">};</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يعتمد دعم التعبيرات الافتراضية على مشغّل قاعدة بياناتك وإصدارها ونوع الحقل. يُرجى مراجعة توثيق قاعدة بياناتك.</p>
+</div>
+
+<h4 id="column-order">ترتيب الأعمدة<a class="anchor" href="#column-order" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استخدام قاعدة بيانات MariaDB أو MySQL، يمكن استخدام التابع <code dir="ltr">after</code> لإضافة أعمدة بعد عمود موجود في المخطط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">after</span><span class="k2">(</span><span class="k4">'password'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'address_line1'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'address_line2'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'city'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="instant-column-operations">عمليات الأعمدة الفورية<a class="anchor" href="#instant-column-operations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استخدام MySQL، يمكنك ربط المعدّل <code dir="ltr">instant</code> بتعريف العمود للإشارة إلى أن العمود يجب أن يُضاف أو يُعدَّل باستخدام خوارزمية «instant» في MySQL. تتيح هذه الخوارزمية تنفيذ بعض تغييرات المخطط دون إعادة بناء الجدول بالكامل، فتصبح شبه فورية مهما كان حجم الجدول:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">nullable</span><span class="k2">()</span><span class="k0">-></span><span class="k3">instant</span><span class="k2">();</span></span></code></pre></div>
+<p>لا تستطيع الإضافة الفورية للأعمدة إلا إلحاق الأعمدة بنهاية الجدول، لذلك لا يمكن دمج المعدّل <code dir="ltr">instant</code> مع المعدّل <code dir="ltr">after</code> أو <code dir="ltr">first</code>. إضافةً إلى ذلك، لا تدعم هذه الخوارزمية جميع أنواع الأعمدة أو العمليات. فإذا كانت العملية المطلوبة غير متوافقة، فسيرمي MySQL خطأً.</p>
+<p>يُرجى مراجعة <a href="https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html">توثيق MySQL</a> لمعرفة العمليات المتوافقة مع تعديلات الأعمدة الفورية.</p>
+
+<h4 id="ddl-locking">قفل DDL<a class="anchor" href="#ddl-locking" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استخدام MySQL، يمكنك ربط المعدّل <code dir="ltr">lock</code> بتعريفات الأعمدة أو الفهارس أو المفاتيح الأجنبية للتحكم في قفل الجدول أثناء عمليات المخطط. يدعم MySQL عدة أوضاع للقفل: يسمح <code dir="ltr">none</code> بالقراءة والكتابة بالتزامن (concurrently)، ويسمح <code dir="ltr">shared</code> بالقراءة بالتزامن ويمنع الكتابة، ويمنع <code dir="ltr">exclusive</code> كل وصول بالتزامن، ويترك <code dir="ltr">default</code> لـMySQL اختيار الوضع الأنسب:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'none'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">index</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'shared'</span><span class="k2">);</span></span></code></pre></div>
+<p>إذا كان وضع القفل المطلوب غير متوافق مع العملية، فسيرمي MySQL خطأً. ويمكن دمج المعدّل <code dir="ltr">lock</code> مع المعدّل <code dir="ltr">instant</code> لتحسين تغييرات المخطط أكثر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">instant</span><span class="k2">()</span><span class="k0">-></span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'none'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="modifying-columns">تعديل الأعمدة<a class="anchor" href="#modifying-columns" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتيح لك التابع <code dir="ltr">change</code> تعديل نوع الأعمدة الموجودة وخصائصها. فمثلًا، قد ترغب في زيادة حجم عمود <code dir="ltr">string</code>. ولنرَ التابع <code dir="ltr">change</code> عمليًا، سنزيد حجم العمود <code dir="ltr">name</code> من 25 إلى 50. وللقيام بذلك، نعرّف الحالة الجديدة للعمود ثم نستدعي التابع <code dir="ltr">change</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k1">50</span><span class="k2">)</span><span class="k0">-></span><span class="k3">change</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>عند تعديل عمود، يجب أن تضمّن في تعريف العمود صراحةً جميع المعدّلات التي تريد الإبقاء عليها، فأي خاصية لا تذكرها ستُحذف. فعلى سبيل المثال، للإبقاء على الخصائص <code dir="ltr">unsigned</code> و<code dir="ltr">default</code> و<code dir="ltr">comment</code>، يجب استدعاء كل معدّل صراحةً عند تغيير العمود:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">integer</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">unsigned</span><span class="k2">()</span><span class="k0">-></span><span class="k3">default</span><span class="k2">(</span><span class="k1">1</span><span class="k2">)</span><span class="k0">-></span><span class="k3">comment</span><span class="k2">(</span><span class="k4">'my comment'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">change</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>لا يغيّر التابع <code dir="ltr">change</code> فهارس العمود. لذلك يمكنك استخدام معدّلات الفهارس لإضافة فهرس أو حذفه صراحةً عند تعديل العمود:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Add an index...</span></span>
+<span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">bigIncrements</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">primary</span><span class="k2">()</span><span class="k0">-></span><span class="k3">change</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Drop an index...</span></span>
+<span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">char</span><span class="k2">(</span><span class="k4">'postal_code'</span><span class="k2">, </span><span class="k1">10</span><span class="k2">)</span><span class="k0">-></span><span class="k3">unique</span><span class="k2">(</span><span class="k1">false</span><span class="k2">)</span><span class="k0">-></span><span class="k3">change</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="postgresql-column-modifications">تعديلات الأعمدة في PostgreSQL<a class="anchor" href="#postgresql-column-modifications" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند تغيير نوع عمود في PostgreSQL، يمكنك استخدام المعدّل <code dir="ltr">using</code> لتحديد التعبير المستخدم في تحويل القيم الموجودة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">date</span><span class="k2">(</span><span class="k4">'birthday'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">using</span><span class="k2">(</span><span class="k4">'birthday::date'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">change</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="renaming-columns">إعادة تسمية الأعمدة<a class="anchor" href="#renaming-columns" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإعادة تسمية عمود، يمكنك استخدام التابع <code dir="ltr">renameColumn</code> الذي يوفّره منشئ المخططات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">renameColumn</span><span class="k2">(</span><span class="k4">'from'</span><span class="k2">, </span><span class="k4">'to'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="dropping-columns">حذف الأعمدة<a class="anchor" href="#dropping-columns" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لحذف عمود، يمكنك استخدام التابع <code dir="ltr">dropColumn</code> في منشئ المخططات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">dropColumn</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ويمكنك حذف عدة أعمدة من جدول بتمرير مصفوفة بأسماء الأعمدة إلى التابع <code dir="ltr">dropColumn</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">dropColumn</span><span class="k2">([</span><span class="k4">'votes'</span><span class="k2">, </span><span class="k4">'avatar'</span><span class="k2">, </span><span class="k4">'location'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="available-command-aliases">الأسماء المستعارة المتاحة للأوامر<a class="anchor" href="#available-command-aliases" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يوفّر Laravel عدة توابع مريحة تتعلق بحذف الأنواع الشائعة من الأعمدة. ويرد وصف كل من هذه التوابع في الجدول التالي:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الأمر</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">$table->dropMorphs('morphable');</code></td>
+<td>يحذف العمودين <code dir="ltr">morphable_type</code> و<code dir="ltr">morphable_id</code>.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->dropRememberToken();</code></td>
+<td>يحذف العمود <code dir="ltr">remember_token</code>.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->dropSoftDeletes();</code></td>
+<td>يحذف العمود <code dir="ltr">deleted_at</code>.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->dropSoftDeletesTz();</code></td>
+<td>اسم مستعار للتابع <code dir="ltr">dropSoftDeletes()</code>.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->dropTimestamps();</code></td>
+<td>يحذف العمودين <code dir="ltr">created_at</code> و<code dir="ltr">updated_at</code>.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->dropTimestampsTz();</code></td>
+<td>اسم مستعار للتابع <code dir="ltr">dropTimestamps()</code>.</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<h2 id="indexes">الفهارس<a class="anchor" href="#indexes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="creating-indexes">إنشاء الفهارس<a class="anchor" href="#creating-indexes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يدعم منشئ المخططات في Laravel عدة أنواع من الفهارس. ينشئ المثال التالي عمودًا جديدًا باسم <code dir="ltr">email</code> ويحدّد أن قيمه يجب أن تكون فريدة. ولإنشاء الفهرس، يمكننا ربط التابع <code dir="ltr">unique</code> بتعريف العمود:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Schema\Blueprint</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schema</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">string</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">unique</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكنك إنشاء الفهرس بعد تعريف العمود. وللقيام بذلك، استدعِ التابع <code dir="ltr">unique</code> على مخطط الجدول (blueprint) في منشئ المخططات. يقبل هذا التابع اسم العمود الذي يجب أن يحصل على فهرس فريد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">unique</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">);</span></span></code></pre></div>
+<p>بل يمكنك تمرير مصفوفة من الأعمدة إلى تابع الفهرس لإنشاء فهرس مركّب (compound أو composite):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">index</span><span class="k2">([</span><span class="k4">'account_id'</span><span class="k2">, </span><span class="k4">'created_at'</span><span class="k2">]);</span></span></code></pre></div>
+<p>عند إنشاء فهرس، سيولّد Laravel تلقائيًا اسمًا له بناءً على الجدول وأسماء الأعمدة ونوع الفهرس، لكن يمكنك تمرير وسيط ثانٍ إلى التابع لتحديد اسم الفهرس بنفسك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">unique</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">, </span><span class="k4">'unique_email'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="available-index-types">أنواع الفهارس المتاحة<a class="anchor" href="#available-index-types" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يوفّر صنف مخطط الجدول (blueprint) في منشئ المخططات توابع لإنشاء كل نوع من الفهارس التي يدعمها Laravel. ويقبل كل تابع فهرس وسيطًا ثانيًا اختياريًا لتحديد اسم الفهرس. فإذا حُذف، فسيُشتق الاسم من اسم الجدول وأسماء العمود أو الأعمدة المستخدمة في الفهرس ومن نوع الفهرس. ويرد وصف كل توابع الفهارس المتاحة في الجدول التالي:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الأمر</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">$table->primary('id');</code></td>
+<td>يضيف مفتاحًا أساسيًا.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->primary(['id', 'parent_id']);</code></td>
+<td>يضيف مفاتيح مركّبة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->unique('email');</code></td>
+<td>يضيف فهرسًا فريدًا.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->index('state');</code></td>
+<td>يضيف فهرسًا.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->fullText('body');</code></td>
+<td>يضيف فهرس بحث نصي كامل (MariaDB / MySQL / PostgreSQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->fullText('body')->language('english');</code></td>
+<td>يضيف فهرس بحث نصي كامل للغة المحددة (PostgreSQL).</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->spatialIndex('location');</code></td>
+<td>يضيف فهرسًا مكانيًا (عدا SQLite).</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->vectorIndex('embedding');</code></td>
+<td>يضيف فهرس متجهات (MariaDB / PostgreSQL).</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<h4 id="online-index-creation">إنشاء الفهارس أثناء عمل الجدول<a class="anchor" href="#online-index-creation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، قد يؤدي إنشاء فهرس على جدول كبير إلى قفل الجدول ومنع القراءة أو الكتابة أثناء بناء الفهرس. وعند استخدام PostgreSQL أو SQL Server، يمكنك ربط التابع <code dir="ltr">online</code> بتعريف الفهرس لإنشائه دون قفل الجدول، فيستمر تطبيقك في قراءة البيانات وكتابتها أثناء إنشاء الفهرس:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">unique</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">online</span><span class="k2">();</span></span></code></pre></div>
+<p>عند استخدام PostgreSQL يضيف ذلك الخيار <code dir="ltr">CONCURRENTLY</code> إلى عبارة إنشاء الفهرس. وعند استخدام SQL Server يضيف الخيار <code dir="ltr">WITH (online = on)</code>.</p>
+<p>وعند استخدام MySQL، يمكنك ربط المعدّل <code dir="ltr">inplace</code> بتعريف فهرس أو مفتاح أجنبي لتحديد أن العملية يجب أن تستخدم الخوارزمية <code dir="ltr">INPLACE</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">index</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">inplace</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">foreign</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">references</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">on</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">inplace</span><span class="k2">();</span></span></code></pre></div>
+<p>ويمكن دمج المعدّل <code dir="ltr">inplace</code> مع المعدّل <code dir="ltr">lock</code> للتحكم في قفل الجدول أثناء العملية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">index</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">inplace</span><span class="k2">()</span><span class="k0">-></span><span class="k3">lock</span><span class="k2">(</span><span class="k4">'none'</span><span class="k2">);</span></span></code></pre></div>
+<p>وعند استخدام المعدّل <code dir="ltr">inplace</code> في عملية على مفتاح أجنبي، يجب تعطيل فحوصات المفاتيح الأجنبية.</p>
+<p>راجع <a href="https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html">توثيق MySQL</a> لمعرفة العمليات التي تدعم الخوارزمية <code dir="ltr">INPLACE</code> وأوضاع القفل.</p>
+
+<h3 id="renaming-indexes">إعادة تسمية الفهارس<a class="anchor" href="#renaming-indexes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإعادة تسمية فهرس، يمكنك استخدام التابع <code dir="ltr">renameIndex</code> الذي يوفّره مخطط الجدول (blueprint) في منشئ المخططات. يقبل هذا التابع اسم الفهرس الحالي وسيطًا أول، والاسم المطلوب وسيطًا ثانيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">renameIndex</span><span class="k2">(</span><span class="k4">'from'</span><span class="k2">, </span><span class="k4">'to'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="dropping-indexes">حذف الفهارس<a class="anchor" href="#dropping-indexes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لحذف فهرس، يجب أن تحدد اسمه. وافتراضيًا يعيّن Laravel تلقائيًا اسمًا للفهرس بناءً على اسم الجدول واسم العمود المفهرس ونوع الفهرس. وفيما يلي بعض الأمثلة:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الأمر</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">$table->dropPrimary('users_id_primary');</code></td>
+<td>يحذف مفتاحًا أساسيًا من الجدول «users».</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->dropUnique('users_email_unique');</code></td>
+<td>يحذف فهرسًا فريدًا من الجدول «users».</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->dropIndex('geo_state_index');</code></td>
+<td>يحذف فهرسًا أساسيًا (basic) من الجدول «geo».</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->dropFullText('posts_body_fulltext');</code></td>
+<td>يحذف فهرس بحث نصي كامل من الجدول «posts».</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->dropSpatialIndex('geo_location_spatialindex');</code></td>
+<td>يحذف فهرسًا مكانيًا من الجدول «geo» (عدا SQLite).</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->dropVectorIndex('documents_embedding_vectorindex');</code></td>
+<td>يحذف فهرس متجهات من الجدول «documents».</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>إذا مرّرت مصفوفة من الأعمدة إلى تابع يحذف الفهارس، فسيُولَّد اسم الفهرس وفق الاصطلاح بناءً على اسم الجدول والأعمدة ونوع الفهرس:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'geo'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">dropIndex</span><span class="k2">([</span><span class="k4">'state'</span><span class="k2">]); </span><span class="k5">// Drops index 'geo_state_index'</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="foreign-key-constraints">قيود المفاتيح الأجنبية<a class="anchor" href="#foreign-key-constraints" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يدعم Laravel أيضًا إنشاء قيود المفاتيح الأجنبية، وهي تُستخدم لفرض سلامة المراجع (referential integrity) على مستوى قاعدة البيانات. فعلى سبيل المثال، لنعرّف عمودًا باسم <code dir="ltr">user_id</code> في الجدول <code dir="ltr">posts</code> يشير إلى العمود <code dir="ltr">id</code> في الجدول <code dir="ltr">users</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Schema\Blueprint</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schema</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'posts'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">unsignedBigInteger</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">foreign</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">references</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">on</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وبما أن هذه الصياغة مطوّلة نوعًا ما، يوفّر Laravel توابع إضافية أكثر اختصارًا تعتمد على الاصطلاحات لتوفير تجربة أفضل للمطور. فعند استخدام التابع <code dir="ltr">foreignId</code> لإنشاء العمود، يمكن إعادة كتابة المثال أعلاه هكذا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'posts'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">foreignId</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">constrained</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ينشئ التابع <code dir="ltr">foreignId</code> عمودًا مكافئًا لـ<code dir="ltr">UNSIGNED BIGINT</code>، بينما يستخدم التابع <code dir="ltr">constrained</code> الاصطلاحات لتحديد الجدول والعمود المشار إليهما. وإذا كان اسم جدولك لا يطابق اصطلاحات Laravel، فيمكنك تمريره يدويًا إلى التابع <code dir="ltr">constrained</code>. وإضافةً إلى ذلك، يمكنك تحديد الاسم الذي يجب إسناده إلى الفهرس المُولَّد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'posts'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
+<span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">foreignId</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">constrained</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        table</span><span class="k2">: </span><span class="k4">'users'</span><span class="k2">, </span><span class="k3">indexName</span><span class="k2">: </span><span class="k4">'posts_user_id'</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ويمكنك أيضًا تحديد الإجراء المطلوب للخاصيتين «on delete» و«on update» في القيد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">foreignId</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">constrained</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onUpdate</span><span class="k2">(</span><span class="k4">'cascade'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onDelete</span><span class="k2">(</span><span class="k4">'cascade'</span><span class="k2">);</span></span></code></pre></div>
+<p>وتتوفر أيضًا صياغة بديلة معبّرة لهذه الإجراءات:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>التابع</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">$table->cascadeOnUpdate();</code></td>
+<td>تنتقل التحديثات تتابعيًا (cascade).</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->restrictOnUpdate();</code></td>
+<td>تُقيَّد التحديثات.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->nullOnUpdate();</code></td>
+<td>تضبط التحديثات قيمة المفتاح الأجنبي على null.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->noActionOnUpdate();</code></td>
+<td>لا إجراء عند التحديثات.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->cascadeOnDelete();</code></td>
+<td>تنتقل عمليات الحذف تتابعيًا (cascade).</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->restrictOnDelete();</code></td>
+<td>تُقيَّد عمليات الحذف.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->nullOnDelete();</code></td>
+<td>تضبط عمليات الحذف قيمة المفتاح الأجنبي على null.</td>
+</tr>
+<tr>
+<td><code dir="ltr">$table->noActionOnDelete();</code></td>
+<td>يمنع الحذف إذا وُجدت سجلات تابعة.</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>يجب استدعاء أي <a href="#column-modifiers">معدّلات أعمدة</a> إضافية قبل التابع <code dir="ltr">constrained</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">foreignId</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">nullable</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">constrained</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="dropping-foreign-keys">حذف المفاتيح الأجنبية<a class="anchor" href="#dropping-foreign-keys" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لحذف مفتاح أجنبي، يمكنك استخدام التابع <code dir="ltr">dropForeign</code> مع تمرير اسم قيد المفتاح الأجنبي المراد حذفه وسيطًا. تستخدم قيود المفاتيح الأجنبية اصطلاح التسمية نفسه المستخدم في الفهارس. أي أن اسم قيد المفتاح الأجنبي يعتمد على اسم الجدول وأعمدة القيد، متبوعًا باللاحقة «_foreign»:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">dropForeign</span><span class="k2">(</span><span class="k4">'posts_user_id_foreign'</span><span class="k2">);</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكنك تمرير مصفوفة تحتوي على اسم العمود الذي يحمل المفتاح الأجنبي إلى التابع <code dir="ltr">dropForeign</code>. وستُحوَّل المصفوفة إلى اسم قيد مفتاح أجنبي وفق اصطلاحات تسمية القيود في Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">dropForeign</span><span class="k2">([</span><span class="k4">'user_id'</span><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="toggling-foreign-key-constraints">تفعيل قيود المفاتيح الأجنبية وتعطيلها<a class="anchor" href="#toggling-foreign-key-constraints" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك تفعيل قيود المفاتيح الأجنبية أو تعطيلها داخل تهجيراتك باستخدام التوابع التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">enableForeignKeyConstraints</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">disableForeignKeyConstraints</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">withoutForeignKeyConstraints</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Constraints disabled within this closure...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>يعطّل SQLite قيود المفاتيح الأجنبية افتراضيًا. وعند استخدام SQLite، تأكد من <a href="/php-docs-ar/docs/database/#configuration">تفعيل دعم المفاتيح الأجنبية</a> في إعدادات قاعدة بياناتك قبل محاولة إنشائها في تهجيراتك.</p>
+</div>
+
+<h2 id="events">الأحداث<a class="anchor" href="#events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>للتيسير، تطلق كل عملية تهجير <a href="/php-docs-ar/docs/events/">حدثًا</a>. وباستثناء <code dir="ltr">SchemaDumped</code> و<code dir="ltr">SchemaLoaded</code>، تنفّذ (implement) جميع الأحداث التالية الواجهة (interface) المسماة <code dir="ltr">Illuminate\Contracts\Database\Events\MigrationEvent</code>:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الصنف</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">Illuminate\Database\Events\DatabaseRefreshed</code></td>
+<td>انتهى تنفيذ الأمر <code dir="ltr">migrate:fresh</code> أو <code dir="ltr">migrate:refresh</code>.</td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Database\Events\MigrationsStarted</code></td>
+<td>دفعة من التهجيرات على وشك التنفيذ.</td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Database\Events\MigrationsEnded</code></td>
+<td>انتهت دفعة من التهجيرات.</td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Database\Events\MigrationStarted</code></td>
+<td>تهجير واحد على وشك التنفيذ.</td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Database\Events\MigrationEnded</code></td>
+<td>انتهى تهجير واحد.</td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Database\Events\MigrationFailed</code></td>
+<td>فشل تهجير واحد.</td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Database\Events\NoPendingMigrations</code></td>
+<td>لم يجد أمر التهجير أي تهجيرات معلّقة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Database\Events\SchemaDumped</code></td>
+<td>انتهى تفريغ مخطط قاعدة البيانات.</td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Database\Events\SchemaLoaded</code></td>
+<td>حُمِّل تفريغ موجود لمخطط قاعدة البيانات.</td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/pagination/"><small>السابق</small>قاعدة البيانات: التقسيم إلى صفحات</a><a class="next" href="/php-docs-ar/docs/seeding/"><small>التالي</small>قاعدة البيانات: بذر البيانات (Seeding)</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#generating-migrations">إنشاء التهجيرات</a>
+<ul>
+<li><a href="#squashing-migrations">دمج التهجيرات</a></li>
+</ul>
+</li>
+<li><a href="#migration-structure">بنية التهجير</a></li>
+<li><a href="#running-migrations">تنفيذ التهجيرات</a>
+<ul>
+<li><a href="#rolling-back-migrations">التراجع عن التهجيرات</a></li>
+</ul>
+</li>
+<li><a href="#tables">الجداول</a>
+<ul>
+<li><a href="#creating-tables">إنشاء الجداول</a></li>
+<li><a href="#updating-tables">تحديث الجداول</a></li>
+<li><a href="#renaming-and-dropping-tables">إعادة تسمية الجداول وحذفها</a></li>
+</ul>
+</li>
+<li><a href="#columns">الأعمدة</a>
+<ul>
+<li><a href="#creating-columns">إنشاء الأعمدة</a></li>
+<li><a href="#available-column-types">أنواع الأعمدة المتاحة</a></li>
+<li><a href="#column-modifiers">معدّلات الأعمدة</a></li>
+<li><a href="#modifying-columns">تعديل الأعمدة</a></li>
+<li><a href="#renaming-columns">إعادة تسمية الأعمدة</a></li>
+<li><a href="#dropping-columns">حذف الأعمدة</a></li>
+</ul>
+</li>
+<li><a href="#indexes">الفهارس</a>
+<ul>
+<li><a href="#creating-indexes">إنشاء الفهارس</a></li>
+<li><a href="#renaming-indexes">إعادة تسمية الفهارس</a></li>
+<li><a href="#dropping-indexes">حذف الفهارس</a></li>
+<li><a href="#foreign-key-constraints">قيود المفاتيح الأجنبية</a></li>
+</ul>
+</li>
+<li><a href="#events">الأحداث</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

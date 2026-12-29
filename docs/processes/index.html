@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العمليات | توثيق Laravel بالعربية</title>
+<meta name="description" content="يوفّر Laravel واجهة برمجية معبّرة ومختصرة فوق مكوّن Symfony Process، تتيح لك استدعاء عمليات (processes) خارجية من تطبيق Laravel بسهولة. وتركّز ميزات العمليات في Laravel…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/processes/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/processes/">
+<meta property="og:title" content="العمليات | توثيق Laravel بالعربية">
+<meta property="og:description" content="يوفّر Laravel واجهة برمجية معبّرة ومختصرة فوق مكوّن Symfony Process، تتيح لك استدعاء عمليات (processes) خارجية من تطبيق Laravel بسهولة. وتركّز ميزات العمليات في Laravel…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/processes" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/" aria-current="page">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>التعمّق</p>
+<article data-pagefind-body data-pagefind-meta="section:التعمّق">
+<h1>العمليات</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#invoking-processes">استدعاء العمليات</a>
+<ul>
+<li><a href="#process-options">خيارات العملية</a></li>
+<li><a href="#process-output">مخرجات العملية</a></li>
+<li><a href="#process-pipelines">خطوط الأنابيب (Pipelines)</a></li>
+</ul>
+</li>
+<li><a href="#asynchronous-processes">العمليات غير المتزامنة</a>
+<ul>
+<li><a href="#process-ids-and-signals">معرّفات العمليات والإشارات</a></li>
+<li><a href="#asynchronous-process-output">مخرجات العمليات غير المتزامنة</a></li>
+<li><a href="#asynchronous-process-timeouts">مهلات العمليات غير المتزامنة</a></li>
+</ul>
+</li>
+<li><a href="#concurrent-processes">تشغيل العمليات بالتزامن (Concurrently)</a>
+<ul>
+<li><a href="#naming-pool-processes">تسمية عمليات المجمّع</a></li>
+<li><a href="#pool-process-ids-and-signals">معرّفات عمليات المجمّع وإشاراتها</a></li>
+</ul>
+</li>
+<li><a href="#testing">الاختبار</a>
+<ul>
+<li><a href="#faking-processes">البدائل الوهمية للعمليات</a></li>
+<li><a href="#faking-specific-processes">البدائل الوهمية لعمليات محددة</a></li>
+<li><a href="#faking-process-sequences">البدائل الوهمية لتسلسلات العمليات</a></li>
+<li><a href="#faking-asynchronous-process-lifecycles">البدائل الوهمية لدورات حياة العمليات غير المتزامنة</a></li>
+<li><a href="#available-assertions">التأكيدات المتاحة</a></li>
+<li><a href="#preventing-stray-processes">منع العمليات الشاردة</a></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر Laravel واجهة برمجية معبّرة ومختصرة فوق <a href="https://symfony.com/doc/current/components/process.html">مكوّن Symfony Process</a>، تتيح لك استدعاء عمليات (processes) خارجية من تطبيق Laravel بسهولة. وتركّز ميزات العمليات في Laravel على أكثر حالات الاستخدام شيوعًا وعلى تجربة مطوّر ممتازة.</p>
+
+<h2 id="invoking-processes">استدعاء العمليات<a class="anchor" href="#invoking-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لاستدعاء عملية، يمكنك استخدام التابعين <code dir="ltr">run</code> و<code dir="ltr">start</code> اللذين توفّرهما الواجهة الساكنة (facade) <code dir="ltr">Process</code>. يستدعي التابع <code dir="ltr">run</code> العملية وينتظر حتى تنتهي من التنفيذ، بينما يُستخدم التابع <code dir="ltr">start</code> لتنفيذ العمليات بشكل غير متزامن (asynchronous). سنتناول الأسلوبين في هذا التوثيق. لنبدأ أولًا باستدعاء عملية متزامنة (synchronous) بسيطة وفحص نتيجتها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">run</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k2"> $result</span><span class="k0">-></span><span class="k3">output</span><span class="k2">();</span></span></code></pre></div>
+<p>وبطبيعة الحال، تتيح النسخة (instance) من <code dir="ltr">Illuminate\Contracts\Process\ProcessResult</code> التي يُرجعها التابع <code dir="ltr">run</code> مجموعة من التوابع المفيدة لفحص نتيجة العملية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">run</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result</span><span class="k0">-></span><span class="k3">command</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$result</span><span class="k0">-></span><span class="k3">successful</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$result</span><span class="k0">-></span><span class="k3">failed</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$result</span><span class="k0">-></span><span class="k3">output</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$result</span><span class="k0">-></span><span class="k3">errorOutput</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$result</span><span class="k0">-></span><span class="k3">exitCode</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="throwing-exceptions">رمي الاستثناءات<a class="anchor" href="#throwing-exceptions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كانت لديك نتيجة عملية وأردت رمي نسخة من <code dir="ltr">Illuminate\Process\Exceptions\ProcessFailedException</code> عندما يكون رمز الخروج (exit code) أكبر من الصفر (أي أن العملية فشلت)، فيمكنك استخدام التابعين <code dir="ltr">throw</code> و<code dir="ltr">throwIf</code>. وإذا لم تفشل العملية، فستُرجَع نسخة <code dir="ltr">ProcessResult</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">run</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">throw</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">run</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">throwIf</span><span class="k2">($condition);</span></span></code></pre></div>
+
+<h3 id="process-options">خيارات العملية<a class="anchor" href="#process-options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تحتاج بالطبع إلى تخصيص سلوك العملية قبل استدعائها. ولحسن الحظ، يتيح لك Laravel ضبط عدة جوانب في العملية، مثل مجلد العمل والمهلة (timeout) ومتغيرات البيئة.</p>
+
+<h4 id="working-directory-path">مسار مجلد العمل<a class="anchor" href="#working-directory-path" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك استخدام التابع <code dir="ltr">path</code> لتحديد مجلد العمل الخاص بالعملية. وإذا لم يُستدعَ هذا التابع، فسترث العملية مجلد العمل الخاص بسكربت PHP الذي يعمل حاليًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">path</span><span class="k2">(</span><span class="k1">__DIR__</span><span class="k2">)</span><span class="k0">-></span><span class="k3">run</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="input">المدخلات<a class="anchor" href="#input" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك تمرير مدخلات عبر «الدخل القياسي» (standard input) للعملية باستخدام التابع <code dir="ltr">input</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">input</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">run</span><span class="k2">(</span><span class="k4">'cat'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="timeouts">المهلات<a class="anchor" href="#timeouts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، سترمي العمليات نسخة من <code dir="ltr">Illuminate\Process\Exceptions\ProcessTimedOutException</code> بعد تنفيذ يتجاوز 60 ثانية. ومع ذلك، يمكنك تخصيص هذا السلوك عبر التابع <code dir="ltr">timeout</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">timeout</span><span class="k2">(</span><span class="k1">120</span><span class="k2">)</span><span class="k0">-></span><span class="k3">run</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span></code></pre></div>
+<p>كما يقبل التابعان <code dir="ltr">timeout</code> و<code dir="ltr">idleTimeout</code> نسخًا من <code dir="ltr">CarbonInterval</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Illuminate\Support\minutes</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">timeout</span><span class="k2">(</span><span class="k3">minutes</span><span class="k2">(</span><span class="k1">2</span><span class="k2">))</span><span class="k0">-></span><span class="k3">run</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span></code></pre></div>
+<p>أو، إذا أردت تعطيل مهلة العملية بالكامل، فيمكنك استدعاء التابع <code dir="ltr">forever</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">forever</span><span class="k2">()</span><span class="k0">-></span><span class="k3">run</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكن استخدام التابع <code dir="ltr">idleTimeout</code> لتحديد أقصى عدد من الثواني يمكن أن تعمل فيها العملية دون أن تُخرج أي مخرجات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">timeout</span><span class="k2">(</span><span class="k1">60</span><span class="k2">)</span><span class="k0">-></span><span class="k3">idleTimeout</span><span class="k2">(</span><span class="k1">30</span><span class="k2">)</span><span class="k0">-></span><span class="k3">run</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="environment-variables">متغيرات البيئة<a class="anchor" href="#environment-variables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك تمرير متغيرات البيئة إلى العملية عبر التابع <code dir="ltr">env</code>. وسترث العملية المستدعاة أيضًا جميع متغيرات البيئة المعرّفة في نظامك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">forever</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">env</span><span class="k2">([</span><span class="k4">'IMPORT_PATH'</span><span class="k0"> =></span><span class="k1"> __DIR__</span><span class="k2">])</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">run</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت إزالة متغير بيئة موروث من العملية المستدعاة، فيمكنك إعطاء ذلك المتغير القيمة <code dir="ltr">false</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">forever</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">env</span><span class="k2">([</span><span class="k4">'LOAD_PATH'</span><span class="k0"> =></span><span class="k1"> false</span><span class="k2">])</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">run</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="tty-mode">وضع TTY<a class="anchor" href="#tty-mode" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابع <code dir="ltr">tty</code> لتفعيل وضع TTY للعملية. يربط وضع TTY مدخلات العملية ومخرجاتها بمدخلات برنامجك ومخرجاته، مما يتيح لعمليتك فتح محرر مثل Vim أو Nano:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">forever</span><span class="k2">()</span><span class="k0">-></span><span class="k3">tty</span><span class="k2">()</span><span class="k0">-></span><span class="k3">run</span><span class="k2">(</span><span class="k4">'vim'</span><span class="k2">);</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>وضع TTY غير مدعوم على Windows.</p>
+</div>
+
+<h3 id="process-output">مخرجات العملية<a class="anchor" href="#process-output" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>كما ذكرنا سابقًا، يمكنك الوصول إلى مخرجات العملية باستخدام التابعين <code dir="ltr">output</code> (المخرجات القياسية stdout) و<code dir="ltr">errorOutput</code> (مخرجات الأخطاء stderr) في نتيجة العملية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">run</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">echo</span><span class="k2"> $result</span><span class="k0">-></span><span class="k3">output</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">echo</span><span class="k2"> $result</span><span class="k0">-></span><span class="k3">errorOutput</span><span class="k2">();</span></span></code></pre></div>
+<p>ومع ذلك، يمكن أيضًا جمع المخرجات لحظة صدورها بتمرير دالة مغلقة (closure) وسيطًا ثانيًا إلى التابع <code dir="ltr">run</code>. تستقبل الدالة المغلقة وسيطين: «نوع» المخرجات (<code dir="ltr">stdout</code> أو <code dir="ltr">stderr</code>) والسلسلة النصية للمخرجات نفسها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">run</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $type, </span><span class="k0">string</span><span class="k2"> $output) {</span></span>
+<span class="line"><span class="k1">    echo</span><span class="k2"> $output;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ويوفّر Laravel أيضًا التابعين <code dir="ltr">seeInOutput</code> و<code dir="ltr">seeInErrorOutput</code>، وهما وسيلة مريحة لمعرفة ما إذا كانت سلسلة نصية معينة موجودة في مخرجات العملية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Process</span><span class="k0">::</span><span class="k3">run</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">seeInOutput</span><span class="k2">(</span><span class="k4">'laravel'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="disabling-process-output">تعطيل مخرجات العملية<a class="anchor" href="#disabling-process-output" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كانت عمليتك تكتب كمية كبيرة من المخرجات لا تهمّك، فيمكنك توفير الذاكرة بتعطيل استرجاع المخرجات بالكامل. ولفعل ذلك، استدعِ التابع <code dir="ltr">quietly</code> أثناء بناء العملية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">quietly</span><span class="k2">()</span><span class="k0">-></span><span class="k3">run</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="process-pipelines">خطوط الأنابيب (Pipelines)<a class="anchor" href="#process-pipelines" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في جعل مخرجات عملية ما مدخلات لعملية أخرى. يُشار إلى هذا غالبًا بـ«تمرير» مخرجات عملية إلى أخرى (piping). ويسهّل التابع <code dir="ltr">pipe</code> الذي توفّره الواجهة الساكنة <code dir="ltr">Process</code> تحقيق ذلك. ينفّذ التابع <code dir="ltr">pipe</code> العمليات الممرَّرة بشكل متزامن، ويُرجع نتيجة آخر عملية في خط الأنابيب:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Process\Pipe</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">pipe</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Pipe</span><span class="k2"> $pipe) {</span></span>
+<span class="line"><span class="k2">    $pipe</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'cat example.txt'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $pipe</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'grep -i "laravel"'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> ($result</span><span class="k0">-></span><span class="k3">successful</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا لم تكن بحاجة إلى تخصيص العمليات الفردية المكوّنة لخط الأنابيب، فيمكنك ببساطة تمرير مصفوفة من سلاسل الأوامر النصية إلى التابع <code dir="ltr">pipe</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">pipe</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'cat example.txt'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'grep -i "laravel"'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>ويمكن جمع مخرجات العملية لحظة صدورها بتمرير دالة مغلقة وسيطًا ثانيًا إلى التابع <code dir="ltr">pipe</code>. تستقبل الدالة المغلقة وسيطين: «نوع» المخرجات (<code dir="ltr">stdout</code> أو <code dir="ltr">stderr</code>) والسلسلة النصية للمخرجات نفسها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">pipe</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Pipe</span><span class="k2"> $pipe) {</span></span>
+<span class="line"><span class="k2">    $pipe</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'cat example.txt'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $pipe</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'grep -i "laravel"'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $type, </span><span class="k0">string</span><span class="k2"> $output) {</span></span>
+<span class="line"><span class="k1">    echo</span><span class="k2"> $output;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ويتيح لك Laravel أيضًا إسناد مفاتيح نصية إلى كل عملية داخل خط الأنابيب عبر التابع <code dir="ltr">as</code>. وسيُمرَّر هذا المفتاح كذلك إلى دالة المخرجات المغلقة الممرَّرة إلى التابع <code dir="ltr">pipe</code>، مما يتيح لك معرفة العملية التي تعود إليها المخرجات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">pipe</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Pipe</span><span class="k2"> $pipe) {</span></span>
+<span class="line"><span class="k2">    $pipe</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'first'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'cat example.txt'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $pipe</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'second'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'grep -i "laravel"'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $type, </span><span class="k0">string</span><span class="k2"> $output, </span><span class="k0">string</span><span class="k2"> $key) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h2 id="asynchronous-processes">العمليات غير المتزامنة<a class="anchor" href="#asynchronous-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>بينما يستدعي التابع <code dir="ltr">run</code> العمليات بشكل متزامن، يمكن استخدام التابع <code dir="ltr">start</code> لاستدعاء عملية بشكل غير متزامن. وهذا يتيح لتطبيقك متابعة تنفيذ مهام أخرى أثناء عمل العملية في الخلفية. وبعد استدعاء العملية، يمكنك استخدام التابع <code dir="ltr">running</code> لمعرفة ما إذا كانت لا تزال تعمل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$process </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">timeout</span><span class="k2">(</span><span class="k1">120</span><span class="k2">)</span><span class="k0">-></span><span class="k3">start</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">while</span><span class="k2"> ($process</span><span class="k0">-></span><span class="k3">running</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k2"> $process</span><span class="k0">-></span><span class="k3">wait</span><span class="k2">();</span></span></code></pre></div>
+<p>وكما لاحظت، يمكنك استدعاء التابع <code dir="ltr">wait</code> لانتظار انتهاء تنفيذ العملية والحصول على نسخة <code dir="ltr">ProcessResult</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$process </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">timeout</span><span class="k2">(</span><span class="k1">120</span><span class="k2">)</span><span class="k0">-></span><span class="k3">start</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k2"> $process</span><span class="k0">-></span><span class="k3">wait</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="process-ids-and-signals">معرّفات العمليات والإشارات<a class="anchor" href="#process-ids-and-signals" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام التابع <code dir="ltr">id</code> لجلب معرّف العملية (process ID) الذي أسنده نظام التشغيل إلى العملية الجارية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$process </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">start</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k2"> $process</span><span class="k0">-></span><span class="k3">id</span><span class="k2">();</span></span></code></pre></div>
+<p>ويمكنك استخدام التابع <code dir="ltr">signal</code> لإرسال «إشارة» (signal) إلى العملية الجارية. وتجد قائمة بثوابت الإشارات المعرَّفة مسبقًا في <a href="https://www.php.net/manual/en/pcntl.constants.php">توثيق PHP</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$process</span><span class="k0">-></span><span class="k3">signal</span><span class="k2">(</span><span class="k1">SIGUSR2</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="asynchronous-process-output">مخرجات العمليات غير المتزامنة<a class="anchor" href="#asynchronous-process-output" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>أثناء عمل عملية غير متزامنة، يمكنك الوصول إلى كامل مخرجاتها الحالية باستخدام التابعين <code dir="ltr">output</code> و<code dir="ltr">errorOutput</code>؛ لكن يمكنك استخدام <code dir="ltr">latestOutput</code> و<code dir="ltr">latestErrorOutput</code> للوصول إلى المخرجات التي صدرت عن العملية منذ آخر مرة جُلبت فيها المخرجات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$process </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">timeout</span><span class="k2">(</span><span class="k1">120</span><span class="k2">)</span><span class="k0">-></span><span class="k3">start</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">while</span><span class="k2"> ($process</span><span class="k0">-></span><span class="k3">running</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k1">    echo</span><span class="k2"> $process</span><span class="k0">-></span><span class="k3">latestOutput</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    echo</span><span class="k2"> $process</span><span class="k0">-></span><span class="k3">latestErrorOutput</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    sleep</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وكما في التابع <code dir="ltr">run</code>، يمكن أيضًا جمع مخرجات العمليات غير المتزامنة لحظة صدورها بتمرير دالة مغلقة وسيطًا ثانيًا إلى التابع <code dir="ltr">start</code>. تستقبل الدالة المغلقة وسيطين: «نوع» المخرجات (<code dir="ltr">stdout</code> أو <code dir="ltr">stderr</code>) والسلسلة النصية للمخرجات نفسها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$process </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">start</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $type, </span><span class="k0">string</span><span class="k2"> $output) {</span></span>
+<span class="line"><span class="k1">    echo</span><span class="k2"> $output;</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k2"> $process</span><span class="k0">-></span><span class="k3">wait</span><span class="k2">();</span></span></code></pre></div>
+<p>وبدلًا من الانتظار حتى تنتهي العملية، يمكنك استخدام التابع <code dir="ltr">waitUntil</code> لإيقاف الانتظار بناءً على مخرجات العملية. سيتوقف Laravel عن انتظار انتهاء العملية عندما تُرجع الدالة المغلقة الممرَّرة إلى التابع <code dir="ltr">waitUntil</code> القيمة <code dir="ltr">true</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$process </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">start</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$process</span><span class="k0">-></span><span class="k3">waitUntil</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $type, </span><span class="k0">string</span><span class="k2"> $output) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $output </span><span class="k0">===</span><span class="k4"> 'Ready...'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="asynchronous-process-timeouts">مهلات العمليات غير المتزامنة<a class="anchor" href="#asynchronous-process-timeouts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>أثناء عمل عملية غير متزامنة، يمكنك التحقق من أنها لم تتجاوز مهلتها باستخدام التابع <code dir="ltr">ensureNotTimedOut</code>. يرمي هذا التابع <a href="#timeouts">استثناء المهلة</a> إذا تجاوزت العملية مهلتها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$process </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">timeout</span><span class="k2">(</span><span class="k1">120</span><span class="k2">)</span><span class="k0">-></span><span class="k3">start</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">while</span><span class="k2"> ($process</span><span class="k0">-></span><span class="k3">running</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k2">    $process</span><span class="k0">-></span><span class="k3">ensureNotTimedOut</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    sleep</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="concurrent-processes">تشغيل العمليات بالتزامن (Concurrently)<a class="anchor" href="#concurrent-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يسهّل Laravel أيضًا إدارة مجمّع (pool) من العمليات غير المتزامنة التي تعمل بالتزامن (concurrently)، مما يتيح لك تنفيذ مهام كثيرة في آن واحد بسهولة. للبدء، استدعِ التابع <code dir="ltr">pool</code>، الذي يقبل دالة مغلقة تستقبل نسخة من <code dir="ltr">Illuminate\Process\Pool</code>.</p>
+<p>داخل هذه الدالة المغلقة، يمكنك تعريف العمليات التي تنتمي إلى المجمّع. وبعد بدء مجمّع العمليات عبر التابع <code dir="ltr">start</code>، يمكنك الوصول إلى <a href="/php-docs-ar/docs/collections/">المجموعة (collection)</a> الخاصة بالعمليات الجارية عبر التابع <code dir="ltr">running</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Process\Pool</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$pool </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">pool</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Pool</span><span class="k2"> $pool) {</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">path</span><span class="k2">(</span><span class="k1">__DIR__</span><span class="k2">)</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'bash import-1.sh'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">path</span><span class="k2">(</span><span class="k1">__DIR__</span><span class="k2">)</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'bash import-2.sh'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">path</span><span class="k2">(</span><span class="k1">__DIR__</span><span class="k2">)</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'bash import-3.sh'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">start</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $type, </span><span class="k0">string</span><span class="k2"> $output, </span><span class="k0">int</span><span class="k2"> $key) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">while</span><span class="k2"> ($pool</span><span class="k0">-></span><span class="k3">running</span><span class="k2">()</span><span class="k0">-></span><span class="k3">isNotEmpty</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$results </span><span class="k0">=</span><span class="k2"> $pool</span><span class="k0">-></span><span class="k3">wait</span><span class="k2">();</span></span></code></pre></div>
+<p>وكما ترى، يمكنك انتظار انتهاء تنفيذ جميع عمليات المجمّع واستخراج نتائجها عبر التابع <code dir="ltr">wait</code>. يُرجع التابع <code dir="ltr">wait</code> كائنًا يمكن الوصول إليه كمصفوفة، ويتيح لك الوصول إلى نسخة <code dir="ltr">ProcessResult</code> الخاصة بكل عملية في المجمّع عبر مفتاحها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$results </span><span class="k0">=</span><span class="k2"> $pool</span><span class="k0">-></span><span class="k3">wait</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">echo</span><span class="k2"> $results[</span><span class="k1">0</span><span class="k2">]</span><span class="k0">-></span><span class="k3">output</span><span class="k2">();</span></span></code></pre></div>
+<p>أو، للتيسير، يمكن استخدام التابع <code dir="ltr">concurrently</code> لبدء مجمّع عمليات غير متزامنة وانتظار نتائجه فورًا. وقد يمنحك هذا صياغة معبّرة جدًا عند دمجه مع إمكانية تفكيك المصفوفات (array destructuring) في PHP:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">[$first, $second, $third] </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">concurrently</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Pool</span><span class="k2"> $pool) {</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">path</span><span class="k2">(</span><span class="k1">__DIR__</span><span class="k2">)</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">path</span><span class="k2">(</span><span class="k3">app_path</span><span class="k2">())</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">path</span><span class="k2">(</span><span class="k3">storage_path</span><span class="k2">())</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">echo</span><span class="k2"> $first</span><span class="k0">-></span><span class="k3">output</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="naming-pool-processes">تسمية عمليات المجمّع<a class="anchor" href="#naming-pool-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>الوصول إلى نتائج مجمّع العمليات عبر مفتاح رقمي ليس معبّرًا كثيرًا؛ لذلك يتيح لك Laravel إسناد مفاتيح نصية إلى كل عملية داخل المجمّع عبر التابع <code dir="ltr">as</code>. وسيُمرَّر هذا المفتاح كذلك إلى الدالة المغلقة الممرَّرة إلى التابع <code dir="ltr">start</code>، مما يتيح لك معرفة العملية التي تعود إليها المخرجات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$pool </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">pool</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Pool</span><span class="k2"> $pool) {</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'first'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'bash import-1.sh'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'second'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'bash import-2.sh'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'third'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">command</span><span class="k2">(</span><span class="k4">'bash import-3.sh'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">start</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $type, </span><span class="k0">string</span><span class="k2"> $output, </span><span class="k0">string</span><span class="k2"> $key) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$results </span><span class="k0">=</span><span class="k2"> $pool</span><span class="k0">-></span><span class="k3">wait</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k2"> $results[</span><span class="k4">'first'</span><span class="k2">]</span><span class="k0">-></span><span class="k3">output</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="pool-process-ids-and-signals">معرّفات عمليات المجمّع وإشاراتها<a class="anchor" href="#pool-process-ids-and-signals" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بما أن التابع <code dir="ltr">running</code> في مجمّع العمليات يوفّر مجموعة بجميع العمليات المستدعاة داخل المجمّع، فيمكنك بسهولة الوصول إلى معرّفات عمليات المجمّع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$processIds </span><span class="k0">=</span><span class="k2"> $pool</span><span class="k0">-></span><span class="k3">running</span><span class="k2">()</span><span class="k0">-></span><span class="k2">map</span><span class="k0">-></span><span class="k3">id</span><span class="k2">();</span></span></code></pre></div>
+<p>وللتيسير، يمكنك استدعاء التابع <code dir="ltr">signal</code> على مجمّع العمليات لإرسال إشارة إلى كل عملية داخل المجمّع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$pool</span><span class="k0">-></span><span class="k3">signal</span><span class="k2">(</span><span class="k1">SIGUSR2</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="testing">الاختبار<a class="anchor" href="#testing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>توفّر كثير من خدمات Laravel وظائف تساعدك على كتابة الاختبارات بسهولة وبصياغة معبّرة، وخدمة العمليات في Laravel ليست استثناءً. يتيح لك التابع <code dir="ltr">fake</code> في الواجهة الساكنة <code dir="ltr">Process</code> أن تأمر Laravel بإرجاع نتائج تجريبية بديلة (stubbed / dummy) عند استدعاء العمليات.</p>
+
+<h3 id="faking-processes">البدائل الوهمية للعمليات<a class="anchor" href="#faking-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لاستكشاف قدرة Laravel على استبدال العمليات ببدائل وهمية (fake)، لنتخيّل مسارًا (route) يستدعي عملية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/import'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    Process</span><span class="k0">::</span><span class="k3">run</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k4"> 'Import complete!'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>عند اختبار هذا المسار، يمكننا أن نأمر Laravel بإرجاع نتيجة عملية وهمية ناجحة لكل عملية مستدعاة، وذلك باستدعاء التابع <code dir="ltr">fake</code> في الواجهة الساكنة <code dir="ltr">Process</code> دون وسائط. بل يمكننا أيضًا <a href="#available-assertions">التأكيد</a> على أن عملية معينة قد «شُغّلت»:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c43t0" aria-controls="c43p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c43t1" aria-controls="c43p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c43p0" aria-labelledby="c43t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Process\ProcessResult</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Process\PendingProcess</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'process is invoked'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    Process</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/import'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Simple process assertion...</span></span>
+<span class="line"><span class="k1">    Process</span><span class="k0">::</span><span class="k3">assertRan</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Or, inspecting the process configuration...</span></span>
+<span class="line"><span class="k1">    Process</span><span class="k0">::</span><span class="k3">assertRan</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">PendingProcess</span><span class="k2"> $process, </span><span class="k1">ProcessResult</span><span class="k2"> $result) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $process</span><span class="k0">-></span><span class="k2">command </span><span class="k0">===</span><span class="k4"> 'bash import.sh'</span><span class="k0"> &#x26;&#x26;</span></span>
+<span class="line"><span class="k2">               $process</span><span class="k0">-></span><span class="k2">timeout </span><span class="k0">===</span><span class="k1"> 60</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c43p1" aria-labelledby="c43t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> Tests\Feature</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Process\ProcessResult</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Process\PendingProcess</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Tests\TestCase</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> ExampleTest</span><span class="k0"> extends</span><span class="k3"> TestCase</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> test_process_is_invoked</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Process</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        $response </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/import'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Simple process assertion...</span></span>
+<span class="line"><span class="k1">        Process</span><span class="k0">::</span><span class="k3">assertRan</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Or, inspecting the process configuration...</span></span>
+<span class="line"><span class="k1">        Process</span><span class="k0">::</span><span class="k3">assertRan</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">PendingProcess</span><span class="k2"> $process, </span><span class="k1">ProcessResult</span><span class="k2"> $result) {</span></span>
+<span class="line"><span class="k0">            return</span><span class="k2"> $process</span><span class="k0">-></span><span class="k2">command </span><span class="k0">===</span><span class="k4"> 'bash import.sh'</span><span class="k0"> &#x26;&#x26;</span></span>
+<span class="line"><span class="k2">                   $process</span><span class="k0">-></span><span class="k2">timeout </span><span class="k0">===</span><span class="k1"> 60</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+<p>وكما ذكرنا، فإن استدعاء التابع <code dir="ltr">fake</code> في الواجهة الساكنة <code dir="ltr">Process</code> يأمر Laravel بإرجاع نتيجة عملية ناجحة دائمًا دون أي مخرجات. ومع ذلك، يمكنك بسهولة تحديد المخرجات ورمز الخروج للعمليات الوهمية باستخدام التابع <code dir="ltr">result</code> في الواجهة الساكنة <code dir="ltr">Process</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    '*'</span><span class="k0"> =></span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">result</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        output</span><span class="k2">: </span><span class="k4">'Test output'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        errorOutput</span><span class="k2">: </span><span class="k4">'Test error output'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        exitCode</span><span class="k2">: </span><span class="k1">1</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h3 id="faking-specific-processes">البدائل الوهمية لعمليات محددة<a class="anchor" href="#faking-specific-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>كما لاحظت في مثال سابق، تتيح لك الواجهة الساكنة <code dir="ltr">Process</code> تحديد نتائج وهمية مختلفة لكل عملية بتمرير مصفوفة إلى التابع <code dir="ltr">fake</code>.</p>
+<p>ينبغي أن تمثّل مفاتيح المصفوفة أنماط الأوامر التي تريد استخدام بدائل وهمية لها، وقيمها نتائجها المرتبطة بها. ويمكن استخدام المحرف <code dir="ltr">*</code> كمحرف بديل (wildcard). وأي أوامر عمليات ليس لها بديل وهمي ستُستدعى فعليًا. ويمكنك استخدام التابع <code dir="ltr">result</code> في الواجهة الساكنة <code dir="ltr">Process</code> لبناء نتائج تجريبية بديلة أو وهمية (stub / fake) لهذه الأوامر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'cat *'</span><span class="k0"> =></span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">result</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        output</span><span class="k2">: </span><span class="k4">'Test "cat" output'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ),</span></span>
+<span class="line"><span class="k4">    'ls *'</span><span class="k0"> =></span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">result</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        output</span><span class="k2">: </span><span class="k4">'Test "ls" output'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>وإذا لم تكن بحاجة إلى تخصيص رمز الخروج أو مخرجات الأخطاء لعملية وهمية، فقد يكون أيسر أن تحدد نتائج العمليات الوهمية على هيئة سلاسل نصية بسيطة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'cat *'</span><span class="k0"> =></span><span class="k4"> 'Test "cat" output'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'ls *'</span><span class="k0"> =></span><span class="k4"> 'Test "ls" output'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h3 id="faking-process-sequences">البدائل الوهمية لتسلسلات العمليات<a class="anchor" href="#faking-process-sequences" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كانت الشيفرة التي تختبرها تستدعي عدة عمليات بالأمر نفسه، فقد ترغب في إسناد نتيجة عملية وهمية مختلفة لكل استدعاء. ويمكنك تحقيق ذلك عبر التابع <code dir="ltr">sequence</code> في الواجهة الساكنة <code dir="ltr">Process</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'ls *'</span><span class="k0"> =></span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">sequence</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">push</span><span class="k2">(</span><span class="k1">Process</span><span class="k0">::</span><span class="k3">result</span><span class="k2">(</span><span class="k4">'First invocation'</span><span class="k2">))</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">push</span><span class="k2">(</span><span class="k1">Process</span><span class="k0">::</span><span class="k3">result</span><span class="k2">(</span><span class="k4">'Second invocation'</span><span class="k2">)),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h3 id="faking-asynchronous-process-lifecycles">البدائل الوهمية لدورات حياة العمليات غير المتزامنة<a class="anchor" href="#faking-asynchronous-process-lifecycles" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>ناقشنا حتى الآن بالدرجة الأولى البدائل الوهمية للعمليات المستدعاة بشكل متزامن عبر التابع <code dir="ltr">run</code>. لكن إذا كنت تحاول اختبار شيفرة تتعامل مع عمليات غير متزامنة مستدعاة عبر <code dir="ltr">start</code>، فقد تحتاج إلى أسلوب أكثر تطورًا لوصف عملياتك الوهمية.</p>
+<p>فلنتخيّل مثلًا المسار التالي الذي يتعامل مع عملية غير متزامنة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Log</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/import'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">    $process </span><span class="k0">=</span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">start</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    while</span><span class="k2"> ($process</span><span class="k0">-></span><span class="k3">running</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k1">        Log</span><span class="k0">::</span><span class="k3">info</span><span class="k2">($process</span><span class="k0">-></span><span class="k3">latestOutput</span><span class="k2">());</span></span>
+<span class="line"><span class="k1">        Log</span><span class="k0">::</span><span class="k3">info</span><span class="k2">($process</span><span class="k0">-></span><span class="k3">latestErrorOutput</span><span class="k2">());</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k4"> 'Done'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ولاستخدام بديل وهمي لهذه العملية كما ينبغي، نحتاج إلى وصف عدد المرات التي يجب أن يُرجع فيها التابع <code dir="ltr">running</code> القيمة <code dir="ltr">true</code>. وقد نرغب أيضًا في تحديد عدة أسطر من المخرجات تُرجَع بالتسلسل. ولتحقيق ذلك، يمكننا استخدام التابع <code dir="ltr">describe</code> في الواجهة الساكنة <code dir="ltr">Process</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'bash import.sh'</span><span class="k0"> =></span><span class="k1"> Process</span><span class="k0">::</span><span class="k3">describe</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">output</span><span class="k2">(</span><span class="k4">'First line of standard output'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">errorOutput</span><span class="k2">(</span><span class="k4">'First line of error output'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">output</span><span class="k2">(</span><span class="k4">'Second line of standard output'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">exitCode</span><span class="k2">(</span><span class="k1">0</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">iterations</span><span class="k2">(</span><span class="k1">3</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>لنفهم المثال أعلاه بتفصيل أكبر. باستخدام التابعين <code dir="ltr">output</code> و<code dir="ltr">errorOutput</code>، يمكننا تحديد عدة أسطر من المخرجات تُرجَع بالتسلسل. ويمكن استخدام التابع <code dir="ltr">exitCode</code> لتحديد رمز الخروج النهائي للعملية الوهمية. وأخيرًا، يمكن استخدام التابع <code dir="ltr">iterations</code> لتحديد عدد المرات التي يجب أن يُرجع فيها التابع <code dir="ltr">running</code> القيمة <code dir="ltr">true</code>.</p>
+
+<h3 id="available-assertions">التأكيدات المتاحة<a class="anchor" href="#available-assertions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>كما <a href="#faking-processes">ذكرنا سابقًا</a>، يوفّر Laravel عدة تأكيدات (assertions) للعمليات لاستخدامها في اختبارات الميزات. وسنتناول كلًّا منها فيما يلي.</p>
+
+<h4 id="assert-process-ran"><bdi dir="ltr">assertRan</bdi><a class="anchor" href="#assert-process-ran" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تؤكد أن عملية معينة قد استُدعيت:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">assertRan</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">);</span></span></code></pre></div>
+<p>وعندما تُستدعى العملية بمصفوفة من الوسائط، يمكنك تمرير المصفوفة نفسها إلى التأكيد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">assertRan</span><span class="k2">([</span><span class="k4">'php'</span><span class="k2">, </span><span class="k4">'artisan'</span><span class="k2">, </span><span class="k4">'migrate'</span><span class="k2">]);</span></span></code></pre></div>
+<p>ويقبل التابعان <code dir="ltr">assertRanTimes</code> و<code dir="ltr">assertDidntRun</code> أيضًا أوامر على هيئة مصفوفات.</p>
+<p>ويقبل التابع <code dir="ltr">assertRan</code> كذلك دالة مغلقة تستقبل نسخة من العملية ونتيجة العملية، مما يتيح لك فحص الخيارات المضبوطة للعملية. وإذا أرجعت هذه الدالة المغلقة <code dir="ltr">true</code>، فسينجح التأكيد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">assertRan</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> ($process, $result) =></span></span>
+<span class="line"><span class="k2">    $process</span><span class="k0">-></span><span class="k2">command </span><span class="k0">===</span><span class="k4"> 'ls -la'</span><span class="k0"> &#x26;&#x26;</span></span>
+<span class="line"><span class="k2">    $process</span><span class="k0">-></span><span class="k2">path </span><span class="k0">===</span><span class="k1"> __DIR__</span><span class="k0"> &#x26;&#x26;</span></span>
+<span class="line"><span class="k2">    $process</span><span class="k0">-></span><span class="k2">timeout </span><span class="k0">===</span><span class="k1"> 60</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>والمتغير <code dir="ltr">$process</code> الممرَّر إلى الدالة المغلقة في <code dir="ltr">assertRan</code> هو نسخة من <code dir="ltr">Illuminate\Process\PendingProcess</code>، بينما <code dir="ltr">$result</code> نسخة من <code dir="ltr">Illuminate\Contracts\Process\ProcessResult</code>.</p>
+
+<h4 id="assert-process-didnt-run"><bdi dir="ltr">assertDidntRun</bdi><a class="anchor" href="#assert-process-didnt-run" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تؤكد أن عملية معينة لم تُستدعَ:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">assertDidntRun</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">);</span></span></code></pre></div>
+<p>وكما في التابع <code dir="ltr">assertRan</code>، يقبل التابع <code dir="ltr">assertDidntRun</code> أيضًا دالة مغلقة تستقبل نسخة من العملية ونتيجة العملية، مما يتيح لك فحص الخيارات المضبوطة للعملية. وإذا أرجعت هذه الدالة المغلقة <code dir="ltr">true</code>، فسيفشل التأكيد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">assertDidntRun</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">PendingProcess</span><span class="k2"> $process, </span><span class="k1">ProcessResult</span><span class="k2"> $result) =></span></span>
+<span class="line"><span class="k2">    $process</span><span class="k0">-></span><span class="k2">command </span><span class="k0">===</span><span class="k4"> 'ls -la'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="assert-process-ran-times"><bdi dir="ltr">assertRanTimes</bdi><a class="anchor" href="#assert-process-ran-times" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تؤكد أن عملية معينة استُدعيت عددًا محددًا من المرات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">assertRanTimes</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">, </span><span class="k3">times</span><span class="k2">: </span><span class="k1">3</span><span class="k2">);</span></span></code></pre></div>
+<p>ويقبل التابع <code dir="ltr">assertRanTimes</code> أيضًا دالة مغلقة تستقبل نسخة من <code dir="ltr">PendingProcess</code> و<code dir="ltr">ProcessResult</code>، مما يتيح لك فحص الخيارات المضبوطة للعملية. وإذا أرجعت هذه الدالة المغلقة <code dir="ltr">true</code> وكانت العملية قد استُدعيت العدد المحدد من المرات، فسينجح التأكيد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">assertRanTimes</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">PendingProcess</span><span class="k2"> $process, </span><span class="k1">ProcessResult</span><span class="k2"> $result) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $process</span><span class="k0">-></span><span class="k2">command </span><span class="k0">===</span><span class="k4"> 'ls -la'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}, </span><span class="k3">times</span><span class="k2">: </span><span class="k1">3</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="assert-processes-ran-in-order"><bdi dir="ltr">assertRanInOrder</bdi><a class="anchor" href="#assert-processes-ran-in-order" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تؤكد أن العمليات استُدعيت بترتيب معين:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">assertRanInOrder</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'git fetch'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'composer install'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>يقبل التابع <code dir="ltr">assertRanInOrder</code> سلاسل أوامر نصية، أو مصفوفات من وسائط الأوامر، أو دوال مغلقة، مثل بقية تأكيدات العمليات.</p>
+
+<h3 id="preventing-stray-processes">منع العمليات الشاردة<a class="anchor" href="#preventing-stray-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت التأكد من أن جميع العمليات المستدعاة قد استُبدلت ببدائل وهمية في اختبارك الفردي أو في مجموعة اختباراتك كاملة، فيمكنك استدعاء التابع <code dir="ltr">preventStrayProcesses</code>. وبعد استدعائه، ستؤدي أي عملية ليس لها نتيجة وهمية مقابلة إلى رمي استثناء بدلًا من بدء عملية حقيقية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Process</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">preventStrayProcesses</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'ls *'</span><span class="k0"> =></span><span class="k4"> 'Test output...'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Fake response is returned...</span></span>
+<span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">run</span><span class="k2">(</span><span class="k4">'ls -la'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// An exception is thrown...</span></span>
+<span class="line"><span class="k1">Process</span><span class="k0">::</span><span class="k3">run</span><span class="k2">(</span><span class="k4">'bash import.sh'</span><span class="k2">);</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/packages/"><small>السابق</small>تطوير الحزم</a><a class="next" href="/php-docs-ar/docs/queues/"><small>التالي</small>قوائم الانتظار</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#invoking-processes">استدعاء العمليات</a>
+<ul>
+<li><a href="#process-options">خيارات العملية</a></li>
+<li><a href="#process-output">مخرجات العملية</a></li>
+<li><a href="#process-pipelines">خطوط الأنابيب (Pipelines)</a></li>
+</ul>
+</li>
+<li><a href="#asynchronous-processes">العمليات غير المتزامنة</a>
+<ul>
+<li><a href="#process-ids-and-signals">معرّفات العمليات والإشارات</a></li>
+<li><a href="#asynchronous-process-output">مخرجات العمليات غير المتزامنة</a></li>
+<li><a href="#asynchronous-process-timeouts">مهلات العمليات غير المتزامنة</a></li>
+</ul>
+</li>
+<li><a href="#concurrent-processes">تشغيل العمليات بالتزامن (Concurrently)</a>
+<ul>
+<li><a href="#naming-pool-processes">تسمية عمليات المجمّع</a></li>
+<li><a href="#pool-process-ids-and-signals">معرّفات عمليات المجمّع وإشاراتها</a></li>
+</ul>
+</li>
+<li><a href="#testing">الاختبار</a>
+<ul>
+<li><a href="#faking-processes">البدائل الوهمية للعمليات</a></li>
+<li><a href="#faking-specific-processes">البدائل الوهمية لعمليات محددة</a></li>
+<li><a href="#faking-process-sequences">البدائل الوهمية لتسلسلات العمليات</a></li>
+<li><a href="#faking-asynchronous-process-lifecycles">البدائل الوهمية لدورات حياة العمليات غير المتزامنة</a></li>
+<li><a href="#available-assertions">التأكيدات المتاحة</a></li>
+<li><a href="#preventing-stray-processes">منع العمليات الشاردة</a></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

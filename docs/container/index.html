@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاوية الخدمات (Service Container) | توثيق Laravel بالعربية</title>
+<meta name="description" content="حاوية الخدمات (service container) في Laravel أداة قوية لإدارة تبعيات الأصناف وتنفيذ حقن التبعيات (dependency injection). حقن التبعيات عبارة منمّقة تعني ببساطة ما يلي:…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/container/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/container/">
+<meta property="og:title" content="حاوية الخدمات (Service Container) | توثيق Laravel بالعربية">
+<meta property="og:description" content="حاوية الخدمات (service container) في Laravel أداة قوية لإدارة تبعيات الأصناف وتنفيذ حقن التبعيات (dependency injection). حقن التبعيات عبارة منمّقة تعني ببساطة ما يلي:…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/container" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details open><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/" aria-current="page">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>مفاهيم البنية</p>
+<article data-pagefind-body data-pagefind-meta="section:مفاهيم البنية">
+<h1>حاوية الخدمات (Service Container)</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><a href="#zero-configuration-resolution">الاستخراج دون إعدادات</a></li>
+<li><a href="#when-to-use-the-container">متى تستخدم الحاوية</a></li>
+</ul>
+</li>
+<li><a href="#binding">الربط</a>
+<ul>
+<li><a href="#binding-basics">أساسيات الربط</a></li>
+<li><a href="#binding-interfaces-to-implementations">ربط الواجهات بتنفيذاتها</a></li>
+<li><a href="#contextual-binding">الربط السياقي</a></li>
+<li><a href="#contextual-attributes">السمات السياقية</a></li>
+<li><a href="#binding-primitives">ربط القيم الأولية</a></li>
+<li><a href="#binding-typed-variadics">ربط الوسائط المتغيرة العدد المحدَّدة النوع</a></li>
+<li><a href="#tagging">الوسم</a></li>
+<li><a href="#extending-bindings">توسيع الخدمات المربوطة</a></li>
+</ul>
+</li>
+<li><a href="#resolving">الاستخراج</a>
+<ul>
+<li><a href="#the-make-method">التابع <code dir="ltr">make</code></a></li>
+<li><a href="#automatic-injection">الحقن التلقائي</a></li>
+</ul>
+</li>
+<li><a href="#method-invocation-and-injection">استدعاء التوابع والحقن فيها</a></li>
+<li><a href="#container-events">أحداث الحاوية</a>
+<ul>
+<li><a href="#rebinding">إعادة الربط</a></li>
+</ul>
+</li>
+<li><bdi dir="ltr"><a href="#psr-11" dir="ltr">PSR-11</a></bdi></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>حاوية الخدمات (service container) في Laravel أداة قوية لإدارة تبعيات الأصناف وتنفيذ حقن التبعيات (dependency injection). حقن التبعيات عبارة منمّقة تعني ببساطة ما يلي: تُحقن تبعيات الصنف فيه عبر الدالة البانية (constructor) أو، في بعض الحالات، عبر توابع «الضبط» (setter).</p>
+<p>لنلقِ نظرة على مثال بسيط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\AppleMusic</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\View\View</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PodcastController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a new controller instance.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">        protected</span><span class="k1"> AppleMusic</span><span class="k2"> $apple,</span></span>
+<span class="line"><span class="k2">    ) {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Show information about the given podcast.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> show</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $id)</span><span class="k0">:</span><span class="k1"> View</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'podcasts.show'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">            'podcast'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">apple</span><span class="k0">-></span><span class="k3">findPodcast</span><span class="k2">($id)</span></span>
+<span class="line"><span class="k2">        ]);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>في هذا المثال، يحتاج <code dir="ltr">PodcastController</code> إلى جلب البودكاست من مصدر بيانات مثل Apple Music. لذلك <strong>سنحقن</strong> (inject) خدمة قادرة على جلب البودكاست. ولأن الخدمة تُحقن، يسهل علينا «محاكاة» الخدمة <code dir="ltr">AppleMusic</code> (mock)، أي إنشاء تنفيذ وهمي لها، عند اختبار تطبيقنا.</p>
+<p>الفهم العميق لحاوية الخدمات في Laravel ضروري لبناء تطبيق كبير وقوي، وكذلك للمساهمة في نواة Laravel نفسها.</p>
+
+<h3 id="zero-configuration-resolution">الاستخراج دون إعدادات<a class="anchor" href="#zero-configuration-resolution" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا لم يكن للصنف أي تبعيات، أو كان يعتمد فقط على أصناف فعلية أخرى (وليس واجهات)، فلا تحتاج الحاوية إلى توجيه بشأن كيفية استخراج (resolve) ذلك الصنف. فعلى سبيل المثال، يمكنك وضع الشيفرة التالية في ملف <code dir="ltr">routes/web.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> Service</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Service</span><span class="k2"> $service) {</span></span>
+<span class="line"><span class="k3">    dd</span><span class="k2">($service</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>في هذا المثال، سيؤدي الوصول إلى المسار <code dir="ltr">/</code> في تطبيقك إلى استخراج الصنف <code dir="ltr">Service</code> تلقائيًا وحقنه في دالة معالجة المسار. وهذه نقلة نوعية؛ فهي تعني أن بإمكانك تطوير تطبيقك والاستفادة من حقن التبعيات دون القلق من ملفات إعدادات متضخمة.</p>
+<p>ولحسن الحظ، فإن كثيرًا من الأصناف التي ستكتبها عند بناء تطبيق Laravel تتلقى تبعياتها تلقائيًا عبر الحاوية، ومنها <a href="/php-docs-ar/docs/controllers/">المتحكّمات (controllers)</a> و<a href="/php-docs-ar/docs/events/">مستمعو الأحداث</a> و<a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (middleware)</a> وغيرها. كما يمكنك تحديد نوع التبعيات (type-hint) في التابع <code dir="ltr">handle</code> الخاص بـ<a href="/php-docs-ar/docs/queues/">مهام قائمة الانتظار</a>. وبمجرد أن تجرّب قوة حقن التبعيات التلقائي دون إعدادات، سيبدو من المستحيل التطوير بدونه.</p>
+
+<h3 id="when-to-use-the-container">متى تستخدم الحاوية<a class="anchor" href="#when-to-use-the-container" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بفضل الاستخراج دون إعدادات، ستحدّد غالبًا نوع التبعيات في المسارات والمتحكّمات ومستمعي الأحداث وغيرها دون أن تتعامل مع الحاوية يدويًا أبدًا. فعلى سبيل المثال، يمكنك تحديد نوع الكائن <code dir="ltr">Illuminate\Http\Request</code> في تعريف مسارك لتصل بسهولة إلى الطلب الحالي. ورغم أننا لا نحتاج إلى التعامل مع الحاوية لكتابة هذه الشيفرة، فإنها تدير حقن هذه التبعيات خلف الكواليس:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وفي كثير من الحالات، وبفضل حقن التبعيات التلقائي و<a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (facades)</a>، يمكنك بناء تطبيقات Laravel دون أن تضطر <strong>أبدًا</strong> إلى ربط أي شيء في الحاوية أو استخراجه منها يدويًا. <strong>إذًا، متى ستتعامل مع الحاوية يدويًا؟</strong> لنفحص حالتين.</p>
+<p>أولًا، إذا كتبت صنفًا ينفّذ واجهة (interface) وأردت تحديد نوع تلك الواجهة في مسار أو في الدالة البانية لصنف، فعليك <a href="#binding-interfaces-to-implementations">إخبار الحاوية بكيفية استخراج تلك الواجهة</a>. وثانيًا، إذا كنت <a href="/php-docs-ar/docs/packages/">تكتب حزمة Laravel</a> تنوي مشاركتها مع مطوّري Laravel الآخرين، فقد تحتاج إلى ربط خدمات حزمتك في الحاوية.</p>
+
+<h2 id="binding">الربط<a class="anchor" href="#binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="binding-basics">أساسيات الربط<a class="anchor" href="#binding-basics" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="simple-bindings">الربط البسيط<a class="anchor" href="#simple-bindings" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ستُسجَّل كل روابط حاوية الخدمات لديك تقريبًا داخل <a href="/php-docs-ar/docs/providers/">مزوّدي الخدمات (service providers)</a>، لذا ستوضّح معظم هذه الأمثلة استخدام الحاوية في ذلك السياق.</p>
+<p>داخل مزوّد الخدمة، يمكنك دائمًا الوصول إلى الحاوية عبر الخاصية <code dir="ltr">$this->app</code>. ويمكننا تسجيل ربط باستخدام التابع <code dir="ltr">bind</code>، بتمرير اسم الصنف أو الواجهة التي نريد تسجيلها مع دالة مغلقة (closure) تُرجع نسخة من الصنف:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\Transistor</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\PodcastParser</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">bind</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Transistor</span><span class="k2">($app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">PodcastParser</span><span class="k0">::class</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>لاحظ أننا نتلقى الحاوية نفسها وسيطًا في دالة الاستخراج. ويمكننا حينئذٍ استخدام الحاوية لاستخراج التبعيات الفرعية للكائن الذي نبنيه.</p>
+<p>وكما ذُكر، ستتعامل مع الحاوية عادةً داخل مزوّدي الخدمات؛ لكن إذا أردت التعامل معها خارج مزوّد الخدمة، يمكنك ذلك عبر <a href="/php-docs-ar/docs/facades/">الواجهة الساكنة</a> <code dir="ltr">App</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\Transistor</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\App</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">App</span><span class="k0">::</span><span class="k3">bind</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يمكنك استخدام التابع <code dir="ltr">bindIf</code> لتسجيل ربط في الحاوية فقط إذا لم يكن قد سُجّل ربط للنوع المعطى من قبل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">bindIf</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Transistor</span><span class="k2">($app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">PodcastParser</span><span class="k0">::class</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وللتسهيل، يمكنك عدم تمرير اسم الصنف أو الواجهة المراد تسجيلها وسيطًا منفصلًا، وترك Laravel يستنتج النوع من نوع الإرجاع (return type) للدالة المغلقة التي تمرّرها إلى التابع <code dir="ltr">bind</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">App</span><span class="k0">::</span><span class="k3">bind</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app)</span><span class="k0">:</span><span class="k1"> Transistor</span><span class="k2"> {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Transistor</span><span class="k2">($app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">PodcastParser</span><span class="k0">::class</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>لا حاجة إلى ربط الأصناف في الحاوية إذا لم تكن تعتمد على أي واجهات. فالحاوية لا تحتاج إلى توجيه بشأن كيفية بناء هذه الكائنات، إذ يمكنها استخراجها تلقائيًا باستخدام الانعكاس (reflection).</p>
+</div>
+
+<h4 id="binding-a-singleton">ربط نسخة وحيدة (Singleton)<a class="anchor" href="#binding-a-singleton" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يربط التابع <code dir="ltr">singleton</code> صنفًا أو واجهة في الحاوية بحيث لا يُستخرج إلا مرة واحدة. وبعد استخراج ربط النسخة الوحيدة (singleton)، تُرجَع نسخة الكائن نفسها في الاستدعاءات اللاحقة للحاوية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\Transistor</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\PodcastParser</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">singleton</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Transistor</span><span class="k2">($app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">PodcastParser</span><span class="k0">::class</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يمكنك استخدام التابع <code dir="ltr">singletonIf</code> لتسجيل ربط نسخة وحيدة في الحاوية فقط إذا لم يكن قد سُجّل ربط للنوع المعطى من قبل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">singletonIf</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Transistor</span><span class="k2">($app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">PodcastParser</span><span class="k0">::class</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="singleton-attribute">السمة Singleton<a class="anchor" href="#singleton-attribute" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بدلًا من ذلك، يمكنك وسم واجهة أو صنف بسمة PHP (attribute) <code dir="ltr">#[Singleton]</code> لإبلاغ الحاوية بأنه يجب استخراجه مرة واحدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Services</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Singleton</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Singleton</span><span class="k2">]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> Transistor</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="binding-scoped">ربط النسخ الوحيدة محدودة النطاق<a class="anchor" href="#binding-scoped" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يربط التابع <code dir="ltr">scoped</code> صنفًا أو واجهة في الحاوية بحيث لا يُستخرج إلا مرة واحدة ضمن دورة حياة الطلب الواحد أو المهمة الواحدة في Laravel. ورغم أن هذا التابع يشبه التابع <code dir="ltr">singleton</code>، فإن النسخ المسجَّلة باستخدام <code dir="ltr">scoped</code> تُفرَّغ كلما بدأ تطبيق Laravel «دورة حياة» جديدة، كأن يعالج عامل (worker) في <a href="/php-docs-ar/docs/octane/" dir="ltr">Laravel Octane</a> طلبًا جديدًا، أو يعالج <a href="/php-docs-ar/docs/queues/">عامل قائمة الانتظار</a> في Laravel مهمة جديدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\Transistor</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\PodcastParser</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">scoped</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Transistor</span><span class="k2">($app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">PodcastParser</span><span class="k0">::class</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يمكنك استخدام التابع <code dir="ltr">scopedIf</code> لتسجيل ربط محدود النطاق في الحاوية فقط إذا لم يكن قد سُجّل ربط للنوع المعطى من قبل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">scopedIf</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Transistor</span><span class="k2">($app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">PodcastParser</span><span class="k0">::class</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="scoped-attribute">السمة Scoped<a class="anchor" href="#scoped-attribute" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بدلًا من ذلك، يمكنك وسم واجهة أو صنف بالسمة <code dir="ltr">#[Scoped]</code> لإبلاغ الحاوية بأنه يجب استخراجه مرة واحدة ضمن دورة حياة الطلب الواحد أو المهمة الواحدة في Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Services</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Scoped</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Scoped</span><span class="k2">]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> Transistor</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="binding-instances">ربط النسخ الجاهزة<a class="anchor" href="#binding-instances" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك أيضًا ربط نسخة كائن موجودة في الحاوية باستخدام التابع <code dir="ltr">instance</code>. وستُرجَع النسخة المعطاة دائمًا في الاستدعاءات اللاحقة للحاوية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\Transistor</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\PodcastParser</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$service </span><span class="k0">=</span><span class="k0"> new</span><span class="k1"> Transistor</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> PodcastParser</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">instance</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">, $service);</span></span></code></pre></div>
+
+<h3 id="binding-interfaces-to-implementations">ربط الواجهات بتنفيذاتها<a class="anchor" href="#binding-interfaces-to-implementations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>من أقوى ميزات حاوية الخدمات قدرتها على ربط واجهة بتنفيذ (implementation) معيّن. فعلى سبيل المثال، لنفترض أن لدينا واجهة <code dir="ltr">EventPusher</code> وتنفيذًا لها هو <code dir="ltr">RedisEventPusher</code>. بعد أن نكتب التنفيذ <code dir="ltr">RedisEventPusher</code> لهذه الواجهة، يمكننا تسجيله في حاوية الخدمات هكذا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Contracts\EventPusher</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\RedisEventPusher</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">bind</span><span class="k2">(</span><span class="k1">EventPusher</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">RedisEventPusher</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
+<p>تخبر هذه العبارة الحاوية بأن تحقن <code dir="ltr">RedisEventPusher</code> عندما يحتاج صنف إلى تنفيذ للواجهة <code dir="ltr">EventPusher</code>. والآن يمكننا تحديد نوع الواجهة <code dir="ltr">EventPusher</code> في الدالة البانية لصنف تستخرجه الحاوية. تذكّر أن المتحكّمات ومستمعي الأحداث والبرمجيات الوسيطة وأنواعًا متعددة أخرى من الأصناف في تطبيقات Laravel تُستخرج دائمًا باستخدام الحاوية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Contracts\EventPusher</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Create a new class instance.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">    protected</span><span class="k1"> EventPusher</span><span class="k2"> $pusher,</span></span>
+<span class="line"><span class="k2">) {}</span></span></code></pre></div>
+
+<h4 id="bind-attribute">السمة Bind<a class="anchor" href="#bind-attribute" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يوفّر Laravel أيضًا السمة <code dir="ltr">Bind</code> لمزيد من الراحة. يمكنك تطبيق هذه السمة على أي واجهة لإخبار Laravel بالتنفيذ الذي ينبغي حقنه تلقائيًا كلما طُلبت تلك الواجهة. وعند استخدام السمة <code dir="ltr">Bind</code>، لا حاجة إلى أي تسجيل إضافي للخدمات في مزوّدي الخدمات في تطبيقك.</p>
+<p>بالإضافة إلى ذلك، يمكن وضع عدة سمات <code dir="ltr">Bind</code> على واجهة واحدة لضبط تنفيذ مختلف يُحقن لكل مجموعة من البيئات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Contracts</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\FakeEventPusher</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\RedisEventPusher</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Bind</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Bind</span><span class="k2">(</span><span class="k1">RedisEventPusher</span><span class="k0">::class</span><span class="k2">)]</span></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Bind</span><span class="k2">(</span><span class="k1">FakeEventPusher</span><span class="k0">::class</span><span class="k2">, </span><span class="k3">environments</span><span class="k2">: [</span><span class="k4">'local'</span><span class="k2">, </span><span class="k4">'testing'</span><span class="k2">])]</span></span>
+<span class="line"><span class="k0">interface</span><span class="k3"> EventPusher</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وعلاوة على ذلك، يمكن تطبيق السمتين <a href="#singleton-attribute" dir="ltr">Singleton</a> و<a href="#scoped-attribute" dir="ltr">Scoped</a> للإشارة إلى ما إذا كان ينبغي استخراج روابط الحاوية مرة واحدة أو مرة واحدة لكل دورة حياة طلب أو مهمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\RedisEventPusher</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Bind</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Singleton</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Bind</span><span class="k2">(</span><span class="k1">RedisEventPusher</span><span class="k0">::class</span><span class="k2">)]</span></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Singleton</span><span class="k2">]</span></span>
+<span class="line"><span class="k0">interface</span><span class="k3"> EventPusher</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبالنسبة إلى الروابط التي تعتمد على أي شرط تحدّده، يمكنك استخدام السمة <code dir="ltr">BindWhen</code>. يمكن للدالة المغلقة أن تستقبل الحاوية، وينبغي أن تُرجع <code dir="ltr">true</code> عندما يجب تطبيق الربط. وتُقيَّم السمتان <code dir="ltr">Bind</code> و<code dir="ltr">BindWhen</code> بالترتيب الذي أُعلنتا به:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\BetaEventPusher</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\BindWhen</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">BindWhen</span><span class="k2">(</span><span class="k1">BetaEventPusher</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">static</span><span class="k0"> fn</span><span class="k2"> () => </span><span class="k1">Feature</span><span class="k0">::</span><span class="k3">active</span><span class="k2">(</span><span class="k4">'beta-events'</span><span class="k2">))]</span></span>
+<span class="line"><span class="k0">interface</span><span class="k3"> EventPusher</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>تتطلب السمة <code dir="ltr">BindWhen</code> الإصدار 8.5 من PHP أو أحدث.</p>
+</div>
+
+<h3 id="contextual-binding">الربط السياقي<a class="anchor" href="#contextual-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد يكون لديك أحيانًا صنفان يستخدمان الواجهة نفسها، لكنك تريد حقن تنفيذ مختلف في كل منهما. فعلى سبيل المثال، قد يعتمد متحكّمان على تنفيذين مختلفين لـ<a href="/php-docs-ar/docs/contracts/">العقد (contract)</a> <code dir="ltr">Illuminate\Contracts\Filesystem\Filesystem</code>. يوفّر Laravel واجهة بسيطة وسلسة (fluent) لتعريف هذا السلوك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Controllers\PhotoController</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Http\Controllers\UploadController</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Http\Controllers\VideoController</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Filesystem\Filesystem</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">when</span><span class="k2">(</span><span class="k1">PhotoController</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">needs</span><span class="k2">(</span><span class="k1">Filesystem</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">give</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'local'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">when</span><span class="k2">([</span><span class="k1">VideoController</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">UploadController</span><span class="k0">::class</span><span class="k2">])</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">needs</span><span class="k2">(</span><span class="k1">Filesystem</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">give</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    });</span></span></code></pre></div>
+
+<h3 id="contextual-attributes">السمات السياقية<a class="anchor" href="#contextual-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بما أن الربط السياقي يُستخدم كثيرًا لحقن تنفيذات المشغّلات (drivers) أو قيم الإعدادات، يوفّر Laravel مجموعة متنوعة من سمات الربط السياقي التي تتيح حقن هذه الأنواع من القيم دون تعريف الروابط السياقية يدويًا في مزوّدي الخدمات.</p>
+<p>فعلى سبيل المثال، يمكن استخدام السمة <code dir="ltr">Storage</code> لحقن <a href="/php-docs-ar/docs/filesystem/">قرص تخزين</a> محدد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Storage</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Filesystem\Filesystem</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PhotoController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">Storage</span><span class="k2">(</span><span class="k4">'local'</span><span class="k2">)] </span><span class="k0">protected</span><span class="k1"> Filesystem</span><span class="k2"> $filesystem</span></span>
+<span class="line"><span class="k2">    ) {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإلى جانب السمة <code dir="ltr">Storage</code>، يوفّر Laravel السمات <code dir="ltr">Auth</code> و<code dir="ltr">Cache</code> و<code dir="ltr">Config</code> و<code dir="ltr">Context</code> و<code dir="ltr">DB</code> و<code dir="ltr">Give</code> و<code dir="ltr">Log</code> و<code dir="ltr">RequestAttribute</code> و<code dir="ltr">RouteParameter</code>، والسمة <a href="#tagging" dir="ltr">Tag</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Contracts\UserRepository</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Organization</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Photo</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Repositories\DatabaseRepository</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Auth</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Cache</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Config</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Context</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\DB</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Give</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Log</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\RequestAttribute</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\RouteParameter</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\Tag</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Auth\Guard</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Cache\Repository</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Connection</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Psr\Log\LoggerInterface</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PhotoController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">Auth</span><span class="k2">(</span><span class="k4">'web'</span><span class="k2">)] </span><span class="k0">protected</span><span class="k1"> Guard</span><span class="k2"> $auth,</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">Cache</span><span class="k2">(</span><span class="k4">'redis'</span><span class="k2">)] </span><span class="k0">protected</span><span class="k1"> Repository</span><span class="k2"> $cache,</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">Config</span><span class="k2">(</span><span class="k4">'app.timezone'</span><span class="k2">)] </span><span class="k0">protected</span><span class="k0"> string</span><span class="k2"> $timezone,</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">Context</span><span class="k2">(</span><span class="k4">'uuid'</span><span class="k2">)] </span><span class="k0">protected</span><span class="k0"> string</span><span class="k2"> $uuid,</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">Context</span><span class="k2">(</span><span class="k4">'ulid'</span><span class="k2">, </span><span class="k3">hidden</span><span class="k2">: </span><span class="k1">true</span><span class="k2">)] </span><span class="k0">protected</span><span class="k0"> string</span><span class="k2"> $ulid,</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">DB</span><span class="k2">(</span><span class="k4">'mysql'</span><span class="k2">)] </span><span class="k0">protected</span><span class="k1"> Connection</span><span class="k2"> $connection,</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">Give</span><span class="k2">(</span><span class="k1">DatabaseRepository</span><span class="k0">::class</span><span class="k2">)] </span><span class="k0">protected</span><span class="k1"> UserRepository</span><span class="k2"> $users,</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">Log</span><span class="k2">(</span><span class="k4">'daily'</span><span class="k2">)] </span><span class="k0">protected</span><span class="k1"> LoggerInterface</span><span class="k2"> $log,</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">RequestAttribute</span><span class="k2">(</span><span class="k4">'organization'</span><span class="k2">)] </span><span class="k0">protected</span><span class="k1"> Organization</span><span class="k2"> $organization,</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">RouteParameter</span><span class="k2">] </span><span class="k0">protected</span><span class="k1"> Photo</span><span class="k2"> $photo,</span></span>
+<span class="line"><span class="k2">        #[</span><span class="k1">Tag</span><span class="k2">(</span><span class="k4">'reports'</span><span class="k2">)] </span><span class="k0">protected</span><span class="k0"> iterable</span><span class="k2"> $reports,</span></span>
+<span class="line"><span class="k2">    ) {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>تستخرج السمة <code dir="ltr">RouteParameter</code> معامل المسار المطابق لاسم المتغير. وإذا لزم الأمر، يمكنك تحديد اسم معامل المسار صراحةً: <code dir="ltr">#[RouteParameter('photo')]</code>.</p>
+<p>وتستخرج السمة <code dir="ltr">RequestAttribute</code> القيمة المخزّنة تحت المفتاح المعطى في <a href="https://symfony.com/doc/current/components/http_foundation.html#accessing-request-data">حقيبة سمات</a> الطلب الحالي: <code dir="ltr">#[RequestAttribute('organization')]</code>.</p>
+<p>وبالإضافة إلى ذلك، يوفّر Laravel السمة <code dir="ltr">CurrentUser</code> لحقن المستخدم المصادَق عليه حاليًا في مسار أو صنف معيّن:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Attributes\CurrentUser</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (#[</span><span class="k1">CurrentUser</span><span class="k2">] </span><span class="k1">User</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user;</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'auth'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="defining-custom-attributes">تعريف سمات مخصصة<a class="anchor" href="#defining-custom-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك إنشاء سماتك السياقية الخاصة بتنفيذ العقد <code dir="ltr">Illuminate\Contracts\Container\ContextualAttribute</code>. وستستدعي الحاوية التابع <code dir="ltr">resolve</code> في سمتك، والذي ينبغي أن يستخرج القيمة التي يجب حقنها في الصنف الذي يستخدم السمة. في المثال أدناه، سنعيد تنفيذ السمة <code dir="ltr">Config</code> المدمجة في Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Attributes</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Attribute</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Container\Container</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Container\ContextualAttribute</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> ReflectionParameter</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Attribute</span><span class="k2">(</span><span class="k1">Attribute</span><span class="k0">::</span><span class="k1">TARGET_PARAMETER</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> Config</span><span class="k0"> implements</span><span class="k3"> ContextualAttribute</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a new attribute instance.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span><span class="k0">public</span><span class="k0"> string</span><span class="k2"> $key, </span><span class="k0">public</span><span class="k0"> mixed</span><span class="k2"> $default </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Resolve the configuration value.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@param</span><span class="k0">  self</span><span class="k5">  $attribute</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@param</span><span class="k1">  \Illuminate\Contracts\Container\Container</span><span class="k5">  $container</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@param</span><span class="k1">  \ReflectionParameter</span><span class="k5">  $parameter</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@return</span><span class="k0"> mixed</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> static</span><span class="k0"> function</span><span class="k3"> resolve</span><span class="k2">(</span><span class="k0">self</span><span class="k2"> $attribute, </span><span class="k1">Container</span><span class="k2"> $container, </span><span class="k1">ReflectionParameter</span><span class="k2"> $parameter)</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $container</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k4">'config'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">($attribute</span><span class="k0">-></span><span class="k2">key, $attribute</span><span class="k0">-></span><span class="k2">default);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="binding-primitives">ربط القيم الأولية<a class="anchor" href="#binding-primitives" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد يكون لديك أحيانًا صنف يتلقى بعض الأصناف المحقونة، لكنه يحتاج أيضًا إلى قيمة أولية (primitive) محقونة مثل عدد صحيح. يمكنك بسهولة استخدام الربط السياقي لحقن أي قيمة يحتاجها صنفك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Controllers\UserController</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">when</span><span class="k2">(</span><span class="k1">UserController</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">needs</span><span class="k2">(</span><span class="k4">'$variableName'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">give</span><span class="k2">($value);</span></span></code></pre></div>
+<p>وقد يعتمد صنف أحيانًا على مصفوفة من النسخ <a href="#tagging">الموسومة</a>. وباستخدام التابع <code dir="ltr">giveTagged</code>، يمكنك بسهولة حقن جميع روابط الحاوية التي تحمل ذلك الوسم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">when</span><span class="k2">(</span><span class="k1">ReportAggregator</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">needs</span><span class="k2">(</span><span class="k4">'$reports'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">giveTagged</span><span class="k2">(</span><span class="k4">'reports'</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا احتجت إلى حقن قيمة من أحد ملفات الإعدادات في تطبيقك، يمكنك استخدام التابع <code dir="ltr">giveConfig</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">when</span><span class="k2">(</span><span class="k1">ReportAggregator</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">needs</span><span class="k2">(</span><span class="k4">'$timezone'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">giveConfig</span><span class="k2">(</span><span class="k4">'app.timezone'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="binding-typed-variadics">ربط الوسائط المتغيرة العدد المحدَّدة النوع<a class="anchor" href="#binding-typed-variadics" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد يكون لديك أحيانًا صنف يتلقى مصفوفة من الكائنات المحدَّدة النوع عبر وسيط متغير العدد (variadic) في الدالة البانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Filter</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\Logger</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> Firewall</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * The filter instances.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@var</span><span class="k0"> array</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    protected</span><span class="k2"> $filters;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a new class instance.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">        protected</span><span class="k1"> Logger</span><span class="k2"> $logger,</span></span>
+<span class="line"><span class="k1">        Filter</span><span class="k0"> ...</span><span class="k2">$filters,</span></span>
+<span class="line"><span class="k2">    ) {</span></span>
+<span class="line"><span class="k1">        $this</span><span class="k0">-></span><span class="k2">filters </span><span class="k0">=</span><span class="k2"> $filters;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وباستخدام الربط السياقي، يمكنك استخراج هذه التبعية بتمرير دالة مغلقة إلى التابع <code dir="ltr">give</code> تُرجع مصفوفة من نسخ <code dir="ltr">Filter</code> المستخرجة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">when</span><span class="k2">(</span><span class="k1">Firewall</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">needs</span><span class="k2">(</span><span class="k1">Filter</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">give</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">          return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k2">              $app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">NullFilter</span><span class="k0">::class</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">              $app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">ProfanityFilter</span><span class="k0">::class</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">              $app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">TooLongFilter</span><span class="k0">::class</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">          ];</span></span>
+<span class="line"><span class="k2">    });</span></span></code></pre></div>
+<p>وللتسهيل، يمكنك أيضًا تمرير مصفوفة من أسماء الأصناف فقط لتستخرجها الحاوية كلما احتاج <code dir="ltr">Firewall</code> إلى نسخ من <code dir="ltr">Filter</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">when</span><span class="k2">(</span><span class="k1">Firewall</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">needs</span><span class="k2">(</span><span class="k1">Filter</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">give</span><span class="k2">([</span></span>
+<span class="line"><span class="k1">        NullFilter</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">        ProfanityFilter</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">        TooLongFilter</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]);</span></span></code></pre></div>
+
+<h4 id="variadic-tag-dependencies">تبعيات الوسوم المتغيرة العدد<a class="anchor" href="#variadic-tag-dependencies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد يكون لصنف أحيانًا تبعية متغيرة العدد محدَّد نوعها بصنف معيّن (<code dir="ltr">Report ...$reports</code>). وباستخدام التابعين <code dir="ltr">needs</code> و<code dir="ltr">giveTagged</code>، يمكنك بسهولة حقن جميع روابط الحاوية التي تحمل ذلك <a href="#tagging">الوسم</a> لهذه التبعية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">when</span><span class="k2">(</span><span class="k1">ReportAggregator</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">needs</span><span class="k2">(</span><span class="k1">Report</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">giveTagged</span><span class="k2">(</span><span class="k4">'reports'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="tagging">الوسم<a class="anchor" href="#tagging" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تحتاج أحيانًا إلى استخراج جميع الروابط التي تنتمي إلى «فئة» معيّنة. فعلى سبيل المثال، ربما تبني محلّل تقارير يتلقى مصفوفة من تنفيذات مختلفة عديدة للواجهة <code dir="ltr">Report</code>. وبعد تسجيل تنفيذات <code dir="ltr">Report</code>، يمكنك تعيين وسم لها باستخدام التابع <code dir="ltr">tag</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">bind</span><span class="k2">(</span><span class="k1">CpuReport</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">bind</span><span class="k2">(</span><span class="k1">MemoryReport</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">tag</span><span class="k2">([</span><span class="k1">CpuReport</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">MemoryReport</span><span class="k0">::class</span><span class="k2">], </span><span class="k4">'reports'</span><span class="k2">);</span></span></code></pre></div>
+<p>وبعد وسم الخدمات، يمكنك استخراجها جميعًا بسهولة عبر التابع <code dir="ltr">tagged</code> في الحاوية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">bind</span><span class="k2">(</span><span class="k1">ReportAnalyzer</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> ReportAnalyzer</span><span class="k2">($app</span><span class="k0">-></span><span class="k3">tagged</span><span class="k2">(</span><span class="k4">'reports'</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="extending-bindings">توسيع الخدمات المربوطة<a class="anchor" href="#extending-bindings" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتيح التابع <code dir="ltr">extend</code> تعديل الخدمات المستخرجة. فعلى سبيل المثال، عند استخراج خدمة، يمكنك تشغيل شيفرة إضافية لتزيينها (decorate) أو إعدادها. يقبل التابع <code dir="ltr">extend</code> وسيطين: صنف الخدمة التي توسّعها، ودالة مغلقة ينبغي أن تُرجع الخدمة المعدّلة. وتتلقى الدالة المغلقة الخدمة التي يجري استخراجها ونسخة الحاوية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">extend</span><span class="k2">(</span><span class="k1">Service</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Service</span><span class="k2"> $service, </span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> DecoratedService</span><span class="k2">($service);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h2 id="resolving">الاستخراج<a class="anchor" href="#resolving" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="the-make-method">التابع <code dir="ltr">make</code><a class="anchor" href="#the-make-method" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك استخدام التابع <code dir="ltr">make</code> لاستخراج نسخة صنف من الحاوية. يقبل التابع <code dir="ltr">make</code> اسم الصنف أو الواجهة التي تريد استخراجها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\Transistor</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$transistor </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا كانت بعض تبعيات صنفك غير قابلة للاستخراج عبر الحاوية، يمكنك حقنها بتمريرها كمصفوفة ترابطية إلى التابع <code dir="ltr">makeWith</code>. فعلى سبيل المثال، يمكننا تمرير وسيط الدالة البانية <code dir="ltr">$id</code> الذي تتطلبه الخدمة <code dir="ltr">Transistor</code> يدويًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\Transistor</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$transistor </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">makeWith</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">, [</span><span class="k4">'id'</span><span class="k0"> =></span><span class="k1"> 1</span><span class="k2">]);</span></span></code></pre></div>
+<p>ويمكن استخدام التابع <code dir="ltr">bound</code> لمعرفة ما إذا كان صنف أو واجهة قد رُبط صراحةً في الحاوية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">bound</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا كنت خارج مزوّد الخدمة، في موضع من شيفرتك لا يتوفر فيه المتغير <code dir="ltr">$app</code>، فيمكنك استخدام <a href="/php-docs-ar/docs/facades/">الواجهة الساكنة</a> <code dir="ltr">App</code> أو <a href="/php-docs-ar/docs/helpers/#method-app">الدالة المساعدة</a> <code dir="ltr">app</code> لاستخراج نسخة صنف من الحاوية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\Transistor</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\App</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$transistor </span><span class="k0">=</span><span class="k1"> App</span><span class="k0">::</span><span class="k3">make</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$transistor </span><span class="k0">=</span><span class="k3"> app</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت حقن نسخة حاوية Laravel نفسها في صنف تستخرجه الحاوية، يمكنك تحديد نوع الصنف <code dir="ltr">Illuminate\Container\Container</code> في الدالة البانية لصنفك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Container</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Create a new class instance.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">    protected</span><span class="k1"> Container</span><span class="k2"> $container,</span></span>
+<span class="line"><span class="k2">) {}</span></span></code></pre></div>
+
+<h3 id="automatic-injection">الحقن التلقائي<a class="anchor" href="#automatic-injection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>وبدلًا من ذلك، وهو الأهم، يمكنك تحديد نوع التبعية في الدالة البانية لصنف تستخرجه الحاوية، ويشمل ذلك <a href="/php-docs-ar/docs/controllers/">المتحكّمات</a> و<a href="/php-docs-ar/docs/events/">مستمعي الأحداث</a> و<a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة</a> وغيرها. كما يمكنك تحديد نوع التبعيات في التابع <code dir="ltr">handle</code> الخاص بـ<a href="/php-docs-ar/docs/queues/">مهام قائمة الانتظار</a>. وعمليًا، هذه هي الطريقة التي ينبغي أن تُستخرج بها معظم كائناتك عبر الحاوية.</p>
+<p>فعلى سبيل المثال، يمكنك تحديد نوع خدمة يعرّفها تطبيقك في الدالة البانية لمتحكّم. وستُستخرج الخدمة وتُحقن في الصنف تلقائيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\AppleMusic</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PodcastController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a new controller instance.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">        protected</span><span class="k1"> AppleMusic</span><span class="k2"> $apple,</span></span>
+<span class="line"><span class="k2">    ) {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Show information about the given podcast.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> show</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $id)</span><span class="k0">:</span><span class="k1"> Podcast</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">apple</span><span class="k0">-></span><span class="k3">findPodcast</span><span class="k2">($id);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="method-invocation-and-injection">استدعاء التوابع والحقن فيها<a class="anchor" href="#method-invocation-and-injection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد ترغب أحيانًا في استدعاء تابع على نسخة كائن مع السماح للحاوية بحقن تبعيات ذلك التابع تلقائيًا. فعلى سبيل المثال، لنفترض الصنف التالي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\AppleMusic</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PodcastStats</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Generate a new podcast stats report.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> generate</span><span class="k2">(</span><span class="k1">AppleMusic</span><span class="k2"> $apple)</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">        ];</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>يمكنك استدعاء التابع <code dir="ltr">generate</code> عبر الحاوية هكذا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\PodcastStats</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\App</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$stats </span><span class="k0">=</span><span class="k1"> App</span><span class="k0">::</span><span class="k3">call</span><span class="k2">([</span><span class="k0">new</span><span class="k1"> PodcastStats</span><span class="k2">, </span><span class="k4">'generate'</span><span class="k2">]);</span></span></code></pre></div>
+<p>يقبل التابع <code dir="ltr">call</code> أي قيمة PHP قابلة للاستدعاء (callable). ويمكن حتى استخدام التابع <code dir="ltr">call</code> في الحاوية لاستدعاء دالة مغلقة مع حقن تبعياتها تلقائيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\AppleMusic</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\App</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$result </span><span class="k0">=</span><span class="k1"> App</span><span class="k0">::</span><span class="k3">call</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">AppleMusic</span><span class="k2"> $apple) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h2 id="container-events">أحداث الحاوية<a class="anchor" href="#container-events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تُطلق حاوية الخدمات حدثًا في كل مرة تستخرج فيها كائنًا. ويمكنك الاستماع إلى هذا الحدث باستخدام التابع <code dir="ltr">resolving</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\Transistor</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">resolving</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Transistor</span><span class="k2"> $transistor, </span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k5">    // Called when container resolves objects of type "Transistor"...</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">resolving</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k0">mixed</span><span class="k2"> $object, </span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k5">    // Called when container resolves object of any type...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وكما ترى، يُمرَّر الكائن الذي يجري استخراجه إلى دالة رد النداء (callback)، مما يتيح لك ضبط أي خصائص إضافية عليه قبل تسليمه إلى مستهلكه.</p>
+
+<h3 id="rebinding">إعادة الربط<a class="anchor" href="#rebinding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتيح لك التابع <code dir="ltr">rebinding</code> الاستماع إلى لحظة إعادة ربط خدمة في الحاوية، أي تسجيلها مرة أخرى أو تجاوزها بعد ربطها الأول. وقد يفيد ذلك عندما تحتاج إلى تحديث التبعيات أو تعديل السلوك في كل مرة يُحدَّث فيها ربط معيّن:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Contracts\PodcastPublisher</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\SpotifyPublisher</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Services\TransistorPublisher</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">bind</span><span class="k2">(</span><span class="k1">PodcastPublisher</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">SpotifyPublisher</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">rebinding</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">    PodcastPublisher</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">    function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app, </span><span class="k1">PodcastPublisher</span><span class="k2"> $newInstance) {</span></span>
+<span class="line"><span class="k5">        //</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// New binding will trigger rebinding closure...</span></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">bind</span><span class="k2">(</span><span class="k1">PodcastPublisher</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">TransistorPublisher</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="psr-11"><bdi dir="ltr">PSR-11</bdi><a class="anchor" href="#psr-11" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تنفّذ حاوية الخدمات في Laravel الواجهة <a href="https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-11-container.md" dir="ltr">PSR-11</a>. لذلك يمكنك تحديد نوع واجهة حاوية PSR-11 للحصول على نسخة من حاوية Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\Transistor</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Psr\Container\ContainerInterface</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">ContainerInterface</span><span class="k2"> $container) {</span></span>
+<span class="line"><span class="k2">    $service </span><span class="k0">=</span><span class="k2"> $container</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k1">Transistor</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يُرمى استثناء إذا تعذّر استخراج المعرّف المعطى. وسيكون الاستثناء نسخة من <code dir="ltr">Psr\Container\NotFoundExceptionInterface</code> إذا لم يُربط المعرّف أبدًا. وإذا كان المعرّف مربوطًا لكن تعذّر استخراجه، فسيُرمى استثناء من نوع <code dir="ltr">Psr\Container\ContainerExceptionInterface</code>.</p>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/lifecycle/"><small>السابق</small>دورة حياة الطلب</a><a class="next" href="/php-docs-ar/docs/providers/"><small>التالي</small>مزوّدو الخدمات</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><a href="#zero-configuration-resolution">الاستخراج دون إعدادات</a></li>
+<li><a href="#when-to-use-the-container">متى تستخدم الحاوية</a></li>
+</ul>
+</li>
+<li><a href="#binding">الربط</a>
+<ul>
+<li><a href="#binding-basics">أساسيات الربط</a></li>
+<li><a href="#binding-interfaces-to-implementations">ربط الواجهات بتنفيذاتها</a></li>
+<li><a href="#contextual-binding">الربط السياقي</a></li>
+<li><a href="#contextual-attributes">السمات السياقية</a></li>
+<li><a href="#binding-primitives">ربط القيم الأولية</a></li>
+<li><a href="#binding-typed-variadics">ربط الوسائط المتغيرة العدد المحدَّدة النوع</a></li>
+<li><a href="#tagging">الوسم</a></li>
+<li><a href="#extending-bindings">توسيع الخدمات المربوطة</a></li>
+</ul>
+</li>
+<li><a href="#resolving">الاستخراج</a>
+<ul>
+<li><a href="#the-make-method">التابع <code dir="ltr">make</code></a></li>
+<li><a href="#automatic-injection">الحقن التلقائي</a></li>
+</ul>
+</li>
+<li><a href="#method-invocation-and-injection">استدعاء التوابع والحقن فيها</a></li>
+<li><a href="#container-events">أحداث الحاوية</a>
+<ul>
+<li><a href="#rebinding">إعادة الربط</a></li>
+</ul>
+</li>
+<li><bdi dir="ltr"><a href="#psr-11" dir="ltr">PSR-11</a></bdi></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

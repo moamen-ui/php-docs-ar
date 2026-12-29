@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدولة المهام | توثيق Laravel بالعربية</title>
+<meta name="description" content="ربما كنت في الماضي تكتب إدخال إعداد cron لكل مهمة تحتاج إلى جدولتها على خادمك. لكن هذا قد يصبح مزعجًا بسرعة، لأن جدول مهامك لم يعد ضمن نظام التحكم في الإصدارات، وعليك…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/scheduling/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/scheduling/">
+<meta property="og:title" content="جدولة المهام | توثيق Laravel بالعربية">
+<meta property="og:description" content="ربما كنت في الماضي تكتب إدخال إعداد cron لكل مهمة تحتاج إلى جدولتها على خادمك. لكن هذا قد يصبح مزعجًا بسرعة، لأن جدول مهامك لم يعد ضمن نظام التحكم في الإصدارات، وعليك…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/scheduling" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/" aria-current="page">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>التعمّق</p>
+<article data-pagefind-body data-pagefind-meta="section:التعمّق">
+<h1>جدولة المهام</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#defining-schedules">تعريف الجداول</a>
+<ul>
+<li><a href="#scheduling-artisan-commands">جدولة أوامر Artisan</a></li>
+<li><a href="#scheduling-queued-jobs">جدولة المهام في قائمة الانتظار</a></li>
+<li><a href="#scheduling-shell-commands">جدولة أوامر الصدفة</a></li>
+<li><a href="#schedule-frequency-options">خيارات تكرار الجدولة</a></li>
+<li><a href="#timezones">المناطق الزمنية</a></li>
+<li><a href="#preventing-task-overlaps">منع تداخل المهام</a></li>
+<li><a href="#running-tasks-on-one-server">تشغيل المهام على خادم واحد</a></li>
+<li><a href="#background-tasks">المهام في الخلفية</a></li>
+<li><a href="#maintenance-mode">وضع الصيانة</a></li>
+<li><a href="#pausing-scheduled-tasks">إيقاف المهام المجدولة مؤقتًا</a></li>
+<li><a href="#schedule-groups">مجموعات الجدولة</a></li>
+</ul>
+</li>
+<li><a href="#running-the-scheduler">تشغيل المجدول</a>
+<ul>
+<li><a href="#sub-minute-scheduled-tasks">المهام المجدولة بتكرار أقل من دقيقة</a></li>
+<li><a href="#running-the-scheduler-locally">تشغيل المجدول محليًا</a></li>
+</ul>
+</li>
+<li><a href="#task-output">مخرجات المهام</a></li>
+<li><a href="#task-hooks">خطافات المهام</a></li>
+<li><a href="#events">الأحداث</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>ربما كنت في الماضي تكتب إدخال إعداد cron لكل مهمة تحتاج إلى جدولتها على خادمك. لكن هذا قد يصبح مزعجًا بسرعة، لأن جدول مهامك لم يعد ضمن نظام التحكم في الإصدارات، وعليك الدخول إلى خادمك عبر SSH لعرض إدخالات cron الحالية أو إضافة إدخالات جديدة.</p>
+<p>يقدّم مجدول الأوامر (command scheduler) في Laravel أسلوبًا جديدًا لإدارة المهام المجدولة على خادمك. فهو يتيح لك تعريف جدول أوامرك بأسلوب سلس (fluent) ومعبّر داخل تطبيق Laravel نفسه. وعند استخدام المجدول، لا تحتاج على خادمك إلا إلى إدخال cron واحد. ويُعرَّف جدول مهامك عادةً في الملف <code dir="ltr">routes/console.php</code> في تطبيقك.</p>
+
+<h2 id="defining-schedules">تعريف الجداول<a class="anchor" href="#defining-schedules" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك تعريف جميع مهامك المجدولة في الملف <code dir="ltr">routes/console.php</code> في تطبيقك. وللبدء، لنلقِ نظرة على مثال. في هذا المثال سنجدول دالة مغلقة (closure) لتُستدعى كل يوم عند منتصف الليل. وداخل الدالة المغلقة سننفّذ استعلام قاعدة بيانات لتفريغ جدول:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\DB</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">call</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'recent_users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">delete</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span></code></pre></div>
+<p>وإلى جانب الجدولة باستخدام الدوال المغلقة، يمكنك أيضًا جدولة <a href="https://secure.php.net/manual/en/language.oop5.magic.php#object.invoke">كائنات قابلة للاستدعاء (invokable objects)</a>. وهي أصناف PHP بسيطة تحتوي على التابع <code dir="ltr">__invoke</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">call</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> DeleteRecentUsers</span><span class="k2">)</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span></code></pre></div>
+<p>وإذا كنت تفضّل تخصيص الملف <code dir="ltr">routes/console.php</code> لتعريفات الأوامر فقط، فيمكنك استخدام التابع <code dir="ltr">withSchedule</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك لتعريف مهامك المجدولة. يقبل هذا التابع دالة مغلقة تتلقى نسخة من المجدول:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Console\Scheduling\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">-></span><span class="k3">withSchedule</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Schedule</span><span class="k2"> $schedule) {</span></span>
+<span class="line"><span class="k2">    $schedule</span><span class="k0">-></span><span class="k3">call</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> DeleteRecentUsers</span><span class="k2">)</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+<p>وإذا أردت عرض نظرة عامة على مهامك المجدولة والموعد التالي لتشغيل كل منها، فيمكنك استخدام أمر Artisan <code dir="ltr">schedule:list</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> schedule:list</span></span></code></pre></div>
+
+<h3 id="scheduling-artisan-commands">جدولة أوامر Artisan<a class="anchor" href="#scheduling-artisan-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>وإلى جانب جدولة الدوال المغلقة، يمكنك أيضًا جدولة <a href="/php-docs-ar/docs/artisan/">أوامر Artisan</a> وأوامر النظام. فمثلًا، يمكنك استخدام التابع <code dir="ltr">command</code> لجدولة أمر Artisan باستخدام اسم الأمر أو صنفه.</p>
+<p>وعند جدولة أوامر Artisan باستخدام اسم صنف الأمر، يمكنك تمرير مصفوفة من وسائط سطر الأوامر الإضافية التي ينبغي تزويد الأمر بها عند استدعائه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Console\Commands\SendEmailsCommand</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send Taylor --force'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k1">SendEmailsCommand</span><span class="k0">::class</span><span class="k2">, [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'--force'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="scheduling-artisan-closure-commands">جدولة أوامر Artisan المعرّفة بدوال مغلقة<a class="anchor" href="#scheduling-artisan-closure-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت جدولة أمر Artisan معرّف بدالة مغلقة، فيمكنك استدعاء توابع الجدولة بالتسلسل بعد تعريف الأمر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Artisan</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'delete:recent-users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'recent_users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">delete</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">purpose</span><span class="k2">(</span><span class="k4">'Delete recent users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span></code></pre></div>
+<p>وإذا احتجت إلى تمرير وسائط إلى أمر الدالة المغلقة، فيمكنك تزويده بها عبر التابع <code dir="ltr">schedule</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Artisan</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send {user} {--force}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> ($user) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">purpose</span><span class="k2">(</span><span class="k4">'Send emails to the specified user'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">schedule</span><span class="k2">([</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'--force'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="scheduling-queued-jobs">جدولة المهام في قائمة الانتظار<a class="anchor" href="#scheduling-queued-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام التابع <code dir="ltr">job</code> لجدولة <a href="/php-docs-ar/docs/queues/">مهمة (job) في قائمة الانتظار (queue)</a>. يوفّر هذا التابع طريقة مريحة لجدولة مهام قائمة الانتظار دون استخدام التابع <code dir="ltr">call</code> لتعريف دوال مغلقة تضع المهمة في القائمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Jobs\Heartbeat</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">job</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> Heartbeat</span><span class="k2">)</span><span class="k0">-></span><span class="k3">everyFiveMinutes</span><span class="k2">();</span></span></code></pre></div>
+<p>ويمكن تمرير وسيطين ثانٍ وثالث اختياريين إلى التابع <code dir="ltr">job</code> لتحديد اسم قائمة الانتظار واتصالها اللذين ينبغي استخدامهما لوضع المهمة في القائمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Jobs\Heartbeat</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Dispatch the job to the "heartbeats" queue on the "sqs" connection...</span></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">job</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> Heartbeat</span><span class="k2">, </span><span class="k4">'heartbeats'</span><span class="k2">, </span><span class="k4">'sqs'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">everyFiveMinutes</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="scheduling-shell-commands">جدولة أوامر الصدفة<a class="anchor" href="#scheduling-shell-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام التابع <code dir="ltr">exec</code> لإصدار أمر إلى نظام التشغيل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">exec</span><span class="k2">(</span><span class="k4">'node /home/forge/script.js'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="schedule-frequency-options">خيارات تكرار الجدولة<a class="anchor" href="#schedule-frequency-options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>رأينا بالفعل بضعة أمثلة على كيفية ضبط مهمة لتعمل على فترات محددة. لكن هناك تكرارات جدولة أخرى كثيرة يمكنك إسنادها إلى المهمة:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>التابع</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">->cron('* * * * *');</code></td>
+<td>تشغيل المهمة وفق جدول cron مخصص.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everySecond();</code></td>
+<td>تشغيل المهمة كل ثانية.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyTwoSeconds();</code></td>
+<td>تشغيل المهمة كل ثانيتين.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyFiveSeconds();</code></td>
+<td>تشغيل المهمة كل خمس ثوانٍ.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyTenSeconds();</code></td>
+<td>تشغيل المهمة كل عشر ثوانٍ.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyFifteenSeconds();</code></td>
+<td>تشغيل المهمة كل خمس عشرة ثانية.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyTwentySeconds();</code></td>
+<td>تشغيل المهمة كل عشرين ثانية.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyThirtySeconds();</code></td>
+<td>تشغيل المهمة كل ثلاثين ثانية.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyMinute();</code></td>
+<td>تشغيل المهمة كل دقيقة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyTwoMinutes();</code></td>
+<td>تشغيل المهمة كل دقيقتين.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyThreeMinutes();</code></td>
+<td>تشغيل المهمة كل ثلاث دقائق.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyFourMinutes();</code></td>
+<td>تشغيل المهمة كل أربع دقائق.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyFiveMinutes();</code></td>
+<td>تشغيل المهمة كل خمس دقائق.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyTenMinutes();</code></td>
+<td>تشغيل المهمة كل عشر دقائق.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyFifteenMinutes();</code></td>
+<td>تشغيل المهمة كل خمس عشرة دقيقة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyThirtyMinutes();</code></td>
+<td>تشغيل المهمة كل ثلاثين دقيقة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->hourly();</code></td>
+<td>تشغيل المهمة كل ساعة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->hourlyAt(17);</code></td>
+<td>تشغيل المهمة كل ساعة عند الدقيقة 17 من الساعة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyOddHour($minutes = 0);</code></td>
+<td>تشغيل المهمة كل ساعة فردية.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyTwoHours($minutes = 0);</code></td>
+<td>تشغيل المهمة كل ساعتين.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyThreeHours($minutes = 0);</code></td>
+<td>تشغيل المهمة كل ثلاث ساعات.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everyFourHours($minutes = 0);</code></td>
+<td>تشغيل المهمة كل أربع ساعات.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->everySixHours($minutes = 0);</code></td>
+<td>تشغيل المهمة كل ست ساعات.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->daily();</code></td>
+<td>تشغيل المهمة كل يوم عند منتصف الليل.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->dailyAt('13:00');</code></td>
+<td>تشغيل المهمة كل يوم عند الساعة 13:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->twiceDaily(1, 13);</code></td>
+<td>تشغيل المهمة يوميًا عند الساعة 1:00 والساعة 13:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->twiceDailyAt(1, 13, 15);</code></td>
+<td>تشغيل المهمة يوميًا عند 1:15 و13:15.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->daysOfMonth([1, 10, 20]);</code></td>
+<td>تشغيل المهمة في أيام محددة من الشهر.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->weekly();</code></td>
+<td>تشغيل المهمة كل يوم أحد عند الساعة 00:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->weeklyOn(1, '8:00');</code></td>
+<td>تشغيل المهمة كل أسبوع يوم الاثنين عند الساعة 8:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->monthly();</code></td>
+<td>تشغيل المهمة في اليوم الأول من كل شهر عند الساعة 00:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->monthlyOn(4, '15:00');</code></td>
+<td>تشغيل المهمة كل شهر في اليوم الرابع عند الساعة 15:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->twiceMonthly(1, 16, '13:00');</code></td>
+<td>تشغيل المهمة شهريًا في اليوم الأول والسادس عشر عند 13:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->lastDayOfMonth('15:00');</code></td>
+<td>تشغيل المهمة في آخر يوم من الشهر عند الساعة 15:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->quarterly();</code></td>
+<td>تشغيل المهمة في اليوم الأول من كل ربع سنة عند 00:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->quarterlyOn(4, '14:00');</code></td>
+<td>تشغيل المهمة كل ربع سنة في اليوم الرابع عند الساعة 14:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->yearly();</code></td>
+<td>تشغيل المهمة في اليوم الأول من كل سنة عند الساعة 00:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->yearlyOn(6, 1, '17:00');</code></td>
+<td>تشغيل المهمة كل سنة في 1 يونيو عند الساعة 17:00.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->timezone('America/New_York');</code></td>
+<td>ضبط المنطقة الزمنية للمهمة.</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>يمكن دمج هذه التوابع مع قيود إضافية لإنشاء جداول أدق تعمل في أيام معينة من الأسبوع فقط. فمثلًا، يمكنك جدولة أمر ليعمل أسبوعيًا يوم الاثنين:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Run once per week on Monday at 1 PM...</span></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">call</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">weekly</span><span class="k2">()</span><span class="k0">-></span><span class="k3">mondays</span><span class="k2">()</span><span class="k0">-></span><span class="k3">at</span><span class="k2">(</span><span class="k4">'13:00'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Run hourly from 8 AM to 5 PM on weekdays...</span></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">weekdays</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">hourly</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">timezone</span><span class="k2">(</span><span class="k4">'America/Chicago'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">between</span><span class="k2">(</span><span class="k4">'8:00'</span><span class="k2">, </span><span class="k4">'17:00'</span><span class="k2">);</span></span></code></pre></div>
+<p>وفيما يلي قائمة بقيود الجدولة الإضافية:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>التابع</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">->weekdays();</code></td>
+<td>حصر المهمة في أيام العمل.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->weekends();</code></td>
+<td>حصر المهمة في عطلة نهاية الأسبوع.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->sundays();</code></td>
+<td>حصر المهمة في يوم الأحد.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->mondays();</code></td>
+<td>حصر المهمة في يوم الاثنين.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->tuesdays();</code></td>
+<td>حصر المهمة في يوم الثلاثاء.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->wednesdays();</code></td>
+<td>حصر المهمة في يوم الأربعاء.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->thursdays();</code></td>
+<td>حصر المهمة في يوم الخميس.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->fridays();</code></td>
+<td>حصر المهمة في يوم الجمعة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->saturdays();</code></td>
+<td>حصر المهمة في يوم السبت.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->days(array|mixed);</code></td>
+<td>حصر المهمة في أيام محددة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->between($startTime, $endTime);</code></td>
+<td>حصر تشغيل المهمة بين وقتي بداية ونهاية.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->unlessBetween($startTime, $endTime);</code></td>
+<td>منع تشغيل المهمة بين وقتي بداية ونهاية.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->when(Closure);</code></td>
+<td>حصر المهمة بناءً على اختبار صحة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">->environments($env);</code></td>
+<td>حصر المهمة في بيئات محددة.</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<h4 id="day-constraints">قيود الأيام<a class="anchor" href="#day-constraints" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابع <code dir="ltr">days</code> لحصر تنفيذ المهمة في أيام محددة من الأسبوع. فمثلًا، يمكنك جدولة أمر ليعمل كل ساعة أيام الأحد والأربعاء:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">hourly</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">days</span><span class="k2">([</span><span class="k1">0</span><span class="k2">, </span><span class="k1">3</span><span class="k2">]);</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكنك استخدام الثوابت المتاحة في الصنف <code dir="ltr">Illuminate\Console\Scheduling\Schedule</code> عند تحديد الأيام التي ينبغي أن تعمل فيها المهمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Console\Scheduling\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Facades\Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">hourly</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">days</span><span class="k2">([</span><span class="k1">Schedule</span><span class="k0">::</span><span class="k1">SUNDAY</span><span class="k2">, </span><span class="k1">Schedule</span><span class="k0">::</span><span class="k1">WEDNESDAY</span><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="between-time-constraints">قيود الفترة الزمنية<a class="anchor" href="#between-time-constraints" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابع <code dir="ltr">between</code> لحصر تنفيذ المهمة بحسب وقت اليوم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">hourly</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">between</span><span class="k2">(</span><span class="k4">'7:00'</span><span class="k2">, </span><span class="k4">'22:00'</span><span class="k2">);</span></span></code></pre></div>
+<p>وبالمثل، يمكن استخدام التابع <code dir="ltr">unlessBetween</code> لمنع تنفيذ المهمة خلال فترة زمنية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">hourly</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">unlessBetween</span><span class="k2">(</span><span class="k4">'23:00'</span><span class="k2">, </span><span class="k4">'4:00'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="truth-test-constraints">قيود اختبار الصحة<a class="anchor" href="#truth-test-constraints" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابع <code dir="ltr">when</code> لحصر تنفيذ المهمة بحسب نتيجة اختبار صحة معيّن. وبعبارة أخرى، إذا أرجعت الدالة المغلقة المعطاة القيمة <code dir="ltr">true</code>، فستُنفَّذ المهمة ما دامت لا توجد شروط تقييد أخرى تمنعها من العمل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">()</span><span class="k0">-></span><span class="k3">when</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> true</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ويمكن اعتبار التابع <code dir="ltr">skip</code> عكس <code dir="ltr">when</code>. فإذا أرجع التابع <code dir="ltr">skip</code> القيمة <code dir="ltr">true</code>، فلن تُنفَّذ المهمة المجدولة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">()</span><span class="k0">-></span><span class="k3">skip</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> true</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وعند استخدام توابع <code dir="ltr">when</code> المتسلسلة، لن يُنفَّذ الأمر المجدول إلا إذا أرجعت جميع شروط <code dir="ltr">when</code> القيمة <code dir="ltr">true</code>.</p>
+
+<h4 id="environment-constraints">قيود البيئة<a class="anchor" href="#environment-constraints" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابع <code dir="ltr">environments</code> لتنفيذ المهام في البيئات المعطاة فقط (كما يحددها <a href="/php-docs-ar/docs/configuration/#environment-configuration">متغير البيئة</a> <code dir="ltr">APP_ENV</code>):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">environments</span><span class="k2">([</span><span class="k4">'staging'</span><span class="k2">, </span><span class="k4">'production'</span><span class="k2">]);</span></span></code></pre></div>
+
+<h3 id="timezones">المناطق الزمنية<a class="anchor" href="#timezones" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>باستخدام التابع <code dir="ltr">timezone</code>، يمكنك تحديد أن وقت المهمة المجدولة يُفسَّر ضمن منطقة زمنية معينة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'report:generate'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">timezone</span><span class="k2">(</span><span class="k4">'America/New_York'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">at</span><span class="k2">(</span><span class="k4">'2:00'</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا كنت تسند المنطقة الزمنية نفسها إلى جميع مهامك المجدولة مرارًا، فيمكنك تحديد المنطقة الزمنية التي ينبغي إسنادها إلى جميع الجداول بتعريف الخيار <code dir="ltr">schedule_timezone</code> في ملف الإعدادات <code dir="ltr">app</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'timezone'</span><span class="k0"> =></span><span class="k4"> 'UTC'</span><span class="k2">,</span></span>
+<span class="line"></span>
+<span class="line"><span class="k4">'schedule_timezone'</span><span class="k0"> =></span><span class="k4"> 'America/Chicago'</span><span class="k2">,</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>تذكّر أن بعض المناطق الزمنية تعتمد التوقيت الصيفي. وعند حدوث تغييرات التوقيت الصيفي، قد تعمل مهمتك المجدولة مرتين أو قد لا تعمل إطلاقًا. ولهذا السبب ننصح بتجنب الجدولة بحسب المنطقة الزمنية متى أمكن.</p>
+</div>
+
+<h3 id="preventing-task-overlaps">منع تداخل المهام<a class="anchor" href="#preventing-task-overlaps" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، ستعمل المهام المجدولة حتى لو كانت النسخة السابقة من المهمة لا تزال قيد التشغيل. ولمنع ذلك، يمكنك استخدام التابع <code dir="ltr">withoutOverlapping</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">withoutOverlapping</span><span class="k2">();</span></span></code></pre></div>
+<p>في هذا المثال، سيعمل <a href="/php-docs-ar/docs/artisan/">أمر Artisan</a> <code dir="ltr">emails:send</code> كل دقيقة إذا لم يكن قيد التشغيل بالفعل. ويفيد التابع <code dir="ltr">withoutOverlapping</code> خصوصًا إذا كانت لديك مهام تتفاوت مدة تنفيذها تفاوتًا كبيرًا، مما يمنعك من التنبؤ بدقة بالمدة التي ستستغرقها مهمة معينة.</p>
+<p>وإذا لزم الأمر، يمكنك تحديد عدد الدقائق التي يجب أن تمر قبل انتهاء صلاحية قفل «منع التداخل». افتراضيًا، تنتهي صلاحية القفل بعد 24 ساعة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">withoutOverlapping</span><span class="k2">(</span><span class="k1">10</span><span class="k2">);</span></span></code></pre></div>
+<p>خلف الكواليس، يستخدم التابع <code dir="ltr">withoutOverlapping</code> <a href="/php-docs-ar/docs/cache/">ذاكرة التخزين المؤقت</a> في تطبيقك للحصول على الأقفال. وإذا لزم الأمر، يمكنك مسح هذه الأقفال من ذاكرة التخزين المؤقت باستخدام أمر Artisan <code dir="ltr">schedule:clear-cache</code>. وعادةً لا يلزم ذلك إلا إذا علقت مهمة بسبب مشكلة غير متوقعة في الخادم.</p>
+
+<h3 id="running-tasks-on-one-server">تشغيل المهام على خادم واحد<a class="anchor" href="#running-tasks-on-one-server" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لاستخدام هذه الميزة، يجب أن يستخدم تطبيقك أحد مشغّلات ذاكرة التخزين المؤقت <code dir="ltr">database</code> أو <code dir="ltr">memcached</code> أو <code dir="ltr">dynamodb</code> أو <code dir="ltr">redis</code> بوصفه مشغّل ذاكرة التخزين المؤقت الافتراضي لتطبيقك. بالإضافة إلى ذلك، يجب أن تتصل جميع الخوادم بخادم ذاكرة التخزين المؤقت المركزي نفسه.</p>
+</div>
+<p>إذا كان مجدول تطبيقك يعمل على عدة خوادم، فيمكنك حصر مهمة مجدولة بحيث تُنفَّذ على خادم واحد فقط. فمثلًا، افترض أن لديك مهمة مجدولة تنشئ تقريرًا جديدًا مساء كل يوم جمعة. إذا كان مجدول المهام يعمل على ثلاثة خوادم تشغّل العمّال (workers)، فستعمل المهمة المجدولة على الخوادم الثلاثة جميعها وتنشئ التقرير ثلاث مرات. وهذا غير مرغوب!</p>
+<p>وللإشارة إلى أن المهمة ينبغي أن تعمل على خادم واحد فقط، استخدم التابع <code dir="ltr">onOneServer</code> عند تعريف المهمة المجدولة. وسيحصل أول خادم يتسلم المهمة على قفل ذرّي (atomic lock) عليها لمنع الخوادم الأخرى من تشغيل المهمة نفسها في الوقت نفسه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'report:generate'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">fridays</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">at</span><span class="k2">(</span><span class="k4">'17:00'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onOneServer</span><span class="k2">();</span></span></code></pre></div>
+<p>ولتطبيق <code dir="ltr">onOneServer</code> على جميع المهام المجدولة، يمكنك استدعاء التابع <code dir="ltr">alwaysOnOneServer</code> في التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Schedule</span><span class="k0">::</span><span class="k3">alwaysOnOneServer</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وتُستثنى الدوال المغلقة المجدولة التي ليس لها <a href="#naming-unique-jobs">اسم</a>، وستستمر في العمل على كل خادم.</p>
+<p>ويمكنك استخدام التابع <code dir="ltr">useCache</code> لتخصيص مخزن ذاكرة التخزين المؤقت الذي يستخدمه المجدول للحصول على الأقفال الذرّية اللازمة لمهام الخادم الواحد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">useCache</span><span class="k2">(</span><span class="k4">'database'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="naming-unique-jobs">تسمية مهام الخادم الواحد<a class="anchor" href="#naming-unique-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد تحتاج أحيانًا إلى جدولة المهمة نفسها لتُرسَل بمعاملات مختلفة، مع الاستمرار في توجيه Laravel إلى تشغيل كل تركيبة من المهمة على خادم واحد. ولتحقيق ذلك، يمكنك إسناد اسم فريد إلى كل تعريف جدولة عبر التابع <code dir="ltr">name</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">job</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> CheckUptime</span><span class="k2">(</span><span class="k4">'https://laravel.com'</span><span class="k2">))</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'check_uptime:laravel.com'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">everyFiveMinutes</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onOneServer</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">job</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> CheckUptime</span><span class="k2">(</span><span class="k4">'https://vapor.laravel.com'</span><span class="k2">))</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'check_uptime:vapor.laravel.com'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">everyFiveMinutes</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onOneServer</span><span class="k2">();</span></span></code></pre></div>
+<p>وبالمثل، يجب إسناد اسم إلى الدوال المغلقة المجدولة إذا كان المقصود تشغيلها على خادم واحد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">call</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> () => </span><span class="k1">User</span><span class="k0">::</span><span class="k3">resetApiRequestCount</span><span class="k2">())</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'reset-api-request-count'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onOneServer</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="background-tasks">المهام في الخلفية<a class="anchor" href="#background-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، تُنفَّذ المهام المتعددة المجدولة في الوقت نفسه بالتتابع بحسب ترتيب تعريفها في التابع <code dir="ltr">schedule</code>. وإذا كانت لديك مهام طويلة التشغيل، فقد يؤدي ذلك إلى بدء المهام اللاحقة في وقت متأخر كثيرًا عمّا هو متوقع. وإذا أردت تشغيل المهام في الخلفية كي تعمل جميعها في آن واحد، فيمكنك استخدام التابع <code dir="ltr">runInBackground</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'analytics:report'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">runInBackground</span><span class="k2">();</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لا يمكن استخدام التابع <code dir="ltr">runInBackground</code> إلا عند جدولة المهام عبر التابعين <code dir="ltr">command</code> و<code dir="ltr">exec</code>.</p>
+</div>
+
+<h3 id="maintenance-mode">وضع الصيانة<a class="anchor" href="#maintenance-mode" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لن تعمل المهام المجدولة في تطبيقك حين يكون التطبيق في <a href="/php-docs-ar/docs/configuration/#maintenance-mode">وضع الصيانة</a>، لأننا لا نريد أن تتداخل مهامك مع أي صيانة غير مكتملة تجريها على خادمك. لكن إذا أردت إجبار مهمة على العمل حتى في وضع الصيانة، فيمكنك استدعاء التابع <code dir="ltr">evenInMaintenanceMode</code> عند تعريف المهمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">evenInMaintenanceMode</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="pausing-scheduled-tasks">إيقاف المهام المجدولة مؤقتًا<a class="anchor" href="#pausing-scheduled-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك إيقاف معالجة المهام المجدولة مؤقتًا دون تغيير الشيفرة المنشورة، باستخدام أمر Artisan <code dir="ltr">schedule:pause</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> schedule:pause</span></span></code></pre></div>
+<p>وما دام المجدول متوقفًا مؤقتًا، فلن تعمل أي مهمة مجدولة. ويمكنك استئناف معالجة المهام المجدولة باستخدام الأمر <code dir="ltr">schedule:continue</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> schedule:continue</span></span></code></pre></div>
+<p>وإذا كان ينبغي لمهمة ما أن تعمل رغم إيقاف المجدول مؤقتًا، فيمكنك وسمها بالتابع <code dir="ltr">evenWhenPaused</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">evenWhenPaused</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="schedule-groups">مجموعات الجدولة<a class="anchor" href="#schedule-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند تعريف عدة مهام مجدولة بإعدادات متشابهة، يمكنك استخدام ميزة تجميع المهام في Laravel لتجنب تكرار الإعدادات نفسها لكل مهمة. ويبسّط تجميع المهام شيفرتك ويضمن الاتساق بين المهام المترابطة.</p>
+<p>ولإنشاء مجموعة من المهام المجدولة، استدعِ توابع إعداد المهمة المطلوبة، ثم التابع <code dir="ltr">group</code>. يقبل التابع <code dir="ltr">group</code> دالة مغلقة مسؤولة عن تعريف المهام التي تشترك في الإعدادات المحددة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onOneServer</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">timezone</span><span class="k2">(</span><span class="k4">'America/New_York'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">        Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send --force'</span><span class="k2">);</span></span>
+<span class="line"><span class="k1">        Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:prune'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    });</span></span></code></pre></div>
+
+<h2 id="running-the-scheduler">تشغيل المجدول<a class="anchor" href="#running-the-scheduler" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>بعد أن تعلمنا كيفية تعريف المهام المجدولة، لنناقش كيفية تشغيلها فعليًا على خادمنا. يقيّم أمر Artisan <code dir="ltr">schedule:run</code> جميع مهامك المجدولة ويحدد ما إذا كان ينبغي تشغيلها بناءً على الوقت الحالي للخادم.</p>
+<p>لذا، عند استخدام مجدول Laravel، لا نحتاج إلا إلى إضافة إدخال إعداد cron واحد إلى خادمنا يشغّل الأمر <code dir="ltr">schedule:run</code> كل دقيقة. وإذا كنت لا تعرف كيفية إضافة إدخالات cron إلى خادمك، ففكّر في استخدام منصة مُدارة مثل <a href="https://cloud.laravel.com" dir="ltr">Laravel Cloud</a> التي يمكنها إدارة تنفيذ المهام المجدولة نيابةً عنك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">*</span><span class="k0"> *</span><span class="k0"> *</span><span class="k0"> *</span><span class="k0"> *</span><span class="k2"> cd /path-to-your-project &#x26;&#x26; </span><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> schedule:run</span><span class="k0"> >></span><span class="k4"> /dev/null</span><span class="k0"> 2>&#x26;1</span></span></code></pre></div>
+
+<h3 id="sub-minute-scheduled-tasks">المهام المجدولة بتكرار أقل من دقيقة<a class="anchor" href="#sub-minute-scheduled-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>في معظم أنظمة التشغيل، تقتصر مهام cron على العمل مرة واحدة في الدقيقة على الأكثر. لكن مجدول Laravel يتيح لك جدولة المهام لتعمل على فترات أقصر، قد تصل إلى مرة كل ثانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">call</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'recent_users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">delete</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">everySecond</span><span class="k2">();</span></span></code></pre></div>
+<p>وعند تعريف مهام بتكرار أقل من دقيقة في تطبيقك، يستمر الأمر <code dir="ltr">schedule:run</code> في العمل حتى نهاية الدقيقة الحالية بدلًا من الخروج فورًا. وهذا يتيح للأمر استدعاء جميع هذه المهام المطلوبة على مدار الدقيقة.</p>
+<p>ولأن المهام ذات التكرار الأقل من دقيقة التي تستغرق وقتًا أطول من المتوقع قد تؤخر تنفيذ المهام اللاحقة منها، يُنصح بأن ترسل جميع هذه المهام مهامَّ إلى قائمة الانتظار أو تشغّل أوامر في الخلفية لتتولى المعالجة الفعلية للمهمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Jobs\DeleteRecentUsers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">job</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> DeleteRecentUsers</span><span class="k2">)</span><span class="k0">-></span><span class="k3">everyTenSeconds</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'users:delete'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">everyTenSeconds</span><span class="k2">()</span><span class="k0">-></span><span class="k3">runInBackground</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="interrupting-sub-minute-tasks">مقاطعة المهام ذات التكرار الأقل من دقيقة<a class="anchor" href="#interrupting-sub-minute-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بما أن الأمر <code dir="ltr">schedule:run</code> يعمل طوال الدقيقة التي استُدعي فيها عند تعريف مهام بتكرار أقل من دقيقة، فقد تحتاج أحيانًا إلى مقاطعة الأمر عند نشر تطبيقك. وإلا فإن نسخة الأمر <code dir="ltr">schedule:run</code> التي تعمل بالفعل ستواصل استخدام شيفرة تطبيقك المنشورة سابقًا حتى تنتهي الدقيقة الحالية.</p>
+<p>ولمقاطعة استدعاءات <code dir="ltr">schedule:run</code> الجارية، يمكنك إضافة الأمر <code dir="ltr">schedule:interrupt</code> إلى سكربت نشر تطبيقك. وينبغي استدعاء هذا الأمر بعد انتهاء نشر تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> schedule:interrupt</span></span></code></pre></div>
+
+<h3 id="running-the-scheduler-locally">تشغيل المجدول محليًا<a class="anchor" href="#running-the-scheduler-locally" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عادةً لا تضيف إدخال cron للمجدول إلى جهاز التطوير المحلي. وبدلًا من ذلك، يمكنك استخدام أمر Artisan <code dir="ltr">schedule:work</code>. يعمل هذا الأمر في المقدمة ويستدعي المجدول كل دقيقة إلى أن تنهي الأمر. وعند تعريف مهام بتكرار أقل من دقيقة، سيواصل المجدول العمل داخل كل دقيقة لمعالجة تلك المهام:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> schedule:work</span></span></code></pre></div>
+
+<h2 id="task-output">مخرجات المهام<a class="anchor" href="#task-output" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر مجدول Laravel عدة توابع مريحة للتعامل مع المخرجات التي تولّدها المهام المجدولة. أولًا، باستخدام التابع <code dir="ltr">sendOutputTo</code>، يمكنك إرسال المخرجات إلى ملف لفحصها لاحقًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">sendOutputTo</span><span class="k2">($filePath);</span></span></code></pre></div>
+<p>وإذا أردت إلحاق المخرجات بملف معيّن، فيمكنك استخدام التابع <code dir="ltr">appendOutputTo</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">appendOutputTo</span><span class="k2">($filePath);</span></span></code></pre></div>
+<p>وباستخدام التابع <code dir="ltr">emailOutputTo</code>، يمكنك إرسال المخرجات بالبريد الإلكتروني إلى عنوان بريد تختاره. وقبل إرسال مخرجات مهمة بالبريد، ينبغي أن تُعِدّ <a href="/php-docs-ar/docs/mail/">خدمات البريد الإلكتروني</a> في Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'report:generate'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">sendOutputTo</span><span class="k2">($filePath)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">emailOutputTo</span><span class="k2">(</span><span class="k4">'taylor@example.com'</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت إرسال المخرجات بالبريد فقط عندما ينتهي أمر Artisan أو أمر النظام المجدول برمز خروج غير صفري، فاستخدم التابع <code dir="ltr">emailOutputOnFailure</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'report:generate'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">emailOutputOnFailure</span><span class="k2">(</span><span class="k4">'taylor@example.com'</span><span class="k2">);</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>التوابع <code dir="ltr">emailOutputTo</code> و<code dir="ltr">emailOutputOnFailure</code> و<code dir="ltr">sendOutputTo</code> و<code dir="ltr">appendOutputTo</code> خاصة بالتابعين <code dir="ltr">command</code> و<code dir="ltr">exec</code> فقط.</p>
+</div>
+
+<h2 id="task-hooks">خطافات المهام<a class="anchor" href="#task-hooks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>باستخدام التابعين <code dir="ltr">before</code> و<code dir="ltr">after</code>، يمكنك تحديد شيفرة تُنفَّذ قبل تنفيذ المهمة المجدولة وبعده:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">before</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">        // The task is about to execute...</span></span>
+<span class="line"><span class="k2">    })</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">after</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">        // The task has executed...</span></span>
+<span class="line"><span class="k2">    });</span></span></code></pre></div>
+<p>يتيح لك التابعان <code dir="ltr">onSuccess</code> و<code dir="ltr">onFailure</code> تحديد شيفرة تُنفَّذ إذا نجحت المهمة المجدولة أو فشلت. ويعني الفشل أن أمر Artisan أو أمر النظام المجدول انتهى برمز خروج غير صفري:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onSuccess</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">        // The task succeeded...</span></span>
+<span class="line"><span class="k2">    })</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onFailure</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">        // The task failed...</span></span>
+<span class="line"><span class="k2">    });</span></span></code></pre></div>
+<p>وإذا كانت هناك مخرجات متاحة من أمرك، فيمكنك الوصول إليها في الخطافات <code dir="ltr">after</code> أو <code dir="ltr">onSuccess</code> أو <code dir="ltr">onFailure</code> بتحديد النوع (type-hint) <code dir="ltr">Illuminate\Support\Stringable</code> للوسيط <code dir="ltr">$output</code> في تعريف الدالة المغلقة للخطاف:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Stringable</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onSuccess</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Stringable</span><span class="k2"> $output) {</span></span>
+<span class="line"><span class="k5">        // The task succeeded...</span></span>
+<span class="line"><span class="k2">    })</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onFailure</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Stringable</span><span class="k2"> $output) {</span></span>
+<span class="line"><span class="k5">        // The task failed...</span></span>
+<span class="line"><span class="k2">    });</span></span></code></pre></div>
+
+<h4 id="pinging-urls">إرسال ping إلى الروابط<a class="anchor" href="#pinging-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>باستخدام التابعين <code dir="ltr">pingBefore</code> و<code dir="ltr">thenPing</code>، يمكن للمجدول إرسال ping تلقائيًا إلى رابط URL معيّن قبل تنفيذ المهمة أو بعده. ويفيد ذلك في إخطار خدمة خارجية، مثل <a href="https://envoyer.io" dir="ltr">Envoyer</a>، بأن مهمتك المجدولة على وشك البدء أو انتهى تنفيذها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">pingBefore</span><span class="k2">($url)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">thenPing</span><span class="k2">($url);</span></span></code></pre></div>
+<p>ويمكن استخدام التابعين <code dir="ltr">pingOnSuccess</code> و<code dir="ltr">pingOnFailure</code> لإرسال ping إلى رابط URL معيّن فقط إذا نجحت المهمة أو فشلت. ويعني الفشل أن أمر Artisan أو أمر النظام المجدول انتهى برمز خروج غير صفري:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">pingOnSuccess</span><span class="k2">($successUrl)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">pingOnFailure</span><span class="k2">($failureUrl);</span></span></code></pre></div>
+<p>ويمكن استخدام التوابع <code dir="ltr">pingBeforeIf</code> و<code dir="ltr">thenPingIf</code> و<code dir="ltr">pingOnSuccessIf</code> و<code dir="ltr">pingOnFailureIf</code> لإرسال ping إلى رابط URL معيّن فقط إذا كان شرط معيّن <code dir="ltr">true</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">pingBeforeIf</span><span class="k2">($condition, $url)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">thenPingIf</span><span class="k2">($condition, $url);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'emails:send'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">daily</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">pingOnSuccessIf</span><span class="k2">($condition, $successUrl)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">pingOnFailureIf</span><span class="k2">($condition, $failureUrl);</span></span></code></pre></div>
+
+<h2 id="events">الأحداث<a class="anchor" href="#events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يُطلق Laravel مجموعة متنوعة من <a href="/php-docs-ar/docs/events/">الأحداث</a> أثناء عملية الجدولة. ويمكنك <a href="/php-docs-ar/docs/events/">تعريف مستمعين</a> لأي من الأحداث التالية:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>اسم الحدث</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">Illuminate\Console\Events\ScheduledTaskStarting</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Console\Events\ScheduledTaskFinished</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Console\Events\ScheduledBackgroundTaskFinished</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Console\Events\ScheduledTaskSkipped</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Illuminate\Console\Events\ScheduledTaskFailed</code></td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/strings/"><small>السابق</small>السلاسل النصية</a><a class="next" href="/php-docs-ar/docs/authentication/"><small>التالي</small>المصادقة</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#defining-schedules">تعريف الجداول</a>
+<ul>
+<li><a href="#scheduling-artisan-commands">جدولة أوامر Artisan</a></li>
+<li><a href="#scheduling-queued-jobs">جدولة المهام في قائمة الانتظار</a></li>
+<li><a href="#scheduling-shell-commands">جدولة أوامر الصدفة</a></li>
+<li><a href="#schedule-frequency-options">خيارات تكرار الجدولة</a></li>
+<li><a href="#timezones">المناطق الزمنية</a></li>
+<li><a href="#preventing-task-overlaps">منع تداخل المهام</a></li>
+<li><a href="#running-tasks-on-one-server">تشغيل المهام على خادم واحد</a></li>
+<li><a href="#background-tasks">المهام في الخلفية</a></li>
+<li><a href="#maintenance-mode">وضع الصيانة</a></li>
+<li><a href="#pausing-scheduled-tasks">إيقاف المهام المجدولة مؤقتًا</a></li>
+<li><a href="#schedule-groups">مجموعات الجدولة</a></li>
+</ul>
+</li>
+<li><a href="#running-the-scheduler">تشغيل المجدول</a>
+<ul>
+<li><a href="#sub-minute-scheduled-tasks">المهام المجدولة بتكرار أقل من دقيقة</a></li>
+<li><a href="#running-the-scheduler-locally">تشغيل المجدول محليًا</a></li>
+</ul>
+</li>
+<li><a href="#task-output">مخرجات المهام</a></li>
+<li><a href="#task-hooks">خطافات المهام</a></li>
+<li><a href="#events">الأحداث</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البريد | توثيق Laravel بالعربية</title>
+<meta name="description" content="ليس من الضروري أن يكون إرسال البريد الإلكتروني معقدًا. يوفّر Laravel واجهة برمجية نظيفة وبسيطة للبريد الإلكتروني، مبنية على مكوّن Symfony Mailer الشائع. ويوفّر Laravel…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/mail/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/mail/">
+<meta property="og:title" content="البريد | توثيق Laravel بالعربية">
+<meta property="og:description" content="ليس من الضروري أن يكون إرسال البريد الإلكتروني معقدًا. يوفّر Laravel واجهة برمجية نظيفة وبسيطة للبريد الإلكتروني، مبنية على مكوّن Symfony Mailer الشائع. ويوفّر Laravel…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/mail" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/" aria-current="page">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>التعمّق</p>
+<article data-pagefind-body data-pagefind-meta="section:التعمّق">
+<h1>البريد</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><a href="#configuration">الإعدادات</a></li>
+<li><a href="#driver-prerequisites">المتطلبات المسبقة للمشغّل / وسيلة النقل</a></li>
+<li><a href="#failover-configuration">إعدادات التبديل عند الفشل (Failover)</a></li>
+<li><a href="#round-robin-configuration">إعدادات التوزيع الدوري (Round Robin)</a></li>
+</ul>
+</li>
+<li><a href="#generating-mailables">إنشاء أصناف البريد (Mailables)</a></li>
+<li><a href="#writing-mailables">كتابة أصناف البريد</a>
+<ul>
+<li><a href="#configuring-the-sender">تحديد المرسِل</a></li>
+<li><a href="#configuring-the-view">تحديد العرض (View)</a></li>
+<li><a href="#view-data">بيانات العرض</a></li>
+<li><a href="#attachments">المرفقات</a></li>
+<li><a href="#inline-attachments">المرفقات المضمَّنة</a></li>
+<li><a href="#attachable-objects">الكائنات القابلة للإرفاق</a></li>
+<li><a href="#headers">الترويسات</a></li>
+<li><a href="#tags-and-metadata">الوسوم والبيانات الوصفية</a></li>
+<li><a href="#customizing-the-symfony-message">تخصيص رسالة Symfony</a></li>
+</ul>
+</li>
+<li><a href="#markdown-mailables">أصناف البريد بصيغة Markdown</a>
+<ul>
+<li><a href="#generating-markdown-mailables">إنشاء أصناف بريد بصيغة Markdown</a></li>
+<li><a href="#writing-markdown-messages">كتابة رسائل Markdown</a></li>
+<li><a href="#customizing-the-components">تخصيص المكوّنات</a></li>
+</ul>
+</li>
+<li><a href="#sending-mail">إرسال البريد</a>
+<ul>
+<li><a href="#queueing-mail">وضع البريد في قائمة الانتظار</a></li>
+</ul>
+</li>
+<li><a href="#rendering-mailables">تصيير أصناف البريد</a>
+<ul>
+<li><a href="#previewing-mailables-in-the-browser">معاينة أصناف البريد في المتصفح</a></li>
+</ul>
+</li>
+<li><a href="#localizing-mailables">ترجمة أصناف البريد</a></li>
+<li><a href="#testing-mailables">الاختبار</a>
+<ul>
+<li><a href="#testing-mailable-content">اختبار محتوى أصناف البريد</a></li>
+<li><a href="#testing-mailable-sending">اختبار إرسال أصناف البريد</a></li>
+</ul>
+</li>
+<li><a href="#mail-and-local-development">البريد والتطوير المحلي</a></li>
+<li><a href="#events">الأحداث</a></li>
+<li><a href="#custom-transports">وسائل النقل المخصصة</a>
+<ul>
+<li><a href="#additional-symfony-transports">وسائل نقل Symfony الإضافية</a></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>ليس من الضروري أن يكون إرسال البريد الإلكتروني معقدًا. يوفّر Laravel واجهة برمجية نظيفة وبسيطة للبريد الإلكتروني، مبنية على مكوّن <a href="https://symfony.com/doc/current/mailer.html" dir="ltr">Symfony Mailer</a> الشائع. ويوفّر Laravel وSymfony Mailer مشغّلات (drivers) لإرسال البريد عبر SMTP وCloudflare وMailgun وPostmark وResend وAmazon SES و<code dir="ltr">sendmail</code>، مما يتيح لك البدء سريعًا في إرسال البريد عبر خدمة محلية أو سحابية من اختيارك.</p>
+
+<h3 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن ضبط خدمات البريد الإلكتروني في Laravel عبر ملف الإعدادات <code dir="ltr">config/mail.php</code> الخاص بتطبيقك. ويمكن لكل مرسِل بريد (mailer) مضبوط في هذا الملف أن يكون له إعداداته الخاصة، بل ووسيلة نقل (transport) خاصة به أيضًا، مما يتيح لتطبيقك استخدام خدمات بريد مختلفة لإرسال رسائل معينة. فعلى سبيل المثال، قد يستخدم تطبيقك Postmark لإرسال الرسائل التعاملية (transactional)، بينما يستخدم Amazon SES لإرسال الرسائل الجماعية.</p>
+<p>ستجد في ملف إعدادات <code dir="ltr">mail</code> مصفوفة الإعدادات <code dir="ltr">mailers</code>. تحتوي هذه المصفوفة على مدخل إعدادات نموذجي لكل من مشغّلات / وسائل نقل البريد الرئيسية التي يدعمها Laravel، بينما تحدد قيمة الإعدادات <code dir="ltr">default</code> مرسِل البريد الذي سيُستخدم افتراضيًا عندما يحتاج تطبيقك إلى إرسال رسالة بريد.</p>
+
+<h3 id="driver-prerequisites">المتطلبات المسبقة للمشغّل / وسيلة النقل<a class="anchor" href="#driver-prerequisites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>غالبًا ما تكون المشغّلات المعتمدة على واجهات API، مثل Mailgun وPostmark وResend، أبسط وأسرع من إرسال البريد عبر خوادم SMTP. وننصح باستخدام أحد هذه المشغّلات كلما أمكن.</p>
+
+<h4 id="cloudflare-driver">مشغّل Cloudflare<a class="anchor" href="#cloudflare-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لاستخدام مشغّل Cloudflare، ثبّت عميل HTTP الخاص بـSymfony عبر Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> symfony/http-client</span></span></code></pre></div>
+<p>بعد ذلك ستحتاج إلى إجراء تغييرين في ملف الإعدادات <code dir="ltr">config/mail.php</code> الخاص بتطبيقك. أولًا، اضبط مرسِل البريد الافتراضي على <code dir="ltr">cloudflare</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'default'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAIL_MAILER'</span><span class="k2">, </span><span class="k4">'cloudflare'</span><span class="k2">),</span></span></code></pre></div>
+<p>ثانيًا، أضف مصفوفة الإعدادات التالية إلى مصفوفة <code dir="ltr">mailers</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'cloudflare'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'transport'</span><span class="k0"> =></span><span class="k4"> 'cloudflare'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>بعد ضبط مرسِل البريد الافتراضي لتطبيقك، أضف الخيارات التالية إلى ملف الإعدادات <code dir="ltr">config/services.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'cloudflare'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'account_id'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'CLOUDFLARE_ACCOUNT_ID'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'key'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'CLOUDFLARE_KEY'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h4 id="mailgun-driver">مشغّل Mailgun<a class="anchor" href="#mailgun-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لاستخدام مشغّل Mailgun، ثبّت وسيلة نقل Mailgun Mailer الخاصة بـSymfony عبر Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> symfony/mailgun-mailer</span><span class="k4"> symfony/http-client</span></span></code></pre></div>
+<p>بعد ذلك ستحتاج إلى إجراء تغييرين في ملف الإعدادات <code dir="ltr">config/mail.php</code> الخاص بتطبيقك. أولًا، اضبط مرسِل البريد الافتراضي على <code dir="ltr">mailgun</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'default'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAIL_MAILER'</span><span class="k2">, </span><span class="k4">'mailgun'</span><span class="k2">),</span></span></code></pre></div>
+<p>ثانيًا، أضف مصفوفة الإعدادات التالية إلى مصفوفة <code dir="ltr">mailers</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mailgun'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'transport'</span><span class="k0"> =></span><span class="k4"> 'mailgun'</span><span class="k2">,</span></span>
+<span class="line"><span class="k5">    // 'client' => [</span></span>
+<span class="line"><span class="k5">    //     'timeout' => 5,</span></span>
+<span class="line"><span class="k5">    // ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>بعد ضبط مرسِل البريد الافتراضي لتطبيقك، أضف الخيارات التالية إلى ملف الإعدادات <code dir="ltr">config/services.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mailgun'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'domain'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAILGUN_DOMAIN'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'secret'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAILGUN_SECRET'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'endpoint'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAILGUN_ENDPOINT'</span><span class="k2">, </span><span class="k4">'api.mailgun.net'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'scheme'</span><span class="k0"> =></span><span class="k4"> 'https'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>إذا كنت لا تستخدم <a href="https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview#mailgun-regions">منطقة Mailgun</a> الخاصة بالولايات المتحدة، فيمكنك تعريف نقطة النهاية الخاصة بمنطقتك في ملف الإعدادات <code dir="ltr">services</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mailgun'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'domain'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAILGUN_DOMAIN'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'secret'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAILGUN_SECRET'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'endpoint'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAILGUN_ENDPOINT'</span><span class="k2">, </span><span class="k4">'api.eu.mailgun.net'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'scheme'</span><span class="k0"> =></span><span class="k4"> 'https'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h4 id="postmark-driver">مشغّل Postmark<a class="anchor" href="#postmark-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لاستخدام مشغّل <a href="https://postmarkapp.com/" dir="ltr">Postmark</a>، ثبّت وسيلة نقل Postmark Mailer الخاصة بـSymfony عبر Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> symfony/postmark-mailer</span><span class="k4"> symfony/http-client</span></span></code></pre></div>
+<p>بعد ذلك، اضبط الخيار <code dir="ltr">default</code> في ملف الإعدادات <code dir="ltr">config/mail.php</code> الخاص بتطبيقك على <code dir="ltr">postmark</code>. وبعد ضبط مرسِل البريد الافتراضي لتطبيقك، تأكد من أن ملف الإعدادات <code dir="ltr">config/services.php</code> يحتوي على الخيارات التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'postmark'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'key'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'POSTMARK_API_KEY'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>إذا أردت تحديد مجرى الرسائل (message stream) في Postmark الذي ينبغي أن يستخدمه مرسِل بريد معين، فيمكنك إضافة خيار الإعدادات <code dir="ltr">message_stream_id</code> إلى مصفوفة إعدادات ذلك المرسِل. ويمكنك العثور على هذه المصفوفة في ملف الإعدادات <code dir="ltr">config/mail.php</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'postmark'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'transport'</span><span class="k0"> =></span><span class="k4"> 'postmark'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'message_stream_id'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'POSTMARK_MESSAGE_STREAM_ID'</span><span class="k2">),</span></span>
+<span class="line"><span class="k5">    // 'client' => [</span></span>
+<span class="line"><span class="k5">    //     'timeout' => 5,</span></span>
+<span class="line"><span class="k5">    // ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>وبهذه الطريقة يمكنك أيضًا إعداد عدة مرسِلات بريد Postmark بمجاري رسائل مختلفة.</p>
+
+<h4 id="resend-driver">مشغّل Resend<a class="anchor" href="#resend-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لاستخدام مشغّل <a href="https://resend.com/" dir="ltr">Resend</a>، ثبّت حزمة PHP SDK الخاصة بـResend عبر Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> resend/resend-php</span></span></code></pre></div>
+<p>بعد ذلك، اضبط الخيار <code dir="ltr">default</code> في ملف الإعدادات <code dir="ltr">config/mail.php</code> الخاص بتطبيقك على <code dir="ltr">resend</code>. وبعد ضبط مرسِل البريد الافتراضي لتطبيقك، تأكد من أن ملف الإعدادات <code dir="ltr">config/services.php</code> يحتوي على الخيارات التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'resend'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'key'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'RESEND_API_KEY'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h4 id="ses-driver">مشغّل SES<a class="anchor" href="#ses-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لاستخدام مشغّل Amazon SES يجب أولًا تثبيت Amazon AWS SDK for PHP. ويمكنك تثبيت هذه المكتبة عبر مدير الحزم Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> aws/aws-sdk-php</span></span></code></pre></div>
+<p>بعد ذلك، اضبط الخيار <code dir="ltr">default</code> في ملف الإعدادات <code dir="ltr">config/mail.php</code> على <code dir="ltr">ses</code>، وتحقق من أن ملف الإعدادات <code dir="ltr">config/services.php</code> يحتوي على الخيارات التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'ses'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'key'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_ACCESS_KEY_ID'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'secret'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_SECRET_ACCESS_KEY'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'region'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_DEFAULT_REGION'</span><span class="k2">, </span><span class="k4">'us-east-1'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>لاستخدام <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html">بيانات الاعتماد المؤقتة</a> في AWS عبر رمز جلسة (session token)، يمكنك إضافة المفتاح <code dir="ltr">token</code> إلى إعدادات SES في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'ses'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'key'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_ACCESS_KEY_ID'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'secret'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_SECRET_ACCESS_KEY'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'region'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_DEFAULT_REGION'</span><span class="k2">, </span><span class="k4">'us-east-1'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'token'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_SESSION_TOKEN'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>وللتعامل مع <a href="https://docs.aws.amazon.com/ses/latest/dg/sending-email-subscription-management.html">ميزات إدارة الاشتراكات</a> في SES، يمكنك إرجاع الترويسة <code dir="ltr">X-Ses-List-Management-Options</code> ضمن المصفوفة التي يُرجعها التابع <a href="#headers" dir="ltr">headers</a> في رسالة البريد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the message headers.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> headers</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Headers</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Headers</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        text</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">            'X-Ses-List-Management-Options'</span><span class="k0"> =></span><span class="k4"> 'contactListName=MyContactList;topicName=MyTopic'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ولإرسال بريد عبر <a href="https://docs.aws.amazon.com/ses/latest/dg/tenants.html">مستأجر (tenant)</a> في SES، يمكنك إرجاع الترويسة <code dir="ltr">X-Ses-Tenant-Name</code> من التابع <code dir="ltr">headers</code>. وسيمرّر Laravel قيمة الترويسة إلى SES على هيئة الخيار <code dir="ltr">TenantName</code> عند إرسال الرسالة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> headers</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Headers</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Headers</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        text</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">            'X-Ses-Tenant-Name'</span><span class="k0"> =></span><span class="k4"> 'tenant-id'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا أردت تعريف <a href="https://docs.aws.amazon.com/aws-sdk-php/v3/api/api-sesv2-2019-09-27.html#sendemail">خيارات إضافية</a> ينبغي أن يمرّرها Laravel إلى التابع <code dir="ltr">SendEmail</code> في AWS SDK عند إرسال البريد، فيمكنك تعريف مصفوفة <code dir="ltr">options</code> ضمن إعدادات <code dir="ltr">ses</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'ses'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'key'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_ACCESS_KEY_ID'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'secret'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_SECRET_ACCESS_KEY'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'region'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_DEFAULT_REGION'</span><span class="k2">, </span><span class="k4">'us-east-1'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'options'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        'ConfigurationSetName'</span><span class="k0"> =></span><span class="k4"> 'MyConfigurationSet'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'EmailTags'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k2">            [</span><span class="k4">'Name'</span><span class="k0"> =></span><span class="k4"> 'foo'</span><span class="k2">, </span><span class="k4">'Value'</span><span class="k0"> =></span><span class="k4"> 'bar'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h3 id="failover-configuration">إعدادات التبديل عند الفشل (Failover)<a class="anchor" href="#failover-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>أحيانًا قد تتعطل خدمة خارجية ضبطتها لإرسال بريد تطبيقك. وفي هذه الحالات قد يكون من المفيد تعريف إعداد توصيل بريد احتياطي واحد أو أكثر يُستخدم عند تعطل مشغّل التوصيل الأساسي.</p>
+<p>ولتحقيق ذلك، عرّف في ملف إعدادات <code dir="ltr">mail</code> الخاص بتطبيقك مرسِل بريد يستخدم وسيلة النقل <code dir="ltr">failover</code>. ينبغي أن تحتوي مصفوفة إعدادات مرسِل البريد <code dir="ltr">failover</code> على مصفوفة <code dir="ltr">mailers</code> تحدد الترتيب الذي تُختار به مرسِلات البريد المضبوطة للتوصيل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mailers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'failover'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        'transport'</span><span class="k0"> =></span><span class="k4"> 'failover'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'mailers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">            'postmark'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">            'mailgun'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">            'sendmail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k4">        'retry_after'</span><span class="k0"> =></span><span class="k1"> 60</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>وبعد ضبط مرسِل بريد يستخدم وسيلة النقل <code dir="ltr">failover</code>، ستحتاج إلى تعيينه مرسِل البريد الافتراضي في ملف <code dir="ltr">.env</code> الخاص بتطبيقك للاستفادة من ميزة التبديل عند الفشل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">MAIL_MAILER</span><span class="k2">=failover</span></span></code></pre></div>
+
+<h3 id="round-robin-configuration">إعدادات التوزيع الدوري (Round Robin)<a class="anchor" href="#round-robin-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تتيح لك وسيلة النقل <code dir="ltr">roundrobin</code> توزيع عبء إرسال البريد على عدة مرسِلات. وللبدء، عرّف في ملف إعدادات <code dir="ltr">mail</code> الخاص بتطبيقك مرسِل بريد يستخدم وسيلة النقل <code dir="ltr">roundrobin</code>. ينبغي أن تحتوي مصفوفة إعدادات مرسِل البريد <code dir="ltr">roundrobin</code> على مصفوفة <code dir="ltr">mailers</code> تحدد مرسِلات البريد المضبوطة التي ينبغي استخدامها في التوصيل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mailers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'roundrobin'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        'transport'</span><span class="k0"> =></span><span class="k4"> 'roundrobin'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'mailers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">            'ses'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">            'postmark'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k4">        'retry_after'</span><span class="k0"> =></span><span class="k1"> 60</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>وبعد تعريف مرسِل التوزيع الدوري، اضبطه مرسِل البريد الافتراضي لتطبيقك بتحديد اسمه قيمةً للمفتاح <code dir="ltr">default</code> في ملف إعدادات <code dir="ltr">mail</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'default'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAIL_MAILER'</span><span class="k2">, </span><span class="k4">'roundrobin'</span><span class="k2">),</span></span></code></pre></div>
+<p>تختار وسيلة النقل الدورية مرسِل بريد عشوائيًا من قائمة المرسِلات المضبوطة، ثم تنتقل إلى المرسِل المتاح التالي مع كل رسالة لاحقة. وعلى عكس وسيلة النقل <code dir="ltr">failover</code> التي تساعد على تحقيق <em><a href="https://en.wikipedia.org/wiki/High_availability">التوافر العالي (high availability)</a></em>، توفّر وسيلة النقل <code dir="ltr">roundrobin</code> <em><a href="https://en.wikipedia.org/wiki/Load_balancing_(computing)">موازنة الأحمال (load balancing)</a></em>.</p>
+
+<h2 id="generating-mailables">إنشاء أصناف البريد (Mailables)<a class="anchor" href="#generating-mailables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند بناء تطبيقات Laravel، يُمثَّل كل نوع من الرسائل التي يرسلها تطبيقك بصنف «بريد» (mailable). تُخزَّن هذه الأصناف في المجلد <code dir="ltr">app/Mail</code>. لا تقلق إن لم تجد هذا المجلد في تطبيقك، فسيُنشأ لك عند إنشاء أول صنف بريد باستخدام أمر Artisan المسمى <code dir="ltr">make:mail</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:mail</span><span class="k4"> OrderShipped</span></span></code></pre></div>
+
+<h2 id="writing-mailables">كتابة أصناف البريد<a class="anchor" href="#writing-mailables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>بعد إنشاء صنف البريد، افتحه لنستكشف محتوياته. يُضبط صنف البريد عبر عدة توابع، منها <code dir="ltr">envelope</code> و<code dir="ltr">content</code> و<code dir="ltr">attachments</code>.</p>
+<p>يُرجع التابع <code dir="ltr">envelope</code> كائنًا من النوع <code dir="ltr">Illuminate\Mail\Mailables\Envelope</code> يحدد موضوع الرسالة، وأحيانًا مستلميها. ويُرجع التابع <code dir="ltr">content</code> كائنًا من النوع <code dir="ltr">Illuminate\Mail\Mailables\Content</code> يحدد <a href="/php-docs-ar/docs/blade/">قالب Blade</a> الذي سيُستخدم لتوليد محتوى الرسالة.</p>
+
+<h3 id="configuring-the-sender">تحديد المرسِل<a class="anchor" href="#configuring-the-sender" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="using-the-envelope">استخدام الغلاف (Envelope)<a class="anchor" href="#using-the-envelope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لنبدأ باستكشاف تحديد مرسِل الرسالة، أي الجهة التي سيصل البريد «منها». هناك طريقتان لتحديد المرسِل. الأولى أن تحدد عنوان «from» في غلاف رسالتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailables\Address</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailables\Envelope</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the message envelope.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> envelope</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Envelope</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Envelope</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        from</span><span class="k2">: </span><span class="k0">new</span><span class="k1"> Address</span><span class="k2">(</span><span class="k4">'jeffrey@example.com'</span><span class="k2">, </span><span class="k4">'Jeffrey Way'</span><span class="k2">),</span></span>
+<span class="line"><span class="k3">        subject</span><span class="k2">: </span><span class="k4">'Order Shipped'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإن أردت، يمكنك أيضًا تحديد عنوان <code dir="ltr">replyTo</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k0"> new</span><span class="k1"> Envelope</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    from</span><span class="k2">: </span><span class="k0">new</span><span class="k1"> Address</span><span class="k2">(</span><span class="k4">'jeffrey@example.com'</span><span class="k2">, </span><span class="k4">'Jeffrey Way'</span><span class="k2">),</span></span>
+<span class="line"><span class="k3">    replyTo</span><span class="k2">: [</span></span>
+<span class="line"><span class="k0">        new</span><span class="k1"> Address</span><span class="k2">(</span><span class="k4">'taylor@example.com'</span><span class="k2">, </span><span class="k4">'Taylor Otwell'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k3">    subject</span><span class="k2">: </span><span class="k4">'Order Shipped'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="using-a-global-from-address">استخدام عنوان <code dir="ltr">from</code> عام<a class="anchor" href="#using-a-global-from-address" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ومع ذلك، إذا كان تطبيقك يستخدم عنوان «from» نفسه في جميع رسائله، فقد تصبح إضافته إلى كل صنف بريد تنشئه أمرًا مرهقًا. وبدلًا من ذلك، يمكنك تحديد عنوان «from» عام في ملف الإعدادات <code dir="ltr">config/mail.php</code>. وسيُستخدم هذا العنوان إذا لم يُحدَّد عنوان «from» آخر داخل صنف البريد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'from'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'address'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAIL_FROM_ADDRESS'</span><span class="k2">, </span><span class="k4">'hello@example.com'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAIL_FROM_NAME'</span><span class="k2">, </span><span class="k4">'Example'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>كما يمكنك تعريف عنوان «reply_to» عام في ملف الإعدادات <code dir="ltr">config/mail.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'reply_to'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'address'</span><span class="k0"> =></span><span class="k4"> 'example@example.com'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'App Name'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h3 id="configuring-the-view">تحديد العرض (View)<a class="anchor" href="#configuring-the-view" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>داخل التابع <code dir="ltr">content</code> في صنف البريد، يمكنك تعريف <code dir="ltr">view</code>، أي القالب الذي ينبغي استخدامه عند تصيير محتوى الرسالة. ولأن كل رسالة تستخدم عادةً <a href="/php-docs-ar/docs/blade/">قالب Blade</a> لتصيير محتواها، فإنك تحظى بكامل قوة محرك قوالب Blade وسهولته عند بناء HTML الخاص برسالتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the message content definition.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> content</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Content</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Content</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        view</span><span class="k2">: </span><span class="k4">'mail.orders.shipped'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>قد ترغب في إنشاء مجلد <code dir="ltr">resources/views/mail</code> لاحتواء جميع قوالب رسائلك؛ لكنك حرّ في وضعها في أي مكان تشاء داخل المجلد <code dir="ltr">resources/views</code>.</p>
+</div>
+
+<h4 id="plain-text-emails">رسائل النص العادي<a class="anchor" href="#plain-text-emails" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تعريف نسخة نصية عادية من رسالتك، فيمكنك تحديد قالب النص العادي عند إنشاء تعريف <code dir="ltr">Content</code> للرسالة. وكما هو الحال مع المعامل <code dir="ltr">view</code>، ينبغي أن يكون المعامل <code dir="ltr">text</code> اسم قالب سيُستخدم لتصيير محتوى الرسالة. ويمكنك تعريف نسخة HTML ونسخة نص عادي للرسالة معًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the message content definition.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> content</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Content</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Content</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        view</span><span class="k2">: </span><span class="k4">'mail.orders.shipped'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        text</span><span class="k2">: </span><span class="k4">'mail.orders.shipped-text'</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ولمزيد من الوضوح، يمكن استخدام المعامل <code dir="ltr">html</code> اسمًا مستعارًا للمعامل <code dir="ltr">view</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k0"> new</span><span class="k1"> Content</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    html</span><span class="k2">: </span><span class="k4">'mail.orders.shipped'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    text</span><span class="k2">: </span><span class="k4">'mail.orders.shipped-text'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="view-data">بيانات العرض<a class="anchor" href="#view-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="via-public-properties">عبر الخصائص العامة<a class="anchor" href="#via-public-properties" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ستحتاج عادةً إلى تمرير بعض البيانات إلى العرض لتستخدمها عند تصيير HTML الرسالة. وهناك طريقتان لإتاحة البيانات للعرض. الأولى أن أي خاصية عامة (public) معرَّفة في صنف البريد ستُتاح تلقائيًا للعرض. فعلى سبيل المثال، يمكنك تمرير البيانات إلى الدالة البانية (constructor) لصنف البريد، ثم إسناد هذه البيانات إلى خصائص عامة معرَّفة في الصنف:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Mail</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Bus\Queueable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailables\Content</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> OrderShipped</span><span class="k0"> extends</span><span class="k3"> Mailable</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> Queueable</span><span class="k2">, </span><span class="k1">SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a new message instance.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">        public</span><span class="k1"> Order</span><span class="k2"> $order,</span></span>
+<span class="line"><span class="k2">    ) {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the message content definition.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> content</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Content</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k0"> new</span><span class="k1"> Content</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">            view</span><span class="k2">: </span><span class="k4">'mail.orders.shipped'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        );</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبمجرد إسناد البيانات إلى خاصية عامة، ستكون متاحة تلقائيًا في العرض، فيمكنك الوصول إليها كما تصل إلى أي بيانات أخرى في قوالب Blade:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    Price: </span><span class="k1">{{</span><span class="k2"> $order</span><span class="k0">-></span><span class="k2">price </span><span class="k1">}}</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+
+<h4 id="via-the-with-parameter">عبر المعامل <code dir="ltr">with</code>:<a class="anchor" href="#via-the-with-parameter" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تخصيص تنسيق بيانات رسالتك قبل إرسالها إلى القالب، فيمكنك تمرير بياناتك يدويًا إلى العرض عبر المعامل <code dir="ltr">with</code> في تعريف <code dir="ltr">Content</code>. وستظل تمرّر البيانات عادةً عبر الدالة البانية لصنف البريد؛ لكن ينبغي أن تسندها إلى خصائص <code dir="ltr">protected</code> أو <code dir="ltr">private</code> حتى لا تُتاح تلقائيًا للقالب:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Mail</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Bus\Queueable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailables\Content</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> OrderShipped</span><span class="k0"> extends</span><span class="k3"> Mailable</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> Queueable</span><span class="k2">, </span><span class="k1">SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a new message instance.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">        protected</span><span class="k1"> Order</span><span class="k2"> $order,</span></span>
+<span class="line"><span class="k2">    ) {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the message content definition.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> content</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Content</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k0"> new</span><span class="k1"> Content</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">            view</span><span class="k2">: </span><span class="k4">'mail.orders.shipped'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">            with</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">                'orderName'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">order</span><span class="k0">-></span><span class="k2">name,</span></span>
+<span class="line"><span class="k4">                'orderPrice'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">order</span><span class="k0">-></span><span class="k2">price,</span></span>
+<span class="line"><span class="k2">            ],</span></span>
+<span class="line"><span class="k2">        );</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبمجرد تمرير البيانات عبر المعامل <code dir="ltr">with</code>، ستكون متاحة تلقائيًا في العرض، فيمكنك الوصول إليها كما تصل إلى أي بيانات أخرى في قوالب Blade:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    Price: </span><span class="k1">{{</span><span class="k2"> $orderPrice </span><span class="k1">}}</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+
+<h3 id="attachments">المرفقات<a class="anchor" href="#attachments" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإضافة مرفقات إلى رسالة، أضفها إلى المصفوفة التي يُرجعها التابع <code dir="ltr">attachments</code> في الرسالة. أولًا، يمكنك إضافة مرفق بتمرير مسار ملف إلى التابع <code dir="ltr">fromPath</code> الذي يوفّره الصنف <code dir="ltr">Attachment</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailables\Attachment</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the attachments for the message.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">int</span><span class="k5">, \Illuminate\Mail\Mailables\Attachment></span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> attachments</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">        Attachment</span><span class="k0">::</span><span class="k3">fromPath</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ];</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وعند إرفاق ملفات بالرسالة، يمكنك أيضًا تحديد اسم العرض و/أو نوع MIME للمرفق باستخدام التابعين <code dir="ltr">as</code> و<code dir="ltr">withMime</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the attachments for the message.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">int</span><span class="k5">, \Illuminate\Mail\Mailables\Attachment></span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> attachments</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">        Attachment</span><span class="k0">::</span><span class="k3">fromPath</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'name.pdf'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">withMime</span><span class="k2">(</span><span class="k4">'application/pdf'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ];</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="attaching-files-from-disk">إرفاق ملفات من قرص<a class="anchor" href="#attaching-files-from-disk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت قد خزّنت ملفًا على أحد <a href="/php-docs-ar/docs/filesystem/">أقراص نظام الملفات</a> لديك، فيمكنك إرفاقه بالرسالة باستخدام التابع <code dir="ltr">fromStorage</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the attachments for the message.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">int</span><span class="k5">, \Illuminate\Mail\Mailables\Attachment></span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> attachments</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">        Attachment</span><span class="k0">::</span><span class="k3">fromStorage</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ];</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبالطبع يمكنك أيضًا تحديد اسم المرفق ونوع MIME الخاص به:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the attachments for the message.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">int</span><span class="k5">, \Illuminate\Mail\Mailables\Attachment></span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> attachments</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">        Attachment</span><span class="k0">::</span><span class="k3">fromStorage</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'name.pdf'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">withMime</span><span class="k2">(</span><span class="k4">'application/pdf'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ];</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ويمكن استخدام التابع <code dir="ltr">fromStorageDisk</code> إذا احتجت إلى تحديد قرص تخزين غير القرص الافتراضي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the attachments for the message.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">int</span><span class="k5">, \Illuminate\Mail\Mailables\Attachment></span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> attachments</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">        Attachment</span><span class="k0">::</span><span class="k3">fromStorageDisk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">, </span><span class="k4">'/path/to/file'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'name.pdf'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">withMime</span><span class="k2">(</span><span class="k4">'application/pdf'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ];</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="raw-data-attachments">مرفقات البيانات الخام<a class="anchor" href="#raw-data-attachments" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابع <code dir="ltr">fromData</code> لإرفاق سلسلة بايتات خام على هيئة مرفق. فمثلًا، قد تستخدم هذا التابع إذا ولّدت ملف PDF في الذاكرة وأردت إرفاقه بالرسالة دون كتابته على القرص. يقبل التابع <code dir="ltr">fromData</code> دالة مغلقة (closure) تُرجع بايتات البيانات الخام، إضافةً إلى الاسم الذي ينبغي أن يُسند إلى المرفق:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the attachments for the message.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">int</span><span class="k5">, \Illuminate\Mail\Mailables\Attachment></span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> attachments</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">        Attachment</span><span class="k0">::</span><span class="k3">fromData</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> () => </span><span class="k1">$this</span><span class="k0">-></span><span class="k2">pdf, </span><span class="k4">'Report.pdf'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">withMime</span><span class="k2">(</span><span class="k4">'application/pdf'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ];</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="inline-attachments">المرفقات المضمَّنة<a class="anchor" href="#inline-attachments" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عادةً ما يكون تضمين الصور داخل الرسائل مرهقًا؛ لكن Laravel يوفّر طريقة مريحة لإرفاق الصور برسائلك. لتضمين صورة، استخدم التابع <code dir="ltr">embed</code> على المتغير <code dir="ltr">$message</code> داخل قالب رسالتك. يتيح Laravel المتغير <code dir="ltr">$message</code> تلقائيًا لجميع قوالب رسائلك، فلا داعي لتمريره يدويًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">body</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    Here is an image:</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">img</span><span class="k3"> src</span><span class="k2">=</span><span class="k4">"</span><span class="k1">{{</span><span class="k2"> $message</span><span class="k0">-></span><span class="k3">embed</span><span class="k4">(</span><span class="k2">$pathToImage</span><span class="k4">) </span><span class="k1">}}</span><span class="k4">"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">body</span><span class="k2">></span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>المتغير <code dir="ltr">$message</code> غير متاح في قوالب رسائل النص العادي، لأن رسائل النص العادي لا تستخدم المرفقات المضمَّنة.</p>
+</div>
+
+<h4 id="embedding-raw-data-attachments">تضمين مرفقات البيانات الخام<a class="anchor" href="#embedding-raw-data-attachments" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كانت لديك سلسلة بيانات صورة خام وتريد تضمينها في قالب رسالة، فيمكنك استدعاء التابع <code dir="ltr">embedData</code> على المتغير <code dir="ltr">$message</code>. وعند استدعاء التابع <code dir="ltr">embedData</code>، ستحتاج إلى توفير اسم ملف يُسند إلى الصورة المضمَّنة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">body</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    Here is an image from raw data:</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">img</span><span class="k3"> src</span><span class="k2">=</span><span class="k4">"</span><span class="k1">{{</span><span class="k2"> $message</span><span class="k0">-></span><span class="k3">embedData</span><span class="k4">(</span><span class="k2">$data</span><span class="k4">, 'example-image.jpg') </span><span class="k1">}}</span><span class="k4">"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">body</span><span class="k2">></span></span></code></pre></div>
+
+<h3 id="attachable-objects">الكائنات القابلة للإرفاق<a class="anchor" href="#attachable-objects" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>غالبًا ما يكفي إرفاق الملفات بالرسائل عبر مسارات نصية بسيطة، لكن الكيانات القابلة للإرفاق في تطبيقك تُمثَّل في كثير من الحالات بأصناف. فمثلًا، إذا كان تطبيقك يرفق صورة برسالة، فقد يكون لديه أيضًا نموذج <code dir="ltr">Photo</code> يمثّل تلك الصورة. وفي هذه الحالة، أليس من المريح أن تمرّر النموذج <code dir="ltr">Photo</code> ببساطة إلى التابع <code dir="ltr">attach</code>؟ هذا ما تتيحه الكائنات القابلة للإرفاق.</p>
+<p>للبدء، نفّذ الواجهة <code dir="ltr">Illuminate\Contracts\Mail\Attachable</code> في الكائن الذي سيكون قابلًا للإرفاق بالرسائل. تفرض هذه الواجهة على صنفك تعريف تابع <code dir="ltr">toMailAttachment</code> يُرجع نسخة من <code dir="ltr">Illuminate\Mail\Attachment</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Mail\Attachable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Model</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Attachment</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> Photo</span><span class="k0"> extends</span><span class="k3"> Model</span><span class="k0"> implements</span><span class="k3"> Attachable</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the attachable representation of the model.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> toMailAttachment</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Attachment</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> Attachment</span><span class="k0">::</span><span class="k3">fromPath</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبعد تعريف الكائن القابل للإرفاق، يمكنك إرجاع نسخة منه من التابع <code dir="ltr">attachments</code> عند بناء رسالة البريد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the attachments for the message.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">int</span><span class="k5">, \Illuminate\Mail\Mailables\Attachment></span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> attachments</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span><span class="k1">$this</span><span class="k0">-></span><span class="k2">photo];</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبالطبع، قد تُخزَّن بيانات المرفقات على خدمة تخزين ملفات بعيدة مثل Amazon S3. لذلك يتيح لك Laravel أيضًا إنشاء نسخ مرفقات من بيانات مخزّنة على أحد <a href="/php-docs-ar/docs/filesystem/">أقراص نظام الملفات</a> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Create an attachment from a file on your default disk...</span></span>
+<span class="line"><span class="k0">return</span><span class="k1"> Attachment</span><span class="k0">::</span><span class="k3">fromStorage</span><span class="k2">(</span><span class="k1">$this</span><span class="k0">-></span><span class="k2">path);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Create an attachment from a file on a specific disk...</span></span>
+<span class="line"><span class="k0">return</span><span class="k1"> Attachment</span><span class="k0">::</span><span class="k3">fromStorageDisk</span><span class="k2">(</span><span class="k4">'backblaze'</span><span class="k2">, </span><span class="k1">$this</span><span class="k0">-></span><span class="k2">path);</span></span></code></pre></div>
+<p>إضافةً إلى ذلك، يمكنك إنشاء نسخ مرفقات من بيانات موجودة لديك في الذاكرة. ولتحقيق ذلك، مرّر دالة مغلقة إلى التابع <code dir="ltr">fromData</code>. ينبغي أن تُرجع الدالة المغلقة البيانات الخام التي تمثّل المرفق:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Attachment</span><span class="k0">::</span><span class="k3">fromData</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> () => </span><span class="k1">$this</span><span class="k0">-></span><span class="k2">content, </span><span class="k4">'Photo Name'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويوفّر Laravel أيضًا توابع إضافية يمكنك استخدامها لتخصيص مرفقاتك. فمثلًا، يمكنك استخدام التابعين <code dir="ltr">as</code> و<code dir="ltr">withMime</code> لتخصيص اسم الملف ونوع MIME الخاص به:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Attachment</span><span class="k0">::</span><span class="k3">fromPath</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'Photo Name'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">withMime</span><span class="k2">(</span><span class="k4">'image/jpeg'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="headers">الترويسات<a class="anchor" href="#headers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تحتاج أحيانًا إلى إرفاق ترويسات إضافية بالرسالة الصادرة. فمثلًا، قد تحتاج إلى ضبط <code dir="ltr">Message-Id</code> مخصص أو أي ترويسات نصية أخرى.</p>
+<p>ولتحقيق ذلك، عرّف التابع <code dir="ltr">headers</code> في صنف البريد. ينبغي أن يُرجع التابع <code dir="ltr">headers</code> نسخة من <code dir="ltr">Illuminate\Mail\Mailables\Headers</code>. يقبل هذا الصنف المعاملات <code dir="ltr">messageId</code> و<code dir="ltr">references</code> و<code dir="ltr">text</code>. وبالطبع يمكنك توفير المعاملات التي تحتاج إليها رسالتك فقط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailables\Headers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the message headers.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> headers</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Headers</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Headers</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        messageId</span><span class="k2">: </span><span class="k4">'custom-message-id@example.com'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        references</span><span class="k2">: [</span><span class="k4">'previous-message@example.com'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">        text</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">            'X-Custom-Header'</span><span class="k0"> =></span><span class="k4"> 'Custom Value'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="tags-and-metadata">الوسوم والبيانات الوصفية<a class="anchor" href="#tags-and-metadata" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يدعم بعض مزوّدي البريد الإلكتروني من الأطراف الثالثة، مثل Mailgun وPostmark، «وسوم» (tags) و«بيانات وصفية» (metadata) للرسائل، ويمكن استخدامها لتجميع الرسائل التي يرسلها تطبيقك وتتبعها. يمكنك إضافة الوسوم والبيانات الوصفية إلى رسالة بريد عبر تعريف <code dir="ltr">Envelope</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailables\Envelope</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the message envelope.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k1"> \Illuminate\Mail\Mailables\Envelope</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> envelope</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Envelope</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Envelope</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        subject</span><span class="k2">: </span><span class="k4">'Order Shipped'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        tags</span><span class="k2">: [</span><span class="k4">'shipment'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">        metadata</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">            'order_id'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">order</span><span class="k0">-></span><span class="k2">id,</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>إذا كان تطبيقك يستخدم مشغّل Mailgun، فيمكنك الرجوع إلى توثيق Mailgun لمزيد من المعلومات عن <a href="https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags">الوسوم</a> و<a href="https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages">البيانات الوصفية</a>. وبالمثل يمكن الرجوع إلى توثيق Postmark لمزيد من المعلومات عن دعمه لـ<a href="https://postmarkapp.com/blog/tags-support-for-smtp">الوسوم</a> و<a href="https://postmarkapp.com/support/article/1125-custom-metadata-faq">البيانات الوصفية</a>.</p>
+<p>وإذا كان تطبيقك يستخدم Amazon SES لإرسال الرسائل، فينبغي أن تستخدم التابع <code dir="ltr">metadata</code> لإرفاق <a href="https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html">«وسوم» SES</a> بالرسالة.</p>
+
+<h3 id="customizing-the-symfony-message">تخصيص رسالة Symfony<a class="anchor" href="#customizing-the-symfony-message" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تعتمد إمكانات البريد في Laravel على Symfony Mailer. ويتيح لك Laravel تسجيل دوال رد نداء (callbacks) مخصصة تُستدعى وتُمرَّر إليها نسخة رسالة Symfony قبل إرسال الرسالة. وهذا يمنحك فرصة لتخصيص الرسالة تخصيصًا عميقًا قبل إرسالها. ولتحقيق ذلك، عرّف المعامل <code dir="ltr">using</code> في تعريف <code dir="ltr">Envelope</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailables\Envelope</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Mime\Email</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the message envelope.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> envelope</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Envelope</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Envelope</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        subject</span><span class="k2">: </span><span class="k4">'Order Shipped'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        using</span><span class="k2">: [</span></span>
+<span class="line"><span class="k0">            function</span><span class="k2"> (</span><span class="k1">Email</span><span class="k2"> $message) {</span></span>
+<span class="line"><span class="k5">                // ...</span></span>
+<span class="line"><span class="k2">            },</span></span>
+<span class="line"><span class="k2">        ]</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="markdown-mailables">أصناف البريد بصيغة Markdown<a class="anchor" href="#markdown-mailables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تتيح لك رسائل البريد المكتوبة بصيغة Markdown الاستفادة من القوالب والمكوّنات الجاهزة الخاصة بـ<a href="/php-docs-ar/docs/notifications/#mail-notifications">إشعارات البريد</a> في أصناف البريد لديك. ولأن الرسائل تُكتب بصيغة Markdown، يستطيع Laravel تصيير قوالب HTML جميلة ومتجاوبة لها، مع توليد نسخة نصية عادية مقابلة لها تلقائيًا.</p>
+
+<h3 id="generating-markdown-mailables">إنشاء أصناف بريد بصيغة Markdown<a class="anchor" href="#generating-markdown-mailables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإنشاء صنف بريد مع قالب Markdown مقابل له، يمكنك استخدام الخيار <code dir="ltr">--markdown</code> مع أمر Artisan المسمى <code dir="ltr">make:mail</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:mail</span><span class="k4"> OrderShipped</span><span class="k1"> --markdown=mail.orders.shipped</span></span></code></pre></div>
+<p>ثم، عند ضبط تعريف <code dir="ltr">Content</code> لصنف البريد داخل التابع <code dir="ltr">content</code>، استخدم المعامل <code dir="ltr">markdown</code> بدلًا من المعامل <code dir="ltr">view</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailables\Content</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the message content definition.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> content</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Content</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Content</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        markdown</span><span class="k2">: </span><span class="k4">'mail.orders.shipped'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        with</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">            'url'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">orderUrl,</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="writing-markdown-messages">كتابة رسائل Markdown<a class="anchor" href="#writing-markdown-messages" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تستخدم أصناف البريد بصيغة Markdown مزيجًا من مكوّنات Blade وصياغة Markdown، مما يتيح لك بناء رسائل البريد بسهولة مع الاستفادة من مكوّنات واجهة البريد الجاهزة في Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-mail::message</span><span class="k2">></span></span>
+<span class="line"><span class="k2"># Order Shipped</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">Your order has been shipped!</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">x-mail::button</span><span class="k3"> :url</span><span class="k2">=</span><span class="k4">"</span><span class="k2">$url</span><span class="k4">"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">View Order</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-mail::button</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">Thanks,&#x3C;</span><span class="k6">br</span><span class="k2">></span></span>
+<span class="line"><span class="k1">{{</span><span class="k3"> config</span><span class="k2">(</span><span class="k4">'app.name'</span><span class="k2">) </span><span class="k1">}}</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-mail::message</span><span class="k2">></span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>لا تستخدم مسافات بادئة زائدة عند كتابة رسائل Markdown. فوفقًا لمعايير Markdown، ستصيّر محلّلات Markdown المحتوى ذا المسافات البادئة على أنه كتل شيفرة.</p>
+</div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>عبارات الإخراج <code dir="ltr">{{ }}</code> في Blade تهرّب محارف (escape) HTML لكنها لا تهرّب Markdown، لذلك ستُصيَّر صياغة Markdown الموجودة في البيانات التي يدخلها المستخدم، مثل الروابط والصور، داخل الرسالة. ولتهريب صياغة الروابط والصور، استدعِ <code dir="ltr">Illuminate\Mail\Markdown::withSecuredEncoding()</code> في التابع <code dir="ltr">boot</code> ضمن <code dir="ltr">AppServiceProvider</code>.</p>
+</div>
+
+<h4 id="button-component">مكوّن الزر<a class="anchor" href="#button-component" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يصيّر مكوّن الزر رابطًا على هيئة زر في المنتصف. يقبل المكوّن وسيطين، هما <code dir="ltr">url</code> و<code dir="ltr">color</code> الاختياري. الألوان المدعومة هي <code dir="ltr">primary</code> و<code dir="ltr">success</code> و<code dir="ltr">error</code>. ويمكنك إضافة ما تشاء من مكوّنات الأزرار إلى الرسالة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-mail::button</span><span class="k3"> :url</span><span class="k2">=</span><span class="k4">"</span><span class="k2">$url</span><span class="k4">"</span><span class="k3"> color</span><span class="k2">=</span><span class="k4">"success"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">View Order</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-mail::button</span><span class="k2">></span></span></code></pre></div>
+
+<h4 id="panel-component">مكوّن اللوحة<a class="anchor" href="#panel-component" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يصيّر مكوّن اللوحة كتلة النص المعطاة داخل لوحة لون خلفيتها يختلف قليلًا عن بقية الرسالة. وهذا يتيح لك لفت الانتباه إلى كتلة نص معينة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-mail::panel</span><span class="k2">></span></span>
+<span class="line"><span class="k2">This is the panel content.</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-mail::panel</span><span class="k2">></span></span></code></pre></div>
+
+<h4 id="table-component">مكوّن الجدول<a class="anchor" href="#table-component" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتيح لك مكوّن الجدول تحويل جدول Markdown إلى جدول HTML. يقبل المكوّن جدول Markdown بوصفه محتواه. وتُدعم محاذاة أعمدة الجدول باستخدام صياغة محاذاة جداول Markdown المعتادة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-mail::table</span><span class="k2">></span></span>
+<span class="line"><span class="k2">| Laravel       | Table         | Example       |</span></span>
+<span class="line"><span class="k2">| ------------- | :-----------: | ------------: |</span></span>
+<span class="line"><span class="k2">| Col 2 is      | Centered      | $10           |</span></span>
+<span class="line"><span class="k2">| Col 3 is      | Right-Aligned | $20           |</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-mail::table</span><span class="k2">></span></span></code></pre></div>
+
+<h3 id="customizing-the-components">تخصيص المكوّنات<a class="anchor" href="#customizing-the-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تصدير جميع مكوّنات بريد Markdown إلى تطبيقك لتخصيصها. ولتصدير المكوّنات، استخدم أمر Artisan المسمى <code dir="ltr">vendor:publish</code> لنشر وسم الأصول <code dir="ltr">laravel-mail</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --tag=laravel-mail</span></span></code></pre></div>
+<p>سينشر هذا الأمر مكوّنات بريد Markdown في المجلد <code dir="ltr">resources/views/vendor/mail</code>. سيحتوي المجلد <code dir="ltr">mail</code> على مجلدين، <code dir="ltr">html</code> و<code dir="ltr">text</code>، يضم كل منهما التمثيل المناسب لكل مكوّن متاح. وأنت حرّ في تخصيص هذه المكوّنات كما تشاء.</p>
+
+<h4 id="customizing-the-css">تخصيص CSS<a class="anchor" href="#customizing-the-css" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد تصدير المكوّنات، سيحتوي المجلد <code dir="ltr">resources/views/vendor/mail/html/themes</code> على ملف <code dir="ltr">default.css</code>. يمكنك تخصيص CSS في هذا الملف، وستتحول أنماطك تلقائيًا إلى أنماط CSS مضمَّنة (inline) داخل تمثيلات HTML لرسائل بريد Markdown.</p>
+<p>وإذا أردت بناء مظهر (theme) جديد بالكامل لمكوّنات Markdown في Laravel، فيمكنك وضع ملف CSS في المجلد <code dir="ltr">html/themes</code>. وبعد تسمية ملف CSS وحفظه، حدّث الخيار <code dir="ltr">theme</code> في ملف الإعدادات <code dir="ltr">config/mail.php</code> لتطبيقك ليطابق اسم مظهرك الجديد.</p>
+<p>ولتخصيص المظهر لصنف بريد بعينه، يمكنك ضبط الخاصية <code dir="ltr">$theme</code> في صنف البريد على اسم المظهر الذي ينبغي استخدامه عند إرسال ذلك الصنف.</p>
+
+<h2 id="sending-mail">إرسال البريد<a class="anchor" href="#sending-mail" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لإرسال رسالة، استخدم التابع <code dir="ltr">to</code> على <a href="/php-docs-ar/docs/facades/">الواجهة الساكنة (facade)</a> المسماة <code dir="ltr">Mail</code>. يقبل التابع <code dir="ltr">to</code> عنوان بريد إلكتروني، أو نسخة مستخدم، أو مجموعة (collection) من المستخدمين. وإذا مرّرت كائنًا أو مجموعة كائنات، فسيستخدم مرسِل البريد تلقائيًا الخاصيتين <code dir="ltr">email</code> و<code dir="ltr">name</code> فيها لتحديد مستلمي الرسالة، لذلك تأكد من وجود هاتين الخاصيتين في كائناتك. وبعد تحديد المستلمين، يمكنك تمرير نسخة من صنف البريد إلى التابع <code dir="ltr">send</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Mail\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\RedirectResponse</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Mail</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> OrderShipmentController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Ship the given order.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> store</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request)</span><span class="k0">:</span><span class="k1"> RedirectResponse</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $order </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">findOrFail</span><span class="k2">($request</span><span class="k0">-></span><span class="k2">order_id);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Ship the order...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">to</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">())</span><span class="k0">-></span><span class="k3">send</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> OrderShipped</span><span class="k2">($order));</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/orders'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ولست مقيّدًا بتحديد مستلمي «to» فقط عند إرسال رسالة. فيمكنك تحديد مستلمي «to» و«cc» و«bcc» بإلحاق استدعاءات التوابع الخاصة بها بعضها ببعض:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">to</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">())</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cc</span><span class="k2">($moreUsers)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">bcc</span><span class="k2">($evenMoreUsers)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">send</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> OrderShipped</span><span class="k2">($order));</span></span></code></pre></div>
+
+<h4 id="looping-over-recipients">التكرار على المستلمين<a class="anchor" href="#looping-over-recipients" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد تحتاج أحيانًا إلى إرسال صنف بريد إلى قائمة مستلمين بالمرور على مصفوفة من المستلمين / عناوين البريد. لكن بما أن التابع <code dir="ltr">to</code> يُلحق عناوين البريد بقائمة مستلمي صنف البريد، فإن كل دورة في الحلقة ستُرسل رسالة أخرى إلى كل المستلمين السابقين. لذلك ينبغي دائمًا إعادة إنشاء نسخة صنف البريد لكل مستلم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">foreach</span><span class="k2"> ([</span><span class="k4">'taylor@example.com'</span><span class="k2">, </span><span class="k4">'dries@example.com'</span><span class="k2">] </span><span class="k0">as</span><span class="k2"> $recipient) {</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">to</span><span class="k2">($recipient)</span><span class="k0">-></span><span class="k3">send</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> OrderShipped</span><span class="k2">($order));</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="sending-mail-via-a-specific-mailer">إرسال البريد عبر مرسِل بريد محدد<a class="anchor" href="#sending-mail-via-a-specific-mailer" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يرسل Laravel البريد افتراضيًا باستخدام مرسِل البريد المضبوط على أنه المرسِل <code dir="ltr">default</code> في ملف إعدادات <code dir="ltr">mail</code> لتطبيقك. ومع ذلك، يمكنك استخدام التابع <code dir="ltr">mailer</code> لإرسال رسالة باستخدام إعدادات مرسِل بريد محدد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">mailer</span><span class="k2">(</span><span class="k4">'postmark'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">to</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">())</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">send</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> OrderShipped</span><span class="k2">($order));</span></span></code></pre></div>
+
+<h3 id="queueing-mail">وضع البريد في قائمة الانتظار<a class="anchor" href="#queueing-mail" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="queueing-a-mail-message">وضع رسالة بريد في قائمة الانتظار<a class="anchor" href="#queueing-a-mail-message" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لأن إرسال رسائل البريد قد يؤثر سلبًا في زمن استجابة تطبيقك، يختار كثير من المطورين وضع الرسائل في قائمة الانتظار (queue) لإرسالها في الخلفية. ويسهّل Laravel ذلك عبر <a href="/php-docs-ar/docs/queues/">واجهة قوائم الانتظار الموحّدة</a> المضمَّنة فيه. ولوضع رسالة بريد في قائمة الانتظار، استخدم التابع <code dir="ltr">queue</code> على الواجهة الساكنة <code dir="ltr">Mail</code> بعد تحديد مستلمي الرسالة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">to</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">())</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cc</span><span class="k2">($moreUsers)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">bcc</span><span class="k2">($evenMoreUsers)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">queue</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> OrderShipped</span><span class="k2">($order));</span></span></code></pre></div>
+<p>يتولى هذا التابع تلقائيًا دفع مهمة (job) إلى قائمة الانتظار بحيث تُرسل الرسالة في الخلفية. وستحتاج إلى <a href="/php-docs-ar/docs/queues/">إعداد قوائم الانتظار</a> قبل استخدام هذه الميزة.</p>
+
+<h4 id="delayed-message-queueing">تأخير وضع الرسالة في قائمة الانتظار<a class="anchor" href="#delayed-message-queueing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تأخير توصيل رسالة موضوعة في قائمة الانتظار، فيمكنك استخدام التابع <code dir="ltr">later</code>. يقبل التابع <code dir="ltr">later</code> وسيطًا أول هو نسخة من <code dir="ltr">DateTime</code> تحدد موعد إرسال الرسالة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">to</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">())</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cc</span><span class="k2">($moreUsers)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">bcc</span><span class="k2">($evenMoreUsers)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">later</span><span class="k2">(</span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">minutes</span><span class="k2">: </span><span class="k1">10</span><span class="k2">), </span><span class="k0">new</span><span class="k1"> OrderShipped</span><span class="k2">($order));</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>الحد الأقصى لمدة التأخير في خدمة قوائم الانتظار Amazon SQS هو 15 دقيقة.</p>
+</div>
+
+<h4 id="pushing-to-specific-queues">الدفع إلى قوائم انتظار محددة<a class="anchor" href="#pushing-to-specific-queues" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بما أن جميع أصناف البريد المنشأة بالأمر <code dir="ltr">make:mail</code> تستخدم السمة (trait) <code dir="ltr">Illuminate\Bus\Queueable</code>، يمكنك استدعاء التابعين <code dir="ltr">onQueue</code> و<code dir="ltr">onConnection</code> على أي نسخة من أصناف البريد، مما يتيح لك تحديد الاتصال واسم قائمة الانتظار للرسالة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$message </span><span class="k0">=</span><span class="k2"> (</span><span class="k0">new</span><span class="k1"> OrderShipped</span><span class="k2">($order))</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onConnection</span><span class="k2">(</span><span class="k4">'sqs'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">onQueue</span><span class="k2">(</span><span class="k4">'emails'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">to</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">())</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cc</span><span class="k2">($moreUsers)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">bcc</span><span class="k2">($evenMoreUsers)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">queue</span><span class="k2">($message);</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكنك تحديد الاتصال وقائمة الانتظار باستخدام سمتَي PHP (attributes) <code dir="ltr">Connection</code> و<code dir="ltr">Queue</code> على صنف البريد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\Connection</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\Queue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Connection</span><span class="k2">(</span><span class="k4">'sqs'</span><span class="k2">)]</span></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Queue</span><span class="k2">(</span><span class="k4">'emails'</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> OrderShipped</span><span class="k0"> extends</span><span class="k3"> Mailable</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="queueing-by-default">وضع البريد في قائمة الانتظار افتراضيًا<a class="anchor" href="#queueing-by-default" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كانت لديك أصناف بريد تريد أن توضع دائمًا في قائمة الانتظار، فيمكنك تنفيذ العقد (contract) <code dir="ltr">ShouldQueue</code> في الصنف. وعندها، حتى لو استدعيت التابع <code dir="ltr">send</code> عند إرسال البريد، فسيظل صنف البريد يوضع في قائمة الانتظار لأنه ينفّذ العقد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> OrderShipped</span><span class="k0"> extends</span><span class="k3"> Mailable</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="queued-mailables-and-database-transactions">أصناف البريد الموضوعة في قائمة الانتظار ومعاملات قاعدة البيانات<a class="anchor" href="#queued-mailables-and-database-transactions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عندما تُرسَل أصناف بريد موضوعة في قائمة الانتظار داخل معاملات (transactions) قاعدة البيانات، فقد تعالجها قائمة الانتظار قبل اعتماد المعاملة (commit). وعندما يحدث ذلك، قد لا تنعكس بعد في قاعدة البيانات أي تحديثات أجريتها على النماذج أو سجلات قاعدة البيانات أثناء المعاملة. كما أن أي نماذج أو سجلات أُنشئت داخل المعاملة قد لا تكون موجودة في قاعدة البيانات. وإذا كان صنف البريد يعتمد على هذه النماذج، فقد تحدث أخطاء غير متوقعة عند معالجة المهمة التي ترسل صنف البريد الموضوع في قائمة الانتظار.</p>
+<p>وإذا كان خيار الإعدادات <code dir="ltr">after_commit</code> في اتصال قائمة الانتظار لديك مضبوطًا على <code dir="ltr">false</code>، فيمكنك مع ذلك الإشارة إلى أن صنف بريد معينًا موضوعًا في قائمة الانتظار ينبغي إرساله بعد اعتماد جميع معاملات قاعدة البيانات المفتوحة، وذلك باستدعاء التابع <code dir="ltr">afterCommit</code> عند إرسال الرسالة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">to</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">())</span><span class="k0">-></span><span class="k3">send</span><span class="k2">(</span></span>
+<span class="line"><span class="k2">    (</span><span class="k0">new</span><span class="k1"> OrderShipped</span><span class="k2">($order))</span><span class="k0">-></span><span class="k3">afterCommit</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكنك استدعاء التابع <code dir="ltr">afterCommit</code> من الدالة البانية لصنف البريد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Mail</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Bus\Queueable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> OrderShipped</span><span class="k0"> extends</span><span class="k3"> Mailable</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> Queueable</span><span class="k2">, </span><span class="k1">SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a new message instance.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        $this</span><span class="k0">-></span><span class="k3">afterCommit</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>لمعرفة المزيد عن كيفية معالجة هذه المشكلات، راجع التوثيق المتعلق بـ<a href="/php-docs-ar/docs/queues/#jobs-and-database-transactions">المهام في قائمة الانتظار ومعاملات قاعدة البيانات</a>.</p>
+</div>
+
+<h4 id="queued-email-failures">فشل البريد الموضوع في قائمة الانتظار<a class="anchor" href="#queued-email-failures" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عندما تفشل رسالة بريد موضوعة في قائمة الانتظار، سيُستدعى التابع <code dir="ltr">failed</code> في صنف البريد إذا كان معرَّفًا. وتُمرَّر إلى التابع <code dir="ltr">failed</code> نسخة <code dir="ltr">Throwable</code> التي تسببت في الفشل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Mail</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\SerializesModels</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Throwable</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> OrderDelayed</span><span class="k0"> extends</span><span class="k3"> Mailable</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle a queued email's failure.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> failed</span><span class="k2">(</span><span class="k1">Throwable</span><span class="k2"> $exception)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="rendering-mailables">تصيير أصناف البريد<a class="anchor" href="#rendering-mailables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد ترغب أحيانًا في الحصول على محتوى HTML لصنف بريد دون إرساله. ولتحقيق ذلك، يمكنك استدعاء التابع <code dir="ltr">render</code> في صنف البريد. يُرجع هذا التابع محتوى HTML الناتج من صنف البريد على هيئة سلسلة نصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Mail\InvoicePaid</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Invoice</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$invoice </span><span class="k0">=</span><span class="k1"> Invoice</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k2"> (</span><span class="k0">new</span><span class="k1"> InvoicePaid</span><span class="k2">($invoice))</span><span class="k0">-></span><span class="k3">render</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="previewing-mailables-in-the-browser">معاينة أصناف البريد في المتصفح<a class="anchor" href="#previewing-mailables-in-the-browser" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند تصميم قالب صنف بريد، من المريح معاينته سريعًا في المتصفح كما تعاين أي قالب Blade عادي. ولهذا السبب يتيح لك Laravel إرجاع أي صنف بريد مباشرةً من دالة مغلقة في مسار (route) أو من متحكّم (controller). وعند إرجاع صنف بريد، يُصيَّر ويُعرض في المتصفح، مما يتيح لك معاينة تصميمه بسرعة دون الحاجة إلى إرساله إلى عنوان بريد حقيقي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/mailable'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">    $invoice </span><span class="k0">=</span><span class="k1"> App\Models\Invoice</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> App\Mail\InvoicePaid</span><span class="k2">($invoice);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h2 id="localizing-mailables">ترجمة أصناف البريد<a class="anchor" href="#localizing-mailables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتيح لك Laravel إرسال أصناف البريد بلغة محلية (locale) غير اللغة المحلية الحالية للطلب، بل ويتذكر هذه اللغة حتى لو وُضع البريد في قائمة الانتظار.</p>
+<p>ولتحقيق ذلك، توفّر الواجهة الساكنة <code dir="ltr">Mail</code> التابع <code dir="ltr">locale</code> لضبط اللغة المطلوبة. سيتحول التطبيق إلى هذه اللغة المحلية عند معالجة قالب صنف البريد، ثم يعود إلى اللغة السابقة عند اكتمال المعالجة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">to</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">())</span><span class="k0">-></span><span class="k3">locale</span><span class="k2">(</span><span class="k4">'es'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">send</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">    new</span><span class="k1"> OrderShipped</span><span class="k2">($order)</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="user-preferred-locales">اللغات المحلية المفضلة للمستخدمين<a class="anchor" href="#user-preferred-locales" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تخزّن بعض التطبيقات اللغة المحلية المفضلة لكل مستخدم. وبتنفيذ العقد <code dir="ltr">HasLocalePreference</code> في نموذج واحد أو أكثر من نماذجك، يمكنك توجيه Laravel إلى استخدام هذه اللغة المخزّنة عند إرسال البريد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Translation\HasLocalePreference</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> User</span><span class="k0"> extends</span><span class="k3"> Model</span><span class="k0"> implements</span><span class="k3"> HasLocalePreference</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the user's preferred locale.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> preferredLocale</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">locale;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبعد تنفيذ الواجهة، سيستخدم Laravel اللغة المفضلة تلقائيًا عند إرسال أصناف البريد والإشعارات إلى النموذج. لذلك لا حاجة إلى استدعاء التابع <code dir="ltr">locale</code> عند استخدام هذه الواجهة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">to</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">())</span><span class="k0">-></span><span class="k3">send</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> OrderShipped</span><span class="k2">($order));</span></span></code></pre></div>
+
+<h2 id="testing-mailables">الاختبار<a class="anchor" href="#testing-mailables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="testing-mailable-content">اختبار محتوى أصناف البريد<a class="anchor" href="#testing-mailable-content" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يوفّر Laravel عددًا من التوابع لفحص بنية صنف البريد. كما يوفّر عدة توابع مريحة لاختبار أن صنف البريد يحتوي على المحتوى الذي تتوقعه:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c38t0" aria-controls="c38p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c38t1" aria-controls="c38p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c38p0" aria-labelledby="c38t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Mail\InvoicePaid</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'mailable content'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">    $user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $mailable </span><span class="k0">=</span><span class="k0"> new</span><span class="k1"> InvoicePaid</span><span class="k2">($user);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertFrom</span><span class="k2">(</span><span class="k4">'jeffrey@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertTo</span><span class="k2">(</span><span class="k4">'taylor@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasCc</span><span class="k2">(</span><span class="k4">'abigail@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasBcc</span><span class="k2">(</span><span class="k4">'victoria@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasReplyTo</span><span class="k2">(</span><span class="k4">'tyler@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasSubject</span><span class="k2">(</span><span class="k4">'Invoice Paid'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasTag</span><span class="k2">(</span><span class="k4">'example-tag'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasMetadata</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertSeeInHtml</span><span class="k2">($user</span><span class="k0">-></span><span class="k2">email);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertDontSeeInHtml</span><span class="k2">(</span><span class="k4">'Invoice Not Paid'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertSeeInOrderInHtml</span><span class="k2">([</span><span class="k4">'Invoice Paid'</span><span class="k2">, </span><span class="k4">'Thanks'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertSeeInText</span><span class="k2">($user</span><span class="k0">-></span><span class="k2">email);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertDontSeeInText</span><span class="k2">(</span><span class="k4">'Invoice Not Paid'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertSeeInOrderInText</span><span class="k2">([</span><span class="k4">'Invoice Paid'</span><span class="k2">, </span><span class="k4">'Thanks'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasAttachment</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasAttachment</span><span class="k2">(</span><span class="k1">Attachment</span><span class="k0">::</span><span class="k3">fromPath</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasAttachedData</span><span class="k2">($pdfData, </span><span class="k4">'name.pdf'</span><span class="k2">, [</span><span class="k4">'mime'</span><span class="k0"> =></span><span class="k4"> 'application/pdf'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasAttachmentFromStorage</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">, </span><span class="k4">'name.pdf'</span><span class="k2">, [</span><span class="k4">'mime'</span><span class="k0"> =></span><span class="k4"> 'application/pdf'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasAttachmentFromStorageDisk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">, </span><span class="k4">'/path/to/file'</span><span class="k2">, </span><span class="k4">'name.pdf'</span><span class="k2">, [</span><span class="k4">'mime'</span><span class="k0"> =></span><span class="k4"> 'application/pdf'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c38p1" aria-labelledby="c38t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Mail\InvoicePaid</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> test_mailable_content</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k2">    $user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $mailable </span><span class="k0">=</span><span class="k0"> new</span><span class="k1"> InvoicePaid</span><span class="k2">($user);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertFrom</span><span class="k2">(</span><span class="k4">'jeffrey@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertTo</span><span class="k2">(</span><span class="k4">'taylor@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasCc</span><span class="k2">(</span><span class="k4">'abigail@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasBcc</span><span class="k2">(</span><span class="k4">'victoria@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasReplyTo</span><span class="k2">(</span><span class="k4">'tyler@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasSubject</span><span class="k2">(</span><span class="k4">'Invoice Paid'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasTag</span><span class="k2">(</span><span class="k4">'example-tag'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasMetadata</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertSeeInHtml</span><span class="k2">($user</span><span class="k0">-></span><span class="k2">email);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertDontSeeInHtml</span><span class="k2">(</span><span class="k4">'Invoice Not Paid'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertSeeInOrderInHtml</span><span class="k2">([</span><span class="k4">'Invoice Paid'</span><span class="k2">, </span><span class="k4">'Thanks'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertSeeInText</span><span class="k2">($user</span><span class="k0">-></span><span class="k2">email);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertDontSeeInText</span><span class="k2">(</span><span class="k4">'Invoice Not Paid'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertSeeInOrderInText</span><span class="k2">([</span><span class="k4">'Invoice Paid'</span><span class="k2">, </span><span class="k4">'Thanks'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasAttachment</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasAttachment</span><span class="k2">(</span><span class="k1">Attachment</span><span class="k0">::</span><span class="k3">fromPath</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasAttachedData</span><span class="k2">($pdfData, </span><span class="k4">'name.pdf'</span><span class="k2">, [</span><span class="k4">'mime'</span><span class="k0"> =></span><span class="k4"> 'application/pdf'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasAttachmentFromStorage</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">, </span><span class="k4">'name.pdf'</span><span class="k2">, [</span><span class="k4">'mime'</span><span class="k0"> =></span><span class="k4"> 'application/pdf'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">    $mailable</span><span class="k0">-></span><span class="k3">assertHasAttachmentFromStorageDisk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">, </span><span class="k4">'/path/to/file'</span><span class="k2">, </span><span class="k4">'name.pdf'</span><span class="k2">, [</span><span class="k4">'mime'</span><span class="k0"> =></span><span class="k4"> 'application/pdf'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+<p>وكما تتوقع، تتأكد تأكيدات «HTML» من أن نسخة HTML من صنف البريد تحتوي على سلسلة نصية معينة، بينما تتأكد تأكيدات «النص» من أن النسخة النصية العادية تحتوي عليها.</p>
+
+<h3 id="testing-mailable-sending">اختبار إرسال أصناف البريد<a class="anchor" href="#testing-mailable-sending" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>نقترح أن تختبر محتوى أصناف البريد بمعزل عن اختباراتك التي تتأكد من أن صنف بريد معينًا «أُرسل» إلى مستخدم محدد. فعادةً لا يتعلق محتوى أصناف البريد بالشيفرة التي تختبرها، ويكفي أن تتأكد من أنه طُلب من Laravel إرسال صنف البريد المعني.</p>
+<p>يمكنك استخدام التابع <code dir="ltr">fake</code> في الواجهة الساكنة <code dir="ltr">Mail</code> لمنع إرسال البريد. وبعد استدعاء <code dir="ltr">fake</code>، يمكنك التأكد من أنه طُلب إرسال أصناف البريد إلى المستخدمين، بل وفحص البيانات التي تلقّتها هذه الأصناف:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c39t0" aria-controls="c39p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c39t1" aria-controls="c39p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c39p0" aria-labelledby="c39t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Mail\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Mail</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'orders can be shipped'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Perform order shipping...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert that no mailables were sent...</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">assertNothingSent</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert that a mailable was sent...</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert a mailable was sent twice...</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">2</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert a mailable was sent to an email address...</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k4">'example@laravel.com'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert a mailable was sent to multiple email addresses...</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, [</span><span class="k4">'example@laravel.com'</span><span class="k2">, </span><span class="k4">'...'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert a mailable was not sent...</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">assertNotSent</span><span class="k2">(</span><span class="k1">AnotherMailable</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert a mailable was sent twice...</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">assertSentTimes</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">2</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert that a mailable was sent exactly once...</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">assertSentOnce</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert 3 total mailables were sent...</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">assertSentCount</span><span class="k2">(</span><span class="k1">3</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c39p1" aria-labelledby="c39t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> Tests\Feature</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Mail\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Mail</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Tests\TestCase</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> ExampleTest</span><span class="k0"> extends</span><span class="k3"> TestCase</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> test_orders_can_be_shipped</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Perform order shipping...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert that no mailables were sent...</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">assertNothingSent</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert that a mailable was sent...</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert a mailable was sent twice...</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">2</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert a mailable was sent to an email address...</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k4">'example@laravel.com'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert a mailable was sent to multiple email addresses...</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, [</span><span class="k4">'example@laravel.com'</span><span class="k2">, </span><span class="k4">'...'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert a mailable was not sent...</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">assertNotSent</span><span class="k2">(</span><span class="k1">AnotherMailable</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert a mailable was sent twice...</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">assertSentTimes</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">2</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert that a mailable was sent exactly once...</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">assertSentOnce</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert 3 total mailables were sent...</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">assertSentCount</span><span class="k2">(</span><span class="k1">3</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+<p>وإذا كنت تضع أصناف البريد في قائمة الانتظار لتوصيلها في الخلفية، فينبغي أن تستخدم التابع <code dir="ltr">assertQueued</code> بدلًا من <code dir="ltr">assertSent</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertQueued</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertQueuedOnce</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertNotQueued</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertNothingQueued</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertQueuedCount</span><span class="k2">(</span><span class="k1">3</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا التأكد من العدد الإجمالي لأصناف البريد التي أُرسلت أو وُضعت في قائمة الانتظار باستخدام التابع <code dir="ltr">assertOutgoingCount</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertOutgoingCount</span><span class="k2">(</span><span class="k1">3</span><span class="k2">);</span></span></code></pre></div>
+<p>يمكنك تمرير دالة مغلقة إلى التابع <code dir="ltr">assertSent</code> أو <code dir="ltr">assertNotSent</code> أو <code dir="ltr">assertQueued</code> أو <code dir="ltr">assertNotQueued</code> للتأكد من إرسال صنف بريد يجتاز «اختبار صحة» (truth test) معينًا. وإذا أُرسل صنف بريد واحد على الأقل يجتاز اختبار الصحة المعطى، فسينجح التأكيد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">OrderShipped</span><span class="k2"> $mail) </span><span class="k0">use</span><span class="k2"> ($order) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $mail</span><span class="k0">-></span><span class="k2">order</span><span class="k0">-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $order</span><span class="k0">-></span><span class="k2">id;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وعند استدعاء توابع التأكيد في الواجهة الساكنة <code dir="ltr">Mail</code>، تتيح نسخة صنف البريد التي تقبلها الدالة المغلقة المعطاة توابع مفيدة لفحص الصنف:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">OrderShipped</span><span class="k2"> $mail) </span><span class="k0">use</span><span class="k2"> ($user) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $mail</span><span class="k0">-></span><span class="k3">hasTo</span><span class="k2">($user</span><span class="k0">-></span><span class="k2">email) </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $mail</span><span class="k0">-></span><span class="k3">hasCc</span><span class="k2">(</span><span class="k4">'...'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $mail</span><span class="k0">-></span><span class="k3">hasBcc</span><span class="k2">(</span><span class="k4">'...'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $mail</span><span class="k0">-></span><span class="k3">hasReplyTo</span><span class="k2">(</span><span class="k4">'...'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $mail</span><span class="k0">-></span><span class="k3">hasFrom</span><span class="k2">(</span><span class="k4">'...'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $mail</span><span class="k0">-></span><span class="k3">hasSubject</span><span class="k2">(</span><span class="k4">'...'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $mail</span><span class="k0">-></span><span class="k3">hasMetadata</span><span class="k2">(</span><span class="k4">'order_id'</span><span class="k2">, $mail</span><span class="k0">-></span><span class="k2">order</span><span class="k0">-></span><span class="k2">id) </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $mail</span><span class="k0">-></span><span class="k3">usesMailer</span><span class="k2">(</span><span class="k4">'ses'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وتتضمن نسخة صنف البريد أيضًا عدة توابع مفيدة لفحص مرفقاته:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Mailables\Attachment</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">OrderShipped</span><span class="k2"> $mail) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $mail</span><span class="k0">-></span><span class="k3">hasAttachment</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">        Attachment</span><span class="k0">::</span><span class="k3">fromPath</span><span class="k2">(</span><span class="k4">'/path/to/file'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'name.pdf'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">withMime</span><span class="k2">(</span><span class="k4">'application/pdf'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">OrderShipped</span><span class="k2"> $mail) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $mail</span><span class="k0">-></span><span class="k3">hasAttachment</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">        Attachment</span><span class="k0">::</span><span class="k3">fromStorageDisk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">, </span><span class="k4">'/path/to/file'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">OrderShipped</span><span class="k2"> $mail) </span><span class="k0">use</span><span class="k2"> ($pdfData) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $mail</span><span class="k0">-></span><span class="k3">hasAttachment</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">        Attachment</span><span class="k0">::</span><span class="k3">fromData</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> () => $pdfData, </span><span class="k4">'name.pdf'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ربما لاحظت وجود تابعين للتأكد من عدم إرسال البريد، هما <code dir="ltr">assertNotSent</code> و<code dir="ltr">assertNotQueued</code>. وقد ترغب أحيانًا في التأكد من عدم إرسال أي بريد <strong>أو</strong> وضعه في قائمة الانتظار. ولتحقيق ذلك، يمكنك استخدام التابعين <code dir="ltr">assertNothingOutgoing</code> و<code dir="ltr">assertNotOutgoing</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertNothingOutgoing</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Mail</span><span class="k0">::</span><span class="k3">assertNotOutgoing</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">OrderShipped</span><span class="k2"> $mail) </span><span class="k0">use</span><span class="k2"> ($order) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $mail</span><span class="k0">-></span><span class="k2">order</span><span class="k0">-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $order</span><span class="k0">-></span><span class="k2">id;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h2 id="mail-and-local-development">البريد والتطوير المحلي<a class="anchor" href="#mail-and-local-development" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند تطوير تطبيق يرسل بريدًا إلكترونيًا، فمن المرجح أنك لا تريد إرسال رسائل فعلية إلى عناوين بريد حقيقية. ويوفّر Laravel عدة طرق «لتعطيل» الإرسال الفعلي للبريد أثناء التطوير المحلي.</p>
+
+<h4 id="log-driver">مشغّل السجل (Log)<a class="anchor" href="#log-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بدلًا من إرسال رسائلك، سيكتب مشغّل البريد <code dir="ltr">log</code> جميع الرسائل في ملفات السجل لديك لتفحصها. وعادةً لا يُستخدم هذا المشغّل إلا أثناء التطوير المحلي. ولمزيد من المعلومات عن إعداد تطبيقك لكل بيئة، راجع <a href="/php-docs-ar/docs/configuration/#environment-configuration">توثيق الإعدادات</a>.</p>
+
+<h4 id="mailtrap"><bdi dir="ltr">HELO / Mailtrap Email Sandbox / Mailpit</bdi><a class="anchor" href="#mailtrap" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وبدلًا من ذلك، يمكنك استخدام خدمة مثل <a href="https://usehelo.com" dir="ltr">HELO</a> أو <a href="https://mailtrap.io/email-sandbox/" dir="ltr">Mailtrap Email Sandbox</a> مع المشغّل <code dir="ltr">smtp</code> لإرسال رسائلك إلى صندوق بريد «وهمي» تعرضها فيه عبر عميل بريد حقيقي. وميزة هذا الأسلوب أنه يتيح لك فحص الرسائل النهائية فعليًا في عارض الرسائل الخاص بـMailtrap Email Sandbox.</p>
+<p>وإذا كنت تستخدم <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a>، فيمكنك معاينة رسائلك باستخدام <a href="https://github.com/axllent/mailpit" dir="ltr">Mailpit</a>. وعندما يكون Sail قيد التشغيل، يمكنك الوصول إلى واجهة Mailpit على العنوان: <code dir="ltr">http://localhost:8025</code>.</p>
+
+<h4 id="using-a-global-to-address">استخدام عنوان <code dir="ltr">to</code> عام<a class="anchor" href="#using-a-global-to-address" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وأخيرًا، يمكنك تحديد عنوان «to» عام باستدعاء التابع <code dir="ltr">alwaysTo</code> الذي توفره الواجهة الساكنة <code dir="ltr">Mail</code>. وعادةً ينبغي استدعاء هذا التابع من التابع <code dir="ltr">boot</code> في أحد مزوّدي الخدمات (service providers) في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Mail</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> (</span><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">environment</span><span class="k2">(</span><span class="k4">'local'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k1">        Mail</span><span class="k0">::</span><span class="k3">alwaysTo</span><span class="k2">(</span><span class="k4">'taylor@example.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وعند استخدام التابع <code dir="ltr">alwaysTo</code>، تُحذف أي عناوين «cc» أو «bcc» إضافية في رسائل البريد.</p>
+
+<h2 id="events">الأحداث<a class="anchor" href="#events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يطلق Laravel حدثين أثناء إرسال رسائل البريد. يُطلق الحدث <code dir="ltr">MessageSending</code> قبل إرسال الرسالة، بينما يُطلق الحدث <code dir="ltr">MessageSent</code> بعد إرسالها. تذكّر أن هذين الحدثين يُطلقان عند <em>إرسال</em> البريد، لا عند وضعه في قائمة الانتظار. ويمكنك إنشاء <a href="/php-docs-ar/docs/events/">مستمعين للأحداث</a> لهذين الحدثين داخل تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Mail\Events\MessageSending</span><span class="k2">;</span></span>
+<span class="line"><span class="k5">// use Illuminate\Mail\Events\MessageSent;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> LogMessage</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">MessageSending</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="custom-transports">وسائل النقل المخصصة<a class="anchor" href="#custom-transports" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتضمن Laravel مجموعة متنوعة من وسائل نقل البريد؛ لكنك قد ترغب في كتابة وسائل نقل خاصة بك لتوصيل البريد عبر خدمات أخرى لا يدعمها Laravel مباشرةً. للبدء، عرّف صنفًا يوسّع الصنف <code dir="ltr">Symfony\Component\Mailer\Transport\AbstractTransport</code>. ثم نفّذ التابعين <code dir="ltr">doSend</code> و<code dir="ltr">__toString</code> في وسيلة النقل لديك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Mail</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> MailchimpTransactional\ApiClient</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Mailer\SentMessage</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Mailer\Transport\AbstractTransport</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Mime\Address</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Mime\MessageConverter</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> MailchimpTransport</span><span class="k0"> extends</span><span class="k3"> AbstractTransport</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a new Mailchimp transport instance.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">        protected</span><span class="k1"> ApiClient</span><span class="k2"> $client,</span></span>
+<span class="line"><span class="k2">    ) {</span></span>
+<span class="line"><span class="k0">        parent::</span><span class="k3">__construct</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * {</span><span class="k0">@inheritDoc</span><span class="k5">}</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    protected</span><span class="k0"> function</span><span class="k3"> doSend</span><span class="k2">(</span><span class="k1">SentMessage</span><span class="k2"> $message)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $email </span><span class="k0">=</span><span class="k1"> MessageConverter</span><span class="k0">::</span><span class="k3">toEmail</span><span class="k2">($message</span><span class="k0">-></span><span class="k3">getOriginalMessage</span><span class="k2">());</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">        $this</span><span class="k0">-></span><span class="k2">client</span><span class="k0">-></span><span class="k2">messages</span><span class="k0">-></span><span class="k3">send</span><span class="k2">([</span><span class="k4">'message'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">            'from_email'</span><span class="k0"> =></span><span class="k2"> $email</span><span class="k0">-></span><span class="k3">getFrom</span><span class="k2">(),</span></span>
+<span class="line"><span class="k4">            'to'</span><span class="k0"> =></span><span class="k3"> collect</span><span class="k2">($email</span><span class="k0">-></span><span class="k3">getTo</span><span class="k2">())</span><span class="k0">-></span><span class="k3">map</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Address</span><span class="k2"> $email) {</span></span>
+<span class="line"><span class="k0">                return</span><span class="k2"> [</span><span class="k4">'email'</span><span class="k0"> =></span><span class="k2"> $email</span><span class="k0">-></span><span class="k3">getAddress</span><span class="k2">(), </span><span class="k4">'type'</span><span class="k0"> =></span><span class="k4"> 'to'</span><span class="k2">];</span></span>
+<span class="line"><span class="k2">            })</span><span class="k0">-></span><span class="k3">all</span><span class="k2">(),</span></span>
+<span class="line"><span class="k4">            'subject'</span><span class="k0"> =></span><span class="k2"> $email</span><span class="k0">-></span><span class="k3">getSubject</span><span class="k2">(),</span></span>
+<span class="line"><span class="k4">            'text'</span><span class="k0"> =></span><span class="k2"> $email</span><span class="k0">-></span><span class="k3">getTextBody</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">        ]]);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the string representation of the transport.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __toString</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k4"> 'mailchimp'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبعد تعريف وسيلة النقل المخصصة، يمكنك تسجيلها عبر التابع <code dir="ltr">extend</code> الذي توفره الواجهة الساكنة <code dir="ltr">Mail</code>. وعادةً ينبغي فعل ذلك داخل التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> لتطبيقك. سيُمرَّر الوسيط <code dir="ltr">$config</code> إلى الدالة المغلقة المعطاة للتابع <code dir="ltr">extend</code>، وسيحتوي على مصفوفة الإعدادات المعرَّفة لمرسِل البريد في ملف الإعدادات <code dir="ltr">config/mail.php</code> لتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Mail\MailchimpTransport</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Mail</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> MailchimpTransactional\ApiClient</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">extend</span><span class="k2">(</span><span class="k4">'mailchimp'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">array</span><span class="k2"> $config </span><span class="k0">=</span><span class="k2"> []) {</span></span>
+<span class="line"><span class="k2">        $client </span><span class="k0">=</span><span class="k0"> new</span><span class="k1"> ApiClient</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        $client</span><span class="k0">-></span><span class="k3">setApiKey</span><span class="k2">($config[</span><span class="k4">'key'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k0"> new</span><span class="k1"> MailchimpTransport</span><span class="k2">($client);</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبعد تعريف وسيلة النقل المخصصة وتسجيلها، يمكنك إنشاء تعريف مرسِل بريد في ملف الإعدادات <code dir="ltr">config/mail.php</code> لتطبيقك يستخدم وسيلة النقل الجديدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mailchimp'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'transport'</span><span class="k0"> =></span><span class="k4"> 'mailchimp'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'key'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'MAILCHIMP_API_KEY'</span><span class="k2">),</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h3 id="additional-symfony-transports">وسائل نقل Symfony الإضافية<a class="anchor" href="#additional-symfony-transports" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يدعم Laravel بعض وسائل نقل البريد التي تصونها Symfony، مثل Mailgun وPostmark. ومع ذلك، قد ترغب في توسيع Laravel بدعم وسائل نقل أخرى تصونها Symfony. ويمكنك فعل ذلك بطلب حزمة Symfony mailer اللازمة عبر Composer، وتسجيل وسيلة النقل في Laravel. فمثلًا، يمكنك تثبيت Symfony mailer الخاص بـ«Brevo» (المعروفة سابقًا باسم «Sendinblue») وتسجيله:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> symfony/brevo-mailer</span><span class="k4"> symfony/http-client</span></span></code></pre></div>
+<p>وبعد تثبيت حزمة Brevo mailer، يمكنك إضافة مدخل لبيانات اعتماد Brevo API إلى ملف إعدادات <code dir="ltr">services</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'brevo'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'key'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'BREVO_API_KEY'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>بعد ذلك، يمكنك استخدام التابع <code dir="ltr">extend</code> في الواجهة الساكنة <code dir="ltr">Mail</code> لتسجيل وسيلة النقل في Laravel. وعادةً ينبغي فعل ذلك داخل التابع <code dir="ltr">boot</code> في أحد مزوّدي الخدمات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Mail</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoTransportFactory</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Mailer\Transport\Dsn</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Mail</span><span class="k0">::</span><span class="k3">extend</span><span class="k2">(</span><span class="k4">'brevo'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> (</span><span class="k0">new</span><span class="k1"> BrevoTransportFactory</span><span class="k2">)</span><span class="k0">-></span><span class="k3">create</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">            new</span><span class="k1"> Dsn</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">                'brevo+api'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">                'default'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">                config</span><span class="k2">(</span><span class="k4">'services.brevo.key'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">            )</span></span>
+<span class="line"><span class="k2">        );</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبعد تسجيل وسيلة النقل، يمكنك إنشاء تعريف مرسِل بريد في ملف الإعدادات <code dir="ltr">config/mail.php</code> لتطبيقك يستخدم وسيلة النقل الجديدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'brevo'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'transport'</span><span class="k0"> =></span><span class="k4"> 'brevo'</span><span class="k2">,</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/localization/"><small>السابق</small>التعريب والترجمة (Localization)</a><a class="next" href="/php-docs-ar/docs/notifications/"><small>التالي</small>الإشعارات</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><a href="#configuration">الإعدادات</a></li>
+<li><a href="#driver-prerequisites">المتطلبات المسبقة للمشغّل / وسيلة النقل</a></li>
+<li><a href="#failover-configuration">إعدادات التبديل عند الفشل (Failover)</a></li>
+<li><a href="#round-robin-configuration">إعدادات التوزيع الدوري (Round Robin)</a></li>
+</ul>
+</li>
+<li><a href="#generating-mailables">إنشاء أصناف البريد (Mailables)</a></li>
+<li><a href="#writing-mailables">كتابة أصناف البريد</a>
+<ul>
+<li><a href="#configuring-the-sender">تحديد المرسِل</a></li>
+<li><a href="#configuring-the-view">تحديد العرض (View)</a></li>
+<li><a href="#view-data">بيانات العرض</a></li>
+<li><a href="#attachments">المرفقات</a></li>
+<li><a href="#inline-attachments">المرفقات المضمَّنة</a></li>
+<li><a href="#attachable-objects">الكائنات القابلة للإرفاق</a></li>
+<li><a href="#headers">الترويسات</a></li>
+<li><a href="#tags-and-metadata">الوسوم والبيانات الوصفية</a></li>
+<li><a href="#customizing-the-symfony-message">تخصيص رسالة Symfony</a></li>
+</ul>
+</li>
+<li><a href="#markdown-mailables">أصناف البريد بصيغة Markdown</a>
+<ul>
+<li><a href="#generating-markdown-mailables">إنشاء أصناف بريد بصيغة Markdown</a></li>
+<li><a href="#writing-markdown-messages">كتابة رسائل Markdown</a></li>
+<li><a href="#customizing-the-components">تخصيص المكوّنات</a></li>
+</ul>
+</li>
+<li><a href="#sending-mail">إرسال البريد</a>
+<ul>
+<li><a href="#queueing-mail">وضع البريد في قائمة الانتظار</a></li>
+</ul>
+</li>
+<li><a href="#rendering-mailables">تصيير أصناف البريد</a>
+<ul>
+<li><a href="#previewing-mailables-in-the-browser">معاينة أصناف البريد في المتصفح</a></li>
+</ul>
+</li>
+<li><a href="#localizing-mailables">ترجمة أصناف البريد</a></li>
+<li><a href="#testing-mailables">الاختبار</a>
+<ul>
+<li><a href="#testing-mailable-content">اختبار محتوى أصناف البريد</a></li>
+<li><a href="#testing-mailable-sending">اختبار إرسال أصناف البريد</a></li>
+</ul>
+</li>
+<li><a href="#mail-and-local-development">البريد والتطوير المحلي</a></li>
+<li><a href="#events">الأحداث</a></li>
+<li><a href="#custom-transports">وسائل النقل المخصصة</a>
+<ul>
+<li><a href="#additional-symfony-transports">وسائل نقل Symfony الإضافية</a></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

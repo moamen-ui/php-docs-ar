@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سطر أوامر Artisan | توثيق Laravel بالعربية</title>
+<meta name="description" content="Artisan هي واجهة سطر الأوامر المضمّنة مع Laravel. توجد Artisan في جذر تطبيقك على شكل السكربت artisan، وتوفّر عددًا من الأوامر المفيدة التي يمكنك استخدامها أثناء بناء…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/artisan/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/artisan/">
+<meta property="og:title" content="سطر أوامر Artisan | توثيق Laravel بالعربية">
+<meta property="og:description" content="Artisan هي واجهة سطر الأوامر المضمّنة مع Laravel. توجد Artisan في جذر تطبيقك على شكل السكربت artisan، وتوفّر عددًا من الأوامر المفيدة التي يمكنك استخدامها أثناء بناء…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/artisan" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/" aria-current="page">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>التعمّق</p>
+<article data-pagefind-body data-pagefind-meta="section:التعمّق">
+<h1>سطر أوامر Artisan</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><bdi dir="ltr"><a href="#tinker" dir="ltr">Tinker (REPL)</a></bdi></li>
+</ul>
+</li>
+<li><a href="#writing-commands">كتابة الأوامر</a>
+<ul>
+<li><a href="#generating-commands">توليد الأوامر</a></li>
+<li><a href="#command-structure">بنية الأمر</a></li>
+<li><a href="#closure-commands">أوامر الدوال المغلقة</a></li>
+<li><a href="#isolatable-commands">الأوامر القابلة للعزل</a></li>
+</ul>
+</li>
+<li><a href="#defining-input-expectations">تعريف المدخلات المتوقعة</a>
+<ul>
+<li><a href="#arguments">الوسائط</a></li>
+<li><a href="#options">الخيارات</a></li>
+<li><a href="#input-arrays">مصفوفات المدخلات</a></li>
+<li><a href="#input-descriptions">أوصاف المدخلات</a></li>
+<li><a href="#prompting-for-missing-input">طلب المدخلات المفقودة</a></li>
+</ul>
+</li>
+<li><a href="#command-io">الإدخال والإخراج في الأوامر</a>
+<ul>
+<li><a href="#retrieving-input">استرجاع المدخلات</a></li>
+<li><a href="#prompting-for-input">طلب المدخلات من المستخدم</a></li>
+<li><a href="#writing-output">كتابة المخرجات</a></li>
+</ul>
+</li>
+<li><a href="#registering-commands">تسجيل الأوامر</a></li>
+<li><a href="#programmatically-executing-commands">تنفيذ الأوامر برمجيًا</a>
+<ul>
+<li><a href="#calling-commands-from-other-commands">استدعاء الأوامر من أوامر أخرى</a></li>
+</ul>
+</li>
+<li><a href="#signal-handling">معالجة الإشارات</a></li>
+<li><a href="#the-dev-command">الأمر Dev</a>
+<ul>
+<li><a href="#customizing-dev-processes">تخصيص عمليات Dev</a></li>
+<li><a href="#filtering-dev-processes">تصفية عمليات Dev</a></li>
+</ul>
+</li>
+<li><a href="#stub-customization">تخصيص الملفات النموذجية</a></li>
+<li><a href="#events">الأحداث</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>Artisan هي واجهة سطر الأوامر المضمّنة مع Laravel. توجد Artisan في جذر تطبيقك على شكل السكربت <code dir="ltr">artisan</code>، وتوفّر عددًا من الأوامر المفيدة التي يمكنك استخدامها أثناء بناء تطبيقك. لعرض قائمة بجميع أوامر Artisan المتاحة، يمكنك استخدام الأمر <code dir="ltr">list</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> list</span></span></code></pre></div>
+<p>يتضمن كل أمر أيضًا شاشة «مساعدة» (help) تعرض الوسائط والخيارات المتاحة للأمر وتصفها. لعرض شاشة المساعدة، اكتب <code dir="ltr">help</code> قبل اسم الأمر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> help</span><span class="k4"> migrate</span></span></code></pre></div>
+
+<h4 id="laravel-sail"><bdi dir="ltr">Laravel Sail</bdi><a class="anchor" href="#laravel-sail" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تستخدم <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a> بيئةَ تطوير محلية، فتذكّر أن تستخدم الأمر <code dir="ltr">sail</code> لاستدعاء أوامر Artisan. سينفّذ Sail أوامر Artisan داخل حاويات Docker الخاصة بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">./vendor/bin/sail</span><span class="k4"> artisan</span><span class="k4"> list</span></span></code></pre></div>
+
+<h3 id="tinker"><bdi dir="ltr">Tinker (REPL)</bdi><a class="anchor" href="#tinker" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p><a href="https://github.com/laravel/tinker" dir="ltr">Laravel Tinker</a> بيئة REPL قوية لإطار عمل Laravel، تعتمد على حزمة <a href="https://github.com/bobthecow/psysh" dir="ltr">PsySH</a>.</p>
+
+<h4 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تتضمن جميع تطبيقات Laravel الأداة Tinker افتراضيًا. لكن يمكنك تثبيت Tinker باستخدام Composer إذا كنت قد أزلتها من تطبيقك سابقًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/tinker</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>هل تبحث عن التحديث الفوري وتحرير الشيفرة متعددة الأسطر والإكمال التلقائي عند التفاعل مع تطبيق Laravel؟ جرّب <a href="https://tinkerwell.app" dir="ltr">Tinkerwell</a>!</p>
+</div>
+
+<h4 id="usage">الاستخدام<a class="anchor" href="#usage" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتيح لك Tinker التفاعل مع تطبيق Laravel كاملًا من سطر الأوامر، بما في ذلك نماذج Eloquent والمهام (jobs) والأحداث وغيرها. للدخول إلى بيئة Tinker، شغّل الأمر <code dir="ltr">tinker</code> في Artisan:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> tinker</span></span></code></pre></div>
+<p>يمكنك نشر ملف إعدادات Tinker باستخدام الأمر <code dir="ltr">vendor:publish</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --provider=</span><span class="k4">"Laravel\Tinker\TinkerServiceProvider"</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>تعتمد الدالة المساعدة <code dir="ltr">dispatch</code> والتابع <code dir="ltr">dispatch</code> في الصنف <code dir="ltr">Dispatchable</code> على جمع المهملات (garbage collection) لوضع المهمة في قائمة الانتظار (queue). لذلك، عند استخدام Tinker، ينبغي أن تستخدم <code dir="ltr">Bus::dispatch</code> أو <code dir="ltr">Queue::push</code> لإرسال المهام.</p>
+</div>
+
+<h4 id="command-allow-list">قائمة الأوامر المسموح بها<a class="anchor" href="#command-allow-list" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يستخدم Tinker قائمة «سماح» (allow list) لتحديد أوامر Artisan المسموح بتشغيلها داخل صدفته (shell). افتراضيًا، يمكنك تشغيل الأوامر <code dir="ltr">clear-compiled</code> و<code dir="ltr">down</code> و<code dir="ltr">env</code> و<code dir="ltr">inspire</code> و<code dir="ltr">migrate</code> و<code dir="ltr">migrate:install</code> و<code dir="ltr">up</code> و<code dir="ltr">optimize</code>. إذا أردت السماح بمزيد من الأوامر، فيمكنك إضافتها إلى المصفوفة <code dir="ltr">commands</code> في ملف الإعدادات <code dir="ltr">tinker.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'commands'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // App\Console\Commands\ExampleCommand::class,</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h4 id="classes-that-should-not-be-aliased">الأصناف التي لا ينبغي إنشاء اسم مستعار لها<a class="anchor" href="#classes-that-should-not-be-aliased" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يُنشئ Tinker عادةً أسماء مستعارة (aliases) للأصناف تلقائيًا أثناء تفاعلك معها فيه. لكن قد ترغب في ألا يُنشأ اسم مستعار لبعض الأصناف أبدًا. يمكنك تحقيق ذلك بسرد هذه الأصناف في المصفوفة <code dir="ltr">dont_alias</code> في ملف الإعدادات <code dir="ltr">tinker.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'dont_alias'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">    App\Models\User</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h2 id="writing-commands">كتابة الأوامر<a class="anchor" href="#writing-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إلى جانب الأوامر التي توفّرها Artisan، يمكنك بناء أوامرك المخصصة. تُخزَّن الأوامر عادةً في المجلد <code dir="ltr">app/Console/Commands</code>؛ لكن يمكنك اختيار مكان التخزين الذي تريده، ما دمت تطلب من Laravel <a href="#registering-commands">فحص مجلدات أخرى بحثًا عن أوامر Artisan</a>.</p>
+
+<h3 id="generating-commands">توليد الأوامر<a class="anchor" href="#generating-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإنشاء أمر جديد، يمكنك استخدام الأمر <code dir="ltr">make:command</code> في Artisan. سينشئ هذا الأمر صنف أمر جديدًا في المجلد <code dir="ltr">app/Console/Commands</code>. لا تقلق إذا لم يكن هذا المجلد موجودًا في تطبيقك، فسيُنشأ عند أول تشغيل للأمر <code dir="ltr">make:command</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:command</span><span class="k4"> SendEmails</span></span></code></pre></div>
+
+<h3 id="command-structure">بنية الأمر<a class="anchor" href="#command-structure" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد توليد الأمر، ينبغي أن تعرّف توقيع الأمر ووصفه باستخدام السمتين (attributes) <code dir="ltr">Signature</code> و<code dir="ltr">Description</code>. تتيح لك السمة <code dir="ltr">Signature</code> أيضًا تعريف <a href="#defining-input-expectations">المدخلات المتوقعة لأمرك</a>. سيُستدعى التابع <code dir="ltr">handle</code> عند تنفيذ الأمر، ويمكنك وضع منطق الأمر في هذا التابع.</p>
+<p>لنلقِ نظرة على مثال لأمر. لاحظ أنه يمكننا طلب أي تبعيات نحتاج إليها عبر التابع <code dir="ltr">handle</code> في الأمر. ستحقن <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a> (service container) في Laravel تلقائيًا جميع التبعيات المحدَّدة الأنواع (type-hinted) في توقيع هذا التابع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Console\Commands</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Support\DripEmailer</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Console\Attributes\Description</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Console\Attributes\Signature</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Console\Command</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Signature</span><span class="k2">(</span><span class="k4">'mail:send {user}'</span><span class="k2">)]</span></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Description</span><span class="k2">(</span><span class="k4">'Send a marketing email to a user'</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendEmails</span><span class="k0"> extends</span><span class="k3"> Command</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Execute the console command.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">DripEmailer</span><span class="k2"> $drip)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $drip</span><span class="k0">-></span><span class="k3">send</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">$this</span><span class="k0">-></span><span class="k3">argument</span><span class="k2">(</span><span class="k4">'user'</span><span class="k2">)));</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>لزيادة إعادة استخدام الشيفرة، من الممارسات الجيدة إبقاء أوامر Artisan خفيفة وترك إنجاز مهامها لخدمات التطبيق. في المثال أعلاه، لاحظ أننا نحقن صنف خدمة ليقوم بـ«العمل الشاق» المتمثل في إرسال رسائل البريد الإلكتروني.</p>
+</div>
+
+<h4 id="exit-codes">رموز الخروج<a class="anchor" href="#exit-codes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا لم يُرجع التابع <code dir="ltr">handle</code> شيئًا ونُفِّذ الأمر بنجاح، فسينتهي الأمر برمز الخروج <code dir="ltr">0</code> الدال على النجاح. لكن يمكن للتابع <code dir="ltr">handle</code> اختياريًا أن يُرجع عددًا صحيحًا لتحديد رمز خروج الأمر يدويًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">error</span><span class="k2">(</span><span class="k4">'Something went wrong.'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k1"> 1</span><span class="k2">;</span></span></code></pre></div>
+<p>إذا أردت «إفشال» الأمر من أي تابع داخله، فيمكنك استخدام التابع <code dir="ltr">fail</code>. سينهي التابع <code dir="ltr">fail</code> تنفيذ الأمر فورًا ويُرجع رمز الخروج <code dir="ltr">1</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">fail</span><span class="k2">(</span><span class="k4">'Something went wrong.'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="closure-commands">أوامر الدوال المغلقة<a class="anchor" href="#closure-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>توفّر الأوامر المبنية على الدوال المغلقة (closures) بديلًا عن تعريف أوامر Artisan على شكل أصناف. وكما أن دوال المسارات المغلقة بديل عن المتحكّمات (controllers)، فكّر في دوال الأوامر المغلقة على أنها بديل عن أصناف الأوامر.</p>
+<p>مع أن الملف <code dir="ltr">routes/console.php</code> لا يعرّف مسارات HTTP، فإنه يعرّف نقاط دخول (مسارات) إلى تطبيقك من سطر الأوامر. يمكنك في هذا الملف تعريف جميع أوامر Artisan المبنية على الدوال المغلقة باستخدام التابع <code dir="ltr">Artisan::command</code>. يقبل التابع <code dir="ltr">command</code> وسيطين: <a href="#defining-input-expectations">توقيع الأمر</a> ودالة مغلقة تتلقى وسائط الأمر وخياراته:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Artisan</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'mail:send {user}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">info</span><span class="k2">(</span><span class="k4">"Sending email to: {</span><span class="k2">$user</span><span class="k4">}!"</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>تُربط الدالة المغلقة بنسخة الأمر التي تقوم عليها، لذا تتاح لك جميع التوابع المساعدة التي تستطيع عادةً الوصول إليها في صنف أمر كامل.</p>
+
+<h4 id="type-hinting-dependencies">تحديد أنواع التبعيات<a class="anchor" href="#type-hinting-dependencies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إلى جانب تلقّي وسائط الأمر وخياراته، يمكن للدوال المغلقة الخاصة بالأوامر أيضًا أن تحدّد أنواع (type-hint) تبعيات إضافية تريد استخراجها (resolve) من <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Support\DripEmailer</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Artisan</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Artisan</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'mail:send {user}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">DripEmailer</span><span class="k2"> $drip, </span><span class="k0">string</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k2">    $drip</span><span class="k0">-></span><span class="k3">send</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">($user));</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="closure-command-descriptions">أوصاف أوامر الدوال المغلقة<a class="anchor" href="#closure-command-descriptions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند تعريف أمر مبني على دالة مغلقة، يمكنك استخدام التابع <code dir="ltr">purpose</code> لإضافة وصف للأمر. سيُعرض هذا الوصف عند تشغيل الأمر <code dir="ltr">php artisan list</code> أو الأمر <code dir="ltr">php artisan help</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Artisan</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'mail:send {user}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">purpose</span><span class="k2">(</span><span class="k4">'Send a marketing email to a user'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="isolatable-commands">الأوامر القابلة للعزل<a class="anchor" href="#isolatable-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لاستخدام هذه الميزة، يجب أن يستخدم تطبيقك أحد مشغّلات (drivers) التخزين المؤقت <code dir="ltr">memcached</code> أو <code dir="ltr">redis</code> أو <code dir="ltr">dynamodb</code> أو <code dir="ltr">database</code> أو <code dir="ltr">file</code> أو <code dir="ltr">array</code> مشغّلًا افتراضيًا للتخزين المؤقت. بالإضافة إلى ذلك، يجب أن تتصل جميع الخوادم بخادم التخزين المؤقت المركزي نفسه.</p>
+</div>
+<p>قد ترغب أحيانًا في ضمان ألا تعمل أكثر من نسخة واحدة من أمر ما في الوقت نفسه. لتحقيق ذلك، يمكنك تنفيذ (implement) الواجهة <code dir="ltr">Illuminate\Contracts\Console\Isolatable</code> في صنف الأمر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Console\Commands</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Console\Command</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Console\Isolatable</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendEmails</span><span class="k0"> extends</span><span class="k3"> Command</span><span class="k0"> implements</span><span class="k3"> Isolatable</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>عندما تحدّد أمرًا على أنه <code dir="ltr">Isolatable</code>، يتيح Laravel تلقائيًا الخيار <code dir="ltr">--isolated</code> لهذا الأمر دون الحاجة إلى تعريفه صراحةً ضمن خيارات الأمر. وعند استدعاء الأمر بهذا الخيار، يتأكد Laravel من عدم وجود نسخ أخرى من الأمر قيد التشغيل. ويحقق ذلك بمحاولة الحصول على قفل ذرّي (atomic lock) باستخدام مشغّل التخزين المؤقت الافتراضي في تطبيقك. فإذا كانت هناك نسخ أخرى من الأمر تعمل، فلن يُنفَّذ الأمر؛ لكنه سينتهي مع ذلك برمز خروج يدل على النجاح:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> mail:send</span><span class="k1"> 1</span><span class="k1"> --isolated</span></span></code></pre></div>
+<p>إذا أردت تحديد رمز الخروج الذي يجب أن يُرجعه الأمر عندما لا يستطيع التنفيذ، فيمكنك تمرير رمز الحالة المطلوب عبر الخيار <code dir="ltr">isolated</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> mail:send</span><span class="k1"> 1</span><span class="k1"> --isolated=12</span></span></code></pre></div>
+
+<h4 id="lock-id">معرّف القفل<a class="anchor" href="#lock-id" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، يستخدم Laravel اسم الأمر لتوليد المفتاح النصي المستخدم للحصول على القفل الذرّي في ذاكرة التخزين المؤقت لتطبيقك. لكن يمكنك تخصيص هذا المفتاح بتعريف التابع <code dir="ltr">isolatableId</code> في صنف أمر Artisan، مما يتيح لك دمج وسائط الأمر أو خياراته في المفتاح:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the isolatable ID for the command.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> isolatableId</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">argument</span><span class="k2">(</span><span class="k4">'user'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="lock-expiration-time">مدة صلاحية القفل<a class="anchor" href="#lock-expiration-time" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، تنتهي صلاحية أقفال العزل بعد انتهاء الأمر. أما إذا قُطع الأمر ولم يتمكن من الانتهاء، فستنتهي صلاحية القفل بعد ساعة واحدة. لكن يمكنك ضبط مدة صلاحية القفل بتعريف التابع <code dir="ltr">isolationLockExpiresAt</code> في أمرك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> DateTimeInterface</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> DateInterval</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Determine when an isolation lock expires for the command.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> isolationLockExpiresAt</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> DateTimeInterface</span><span class="k2">|</span><span class="k1">DateInterval</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">minutes</span><span class="k2">: </span><span class="k1">5</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="defining-input-expectations">تعريف المدخلات المتوقعة<a class="anchor" href="#defining-input-expectations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند كتابة أوامر Artisan، من الشائع جمع المدخلات من المستخدم عبر الوسائط أو الخيارات. يسهّل Laravel كثيرًا تعريف المدخلات التي تتوقعها من المستخدم باستخدام الخاصية <code dir="ltr">signature</code> في أوامرك. تتيح لك الخاصية <code dir="ltr">signature</code> تعريف اسم الأمر ووسائطه وخياراته في صياغة واحدة معبّرة تشبه صياغة المسارات.</p>
+
+<h3 id="arguments">الوسائط<a class="anchor" href="#arguments" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تُحاط جميع الوسائط والخيارات التي يوفّرها المستخدم بأقواس معقوفة. في المثال التالي، يعرّف الأمر وسيطًا واحدًا مطلوبًا هو <code dir="ltr">user</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * The name and signature of the console command.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@var</span><span class="k0"> string</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">protected</span><span class="k2"> $signature </span><span class="k0">=</span><span class="k4"> 'mail:send {user}'</span><span class="k2">;</span></span></code></pre></div>
+<p>يمكنك أيضًا جعل الوسائط اختيارية أو تعريف قيم افتراضية لها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Optional argument...</span></span>
+<span class="line"><span class="k4">'mail:send {user?}'</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Optional argument with default value...</span></span>
+<span class="line"><span class="k4">'mail:send {user=foo}'</span></span></code></pre></div>
+
+<h3 id="options">الخيارات<a class="anchor" href="#options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>الخيارات، مثل الوسائط، شكل آخر من مدخلات المستخدم. تُسبق الخيارات بشرطتين (<code dir="ltr">--</code>) عند تمريرها عبر سطر الأوامر. هناك نوعان من الخيارات: ما يستقبل قيمة وما لا يستقبلها. تعمل الخيارات التي لا تستقبل قيمة كـ«مفتاح تبديل» منطقي (boolean). لنلقِ نظرة على مثال لهذا النوع من الخيارات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * The name and signature of the console command.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@var</span><span class="k0"> string</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">protected</span><span class="k2"> $signature </span><span class="k0">=</span><span class="k4"> 'mail:send {user} {--queue}'</span><span class="k2">;</span></span></code></pre></div>
+<p>في هذا المثال، يمكن تحديد مفتاح التبديل <code dir="ltr">--queue</code> عند استدعاء أمر Artisan. إذا مُرِّر المفتاح <code dir="ltr">--queue</code>، فستكون قيمة الخيار <code dir="ltr">true</code>. وإلا فستكون القيمة <code dir="ltr">false</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> mail:send</span><span class="k1"> 1</span><span class="k1"> --queue</span></span></code></pre></div>
+
+<h4 id="options-with-values">الخيارات ذات القيم<a class="anchor" href="#options-with-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لنلقِ نظرة الآن على خيار يتوقع قيمة. إذا كان على المستخدم تحديد قيمة للخيار، فألحق العلامة <code dir="ltr">=</code> باسم الخيار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * The name and signature of the console command.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@var</span><span class="k0"> string</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">protected</span><span class="k2"> $signature </span><span class="k0">=</span><span class="k4"> 'mail:send {user} {--queue=}'</span><span class="k2">;</span></span></code></pre></div>
+<p>في هذا المثال، يمكن للمستخدم تمرير قيمة للخيار على النحو التالي. وإذا لم يُحدَّد الخيار عند استدعاء الأمر، فستكون قيمته <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> mail:send</span><span class="k1"> 1</span><span class="k1"> --queue=default</span></span></code></pre></div>
+<p>يمكنك تعيين قيم افتراضية للخيارات بتحديد القيمة الافتراضية بعد اسم الخيار. وإذا لم يمرّر المستخدم قيمة للخيار، فستُستخدم القيمة الافتراضية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mail:send {user} {--queue=default}'</span></span></code></pre></div>
+
+<h4 id="option-shortcuts">اختصارات الخيارات<a class="anchor" href="#option-shortcuts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لتعيين اختصار عند تعريف خيار، يمكنك تحديده قبل اسم الخيار واستخدام المحرف <code dir="ltr">|</code> فاصلًا بين الاختصار واسم الخيار الكامل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mail:send {user} {--Q|queue=}'</span></span></code></pre></div>
+<p>عند استدعاء الأمر في الطرفية، ينبغي أن تُسبق اختصارات الخيارات بشرطة واحدة، ويجب ألا تُضاف العلامة <code dir="ltr">=</code> عند تحديد قيمة للخيار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> mail:send</span><span class="k1"> 1</span><span class="k1"> -Qdefault</span></span></code></pre></div>
+
+<h3 id="input-arrays">مصفوفات المدخلات<a class="anchor" href="#input-arrays" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت تعريف وسائط أو خيارات تتوقع قيم إدخال متعددة، فيمكنك استخدام المحرف <code dir="ltr">*</code>. لنلقِ نظرة أولًا على مثال يحدّد وسيطًا كهذا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mail:send {user*}'</span></span></code></pre></div>
+<p>عند تشغيل هذا الأمر، يمكن تمرير الوسائط <code dir="ltr">user</code> بالترتيب في سطر الأوامر. فمثلًا، سيضبط الأمر التالي قيمة <code dir="ltr">user</code> على مصفوفة قيمها <code dir="ltr">1</code> و<code dir="ltr">2</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> mail:send</span><span class="k1"> 1</span><span class="k1"> 2</span></span></code></pre></div>
+<p>يمكن دمج المحرف <code dir="ltr">*</code> مع تعريف وسيط اختياري للسماح بعدم تمرير الوسيط أو بتمريره مرة أو أكثر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mail:send {user?*}'</span></span></code></pre></div>
+
+<h4 id="option-arrays">مصفوفات الخيارات<a class="anchor" href="#option-arrays" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند تعريف خيار يتوقع قيم إدخال متعددة، ينبغي أن تُسبق كل قيمة خيار تُمرَّر إلى الأمر باسم الخيار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'mail:send {--id=*}'</span></span></code></pre></div>
+<p>يمكن استدعاء أمر كهذا بتمرير عدة وسائط <code dir="ltr">--id</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> mail:send</span><span class="k1"> --id=1</span><span class="k1"> --id=2</span></span></code></pre></div>
+
+<h3 id="input-descriptions">أوصاف المدخلات<a class="anchor" href="#input-descriptions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تعيين أوصاف لوسائط الإدخال وخياراته بفصل اسم الوسيط عن الوصف بنقطتين رأسيتين. وإذا احتجت إلى مساحة إضافية لتعريف أمرك، فلا بأس بتوزيع التعريف على عدة أسطر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * The name and signature of the console command.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@var</span><span class="k0"> string</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">protected</span><span class="k2"> $signature </span><span class="k0">=</span><span class="k4"> 'mail:send</span></span>
+<span class="line"><span class="k4">                        {user : The ID of the user}</span></span>
+<span class="line"><span class="k4">                        {--queue : Whether the job should be queued}'</span><span class="k2">;</span></span></code></pre></div>
+
+<h3 id="prompting-for-missing-input">طلب المدخلات المفقودة<a class="anchor" href="#prompting-for-missing-input" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان أمرك يتضمن وسائط مطلوبة، فسيتلقى المستخدم رسالة خطأ عند عدم تمريرها. وبدلًا من ذلك، يمكنك ضبط أمرك ليسأل المستخدم تلقائيًا عند غياب الوسائط المطلوبة، بتنفيذ الواجهة <code dir="ltr">PromptsForMissingInput</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Console\Commands</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Console\Command</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Console\PromptsForMissingInput</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendEmails</span><span class="k0"> extends</span><span class="k3"> Command</span><span class="k0"> implements</span><span class="k3"> PromptsForMissingInput</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * The name and signature of the console command.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@var</span><span class="k0"> string</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    protected</span><span class="k2"> $signature </span><span class="k0">=</span><span class="k4"> 'mail:send {user}'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>إذا احتاج Laravel إلى جمع وسيط مطلوب من المستخدم، فسيسأله عنه تلقائيًا بصياغة ذكية للسؤال تعتمد على اسم الوسيط أو وصفه. وإذا أردت تخصيص السؤال المستخدم لجمع الوسيط المطلوب، فيمكنك تنفيذ التابع <code dir="ltr">promptForMissingArgumentsUsing</code> وإرجاع مصفوفة أسئلة مفهرسة بأسماء الوسائط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Prompt for missing input arguments using the returned questions.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">string</span><span class="k5">, string></span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">protected</span><span class="k0"> function</span><span class="k3"> promptForMissingArgumentsUsing</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        'user'</span><span class="k0"> =></span><span class="k4"> 'Which user ID should receive the mail?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ];</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>يمكنك أيضًا توفير نص توضيحي (placeholder) باستخدام صف (tuple) يحتوي على السؤال والنص التوضيحي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'user'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'Which user ID should receive the mail?'</span><span class="k2">, </span><span class="k4">'E.g. 123'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">];</span></span></code></pre></div>
+<p>وإذا أردت تحكمًا كاملًا في السؤال التفاعلي، فيمكنك توفير دالة مغلقة تسأل المستخدم وتُرجع إجابته:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\search</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'user'</span><span class="k0"> =></span><span class="k0"> fn</span><span class="k2"> () => </span><span class="k3">search</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        label</span><span class="k2">: </span><span class="k4">'Search for a user:'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        placeholder</span><span class="k2">: </span><span class="k4">'E.g. Taylor Otwell'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> ($value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">            ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">            :</span><span class="k2"> []</span></span>
+<span class="line"><span class="k2">    ),</span></span>
+<span class="line"><span class="k2">];</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>توثيق <a href="/php-docs-ar/docs/prompts/" dir="ltr">Laravel Prompts</a> الشامل يتضمن مزيدًا من المعلومات عن الأسئلة التفاعلية المتاحة وطريقة استخدامها.</p>
+</div>
+<p>إذا أردت أن تطلب من المستخدم اختيار <a href="#options">خيارات</a> أو إدخالها، فيمكنك تضمين أسئلة تفاعلية في التابع <code dir="ltr">handle</code> في أمرك. لكن إذا أردت سؤال المستخدم فقط عندما يُسأل أيضًا تلقائيًا عن الوسائط المفقودة، فيمكنك تنفيذ التابع <code dir="ltr">afterPromptingForMissingArguments</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Console\Input\InputInterface</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Console\Output\OutputInterface</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\confirm</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Perform actions after the user was prompted for missing arguments.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">protected</span><span class="k0"> function</span><span class="k3"> afterPromptingForMissingArguments</span><span class="k2">(</span><span class="k1">InputInterface</span><span class="k2"> $input, </span><span class="k1">OutputInterface</span><span class="k2"> $output)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k2">    $input</span><span class="k0">-></span><span class="k3">setOption</span><span class="k2">(</span><span class="k4">'queue'</span><span class="k2">, </span><span class="k3">confirm</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        label</span><span class="k2">: </span><span class="k4">'Would you like to queue the mail?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        default</span><span class="k2">: </span><span class="k1">$this</span><span class="k0">-></span><span class="k3">option</span><span class="k2">(</span><span class="k4">'queue'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    ));</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="command-io">الإدخال والإخراج في الأوامر<a class="anchor" href="#command-io" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="retrieving-input">استرجاع المدخلات<a class="anchor" href="#retrieving-input" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>أثناء تنفيذ أمرك، ستحتاج غالبًا إلى الوصول إلى قيم الوسائط والخيارات التي يقبلها الأمر. للقيام بذلك، يمكنك استخدام التابعين <code dir="ltr">argument</code> و<code dir="ltr">option</code>. وإذا لم يكن الوسيط أو الخيار موجودًا، فستُرجَع القيمة <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Execute the console command.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k2">    $userId </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">argument</span><span class="k2">(</span><span class="k4">'user'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>إذا أردت استرجاع جميع الوسائط على شكل مصفوفة (<code dir="ltr">array</code>)، فاستدعِ التابع <code dir="ltr">arguments</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$arguments </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">arguments</span><span class="k2">();</span></span></code></pre></div>
+<p>يمكن استرجاع الخيارات بالسهولة نفسها التي تُسترجع بها الوسائط باستخدام التابع <code dir="ltr">option</code>. ولاسترجاع جميع الخيارات في مصفوفة، استدعِ التابع <code dir="ltr">options</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Retrieve a specific option...</span></span>
+<span class="line"><span class="k2">$queueName </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">option</span><span class="k2">(</span><span class="k4">'queue'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Retrieve all options as an array...</span></span>
+<span class="line"><span class="k2">$options </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">options</span><span class="k2">();</span></span></code></pre></div>
+<p>يمكنك استخدام التابع <code dir="ltr">input</code> لاسترجاع وسائط الأمر وخياراته على شكل نسخة من <code dir="ltr">Illuminate\Console\CommandInput</code>، التي توفّر توابع الوصول المحدَّدة النوع (typed accessors) نفسها المتاحة في طلبات HTTP وحاويات البيانات الأخرى:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Enums\ReportType</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Execute the console command.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k2">    $input </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">input</span><span class="k2">()</span><span class="k0">-></span><span class="k3">date</span><span class="k2">(</span><span class="k4">'from'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ويمكن استخدام التابع <code dir="ltr">input</code> أيضًا لاسترجاع قيمة إدخال واحدة من الوسائط أو الخيارات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$queue </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">input</span><span class="k2">(</span><span class="k4">'queue'</span><span class="k2">, </span><span class="k4">'default'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="prompting-for-input">طلب المدخلات من المستخدم<a class="anchor" href="#prompting-for-input" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p><a href="/php-docs-ar/docs/prompts/" dir="ltr">Laravel Prompts</a> حزمة PHP لإضافة نماذج إدخال (forms) جميلة وسهلة الاستخدام إلى تطبيقات سطر الأوامر، بميزات تشبه ميزات المتصفح مثل النص التوضيحي (placeholder) والتحقق من الصحة.</p>
+</div>
+<p>إلى جانب عرض المخرجات، يمكنك أيضًا أن تطلب من المستخدم تقديم مدخلات أثناء تنفيذ أمرك. يعرض التابع <code dir="ltr">ask</code> السؤال المعطى على المستخدم، ويقبل إجابته، ثم يُرجعها إلى أمرك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Execute the console command.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k2">    $name </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">ask</span><span class="k2">(</span><span class="k4">'What is your name?'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>يقبل التابع <code dir="ltr">ask</code> أيضًا وسيطًا ثانيًا اختياريًا يحدّد القيمة الافتراضية التي تُرجَع إذا لم يقدّم المستخدم أي إدخال:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">ask</span><span class="k2">(</span><span class="k4">'What is your name?'</span><span class="k2">, </span><span class="k4">'Taylor'</span><span class="k2">);</span></span></code></pre></div>
+<p>يشبه التابع <code dir="ltr">secret</code> التابع <code dir="ltr">ask</code>، لكن إدخال المستخدم لا يكون مرئيًا له أثناء كتابته في سطر الأوامر. هذا التابع مفيد عند طلب معلومات حساسة مثل كلمات المرور:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$password </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">secret</span><span class="k2">(</span><span class="k4">'What is the password?'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="asking-for-confirmation">طلب التأكيد<a class="anchor" href="#asking-for-confirmation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا احتجت إلى طلب تأكيد بسيط من المستخدم بـ«نعم أو لا»، فيمكنك استخدام التابع <code dir="ltr">confirm</code>. افتراضيًا، يُرجع هذا التابع <code dir="ltr">false</code>. لكن إذا أدخل المستخدم <code dir="ltr">y</code> أو <code dir="ltr">yes</code> ردًا على السؤال، فسيُرجع التابع <code dir="ltr">true</code>.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">$this</span><span class="k0">-></span><span class="k3">confirm</span><span class="k2">(</span><span class="k4">'Do you wish to continue?'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>عند الحاجة، يمكنك جعل سؤال التأكيد يُرجع <code dir="ltr">true</code> افتراضيًا بتمرير <code dir="ltr">true</code> وسيطًا ثانيًا إلى التابع <code dir="ltr">confirm</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">$this</span><span class="k0">-></span><span class="k3">confirm</span><span class="k2">(</span><span class="k4">'Do you wish to continue?'</span><span class="k2">, </span><span class="k1">true</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="auto-completion">الإكمال التلقائي<a class="anchor" href="#auto-completion" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابع <code dir="ltr">anticipate</code> لتوفير إكمال تلقائي للخيارات الممكنة. ويظل بإمكان المستخدم تقديم أي إجابة، بصرف النظر عن تلميحات الإكمال التلقائي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">anticipate</span><span class="k2">(</span><span class="k4">'What is your name?'</span><span class="k2">, [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">]);</span></span></code></pre></div>
+<p>بدلًا من ذلك، يمكنك تمرير دالة مغلقة وسيطًا ثانيًا إلى التابع <code dir="ltr">anticipate</code>. ستُستدعى الدالة المغلقة في كل مرة يكتب فيها المستخدم محرفًا. ينبغي أن تقبل الدالة معاملًا نصيًا يحتوي على ما أدخله المستخدم حتى الآن، وأن تُرجع مصفوفة بخيارات الإكمال التلقائي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Address</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">anticipate</span><span class="k2">(</span><span class="k4">'What is your address?'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $input) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> Address</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"{</span><span class="k2">$input</span><span class="k4">}%"</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">limit</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">all</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="multiple-choice-questions">أسئلة الاختيار من متعدد<a class="anchor" href="#multiple-choice-questions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا احتجت إلى منح المستخدم مجموعة محدّدة سلفًا من الخيارات عند طرح سؤال، فيمكنك استخدام التابع <code dir="ltr">choice</code>. ويمكنك تحديد فهرس القيمة الافتراضية في المصفوفة، التي تُرجَع إذا لم يُختر أي خيار، بتمرير الفهرس وسيطًا ثالثًا إلى التابع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">choice</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">    $defaultIndex</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>بالإضافة إلى ذلك، يقبل التابع <code dir="ltr">choice</code> وسيطين اختياريين رابعًا وخامسًا لتحديد الحد الأقصى لعدد المحاولات لاختيار إجابة صالحة، ولتحديد ما إذا كان الاختيار المتعدد مسموحًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">choice</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">    $defaultIndex,</span></span>
+<span class="line"><span class="k2">    $maxAttempts </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    $allowMultipleSelections </span><span class="k0">=</span><span class="k1"> false</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="writing-output">كتابة المخرجات<a class="anchor" href="#writing-output" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإرسال مخرجات إلى سطر الأوامر، يمكنك استخدام التوابع <code dir="ltr">line</code> و<code dir="ltr">newLine</code> و<code dir="ltr">info</code> و<code dir="ltr">comment</code> و<code dir="ltr">question</code> و<code dir="ltr">warn</code> و<code dir="ltr">alert</code> و<code dir="ltr">error</code>. يستخدم كل من هذه التوابع ألوان ANSI المناسبة لغرضه. فمثلًا، لنعرض بعض المعلومات العامة للمستخدم. عادةً يظهر التابع <code dir="ltr">info</code> في سطر الأوامر نصًا أخضر اللون:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Execute the console command.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">info</span><span class="k2">(</span><span class="k4">'The command was successful!'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>لعرض رسالة خطأ، استخدم التابع <code dir="ltr">error</code>. يظهر نص رسالة الخطأ عادةً باللون الأحمر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">error</span><span class="k2">(</span><span class="k4">'Something went wrong!'</span><span class="k2">);</span></span></code></pre></div>
+<p>يمكنك استخدام التابع <code dir="ltr">line</code> لعرض نص عادي بلا ألوان:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">line</span><span class="k2">(</span><span class="k4">'Display this on the screen'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك استخدام التابع <code dir="ltr">newLine</code> لعرض سطر فارغ:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Write a single blank line...</span></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">newLine</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Write three blank lines...</span></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">newLine</span><span class="k2">(</span><span class="k1">3</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="tables">الجداول<a class="anchor" href="#tables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يسهّل التابع <code dir="ltr">table</code> تنسيق عدة صفوف / أعمدة من البيانات تنسيقًا صحيحًا. كل ما عليك هو توفير أسماء الأعمدة وبيانات الجدول، وسيحسب Laravel تلقائيًا العرض والارتفاع المناسبين للجدول:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">table</span><span class="k2">(</span></span>
+<span class="line"><span class="k2">    [</span><span class="k4">'Name'</span><span class="k2">, </span><span class="k4">'Email'</span><span class="k2">],</span></span>
+<span class="line"><span class="k1">    User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">([</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'email'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">toArray</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="progress-bars">أشرطة التقدم<a class="anchor" href="#progress-bars" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>في المهام طويلة التشغيل، قد يكون مفيدًا عرض شريط تقدم يُعلم المستخدمين بمقدار ما أُنجز من المهمة. باستخدام التابع <code dir="ltr">withProgressBar</code>، سيعرض Laravel شريط تقدم ويقدّمه مع كل تكرار على قيمة قابلة للتكرار (iterable) معطاة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">withProgressBar</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">(), </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">performTask</span><span class="k2">($user);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>قد تحتاج أحيانًا إلى تحكم يدوي أكبر في طريقة تقدّم شريط التقدم. حدّد أولًا العدد الإجمالي للخطوات التي ستمر بها العملية. ثم قدّم شريط التقدم بعد معالجة كل عنصر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> App\Models\User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$bar </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">output</span><span class="k0">-></span><span class="k3">createProgressBar</span><span class="k2">(</span><span class="k1">count</span><span class="k2">($users));</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$bar</span><span class="k0">-></span><span class="k3">start</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">foreach</span><span class="k2"> ($users </span><span class="k0">as</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">performTask</span><span class="k2">($user);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $bar</span><span class="k0">-></span><span class="k3">advance</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$bar</span><span class="k0">-></span><span class="k3">finish</span><span class="k2">();</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>لمزيد من الخيارات المتقدمة، اطّلع على <a href="https://symfony.com/doc/current/components/console/helpers/progressbar.html">توثيق مكوّن شريط التقدم في Symfony</a>.</p>
+</div>
+
+<h2 id="registering-commands">تسجيل الأوامر<a class="anchor" href="#registering-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>افتراضيًا، يسجّل Laravel تلقائيًا جميع الأوامر الموجودة في المجلد <code dir="ltr">app/Console/Commands</code>. لكن يمكنك أن تطلب من Laravel فحص مجلدات أخرى بحثًا عن أوامر Artisan باستخدام التابع <code dir="ltr">withCommands</code> في ملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withCommands</span><span class="k2">([</span></span>
+<span class="line"><span class="k1">    __DIR__</span><span class="k0">.</span><span class="k4">'/../app/Domain/Orders/Commands'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">])</span></span></code></pre></div>
+<p>وعند الحاجة، يمكنك أيضًا تسجيل الأوامر يدويًا بتمرير اسم صنف الأمر إلى التابع <code dir="ltr">withCommands</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Domain\Orders\Commands\SendEmails</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">-></span><span class="k3">withCommands</span><span class="k2">([</span></span>
+<span class="line"><span class="k1">    SendEmails</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">])</span></span></code></pre></div>
+<p>عندما تُقلع Artisan، ستُستخرج جميع الأوامر في تطبيقك من <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a> وتُسجَّل في Artisan.</p>
+
+<h2 id="programmatically-executing-commands">تنفيذ الأوامر برمجيًا<a class="anchor" href="#programmatically-executing-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد ترغب أحيانًا في تنفيذ أمر Artisan خارج سطر الأوامر. فمثلًا، قد ترغب في تنفيذ أمر Artisan من مسار أو متحكّم. يمكنك استخدام التابع <code dir="ltr">call</code> في الواجهة الساكنة (facade) <code dir="ltr">Artisan</code> لتحقيق ذلك. يقبل التابع <code dir="ltr">call</code> اسم توقيع الأمر أو اسم صنفه وسيطًا أول، ومصفوفة بمعاملات الأمر وسيطًا ثانيًا. وسيُرجَع رمز الخروج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Artisan</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/user/{user}/mail'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k2">    $exitCode </span><span class="k0">=</span><span class="k1"> Artisan</span><span class="k0">::</span><span class="k3">call</span><span class="k2">(</span><span class="k4">'mail:send'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">        'user'</span><span class="k0"> =></span><span class="k2"> $user, </span><span class="k4">'--queue'</span><span class="k0"> =></span><span class="k4"> 'default'</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>بدلًا من ذلك، يمكنك تمرير أمر Artisan كاملًا إلى التابع <code dir="ltr">call</code> في صورة سلسلة نصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Artisan</span><span class="k0">::</span><span class="k3">call</span><span class="k2">(</span><span class="k4">'mail:send 1 --queue=default'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="passing-array-values">تمرير قيم المصفوفات<a class="anchor" href="#passing-array-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان أمرك يعرّف خيارًا يقبل مصفوفة، فيمكنك تمرير مصفوفة من القيم إلى هذا الخيار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Artisan</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/mail'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">    $exitCode </span><span class="k0">=</span><span class="k1"> Artisan</span><span class="k0">::</span><span class="k3">call</span><span class="k2">(</span><span class="k4">'mail:send'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">        '--id'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k1">5</span><span class="k2">, </span><span class="k1">13</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="passing-boolean-values">تمرير القيم المنطقية<a class="anchor" href="#passing-boolean-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا احتجت إلى تحديد قيمة خيار لا يقبل قيمًا نصية، مثل الراية (flag) <code dir="ltr">--force</code> في الأمر <code dir="ltr">migrate:refresh</code>، فيجب أن تمرّر <code dir="ltr">true</code> أو <code dir="ltr">false</code> قيمةً للخيار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$exitCode </span><span class="k0">=</span><span class="k1"> Artisan</span><span class="k0">::</span><span class="k3">call</span><span class="k2">(</span><span class="k4">'migrate:refresh'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    '--force'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="queueing-artisan-commands">إضافة أوامر Artisan إلى قائمة الانتظار<a class="anchor" href="#queueing-artisan-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>باستخدام التابع <code dir="ltr">queue</code> في الواجهة الساكنة <code dir="ltr">Artisan</code>، يمكنك أيضًا إضافة أوامر Artisan إلى قائمة الانتظار لتُعالَج في الخلفية بواسطة <a href="/php-docs-ar/docs/queues/">عمّال قائمة الانتظار</a>. قبل استخدام هذا التابع، تأكد من أنك أعددت قائمة الانتظار وأنك تشغّل مستمعًا لها (queue listener):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Artisan</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/user/{user}/mail'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k1">    Artisan</span><span class="k0">::</span><span class="k3">queue</span><span class="k2">(</span><span class="k4">'mail:send'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">        'user'</span><span class="k0"> =></span><span class="k2"> $user, </span><span class="k4">'--queue'</span><span class="k0"> =></span><span class="k4"> 'default'</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>باستخدام التابعين <code dir="ltr">onConnection</code> و<code dir="ltr">onQueue</code>، يمكنك تحديد الاتصال أو قائمة الانتظار التي يجب إرسال أمر Artisan إليها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Artisan</span><span class="k0">::</span><span class="k3">queue</span><span class="k2">(</span><span class="k4">'mail:send'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'user'</span><span class="k0"> =></span><span class="k1"> 1</span><span class="k2">, </span><span class="k4">'--queue'</span><span class="k0"> =></span><span class="k4"> 'default'</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">onConnection</span><span class="k2">(</span><span class="k4">'redis'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">onQueue</span><span class="k2">(</span><span class="k4">'commands'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="calling-commands-from-other-commands">استدعاء الأوامر من أوامر أخرى<a class="anchor" href="#calling-commands-from-other-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في استدعاء أوامر أخرى من داخل أمر Artisan موجود. يمكنك ذلك باستخدام التابع <code dir="ltr">call</code>. يقبل هذا التابع اسم الأمر ومصفوفة بوسائط الأمر / خياراته:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Execute the console command.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">call</span><span class="k2">(</span><span class="k4">'mail:send'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">        'user'</span><span class="k0"> =></span><span class="k1"> 1</span><span class="k2">, </span><span class="k4">'--queue'</span><span class="k0"> =></span><span class="k4"> 'default'</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>إذا أردت استدعاء أمر Artisan آخر وكتم جميع مخرجاته، فيمكنك استخدام التابع <code dir="ltr">callSilently</code>. للتابع <code dir="ltr">callSilently</code> التوقيع نفسه الخاص بالتابع <code dir="ltr">call</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">callSilently</span><span class="k2">(</span><span class="k4">'mail:send'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'user'</span><span class="k0"> =></span><span class="k1"> 1</span><span class="k2">, </span><span class="k4">'--queue'</span><span class="k0"> =></span><span class="k4"> 'default'</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h2 id="signal-handling">معالجة الإشارات<a class="anchor" href="#signal-handling" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>كما تعلم، تتيح أنظمة التشغيل إرسال إشارات (signals) إلى العمليات الجارية. فمثلًا، الإشارة <code dir="ltr">SIGTERM</code> هي الطريقة التي تطلب بها أنظمة التشغيل من برنامج أن ينتهي بسلاسة. إذا أردت الاستماع إلى الإشارات في أوامر Artisan وتنفيذ شيفرة عند حدوثها، فيمكنك استخدام التابع <code dir="ltr">trap</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Execute the console command.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">trap</span><span class="k2">(</span><span class="k1">SIGTERM</span><span class="k2">, </span><span class="k0">fn</span><span class="k2"> () => </span><span class="k1">$this</span><span class="k0">-></span><span class="k2">shouldKeepRunning </span><span class="k0">=</span><span class="k1"> false</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    while</span><span class="k2"> (</span><span class="k1">$this</span><span class="k0">-></span><span class="k2">shouldKeepRunning) {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>للاستماع إلى عدة إشارات في وقت واحد، يمكنك تمرير مصفوفة من الإشارات إلى التابع <code dir="ltr">trap</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">trap</span><span class="k2">([</span><span class="k1">SIGTERM</span><span class="k2">, </span><span class="k1">SIGQUIT</span><span class="k2">], </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">int</span><span class="k2"> $signal) {</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k2">shouldKeepRunning </span><span class="k0">=</span><span class="k1"> false</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">    dump</span><span class="k2">($signal); </span><span class="k5">// SIGTERM / SIGQUIT</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h2 id="the-dev-command">الأمر Dev<a class="anchor" href="#the-dev-command" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يشغّل الأمر <code dir="ltr">dev</code> في Artisan جميع العمليات اللازمة للتطوير المحلي في نافذة طرفية واحدة. وهو افتراضيًا يشغّل بالتزامن (concurrently) خادم التطوير في PHP، وعامل قائمة انتظار، ومتابعة السجلات عبر <a href="/php-docs-ar/docs/logging/#tailing-log-messages-using-pail" dir="ltr">Pail</a>، وتصريف الأصول بواسطة Vite:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> dev</span></span></code></pre></div>
+<p>خلف الكواليس، يستخدم الأمر <code dir="ltr">dev</code> حزمة npm المسماة <code dir="ltr">@laravel/multiplex</code> لإدارة العمليات، فيمنح كل عملية تبويبًا خاصًا بها بمخرجات قابلة للبحث والتمرير. ولكل عملية تسمية ولون مميز لتسهل التفرقة بين العمليات. وإذا تعطلت عملية، فسيُعاد تشغيلها تلقائيًا، وعند الخروج تُكتب كل المخرجات مجددًا في طرفيتك فلا يضيع شيء.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يتطلب الأمر <code dir="ltr">dev</code> الإصدار 22.13 من Node أو أحدث. وعلى Windows يعود إلى حزمة npm المسماة <code dir="ltr">concurrently</code> ولا تتوفر الواجهة ذات التبويبات.</p>
+</div>
+<p>العمليات الافتراضية هي:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الاسم</th>
+<th>الأمر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">server</code></td>
+<td><code dir="ltr">php artisan serve</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">queue</code></td>
+<td><code dir="ltr">php artisan queue:listen --tries=1 --timeout=0</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">logs</code></td>
+<td><code dir="ltr">php artisan pail --timeout=0</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">vite</code></td>
+<td><code dir="ltr">npm run dev</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>تكتشف العملية <code dir="ltr">vite</code> تلقائيًا مدير حزم Node لديك (npm أو pnpm أو Yarn أو Bun) وتستخدم أمر التشغيل المناسب.</p>
+</div>
+
+<h3 id="customizing-dev-processes">تخصيص عمليات Dev<a class="anchor" href="#customizing-dev-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تخصيص العمليات التي يشغّلها الأمر <code dir="ltr">dev</code> باستخدام الصنف <code dir="ltr">DevCommands</code>، عادةً داخل التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك. يقبل التابع <code dir="ltr">register</code> سلسلة نصية تمثّل الأمر واسمًا اختياريًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\DevCommands</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    DevCommands</span><span class="k0">::</span><span class="k3">register</span><span class="k2">(</span><span class="k4">'some-command --flag'</span><span class="k2">, </span><span class="k4">'my-process'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>عند تسجيل أمر Artisan، يمكنك استخدام التابع <code dir="ltr">artisan</code> الذي يضيف تلقائيًا البادئة <code dir="ltr">php artisan</code> إلى الأمر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">artisan</span><span class="k2">(</span><span class="k4">'horizon'</span><span class="k2">, </span><span class="k4">'horizon'</span><span class="k2">);</span></span></code></pre></div>
+<p>وبالمثل، يضيف التابع <code dir="ltr">node</code> إلى الأمر بادئة هي أمر التشغيل الخاص بمدير الحزم المكتشف لديك (مثل <code dir="ltr">npm run</code>)، ويضيف التابع <code dir="ltr">nodeExec</code> بادئة هي أمر التنفيذ (exec) الخاص بمدير الحزم (مثل <code dir="ltr">npx</code>):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">node</span><span class="k2">(</span><span class="k4">'storybook'</span><span class="k2">, </span><span class="k4">'storybook'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">nodeExec</span><span class="k2">(</span><span class="k4">'tailwindcss -i resources/css/app.css -o public/css/app.css --watch'</span><span class="k2">, </span><span class="k4">'tailwind'</span><span class="k2">);</span></span></code></pre></div>
+<p>إذا سجّلت عملية بالاسم نفسه لعملية افتراضية، فستحلّ عمليتك محل الافتراضية. فمثلًا، يمكنك تخصيص عملية الخادم لتستخدم منفذًا مختلفًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">artisan</span><span class="k2">(</span><span class="k4">'serve --host=localhost --port=9000'</span><span class="k2">, </span><span class="k4">'server'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا تخصيص لون تسمية العملية في طرفيتك. توابع الألوان المتاحة هي <code dir="ltr">blue</code> و<code dir="ltr">purple</code> و<code dir="ltr">pink</code> و<code dir="ltr">orange</code> و<code dir="ltr">green</code> و<code dir="ltr">yellow</code>. ويمكنك أيضًا تمرير لون سداسي عشري (hex) مخصص إلى التابع <code dir="ltr">color</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">register</span><span class="k2">(</span><span class="k4">'my-command'</span><span class="k2">, </span><span class="k4">'my-process'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">green</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">register</span><span class="k2">(</span><span class="k4">'my-command'</span><span class="k2">, </span><span class="k4">'my-process'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">color</span><span class="k2">(</span><span class="k4">'#ff6347'</span><span class="k2">);</span></span></code></pre></div>
+<p>لعرض جميع عمليات dev المسجّلة دون تشغيلها، استخدم الأمر <code dir="ltr">dev:list</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> dev:list</span></span></code></pre></div>
+
+<h4 id="restarting-failed-processes">إعادة تشغيل العمليات الفاشلة<a class="anchor" href="#restarting-failed-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا تعطلت عملية، فسيعيد Laravel تشغيلها بعد مهلة قصيرة، حتى خمس مرات، قبل أن يضعها في حالة الفشل. ولا يُعاد تشغيل العملية التي تتوقف خلال ثانية من بدايتها، لأنها على الأرجح لم تبدأ بنجاح أصلًا. وتؤدي إعادة تشغيل عملية يدويًا بالمفتاح <code dir="ltr">r</code> إلى تصفير العدّاد.</p>
+<p>يمكنك تعطيل هذا السلوك لتشغيلة واحدة باستخدام الخيار <code dir="ltr">--no-restart</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> dev</span><span class="k1"> --no-restart</span></span></code></pre></div>
+<p>أو يمكنك تعطيله لتطبيقك كله باستخدام التابع <code dir="ltr">disableAutoRestart</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">disableAutoRestart</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="filtering-dev-processes">تصفية عمليات Dev<a class="anchor" href="#filtering-dev-processes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك أن تطلب من الأمر <code dir="ltr">dev</code> تشغيل عمليات محددة فقط عند استدعائه باستخدام التابع <code dir="ltr">only</code>. وبالمثل، يمكنك استبعاد عمليات محددة باستخدام التابع <code dir="ltr">except</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Only run the server and vite processes...</span></span>
+<span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">only</span><span class="k2">(</span><span class="k4">'server'</span><span class="k2">, </span><span class="k4">'vite'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Run all processes except the queue worker...</span></span>
+<span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">except</span><span class="k2">(</span><span class="k4">'queue'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك استبعاد الأوامر التي سجّلتها الحزم أو أوامر Laravel الافتراضية باستخدام التابعين <code dir="ltr">withoutVendorCommands</code> و<code dir="ltr">withoutDefaultCommands</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">withoutVendorCommands</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">DevCommands</span><span class="k0">::</span><span class="k3">withoutDefaultCommands</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="stub-customization">تخصيص الملفات النموذجية<a class="anchor" href="#stub-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تُستخدم أوامر <code dir="ltr">make</code> في سطر أوامر Artisan لإنشاء أصناف متنوعة، مثل المتحكّمات والمهام والتهجيرات (migrations) والاختبارات. تُولَّد هذه الأصناف باستخدام ملفات نموذجية (stubs) تُملأ بقيم مبنية على مدخلاتك. لكن قد ترغب في إجراء تعديلات صغيرة على الملفات التي تولّدها Artisan. لتحقيق ذلك، يمكنك استخدام الأمر <code dir="ltr">stub:publish</code> لنشر أكثر الملفات النموذجية شيوعًا في تطبيقك لتتمكن من تخصيصها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> stub:publish</span></span></code></pre></div>
+<p>ستكون الملفات النموذجية المنشورة داخل المجلد <code dir="ltr">stubs</code> في جذر تطبيقك. وستنعكس أي تغييرات تجريها على هذه الملفات عند توليد الأصناف المقابلة لها باستخدام أوامر <code dir="ltr">make</code> في Artisan.</p>
+
+<h2 id="events">الأحداث<a class="anchor" href="#events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تطلق Artisan ثلاثة أحداث عند تشغيل الأوامر: <code dir="ltr">Illuminate\Console\Events\ArtisanStarting</code> و<code dir="ltr">Illuminate\Console\Events\CommandStarting</code> و<code dir="ltr">Illuminate\Console\Events\CommandFinished</code>. يُطلَق الحدث <code dir="ltr">ArtisanStarting</code> فور بدء تشغيل Artisan. بعد ذلك يُطلَق الحدث <code dir="ltr">CommandStarting</code> قبل تشغيل الأمر مباشرةً. وأخيرًا يُطلَق الحدث <code dir="ltr">CommandFinished</code> عند انتهاء تنفيذ الأمر.</p>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/logging/"><small>السابق</small>التسجيل</a><a class="next" href="/php-docs-ar/docs/broadcasting/"><small>التالي</small>البث (Broadcasting)</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><bdi dir="ltr"><a href="#tinker" dir="ltr">Tinker (REPL)</a></bdi></li>
+</ul>
+</li>
+<li><a href="#writing-commands">كتابة الأوامر</a>
+<ul>
+<li><a href="#generating-commands">توليد الأوامر</a></li>
+<li><a href="#command-structure">بنية الأمر</a></li>
+<li><a href="#closure-commands">أوامر الدوال المغلقة</a></li>
+<li><a href="#isolatable-commands">الأوامر القابلة للعزل</a></li>
+</ul>
+</li>
+<li><a href="#defining-input-expectations">تعريف المدخلات المتوقعة</a>
+<ul>
+<li><a href="#arguments">الوسائط</a></li>
+<li><a href="#options">الخيارات</a></li>
+<li><a href="#input-arrays">مصفوفات المدخلات</a></li>
+<li><a href="#input-descriptions">أوصاف المدخلات</a></li>
+<li><a href="#prompting-for-missing-input">طلب المدخلات المفقودة</a></li>
+</ul>
+</li>
+<li><a href="#command-io">الإدخال والإخراج في الأوامر</a>
+<ul>
+<li><a href="#retrieving-input">استرجاع المدخلات</a></li>
+<li><a href="#prompting-for-input">طلب المدخلات من المستخدم</a></li>
+<li><a href="#writing-output">كتابة المخرجات</a></li>
+</ul>
+</li>
+<li><a href="#registering-commands">تسجيل الأوامر</a></li>
+<li><a href="#programmatically-executing-commands">تنفيذ الأوامر برمجيًا</a>
+<ul>
+<li><a href="#calling-commands-from-other-commands">استدعاء الأوامر من أوامر أخرى</a></li>
+</ul>
+</li>
+<li><a href="#signal-handling">معالجة الإشارات</a></li>
+<li><a href="#the-dev-command">الأمر Dev</a>
+<ul>
+<li><a href="#customizing-dev-processes">تخصيص عمليات Dev</a></li>
+<li><a href="#filtering-dev-processes">تصفية عمليات Dev</a></li>
+</ul>
+</li>
+<li><a href="#stub-customization">تخصيص الملفات النموذجية</a></li>
+<li><a href="#events">الأحداث</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

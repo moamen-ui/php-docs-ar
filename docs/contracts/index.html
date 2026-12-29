@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العقود (Contracts) | توثيق Laravel بالعربية</title>
+<meta name="description" content="«العقود» (contracts) في Laravel هي مجموعة من الواجهات (interfaces) التي تعرّف الخدمات الأساسية التي يوفّرها إطار العمل. فعلى سبيل المثال، يعرّف العقد…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/contracts/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/contracts/">
+<meta property="og:title" content="العقود (Contracts) | توثيق Laravel بالعربية">
+<meta property="og:description" content="«العقود» (contracts) في Laravel هي مجموعة من الواجهات (interfaces) التي تعرّف الخدمات الأساسية التي يوفّرها إطار العمل. فعلى سبيل المثال، يعرّف العقد…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/contracts" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/" aria-current="page">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>التعمّق</p>
+<article data-pagefind-body data-pagefind-meta="section:التعمّق">
+<h1>العقود (Contracts)</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><a href="#contracts-vs-facades">العقود مقابل الواجهات الساكنة</a></li>
+</ul>
+</li>
+<li><a href="#when-to-use-contracts">متى تستخدم العقود</a></li>
+<li><a href="#how-to-use-contracts">كيف تستخدم العقود</a></li>
+<li><a href="#contract-reference">مرجع العقود</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>«العقود» (contracts) في Laravel هي مجموعة من الواجهات (interfaces) التي تعرّف الخدمات الأساسية التي يوفّرها إطار العمل. فعلى سبيل المثال، يعرّف العقد <code dir="ltr">Illuminate\Contracts\Queue\Queue</code> التوابع اللازمة لوضع المهام في قائمة الانتظار، بينما يعرّف العقد <code dir="ltr">Illuminate\Contracts\Mail\Mailer</code> التوابع اللازمة لإرسال البريد الإلكتروني.</p>
+<p>لكل عقد تنفيذ (implementation) مقابل يوفّره إطار العمل. فمثلًا يوفّر Laravel تنفيذًا لقائمة الانتظار يدعم مجموعة متنوعة من المشغّلات (drivers)، وتنفيذًا لإرسال البريد يعتمد على <a href="https://symfony.com/doc/current/mailer.html" dir="ltr">Symfony Mailer</a>.</p>
+<p>توجد جميع عقود Laravel في <a href="https://github.com/illuminate/contracts">مستودع GitHub خاص بها</a>. وهذا يوفّر مرجعًا سريعًا لجميع العقود المتاحة، كما يوفّر حزمة واحدة مستقلة يمكن استخدامها عند بناء حزم تتعامل مع خدمات Laravel.</p>
+
+<h3 id="contracts-vs-facades">العقود مقابل الواجهات الساكنة<a class="anchor" href="#contracts-vs-facades" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>توفّر <a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (facades)</a> والدوال المساعدة في Laravel طريقة بسيطة لاستخدام خدمات Laravel دون الحاجة إلى تحديد نوع العقود (type-hint) واستخراجها من حاوية الخدمات (service container). وفي معظم الحالات يوجد لكل واجهة ساكنة عقد مكافئ.</p>
+<p>على خلاف الواجهات الساكنة التي لا تحتاج إلى طلبها في الدالة البانية (constructor) للصنف، تتيح لك العقود تعريف تبعيات صريحة لأصنافك. يفضّل بعض المطورين تعريف تبعياتهم صراحةً بهذه الطريقة، ولذلك يفضّلون استخدام العقود، بينما يفضّل آخرون سهولة الواجهات الساكنة. <strong>وبوجه عام، يمكن لمعظم التطبيقات استخدام الواجهات الساكنة دون مشكلة أثناء التطوير.</strong></p>
+
+<h2 id="when-to-use-contracts">متى تستخدم العقود<a class="anchor" href="#when-to-use-contracts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يعود قرار استخدام العقود أو الواجهات الساكنة إلى الذوق الشخصي وذوق فريق التطوير لديك. فكلاهما يصلح لبناء تطبيقات Laravel قوية ومختبَرة جيدًا. والعقود والواجهات الساكنة ليست متنافية؛ فقد تستخدم بعض أجزاء تطبيقك الواجهات الساكنة بينما تعتمد أجزاء أخرى على العقود. وما دمت تُبقي مسؤوليات أصنافك محدّدة ومركّزة، فلن تلاحظ إلا فروقًا عملية قليلة جدًا بين استخدام العقود واستخدام الواجهات الساكنة.</p>
+<p>وبوجه عام، يمكن لمعظم التطبيقات استخدام الواجهات الساكنة دون مشكلة أثناء التطوير. أما إذا كنت تبني حزمة تتكامل مع عدة أطر عمل PHP، فقد ترغب في استخدام الحزمة <code dir="ltr">illuminate/contracts</code> لتعريف تكاملك مع خدمات Laravel دون الحاجة إلى اشتراط التنفيذات الفعلية لـLaravel في ملف <code dir="ltr">composer.json</code> الخاص بحزمتك.</p>
+
+<h2 id="how-to-use-contracts">كيف تستخدم العقود<a class="anchor" href="#how-to-use-contracts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إذن، كيف تحصل على تنفيذ لعقد ما؟ الأمر في الواقع بسيط جدًا.</p>
+<p>تُستخرج أنواع كثيرة من الأصناف في Laravel عبر <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a>، ومنها المتحكّمات (controllers) ومستمعو الأحداث والبرمجيات الوسيطة (middleware) والمهام الموضوعة في قائمة الانتظار وحتى الدوال المغلقة (closures) الخاصة بالمسارات. لذلك، للحصول على تنفيذ لعقد ما، يكفي أن «تحدّد نوع» الواجهة (type-hint) في الدالة البانية للصنف الذي يجري استخراجه.</p>
+<p>فعلى سبيل المثال، انظر إلى مستمع الحدث هذا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderWasPlaced</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Redis\Factory</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> CacheOrderInformation</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create the event listener.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">        protected</span><span class="k1"> Factory</span><span class="k2"> $redis,</span></span>
+<span class="line"><span class="k2">    ) {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">OrderWasPlaced</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>عند استخراج مستمع الحدث، تقرأ حاوية الخدمات الأنواع المحددة في الدالة البانية للصنف، وتحقن القيمة المناسبة. ولمعرفة المزيد عن تسجيل الأشياء في حاوية الخدمات، راجع <a href="/php-docs-ar/docs/container/">توثيقها</a>.</p>
+
+<h2 id="contract-reference">مرجع العقود<a class="anchor" href="#contract-reference" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر هذا الجدول مرجعًا سريعًا لجميع عقود Laravel والواجهات الساكنة المكافئة لها:</p>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>العقد</th>
+<th>الواجهة الساكنة المقابلة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/Access/Authorizable.php" dir="ltr">Illuminate\Contracts\Auth\Access\Authorizable</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/Access/Gate.php" dir="ltr">Illuminate\Contracts\Auth\Access\Gate</a></bdi></td>
+<td><code dir="ltr">Gate</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/Authenticatable.php" dir="ltr">Illuminate\Contracts\Auth\Authenticatable</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/CanResetPassword.php" dir="ltr">Illuminate\Contracts\Auth\CanResetPassword</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/Factory.php" dir="ltr">Illuminate\Contracts\Auth\Factory</a></bdi></td>
+<td><code dir="ltr">Auth</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/Guard.php" dir="ltr">Illuminate\Contracts\Auth\Guard</a></bdi></td>
+<td><code dir="ltr">Auth::guard()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/PasswordBroker.php" dir="ltr">Illuminate\Contracts\Auth\PasswordBroker</a></bdi></td>
+<td><code dir="ltr">Password::broker()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/PasswordBrokerFactory.php" dir="ltr">Illuminate\Contracts\Auth\PasswordBrokerFactory</a></bdi></td>
+<td><code dir="ltr">Password</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/StatefulGuard.php" dir="ltr">Illuminate\Contracts\Auth\StatefulGuard</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/SupportsBasicAuth.php" dir="ltr">Illuminate\Contracts\Auth\SupportsBasicAuth</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Auth/UserProvider.php" dir="ltr">Illuminate\Contracts\Auth\UserProvider</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Broadcasting/Broadcaster.php" dir="ltr">Illuminate\Contracts\Broadcasting\Broadcaster</a></bdi></td>
+<td><code dir="ltr">Broadcast::connection()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Broadcasting/Factory.php" dir="ltr">Illuminate\Contracts\Broadcasting\Factory</a></bdi></td>
+<td><code dir="ltr">Broadcast</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Broadcasting/ShouldBroadcast.php" dir="ltr">Illuminate\Contracts\Broadcasting\ShouldBroadcast</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Broadcasting/ShouldBroadcastNow.php" dir="ltr">Illuminate\Contracts\Broadcasting\ShouldBroadcastNow</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Bus/Dispatcher.php" dir="ltr">Illuminate\Contracts\Bus\Dispatcher</a></bdi></td>
+<td><code dir="ltr">Bus</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Bus/QueueingDispatcher.php" dir="ltr">Illuminate\Contracts\Bus\QueueingDispatcher</a></bdi></td>
+<td><code dir="ltr">Bus::dispatchToQueue()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Cache/Factory.php" dir="ltr">Illuminate\Contracts\Cache\Factory</a></bdi></td>
+<td><code dir="ltr">Cache</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Cache/Lock.php" dir="ltr">Illuminate\Contracts\Cache\Lock</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Cache/LockProvider.php" dir="ltr">Illuminate\Contracts\Cache\LockProvider</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Cache/Repository.php" dir="ltr">Illuminate\Contracts\Cache\Repository</a></bdi></td>
+<td><code dir="ltr">Cache::driver()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Cache/Store.php" dir="ltr">Illuminate\Contracts\Cache\Store</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Config/Repository.php" dir="ltr">Illuminate\Contracts\Config\Repository</a></bdi></td>
+<td><code dir="ltr">Config</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Console/Application.php" dir="ltr">Illuminate\Contracts\Console\Application</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Console/Kernel.php" dir="ltr">Illuminate\Contracts\Console\Kernel</a></bdi></td>
+<td><code dir="ltr">Artisan</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Container/Container.php" dir="ltr">Illuminate\Contracts\Container\Container</a></bdi></td>
+<td><code dir="ltr">App</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Cookie/Factory.php" dir="ltr">Illuminate\Contracts\Cookie\Factory</a></bdi></td>
+<td><code dir="ltr">Cookie</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Cookie/QueueingFactory.php" dir="ltr">Illuminate\Contracts\Cookie\QueueingFactory</a></bdi></td>
+<td><code dir="ltr">Cookie::queue()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Database/ModelIdentifier.php" dir="ltr">Illuminate\Contracts\Database\ModelIdentifier</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Debug/ExceptionHandler.php" dir="ltr">Illuminate\Contracts\Debug\ExceptionHandler</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Encryption/Encrypter.php" dir="ltr">Illuminate\Contracts\Encryption\Encrypter</a></bdi></td>
+<td><code dir="ltr">Crypt</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Events/Dispatcher.php" dir="ltr">Illuminate\Contracts\Events\Dispatcher</a></bdi></td>
+<td><code dir="ltr">Event</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Filesystem/Cloud.php" dir="ltr">Illuminate\Contracts\Filesystem\Cloud</a></bdi></td>
+<td><code dir="ltr">Storage::cloud()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Filesystem/Factory.php" dir="ltr">Illuminate\Contracts\Filesystem\Factory</a></bdi></td>
+<td><code dir="ltr">Storage</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Filesystem/Filesystem.php" dir="ltr">Illuminate\Contracts\Filesystem\Filesystem</a></bdi></td>
+<td><code dir="ltr">Storage::disk()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Foundation/Application.php" dir="ltr">Illuminate\Contracts\Foundation\Application</a></bdi></td>
+<td><code dir="ltr">App</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Hashing/Hasher.php" dir="ltr">Illuminate\Contracts\Hashing\Hasher</a></bdi></td>
+<td><code dir="ltr">Hash</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Http/Kernel.php" dir="ltr">Illuminate\Contracts\Http\Kernel</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Mail/Mailable.php" dir="ltr">Illuminate\Contracts\Mail\Mailable</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Mail/Mailer.php" dir="ltr">Illuminate\Contracts\Mail\Mailer</a></bdi></td>
+<td><code dir="ltr">Mail</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Mail/MailQueue.php" dir="ltr">Illuminate\Contracts\Mail\MailQueue</a></bdi></td>
+<td><code dir="ltr">Mail::queue()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Notifications/Dispatcher.php" dir="ltr">Illuminate\Contracts\Notifications\Dispatcher</a></bdi></td>
+<td><code dir="ltr">Notification</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Notifications/Factory.php" dir="ltr">Illuminate\Contracts\Notifications\Factory</a></bdi></td>
+<td><code dir="ltr">Notification</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Pagination/LengthAwarePaginator.php" dir="ltr">Illuminate\Contracts\Pagination\LengthAwarePaginator</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Pagination/Paginator.php" dir="ltr">Illuminate\Contracts\Pagination\Paginator</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Pipeline/Hub.php" dir="ltr">Illuminate\Contracts\Pipeline\Hub</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Pipeline/Pipeline.php" dir="ltr">Illuminate\Contracts\Pipeline\Pipeline</a></bdi></td>
+<td><code dir="ltr">Pipeline</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Queue/EntityResolver.php" dir="ltr">Illuminate\Contracts\Queue\EntityResolver</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Queue/Factory.php" dir="ltr">Illuminate\Contracts\Queue\Factory</a></bdi></td>
+<td><code dir="ltr">Queue</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Queue/Job.php" dir="ltr">Illuminate\Contracts\Queue\Job</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Queue/Monitor.php" dir="ltr">Illuminate\Contracts\Queue\Monitor</a></bdi></td>
+<td><code dir="ltr">Queue</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Queue/Queue.php" dir="ltr">Illuminate\Contracts\Queue\Queue</a></bdi></td>
+<td><code dir="ltr">Queue::connection()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Queue/QueueableCollection.php" dir="ltr">Illuminate\Contracts\Queue\QueueableCollection</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Queue/QueueableEntity.php" dir="ltr">Illuminate\Contracts\Queue\QueueableEntity</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Queue/ShouldQueue.php" dir="ltr">Illuminate\Contracts\Queue\ShouldQueue</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Redis/Factory.php" dir="ltr">Illuminate\Contracts\Redis\Factory</a></bdi></td>
+<td><code dir="ltr">Redis</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Routing/BindingRegistrar.php" dir="ltr">Illuminate\Contracts\Routing\BindingRegistrar</a></bdi></td>
+<td><code dir="ltr">Route</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Routing/Registrar.php" dir="ltr">Illuminate\Contracts\Routing\Registrar</a></bdi></td>
+<td><code dir="ltr">Route</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Routing/ResponseFactory.php" dir="ltr">Illuminate\Contracts\Routing\ResponseFactory</a></bdi></td>
+<td><code dir="ltr">Response</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Routing/UrlGenerator.php" dir="ltr">Illuminate\Contracts\Routing\UrlGenerator</a></bdi></td>
+<td><code dir="ltr">URL</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Routing/UrlRoutable.php" dir="ltr">Illuminate\Contracts\Routing\UrlRoutable</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Session/Session.php" dir="ltr">Illuminate\Contracts\Session\Session</a></bdi></td>
+<td><code dir="ltr">Session::driver()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Support/Arrayable.php" dir="ltr">Illuminate\Contracts\Support\Arrayable</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Support/Htmlable.php" dir="ltr">Illuminate\Contracts\Support\Htmlable</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Support/Jsonable.php" dir="ltr">Illuminate\Contracts\Support\Jsonable</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Support/MessageBag.php" dir="ltr">Illuminate\Contracts\Support\MessageBag</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Support/MessageProvider.php" dir="ltr">Illuminate\Contracts\Support\MessageProvider</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Support/Renderable.php" dir="ltr">Illuminate\Contracts\Support\Renderable</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Support/Responsable.php" dir="ltr">Illuminate\Contracts\Support\Responsable</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Translation/Loader.php" dir="ltr">Illuminate\Contracts\Translation\Loader</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Translation/Translator.php" dir="ltr">Illuminate\Contracts\Translation\Translator</a></bdi></td>
+<td><code dir="ltr">Lang</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Validation/Factory.php" dir="ltr">Illuminate\Contracts\Validation\Factory</a></bdi></td>
+<td><code dir="ltr">Validator</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Validation/ValidatesWhenResolved.php" dir="ltr">Illuminate\Contracts\Validation\ValidatesWhenResolved</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Validation/ValidationRule.php" dir="ltr">Illuminate\Contracts\Validation\ValidationRule</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/Validation/Validator.php" dir="ltr">Illuminate\Contracts\Validation\Validator</a></bdi></td>
+<td><code dir="ltr">Validator::make()</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/View/Engine.php" dir="ltr">Illuminate\Contracts\View\Engine</a></bdi></td>
+<td> </td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/View/Factory.php" dir="ltr">Illuminate\Contracts\View\Factory</a></bdi></td>
+<td><code dir="ltr">View</code></td>
+</tr>
+<tr>
+<td><bdi dir="ltr"><a href="https://github.com/illuminate/contracts/blob/13.x/View/View.php" dir="ltr">Illuminate\Contracts\View\View</a></bdi></td>
+<td><code dir="ltr">View::make()</code></td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/context/"><small>السابق</small>السياق (Context)</a><a class="next" href="/php-docs-ar/docs/events/"><small>التالي</small>الأحداث</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><a href="#contracts-vs-facades">العقود مقابل الواجهات الساكنة</a></li>
+</ul>
+</li>
+<li><a href="#when-to-use-contracts">متى تستخدم العقود</a></li>
+<li><a href="#how-to-use-contracts">كيف تستخدم العقود</a></li>
+<li><a href="#contract-reference">مرجع العقود</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

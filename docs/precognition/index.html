@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precognition | توثيق Laravel بالعربية</title>
+<meta name="description" content="تتيح لك Laravel Precognition توقّع نتيجة طلب HTTP مستقبلي. ومن أبرز حالات استخدامها توفير التحقق من الصحة «الفوري» لتطبيق JavaScript الأمامي دون الحاجة إلى تكرار قواعد…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/precognition/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/precognition/">
+<meta property="og:title" content="Precognition | توثيق Laravel بالعربية">
+<meta property="og:description" content="تتيح لك Laravel Precognition توقّع نتيجة طلب HTTP مستقبلي. ومن أبرز حالات استخدامها توفير التحقق من الصحة «الفوري» لتطبيق JavaScript الأمامي دون الحاجة إلى تكرار قواعد…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/precognition" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/" aria-current="page"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الحزم</p>
+<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<h1><bdi dir="ltr">Precognition</bdi></h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#live-validation">التحقق الفوري</a>
+<ul>
+<li><a href="#using-vue">استخدام Vue</a></li>
+<li><a href="#using-react">استخدام React</a></li>
+<li><a href="#using-alpine">استخدام Alpine وBlade</a></li>
+<li><a href="#configuring-axios">إعداد Axios</a></li>
+</ul>
+</li>
+<li><a href="#validating-arrays">التحقق من المصفوفات</a></li>
+<li><a href="#customizing-validation-rules">تخصيص قواعد التحقق</a></li>
+<li><a href="#handling-file-uploads">التعامل مع رفع الملفات</a></li>
+<li><a href="#managing-side-effects">إدارة الآثار الجانبية</a></li>
+<li><a href="#testing">الاختبار</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تتيح لك Laravel Precognition توقّع نتيجة طلب HTTP مستقبلي. ومن أبرز حالات استخدامها توفير التحقق من الصحة «الفوري» لتطبيق JavaScript الأمامي دون الحاجة إلى تكرار قواعد التحقق الموجودة في الجزء الخلفي من تطبيقك.</p>
+<p>عندما يتلقى Laravel «طلبًا استباقيًا» (precognitive request)، فإنه ينفّذ جميع البرمجيات الوسيطة (middleware) الخاصة بالمسار ويستخرج من الحاوية تبعيات متحكّم (controller) المسار، بما في ذلك التحقق من <a href="/php-docs-ar/docs/validation/#form-request-validation">طلبات النماذج</a> (form requests)، لكنه لا ينفّذ تابع المتحكّم نفسه.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>بدءًا من Inertia 2.3، أصبح دعم Precognition مضمّنًا فيها. يرجى الرجوع إلى <a href="https://inertiajs.com/forms">توثيق نماذج Inertia</a> لمزيد من المعلومات. أما الإصدارات الأقدم من Inertia فتتطلب Precognition 0.x.</p>
+</div>
+
+<h2 id="live-validation">التحقق الفوري<a class="anchor" href="#live-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="using-vue">استخدام Vue<a class="anchor" href="#using-vue" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>باستخدام Laravel Precognition، يمكنك تقديم تجربة تحقق فوري لمستخدميك دون الحاجة إلى تكرار قواعد التحقق في تطبيق Vue الأمامي. ولتوضيح طريقة عملها، لنبنِ نموذجًا (form) لإنشاء مستخدمين جدد في تطبيقنا.</p>
+<p>أولًا، لتفعيل Precognition لمسار ما، أضف البرمجية الوسيطة <code dir="ltr">HandlePrecognitiveRequests</code> إلى تعريف المسار. وأنشئ أيضًا <a href="/php-docs-ar/docs/validation/#form-request-validation">طلب نموذج</a> ليحتوي قواعد التحقق الخاصة بالمسار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Requests\StoreUserRequest</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">StoreUserRequest</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">([</span><span class="k1">HandlePrecognitiveRequests</span><span class="k0">::class</span><span class="k2">]);</span></span></code></pre></div>
+<p>بعد ذلك، ثبّت الدوال المساعدة للواجهة الأمامية من Laravel Precognition الخاصة بـVue عبر NPM:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k4"> laravel-precognition-vue</span></span></code></pre></div>
+<p>بعد تثبيت حزمة Laravel Precognition، يمكنك إنشاء كائن نموذج باستخدام الدالة <code dir="ltr">useForm</code> من Precognition، مع تحديد فعل HTTP (<code dir="ltr">post</code>) والرابط المستهدف (<code dir="ltr">/users</code>) والبيانات الأولية للنموذج.</p>
+<p>ثم، لتفعيل التحقق الفوري، استدعِ التابع <code dir="ltr">validate</code> الخاص بالنموذج عند الحدث <code dir="ltr">change</code> لكل حقل إدخال، مع تمرير اسم الحقل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useForm } </span><span class="k0">from</span><span class="k4"> 'laravel-precognition-vue'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> form</span><span class="k0"> =</span><span class="k3"> useForm</span><span class="k2">(</span><span class="k4">'post'</span><span class="k2">, </span><span class="k4">'/users'</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">    name: </span><span class="k4">''</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    email: </span><span class="k4">''</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k3"> submit</span><span class="k0"> =</span><span class="k2"> () </span><span class="k0">=></span><span class="k2"> form.</span><span class="k3">submit</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">form</span><span class="k2"> @</span><span class="k3">submit</span><span class="k2">.</span><span class="k3">prevent</span><span class="k2">=</span><span class="k4">"</span><span class="k2">submit</span><span class="k4">"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">label</span><span class="k3"> for</span><span class="k2">=</span><span class="k4">"name"</span><span class="k2">>Name&#x3C;/</span><span class="k6">label</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">input</span></span>
+<span class="line"><span class="k3">            id</span><span class="k2">=</span><span class="k4">"name"</span></span>
+<span class="line"><span class="k3">            v-model</span><span class="k2">=</span><span class="k4">"</span><span class="k2">form.name</span><span class="k4">"</span></span>
+<span class="line"><span class="k2">            @</span><span class="k3">change</span><span class="k2">=</span><span class="k4">"</span><span class="k2">form.</span><span class="k3">validate</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">)</span><span class="k4">"</span></span>
+<span class="line"><span class="k2">        /></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k0"> v-if</span><span class="k2">=</span><span class="k4">"</span><span class="k2">form.</span><span class="k3">invalid</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">)</span><span class="k4">"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            {{ form.errors.name }}</span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">label</span><span class="k3"> for</span><span class="k2">=</span><span class="k4">"email"</span><span class="k2">>Email&#x3C;/</span><span class="k6">label</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">input</span></span>
+<span class="line"><span class="k3">            id</span><span class="k2">=</span><span class="k4">"email"</span></span>
+<span class="line"><span class="k3">            type</span><span class="k2">=</span><span class="k4">"email"</span></span>
+<span class="line"><span class="k3">            v-model</span><span class="k2">=</span><span class="k4">"</span><span class="k2">form.email</span><span class="k4">"</span></span>
+<span class="line"><span class="k2">            @</span><span class="k3">change</span><span class="k2">=</span><span class="k4">"</span><span class="k2">form.</span><span class="k3">validate</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">)</span><span class="k4">"</span></span>
+<span class="line"><span class="k2">        /></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k0"> v-if</span><span class="k2">=</span><span class="k4">"</span><span class="k2">form.</span><span class="k3">invalid</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">)</span><span class="k4">"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            {{ form.errors.email }}</span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">button</span><span class="k2"> :</span><span class="k3">disabled</span><span class="k2">=</span><span class="k4">"</span><span class="k2">form.processing</span><span class="k4">"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            Create User</span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">form</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div>
+<p>الآن، وأثناء ملء المستخدم للنموذج، ستوفّر Precognition نتائج تحقق فوري مبنية على قواعد التحقق في طلب النموذج الخاص بالمسار. وعند تغيير مدخلات النموذج، يُرسل إلى تطبيق Laravel طلب تحقق «استباقي» مؤجَّل (debounced). يمكنك ضبط مهلة التأجيل باستدعاء الدالة <code dir="ltr">setValidationTimeout</code> الخاصة بالنموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">form.</span><span class="k3">setValidationTimeout</span><span class="k2">(</span><span class="k1">3000</span><span class="k2">);</span></span></code></pre></div>
+<p>وعندما يكون طلب التحقق قيد التنفيذ، تكون الخاصية <code dir="ltr">validating</code> في النموذج <code dir="ltr">true</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k3"> v-if</span><span class="k2">=</span><span class="k4">"form.validating"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    Validating...</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+<p>وتملأ أخطاء التحقق المُرجَعة أثناء طلب التحقق أو إرسال النموذج الكائنَ <code dir="ltr">errors</code> الخاص بالنموذج تلقائيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k3"> v-if</span><span class="k2">=</span><span class="k4">"form.invalid('email')"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    {{ form.errors.email }}</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+<p>ويمكنك معرفة ما إذا كان في النموذج أي أخطاء باستخدام الخاصية <code dir="ltr">hasErrors</code> الخاصة به:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k3"> v-if</span><span class="k2">=</span><span class="k4">"form.hasErrors"</span><span class="k2">></span></span>
+<span class="line"><span class="k5">    &#x3C;!-- ... --></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+<p>ويمكنك أيضًا معرفة ما إذا كان حقل ما قد اجتاز التحقق أو فشل فيه، بتمرير اسم الحقل إلى الدالتين <code dir="ltr">valid</code> و<code dir="ltr">invalid</code> الخاصتين بالنموذج على التوالي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">span</span><span class="k3"> v-if</span><span class="k2">=</span><span class="k4">"form.valid('email')"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    ✅</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">span</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">span</span><span class="k3"> v-else-if</span><span class="k2">=</span><span class="k4">"form.invalid('email')"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    ❌</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">span</span><span class="k2">></span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لا يظهر حقل الإدخال صالحًا أو غير صالح إلا بعد تغيير قيمته واستلام استجابة التحقق.</p>
+</div>
+<p>إذا كنت تتحقق من جزء من مدخلات النموذج باستخدام Precognition، فقد يفيدك مسح الأخطاء يدويًا. يمكنك تحقيق ذلك بالدالة <code dir="ltr">forgetError</code> الخاصة بالنموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">input</span></span>
+<span class="line"><span class="k3">    id</span><span class="k2">=</span><span class="k4">"avatar"</span></span>
+<span class="line"><span class="k3">    type</span><span class="k2">=</span><span class="k4">"file"</span></span>
+<span class="line"><span class="k3">    @change</span><span class="k2">=</span><span class="k4">"(e) => {</span></span>
+<span class="line"><span class="k4">        form.avatar = e.target.files[0]</span></span>
+<span class="line"></span>
+<span class="line"><span class="k4">        form.forgetError('avatar')</span></span>
+<span class="line"><span class="k4">    }"</span></span>
+<span class="line"><span class="k2">></span></span></code></pre></div>
+<p>كما رأينا، يمكنك الاستماع إلى الحدث <code dir="ltr">change</code> لحقل الإدخال والتحقق من كل حقل على حدة أثناء تفاعل المستخدم معه؛ لكنك قد تحتاج إلى التحقق من حقول لم يتفاعل معها المستخدم بعد. وهذا شائع عند بناء «معالج» (wizard)، حيث تريد التحقق من جميع الحقول الظاهرة، سواء تفاعل معها المستخدم أم لا، قبل الانتقال إلى الخطوة التالية.</p>
+<p>للقيام بذلك باستخدام Precognition، استدعِ التابع <code dir="ltr">validate</code> ومرّر أسماء الحقول التي تريد التحقق منها إلى مفتاح الإعداد <code dir="ltr">only</code>. ويمكنك معالجة نتيجة التحقق بدالتَي رد النداء <code dir="ltr">onSuccess</code> أو <code dir="ltr">onValidationError</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">button</span></span>
+<span class="line"><span class="k3">    type</span><span class="k2">=</span><span class="k4">"button"</span></span>
+<span class="line"><span class="k3">    @click</span><span class="k2">=</span><span class="k4">"form.validate({</span></span>
+<span class="line"><span class="k4">        only: ['name', 'email', 'phone'],</span></span>
+<span class="line"><span class="k4">        onSuccess: (response) => nextStep(),</span></span>
+<span class="line"><span class="k4">        onValidationError: (response) => /* ... */,</span></span>
+<span class="line"><span class="k4">    })"</span></span>
+<span class="line"><span class="k2">>Next Step&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span></code></pre></div>
+<p>وبالطبع، يمكنك أيضًا تنفيذ شيفرة استجابةً لنتيجة إرسال النموذج. تُرجع الدالة <code dir="ltr">submit</code> الخاصة بالنموذج وعد (promise) طلب Axios. وهذا يمنحك طريقة مريحة للوصول إلى حمولة الاستجابة، أو إعادة ضبط مدخلات النموذج عند نجاح الإرسال، أو معالجة الطلب الفاشل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">const</span><span class="k3"> submit</span><span class="k0"> =</span><span class="k2"> () </span><span class="k0">=></span><span class="k2"> form.</span><span class="k3">submit</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">    .</span><span class="k3">then</span><span class="k2">(</span><span class="k7">response</span><span class="k0"> =></span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">        form.</span><span class="k3">reset</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">        alert</span><span class="k2">(</span><span class="k4">'User created.'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    })</span></span>
+<span class="line"><span class="k2">    .</span><span class="k3">catch</span><span class="k2">(</span><span class="k7">error</span><span class="k0"> =></span><span class="k2"> {</span></span>
+<span class="line"><span class="k3">        alert</span><span class="k2">(</span><span class="k4">'An error occurred.'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    });</span></span></code></pre></div>
+<p>ويمكنك معرفة ما إذا كان طلب إرسال النموذج قيد التنفيذ بفحص الخاصية <code dir="ltr">processing</code> الخاصة بالنموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">button</span><span class="k3"> :disabled</span><span class="k2">=</span><span class="k4">"form.processing"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    Submit</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span></code></pre></div>
+
+<h3 id="using-react">استخدام React<a class="anchor" href="#using-react" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>باستخدام Laravel Precognition، يمكنك تقديم تجربة تحقق فوري لمستخدميك دون الحاجة إلى تكرار قواعد التحقق في تطبيق React الأمامي. ولتوضيح طريقة عملها، لنبنِ نموذجًا لإنشاء مستخدمين جدد في تطبيقنا.</p>
+<p>أولًا، لتفعيل Precognition لمسار ما، أضف البرمجية الوسيطة <code dir="ltr">HandlePrecognitiveRequests</code> إلى تعريف المسار. وأنشئ أيضًا <a href="/php-docs-ar/docs/validation/#form-request-validation">طلب نموذج</a> ليحتوي قواعد التحقق الخاصة بالمسار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Requests\StoreUserRequest</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">StoreUserRequest</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">([</span><span class="k1">HandlePrecognitiveRequests</span><span class="k0">::class</span><span class="k2">]);</span></span></code></pre></div>
+<p>بعد ذلك، ثبّت الدوال المساعدة للواجهة الأمامية من Laravel Precognition الخاصة بـReact عبر NPM:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k4"> laravel-precognition-react</span></span></code></pre></div>
+<p>بعد تثبيت حزمة Laravel Precognition، يمكنك إنشاء كائن نموذج باستخدام الدالة <code dir="ltr">useForm</code> من Precognition، مع تحديد فعل HTTP (<code dir="ltr">post</code>) والرابط المستهدف (<code dir="ltr">/users</code>) والبيانات الأولية للنموذج.</p>
+<p>لتفعيل التحقق الفوري، استمع إلى الحدثين <code dir="ltr">change</code> و<code dir="ltr">blur</code> لكل حقل إدخال. في معالج الحدث <code dir="ltr">change</code>، اضبط بيانات النموذج بالدالة <code dir="ltr">setData</code> مع تمرير اسم الحقل وقيمته الجديدة. ثم في معالج الحدث <code dir="ltr">blur</code> استدعِ التابع <code dir="ltr">validate</code> الخاص بالنموذج مع تمرير اسم الحقل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { useForm } </span><span class="k0">from</span><span class="k4"> 'laravel-precognition-react'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k0"> function</span><span class="k3"> Form</span><span class="k2">() {</span></span>
+<span class="line"><span class="k0">    const</span><span class="k1"> form</span><span class="k0"> =</span><span class="k3"> useForm</span><span class="k2">(</span><span class="k4">'post'</span><span class="k2">, </span><span class="k4">'/users'</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">        name: </span><span class="k4">''</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        email: </span><span class="k4">''</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    const</span><span class="k3"> submit</span><span class="k0"> =</span><span class="k2"> (</span><span class="k7">e</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">        e.</span><span class="k3">preventDefault</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        form.</span><span class="k3">submit</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">    };</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> (</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">form</span><span class="k3"> onSubmit</span><span class="k0">=</span><span class="k2">{submit}></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">label</span><span class="k3"> htmlFor</span><span class="k0">=</span><span class="k4">"name"</span><span class="k2">>Name&#x3C;/</span><span class="k6">label</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">input</span></span>
+<span class="line"><span class="k3">                id</span><span class="k0">=</span><span class="k4">"name"</span></span>
+<span class="line"><span class="k3">                value</span><span class="k0">=</span><span class="k2">{form.data.name}</span></span>
+<span class="line"><span class="k3">                onChange</span><span class="k0">=</span><span class="k2">{(</span><span class="k7">e</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> form.</span><span class="k3">setData</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, e.target.value)}</span></span>
+<span class="line"><span class="k3">                onBlur</span><span class="k0">=</span><span class="k2">{() </span><span class="k0">=></span><span class="k2"> form.</span><span class="k3">validate</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">)}</span></span>
+<span class="line"><span class="k2">            /></span></span>
+<span class="line"><span class="k2">            {form.</span><span class="k3">invalid</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>{form.errors.name}&#x3C;/</span><span class="k6">div</span><span class="k2">>}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">label</span><span class="k3"> htmlFor</span><span class="k0">=</span><span class="k4">"email"</span><span class="k2">>Email&#x3C;/</span><span class="k6">label</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">input</span></span>
+<span class="line"><span class="k3">                id</span><span class="k0">=</span><span class="k4">"email"</span></span>
+<span class="line"><span class="k3">                value</span><span class="k0">=</span><span class="k2">{form.data.email}</span></span>
+<span class="line"><span class="k3">                onChange</span><span class="k0">=</span><span class="k2">{(</span><span class="k7">e</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> form.</span><span class="k3">setData</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">, e.target.value)}</span></span>
+<span class="line"><span class="k3">                onBlur</span><span class="k0">=</span><span class="k2">{() </span><span class="k0">=></span><span class="k2"> form.</span><span class="k3">validate</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">)}</span></span>
+<span class="line"><span class="k2">            /></span></span>
+<span class="line"><span class="k2">            {form.</span><span class="k3">invalid</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>{form.errors.email}&#x3C;/</span><span class="k6">div</span><span class="k2">>}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">button</span><span class="k3"> disabled</span><span class="k0">=</span><span class="k2">{form.processing}></span></span>
+<span class="line"><span class="k2">                Create User</span></span>
+<span class="line"><span class="k2">            &#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">form</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">};</span></span></code></pre></div>
+<p>الآن، وأثناء ملء المستخدم للنموذج، ستوفّر Precognition نتائج تحقق فوري مبنية على قواعد التحقق في طلب النموذج الخاص بالمسار. وعند تغيير مدخلات النموذج، يُرسل إلى تطبيق Laravel طلب تحقق «استباقي» مؤجَّل (debounced). يمكنك ضبط مهلة التأجيل باستدعاء الدالة <code dir="ltr">setValidationTimeout</code> الخاصة بالنموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">form.</span><span class="k3">setValidationTimeout</span><span class="k2">(</span><span class="k1">3000</span><span class="k2">);</span></span></code></pre></div>
+<p>وعندما يكون طلب التحقق قيد التنفيذ، تكون الخاصية <code dir="ltr">validating</code> في النموذج <code dir="ltr">true</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{form.validating </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>Validating...&#x3C;/</span><span class="k6">div</span><span class="k2">>}</span></span></code></pre></div>
+<p>وتملأ أخطاء التحقق المُرجَعة أثناء طلب التحقق أو إرسال النموذج الكائنَ <code dir="ltr">errors</code> الخاص بالنموذج تلقائيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{form.</span><span class="k3">invalid</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>{form.errors.email}&#x3C;/</span><span class="k6">div</span><span class="k2">>}</span></span></code></pre></div>
+<p>ويمكنك معرفة ما إذا كان في النموذج أي أخطاء باستخدام الخاصية <code dir="ltr">hasErrors</code> الخاصة به:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{form.hasErrors </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>&#x3C;!-- ... -->&#x3C;/</span><span class="k6">div</span><span class="k2">>}</span></span></code></pre></div>
+<p>ويمكنك أيضًا معرفة ما إذا كان حقل ما قد اجتاز التحقق أو فشل فيه، بتمرير اسم الحقل إلى الدالتين <code dir="ltr">valid</code> و<code dir="ltr">invalid</code> الخاصتين بالنموذج على التوالي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{form.</span><span class="k3">valid</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">span</span><span class="k2">>✅&#x3C;/</span><span class="k6">span</span><span class="k2">>}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">{form.</span><span class="k3">invalid</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">span</span><span class="k2">>❌&#x3C;/</span><span class="k6">span</span><span class="k2">>}</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لا يظهر حقل الإدخال صالحًا أو غير صالح إلا بعد تغيير قيمته واستلام استجابة التحقق.</p>
+</div>
+<p>إذا كنت تتحقق من جزء من مدخلات النموذج باستخدام Precognition، فقد يفيدك مسح الأخطاء يدويًا. يمكنك تحقيق ذلك بالدالة <code dir="ltr">forgetError</code> الخاصة بالنموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">input</span></span>
+<span class="line"><span class="k3">    id</span><span class="k0">=</span><span class="k4">"avatar"</span></span>
+<span class="line"><span class="k3">    type</span><span class="k0">=</span><span class="k4">"file"</span></span>
+<span class="line"><span class="k3">    onChange</span><span class="k0">=</span><span class="k2">{(</span><span class="k7">e</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">        form.</span><span class="k3">setData</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">, e.target.files[</span><span class="k1">0</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        form.</span><span class="k3">forgetError</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }}</span></span>
+<span class="line"><span class="k2">></span></span></code></pre></div>
+<p>كما رأينا، يمكنك الاستماع إلى الحدث <code dir="ltr">blur</code> لحقل الإدخال والتحقق من كل حقل على حدة أثناء تفاعل المستخدم معه؛ لكنك قد تحتاج إلى التحقق من حقول لم يتفاعل معها المستخدم بعد. وهذا شائع عند بناء «معالج» (wizard)، حيث تريد التحقق من جميع الحقول الظاهرة، سواء تفاعل معها المستخدم أم لا، قبل الانتقال إلى الخطوة التالية.</p>
+<p>للقيام بذلك باستخدام Precognition، استدعِ التابع <code dir="ltr">validate</code> ومرّر أسماء الحقول التي تريد التحقق منها إلى مفتاح الإعداد <code dir="ltr">only</code>. ويمكنك معالجة نتيجة التحقق بدالتَي رد النداء <code dir="ltr">onSuccess</code> أو <code dir="ltr">onValidationError</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">button</span></span>
+<span class="line"><span class="k3">    type</span><span class="k0">=</span><span class="k4">"button"</span></span>
+<span class="line"><span class="k3">    onClick</span><span class="k0">=</span><span class="k2">{() </span><span class="k0">=></span><span class="k2"> form.</span><span class="k3">validate</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">        only: [</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'email'</span><span class="k2">, </span><span class="k4">'phone'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">        onSuccess</span><span class="k2">: (</span><span class="k7">response</span><span class="k2">) </span><span class="k0">=></span><span class="k3"> nextStep</span><span class="k2">(),</span></span>
+<span class="line"><span class="k3">        onValidationError</span><span class="k2">: (</span><span class="k7">response</span><span class="k2">) </span><span class="k0">=></span><span class="k5"> /* ... */</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    })}</span></span>
+<span class="line"><span class="k2">>Next Step&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span></code></pre></div>
+<p>وبالطبع، يمكنك أيضًا تنفيذ شيفرة استجابةً لنتيجة إرسال النموذج. تُرجع الدالة <code dir="ltr">submit</code> الخاصة بالنموذج وعد (promise) طلب Axios. وهذا يمنحك طريقة مريحة للوصول إلى حمولة الاستجابة، أو إعادة ضبط مدخلات النموذج عند نجاح إرسال النموذج، أو معالجة الطلب الفاشل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">const</span><span class="k3"> submit</span><span class="k0"> =</span><span class="k2"> (</span><span class="k7">e</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    e.</span><span class="k3">preventDefault</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    form.</span><span class="k3">submit</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">        .</span><span class="k3">then</span><span class="k2">(</span><span class="k7">response</span><span class="k0"> =></span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">            form.</span><span class="k3">reset</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">            alert</span><span class="k2">(</span><span class="k4">'User created.'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">        })</span></span>
+<span class="line"><span class="k2">        .</span><span class="k3">catch</span><span class="k2">(</span><span class="k7">error</span><span class="k0"> =></span><span class="k2"> {</span></span>
+<span class="line"><span class="k3">            alert</span><span class="k2">(</span><span class="k4">'An error occurred.'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"><span class="k2">};</span></span></code></pre></div>
+<p>ويمكنك معرفة ما إذا كان طلب إرسال النموذج قيد التنفيذ بفحص الخاصية <code dir="ltr">processing</code> الخاصة بالنموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">button</span><span class="k3"> disabled</span><span class="k2">=</span><span class="k4">{form.processing}</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    Submit</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span></code></pre></div>
+
+<h3 id="using-alpine">استخدام Alpine وBlade<a class="anchor" href="#using-alpine" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>باستخدام Laravel Precognition، يمكنك تقديم تجربة تحقق فوري لمستخدميك دون الحاجة إلى تكرار قواعد التحقق في تطبيق Alpine الأمامي. ولتوضيح طريقة عملها، لنبنِ نموذجًا لإنشاء مستخدمين جدد في تطبيقنا.</p>
+<p>أولًا، لتفعيل Precognition لمسار ما، أضف البرمجية الوسيطة <code dir="ltr">HandlePrecognitiveRequests</code> إلى تعريف المسار. وأنشئ أيضًا <a href="/php-docs-ar/docs/validation/#form-request-validation">طلب نموذج</a> ليحتوي قواعد التحقق الخاصة بالمسار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Requests\CreateUserRequest</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">CreateUserRequest</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">([</span><span class="k1">HandlePrecognitiveRequests</span><span class="k0">::class</span><span class="k2">]);</span></span></code></pre></div>
+<p>بعد ذلك، ثبّت الدوال المساعدة للواجهة الأمامية من Laravel Precognition الخاصة بـAlpine عبر NPM:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k4"> laravel-precognition-alpine</span></span></code></pre></div>
+<p>ثم سجّل إضافة Precognition في Alpine داخل الملف <code dir="ltr">resources/js/app.js</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> Alpine </span><span class="k0">from</span><span class="k4"> 'alpinejs'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> Precognition </span><span class="k0">from</span><span class="k4"> 'laravel-precognition-alpine'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">window.Alpine </span><span class="k0">=</span><span class="k2"> Alpine;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">Alpine.</span><span class="k3">plugin</span><span class="k2">(Precognition);</span></span>
+<span class="line"><span class="k2">Alpine.</span><span class="k3">start</span><span class="k2">();</span></span></code></pre></div>
+<p>بعد تثبيت حزمة Laravel Precognition وتسجيلها، يمكنك إنشاء كائن نموذج باستخدام «السحر» (magic) <code dir="ltr">$form</code> من Precognition، مع تحديد فعل HTTP (<code dir="ltr">post</code>) والرابط المستهدف (<code dir="ltr">/users</code>) والبيانات الأولية للنموذج.</p>
+<p>لتفعيل التحقق الفوري، اربط بيانات النموذج بحقل الإدخال المناسب ثم استمع إلى الحدث <code dir="ltr">change</code> لكل حقل. في معالج الحدث <code dir="ltr">change</code>، استدعِ التابع <code dir="ltr">validate</code> الخاص بالنموذج مع تمرير اسم الحقل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">form</span><span class="k3"> x-data</span><span class="k2">=</span><span class="k4">"{</span></span>
+<span class="line"><span class="k4">    form: $form('post', '/register', {</span></span>
+<span class="line"><span class="k4">        name: '',</span></span>
+<span class="line"><span class="k4">        email: '',</span></span>
+<span class="line"><span class="k4">    }),</span></span>
+<span class="line"><span class="k4">}"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    @csrf</span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">label</span><span class="k3"> for</span><span class="k2">=</span><span class="k4">"name"</span><span class="k2">>Name&#x3C;/</span><span class="k6">label</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">input</span></span>
+<span class="line"><span class="k3">        id</span><span class="k2">=</span><span class="k4">"name"</span></span>
+<span class="line"><span class="k3">        name</span><span class="k2">=</span><span class="k4">"name"</span></span>
+<span class="line"><span class="k3">        x-model</span><span class="k2">=</span><span class="k4">"form.name"</span></span>
+<span class="line"><span class="k3">        @change</span><span class="k2">=</span><span class="k4">"form.validate('name')"</span></span>
+<span class="line"><span class="k2">    /></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">template</span><span class="k3"> x-if</span><span class="k2">=</span><span class="k4">"form.invalid('name')"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k3"> x-text</span><span class="k2">=</span><span class="k4">"form.errors.name"</span><span class="k2">>&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">label</span><span class="k3"> for</span><span class="k2">=</span><span class="k4">"email"</span><span class="k2">>Email&#x3C;/</span><span class="k6">label</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">input</span></span>
+<span class="line"><span class="k3">        id</span><span class="k2">=</span><span class="k4">"email"</span></span>
+<span class="line"><span class="k3">        name</span><span class="k2">=</span><span class="k4">"email"</span></span>
+<span class="line"><span class="k3">        x-model</span><span class="k2">=</span><span class="k4">"form.email"</span></span>
+<span class="line"><span class="k3">        @change</span><span class="k2">=</span><span class="k4">"form.validate('email')"</span></span>
+<span class="line"><span class="k2">    /></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">template</span><span class="k3"> x-if</span><span class="k2">=</span><span class="k4">"form.invalid('email')"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k3"> x-text</span><span class="k2">=</span><span class="k4">"form.errors.email"</span><span class="k2">>&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">button</span><span class="k3"> :disabled</span><span class="k2">=</span><span class="k4">"form.processing"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        Create User</span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">form</span><span class="k2">></span></span></code></pre></div>
+<p>الآن، وأثناء ملء المستخدم للنموذج، ستوفّر Precognition نتائج تحقق فوري مبنية على قواعد التحقق في طلب النموذج الخاص بالمسار. وعند تغيير مدخلات النموذج، يُرسل إلى تطبيق Laravel طلب تحقق «استباقي» مؤجَّل (debounced). يمكنك ضبط مهلة التأجيل باستدعاء الدالة <code dir="ltr">setValidationTimeout</code> الخاصة بالنموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">form.</span><span class="k3">setValidationTimeout</span><span class="k2">(</span><span class="k1">3000</span><span class="k2">);</span></span></code></pre></div>
+<p>وعندما يكون طلب التحقق قيد التنفيذ، تكون الخاصية <code dir="ltr">validating</code> في النموذج <code dir="ltr">true</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k3"> x-if</span><span class="k2">=</span><span class="k4">"form.validating"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">>Validating...&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div>
+<p>وتملأ أخطاء التحقق المُرجَعة أثناء طلب التحقق أو إرسال النموذج الكائنَ <code dir="ltr">errors</code> الخاص بالنموذج تلقائيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k3"> x-if</span><span class="k2">=</span><span class="k4">"form.invalid('email')"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k3"> x-text</span><span class="k2">=</span><span class="k4">"form.errors.email"</span><span class="k2">>&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div>
+<p>ويمكنك معرفة ما إذا كان في النموذج أي أخطاء باستخدام الخاصية <code dir="ltr">hasErrors</code> الخاصة به:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k3"> x-if</span><span class="k2">=</span><span class="k4">"form.hasErrors"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">></span><span class="k5">&#x3C;!-- ... --></span><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div>
+<p>ويمكنك أيضًا معرفة ما إذا كان حقل ما قد اجتاز التحقق أو فشل فيه، بتمرير اسم الحقل إلى الدالتين <code dir="ltr">valid</code> و<code dir="ltr">invalid</code> الخاصتين بالنموذج على التوالي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k3"> x-if</span><span class="k2">=</span><span class="k4">"form.valid('email')"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">span</span><span class="k2">>✅&#x3C;/</span><span class="k6">span</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k3"> x-if</span><span class="k2">=</span><span class="k4">"form.invalid('email')"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">span</span><span class="k2">>❌&#x3C;/</span><span class="k6">span</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لا يظهر حقل الإدخال صالحًا أو غير صالح إلا بعد تغيير قيمته واستلام استجابة التحقق.</p>
+</div>
+<p>كما رأينا، يمكنك الاستماع إلى الحدث <code dir="ltr">change</code> لحقل الإدخال والتحقق من كل حقل على حدة أثناء تفاعل المستخدم معه؛ لكنك قد تحتاج إلى التحقق من حقول لم يتفاعل معها المستخدم بعد. وهذا شائع عند بناء «معالج» (wizard)، حيث تريد التحقق من جميع الحقول الظاهرة، سواء تفاعل معها المستخدم أم لا، قبل الانتقال إلى الخطوة التالية.</p>
+<p>للقيام بذلك باستخدام Precognition، استدعِ التابع <code dir="ltr">validate</code> ومرّر أسماء الحقول التي تريد التحقق منها إلى مفتاح الإعداد <code dir="ltr">only</code>. ويمكنك معالجة نتيجة التحقق بدالتَي رد النداء <code dir="ltr">onSuccess</code> أو <code dir="ltr">onValidationError</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">button</span></span>
+<span class="line"><span class="k3">    type</span><span class="k2">=</span><span class="k4">"button"</span></span>
+<span class="line"><span class="k3">    @click</span><span class="k2">=</span><span class="k4">"form.validate({</span></span>
+<span class="line"><span class="k4">        only: ['name', 'email', 'phone'],</span></span>
+<span class="line"><span class="k4">        onSuccess: (response) => nextStep(),</span></span>
+<span class="line"><span class="k4">        onValidationError: (response) => /* ... */,</span></span>
+<span class="line"><span class="k4">    })"</span></span>
+<span class="line"><span class="k2">>Next Step&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span></code></pre></div>
+<p>ويمكنك معرفة ما إذا كان طلب إرسال النموذج قيد التنفيذ بفحص الخاصية <code dir="ltr">processing</code> الخاصة بالنموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">button</span><span class="k3"> :disabled</span><span class="k2">=</span><span class="k4">"form.processing"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    Submit</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span></code></pre></div>
+
+<h4 id="repopulating-old-form-data">إعادة ملء بيانات النموذج القديمة<a class="anchor" href="#repopulating-old-form-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>في مثال إنشاء المستخدم أعلاه، نستخدم Precognition لإجراء التحقق الفوري؛ لكننا نرسل النموذج إلى الخادم بالطريقة التقليدية. لذلك ينبغي ملء النموذج بالمدخلات «القديمة» (old input) وأخطاء التحقق المُرجَعة من إرسال النموذج إلى الخادم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">form</span><span class="k3"> x-data</span><span class="k2">=</span><span class="k4">"{</span></span>
+<span class="line"><span class="k4">    form: $form('post', '/register', {</span></span>
+<span class="line"><span class="k4">        name: '{{ old('name') }}',</span></span>
+<span class="line"><span class="k4">        email: '{{ old('email') }}',</span></span>
+<span class="line"><span class="k4">    }).setErrors({{ Js::from($errors->messages()) }}),</span></span>
+<span class="line"><span class="k4">}"</span><span class="k2">></span></span></code></pre></div>
+<p>وبدلًا من ذلك، إذا أردت إرسال النموذج عبر XHR، فيمكنك استخدام الدالة <code dir="ltr">submit</code> الخاصة بالنموذج، وهي تُرجع وعد (promise) طلب Axios:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">form</span></span>
+<span class="line"><span class="k3">    x-data</span><span class="k2">=</span><span class="k4">"{</span></span>
+<span class="line"><span class="k4">        form: $form('post', '/register', {</span></span>
+<span class="line"><span class="k4">            name: '',</span></span>
+<span class="line"><span class="k4">            email: '',</span></span>
+<span class="line"><span class="k4">        }),</span></span>
+<span class="line"><span class="k4">        submit() {</span></span>
+<span class="line"><span class="k4">            this.form.submit()</span></span>
+<span class="line"><span class="k4">                .then(response => {</span></span>
+<span class="line"><span class="k4">                    this.form.reset();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k4">                    alert('User created.')</span></span>
+<span class="line"><span class="k4">                })</span></span>
+<span class="line"><span class="k4">                .catch(error => {</span></span>
+<span class="line"><span class="k4">                    alert('An error occurred.');</span></span>
+<span class="line"><span class="k4">                });</span></span>
+<span class="line"><span class="k4">        },</span></span>
+<span class="line"><span class="k4">    }"</span></span>
+<span class="line"><span class="k3">    @submit.prevent</span><span class="k2">=</span><span class="k4">"submit"</span></span>
+<span class="line"><span class="k2">></span></span></code></pre></div>
+
+<h3 id="configuring-axios">إعداد Axios<a class="anchor" href="#configuring-axios" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تستخدم مكتبات التحقق في Precognition عميل HTTP المسمى <a href="https://github.com/axios/axios" dir="ltr">Axios</a> لإرسال الطلبات إلى الجزء الخلفي من تطبيقك. وتسهيلًا عليك، يمكن تخصيص نسخة Axios إذا احتاج تطبيقك إلى ذلك. فعلى سبيل المثال، عند استخدام المكتبة <code dir="ltr">laravel-precognition-vue</code>، يمكنك إضافة ترويسات (headers) إضافية إلى كل طلب صادر من تطبيقك في الملف <code dir="ltr">resources/js/app.js</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { client } </span><span class="k0">from</span><span class="k4"> 'laravel-precognition-vue'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">client.</span><span class="k3">axios</span><span class="k2">().defaults.headers.common[</span><span class="k4">'Authorization'</span><span class="k2">] </span><span class="k0">=</span><span class="k2"> authToken;</span></span></code></pre></div>
+<p>أو، إذا كانت لديك نسخة Axios مُعدّة مسبقًا في تطبيقك، فيمكنك أن تطلب من Precognition استخدامها بدلًا من ذلك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> Axios </span><span class="k0">from</span><span class="k4"> 'axios'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { client } </span><span class="k0">from</span><span class="k4"> 'laravel-precognition-vue'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">window.axios </span><span class="k0">=</span><span class="k2"> Axios.</span><span class="k3">create</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">window.axios.defaults.headers.common[</span><span class="k4">'Authorization'</span><span class="k2">] </span><span class="k0">=</span><span class="k2"> authToken;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">client.</span><span class="k3">use</span><span class="k2">(window.axios)</span></span></code></pre></div>
+
+<h2 id="validating-arrays">التحقق من المصفوفات<a class="anchor" href="#validating-arrays" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك استخدام المحارف البديلة (wildcards) للتحقق من الحقول داخل المصفوفات أو الكائنات المتداخلة. ويطابق كل <code dir="ltr">*</code> جزءًا واحدًا من المسار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Validate email for all users in an array...</span></span>
+<span class="line"><span class="k2">form.</span><span class="k3">validate</span><span class="k2">(</span><span class="k4">'users.*.email'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Validate all fields in a profile object...</span></span>
+<span class="line"><span class="k2">form.</span><span class="k3">validate</span><span class="k2">(</span><span class="k4">'profile.*'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Validate all fields for all users...</span></span>
+<span class="line"><span class="k2">form.</span><span class="k3">validate</span><span class="k2">(</span><span class="k4">'users.*.*'</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="customizing-validation-rules">تخصيص قواعد التحقق<a class="anchor" href="#customizing-validation-rules" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك تخصيص قواعد التحقق المنفَّذة أثناء الطلب الاستباقي باستخدام التابع <code dir="ltr">isPrecognitive</code> الخاص بالطلب.</p>
+<p>فعلى سبيل المثال، في نموذج إنشاء مستخدم، قد نريد التحقق من أن كلمة المرور «غير مسرّبة» (uncompromised) عند الإرسال النهائي للنموذج فقط. أما في طلبات التحقق الاستباقية، فنكتفي بالتحقق من أن كلمة المرور مطلوبة وأن طولها 8 محارف على الأقل. وباستخدام التابع <code dir="ltr">isPrecognitive</code> يمكننا تخصيص القواعد المعرَّفة في طلب النموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Requests</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Http\FormRequest</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Validation\Rules\Password</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> StoreUserRequest</span><span class="k0"> extends</span><span class="k3"> FormRequest</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the validation rules that apply to the request.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@return</span><span class="k0"> array</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> rules</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">            'password'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">                'required'</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">                $this</span><span class="k0">-></span><span class="k3">isPrecognitive</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">                    ?</span><span class="k1"> Password</span><span class="k0">::</span><span class="k3">min</span><span class="k2">(</span><span class="k1">8</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">                    :</span><span class="k1"> Password</span><span class="k0">::</span><span class="k3">min</span><span class="k2">(</span><span class="k1">8</span><span class="k2">)</span><span class="k0">-></span><span class="k3">uncompromised</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">            ],</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">        ];</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="handling-file-uploads">التعامل مع رفع الملفات<a class="anchor" href="#handling-file-uploads" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>افتراضيًا، لا ترفع Laravel Precognition الملفات ولا تتحقق منها أثناء طلب التحقق الاستباقي. وهذا يضمن عدم رفع الملفات الكبيرة عدة مرات دون داعٍ.</p>
+<p>وبسبب هذا السلوك، تأكد من أن تطبيقك <a href="#customizing-validation-rules">يخصص قواعد التحقق في طلب النموذج المقابل</a> بحيث يكون الحقل مطلوبًا في عمليات الإرسال الكاملة للنموذج فقط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the validation rules that apply to the request.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k0"> array</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> rules</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        'avatar'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k0">            ...</span><span class="k1">$this</span><span class="k0">-></span><span class="k3">isPrecognitive</span><span class="k2">() </span><span class="k0">?</span><span class="k2"> [] </span><span class="k0">:</span><span class="k2"> [</span><span class="k4">'required'</span><span class="k2">],</span></span>
+<span class="line"><span class="k4">            'image'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">            'mimes:jpg,png'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">            'dimensions:ratio=3/2'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    ];</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا أردت تضمين الملفات في كل طلب تحقق، فيمكنك استدعاء الدالة <code dir="ltr">validateFiles</code> على نسخة النموذج في جهة العميل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">form.</span><span class="k3">validateFiles</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="managing-side-effects">إدارة الآثار الجانبية<a class="anchor" href="#managing-side-effects" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند إضافة البرمجية الوسيطة <code dir="ltr">HandlePrecognitiveRequests</code> إلى مسار ما، فكّر فيما إذا كانت هناك آثار جانبية في برمجيات وسيطة <em>أخرى</em> ينبغي تخطّيها أثناء الطلب الاستباقي.</p>
+<p>فعلى سبيل المثال، قد تكون لديك برمجية وسيطة تزيد العدد الإجمالي لـ«التفاعلات» التي يجريها كل مستخدم مع تطبيقك، لكنك قد لا ترغب في احتساب الطلبات الاستباقية تفاعلًا. ولتحقيق ذلك، يمكننا فحص التابع <code dir="ltr">isPrecognitive</code> الخاص بالطلب قبل زيادة عدّاد التفاعلات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Middleware</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Facades\Interaction</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Closure</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> InteractionMiddleware</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle an incoming request.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k1">Closure</span><span class="k2"> $next)</span><span class="k0">:</span><span class="k0"> mixed</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        if</span><span class="k2"> (</span><span class="k0">!</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">isPrecognitive</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k1">            Interaction</span><span class="k0">::</span><span class="k3">incrementFor</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">());</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $next($request);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="testing">الاختبار<a class="anchor" href="#testing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إذا أردت إرسال طلبات استباقية في اختباراتك، فإن الصنف <code dir="ltr">TestCase</code> في Laravel يتضمن دالة مساعدة (helper) اسمها <code dir="ltr">withPrecognition</code> تضيف ترويسة الطلب <code dir="ltr">Precognition</code>.</p>
+<p>وإضافة إلى ذلك، إذا أردت التأكد من نجاح الطلب الاستباقي، أي أنه لم يُرجع أي أخطاء تحقق، فيمكنك استخدام التابع <code dir="ltr">assertSuccessfulPrecognition</code> على الاستجابة:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c116t0" aria-controls="c116p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c116t1" aria-controls="c116p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c116p0" aria-labelledby="c116t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">it</span><span class="k2">(</span><span class="k4">'validates registration form with precognition'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">    $response </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">withPrecognition</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/register'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">            'name'</span><span class="k0"> =></span><span class="k4"> 'Taylor Otwell'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response</span><span class="k0">-></span><span class="k3">assertSuccessfulPrecognition</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">    expect</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">count</span><span class="k2">())</span><span class="k0">-></span><span class="k3">toBe</span><span class="k2">(</span><span class="k1">0</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c116p1" aria-labelledby="c116t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> test_it_validates_registration_form_with_precognition</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k2">    $response </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">withPrecognition</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/register'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">            'name'</span><span class="k0"> =></span><span class="k4"> 'Taylor Otwell'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response</span><span class="k0">-></span><span class="k3">assertSuccessfulPrecognition</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">assertSame</span><span class="k2">(</span><span class="k1">0</span><span class="k2">, </span><span class="k1">User</span><span class="k0">::</span><span class="k3">count</span><span class="k2">());</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/pint/"><small>السابق</small><bdi dir="ltr">Laravel Pint</bdi></a><a class="next" href="/php-docs-ar/docs/prompts/"><small>التالي</small>الأسئلة التفاعلية (Prompts)</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#live-validation">التحقق الفوري</a>
+<ul>
+<li><a href="#using-vue">استخدام Vue</a></li>
+<li><a href="#using-react">استخدام React</a></li>
+<li><a href="#using-alpine">استخدام Alpine وBlade</a></li>
+<li><a href="#configuring-axios">إعداد Axios</a></li>
+</ul>
+</li>
+<li><a href="#validating-arrays">التحقق من المصفوفات</a></li>
+<li><a href="#customizing-validation-rules">تخصيص قواعد التحقق</a></li>
+<li><a href="#handling-file-uploads">التعامل مع رفع الملفات</a></li>
+<li><a href="#managing-side-effects">إدارة الآثار الجانبية</a></li>
+<li><a href="#testing">الاختبار</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

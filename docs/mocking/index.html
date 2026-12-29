@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحاكاة (Mocking) | توثيق Laravel بالعربية</title>
+<meta name="description" content="عند اختبار تطبيقات Laravel، قد ترغب في «محاكاة» (mock) بعض أجزاء تطبيقك كي لا تُنفَّذ فعليًا أثناء اختبار معيّن. فمثلًا، عند اختبار متحكّم (controller) يطلق حدثًا، قد…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/mocking/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/mocking/">
+<meta property="og:title" content="المحاكاة (Mocking) | توثيق Laravel بالعربية">
+<meta property="og:description" content="عند اختبار تطبيقات Laravel، قد ترغب في «محاكاة» (mock) بعض أجزاء تطبيقك كي لا تُنفَّذ فعليًا أثناء اختبار معيّن. فمثلًا، عند اختبار متحكّم (controller) يطلق حدثًا، قد…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/mocking" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details open><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/" aria-current="page">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الاختبار</p>
+<article data-pagefind-body data-pagefind-meta="section:الاختبار">
+<h1>المحاكاة (Mocking)</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#mocking-objects">محاكاة الكائنات</a></li>
+<li><a href="#mocking-facades">محاكاة الواجهات الساكنة</a>
+<ul>
+<li><a href="#facade-spies">جواسيس الواجهات الساكنة</a></li>
+</ul>
+</li>
+<li><a href="#interacting-with-time">التعامل مع الوقت</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند اختبار تطبيقات Laravel، قد ترغب في «محاكاة» (mock) بعض أجزاء تطبيقك كي لا تُنفَّذ فعليًا أثناء اختبار معيّن. فمثلًا، عند اختبار متحكّم (controller) يطلق حدثًا، قد ترغب في محاكاة مستمعي الحدث كي لا يُنفَّذوا أثناء الاختبار. هذا يتيح لك اختبار استجابة HTTP الخاصة بالمتحكّم فقط دون الانشغال بتنفيذ المستمعين، إذ يمكن اختبار المستمعين في حالات اختبار مستقلة بهم.</p>
+<p>يوفّر Laravel دون إعداد مسبق توابع مفيدة لمحاكاة الأحداث والمهام (jobs) وغيرها من الواجهات الساكنة (facades). وتوفّر هذه الدوال المساعدة في الأساس طبقة تسهيل فوق Mockery، فلا تضطر إلى كتابة استدعاءات Mockery المعقدة يدويًا.</p>
+
+<h2 id="mocking-objects">محاكاة الكائنات<a class="anchor" href="#mocking-objects" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند محاكاة كائن سيُحقن في تطبيقك عبر <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a> (service container) في Laravel، عليك ربط النسخة المحاكاة بالحاوية بوصفها ربطًا من نوع <code dir="ltr">instance</code>. وهذا يوجّه الحاوية إلى استخدام النسخة المحاكاة من الكائن بدلًا من إنشاء الكائن بنفسها:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c107t0" aria-controls="c107p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c107t1" aria-controls="c107p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c107p0" aria-labelledby="c107t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Mockery</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Mockery\MockInterface</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'something can be mocked'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">instance</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">        Service</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">        Mockery</span><span class="k0">::</span><span class="k3">mock</span><span class="k2">(</span><span class="k1">Service</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">MockInterface</span><span class="k2"> $mock) {</span></span>
+<span class="line"><span class="k2">            $mock</span><span class="k0">-></span><span class="k3">expects</span><span class="k2">(</span><span class="k4">'process'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">        })</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c107p1" aria-labelledby="c107t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Mockery</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Mockery\MockInterface</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> test_something_can_be_mocked</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">instance</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">        Service</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">        Mockery</span><span class="k0">::</span><span class="k3">mock</span><span class="k2">(</span><span class="k1">Service</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">MockInterface</span><span class="k2"> $mock) {</span></span>
+<span class="line"><span class="k2">            $mock</span><span class="k0">-></span><span class="k3">expects</span><span class="k2">(</span><span class="k4">'process'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">        })</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+<p>ولتسهيل ذلك، يمكنك استخدام التابع <code dir="ltr">mock</code> الذي يوفّره صنف الاختبار الأساسي في Laravel. فالمثال التالي مثلًا مكافئ للمثال السابق:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Mockery\MockInterface</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$mock </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">mock</span><span class="k2">(</span><span class="k1">Service</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">MockInterface</span><span class="k2"> $mock) {</span></span>
+<span class="line"><span class="k2">    $mock</span><span class="k0">-></span><span class="k3">expects</span><span class="k2">(</span><span class="k4">'process'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يمكنك استخدام التابع <code dir="ltr">partialMock</code> عندما تحتاج إلى محاكاة بعض توابع الكائن فقط. أما التوابع التي لم تُحاكَ فستُنفَّذ بشكل طبيعي عند استدعائها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Mockery\MockInterface</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$mock </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">partialMock</span><span class="k2">(</span><span class="k1">Service</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">MockInterface</span><span class="k2"> $mock) {</span></span>
+<span class="line"><span class="k2">    $mock</span><span class="k0">-></span><span class="k3">expects</span><span class="k2">(</span><span class="k4">'process'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وبالمثل، إذا أردت <a href="http://docs.mockery.io/en/latest/reference/spies.html">مراقبة</a> كائن بجاسوس (spy)، فإن صنف الاختبار الأساسي في Laravel يوفّر التابع <code dir="ltr">spy</code> غلافًا مريحًا حول التابع <code dir="ltr">Mockery::spy</code>. الجواسيس تشبه المحاكيات (mocks)، لكنها تسجّل كل تفاعل بين الجاسوس والشيفرة قيد الاختبار، مما يتيح لك كتابة التأكيدات (assertions) بعد تنفيذ الشيفرة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$spy </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">spy</span><span class="k2">(</span><span class="k1">Service</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$spy</span><span class="k0">-></span><span class="k3">shouldHaveReceived</span><span class="k2">(</span><span class="k4">'process'</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="mocking-facades">محاكاة الواجهات الساكنة<a class="anchor" href="#mocking-facades" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>على خلاف استدعاءات التوابع الساكنة التقليدية، يمكن محاكاة <a href="/php-docs-ar/docs/facades/">الواجهات الساكنة</a> (facades)، بما فيها <a href="/php-docs-ar/docs/facades/#real-time-facades">الواجهات الساكنة الفورية</a>. وهذه ميزة كبيرة على التوابع الساكنة التقليدية، إذ تمنحك قابلية الاختبار نفسها التي تحصل عليها عند استخدام حقن التبعيات (dependency injection) التقليدي. وعند الاختبار، قد ترغب كثيرًا في محاكاة استدعاء لواجهة ساكنة في Laravel يحدث داخل أحد المتحكّمات. فلنأخذ مثلًا الإجراء التالي في متحكّم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> UserController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Retrieve a list of all users of the application.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> index</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $value </span><span class="k0">=</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">        ];</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>يمكننا محاكاة استدعاء الواجهة الساكنة <code dir="ltr">Cache</code> باستخدام التابع <code dir="ltr">expects</code>، الذي يُرجع نسخة من محاكي <a href="https://github.com/padraic/mockery" dir="ltr">Mockery</a>. ولأن Laravel هو من يستخرج الواجهات الساكنة ويديرها عبر <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a>، فإن قابليتها للاختبار أعلى بكثير من الصنف الساكن المعتاد. فلنحاكِ مثلًا استدعاءنا للتابع <code dir="ltr">get</code> في الواجهة الساكنة <code dir="ltr">Cache</code>:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c108t0" aria-controls="c108p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c108t1" aria-controls="c108p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c108p0" aria-labelledby="c108t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'get index'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    Cache</span><span class="k0">::</span><span class="k3">expects</span><span class="k2">(</span><span class="k4">'get'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">andReturn</span><span class="k2">(</span><span class="k4">'value'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c108p1" aria-labelledby="c108t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> Tests\Feature</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Tests\TestCase</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> UserControllerTest</span><span class="k0"> extends</span><span class="k3"> TestCase</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> test_get_index</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Cache</span><span class="k0">::</span><span class="k3">expects</span><span class="k2">(</span><span class="k4">'get'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">andReturn</span><span class="k2">(</span><span class="k4">'value'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        $response </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>يجب ألا تحاكي الواجهة الساكنة <code dir="ltr">Request</code>. بدلًا من ذلك، مرّر المدخلات التي تريدها إلى <a href="/php-docs-ar/docs/http-tests/">توابع اختبار HTTP</a> مثل <code dir="ltr">get</code> و<code dir="ltr">post</code> عند تشغيل الاختبار. وبالمثل، بدلًا من محاكاة الواجهة الساكنة <code dir="ltr">Config</code>، استدعِ التابع <code dir="ltr">Config::set</code> في اختباراتك.</p>
+</div>
+
+<h3 id="facade-spies">جواسيس الواجهات الساكنة<a class="anchor" href="#facade-spies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت <a href="http://docs.mockery.io/en/latest/reference/spies.html">مراقبة</a> واجهة ساكنة بجاسوس، يمكنك استدعاء التابع <code dir="ltr">spy</code> على الواجهة الساكنة المعنية. الجواسيس تشبه المحاكيات، لكنها تسجّل كل تفاعل بين الجاسوس والشيفرة قيد الاختبار، مما يتيح لك كتابة التأكيدات بعد تنفيذ الشيفرة:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c109t0" aria-controls="c109p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c109t1" aria-controls="c109p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c109p0" aria-labelledby="c109t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'values are stored in cache'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    Cache</span><span class="k0">::</span><span class="k3">spy</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response</span><span class="k0">-></span><span class="k3">assertStatus</span><span class="k2">(</span><span class="k1">200</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    Cache</span><span class="k0">::</span><span class="k3">shouldHaveReceived</span><span class="k2">(</span><span class="k4">'put'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k1">10</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c109p1" aria-labelledby="c109t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> test_values_are_stored_in_cache</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Cache</span><span class="k0">::</span><span class="k3">spy</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response</span><span class="k0">-></span><span class="k3">assertStatus</span><span class="k2">(</span><span class="k1">200</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    Cache</span><span class="k0">::</span><span class="k3">shouldHaveReceived</span><span class="k2">(</span><span class="k4">'put'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k1">10</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+
+<h2 id="interacting-with-time">التعامل مع الوقت<a class="anchor" href="#interacting-with-time" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند الاختبار، قد تحتاج أحيانًا إلى تعديل الوقت الذي تُرجعه دوال مساعدة مثل <code dir="ltr">now</code> أو <code dir="ltr">Illuminate\Support\Carbon::now()</code>. لحسن الحظ، يتضمن صنف اختبار الميزات الأساسي في Laravel دوال مساعدة تتيح لك التحكم في الوقت الحالي:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c110t0" aria-controls="c110p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c110t1" aria-controls="c110p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c110p0" aria-labelledby="c110t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'time can be manipulated'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Travel into the future...</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">milliseconds</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">seconds</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">minutes</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">hours</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">days</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">weeks</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">years</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Travel into the past...</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k0">-</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">hours</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Travel to an explicit time...</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travelTo</span><span class="k2">(</span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">minus</span><span class="k2">(</span><span class="k3">hours</span><span class="k2">: </span><span class="k1">6</span><span class="k2">));</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Return back to the present time...</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travelBack</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c110p1" aria-labelledby="c110t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> test_time_can_be_manipulated</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // Travel into the future...</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">milliseconds</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">seconds</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">minutes</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">hours</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">days</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">weeks</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">years</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Travel into the past...</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k0">-</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">hours</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Travel to an explicit time...</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travelTo</span><span class="k2">(</span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">minus</span><span class="k2">(</span><span class="k3">hours</span><span class="k2">: </span><span class="k1">6</span><span class="k2">));</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Return back to the present time...</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travelBack</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+<p>يمكنك أيضًا تمرير دالة مغلقة (closure) إلى توابع السفر عبر الزمن المختلفة. ستُستدعى الدالة المغلقة والوقت مجمَّد عند اللحظة المحددة. وبعد انتهاء تنفيذها يعود الوقت إلى مجراه الطبيعي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">days</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Test something five days into the future...</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">travelTo</span><span class="k2">(</span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">minus</span><span class="k2">(</span><span class="k3">days</span><span class="k2">: </span><span class="k1">10</span><span class="k2">), </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Test something during a given moment...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يمكن استخدام التابع <code dir="ltr">freezeTime</code> لتجميد الوقت الحالي. وبالمثل، يجمّد التابع <code dir="ltr">freezeSecond</code> الوقت الحالي لكن عند بداية الثانية الحالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Carbon</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Freeze time and resume normal time after executing closure...</span></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">freezeTime</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Carbon</span><span class="k2"> $time) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Freeze time at the current second and resume normal time after executing closure...</span></span>
+<span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">freezeSecond</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Carbon</span><span class="k2"> $time) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وكما تتوقع، فإن جميع التوابع المذكورة أعلاه مفيدة أساسًا لاختبار سلوك التطبيق المرتبط بالوقت، مثل قفل المنشورات الخاملة في منتدى نقاش:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c111t0" aria-controls="c111p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c111t1" aria-controls="c111p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c111p0" aria-labelledby="c111t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Thread</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'forum threads lock after one week of inactivity'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">    $thread </span><span class="k0">=</span><span class="k1"> Thread</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">1</span><span class="k2">)</span><span class="k0">-></span><span class="k3">week</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">    expect</span><span class="k2">($thread</span><span class="k0">-></span><span class="k3">isLockedByInactivity</span><span class="k2">())</span><span class="k0">-></span><span class="k3">toBeTrue</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c111p1" aria-labelledby="c111t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Thread</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> test_forum_threads_lock_after_one_week_of_inactivity</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k2">    $thread </span><span class="k0">=</span><span class="k1"> Thread</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">travel</span><span class="k2">(</span><span class="k1">1</span><span class="k2">)</span><span class="k0">-></span><span class="k3">week</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">assertTrue</span><span class="k2">($thread</span><span class="k0">-></span><span class="k3">isLockedByInactivity</span><span class="k2">());</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/database-testing/"><small>السابق</small>اختبار قاعدة البيانات</a><a class="next" href="/php-docs-ar/docs/billing/"><small>التالي</small><bdi dir="ltr">Laravel Cashier (Stripe)</bdi></a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#mocking-objects">محاكاة الكائنات</a></li>
+<li><a href="#mocking-facades">محاكاة الواجهات الساكنة</a>
+<ul>
+<li><a href="#facade-spies">جواسيس الواجهات الساكنة</a></li>
+</ul>
+</li>
+<li><a href="#interacting-with-time">التعامل مع الوقت</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

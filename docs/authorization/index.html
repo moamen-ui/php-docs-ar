@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التفويض | توثيق Laravel بالعربية</title>
+<meta name="description" content="إضافةً إلى خدمات المصادقة المدمجة، يوفّر Laravel طريقة بسيطة لتفويض إجراءات المستخدمين على مورد معيّن. فمثلًا، حتى لو كان المستخدم مصادَقًا عليه، فقد لا يكون مفوَّضًا…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/authorization/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/authorization/">
+<meta property="og:title" content="التفويض | توثيق Laravel بالعربية">
+<meta property="og:description" content="إضافةً إلى خدمات المصادقة المدمجة، يوفّر Laravel طريقة بسيطة لتفويض إجراءات المستخدمين على مورد معيّن. فمثلًا، حتى لو كان المستخدم مصادَقًا عليه، فقد لا يكون مفوَّضًا…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/authorization" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details open><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/" aria-current="page">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الأمان</p>
+<article data-pagefind-body data-pagefind-meta="section:الأمان">
+<h1>التفويض</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#gates">البوابات</a>
+<ul>
+<li><a href="#writing-gates">كتابة البوابات</a></li>
+<li><a href="#authorizing-actions-via-gates">تفويض الإجراءات</a></li>
+<li><a href="#gate-responses">استجابات البوابات</a></li>
+<li><a href="#intercepting-gate-checks">اعتراض فحوص البوابات</a></li>
+<li><a href="#inline-authorization">التفويض المضمَّن</a></li>
+</ul>
+</li>
+<li><a href="#creating-policies">إنشاء السياسات</a>
+<ul>
+<li><a href="#generating-policies">توليد السياسات</a></li>
+<li><a href="#registering-policies">تسجيل السياسات</a></li>
+</ul>
+</li>
+<li><a href="#writing-policies">كتابة السياسات</a>
+<ul>
+<li><a href="#policy-methods">توابع السياسة</a></li>
+<li><a href="#policy-responses">استجابات السياسات</a></li>
+<li><a href="#methods-without-models">توابع بلا نماذج</a></li>
+<li><a href="#guest-users">المستخدمون الضيوف</a></li>
+<li><a href="#policy-filters">مرشحات السياسات</a></li>
+</ul>
+</li>
+<li><a href="#authorizing-actions-using-policies">تفويض الإجراءات باستخدام السياسات</a>
+<ul>
+<li><a href="#via-the-user-model">عبر نموذج المستخدم</a></li>
+<li><a href="#via-the-gate-facade">عبر الواجهة الساكنة <code dir="ltr">Gate</code></a></li>
+<li><a href="#via-middleware">عبر البرمجيات الوسيطة</a></li>
+<li><a href="#via-blade-templates">عبر قوالب Blade</a></li>
+<li><a href="#supplying-additional-context">تمرير سياق إضافي</a></li>
+</ul>
+</li>
+<li><a href="#authorization-and-inertia">التفويض وInertia</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إضافةً إلى خدمات <a href="/php-docs-ar/docs/authentication/">المصادقة</a> المدمجة، يوفّر Laravel طريقة بسيطة لتفويض إجراءات المستخدمين على مورد معيّن. فمثلًا، حتى لو كان المستخدم مصادَقًا عليه، فقد لا يكون مفوَّضًا بتحديث بعض نماذج Eloquent أو سجلات قاعدة البيانات التي يديرها تطبيقك أو حذفها. وتوفّر ميزات التفويض في Laravel طريقة سهلة ومنظمة لإدارة هذه الأنواع من فحوص التفويض.</p>
+<p>يوفّر Laravel طريقتين أساسيتين لتفويض الإجراءات: <a href="#gates">البوابات (gates)</a> و<a href="#creating-policies">السياسات (policies)</a>. يمكنك تشبيه البوابات والسياسات بالمسارات والمتحكّمات. فالبوابات تقدّم أسلوبًا بسيطًا للتفويض قائمًا على الدوال المغلقة (closures)، بينما تجمع السياسات، مثل المتحكّمات، المنطق المتعلق بنموذج أو مورد معيّن. وسنستعرض في هذا التوثيق البوابات أولًا ثم السياسات.</p>
+<p>لا تحتاج إلى الاختيار بين استخدام البوابات وحدها أو السياسات وحدها عند بناء تطبيق. فمن المرجّح أن تضم معظم التطبيقات مزيجًا من البوابات والسياسات، وهذا أمر مقبول تمامًا! وتناسب البوابات الإجراءات غير المرتبطة بأي نموذج أو مورد، مثل عرض لوحة تحكم المسؤول. في المقابل، ينبغي استخدام السياسات عندما تريد تفويض إجراء على نموذج أو مورد معيّن.</p>
+
+<h2 id="gates">البوابات<a class="anchor" href="#gates" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="writing-gates">كتابة البوابات<a class="anchor" href="#writing-gates" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>تُعدّ البوابات طريقة رائعة لتعلّم أساسيات ميزات التفويض في Laravel؛ غير أنه ينبغي أن تفكّر في استخدام <a href="#creating-policies">السياسات</a> لتنظيم قواعد التفويض عند بناء تطبيقات Laravel متينة.</p>
+</div>
+<p>البوابات هي ببساطة دوال مغلقة تحدّد ما إذا كان المستخدم مفوَّضًا بتنفيذ إجراء معيّن. وتُعرَّف البوابات عادةً داخل التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> باستخدام الواجهة الساكنة <code dir="ltr">Gate</code>. وتستقبل البوابات دائمًا نسخة المستخدم وسيطًا أول، ويمكنها اختياريًا استقبال وسائط إضافية مثل نموذج Eloquent ذي صلة.</p>
+<p>في هذا المثال، سنعرّف بوابة تحدّد ما إذا كان بإمكان المستخدم تحديث نموذج <code dir="ltr">App\Models\Post</code> معيّن. وتُنجز البوابة ذلك بمقارنة <code dir="ltr">id</code> المستخدم مع <code dir="ltr">user_id</code> للمستخدم الذي أنشأ المنشور:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Gate</span><span class="k0">::</span><span class="k3">define</span><span class="k2">(</span><span class="k4">'update-post'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $post</span><span class="k0">-></span><span class="k2">user_id;</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وكما في المتحكّمات، يمكن أيضًا تعريف البوابات باستخدام مصفوفة صنف وتابع (class callback array):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Policies\PostPolicy</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Gate</span><span class="k0">::</span><span class="k3">define</span><span class="k2">(</span><span class="k4">'update-post'</span><span class="k2">, [</span><span class="k1">PostPolicy</span><span class="k0">::class</span><span class="k2">, </span><span class="k4">'update'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="authorizing-actions-via-gates">تفويض الإجراءات<a class="anchor" href="#authorizing-actions-via-gates" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لتفويض إجراء باستخدام البوابات، ينبغي أن تستخدم أحد التابعين <code dir="ltr">allows</code> أو <code dir="ltr">denies</code> اللذين توفّرهما الواجهة الساكنة <code dir="ltr">Gate</code>. لاحظ أنك لست مضطرًا إلى تمرير المستخدم المصادَق عليه حاليًا إلى هذين التابعين، فسيتولى Laravel تلقائيًا تمرير المستخدم إلى الدالة المغلقة للبوابة. ومن المعتاد استدعاء توابع التفويض الخاصة بالبوابات داخل متحكّمات تطبيقك قبل تنفيذ إجراء يتطلب تفويضًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\RedirectResponse</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PostController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Update the given post.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k1">Post</span><span class="k2"> $post)</span><span class="k0">:</span><span class="k1"> RedirectResponse</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        if</span><span class="k2"> (</span><span class="k0">!</span><span class="k1"> Gate</span><span class="k0">::</span><span class="k3">allows</span><span class="k2">(</span><span class="k4">'update-post'</span><span class="k2">, $post)) {</span></span>
+<span class="line"><span class="k3">            abort</span><span class="k2">(</span><span class="k1">403</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Update the post...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/posts'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا أردت معرفة ما إذا كان مستخدم غير المستخدم المصادَق عليه حاليًا مفوَّضًا بتنفيذ إجراء ما، فيمكنك استخدام التابع <code dir="ltr">forUser</code> في الواجهة الساكنة <code dir="ltr">Gate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Gate</span><span class="k0">::</span><span class="k3">forUser</span><span class="k2">($user)</span><span class="k0">-></span><span class="k3">allows</span><span class="k2">(</span><span class="k4">'update-post'</span><span class="k2">, $post)) {</span></span>
+<span class="line"><span class="k5">    // The user can update the post...</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Gate</span><span class="k0">::</span><span class="k3">forUser</span><span class="k2">($user)</span><span class="k0">-></span><span class="k3">denies</span><span class="k2">(</span><span class="k4">'update-post'</span><span class="k2">, $post)) {</span></span>
+<span class="line"><span class="k5">    // The user can't update the post...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ويمكنك تفويض عدة إجراءات دفعة واحدة باستخدام التابع <code dir="ltr">any</code> أو <code dir="ltr">none</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Gate</span><span class="k0">::</span><span class="k3">any</span><span class="k2">([</span><span class="k4">'update-post'</span><span class="k2">, </span><span class="k4">'delete-post'</span><span class="k2">], $post)) {</span></span>
+<span class="line"><span class="k5">    // The user can update or delete the post...</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Gate</span><span class="k0">::</span><span class="k3">none</span><span class="k2">([</span><span class="k4">'update-post'</span><span class="k2">, </span><span class="k4">'delete-post'</span><span class="k2">], $post)) {</span></span>
+<span class="line"><span class="k5">    // The user can't update or delete the post...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="authorizing-or-throwing-exceptions">التفويض أو رمي الاستثناءات<a class="anchor" href="#authorizing-or-throwing-exceptions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت محاولة تفويض إجراء ورمي الاستثناء <code dir="ltr">Illuminate\Auth\Access\AuthorizationException</code> تلقائيًا في حال عدم السماح للمستخدم بتنفيذه، فيمكنك استخدام التابع <code dir="ltr">authorize</code> في الواجهة الساكنة <code dir="ltr">Gate</code>. ويحوّل Laravel نسخ <code dir="ltr">AuthorizationException</code> تلقائيًا إلى استجابة HTTP بالرمز 403:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">authorize</span><span class="k2">(</span><span class="k4">'update-post'</span><span class="k2">, $post);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// The action is authorized...</span></span></code></pre></div>
+
+<h4 id="gates-supplying-additional-context">تمرير سياق إضافي<a class="anchor" href="#gates-supplying-additional-context" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن لتوابع البوابات المخصصة لتفويض القدرات (abilities) وهي <code dir="ltr">allows</code> و<code dir="ltr">denies</code> و<code dir="ltr">check</code> و<code dir="ltr">any</code> و<code dir="ltr">none</code> و<code dir="ltr">authorize</code> و<code dir="ltr">can</code> و<code dir="ltr">cannot</code>، ولـ<a href="#via-blade-templates">توجيهات Blade</a> الخاصة بالتفويض وهي <code dir="ltr">@can</code> و<code dir="ltr">@cannot</code> و<code dir="ltr">@canany</code>، أن تستقبل مصفوفة وسيطًا ثانيًا. وتُمرَّر عناصر هذه المصفوفة معاملات إلى الدالة المغلقة للبوابة، ويمكن استخدامها سياقًا إضافيًا عند اتخاذ قرارات التفويض:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Category</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">define</span><span class="k2">(</span><span class="k4">'create-post'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Category</span><span class="k2"> $category, </span><span class="k0">bool</span><span class="k2"> $pinned) {</span></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> (</span><span class="k0">!</span><span class="k2"> $user</span><span class="k0">-></span><span class="k3">canPublishToGroup</span><span class="k2">($category</span><span class="k0">-></span><span class="k2">group)) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> false</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    } </span><span class="k0">elseif</span><span class="k2"> ($pinned </span><span class="k0">&#x26;&#x26;</span><span class="k0"> !</span><span class="k2"> $user</span><span class="k0">-></span><span class="k3">canPinPosts</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> false</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> true</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Gate</span><span class="k0">::</span><span class="k3">check</span><span class="k2">(</span><span class="k4">'create-post'</span><span class="k2">, [$category, $pinned])) {</span></span>
+<span class="line"><span class="k5">    // The user can create the post...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="gate-responses">استجابات البوابات<a class="anchor" href="#gate-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>حتى الآن، تناولنا فقط البوابات التي تُرجع قيمًا منطقية بسيطة. ومع ذلك، قد ترغب أحيانًا في إرجاع استجابة أكثر تفصيلًا، تتضمن رسالة خطأ. ولفعل ذلك، يمكنك إرجاع الكائن <code dir="ltr">Illuminate\Auth\Access\Response</code> من بوابتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Auth\Access\Response</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">define</span><span class="k2">(</span><span class="k4">'edit-settings'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">isAdmin</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">allow</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">deny</span><span class="k2">(</span><span class="k4">'You must be an administrator.'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وحتى عندما تُرجع استجابة تفويض من بوابتك، سيظل التابع <code dir="ltr">Gate::allows</code> يُرجع قيمة منطقية بسيطة؛ ومع ذلك يمكنك استخدام التابع <code dir="ltr">Gate::inspect</code> للحصول على استجابة التفويض الكاملة التي أرجعتها البوابة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Gate</span><span class="k0">::</span><span class="k3">inspect</span><span class="k2">(</span><span class="k4">'edit-settings'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> ($response</span><span class="k0">-></span><span class="k3">allowed</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k5">    // The action is authorized...</span></span>
+<span class="line"><span class="k2">} </span><span class="k0">else</span><span class="k2"> {</span></span>
+<span class="line"><span class="k1">    echo</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">message</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وعند استخدام التابع <code dir="ltr">Gate::authorize</code>، الذي يرمي الاستثناء <code dir="ltr">AuthorizationException</code> إذا لم يكن الإجراء مفوَّضًا، تُمرَّر رسالة الخطأ التي تقدّمها استجابة التفويض إلى استجابة HTTP:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">authorize</span><span class="k2">(</span><span class="k4">'edit-settings'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// The action is authorized...</span></span></code></pre></div>
+
+<h4 id="customizing-gate-response-status">تخصيص رمز حالة استجابة HTTP<a class="anchor" href="#customizing-gate-response-status" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند رفض إجراء عبر بوابة، تُرجع استجابة HTTP بالرمز <code dir="ltr">403</code>؛ ومع ذلك قد يكون من المفيد أحيانًا إرجاع رمز حالة HTTP مختلف. ويمكنك تخصيص رمز حالة HTTP المُرجَع عند فشل فحص التفويض باستخدام الدالة البانية الساكنة (static constructor) <code dir="ltr">denyWithStatus</code> في الصنف <code dir="ltr">Illuminate\Auth\Access\Response</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Auth\Access\Response</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">define</span><span class="k2">(</span><span class="k4">'edit-settings'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">isAdmin</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">allow</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">denyWithStatus</span><span class="k2">(</span><span class="k1">404</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ولأن إخفاء الموارد عبر استجابة <code dir="ltr">404</code> نمط شائع جدًا في تطبيقات الويب، يتوفر التابع <code dir="ltr">denyAsNotFound</code> للتسهيل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Auth\Access\Response</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">define</span><span class="k2">(</span><span class="k4">'edit-settings'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">isAdmin</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">allow</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">denyAsNotFound</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="intercepting-gate-checks">اعتراض فحوص البوابات<a class="anchor" href="#intercepting-gate-checks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في منح جميع القدرات لمستخدم معيّن. يمكنك استخدام التابع <code dir="ltr">before</code> لتعريف دالة مغلقة تُنفَّذ قبل جميع فحوص التفويض الأخرى:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">before</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k0">string</span><span class="k2"> $ability) {</span></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> ($user</span><span class="k0">-></span><span class="k3">isAdministrator</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> true</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>إذا أرجعت الدالة المغلقة <code dir="ltr">before</code> نتيجة غير <code dir="ltr">null</code>، فستُعدّ هذه النتيجة هي نتيجة فحص التفويض.</p>
+<p>ويمكنك استخدام التابع <code dir="ltr">after</code> لتعريف دالة مغلقة تُنفَّذ بعد جميع فحوص التفويض الأخرى:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">after</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k0">string</span><span class="k2"> $ability, </span><span class="k0">bool</span><span class="k2">|</span><span class="k0">null</span><span class="k2"> $result, </span><span class="k0">mixed</span><span class="k2"> $arguments) {</span></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> ($user</span><span class="k0">-></span><span class="k3">isAdministrator</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> true</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ولا تتجاوز القيم التي تُرجعها الدوال المغلقة <code dir="ltr">after</code> نتيجة فحص التفويض ما لم تكن البوابة أو السياسة قد أرجعت <code dir="ltr">null</code>.</p>
+
+<h3 id="inline-authorization">التفويض المضمَّن<a class="anchor" href="#inline-authorization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في معرفة ما إذا كان المستخدم المصادَق عليه حاليًا مفوَّضًا بتنفيذ إجراء معيّن دون كتابة بوابة مخصصة لذلك الإجراء. يتيح لك Laravel تنفيذ هذا النوع من فحوص التفويض «المضمَّن» (inline) عبر التابعين <code dir="ltr">Gate::allowIf</code> و<code dir="ltr">Gate::denyIf</code>. ولا ينفّذ التفويض المضمَّن أي <a href="#intercepting-gate-checks">خطافات تفويض «before» أو «after»</a> معرَّفة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">allowIf</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) => $user</span><span class="k0">-></span><span class="k3">isAdministrator</span><span class="k2">());</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">denyIf</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) => $user</span><span class="k0">-></span><span class="k3">banned</span><span class="k2">());</span></span></code></pre></div>
+<p>إذا لم يكن الإجراء مفوَّضًا أو لم يكن هناك مستخدم مصادَق عليه حاليًا، فسيرمي Laravel تلقائيًا الاستثناء <code dir="ltr">Illuminate\Auth\Access\AuthorizationException</code>. ويحوّل معالج الاستثناءات في Laravel نسخ <code dir="ltr">AuthorizationException</code> تلقائيًا إلى استجابة HTTP بالرمز 403.</p>
+
+<h2 id="creating-policies">إنشاء السياسات<a class="anchor" href="#creating-policies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="generating-policies">توليد السياسات<a class="anchor" href="#generating-policies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>السياسات هي أصناف تنظّم منطق التفويض حول نموذج أو مورد معيّن. فمثلًا، إذا كان تطبيقك مدونة، فقد يكون لديك النموذج <code dir="ltr">App\Models\Post</code> والسياسة المقابلة له <code dir="ltr">App\Policies\PostPolicy</code> لتفويض إجراءات المستخدمين مثل إنشاء المنشورات أو تحديثها.</p>
+<p>يمكنك توليد سياسة باستخدام أمر Artisan <code dir="ltr">make:policy</code>. وستوضع السياسة المولَّدة في المجلد <code dir="ltr">app/Policies</code>. وإذا لم يكن هذا المجلد موجودًا في تطبيقك، فسينشئه Laravel لك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:policy</span><span class="k4"> PostPolicy</span></span></code></pre></div>
+<p>يولّد الأمر <code dir="ltr">make:policy</code> صنف سياسة فارغًا. وإذا أردت توليد صنف يتضمن أمثلة على توابع السياسة المتعلقة بعرض المورد وإنشائه وتحديثه وحذفه، فيمكنك تمرير الخيار <code dir="ltr">--model</code> عند تنفيذ الأمر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:policy</span><span class="k4"> PostPolicy</span><span class="k1"> --model=Post</span></span></code></pre></div>
+
+<h3 id="registering-policies">تسجيل السياسات<a class="anchor" href="#registering-policies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="policy-discovery">اكتشاف السياسات<a class="anchor" href="#policy-discovery" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، يكتشف Laravel السياسات تلقائيًا ما دام النموذج والسياسة يتبعان اصطلاحات التسمية المعتمدة في Laravel. وتحديدًا، يجب أن تكون السياسات في مجلد <code dir="ltr">Policies</code> يقع في المجلد الذي يحتوي على نماذجك أو في مجلد أعلى منه. فمثلًا، قد توضع النماذج في المجلد <code dir="ltr">app/Models</code> بينما توضع السياسات في المجلد <code dir="ltr">app/Policies</code>. وفي هذه الحالة، سيبحث Laravel عن السياسات في <code dir="ltr">app/Models/Policies</code> ثم في <code dir="ltr">app/Policies</code>. إضافةً إلى ذلك، يجب أن يطابق اسم السياسة اسم النموذج وينتهي باللاحقة <code dir="ltr">Policy</code>. فالنموذج <code dir="ltr">User</code> يقابله صنف السياسة <code dir="ltr">UserPolicy</code>.</p>
+<p>وإذا أردت تعريف منطق خاص بك لاكتشاف السياسات، فيمكنك تسجيل دالة رد نداء (callback) مخصصة لاكتشاف السياسات باستخدام التابع <code dir="ltr">Gate::guessPolicyNamesUsing</code>. وينبغي عادةً استدعاء هذا التابع من داخل التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">guessPolicyNamesUsing</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $modelClass) {</span></span>
+<span class="line"><span class="k5">    // Return the name of the policy class for the given model...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="manually-registering-policies">تسجيل السياسات يدويًا<a class="anchor" href="#manually-registering-policies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>باستخدام الواجهة الساكنة <code dir="ltr">Gate</code>، يمكنك تسجيل السياسات والنماذج المقابلة لها يدويًا داخل التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Policies\OrderPolicy</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Gate</span><span class="k0">::</span><span class="k3">policy</span><span class="k2">(</span><span class="k1">Order</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">OrderPolicy</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكنك وضع سمة PHP (attribute) <code dir="ltr">UsePolicy</code> على صنف النموذج لإعلام Laravel بالسياسة المقابلة له:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Policies\OrderPolicy</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Attributes\UsePolicy</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Model</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">UsePolicy</span><span class="k2">(</span><span class="k1">OrderPolicy</span><span class="k0">::class</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> Order</span><span class="k0"> extends</span><span class="k3"> Model</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    //</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="writing-policies">كتابة السياسات<a class="anchor" href="#writing-policies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="policy-methods">توابع السياسة<a class="anchor" href="#policy-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد تسجيل صنف السياسة، يمكنك إضافة توابع لكل إجراء تفوّضه. فمثلًا، لنعرّف تابعًا <code dir="ltr">update</code> في <code dir="ltr">PostPolicy</code> يحدّد ما إذا كان بإمكان <code dir="ltr">App\Models\User</code> معيّن تحديث نسخة <code dir="ltr">App\Models\Post</code> معيّنة.</p>
+<p>سيستقبل التابع <code dir="ltr">update</code> نسخة من <code dir="ltr">User</code> ونسخة من <code dir="ltr">Post</code> وسيطين له، وينبغي أن يُرجع <code dir="ltr">true</code> أو <code dir="ltr">false</code> للدلالة على ما إذا كان المستخدم مفوَّضًا بتحديث المنشور <code dir="ltr">Post</code> المعطى. ففي هذا المثال، سنتحقق من أن <code dir="ltr">id</code> المستخدم يطابق <code dir="ltr">user_id</code> في المنشور:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Policies</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PostPolicy</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Determine if the given post can be updated by the user.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post)</span><span class="k0">:</span><span class="k0"> bool</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $post</span><span class="k0">-></span><span class="k2">user_id;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ويمكنك مواصلة تعريف توابع إضافية في السياسة بحسب الحاجة للإجراءات المختلفة التي تفوّضها. فمثلًا، يمكنك تعريف توابع مثل <code dir="ltr">view</code> أو <code dir="ltr">delete</code> لتفويض إجراءات مختلفة متعلقة بـ<code dir="ltr">Post</code>، لكن تذكّر أنك حر في إعطاء توابع السياسة أي اسم تريده.</p>
+<p>وإذا استخدمت الخيار <code dir="ltr">--model</code> عند توليد سياستك عبر سطر أوامر Artisan، فستتضمن بالفعل توابع للإجراءات <code dir="ltr">viewAny</code> و<code dir="ltr">view</code> و<code dir="ltr">create</code> و<code dir="ltr">update</code> و<code dir="ltr">delete</code> و<code dir="ltr">restore</code> و<code dir="ltr">forceDelete</code>.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>تُستخرج جميع السياسات (resolve) عبر <a href="/php-docs-ar/docs/container/">حاوية الخدمات (service container)</a> في Laravel، مما يتيح لك تحديد نوع أي تبعيات مطلوبة (type-hint) في الدالة البانية للسياسة لتُحقن تلقائيًا.</p>
+</div>
+
+<h3 id="policy-responses">استجابات السياسات<a class="anchor" href="#policy-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>حتى الآن، تناولنا فقط توابع السياسات التي تُرجع قيمًا منطقية بسيطة. ومع ذلك، قد ترغب أحيانًا في إرجاع استجابة أكثر تفصيلًا، تتضمن رسالة خطأ. ولفعل ذلك، يمكنك إرجاع نسخة من <code dir="ltr">Illuminate\Auth\Access\Response</code> من تابع السياسة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Auth\Access\Response</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Determine if the given post can be updated by the user.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post)</span><span class="k0">:</span><span class="k1"> Response</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $post</span><span class="k0">-></span><span class="k2">user_id</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">allow</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">deny</span><span class="k2">(</span><span class="k4">'You do not own this post.'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وعند إرجاع استجابة تفويض من سياستك، سيظل التابع <code dir="ltr">Gate::allows</code> يُرجع قيمة منطقية بسيطة؛ ومع ذلك يمكنك استخدام التابع <code dir="ltr">Gate::inspect</code> للحصول على استجابة التفويض الكاملة التي أرجعتها البوابة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Gate</span><span class="k0">::</span><span class="k3">inspect</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, $post);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> ($response</span><span class="k0">-></span><span class="k3">allowed</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k5">    // The action is authorized...</span></span>
+<span class="line"><span class="k2">} </span><span class="k0">else</span><span class="k2"> {</span></span>
+<span class="line"><span class="k1">    echo</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">message</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وعند استخدام التابع <code dir="ltr">Gate::authorize</code>، الذي يرمي الاستثناء <code dir="ltr">AuthorizationException</code> إذا لم يكن الإجراء مفوَّضًا، تُمرَّر رسالة الخطأ التي تقدّمها استجابة التفويض إلى استجابة HTTP:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Gate</span><span class="k0">::</span><span class="k3">authorize</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, $post);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// The action is authorized...</span></span></code></pre></div>
+
+<h4 id="customizing-policy-response-status">تخصيص رمز حالة استجابة HTTP<a class="anchor" href="#customizing-policy-response-status" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند رفض إجراء عبر تابع سياسة، تُرجع استجابة HTTP بالرمز <code dir="ltr">403</code>؛ ومع ذلك قد يكون من المفيد أحيانًا إرجاع رمز حالة HTTP مختلف. ويمكنك تخصيص رمز حالة HTTP المُرجَع عند فشل فحص التفويض باستخدام الدالة البانية الساكنة (static constructor) <code dir="ltr">denyWithStatus</code> في الصنف <code dir="ltr">Illuminate\Auth\Access\Response</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Auth\Access\Response</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Determine if the given post can be updated by the user.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post)</span><span class="k0">:</span><span class="k1"> Response</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $post</span><span class="k0">-></span><span class="k2">user_id</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">allow</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">denyWithStatus</span><span class="k2">(</span><span class="k1">404</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ولأن إخفاء الموارد عبر استجابة <code dir="ltr">404</code> نمط شائع جدًا في تطبيقات الويب، يتوفر التابع <code dir="ltr">denyAsNotFound</code> للتسهيل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Auth\Access\Response</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Determine if the given post can be updated by the user.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post)</span><span class="k0">:</span><span class="k1"> Response</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $post</span><span class="k0">-></span><span class="k2">user_id</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">allow</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">denyAsNotFound</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="methods-without-models">توابع بلا نماذج<a class="anchor" href="#methods-without-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تستقبل بعض توابع السياسات نسخة المستخدم المصادَق عليه حاليًا فقط. وتكثر هذه الحالة عند تفويض إجراءات <code dir="ltr">create</code>. فمثلًا، إذا كنت تنشئ مدونة، فقد ترغب في معرفة ما إذا كان المستخدم مفوَّضًا بإنشاء أي منشورات أصلًا. في هذه الحالات، ينبغي أن يتوقع تابع السياسة استقبال نسخة المستخدم فقط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Determine if the given user can create posts.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> create</span><span class="k2">(</span><span class="k1">User</span><span class="k2"> $user)</span><span class="k0">:</span><span class="k0"> bool</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">role </span><span class="k0">==</span><span class="k4"> 'writer'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="guest-users">المستخدمون الضيوف<a class="anchor" href="#guest-users" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، تُرجع جميع البوابات والسياسات <code dir="ltr">false</code> تلقائيًا إذا لم يكن طلب HTTP الوارد صادرًا عن مستخدم مصادَق عليه. ومع ذلك، يمكنك السماح لفحوص التفويض هذه بالوصول إلى بواباتك وسياساتك بتحديد نوع «اختياري» (optional type-hint) أو بوضع القيمة الافتراضية <code dir="ltr">null</code> في تعريف وسيط المستخدم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Policies</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PostPolicy</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Determine if the given post can be updated by the user.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k0">?</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post)</span><span class="k0">:</span><span class="k0"> bool</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $user</span><span class="k0">?-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $post</span><span class="k0">-></span><span class="k2">user_id;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="policy-filters">مرشحات السياسات<a class="anchor" href="#policy-filters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب في تفويض جميع الإجراءات داخل سياسة معيّنة لبعض المستخدمين. ولتحقيق ذلك، عرّف تابعًا <code dir="ltr">before</code> في السياسة. سيُنفَّذ التابع <code dir="ltr">before</code> قبل أي تابع آخر في السياسة، مما يمنحك فرصة تفويض الإجراء قبل استدعاء تابع السياسة المقصود فعليًا. وتُستخدم هذه الميزة غالبًا لتفويض مسؤولي التطبيق بتنفيذ أي إجراء:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Perform pre-authorization checks.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> before</span><span class="k2">(</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k0">string</span><span class="k2"> $ability)</span><span class="k0">:</span><span class="k0"> bool</span><span class="k2">|</span><span class="k0">null</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> ($user</span><span class="k0">-></span><span class="k3">isAdministrator</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> true</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> null</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا أردت رفض جميع فحوص التفويض لنوع معيّن من المستخدمين، فيمكنك إرجاع <code dir="ltr">false</code> من التابع <code dir="ltr">before</code>. أما إذا أُرجعت <code dir="ltr">null</code>، فسيمرّ فحص التفويض إلى تابع السياسة.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لن يُستدعى التابع <code dir="ltr">before</code> في صنف السياسة إذا لم يتضمن الصنف تابعًا يطابق اسمه اسم القدرة (ability) التي يجري فحصها.</p>
+</div>
+
+<h2 id="authorizing-actions-using-policies">تفويض الإجراءات باستخدام السياسات<a class="anchor" href="#authorizing-actions-using-policies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="via-the-user-model">عبر نموذج المستخدم<a class="anchor" href="#via-the-user-model" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتضمن النموذج <code dir="ltr">App\Models\User</code> المرفق مع تطبيق Laravel تابعين مفيدين لتفويض الإجراءات: <code dir="ltr">can</code> و<code dir="ltr">cannot</code>. يستقبل التابعان <code dir="ltr">can</code> و<code dir="ltr">cannot</code> اسم الإجراء الذي تريد تفويضه والنموذج ذا الصلة. فمثلًا، لنحدّد ما إذا كان المستخدم مفوَّضًا بتحديث نموذج <code dir="ltr">App\Models\Post</code> معيّن. وعادةً ما يتم ذلك داخل تابع في متحكّم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\RedirectResponse</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PostController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Update the given post.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k1">Post</span><span class="k2"> $post)</span><span class="k0">:</span><span class="k1"> RedirectResponse</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        if</span><span class="k2"> ($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">cannot</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, $post)) {</span></span>
+<span class="line"><span class="k3">            abort</span><span class="k2">(</span><span class="k1">403</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Update the post...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/posts'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>إذا كانت <a href="#registering-policies">هناك سياسة مسجَّلة</a> للنموذج المعطى، فسيستدعي التابع <code dir="ltr">can</code> السياسة المناسبة تلقائيًا ويُرجع النتيجة المنطقية. وإذا لم تكن هناك سياسة مسجَّلة للنموذج، فسيحاول التابع <code dir="ltr">can</code> استدعاء البوابة القائمة على الدوال المغلقة التي تطابق اسم الإجراء المعطى.</p>
+
+<h4 id="user-model-actions-that-dont-require-models">الإجراءات التي لا تتطلب نماذج<a class="anchor" href="#user-model-actions-that-dont-require-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تذكّر أن بعض الإجراءات قد تقابل توابع سياسة مثل <code dir="ltr">create</code> لا تتطلب نسخة من نموذج. في هذه الحالات، يمكنك تمرير اسم صنف إلى التابع <code dir="ltr">can</code>. وسيُستخدم اسم الصنف لتحديد السياسة التي ستُستخدم عند تفويض الإجراء:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\RedirectResponse</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PostController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a post.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> store</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request)</span><span class="k0">:</span><span class="k1"> RedirectResponse</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        if</span><span class="k2"> ($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">cannot</span><span class="k2">(</span><span class="k4">'create'</span><span class="k2">, </span><span class="k1">Post</span><span class="k0">::class</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k3">            abort</span><span class="k2">(</span><span class="k1">403</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Create the post...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/posts'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="via-the-gate-facade">عبر الواجهة الساكنة <code dir="ltr">Gate</code><a class="anchor" href="#via-the-gate-facade" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إضافةً إلى التوابع المفيدة التي يوفّرها النموذج <code dir="ltr">App\Models\User</code>، يمكنك دائمًا تفويض الإجراءات عبر التابع <code dir="ltr">authorize</code> في الواجهة الساكنة <code dir="ltr">Gate</code>.</p>
+<p>وكالتابع <code dir="ltr">can</code>، يستقبل هذا التابع اسم الإجراء الذي تريد تفويضه والنموذج ذا الصلة. وإذا لم يكن الإجراء مفوَّضًا، فسيرمي التابع <code dir="ltr">authorize</code> الاستثناء <code dir="ltr">Illuminate\Auth\Access\AuthorizationException</code> الذي يحوّله معالج الاستثناءات في Laravel تلقائيًا إلى استجابة HTTP بالرمز 403:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\RedirectResponse</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PostController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Update the given blog post.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@throws</span><span class="k1"> \Illuminate\Auth\Access\AuthorizationException</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k1">Post</span><span class="k2"> $post)</span><span class="k0">:</span><span class="k1"> RedirectResponse</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Gate</span><span class="k0">::</span><span class="k3">authorize</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, $post);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // The current user can update the blog post...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/posts'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="controller-actions-that-dont-require-models">الإجراءات التي لا تتطلب نماذج<a class="anchor" href="#controller-actions-that-dont-require-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>كما سبق، لا تتطلب بعض توابع السياسات مثل <code dir="ltr">create</code> نسخة من نموذج. في هذه الحالات، ينبغي أن تمرّر اسم صنف إلى التابع <code dir="ltr">authorize</code>. وسيُستخدم اسم الصنف لتحديد السياسة التي ستُستخدم عند تفويض الإجراء:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\RedirectResponse</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Create a new blog post.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@throws</span><span class="k1"> \Illuminate\Auth\Access\AuthorizationException</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> create</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request)</span><span class="k0">:</span><span class="k1"> RedirectResponse</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Gate</span><span class="k0">::</span><span class="k3">authorize</span><span class="k2">(</span><span class="k4">'create'</span><span class="k2">, </span><span class="k1">Post</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // The current user can create blog posts...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/posts'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="via-middleware">عبر البرمجيات الوسيطة<a class="anchor" href="#via-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتضمن Laravel برمجية وسيطة (middleware) قادرة على تفويض الإجراءات قبل أن يصل الطلب الوارد إلى مساراتك أو متحكّماتك. وافتراضيًا، يمكن ربط البرمجية الوسيطة <code dir="ltr">Illuminate\Auth\Middleware\Authorize</code> بمسار باستخدام <a href="/php-docs-ar/docs/middleware/#middleware-aliases">الاسم المستعار للبرمجية الوسيطة</a> <code dir="ltr">can</code>، الذي يسجّله Laravel تلقائيًا. لنستعرض مثالًا على استخدام البرمجية الوسيطة <code dir="ltr">can</code> للتحقق من أن المستخدم يستطيع تحديث منشور:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'/post/{post}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
+<span class="line"><span class="k5">    // The current user may update the post...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'can:update,post'</span><span class="k2">);</span></span></code></pre></div>
+<p>في هذا المثال، نمرّر إلى البرمجية الوسيطة <code dir="ltr">can</code> وسيطين. الأول هو اسم الإجراء الذي نريد تفويضه، والثاني هو معامل المسار الذي نريد تمريره إلى تابع السياسة. وفي هذه الحالة، وبما أننا نستخدم <a href="/php-docs-ar/docs/routing/#implicit-binding">الربط الضمني للنماذج</a>، فسيُمرَّر نموذج <code dir="ltr">App\Models\Post</code> إلى تابع السياسة. وإذا لم يكن المستخدم مفوَّضًا بتنفيذ الإجراء المعطى، فستُرجع البرمجية الوسيطة استجابة HTTP بالرمز 403.</p>
+<p>وللتسهيل، يمكنك أيضًا ربط البرمجية الوسيطة <code dir="ltr">can</code> بمسارك باستخدام التابع <code dir="ltr">can</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'/post/{post}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
+<span class="line"><span class="k5">    // The current user may update the post...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">can</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, </span><span class="k4">'post'</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا كنت تستخدم <a href="/php-docs-ar/docs/controllers/#middleware-attributes">سمات البرمجيات الوسيطة في المتحكّمات</a>، فيمكنك تطبيق البرمجية الوسيطة <code dir="ltr">can</code> عبر سمة PHP <code dir="ltr">Authorize</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Routing\Attributes\Controllers\Authorize</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Authorize</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, </span><span class="k4">'post'</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k1">Post</span><span class="k2"> $post)</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // The current user may update the post...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="middleware-actions-that-dont-require-models">الإجراءات التي لا تتطلب نماذج<a class="anchor" href="#middleware-actions-that-dont-require-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>مرة أخرى، لا تتطلب بعض توابع السياسات مثل <code dir="ltr">create</code> نسخة من نموذج. في هذه الحالات، يمكنك تمرير اسم صنف إلى البرمجية الوسيطة. وسيُستخدم اسم الصنف لتحديد السياسة التي ستُستخدم عند تفويض الإجراء:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/post'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // The current user may create posts...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'can:create,App\Models\Post'</span><span class="k2">);</span></span></code></pre></div>
+<p>وقد يصبح تحديد اسم الصنف كاملًا داخل تعريف نصي للبرمجية الوسيطة مرهقًا. ولهذا السبب، يمكنك اختيار ربط البرمجية الوسيطة <code dir="ltr">can</code> بمسارك باستخدام التابع <code dir="ltr">can</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/post'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // The current user may create posts...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">can</span><span class="k2">(</span><span class="k4">'create'</span><span class="k2">, </span><span class="k1">Post</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="via-blade-templates">عبر قوالب Blade<a class="anchor" href="#via-blade-templates" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند كتابة قوالب Blade، قد ترغب في ألا يُعرض جزء من الصفحة إلا إذا كان المستخدم مفوَّضًا بتنفيذ إجراء معيّن. فمثلًا، قد ترغب في ألا يُعرض نموذج HTML (form) لتحديث منشور مدونة إلا إذا كان المستخدم يستطيع فعلًا تحديث المنشور. في هذه الحالة، يمكنك استخدام التوجيهين <code dir="ltr">@can</code> و<code dir="ltr">@cannot</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@can</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, $post)</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- The current user can update the post... --></span></span>
+<span class="line"><span class="k0">@elsecan</span><span class="k2">(</span><span class="k4">'create'</span><span class="k2">, </span><span class="k1">App</span><span class="k2">\</span><span class="k1">Models</span><span class="k2">\</span><span class="k3">Post</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- The current user can create new posts... --></span></span>
+<span class="line"><span class="k0">@else</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- ... --></span></span>
+<span class="line"><span class="k0">@endcan</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@cannot</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, $post)</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- The current user cannot update the post... --></span></span>
+<span class="line"><span class="k0">@elsecannot</span><span class="k2">(</span><span class="k4">'create'</span><span class="k2">, </span><span class="k1">App</span><span class="k2">\</span><span class="k1">Models</span><span class="k2">\</span><span class="k3">Post</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- The current user cannot create new posts... --></span></span>
+<span class="line"><span class="k0">@endcannot</span></span></code></pre></div>
+<p>هذان التوجيهان (directives) اختصاران مريحان لكتابة العبارتين <code dir="ltr">@if</code> و<code dir="ltr">@unless</code>. والعبارتان <code dir="ltr">@can</code> و<code dir="ltr">@cannot</code> أعلاه تعادلان العبارات التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@if </span><span class="k2">(</span><span class="k3">Auth</span><span class="k0">::</span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">can</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, $post))</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- The current user can update the post... --></span></span>
+<span class="line"><span class="k0">@endif</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@unless </span><span class="k2">(</span><span class="k3">Auth</span><span class="k0">::</span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">can</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, $post))</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- The current user cannot update the post... --></span></span>
+<span class="line"><span class="k0">@endunless</span></span></code></pre></div>
+<p>ويمكنك أيضًا معرفة ما إذا كان المستخدم مفوَّضًا بتنفيذ أي إجراء من مصفوفة إجراءات معطاة. ولتحقيق ذلك، استخدم التوجيه <code dir="ltr">@canany</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@canany</span><span class="k2">([</span><span class="k4">'update'</span><span class="k2">, </span><span class="k4">'view'</span><span class="k2">, </span><span class="k4">'delete'</span><span class="k2">], $post)</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- The current user can update, view, or delete the post... --></span></span>
+<span class="line"><span class="k0">@elsecanany</span><span class="k2">([</span><span class="k4">'create'</span><span class="k2">], \</span><span class="k1">App</span><span class="k2">\</span><span class="k1">Models</span><span class="k2">\</span><span class="k3">Post</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- The current user can create a post... --></span></span>
+<span class="line"><span class="k0">@endcanany</span></span></code></pre></div>
+
+<h4 id="blade-actions-that-dont-require-models">الإجراءات التي لا تتطلب نماذج<a class="anchor" href="#blade-actions-that-dont-require-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>كمعظم توابع التفويض الأخرى، يمكنك تمرير اسم صنف إلى التوجيهين <code dir="ltr">@can</code> و<code dir="ltr">@cannot</code> إذا كان الإجراء لا يتطلب نسخة من نموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@can</span><span class="k2">(</span><span class="k4">'create'</span><span class="k2">, </span><span class="k1">App</span><span class="k2">\</span><span class="k1">Models</span><span class="k2">\</span><span class="k3">Post</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- The current user can create posts... --></span></span>
+<span class="line"><span class="k0">@endcan</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@cannot</span><span class="k2">(</span><span class="k4">'create'</span><span class="k2">, </span><span class="k1">App</span><span class="k2">\</span><span class="k1">Models</span><span class="k2">\</span><span class="k3">Post</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k5">    &#x3C;!-- The current user can't create posts... --></span></span>
+<span class="line"><span class="k0">@endcannot</span></span></code></pre></div>
+
+<h3 id="supplying-additional-context">تمرير سياق إضافي<a class="anchor" href="#supplying-additional-context" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند تفويض الإجراءات باستخدام السياسات، يمكنك تمرير مصفوفة وسيطًا ثانيًا إلى دوال التفويض والدوال المساعدة المختلفة. وسيُستخدم العنصر الأول في المصفوفة لتحديد السياسة التي ينبغي استدعاؤها، بينما تُمرَّر بقية عناصر المصفوفة معاملات إلى تابع السياسة ويمكن استخدامها سياقًا إضافيًا عند اتخاذ قرارات التفويض. فمثلًا، لنتأمل تعريف التابع التالي في <code dir="ltr">PostPolicy</code> الذي يتضمن معاملًا إضافيًا هو <code dir="ltr">$category</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Determine if the given post can be updated by the user.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post, </span><span class="k0">int</span><span class="k2"> $category)</span><span class="k0">:</span><span class="k0"> bool</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $post</span><span class="k0">-></span><span class="k2">user_id </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $user</span><span class="k0">-></span><span class="k3">canUpdateCategory</span><span class="k2">($category);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وعند محاولة معرفة ما إذا كان المستخدم المصادَق عليه يستطيع تحديث منشور معيّن، يمكننا استدعاء تابع السياسة هذا كما يلي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Update the given blog post.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@throws</span><span class="k1"> \Illuminate\Auth\Access\AuthorizationException</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k1">Post</span><span class="k2"> $post)</span><span class="k0">:</span><span class="k1"> RedirectResponse</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Gate</span><span class="k0">::</span><span class="k3">authorize</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, [$post, $request</span><span class="k0">-></span><span class="k2">category]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // The current user can update the blog post...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/posts'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="authorization-and-inertia">التفويض وInertia<a class="anchor" href="#authorization-and-inertia" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>مع أن التفويض يجب أن يُعالَج دائمًا على الخادم، كثيرًا ما يكون من المفيد تزويد تطبيق الواجهة الأمامية ببيانات التفويض ليصيّر واجهة المستخدم في تطبيقك بشكل صحيح. ولا يحدّد Laravel اصطلاحًا إلزاميًا لإتاحة معلومات التفويض لواجهة أمامية تعمل بـInertia.</p>
+<p>ومع ذلك، إذا كنت تستخدم إحدى <a href="/php-docs-ar/docs/starter-kits/">حزم البداية (starter kits)</a> المبنية على Inertia في Laravel، فإن تطبيقك يحتوي بالفعل على البرمجية الوسيطة <code dir="ltr">HandleInertiaRequests</code>. وداخل التابع <code dir="ltr">share</code> في هذه البرمجية الوسيطة، يمكنك إرجاع بيانات مشتركة تُتاح لجميع صفحات Inertia في تطبيقك. ويمكن أن تكون هذه البيانات المشتركة موضعًا مريحًا لتعريف معلومات التفويض الخاصة بالمستخدم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Middleware</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Inertia\Middleware</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> HandleInertiaRequests</span><span class="k0"> extends</span><span class="k3"> Middleware</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Define the props that are shared by default.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">string</span><span class="k5">, mixed></span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> share</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request)</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k0">            ...parent::</span><span class="k3">share</span><span class="k2">($request),</span></span>
+<span class="line"><span class="k4">            'auth'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">                'user'</span><span class="k0"> =></span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">(),</span></span>
+<span class="line"><span class="k4">                'permissions'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">                    'post'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">                        'create'</span><span class="k0"> =></span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">can</span><span class="k2">(</span><span class="k4">'create'</span><span class="k2">, </span><span class="k1">Post</span><span class="k0">::class</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">                    ],</span></span>
+<span class="line"><span class="k2">                ],</span></span>
+<span class="line"><span class="k2">            ],</span></span>
+<span class="line"><span class="k2">        ];</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/authentication/"><small>السابق</small>المصادقة</a><a class="next" href="/php-docs-ar/docs/verification/"><small>التالي</small>التحقق من البريد الإلكتروني</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#gates">البوابات</a>
+<ul>
+<li><a href="#writing-gates">كتابة البوابات</a></li>
+<li><a href="#authorizing-actions-via-gates">تفويض الإجراءات</a></li>
+<li><a href="#gate-responses">استجابات البوابات</a></li>
+<li><a href="#intercepting-gate-checks">اعتراض فحوص البوابات</a></li>
+<li><a href="#inline-authorization">التفويض المضمَّن</a></li>
+</ul>
+</li>
+<li><a href="#creating-policies">إنشاء السياسات</a>
+<ul>
+<li><a href="#generating-policies">توليد السياسات</a></li>
+<li><a href="#registering-policies">تسجيل السياسات</a></li>
+</ul>
+</li>
+<li><a href="#writing-policies">كتابة السياسات</a>
+<ul>
+<li><a href="#policy-methods">توابع السياسة</a></li>
+<li><a href="#policy-responses">استجابات السياسات</a></li>
+<li><a href="#methods-without-models">توابع بلا نماذج</a></li>
+<li><a href="#guest-users">المستخدمون الضيوف</a></li>
+<li><a href="#policy-filters">مرشحات السياسات</a></li>
+</ul>
+</li>
+<li><a href="#authorizing-actions-using-policies">تفويض الإجراءات باستخدام السياسات</a>
+<ul>
+<li><a href="#via-the-user-model">عبر نموذج المستخدم</a></li>
+<li><a href="#via-the-gate-facade">عبر الواجهة الساكنة <code dir="ltr">Gate</code></a></li>
+<li><a href="#via-middleware">عبر البرمجيات الوسيطة</a></li>
+<li><a href="#via-blade-templates">عبر قوالب Blade</a></li>
+<li><a href="#supplying-additional-context">تمرير سياق إضافي</a></li>
+</ul>
+</li>
+<li><a href="#authorization-and-inertia">التفويض وInertia</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استجابات HTTP | توثيق Laravel بالعربية</title>
+<meta name="description" content="يجب أن يُرجع كل مسار (route) ومتحكّم (controller) استجابة تُرسل إلى متصفح المستخدم. يوفّر Laravel عدة طرق مختلفة لإرجاع الاستجابات. وأبسط استجابة هي إرجاع سلسلة نصية من…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/responses/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/responses/">
+<meta property="og:title" content="استجابات HTTP | توثيق Laravel بالعربية">
+<meta property="og:description" content="يجب أن يُرجع كل مسار (route) ومتحكّم (controller) استجابة تُرسل إلى متصفح المستخدم. يوفّر Laravel عدة طرق مختلفة لإرجاع الاستجابات. وأبسط استجابة هي إرجاع سلسلة نصية من…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/responses" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details open><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/" aria-current="page">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الأساسيات</p>
+<article data-pagefind-body data-pagefind-meta="section:الأساسيات">
+<h1>استجابات HTTP</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#creating-responses">إنشاء الاستجابات</a>
+<ul>
+<li><a href="#attaching-headers-to-responses">إرفاق الترويسات بالاستجابات</a></li>
+<li><a href="#attaching-cookies-to-responses">إرفاق ملفات تعريف الارتباط بالاستجابات</a></li>
+<li><a href="#cookies-and-encryption">ملفات تعريف الارتباط والتشفير</a></li>
+</ul>
+</li>
+<li><a href="#redirects">إعادة التوجيه</a>
+<ul>
+<li><a href="#redirecting-named-routes">إعادة التوجيه إلى المسارات المسمّاة</a></li>
+<li><a href="#redirecting-controller-actions">إعادة التوجيه إلى إجراءات المتحكّم</a></li>
+<li><a href="#redirecting-external-domains">إعادة التوجيه إلى نطاقات خارجية</a></li>
+<li><a href="#redirecting-with-flashed-session-data">إعادة التوجيه مع بيانات الومضة في الجلسة</a></li>
+</ul>
+</li>
+<li><a href="#other-response-types">أنواع أخرى من الاستجابات</a>
+<ul>
+<li><a href="#view-responses">استجابات العروض</a></li>
+<li><a href="#json-responses">استجابات JSON</a></li>
+<li><a href="#markdown-responses">استجابات Markdown</a></li>
+<li><a href="#file-downloads">تنزيل الملفات</a></li>
+<li><a href="#file-responses">استجابات الملفات</a></li>
+</ul>
+</li>
+<li><a href="#streamed-responses">الاستجابات المتدفقة</a>
+<ul>
+<li><a href="#consuming-streamed-responses">استهلاك الاستجابات المتدفقة</a></li>
+<li><a href="#streamed-json-responses">استجابات JSON المتدفقة</a></li>
+<li><a href="#event-streams">تدفقات الأحداث (SSE)</a></li>
+<li><a href="#streamed-downloads">التنزيلات المتدفقة</a></li>
+</ul>
+</li>
+<li><a href="#response-macros">ماكرو الاستجابة</a></li>
+</ul></details>
+
+
+
+<h2 id="creating-responses">إنشاء الاستجابات<a class="anchor" href="#creating-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h4 id="strings-arrays">السلاسل النصية والمصفوفات<a class="anchor" href="#strings-arrays" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يجب أن يُرجع كل مسار (route) ومتحكّم (controller) استجابة تُرسل إلى متصفح المستخدم. يوفّر Laravel عدة طرق مختلفة لإرجاع الاستجابات. وأبسط استجابة هي إرجاع سلسلة نصية من مسار أو متحكّم. سيحوّل إطار العمل السلسلة النصية تلقائيًا إلى استجابة HTTP كاملة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k4"> 'Hello World'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>إضافةً إلى إرجاع السلاسل النصية من مساراتك ومتحكّماتك، يمكنك أيضًا إرجاع مصفوفات. سيحوّل إطار العمل المصفوفة تلقائيًا إلى استجابة JSON:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span><span class="k1">1</span><span class="k2">, </span><span class="k1">2</span><span class="k2">, </span><span class="k1">3</span><span class="k2">];</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>هل تعلم أنه يمكنك أيضًا إرجاع <a href="/php-docs-ar/docs/eloquent-collections/">مجموعات Eloquent</a> من مساراتك أو متحكّماتك؟ ستُحوَّل تلقائيًا إلى JSON. جرّب ذلك!</p>
+</div>
+
+<h4 id="response-objects">كائنات الاستجابة<a class="anchor" href="#response-objects" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عادةً لن تكتفي بإرجاع سلاسل نصية أو مصفوفات بسيطة من إجراءات المسارات. بل ستُرجع نسخًا كاملة من <code dir="ltr">Illuminate\Http\Response</code> أو <a href="/php-docs-ar/docs/views/">عروضًا (views)</a>.</p>
+<p>يتيح لك إرجاع نسخة <code dir="ltr">Response</code> كاملة تخصيص رمز حالة HTTP والترويسات (headers) الخاصة بالاستجابة. ترث نسخة <code dir="ltr">Response</code> من الصنف <code dir="ltr">Symfony\Component\HttpFoundation\Response</code>، الذي يوفّر مجموعة متنوعة من التوابع لبناء استجابات HTTP:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/home'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> response</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">, </span><span class="k1">200</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">header</span><span class="k2">(</span><span class="k4">'Content-Type'</span><span class="k2">, </span><span class="k4">'text/plain'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="eloquent-models-and-collections">نماذج Eloquent ومجموعاتها<a class="anchor" href="#eloquent-models-and-collections" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك أيضًا إرجاع نماذج <a href="/php-docs-ar/docs/eloquent/" dir="ltr">Eloquent ORM</a> ومجموعاتها مباشرةً من مساراتك ومتحكّماتك. عندها سيحوّل Laravel النماذج والمجموعات تلقائيًا إلى استجابات JSON مع احترام <a href="/php-docs-ar/docs/eloquent-serialization/#hiding-attributes-from-json">السمات المخفية</a> في النموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{user}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="attaching-headers-to-responses">إرفاق الترويسات بالاستجابات<a class="anchor" href="#attaching-headers-to-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تذكّر أن معظم توابع الاستجابة تدعم تسلسل الاستدعاءات، مما يتيح بناء نسخ الاستجابة بأسلوب سلس (fluent). فعلى سبيل المثال، يمكنك استخدام التابع <code dir="ltr">header</code> لإضافة سلسلة من الترويسات إلى الاستجابة قبل إرسالها إلى المستخدم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">($content)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">header</span><span class="k2">(</span><span class="k4">'Content-Type'</span><span class="k2">, $type)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">header</span><span class="k2">(</span><span class="k4">'X-Header-One'</span><span class="k2">, </span><span class="k4">'Header Value'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">header</span><span class="k2">(</span><span class="k4">'X-Header-Two'</span><span class="k2">, </span><span class="k4">'Header Value'</span><span class="k2">);</span></span></code></pre></div>
+<p>أو يمكنك استخدام التابع <code dir="ltr">withHeaders</code> لتحديد مصفوفة من الترويسات تُضاف إلى الاستجابة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">($content)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">withHeaders</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'Content-Type'</span><span class="k0"> =></span><span class="k2"> $type,</span></span>
+<span class="line"><span class="k4">        'X-Header-One'</span><span class="k0"> =></span><span class="k4"> 'Header Value'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'X-Header-Two'</span><span class="k0"> =></span><span class="k4"> 'Header Value'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]);</span></span></code></pre></div>
+<p>ويمكنك إزالة ترويسات محددة من استجابة صادرة باستخدام التابع <code dir="ltr">withoutHeader</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">($content)</span><span class="k0">-></span><span class="k3">withoutHeader</span><span class="k2">(</span><span class="k4">'X-Debug'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">($content)</span><span class="k0">-></span><span class="k3">withoutHeader</span><span class="k2">([</span><span class="k4">'X-Debug'</span><span class="k2">, </span><span class="k4">'X-Powered-By'</span><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="cache-control-middleware">البرمجية الوسيطة للتحكم في التخزين المؤقت<a class="anchor" href="#cache-control-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتضمن Laravel برمجية وسيطة (middleware) باسم <code dir="ltr">cache.headers</code>، يمكن استخدامها لضبط ترويسة <code dir="ltr">Cache-Control</code> بسرعة لمجموعة من المسارات. يجب تقديم التوجيهات (directives) بصيغة «snake case» المكافئة لتوجيه cache-control المقابل، وأن يُفصل بينها بفاصلة منقوطة. وإذا حُدّد <code dir="ltr">etag</code> في قائمة التوجيهات، فستُضبط تلقائيًا تجزئة xxh128 لمحتوى الاستجابة بوصفها معرّف ETag:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'cache.headers:public;max_age=30;s_maxage=300;stale_while_revalidate=600;etag'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/privacy'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/terms'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="attaching-cookies-to-responses">إرفاق ملفات تعريف الارتباط بالاستجابات<a class="anchor" href="#attaching-cookies-to-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك إرفاق ملف تعريف ارتباط (cookie) بنسخة <code dir="ltr">Illuminate\Http\Response</code> صادرة باستخدام التابع <code dir="ltr">cookie</code>. يجب أن تمرّر إلى هذا التابع الاسم والقيمة وعدد الدقائق التي يُعدّ ملف تعريف الارتباط صالحًا خلالها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">cookie</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">, $minutes</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>يقبل التابع <code dir="ltr">cookie</code> أيضًا بعض الوسائط الإضافية الأقل استخدامًا. وعمومًا، لهذه الوسائط الغرض والمعنى نفسهما اللذان للوسائط التي تُمرَّر إلى التابع الأصلي <a href="https://secure.php.net/manual/en/function.setcookie.php" dir="ltr">setcookie</a> في PHP:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">cookie</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">, $minutes, $path, $domain, $secure, $httpOnly</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>إذا أردت التأكد من إرسال ملف تعريف ارتباط مع الاستجابة الصادرة ولم تكن لديك نسخة من تلك الاستجابة بعد، فيمكنك استخدام الواجهة الساكنة (facade) المسماة <code dir="ltr">Cookie</code> لوضع ملفات تعريف الارتباط في «قائمة انتظار» لتُرفق بالاستجابة عند إرسالها. يقبل التابع <code dir="ltr">queue</code> الوسائط اللازمة لإنشاء نسخة ملف تعريف ارتباط. وستُرفق ملفات تعريف الارتباط هذه بالاستجابة الصادرة قبل إرسالها إلى المتصفح:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cookie</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Cookie</span><span class="k0">::</span><span class="k3">queue</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">, $minutes);</span></span></code></pre></div>
+
+<h4 id="generating-cookie-instances">إنشاء نسخ ملفات تعريف الارتباط<a class="anchor" href="#generating-cookie-instances" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت إنشاء نسخة <code dir="ltr">Symfony\Component\HttpFoundation\Cookie</code> يمكن إرفاقها بنسخة استجابة في وقت لاحق، فيمكنك استخدام الدالة المساعدة العامة <code dir="ltr">cookie</code>. لن يُرسل ملف تعريف الارتباط هذا إلى العميل ما لم يُرفق بنسخة استجابة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$cookie </span><span class="k0">=</span><span class="k3"> cookie</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">, $minutes);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">cookie</span><span class="k2">($cookie);</span></span></code></pre></div>
+
+<h4 id="expiring-cookies-early">إنهاء صلاحية ملفات تعريف الارتباط مبكرًا<a class="anchor" href="#expiring-cookies-early" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك إزالة ملف تعريف ارتباط بإنهاء صلاحيته عبر التابع <code dir="ltr">withoutCookie</code> أو <code dir="ltr">withoutCookies</code> في الاستجابة الصادرة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">withoutCookie</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">withoutCookies</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'email'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'preferences'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>وإذا لم تكن لديك نسخة من الاستجابة الصادرة بعد، فيمكنك استخدام التابع <code dir="ltr">expire</code> في الواجهة الساكنة <code dir="ltr">Cookie</code> لإنهاء صلاحية ملف تعريف ارتباط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cookie</span><span class="k0">::</span><span class="k3">expire</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="cookies-and-encryption">ملفات تعريف الارتباط والتشفير<a class="anchor" href="#cookies-and-encryption" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، وبفضل البرمجية الوسيطة <code dir="ltr">Illuminate\Cookie\Middleware\EncryptCookies</code>، تُشفَّر جميع ملفات تعريف الارتباط التي يولّدها Laravel وتُوقَّع حتى لا يتمكن العميل من تعديلها أو قراءتها. وإذا أردت تعطيل التشفير لمجموعة فرعية من ملفات تعريف الارتباط التي يولّدها تطبيقك، فيمكنك استخدام التابع <code dir="ltr">encryptCookies</code> في ملف <code dir="ltr">bootstrap/app.php</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">encryptCookies</span><span class="k2">(</span><span class="k3">except</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">        'cookie_name'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>عمومًا، يجب ألا يُعطَّل تشفير ملفات تعريف الارتباط أبدًا، لأن ذلك يعرّض ملفات تعريف الارتباط لخطر انكشاف البيانات والتلاعب بها من جهة العميل.</p>
+</div>
+
+<h2 id="redirects">إعادة التوجيه<a class="anchor" href="#redirects" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>استجابات إعادة التوجيه هي نسخ من الصنف <code dir="ltr">Illuminate\Http\RedirectResponse</code>، وتحتوي على الترويسات اللازمة لإعادة توجيه المستخدم إلى رابط URL آخر. توجد عدة طرق لإنشاء نسخة <code dir="ltr">RedirectResponse</code>. وأبسطها استخدام الدالة المساعدة العامة <code dir="ltr">redirect</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/dashboard'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/home/dashboard'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>قد ترغب أحيانًا في إعادة المستخدم إلى موقعه السابق، كما يحدث عندما يكون نموذج HTML (form) المُرسَل غير صالح. يمكنك فعل ذلك باستخدام الدالة المساعدة العامة <code dir="ltr">back</code>. وبما أن هذه الميزة تستخدم <a href="/php-docs-ar/docs/session/">الجلسة</a>، فتأكد من أن المسار الذي يستدعي الدالة <code dir="ltr">back</code> يستخدم مجموعة البرمجيات الوسيطة <code dir="ltr">web</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/user/profile'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Validate the request...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> back</span><span class="k2">()</span><span class="k0">-></span><span class="k3">withInput</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="redirecting-named-routes">إعادة التوجيه إلى المسارات المسمّاة<a class="anchor" href="#redirecting-named-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عندما تستدعي الدالة المساعدة <code dir="ltr">redirect</code> دون أي معاملات، تُرجع نسخة من <code dir="ltr">Illuminate\Routing\Redirector</code>، مما يتيح لك استدعاء أي تابع في نسخة <code dir="ltr">Redirector</code>. فعلى سبيل المثال، لإنشاء <code dir="ltr">RedirectResponse</code> إلى مسار مسمّى، يمكنك استخدام التابع <code dir="ltr">route</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> redirect</span><span class="k2">()</span><span class="k0">-></span><span class="k3">route</span><span class="k2">(</span><span class="k4">'login'</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا كان لمسارك معاملات، فيمكنك تمريرها وسيطًا ثانيًا إلى التابع <code dir="ltr">route</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// For a route with the following URI: /profile/{id}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k3"> redirect</span><span class="k2">()</span><span class="k0">-></span><span class="k3">route</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">, [</span><span class="k4">'id'</span><span class="k0"> =></span><span class="k1"> 1</span><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="populating-parameters-via-eloquent-models">تعبئة المعاملات عبر نماذج Eloquent<a class="anchor" href="#populating-parameters-via-eloquent-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تعيد التوجيه إلى مسار فيه معامل «ID» يُعبَّأ من نموذج Eloquent، فيمكنك تمرير النموذج نفسه، وسيُستخرج المعرّف تلقائيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// For a route with the following URI: /profile/{id}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k3"> redirect</span><span class="k2">()</span><span class="k0">-></span><span class="k3">route</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">, [$user]);</span></span></code></pre></div>
+<p>وإذا أردت تخصيص القيمة الموضوعة في معامل المسار، فيمكنك تحديد العمود في تعريف معامل المسار (<code dir="ltr">/profile/{id:slug}</code>)، أو يمكنك تجاوز (override) التابع <code dir="ltr">getRouteKey</code> في نموذج Eloquent:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the value of the model's route key.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> getRouteKey</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> mixed</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">slug;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="redirecting-controller-actions">إعادة التوجيه إلى إجراءات المتحكّم<a class="anchor" href="#redirecting-controller-actions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك أيضًا إنشاء عمليات إعادة توجيه إلى <a href="/php-docs-ar/docs/controllers/">إجراءات المتحكّم</a>. ولفعل ذلك، مرّر اسم المتحكّم والإجراء إلى التابع <code dir="ltr">action</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Controllers\UserController</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k3"> redirect</span><span class="k2">()</span><span class="k0">-></span><span class="k3">action</span><span class="k2">([</span><span class="k1">UserController</span><span class="k0">::class</span><span class="k2">, </span><span class="k4">'index'</span><span class="k2">]);</span></span></code></pre></div>
+<p>وإذا كان مسار المتحكّم يتطلب معاملات، فيمكنك تمريرها وسيطًا ثانيًا إلى التابع <code dir="ltr">action</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> redirect</span><span class="k2">()</span><span class="k0">-></span><span class="k3">action</span><span class="k2">(</span></span>
+<span class="line"><span class="k2">    [</span><span class="k1">UserController</span><span class="k0">::class</span><span class="k2">, </span><span class="k4">'profile'</span><span class="k2">], [</span><span class="k4">'id'</span><span class="k0"> =></span><span class="k1"> 1</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="redirecting-external-domains">إعادة التوجيه إلى نطاقات خارجية<a class="anchor" href="#redirecting-external-domains" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تحتاج أحيانًا إلى إعادة التوجيه إلى نطاق خارج تطبيقك. يمكنك ذلك باستدعاء التابع <code dir="ltr">away</code>، الذي ينشئ <code dir="ltr">RedirectResponse</code> دون أي ترميز إضافي لرابط URL ودون تحقق من الصحة أو فحص:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> redirect</span><span class="k2">()</span><span class="k0">-></span><span class="k3">away</span><span class="k2">(</span><span class="k4">'https://www.google.com'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="redirecting-with-flashed-session-data">إعادة التوجيه مع بيانات الومضة في الجلسة<a class="anchor" href="#redirecting-with-flashed-session-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>غالبًا ما تتم إعادة التوجيه إلى رابط URL جديد و<a href="/php-docs-ar/docs/session/#flash-data">حفظ بيانات الومضة (flash) في الجلسة</a> في وقت واحد. وعادةً يحدث ذلك بعد تنفيذ إجراء بنجاح، حين تحفظ رسالة نجاح في الجلسة. وللتسهيل، يمكنك إنشاء نسخة <code dir="ltr">RedirectResponse</code> وحفظ البيانات في الجلسة في تسلسل استدعاءات سلس واحد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/user/profile'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/dashboard'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'status'</span><span class="k2">, </span><span class="k4">'Profile updated!'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>بعد إعادة توجيه المستخدم، يمكنك عرض الرسالة المحفوظة من <a href="/php-docs-ar/docs/session/">الجلسة</a>. فعلى سبيل المثال، باستخدام <a href="/php-docs-ar/docs/blade/">صياغة Blade</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@if </span><span class="k2">(</span><span class="k3">session</span><span class="k2">(</span><span class="k4">'status'</span><span class="k2">))</span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k3"> class</span><span class="k2">=</span><span class="k4">"alert alert-success"</span><span class="k2">></span></span>
+<span class="line"><span class="k1">        {{</span><span class="k3"> session</span><span class="k2">(</span><span class="k4">'status'</span><span class="k2">) </span><span class="k1">}}</span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k0">@endif</span></span></code></pre></div>
+
+<h4 id="redirecting-with-input">إعادة التوجيه مع المدخلات<a class="anchor" href="#redirecting-with-input" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك استخدام التابع <code dir="ltr">withInput</code> المتوفر في نسخة <code dir="ltr">RedirectResponse</code> لحفظ بيانات مدخلات الطلب الحالي في الجلسة قبل إعادة توجيه المستخدم إلى موقع جديد. وعادةً يتم ذلك إذا واجه المستخدم خطأ في التحقق من الصحة. وبعد حفظ المدخلات في الجلسة، يمكنك بسهولة <a href="/php-docs-ar/docs/requests/#retrieving-old-input">استرجاعها</a> في الطلب التالي لإعادة تعبئة النموذج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> back</span><span class="k2">()</span><span class="k0">-></span><span class="k3">withInput</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="other-response-types">أنواع أخرى من الاستجابات<a class="anchor" href="#other-response-types" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكن استخدام الدالة المساعدة <code dir="ltr">response</code> لإنشاء أنواع أخرى من نسخ الاستجابة. وعند استدعاء الدالة <code dir="ltr">response</code> دون وسائط، تُرجع تنفيذًا (implementation) للـ<a href="/php-docs-ar/docs/contracts/">عقد (contract)</a> المسمى <code dir="ltr">Illuminate\Contracts\Routing\ResponseFactory</code>. يوفّر هذا العقد عدة توابع مفيدة لإنشاء الاستجابات.</p>
+
+<h3 id="view-responses">استجابات العروض<a class="anchor" href="#view-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا احتجت إلى التحكم في حالة الاستجابة وترويساتها، مع الحاجة أيضًا إلى إرجاع <a href="/php-docs-ar/docs/views/">عرض (view)</a> بوصفه محتوى الاستجابة، فيجب أن تستخدم التابع <code dir="ltr">view</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">view</span><span class="k2">(</span><span class="k4">'hello'</span><span class="k2">, $data, </span><span class="k1">200</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">header</span><span class="k2">(</span><span class="k4">'Content-Type'</span><span class="k2">, $type);</span></span></code></pre></div>
+<p>وبالطبع، إذا لم تكن بحاجة إلى تمرير رمز حالة HTTP مخصص أو ترويسات مخصصة، فيمكنك استخدام الدالة المساعدة العامة <code dir="ltr">view</code>.</p>
+
+<h3 id="json-responses">استجابات JSON<a class="anchor" href="#json-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يضبط التابع <code dir="ltr">json</code> ترويسة <code dir="ltr">Content-Type</code> تلقائيًا على <code dir="ltr">application/json</code>، ويحوّل المصفوفة المعطاة إلى JSON باستخدام الدالة <code dir="ltr">json_encode</code> في PHP:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">json</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Abigail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'state'</span><span class="k0"> =></span><span class="k4"> 'CA'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>وإذا أردت إنشاء استجابة JSONP، فيمكنك استخدام التابع <code dir="ltr">json</code> مع التابع <code dir="ltr">withCallback</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">json</span><span class="k2">([</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'Abigail'</span><span class="k2">, </span><span class="k4">'state'</span><span class="k0"> =></span><span class="k4"> 'CA'</span><span class="k2">])</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">withCallback</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">input</span><span class="k2">(</span><span class="k4">'callback'</span><span class="k2">));</span></span></code></pre></div>
+
+<h3 id="markdown-responses">استجابات Markdown<a class="anchor" href="#markdown-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام التابع <code dir="ltr">markdown</code> لإرجاع محتوى Markdown مع ضبط ترويسة <code dir="ltr">Content-Type</code> على <code dir="ltr">text/markdown</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">markdown</span><span class="k2">(</span><span class="k4">"# Hello</span><span class="k1">\n\n</span><span class="k4">World"</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك تمرير رمز حالة HTTP مخصص ومصفوفة من الترويسات الإضافية وسيطين ثانيًا وثالثًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">markdown</span><span class="k2">(</span><span class="k4">'# Not Found'</span><span class="k2">, </span><span class="k1">404</span><span class="k2">, [</span><span class="k4">'X-Custom-Header'</span><span class="k0"> =></span><span class="k4"> 'Value'</span><span class="k2">]);</span></span></code></pre></div>
+
+<h3 id="file-downloads">تنزيل الملفات<a class="anchor" href="#file-downloads" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام التابع <code dir="ltr">download</code> لإنشاء استجابة تُجبر متصفح المستخدم على تنزيل الملف الموجود في المسار المعطى. يقبل التابع <code dir="ltr">download</code> اسم ملف وسيطًا ثانيًا، وهو الذي يحدد اسم الملف الذي يراه المستخدم الذي ينزّله. وأخيرًا، يمكنك تمرير مصفوفة من ترويسات HTTP وسيطًا ثالثًا إلى التابع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">download</span><span class="k2">($pathToFile);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">download</span><span class="k2">($pathToFile, $name, $headers);</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>تشترط مكتبة Symfony HttpFoundation، التي تدير تنزيل الملفات، أن يكون اسم الملف المنزَّل بمحارف ASCII.</p>
+</div>
+
+<h3 id="file-responses">استجابات الملفات<a class="anchor" href="#file-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام التابع <code dir="ltr">file</code> لعرض ملف، مثل صورة أو ملف PDF، مباشرةً في متصفح المستخدم بدلًا من بدء التنزيل. يقبل هذا التابع المسار المطلق للملف وسيطًا أول، ومصفوفة من الترويسات وسيطًا ثانيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">file</span><span class="k2">($pathToFile);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">file</span><span class="k2">($pathToFile, $headers);</span></span></code></pre></div>
+
+<h2 id="streamed-responses">الاستجابات المتدفقة<a class="anchor" href="#streamed-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>بإرسال البيانات إلى العميل فور توليدها (streaming)، يمكنك تقليل استهلاك الذاكرة بدرجة كبيرة وتحسين الأداء، خصوصًا في الاستجابات الكبيرة جدًا. تتيح الاستجابات المتدفقة للعميل أن يبدأ معالجة البيانات قبل أن ينتهي الخادم من إرسالها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/stream'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">stream</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> ()</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
+<span class="line"><span class="k0">        foreach</span><span class="k2"> ([</span><span class="k4">'developer'</span><span class="k2">, </span><span class="k4">'admin'</span><span class="k2">] </span><span class="k0">as</span><span class="k2"> $string) {</span></span>
+<span class="line"><span class="k1">            echo</span><span class="k2"> $string;</span></span>
+<span class="line"><span class="k1">            ob_flush</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">            flush</span><span class="k2">();</span></span>
+<span class="line"><span class="k1">            sleep</span><span class="k2">(</span><span class="k1">2</span><span class="k2">); </span><span class="k5">// Simulate delay between chunks...</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"><span class="k2">    }, </span><span class="k1">200</span><span class="k2">, [</span><span class="k4">'X-Accel-Buffering'</span><span class="k0"> =></span><span class="k4"> 'no'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وللتسهيل، إذا أرجعت الدالة المغلقة (closure) التي تمررها إلى التابع <code dir="ltr">stream</code> كائن <a href="https://www.php.net/manual/en/language.generators.overview.php">مولّد (Generator)</a>، فسيفرّغ Laravel مخزن الإخراج المؤقت تلقائيًا بين السلاسل النصية التي يُرجعها المولّد، كما سيعطّل التخزين المؤقت للإخراج في Nginx:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/chat'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">stream</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> ()</span><span class="k0">:</span><span class="k1"> Generator</span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">        $stream </span><span class="k0">=</span><span class="k1"> OpenAI</span><span class="k0">::</span><span class="k3">client</span><span class="k2">()</span><span class="k0">-></span><span class="k3">chat</span><span class="k2">()</span><span class="k0">-></span><span class="k3">createStreamed</span><span class="k2">(</span><span class="k0">...</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        foreach</span><span class="k2"> ($stream </span><span class="k0">as</span><span class="k2"> $response) {</span></span>
+<span class="line"><span class="k0">            yield</span><span class="k2"> $response</span><span class="k0">-></span><span class="k2">choices[</span><span class="k1">0</span><span class="k2">];</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="consuming-streamed-responses">استهلاك الاستجابات المتدفقة<a class="anchor" href="#consuming-streamed-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استهلاك الاستجابات المتدفقة باستخدام حزمة npm المسماة <code dir="ltr">stream</code> من Laravel، وهي توفّر واجهة برمجية مريحة للتعامل مع استجابات Laravel وتدفقات الأحداث. للبدء، ثبّت الحزمة <code dir="ltr">@laravel/stream-react</code> أو <code dir="ltr">@laravel/stream-vue</code> أو <code dir="ltr">@laravel/stream-svelte</code>:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c5t0" aria-controls="c5p0" aria-selected="true" data-value="React">React</button><button type="button" role="tab" id="c5t1" aria-controls="c5p1" aria-selected="false" tabindex="-1" data-value="Vue">Vue</button><button type="button" role="tab" id="c5t2" aria-controls="c5p2" aria-selected="false" tabindex="-1" data-value="Svelte">Svelte</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c5p0" aria-labelledby="c5t0" data-value="React"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k4"> @laravel/stream-react</span></span></code></pre></div><div role="tabpanel" id="c5p1" aria-labelledby="c5t1" data-value="Vue" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k4"> @laravel/stream-vue</span></span></code></pre></div><div role="tabpanel" id="c5p2" aria-labelledby="c5t2" data-value="Svelte" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k4"> @laravel/stream-svelte</span></span></code></pre></div></div>
+<p>بعد ذلك، يمكن استخدام <code dir="ltr">useStream</code> لاستهلاك تدفق الأحداث. بعد تقديم رابط URL الخاص بالتدفق، ستحدّث الدالة (hook) المتغير <code dir="ltr">data</code> تلقائيًا بالاستجابة المجمّعة كلما أُرجع محتوى من تطبيق Laravel الخاص بك:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c6t0" aria-controls="c6p0" aria-selected="true" data-value="React">React</button><button type="button" role="tab" id="c6t1" aria-controls="c6p1" aria-selected="false" tabindex="-1" data-value="Vue">Vue</button><button type="button" role="tab" id="c6t2" aria-controls="c6p2" aria-selected="false" tabindex="-1" data-value="Svelte">Svelte</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c6p0" aria-labelledby="c6t0" data-value="React"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-react"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">function</span><span class="k3"> App</span><span class="k2">() {</span></span>
+<span class="line"><span class="k0">    const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2">, </span><span class="k1">isFetching</span><span class="k2">, </span><span class="k1">isStreaming</span><span class="k2">, </span><span class="k1">send</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    const</span><span class="k3"> sendMessage</span><span class="k0"> =</span><span class="k2"> () </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k3">        send</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">            message: </span><span class="k4">`Current timestamp: ${</span><span class="k2">Date</span><span class="k4">.</span><span class="k3">now</span><span class="k4">()</span><span class="k4">}`</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"><span class="k2">    };</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> (</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">div</span><span class="k2">>{data}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            {isFetching </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>Connecting...&#x3C;/</span><span class="k6">div</span><span class="k2">>}</span></span>
+<span class="line"><span class="k2">            {isStreaming </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>Generating...&#x3C;/</span><span class="k6">div</span><span class="k2">>}</span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">button</span><span class="k3"> onClick</span><span class="k0">=</span><span class="k2">{sendMessage}>Send Message&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div><div role="tabpanel" id="c6p1" aria-labelledby="c6t1" data-value="Vue" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-vue"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2">, </span><span class="k1">isFetching</span><span class="k2">, </span><span class="k1">isStreaming</span><span class="k2">, </span><span class="k1">send</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k3"> sendMessage</span><span class="k0"> =</span><span class="k2"> () </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k3">    send</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">        message: </span><span class="k4">`Current timestamp: ${</span><span class="k2">Date</span><span class="k4">.</span><span class="k3">now</span><span class="k4">()</span><span class="k4">}`</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">};</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">>{{ data }}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k0"> v-if</span><span class="k2">=</span><span class="k4">"</span><span class="k2">isFetching</span><span class="k4">"</span><span class="k2">>Connecting...&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k0"> v-if</span><span class="k2">=</span><span class="k4">"</span><span class="k2">isStreaming</span><span class="k4">"</span><span class="k2">>Generating...&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">button</span><span class="k2"> @</span><span class="k3">click</span><span class="k2">=</span><span class="k4">"</span><span class="k2">sendMessage</span><span class="k4">"</span><span class="k2">>Send Message&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div><div role="tabpanel" id="c6p2" aria-labelledby="c6t2" data-value="Svelte" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-svelte"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> stream</span><span class="k0"> =</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k3"> sendMessage</span><span class="k0"> =</span><span class="k2"> () </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    stream.</span><span class="k3">send</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">        message: </span><span class="k4">`Current timestamp: ${</span><span class="k2">Date</span><span class="k4">.</span><span class="k3">now</span><span class="k4">()</span><span class="k4">}`</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">};</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">>{$stream.data}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    {#</span><span class="k0">if</span><span class="k2"> $stream.isFetching}</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">>Connecting...&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    {/</span><span class="k0">if</span><span class="k2">}</span></span>
+<span class="line"><span class="k2">    {#</span><span class="k0">if</span><span class="k2"> $stream.isStreaming}</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">>Generating...&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    {/</span><span class="k0">if</span><span class="k2">}</span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">button</span><span class="k3"> onclick</span><span class="k2">={sendMessage}>Send Message&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div></div>
+<p>عند إرسال بيانات إلى التدفق عبر <code dir="ltr">send</code>، يُلغى الاتصال النشط بالتدفق قبل إرسال البيانات الجديدة. وتُرسل جميع الطلبات بوصفها طلبات <code dir="ltr">POST</code> بصيغة JSON.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>بما أن الدالة <code dir="ltr">useStream</code> ترسل طلب <code dir="ltr">POST</code> إلى تطبيقك، فيجب توفير رمز CSRF صالح. وأسهل طريقة لتوفير رمز CSRF هي <a href="/php-docs-ar/docs/csrf/#csrf-x-csrf-token">تضمينه عبر وسم meta في قسم head من تخطيط تطبيقك</a>.</p>
+</div>
+<p>الوسيط الثاني الذي يُمرَّر إلى <code dir="ltr">useStream</code> هو كائن خيارات يمكنك استخدامه لتخصيص سلوك استهلاك التدفق. وفيما يلي القيم الافتراضية لهذا الكائن:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c7t0" aria-controls="c7p0" aria-selected="true" data-value="React">React</button><button type="button" role="tab" id="c7t1" aria-controls="c7p1" aria-selected="false" tabindex="-1" data-value="Vue">Vue</button><button type="button" role="tab" id="c7t2" aria-controls="c7p2" aria-selected="false" tabindex="-1" data-value="Svelte">Svelte</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c7p0" aria-labelledby="c7t0" data-value="React"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-react"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">function</span><span class="k3"> App</span><span class="k2">() {</span></span>
+<span class="line"><span class="k0">    const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">        id: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        initialInput: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        headers: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        csrfToken: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        onResponse</span><span class="k2">: (</span><span class="k7">response</span><span class="k0">:</span><span class="k3"> Response</span><span class="k2">) </span><span class="k0">=></span><span class="k0"> void</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        onData</span><span class="k2">: (</span><span class="k7">data</span><span class="k0">:</span><span class="k1"> string</span><span class="k2">) </span><span class="k0">=></span><span class="k0"> void</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        onCancel</span><span class="k2">: () </span><span class="k0">=></span><span class="k0"> void</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        onFinish</span><span class="k2">: () </span><span class="k0">=></span><span class="k0"> void</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        onError</span><span class="k2">: (</span><span class="k7">error</span><span class="k0">:</span><span class="k3"> Error</span><span class="k2">) </span><span class="k0">=></span><span class="k0"> void</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>{data}&#x3C;/</span><span class="k6">div</span><span class="k2">>;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div><div role="tabpanel" id="c7p1" aria-labelledby="c7t1" data-value="Vue" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-vue"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">    id: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    initialInput: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    headers: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    csrfToken: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    onResponse</span><span class="k2">: (</span><span class="k7">response</span><span class="k0">:</span><span class="k3"> Response</span><span class="k2">) </span><span class="k0">=></span><span class="k0"> void</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    onData</span><span class="k2">: (</span><span class="k7">data</span><span class="k0">:</span><span class="k1"> string</span><span class="k2">) </span><span class="k0">=></span><span class="k0"> void</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    onCancel</span><span class="k2">: () </span><span class="k0">=></span><span class="k0"> void</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    onFinish</span><span class="k2">: () </span><span class="k0">=></span><span class="k0"> void</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    onError</span><span class="k2">: (</span><span class="k7">error</span><span class="k0">:</span><span class="k3"> Error</span><span class="k2">) </span><span class="k0">=></span><span class="k0"> void</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">>{{ data }}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div><div role="tabpanel" id="c7p2" aria-labelledby="c7t2" data-value="Svelte" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-svelte"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> stream</span><span class="k0"> =</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">    id: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    initialInput: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    headers: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    csrfToken: </span><span class="k1">undefined</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    onResponse</span><span class="k2">: (</span><span class="k7">response</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {},</span></span>
+<span class="line"><span class="k3">    onData</span><span class="k2">: (</span><span class="k7">data</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {},</span></span>
+<span class="line"><span class="k3">    onCancel</span><span class="k2">: () </span><span class="k0">=></span><span class="k2"> {},</span></span>
+<span class="line"><span class="k3">    onFinish</span><span class="k2">: () </span><span class="k0">=></span><span class="k2"> {},</span></span>
+<span class="line"><span class="k3">    onError</span><span class="k2">: (</span><span class="k7">error</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {},</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">>{$stream.data}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div></div>
+<p>يُستدعى <code dir="ltr">onResponse</code> بعد وصول استجابة أولية ناجحة من التدفق، ويُمرَّر إلى دالة رد النداء (callback) كائن <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" dir="ltr">Response</a> الخام. ويُستدعى <code dir="ltr">onData</code> عند استلام كل جزء من البيانات، ويُمرَّر إليه الجزء الحالي. ويُستدعى <code dir="ltr">onFinish</code> عند انتهاء التدفق وعند رمي خطأ أثناء دورة الجلب / القراءة.</p>
+<p>افتراضيًا، لا يُرسل طلب إلى التدفق عند التهيئة. ويمكنك تمرير حمولة (payload) أولية إلى التدفق باستخدام الخيار <code dir="ltr">initialInput</code>:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c8t0" aria-controls="c8p0" aria-selected="true" data-value="React">React</button><button type="button" role="tab" id="c8t1" aria-controls="c8p1" aria-selected="false" tabindex="-1" data-value="Vue">Vue</button><button type="button" role="tab" id="c8t2" aria-controls="c8p2" aria-selected="false" tabindex="-1" data-value="Svelte">Svelte</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c8p0" aria-labelledby="c8t0" data-value="React"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-react"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">function</span><span class="k3"> App</span><span class="k2">() {</span></span>
+<span class="line"><span class="k0">    const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">        initialInput: {</span></span>
+<span class="line"><span class="k2">            message: </span><span class="k4">"Introduce yourself."</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        },</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>{data}&#x3C;/</span><span class="k6">div</span><span class="k2">>;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div><div role="tabpanel" id="c8p1" aria-labelledby="c8t1" data-value="Vue" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-vue"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">    initialInput: {</span></span>
+<span class="line"><span class="k2">        message: </span><span class="k4">"Introduce yourself."</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">>{{ data }}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div><div role="tabpanel" id="c8p2" aria-labelledby="c8t2" data-value="Svelte" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-svelte"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> stream</span><span class="k0"> =</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">    initialInput: {</span></span>
+<span class="line"><span class="k2">        message: </span><span class="k4">"Introduce yourself."</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">>{$stream.data}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div></div>
+<p>لإلغاء تدفق يدويًا، يمكنك استخدام الدالة <code dir="ltr">cancel</code> التي تُرجعها الدالة (hook):</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c9t0" aria-controls="c9p0" aria-selected="true" data-value="React">React</button><button type="button" role="tab" id="c9t1" aria-controls="c9p1" aria-selected="false" tabindex="-1" data-value="Vue">Vue</button><button type="button" role="tab" id="c9t2" aria-controls="c9p2" aria-selected="false" tabindex="-1" data-value="Svelte">Svelte</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c9p0" aria-labelledby="c9t0" data-value="React"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-react"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">function</span><span class="k3"> App</span><span class="k2">() {</span></span>
+<span class="line"><span class="k0">    const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2">, </span><span class="k1">cancel</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> (</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">div</span><span class="k2">>{data}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">button</span><span class="k3"> onClick</span><span class="k0">=</span><span class="k2">{cancel}>Cancel&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div><div role="tabpanel" id="c9p1" aria-labelledby="c9t1" data-value="Vue" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-vue"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2">, </span><span class="k1">cancel</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">>{{ data }}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">button</span><span class="k2"> @</span><span class="k3">click</span><span class="k2">=</span><span class="k4">"</span><span class="k2">cancel</span><span class="k4">"</span><span class="k2">>Cancel&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div><div role="tabpanel" id="c9p2" aria-labelledby="c9t2" data-value="Svelte" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-svelte"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> stream</span><span class="k0"> =</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">>{$stream.data}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">button</span><span class="k3"> onclick</span><span class="k2">={() </span><span class="k0">=></span><span class="k2"> stream.</span><span class="k3">cancel</span><span class="k2">()}>Cancel&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div></div>
+<p>في كل مرة تُستخدم فيها الدالة <code dir="ltr">useStream</code>، يُولَّد <code dir="ltr">id</code> عشوائي لتعريف التدفق. ويُرسل هذا المعرّف إلى الخادم مع كل طلب في الترويسة <code dir="ltr">X-STREAM-ID</code>. وعند استهلاك التدفق نفسه من عدة مكوّنات، يمكنك القراءة من التدفق والكتابة إليه بتقديم <code dir="ltr">id</code> خاص بك:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c10t0" aria-controls="c10p0" aria-selected="true" data-value="React">React</button><button type="button" role="tab" id="c10t1" aria-controls="c10p1" aria-selected="false" tabindex="-1" data-value="Vue">Vue</button><button type="button" role="tab" id="c10t2" aria-controls="c10p2" aria-selected="false" tabindex="-1" data-value="Svelte">Svelte</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c10p0" aria-labelledby="c10t0" data-value="React"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// App.tsx</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-react"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">function</span><span class="k3"> App</span><span class="k2">() {</span></span>
+<span class="line"><span class="k0">    const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2">, </span><span class="k1">id</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> (</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">div</span><span class="k2">>{data}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k1">StreamStatus</span><span class="k3"> id</span><span class="k0">=</span><span class="k2">{id} /></span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// StreamStatus.tsx</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-react"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">function</span><span class="k3"> StreamStatus</span><span class="k2">({ </span><span class="k7">id</span><span class="k2"> }) {</span></span>
+<span class="line"><span class="k0">    const</span><span class="k2"> { </span><span class="k1">isFetching</span><span class="k2">, </span><span class="k1">isStreaming</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">, { id });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> (</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            {isFetching </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>Connecting...&#x3C;/</span><span class="k6">div</span><span class="k2">>}</span></span>
+<span class="line"><span class="k2">            {isStreaming </span><span class="k0">&#x26;&#x26;</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>Generating...&#x3C;/</span><span class="k6">div</span><span class="k2">>}</span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div><div role="tabpanel" id="c10p1" aria-labelledby="c10t1" data-value="Vue" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">&#x3C;!-- App.vue --></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-vue"</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> StreamStatus </span><span class="k0">from</span><span class="k4"> "./StreamStatus.vue"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2">, </span><span class="k1">id</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">>{{ data }}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">StreamStatus</span><span class="k2"> :</span><span class="k3">id</span><span class="k2">=</span><span class="k4">"</span><span class="k2">id</span><span class="k4">"</span><span class="k2"> /></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">&#x3C;!-- StreamStatus.vue --></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-vue"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> props</span><span class="k0"> =</span><span class="k3"> defineProps</span><span class="k2">&#x3C;{</span></span>
+<span class="line"><span class="k7">    id</span><span class="k0">:</span><span class="k1"> string</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}>();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k2"> { </span><span class="k1">isFetching</span><span class="k2">, </span><span class="k1">isStreaming</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">, { id: props.id });</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k0"> v-if</span><span class="k2">=</span><span class="k4">"</span><span class="k2">isFetching</span><span class="k4">"</span><span class="k2">>Connecting...&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k0"> v-if</span><span class="k2">=</span><span class="k4">"</span><span class="k2">isStreaming</span><span class="k4">"</span><span class="k2">>Generating...&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div><div role="tabpanel" id="c10p2" aria-labelledby="c10t2" data-value="Svelte" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">&#x3C;!-- App.svelte --></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-svelte"</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> StreamStatus </span><span class="k0">from</span><span class="k4"> "./StreamStatus.svelte"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> stream</span><span class="k0"> =</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">>{$stream.data}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k1">StreamStatus</span><span class="k3"> id</span><span class="k2">={stream.id} /></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">&#x3C;!-- StreamStatus.svelte --></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-svelte"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">let</span><span class="k2"> { id } </span><span class="k0">=</span><span class="k2"> $</span><span class="k3">props</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> stream</span><span class="k0"> =</span><span class="k3"> useStream</span><span class="k2">(</span><span class="k4">"chat"</span><span class="k2">, { id });</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    {#</span><span class="k0">if</span><span class="k2"> $stream.isFetching}</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">>Connecting...&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    {/</span><span class="k0">if</span><span class="k2">}</span></span>
+<span class="line"><span class="k2">    {#</span><span class="k0">if</span><span class="k2"> $stream.isStreaming}</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">>Generating...&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    {/</span><span class="k0">if</span><span class="k2">}</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div></div>
+
+<h3 id="streamed-json-responses">استجابات JSON المتدفقة<a class="anchor" href="#streamed-json-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا احتجت إلى دفق بيانات JSON تدريجيًا، فيمكنك استخدام التابع <code dir="ltr">streamJson</code>. هذا التابع مفيد خصوصًا لمجموعات البيانات الكبيرة التي يجب إرسالها إلى المتصفح تدريجيًا بصيغة يسهل على JavaScript تحليلها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users.json'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">streamJson</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'users'</span><span class="k0"> =></span><span class="k1"> User</span><span class="k0">::</span><span class="k3">cursor</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>الدالة <code dir="ltr">useJsonStream</code> مطابقة لـ<a href="#consuming-streamed-responses">الدالة useStream</a> إلا أنها تحاول تحليل البيانات بوصفها JSON بعد انتهاء التدفق:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c11t0" aria-controls="c11p0" aria-selected="true" data-value="React">React</button><button type="button" role="tab" id="c11t1" aria-controls="c11p1" aria-selected="false" tabindex="-1" data-value="Vue">Vue</button><button type="button" role="tab" id="c11t2" aria-controls="c11p2" aria-selected="false" tabindex="-1" data-value="Svelte">Svelte</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c11p0" aria-labelledby="c11t0" data-value="React"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { useJsonStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-react"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">type</span><span class="k3"> User</span><span class="k0"> =</span><span class="k2"> {</span></span>
+<span class="line"><span class="k7">    id</span><span class="k0">:</span><span class="k1"> number</span><span class="k2">;</span></span>
+<span class="line"><span class="k7">    name</span><span class="k0">:</span><span class="k1"> string</span><span class="k2">;</span></span>
+<span class="line"><span class="k7">    email</span><span class="k0">:</span><span class="k1"> string</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">function</span><span class="k3"> App</span><span class="k2">() {</span></span>
+<span class="line"><span class="k0">    const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2">, </span><span class="k1">send</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useJsonStream</span><span class="k2">&#x3C;{ </span><span class="k7">users</span><span class="k0">:</span><span class="k3"> User</span><span class="k2">[] }>(</span><span class="k4">"users"</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    const</span><span class="k3"> loadUsers</span><span class="k0"> =</span><span class="k2"> () </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k3">        send</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">            query: </span><span class="k4">"taylor"</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"><span class="k2">    };</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> (</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">ul</span><span class="k2">></span></span>
+<span class="line"><span class="k2">                {data?.users.</span><span class="k3">map</span><span class="k2">((</span><span class="k7">user</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> (</span></span>
+<span class="line"><span class="k2">                    &#x3C;</span><span class="k6">li</span><span class="k2">></span></span>
+<span class="line"><span class="k2">                        {user.id}: {user.name}</span></span>
+<span class="line"><span class="k2">                    &#x3C;/</span><span class="k6">li</span><span class="k2">></span></span>
+<span class="line"><span class="k2">                ))}</span></span>
+<span class="line"><span class="k2">            &#x3C;/</span><span class="k6">ul</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">button</span><span class="k3"> onClick</span><span class="k0">=</span><span class="k2">{loadUsers}>Load Users&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div><div role="tabpanel" id="c11p1" aria-labelledby="c11t1" data-value="Vue" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useJsonStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-vue"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">type</span><span class="k3"> User</span><span class="k0"> =</span><span class="k2"> {</span></span>
+<span class="line"><span class="k7">    id</span><span class="k0">:</span><span class="k1"> number</span><span class="k2">;</span></span>
+<span class="line"><span class="k7">    name</span><span class="k0">:</span><span class="k1"> string</span><span class="k2">;</span></span>
+<span class="line"><span class="k7">    email</span><span class="k0">:</span><span class="k1"> string</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k2"> { </span><span class="k1">data</span><span class="k2">, </span><span class="k1">send</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useJsonStream</span><span class="k2">&#x3C;{ </span><span class="k7">users</span><span class="k0">:</span><span class="k3"> User</span><span class="k2">[] }>(</span><span class="k4">"users"</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k3"> loadUsers</span><span class="k0"> =</span><span class="k2"> () </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k3">    send</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">        query: </span><span class="k4">"taylor"</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">};</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">ul</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">li</span><span class="k0"> v-for</span><span class="k2">=</span><span class="k4">"</span><span class="k2">user </span><span class="k0">in</span><span class="k2"> data?.users</span><span class="k4">"</span><span class="k2"> :</span><span class="k3">key</span><span class="k2">=</span><span class="k4">"</span><span class="k2">user.id</span><span class="k4">"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">                {{ user.id }}: {{ user.name }}</span></span>
+<span class="line"><span class="k2">            &#x3C;/</span><span class="k6">li</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">ul</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">button</span><span class="k2"> @</span><span class="k3">click</span><span class="k2">=</span><span class="k4">"</span><span class="k2">loadUsers</span><span class="k4">"</span><span class="k2">>Load Users&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div><div role="tabpanel" id="c11p2" aria-labelledby="c11t2" data-value="Svelte" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useJsonStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-svelte"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> stream</span><span class="k0"> =</span><span class="k3"> useJsonStream</span><span class="k2">(</span><span class="k4">"users"</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k3"> loadUsers</span><span class="k0"> =</span><span class="k2"> () </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    stream.</span><span class="k3">send</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">        query: </span><span class="k4">"taylor"</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">};</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">ul</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        {#</span><span class="k0">if</span><span class="k2"> $stream.data?.users}</span></span>
+<span class="line"><span class="k2">            {#</span><span class="k0">each</span><span class="k2"> $stream.data.users </span><span class="k0">as</span><span class="k2"> user (user.id)}</span></span>
+<span class="line"><span class="k2">                &#x3C;</span><span class="k6">li</span><span class="k2">>{user.id}: {user.name}&#x3C;/</span><span class="k6">li</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            {/</span><span class="k0">each</span><span class="k2">}</span></span>
+<span class="line"><span class="k2">        {/</span><span class="k0">if</span><span class="k2">}</span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">ul</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">button</span><span class="k3"> onclick</span><span class="k2">={loadUsers}>Load Users&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div></div>
+
+<h3 id="event-streams">تدفقات الأحداث (SSE)<a class="anchor" href="#event-streams" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام التابع <code dir="ltr">eventStream</code> لإرجاع استجابة متدفقة من نوع الأحداث المرسلة من الخادم (server-sent events، أو SSE) باستخدام نوع المحتوى <code dir="ltr">text/event-stream</code>. يقبل التابع <code dir="ltr">eventStream</code> دالة مغلقة يجب أن <a href="https://www.php.net/manual/en/language.generators.overview.php">تُنتج (yield)</a> الاستجابات إلى التدفق كلما أصبحت متاحة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/chat'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">eventStream</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">        $stream </span><span class="k0">=</span><span class="k1"> OpenAI</span><span class="k0">::</span><span class="k3">client</span><span class="k2">()</span><span class="k0">-></span><span class="k3">chat</span><span class="k2">()</span><span class="k0">-></span><span class="k3">createStreamed</span><span class="k2">(</span><span class="k0">...</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        foreach</span><span class="k2"> ($stream </span><span class="k0">as</span><span class="k2"> $response) {</span></span>
+<span class="line"><span class="k0">            yield</span><span class="k2"> $response</span><span class="k0">-></span><span class="k2">choices[</span><span class="k1">0</span><span class="k2">];</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وإذا أردت تخصيص اسم الحدث، فيمكنك إنتاج (yield) نسخة من الصنف <code dir="ltr">StreamedEvent</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\StreamedEvent</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">yield</span><span class="k0"> new</span><span class="k1"> StreamedEvent</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    event</span><span class="k2">: </span><span class="k4">'update'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    data</span><span class="k2">: $response</span><span class="k0">-></span><span class="k2">choices[</span><span class="k1">0</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="consuming-event-streams">استهلاك تدفقات الأحداث<a class="anchor" href="#consuming-event-streams" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استهلاك تدفقات الأحداث باستخدام حزمة npm المسماة <code dir="ltr">stream</code> من Laravel، وهي توفّر واجهة برمجية مريحة للتعامل مع تدفقات الأحداث في Laravel. للبدء، ثبّت الحزمة <code dir="ltr">@laravel/stream-react</code> أو <code dir="ltr">@laravel/stream-vue</code> أو <code dir="ltr">@laravel/stream-svelte</code>:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c12t0" aria-controls="c12p0" aria-selected="true" data-value="React">React</button><button type="button" role="tab" id="c12t1" aria-controls="c12p1" aria-selected="false" tabindex="-1" data-value="Vue">Vue</button><button type="button" role="tab" id="c12t2" aria-controls="c12p2" aria-selected="false" tabindex="-1" data-value="Svelte">Svelte</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c12p0" aria-labelledby="c12t0" data-value="React"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k4"> @laravel/stream-react</span></span></code></pre></div><div role="tabpanel" id="c12p1" aria-labelledby="c12t1" data-value="Vue" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k4"> @laravel/stream-vue</span></span></code></pre></div><div role="tabpanel" id="c12p2" aria-labelledby="c12t2" data-value="Svelte" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k4"> @laravel/stream-svelte</span></span></code></pre></div></div>
+<p>بعد ذلك، يمكن استخدام <code dir="ltr">useEventStream</code> لاستهلاك تدفق الأحداث. بعد تقديم رابط URL الخاص بالتدفق، ستحدّث الدالة (hook) المتغير <code dir="ltr">message</code> تلقائيًا بالاستجابة المجمّعة كلما أُرجعت الرسائل من تطبيق Laravel الخاص بك:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c13t0" aria-controls="c13p0" aria-selected="true" data-value="React">React</button><button type="button" role="tab" id="c13t1" aria-controls="c13p1" aria-selected="false" tabindex="-1" data-value="Vue">Vue</button><button type="button" role="tab" id="c13t2" aria-controls="c13p2" aria-selected="false" tabindex="-1" data-value="Svelte">Svelte</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c13p0" aria-labelledby="c13t0" data-value="React"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { useEventStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-react"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">function</span><span class="k3"> App</span><span class="k2">() {</span></span>
+<span class="line"><span class="k0">  const</span><span class="k2"> { </span><span class="k1">message</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useEventStream</span><span class="k2">(</span><span class="k4">"/chat"</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">  return</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>{message}&#x3C;/</span><span class="k6">div</span><span class="k2">>;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div><div role="tabpanel" id="c13p1" aria-labelledby="c13t1" data-value="Vue" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useEventStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-vue"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k2"> { </span><span class="k1">message</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useEventStream</span><span class="k2">(</span><span class="k4">"/chat"</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">template</span><span class="k2">></span></span>
+<span class="line"><span class="k2">  &#x3C;</span><span class="k6">div</span><span class="k2">>{{ message }}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">template</span><span class="k2">></span></span></code></pre></div><div role="tabpanel" id="c13p2" aria-labelledby="c13t2" data-value="Svelte" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useEventStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-svelte"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> eventStream</span><span class="k0"> =</span><span class="k3"> useEventStream</span><span class="k2">(</span><span class="k4">"/chat"</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">>{$eventStream.message}&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div></div>
+<p>الوسيط الثاني الذي يُمرَّر إلى <code dir="ltr">useEventStream</code> هو كائن خيارات يمكنك استخدامه لتخصيص سلوك استهلاك التدفق. وفيما يلي القيم الافتراضية لهذا الكائن:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c14t0" aria-controls="c14p0" aria-selected="true" data-value="React">React</button><button type="button" role="tab" id="c14t1" aria-controls="c14p1" aria-selected="false" tabindex="-1" data-value="Vue">Vue</button><button type="button" role="tab" id="c14t2" aria-controls="c14p2" aria-selected="false" tabindex="-1" data-value="Svelte">Svelte</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c14p0" aria-labelledby="c14t0" data-value="React"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { useEventStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-react"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">function</span><span class="k3"> App</span><span class="k2">() {</span></span>
+<span class="line"><span class="k0">  const</span><span class="k2"> { </span><span class="k1">message</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useEventStream</span><span class="k2">(</span><span class="k4">"/stream"</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">    eventName: </span><span class="k4">"update"</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    onMessage</span><span class="k2">: (</span><span class="k7">message</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">      //</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k3">    onError</span><span class="k2">: (</span><span class="k7">error</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">      //</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k3">    onComplete</span><span class="k2">: () </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">      //</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">    endSignal: </span><span class="k4">"&#x3C;/stream>"</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    glue: </span><span class="k4">" "</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">  });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">  return</span><span class="k2"> &#x3C;</span><span class="k6">div</span><span class="k2">>{message}&#x3C;/</span><span class="k6">div</span><span class="k2">>;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div><div role="tabpanel" id="c14p1" aria-labelledby="c14t1" data-value="Vue" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k3"> setup</span><span class="k3"> lang</span><span class="k2">=</span><span class="k4">"ts"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useEventStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-vue"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k2"> { </span><span class="k1">message</span><span class="k2"> } </span><span class="k0">=</span><span class="k3"> useEventStream</span><span class="k2">(</span><span class="k4">"/chat"</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">  eventName: </span><span class="k4">"update"</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">  onMessage</span><span class="k2">: (</span><span class="k7">message</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">  },</span></span>
+<span class="line"><span class="k3">  onError</span><span class="k2">: (</span><span class="k7">error</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">  },</span></span>
+<span class="line"><span class="k3">  onComplete</span><span class="k2">: () </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">  },</span></span>
+<span class="line"><span class="k2">  endSignal: </span><span class="k4">"&#x3C;/stream>"</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">  glue: </span><span class="k4">" "</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span></code></pre></div><div role="tabpanel" id="c14p2" aria-labelledby="c14t2" data-value="Svelte" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { useEventStream } </span><span class="k0">from</span><span class="k4"> "@laravel/stream-svelte"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">const</span><span class="k1"> eventStream</span><span class="k0"> =</span><span class="k3"> useEventStream</span><span class="k2">(</span><span class="k4">"/chat"</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">    eventName: </span><span class="k4">"update"</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    onMessage</span><span class="k2">: (</span><span class="k7">event</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">        //</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k3">    onError</span><span class="k2">: (</span><span class="k7">error</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">        //</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k3">    onComplete</span><span class="k2">: () </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">        //</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">    endSignal: </span><span class="k4">"&#x3C;/stream>"</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    glue: </span><span class="k4">" "</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    replace: </span><span class="k1">false</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">});</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span></code></pre></div></div>
+<p>يمكن أيضًا استهلاك تدفقات الأحداث يدويًا عبر كائن <a href="https://developer.mozilla.org/en-US/docs/Web/API/EventSource" dir="ltr">EventSource</a> في الواجهة الأمامية لتطبيقك. سيرسل التابع <code dir="ltr">eventStream</code> تلقائيًا تحديثًا بالقيمة <code dir="ltr">&lt;/stream></code> إلى تدفق الأحداث عند اكتمال التدفق:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">const</span><span class="k1"> source</span><span class="k0"> =</span><span class="k0"> new</span><span class="k3"> EventSource</span><span class="k2">(</span><span class="k4">'/chat'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">source.</span><span class="k3">addEventListener</span><span class="k2">(</span><span class="k4">'update'</span><span class="k2">, (</span><span class="k7">event</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> (event.data </span><span class="k0">===</span><span class="k4"> '&#x3C;/stream>'</span><span class="k2">) {</span></span>
+<span class="line"><span class="k2">        source.</span><span class="k3">close</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    console.</span><span class="k3">log</span><span class="k2">(event.data);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ولتخصيص الحدث الأخير الذي يُرسل إلى تدفق الأحداث، يمكنك تمرير نسخة <code dir="ltr">StreamedEvent</code> إلى الوسيط <code dir="ltr">endStreamWith</code> في التابع <code dir="ltr">eventStream</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">eventStream</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}, </span><span class="k3">endStreamWith</span><span class="k2">: </span><span class="k0">new</span><span class="k1"> StreamedEvent</span><span class="k2">(</span><span class="k3">event</span><span class="k2">: </span><span class="k4">'update'</span><span class="k2">, </span><span class="k3">data</span><span class="k2">: </span><span class="k4">'&#x3C;/stream>'</span><span class="k2">));</span></span></code></pre></div>
+
+<h3 id="streamed-downloads">التنزيلات المتدفقة<a class="anchor" href="#streamed-downloads" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في تحويل الاستجابة النصية لعملية معيّنة إلى استجابة قابلة للتنزيل دون الحاجة إلى كتابة محتوى العملية على القرص. يمكنك استخدام التابع <code dir="ltr">streamDownload</code> في هذه الحالة. يقبل هذا التابع دالة رد نداء (callback) واسم ملف ومصفوفة اختيارية من الترويسات وسائط له:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Services\GitHub</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">streamDownload</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    echo</span><span class="k1"> GitHub</span><span class="k0">::</span><span class="k3">api</span><span class="k2">(</span><span class="k4">'repo'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">contents</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">readme</span><span class="k2">(</span><span class="k4">'laravel'</span><span class="k2">, </span><span class="k4">'laravel'</span><span class="k2">)[</span><span class="k4">'contents'</span><span class="k2">];</span></span>
+<span class="line"><span class="k2">}, </span><span class="k4">'laravel-readme.md'</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="response-macros">ماكرو الاستجابة<a class="anchor" href="#response-macros" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إذا أردت تعريف استجابة مخصصة يمكنك إعادة استخدامها في مجموعة متنوعة من مساراتك ومتحكّماتك، فيمكنك استخدام التابع <code dir="ltr">macro</code> في الواجهة الساكنة <code dir="ltr">Response</code>. وعادةً يجب استدعاء هذا التابع من التابع <code dir="ltr">boot</code> في أحد <a href="/php-docs-ar/docs/providers/">مزوّدي الخدمات (service providers)</a> في تطبيقك، مثل مزوّد الخدمة <code dir="ltr">App\Providers\AppServiceProvider</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Response</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\ServiceProvider</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> AppServiceProvider</span><span class="k0"> extends</span><span class="k3"> ServiceProvider</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Response</span><span class="k0">::</span><span class="k3">macro</span><span class="k2">(</span><span class="k4">'caps'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) {</span></span>
+<span class="line"><span class="k0">            return</span><span class="k1"> Response</span><span class="k0">::</span><span class="k3">make</span><span class="k2">(</span><span class="k1">strtoupper</span><span class="k2">($value));</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>تقبل الدالة <code dir="ltr">macro</code> اسمًا وسيطًا أول ودالة مغلقة وسيطًا ثانيًا. ستُنفَّذ الدالة المغلقة الخاصة بالماكرو (macro) عند استدعاء اسم الماكرو من تنفيذ لـ<code dir="ltr">ResponseFactory</code> أو من الدالة المساعدة <code dir="ltr">response</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> response</span><span class="k2">()</span><span class="k0">-></span><span class="k3">caps</span><span class="k2">(</span><span class="k4">'foo'</span><span class="k2">);</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/requests/"><small>السابق</small>طلبات HTTP</a><a class="next" href="/php-docs-ar/docs/views/"><small>التالي</small>العروض</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#creating-responses">إنشاء الاستجابات</a>
+<ul>
+<li><a href="#attaching-headers-to-responses">إرفاق الترويسات بالاستجابات</a></li>
+<li><a href="#attaching-cookies-to-responses">إرفاق ملفات تعريف الارتباط بالاستجابات</a></li>
+<li><a href="#cookies-and-encryption">ملفات تعريف الارتباط والتشفير</a></li>
+</ul>
+</li>
+<li><a href="#redirects">إعادة التوجيه</a>
+<ul>
+<li><a href="#redirecting-named-routes">إعادة التوجيه إلى المسارات المسمّاة</a></li>
+<li><a href="#redirecting-controller-actions">إعادة التوجيه إلى إجراءات المتحكّم</a></li>
+<li><a href="#redirecting-external-domains">إعادة التوجيه إلى نطاقات خارجية</a></li>
+<li><a href="#redirecting-with-flashed-session-data">إعادة التوجيه مع بيانات الومضة في الجلسة</a></li>
+</ul>
+</li>
+<li><a href="#other-response-types">أنواع أخرى من الاستجابات</a>
+<ul>
+<li><a href="#view-responses">استجابات العروض</a></li>
+<li><a href="#json-responses">استجابات JSON</a></li>
+<li><a href="#markdown-responses">استجابات Markdown</a></li>
+<li><a href="#file-downloads">تنزيل الملفات</a></li>
+<li><a href="#file-responses">استجابات الملفات</a></li>
+</ul>
+</li>
+<li><a href="#streamed-responses">الاستجابات المتدفقة</a>
+<ul>
+<li><a href="#consuming-streamed-responses">استهلاك الاستجابات المتدفقة</a></li>
+<li><a href="#streamed-json-responses">استجابات JSON المتدفقة</a></li>
+<li><a href="#event-streams">تدفقات الأحداث (SSE)</a></li>
+<li><a href="#streamed-downloads">التنزيلات المتدفقة</a></li>
+</ul>
+</li>
+<li><a href="#response-macros">ماكرو الاستجابة</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

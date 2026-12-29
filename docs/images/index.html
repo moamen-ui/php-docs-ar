@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معالجة الصور | توثيق Laravel بالعربية</title>
+<meta name="description" content="يوفّر Laravel واجهة برمجية (API) سلسة (fluent) لمعالجة الصور تتيح لك تغيير أحجامها وقصّها وترميزها وتخزينها، بالأسلوب المعبّر نفسه المتّبع في بقية إطار العمل. تعتمد…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/images/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/images/">
+<meta property="og:title" content="معالجة الصور | توثيق Laravel بالعربية">
+<meta property="og:description" content="يوفّر Laravel واجهة برمجية (API) سلسة (fluent) لمعالجة الصور تتيح لك تغيير أحجامها وقصّها وترميزها وتخزينها، بالأسلوب المعبّر نفسه المتّبع في بقية إطار العمل. تعتمد…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/images" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/" aria-current="page">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>التعمّق</p>
+<article data-pagefind-body data-pagefind-meta="section:التعمّق">
+<h1>معالجة الصور</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a>
+<ul>
+<li><a href="#configuration">الإعدادات</a></li>
+</ul>
+</li>
+<li><a href="#reading-images">قراءة الصور</a>
+<ul>
+<li><a href="#uploaded-files">الملفات المرفوعة</a></li>
+<li><a href="#storage-files">ملفات التخزين</a></li>
+<li><a href="#other-sources">مصادر أخرى</a></li>
+</ul>
+</li>
+<li><a href="#manipulating-images">معالجة الصور</a>
+<ul>
+<li><a href="#resizing-images">تغيير حجم الصور</a></li>
+<li><a href="#other-transformations">تحويلات أخرى</a></li>
+</ul>
+</li>
+<li><a href="#encoding-images">ترميز الصور</a></li>
+<li><a href="#storing-images">تخزين الصور</a></li>
+<li><a href="#inspecting-images">فحص الصور</a></li>
+<li><a href="#image-drivers">مشغّلات الصور</a>
+<ul>
+<li><a href="#custom-image-drivers">مشغّلات الصور المخصصة</a></li>
+<li><a href="#custom-transformations">التحويلات المخصصة</a></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر Laravel واجهة برمجية (API) سلسة (fluent) لمعالجة الصور تتيح لك تغيير أحجامها وقصّها وترميزها وتخزينها، بالأسلوب المعبّر نفسه المتّبع في بقية إطار العمل. تعتمد ميزات الصور في Laravel على <a href="https://image.intervention.io/" dir="ltr">Intervention Image</a> وتدعم امتدادَي PHP: GD وImagick.</p>
+<p>تفيد واجهة الصور البرمجية عند التعامل مع الملفات المرفوعة، أو الملفات المخزّنة على <a href="/php-docs-ar/docs/filesystem/">أقراص نظام الملفات</a> (disks) في Laravel، أو الملفات المحلية، أو الروابط البعيدة، أو البايتات الخام للصورة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Image</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k1"> Image</span><span class="k0">::</span><span class="k3">fromStorage</span><span class="k2">(</span><span class="k4">'avatars/photo.jpg'</span><span class="k2">, </span><span class="k4">'public'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">toWebp</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">quality</span><span class="k2">(</span><span class="k1">80</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">storePublicly</span><span class="k2">(</span><span class="k4">'avatars'</span><span class="k2">, </span><span class="k4">'public'</span><span class="k2">);</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>قد تستهلك معالجة الصور كثيرًا من موارد المعالج والذاكرة. فكّر في تنفيذ أعمال معالجة الصور الكبيرة داخل <a href="/php-docs-ar/docs/queues/">مهمة (job) في قائمة الانتظار</a> بدلًا من تنفيذها أثناء طلب HTTP الذي يستقبل الملف المرفوع.</p>
+</div>
+
+<h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قبل استخدام ميزات معالجة الصور في Laravel، ثبّت حزمة Intervention Image عبر Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> intervention/image:^4.0</span></span></code></pre></div>
+<p>ينبغي لك أيضًا التأكد من أن تثبيت PHP لديك يحتوي على امتداد GD أو Imagick، بحسب المشغّل (driver) الذي سيستخدمه تطبيقك.</p>
+
+<h3 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يوجد ملف إعدادات الصور الخاص بـLaravel في <code dir="ltr">config/images.php</code>. إذا لم يكن في تطبيقك ملف إعدادات <code dir="ltr">images</code>، فيمكنك نشره باستخدام أمر Artisan <code dir="ltr">config:publish</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> config:publish</span><span class="k4"> images</span></span></code></pre></div>
+<p>يتيح لك ملف إعدادات الصور تحديد مشغّل الصور الافتراضي لتطبيقك. ويمكنك أيضًا تحديد المشغّل الافتراضي باستخدام متغير البيئة <code dir="ltr">IMAGE_DRIVER</code>. المشغّلات المدعومة هي <code dir="ltr">gd</code> و<code dir="ltr">imagick</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">IMAGE_DRIVER</span><span class="k2">=imagick</span></span></code></pre></div>
+
+<h2 id="reading-images">قراءة الصور<a class="anchor" href="#reading-images" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>توفّر الواجهة الساكنة (facade) <code dir="ltr">Image</code> عدة توابع لقراءة الصور من المصادر الشائعة. يجري تحميل محتويات الصورة تحميلًا كسولًا، فلا يُقرأ المصدر عادةً إلا عند معالجة الصورة أو طلب بايتاتها.</p>
+
+<h3 id="uploaded-files">الملفات المرفوعة<a class="anchor" href="#uploaded-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك الحصول على صورة مرفوعة من الطلب الوارد باستخدام التابع <code dir="ltr">image</code>. يُرجع هذا التابع نسخة من <code dir="ltr">Illuminate\Image\Image</code> للملف المرفوع، أو <code dir="ltr">null</code> إذا لم يكن الملف موجودًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/avatar'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k2">    $request</span><span class="k0">-></span><span class="k3">validate</span><span class="k2">([</span><span class="k4">'avatar'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'required'</span><span class="k2">, </span><span class="k4">'image'</span><span class="k2">]]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">toWebp</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">storePublicly</span><span class="k2">(</span><span class="k4">'avatars'</span><span class="k2">, </span><span class="k4">'public'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكنك إنشاء نسخة صورة من نسخة <code dir="ltr">Illuminate\Http\UploadedFile</code> باستخدام التابع <code dir="ltr">fromUpload</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Image</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k1"> Image</span><span class="k0">::</span><span class="k3">fromUpload</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">file</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">));</span></span></code></pre></div>
+<p>عند إنشاء الصورة من ملف مرفوع، يمكنك الحصول على الملف المرفوع الأصلي باستخدام التابع <code dir="ltr">file</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$file </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">file</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="storage-files">ملفات التخزين<a class="anchor" href="#storage-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك إنشاء نسخة صورة من ملف مخزّن على أحد <a href="/php-docs-ar/docs/filesystem/">أقراص نظام الملفات</a> في تطبيقك باستخدام التابع <code dir="ltr">fromStorage</code>. الوسيط الأول هو مسار الملف، والثاني هو اسم القرص:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Image</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k1"> Image</span><span class="k0">::</span><span class="k3">fromStorage</span><span class="k2">(</span><span class="k4">'avatars/photo.jpg'</span><span class="k2">, </span><span class="k3">disk</span><span class="k2">: </span><span class="k4">'public'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إنشاء نسخ الصور مباشرةً من نسخة قرص نظام الملفات باستخدام التابع <code dir="ltr">image</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'public'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatars/photo.jpg'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="other-sources">مصادر أخرى<a class="anchor" href="#other-sources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تتضمن الواجهة الساكنة <code dir="ltr">Image</code> أيضًا توابع لإنشاء نسخ الصور من البايتات الخام، ومسارات الملفات المحلية، والروابط البعيدة، والسلاسل النصية المرمّزة بصيغة Base64:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Image</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k1"> Image</span><span class="k0">::</span><span class="k3">fromBytes</span><span class="k2">($contents);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k1"> Image</span><span class="k0">::</span><span class="k3">fromBase64</span><span class="k2">($base64);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k1"> Image</span><span class="k0">::</span><span class="k3">fromPath</span><span class="k2">(</span><span class="k3">storage_path</span><span class="k2">(</span><span class="k4">'app/avatars/photo.jpg'</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k1"> Image</span><span class="k0">::</span><span class="k3">fromUrl</span><span class="k2">(</span><span class="k4">'https://example.com/photo.jpg'</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="manipulating-images">معالجة الصور<a class="anchor" href="#manipulating-images" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>نسخ الصور غير قابلة للتعديل (immutable). يُرجع كل تابع معالجة نسخة صورة جديدة أُضيف التحويل إلى خط المعالجة (pipeline) الخاص بها، مما يتيح تسلسل استدعاء التوابع بسلاسة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">orient</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">sharpen</span><span class="k2">(</span><span class="k1">10</span><span class="k2">);</span></span></code></pre></div>
+<p>تُنفَّذ التحويلات بالترتيب الذي أُضيفت به إلى خط معالجة الصورة، ولا تُرمَّز الصورة إلا مرة واحدة في النهاية.</p>
+
+<h3 id="resizing-images">تغيير حجم الصور<a class="anchor" href="#resizing-images" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يغيّر التابع <code dir="ltr">resize</code> حجم الصورة إلى الأبعاد المعطاة. يمكنك تمرير العرض والارتفاع معًا، أو تمرير بُعد واحد فقط باستخدام الوسائط المسمّاة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">resize</span><span class="k2">(</span><span class="k1">800</span><span class="k2">, </span><span class="k1">600</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">resize</span><span class="k2">(</span><span class="k3">width</span><span class="k2">: </span><span class="k1">800</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">resize</span><span class="k2">(</span><span class="k3">height</span><span class="k2">: </span><span class="k1">600</span><span class="k2">);</span></span></code></pre></div>
+<p>يصغّر التابع <code dir="ltr">scale</code> الصورة مع الحفاظ على تناسب أبعادها بحيث لا تتجاوز الأبعاد المعطاة. لا يكبّر هذا التابع حجم الصورة أبدًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">scale</span><span class="k2">(</span><span class="k1">800</span><span class="k2">, </span><span class="k1">600</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">scale</span><span class="k2">(</span><span class="k3">width</span><span class="k2">: </span><span class="k1">800</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">scale</span><span class="k2">(</span><span class="k3">height</span><span class="k2">: </span><span class="k1">600</span><span class="k2">);</span></span></code></pre></div>
+<p>يغيّر التابع <code dir="ltr">cover</code> حجم الصورة ويقصّها بحيث تغطي الأبعاد المعطاة بالكامل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">);</span></span></code></pre></div>
+<p>يغيّر التابع <code dir="ltr">contain</code> حجم الصورة لتلائم الأبعاد المعطاة مع الحفاظ على الصورة كاملة. وإذا لزم الأمر، تُملأ المساحة الفارغة بلون الخلفية الاختياري:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">contain</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">contain</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">, </span><span class="k4">'#ffffff'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">contain</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">, </span><span class="k4">'dominant'</span><span class="k2">);</span></span></code></pre></div>
+<p>يمكنك تحديد <code dir="ltr">dominant</code> لونًا للخلفية لملء المساحة الفارغة بلون الصورة المهيمن.</p>
+<p>يمكنك قصّ الصورة باستخدام التابع <code dir="ltr">crop</code>. الوسيطان الأول والثاني هما العرض والارتفاع المطلوبان، أما الوسيطان الاختياريان الثالث والرابع فيحدّدان إحداثيَّي القص <code dir="ltr">x</code> و<code dir="ltr">y</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">crop</span><span class="k2">(</span><span class="k1">300</span><span class="k2">, </span><span class="k1">200</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">crop</span><span class="k2">(</span><span class="k1">300</span><span class="k2">, </span><span class="k1">200</span><span class="k2">, </span><span class="k3">x</span><span class="k2">: </span><span class="k1">50</span><span class="k2">, </span><span class="k3">y</span><span class="k2">: </span><span class="k1">25</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="other-transformations">تحويلات أخرى<a class="anchor" href="#other-transformations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يوفّر Laravel أيضًا مجموعة متنوعة من توابع تحويل الصور الإضافية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">orient</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">rotate</span><span class="k2">(</span><span class="k1">90</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">rotate</span><span class="k2">(</span><span class="k1">90</span><span class="k2">, </span><span class="k4">'#ffffff'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">rotate</span><span class="k2">(</span><span class="k1">90</span><span class="k2">, </span><span class="k4">'dominant'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">blur</span><span class="k2">(</span><span class="k1">5</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">grayscale</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">sharpen</span><span class="k2">(</span><span class="k1">10</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">flipVertically</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">flipHorizontally</span><span class="k2">();</span></span></code></pre></div>
+<p>يدوّر التابع <code dir="ltr">orient</code> الصورة وفق بيانات الاتجاه EXIF الخاصة بها. ويدوّر التابع <code dir="ltr">rotate</code> الصورة باتجاه عقارب الساعة بالزاوية المعطاة، ويقبل لون خلفية اختياريًا. أما التابعان <code dir="ltr">blur</code> و<code dir="ltr">sharpen</code> فيقبلان قيمًا بين <code dir="ltr">0</code> و<code dir="ltr">100</code>.</p>
+
+<h4 id="conditional-transformations">التحويلات الشرطية<a class="anchor" href="#conditional-transformations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تدعم نسخ الصور السمة (trait) <code dir="ltr">Conditionable</code> في Laravel، مما يتيح لك تطبيق التحويلات شرطيًا باستخدام التابعين <code dir="ltr">when</code> و<code dir="ltr">unless</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">when</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">boolean</span><span class="k2">(</span><span class="k4">'crop'</span><span class="k2">), </span><span class="k0">fn</span><span class="k2"> ($image) => $image</span><span class="k0">-></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">))</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">unless</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">boolean</span><span class="k2">(</span><span class="k4">'preserve_format'</span><span class="k2">), </span><span class="k0">fn</span><span class="k2"> ($image) => $image</span><span class="k0">-></span><span class="k3">toWebp</span><span class="k2">());</span></span></code></pre></div>
+
+<h2 id="encoding-images">ترميز الصور<a class="anchor" href="#encoding-images" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>افتراضيًا، تُرمَّز الصور المعالَجة بصيغتها الأصلية. ومع ذلك، يمكنك تحويل الصورة إلى صيغة مدعومة أخرى قبل استرجاعها أو تخزينها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toWebp</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toJpg</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toJpeg</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toPng</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toGif</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toAvif</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toBmp</span><span class="k2">();</span></span></code></pre></div>
+<p>يمكنك استخدام التابع <code dir="ltr">quality</code> لضبط جودة المخرجات. تُحصر الجودة بين <code dir="ltr">1</code> و<code dir="ltr">100</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toWebp</span><span class="k2">()</span><span class="k0">-></span><span class="k3">quality</span><span class="k2">(</span><span class="k1">80</span><span class="k2">);</span></span></code></pre></div>
+<p>التابع <code dir="ltr">optimize</code> اختصار مريح لتحويل الصورة إلى صيغة معينة وضبط جودتها. افتراضيًا، تُحسَّن الصور بصيغة WebP وبجودة <code dir="ltr">70</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">optimize</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">optimize</span><span class="k2">(</span><span class="k3">format</span><span class="k2">: </span><span class="k4">'jpg'</span><span class="k2">, </span><span class="k3">quality</span><span class="k2">: </span><span class="k1">85</span><span class="k2">);</span></span></code></pre></div>
+<p>يمكنك استرجاع محتويات الصورة المعالَجة على شكل سلسلة من البايتات، أو سلسلة نصية مرمّزة بـbase64، أو data URI:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$bytes </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toBytes</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$base64 </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toBase64</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$dataUri </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">toDataUri</span><span class="k2">();</span></span></code></pre></div>
+<p>ويمكن أيضًا تحويل نسخة الصورة (cast) إلى سلسلة نصية للحصول على data URI:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$dataUri </span><span class="k0">=</span><span class="k2"> (</span><span class="k0">string</span><span class="k2">) $image;</span></span></code></pre></div>
+
+<h2 id="storing-images">تخزين الصور<a class="anchor" href="#storing-images" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يخزّن التابع <code dir="ltr">store</code> الصورة المعالَجة على أحد أقراص نظام الملفات في تطبيقك. وكما هو الحال مع الملفات المرفوعة، يولّد Laravel اسم ملف فريدًا ويُرجع المسار المخزَّن. ويمكن استخدام الوسيط الثاني لتحديد القرص:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">store</span><span class="k2">(</span><span class="k3">path</span><span class="k2">: </span><span class="k4">'avatars'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">store</span><span class="k2">(</span><span class="k3">path</span><span class="k2">: </span><span class="k4">'avatars'</span><span class="k2">, </span><span class="k3">disk</span><span class="k2">: </span><span class="k4">'s3'</span><span class="k2">);</span></span></code></pre></div>
+<p>يمكنك استخدام التابع <code dir="ltr">storeAs</code> لتحديد اسم الملف المخزَّن:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">storeAs</span><span class="k2">(</span><span class="k3">path</span><span class="k2">: </span><span class="k4">'avatars'</span><span class="k2">, </span><span class="k3">name</span><span class="k2">: </span><span class="k4">'avatar.jpg'</span><span class="k2">, </span><span class="k3">disk</span><span class="k2">: </span><span class="k4">'public'</span><span class="k2">);</span></span></code></pre></div>
+<p>يخزّن التابعان <code dir="ltr">storePublicly</code> و<code dir="ltr">storePubliclyAs</code> الصورة بمستوى الرؤية (visibility) <code dir="ltr">public</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">storePublicly</span><span class="k2">(</span><span class="k3">path</span><span class="k2">: </span><span class="k4">'avatars'</span><span class="k2">, </span><span class="k3">disk</span><span class="k2">: </span><span class="k4">'public'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">storePubliclyAs</span><span class="k2">(</span><span class="k3">path</span><span class="k2">: </span><span class="k4">'avatars'</span><span class="k2">, </span><span class="k3">name</span><span class="k2">: </span><span class="k4">'avatar.webp'</span><span class="k2">, </span><span class="k3">disk</span><span class="k2">: </span><span class="k4">'public'</span><span class="k2">);</span></span></code></pre></div>
+<p>إذا تعذّر تخزين الصورة، تُرجع توابع التخزين القيمة <code dir="ltr">false</code>.</p>
+
+<h2 id="inspecting-images">فحص الصور<a class="anchor" href="#inspecting-images" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك الحصول على نوع MIME للصورة وامتدادها وأبعادها وعرضها وارتفاعها ولونها المهيمن باستخدام التوابع التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$mimeType </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">mimeType</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$extension </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">extension</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">[$width, $height] </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">dimensions</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$width </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">width</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">$height </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">height</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$dominantColor </span><span class="k0">=</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">dominantColor</span><span class="k2">();</span></span></code></pre></div>
+<p>تعمل هذه التوابع على الصورة المعالَجة. فمثلًا، سيُرجع استدعاء <code dir="ltr">width</code> بعد <code dir="ltr">cover(400, 400)</code> القيمة <code dir="ltr">400</code>.</p>
+
+<h2 id="image-drivers">مشغّلات الصور<a class="anchor" href="#image-drivers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="custom-image-drivers">مشغّلات الصور المخصصة<a class="anchor" href="#custom-image-drivers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يوسّع مدير الصور الصنف الأساسي <code dir="ltr">Illuminate\Support\Manager</code> في Laravel. وهذا يعني أنه يمكنك تسجيل مشغّلات صور مخصصة باستخدام التابع <code dir="ltr">extend</code> المتاح في مدير الصور وفي الواجهة الساكنة <code dir="ltr">Image</code>.</p>
+<p>ينبغي أن تنفّذ (implement) مشغّلات الصور المخصصة الواجهة (interface) <code dir="ltr">Illuminate\Contracts\Image\Driver</code>. يستقبل التابع <code dir="ltr">process</code> محتويات الصورة الأصلية و<code dir="ltr">Illuminate\Image\ImagePipeline</code> المرتّب الذي ينبغي تطبيقه على الصورة، ويجب أن يُرجع بايتات الصورة المعالَجة. أما التابع <code dir="ltr">dimensions</code> فيجب أن يُرجع عرض الصورة وارتفاعها، بينما يجب أن يُرجع التابع <code dir="ltr">dominantColor</code> متوسط لون الصورة على شكل سلسلة نصية سداسية عشرية (hex):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Images</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Image\Driver</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Image\ImagePipeline</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> VipsDriver</span><span class="k0"> implements</span><span class="k3"> Driver</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Process the given image contents with the specified pipeline.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> process</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $contents, </span><span class="k1">ImagePipeline</span><span class="k2"> $pipeline)</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // Apply the pipeline's transformations and output options...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $contents;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the dimensions of the given image contents.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> dimensions</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $contents)</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // Read the image's width and height...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> [</span><span class="k1">0</span><span class="k2">, </span><span class="k1">0</span><span class="k2">];</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the dominant (average) color of the image as a hex string.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> dominantColor</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $contents)</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // Calculate the image's average color...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k4"> '#000000'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Register a transformation handler.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> transformUsing</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $transformation, </span><span class="k0">callable</span><span class="k2"> $callback)</span><span class="k0">:</span><span class="k0"> static</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // Store the handler so it may be applied while processing the pipeline...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> $this</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بعد تنفيذ المشغّل المخصص، يمكنك تسجيله باستخدام التابع <code dir="ltr">extend</code> في الواجهة الساكنة <code dir="ltr">Image</code>. وعادةً ينبغي فعل ذلك في التابع <code dir="ltr">boot</code> داخل مزوّد خدمة (service provider). وإذا كان تطبيقك يستخدم عمّال قائمة الانتظار (queue workers)، فسجّل المشغّلات المخصصة باستخدام <code dir="ltr">Image::resolved()</code> حتى يُعاد تطبيقها بعد مسح النسخ ذات النطاق (scoped) بين المهام:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Images\VipsDriver</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Image</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Image\ImageManager</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Image</span><span class="k0">::</span><span class="k3">resolved</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">ImageManager</span><span class="k2"> $images) {</span></span>
+<span class="line"><span class="k2">        $images</span><span class="k0">-></span><span class="k3">extend</span><span class="k2">(</span><span class="k4">'vips'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k0">            return</span><span class="k0"> new</span><span class="k1"> VipsDriver</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بعد تسجيل المشغّل، يمكنك استخدامه لصورة معينة باستخدام التابع <code dir="ltr">using</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">using</span><span class="k2">(</span><span class="k4">'vips'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إعداد مشغّل مخصص ليكون مشغّل الصور الافتراضي لتطبيقك، وذلك عبر الخيار <code dir="ltr">default</code> في ملف الإعدادات <code dir="ltr">config/images.php</code> أو عبر متغير البيئة <code dir="ltr">IMAGE_DRIVER</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">IMAGE_DRIVER</span><span class="k2">=vips</span></span></code></pre></div>
+
+<h3 id="custom-transformations">التحويلات المخصصة<a class="anchor" href="#custom-transformations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن للتطبيقات والحزم تعريف تحويلات مخصصة بإنشاء صنف ينفّذ العقد (contract) <code dir="ltr">Illuminate\Contracts\Image\Transformation</code>. ويمكن بعد ذلك إضافة التحويلات المخصصة إلى خط معالجة الصورة باستخدام التابع <code dir="ltr">transform</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Images\Transformations</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Image\Transformation</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> Pixelate</span><span class="k0"> implements</span><span class="k3"> Transformation</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">        public</span><span class="k0"> readonly</span><span class="k0"> int</span><span class="k2"> $size,</span></span>
+<span class="line"><span class="k2">    ) {</span></span>
+<span class="line"><span class="k5">        //</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بعد ذلك، سجّل معالجًا للتحويل والمشغّل باستخدام التابع <code dir="ltr">transformUsing</code> في الواجهة الساكنة <code dir="ltr">Image</code>. وعادةً ينبغي فعل ذلك في التابع <code dir="ltr">boot</code> داخل مزوّد خدمة. وإذا كان تطبيقك يستخدم عمّال قائمة الانتظار، فسجّل معالجات التحويل باستخدام <code dir="ltr">Image::resolved()</code> حتى يُعاد تطبيقها بعد مسح النسخ ذات النطاق بين المهام:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Images\Transformations\Pixelate</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Image\ImageManager</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Image</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Intervention\Image\Interfaces\ImageInterface</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Image</span><span class="k0">::</span><span class="k3">resolved</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">ImageManager</span><span class="k2"> $images) {</span></span>
+<span class="line"><span class="k2">    $images</span><span class="k0">-></span><span class="k3">transformUsing</span><span class="k2">(</span><span class="k4">'gd'</span><span class="k2">, </span><span class="k1">Pixelate</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">ImageInterface</span><span class="k2"> $image, </span><span class="k1">Pixelate</span><span class="k2"> $transformation) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $image</span><span class="k0">-></span><span class="k3">pixelate</span><span class="k2">($transformation</span><span class="k0">-></span><span class="k2">size);</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>بعد تسجيل معالج التحويل، يمكنك تطبيق التحويل على الصورة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Images\Transformations\Pixelate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">transform</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> Pixelate</span><span class="k2">(</span><span class="k1">12</span><span class="k2">))</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">store</span><span class="k2">(</span><span class="k4">'avatars'</span><span class="k2">);</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/http-client/"><small>السابق</small>عميل HTTP</a><a class="next" href="/php-docs-ar/docs/localization/"><small>التالي</small>التعريب والترجمة (Localization)</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a>
+<ul>
+<li><a href="#configuration">الإعدادات</a></li>
+</ul>
+</li>
+<li><a href="#reading-images">قراءة الصور</a>
+<ul>
+<li><a href="#uploaded-files">الملفات المرفوعة</a></li>
+<li><a href="#storage-files">ملفات التخزين</a></li>
+<li><a href="#other-sources">مصادر أخرى</a></li>
+</ul>
+</li>
+<li><a href="#manipulating-images">معالجة الصور</a>
+<ul>
+<li><a href="#resizing-images">تغيير حجم الصور</a></li>
+<li><a href="#other-transformations">تحويلات أخرى</a></li>
+</ul>
+</li>
+<li><a href="#encoding-images">ترميز الصور</a></li>
+<li><a href="#storing-images">تخزين الصور</a></li>
+<li><a href="#inspecting-images">فحص الصور</a></li>
+<li><a href="#image-drivers">مشغّلات الصور</a>
+<ul>
+<li><a href="#custom-image-drivers">مشغّلات الصور المخصصة</a></li>
+<li><a href="#custom-transformations">التحويلات المخصصة</a></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

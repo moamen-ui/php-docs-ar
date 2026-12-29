@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسئلة التفاعلية (Prompts) | توثيق Laravel بالعربية</title>
+<meta name="description" content="Laravel Prompts حزمة PHP لإضافة نماذج جميلة وسهلة الاستخدام إلى تطبيقات سطر الأوامر، بميزات تشبه ما في المتصفحات مثل النص التوضيحي (placeholder) والتحقق من الصحة.">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/prompts/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/prompts/">
+<meta property="og:title" content="الأسئلة التفاعلية (Prompts) | توثيق Laravel بالعربية">
+<meta property="og:description" content="Laravel Prompts حزمة PHP لإضافة نماذج جميلة وسهلة الاستخدام إلى تطبيقات سطر الأوامر، بميزات تشبه ما في المتصفحات مثل النص التوضيحي (placeholder) والتحقق من الصحة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/prompts" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/" aria-current="page"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الحزم</p>
+<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<h1>الأسئلة التفاعلية (Prompts)</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a></li>
+<li><a href="#available-prompts">الأسئلة المتاحة</a>
+<ul>
+<li><a href="#text">النص</a></li>
+<li><a href="#textarea">منطقة النص</a></li>
+<li><a href="#number">الرقم</a></li>
+<li><a href="#password">كلمة المرور</a></li>
+<li><a href="#confirm">التأكيد</a></li>
+<li><a href="#select">الاختيار</a></li>
+<li><a href="#multiselect">الاختيار المتعدد</a></li>
+<li><a href="#suggest">الاقتراح</a></li>
+<li><a href="#search">البحث</a></li>
+<li><a href="#multisearch">البحث المتعدد</a></li>
+<li><a href="#pause">الإيقاف المؤقت</a></li>
+<li><a href="#autocomplete">الإكمال التلقائي</a></li>
+</ul>
+</li>
+<li><a href="#transforming-input-before-validation">تحويل المدخلات قبل التحقق</a></li>
+<li><a href="#forms">النماذج</a></li>
+<li><a href="#informational-messages">الرسائل المعلوماتية</a></li>
+<li><a href="#callouts">مربعات التنبيه</a></li>
+<li><a href="#tables">الجداول</a></li>
+<li><a href="#spin">مؤشر الانتظار</a></li>
+<li><a href="#progress">أشرطة التقدم</a></li>
+<li><a href="#task">المهمة</a></li>
+<li><a href="#stream">البثّ التدفّقي</a></li>
+<li><a href="#terminal-title">عنوان الطرفية</a></li>
+<li><a href="#clear">مسح الطرفية</a></li>
+<li><a href="#terminal-considerations">اعتبارات الطرفية</a></li>
+<li><a href="#fallbacks">البيئات غير المدعومة والبدائل</a></li>
+<li><a href="#testing">الاختبار</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p><a href="https://github.com/laravel/prompts" dir="ltr">Laravel Prompts</a> حزمة PHP لإضافة نماذج جميلة وسهلة الاستخدام إلى تطبيقات سطر الأوامر، بميزات تشبه ما في المتصفحات مثل النص التوضيحي (placeholder) والتحقق من الصحة.</p>
+<img src="https://laravel.com/img/docs/prompts-example.png" loading="lazy" alt="لقطة شاشة: الأسئلة التفاعلية (Prompts)">
+<p>تُعدّ Laravel Prompts مثالية لاستقبال مدخلات المستخدم في <a href="/php-docs-ar/docs/artisan/#writing-commands">أوامر Artisan</a>، لكن يمكن استخدامها أيضًا في أي مشروع PHP يعمل في سطر الأوامر.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>تدعم Laravel Prompts أنظمة macOS وLinux وWindows عبر WSL. لمزيد من المعلومات، راجع توثيقنا حول <a href="#fallbacks">البيئات غير المدعومة والبدائل</a>.</p>
+</div>
+
+<h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تأتي Laravel Prompts مضمَّنة مسبقًا في أحدث إصدار من Laravel.</p>
+<p>ويمكن أيضًا تثبيت Laravel Prompts في مشاريع PHP الأخرى لديك باستخدام مدير الحزم Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/prompts</span></span></code></pre></div>
+
+<h2 id="available-prompts">الأسئلة المتاحة<a class="anchor" href="#available-prompts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="text">النص<a class="anchor" href="#text" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تعرض الدالة <code dir="ltr">text</code> على المستخدم السؤال المعطى، وتستقبل إجابته، ثم تُرجعها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\text</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> text</span><span class="k2">(</span><span class="k4">'What is your name?'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إضافة نص توضيحي (placeholder) وقيمة افتراضية وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> text</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    placeholder</span><span class="k2">: </span><span class="k4">'E.g. Taylor Otwell'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    default</span><span class="k2">: $user</span><span class="k0">?-></span><span class="k2">name,</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'This will be displayed on your profile.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="text-required">القيم المطلوبة<a class="anchor" href="#text-required" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تشترط إدخال قيمة، فيمكنك تمرير الوسيط <code dir="ltr">required</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> text</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت تخصيص رسالة التحقق، فيمكنك أيضًا تمرير سلسلة نصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> text</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k4">'Your name is required.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="text-validation">تحقق إضافي<a class="anchor" href="#text-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وأخيرًا، إذا أردت تنفيذ منطق تحقق إضافي، فيمكنك تمرير دالة مغلقة (closure) إلى الوسيط <code dir="ltr">validate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> text</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k0">match</span><span class="k2"> (</span><span class="k1">true</span><span class="k2">) {</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">&#x3C;</span><span class="k1"> 3</span><span class="k0"> =></span><span class="k4"> 'The name must be at least 3 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 255</span><span class="k0"> =></span><span class="k4"> 'The name must not exceed 255 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">        default</span><span class="k0"> =></span><span class="k1"> null</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>تتلقى الدالة المغلقة القيمة التي أُدخلت، ويمكنها أن تُرجع رسالة خطأ، أو <code dir="ltr">null</code> إذا نجح التحقق.</p>
+<p>وبدلًا من ذلك، يمكنك الاستفادة من قوة <a href="/php-docs-ar/docs/validation/">المدقّق</a> (validator) في Laravel. وللقيام بذلك، مرّر إلى الوسيط <code dir="ltr">validate</code> مصفوفة تحتوي على اسم السمة وقواعد التحقق المطلوبة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> text</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: [</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'required|max:255|unique:users'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="textarea">منطقة النص<a class="anchor" href="#textarea" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تعرض الدالة <code dir="ltr">textarea</code> على المستخدم السؤال المعطى، وتستقبل إجابته عبر منطقة نص متعددة الأسطر، ثم تُرجعها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\textarea</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$story </span><span class="k0">=</span><span class="k3"> textarea</span><span class="k2">(</span><span class="k4">'Tell me a story.'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إضافة نص توضيحي وقيمة افتراضية وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$story </span><span class="k0">=</span><span class="k3"> textarea</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Tell me a story.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    placeholder</span><span class="k2">: </span><span class="k4">'This is a story about...'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'This will be displayed on your profile.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="textarea-required">القيم المطلوبة<a class="anchor" href="#textarea-required" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تشترط إدخال قيمة، فيمكنك تمرير الوسيط <code dir="ltr">required</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$story </span><span class="k0">=</span><span class="k3"> textarea</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Tell me a story.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت تخصيص رسالة التحقق، فيمكنك أيضًا تمرير سلسلة نصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$story </span><span class="k0">=</span><span class="k3"> textarea</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Tell me a story.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k4">'A story is required.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="textarea-validation">تحقق إضافي<a class="anchor" href="#textarea-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وأخيرًا، إذا أردت تنفيذ منطق تحقق إضافي، فيمكنك تمرير دالة مغلقة إلى الوسيط <code dir="ltr">validate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$story </span><span class="k0">=</span><span class="k3"> textarea</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Tell me a story.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k0">match</span><span class="k2"> (</span><span class="k1">true</span><span class="k2">) {</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">&#x3C;</span><span class="k1"> 250</span><span class="k0"> =></span><span class="k4"> 'The story must be at least 250 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 10000</span><span class="k0"> =></span><span class="k4"> 'The story must not exceed 10,000 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">        default</span><span class="k0"> =></span><span class="k1"> null</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>تتلقى الدالة المغلقة القيمة التي أُدخلت، ويمكنها أن تُرجع رسالة خطأ، أو <code dir="ltr">null</code> إذا نجح التحقق.</p>
+<p>وبدلًا من ذلك، يمكنك الاستفادة من قوة <a href="/php-docs-ar/docs/validation/">المدقّق</a> في Laravel. وللقيام بذلك، مرّر إلى الوسيط <code dir="ltr">validate</code> مصفوفة تحتوي على اسم السمة وقواعد التحقق المطلوبة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$story </span><span class="k0">=</span><span class="k3"> textarea</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Tell me a story.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: [</span><span class="k4">'story'</span><span class="k0"> =></span><span class="k4"> 'required|max:10000'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="number">الرقم<a class="anchor" href="#number" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تعرض الدالة <code dir="ltr">number</code> على المستخدم السؤال المعطى، وتستقبل إدخاله الرقمي، ثم تُرجعه. وتتيح الدالة <code dir="ltr">number</code> للمستخدم استخدام مفتاحَي السهم لأعلى ولأسفل لتغيير الرقم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\number</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$number </span><span class="k0">=</span><span class="k3"> number</span><span class="k2">(</span><span class="k4">'How many copies would you like?'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إضافة نص توضيحي وقيمة افتراضية وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> number</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'How many copies would you like?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    placeholder</span><span class="k2">: </span><span class="k4">'5'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    default</span><span class="k2">: </span><span class="k1">1</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'This will be determine how many copies to create.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="number-required">القيم المطلوبة<a class="anchor" href="#number-required" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تشترط إدخال قيمة، فيمكنك تمرير الوسيط <code dir="ltr">required</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$copies </span><span class="k0">=</span><span class="k3"> number</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'How many copies would you like?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت تخصيص رسالة التحقق، فيمكنك أيضًا تمرير سلسلة نصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$copies </span><span class="k0">=</span><span class="k3"> number</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'How many copies would you like?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k4">'A number of copies is required.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="number-validation">تحقق إضافي<a class="anchor" href="#number-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وأخيرًا، إذا أردت تنفيذ منطق تحقق إضافي، فيمكنك تمرير دالة مغلقة إلى الوسيط <code dir="ltr">validate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$copies </span><span class="k0">=</span><span class="k3"> number</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'How many copies would you like?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">?int</span><span class="k2"> $value) => </span><span class="k0">match</span><span class="k2"> (</span><span class="k1">true</span><span class="k2">) {</span></span>
+<span class="line"><span class="k2">        $value </span><span class="k0">&#x3C;</span><span class="k1"> 1</span><span class="k0"> =></span><span class="k4"> 'At least one copy is required.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        $value </span><span class="k0">></span><span class="k1"> 100</span><span class="k0"> =></span><span class="k4"> 'You may not create more than 100 copies.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">        default</span><span class="k0"> =></span><span class="k1"> null</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>تتلقى الدالة المغلقة القيمة التي أُدخلت، ويمكنها أن تُرجع رسالة خطأ، أو <code dir="ltr">null</code> إذا نجح التحقق.</p>
+<p>وبدلًا من ذلك، يمكنك الاستفادة من قوة <a href="/php-docs-ar/docs/validation/">المدقّق</a> في Laravel. وللقيام بذلك، مرّر إلى الوسيط <code dir="ltr">validate</code> مصفوفة تحتوي على اسم السمة وقواعد التحقق المطلوبة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$copies </span><span class="k0">=</span><span class="k3"> number</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'How many copies would you like?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: [</span><span class="k4">'copies'</span><span class="k0"> =></span><span class="k4"> 'required|integer|min:1|max:100'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="password">كلمة المرور<a class="anchor" href="#password" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>الدالة <code dir="ltr">password</code> مشابهة للدالة <code dir="ltr">text</code>، لكن ما يُدخله المستخدم يُحجب أثناء كتابته في الطرفية. وهذا مفيد عند طلب معلومات حساسة مثل كلمات المرور:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\password</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$password </span><span class="k0">=</span><span class="k3"> password</span><span class="k2">(</span><span class="k4">'What is your password?'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إضافة نص توضيحي وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$password </span><span class="k0">=</span><span class="k3"> password</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your password?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    placeholder</span><span class="k2">: </span><span class="k4">'password'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'Minimum 8 characters.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="password-required">القيم المطلوبة<a class="anchor" href="#password-required" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تشترط إدخال قيمة، فيمكنك تمرير الوسيط <code dir="ltr">required</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$password </span><span class="k0">=</span><span class="k3"> password</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your password?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت تخصيص رسالة التحقق، فيمكنك أيضًا تمرير سلسلة نصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$password </span><span class="k0">=</span><span class="k3"> password</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your password?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k4">'The password is required.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="password-validation">تحقق إضافي<a class="anchor" href="#password-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وأخيرًا، إذا أردت تنفيذ منطق تحقق إضافي، فيمكنك تمرير دالة مغلقة إلى الوسيط <code dir="ltr">validate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$password </span><span class="k0">=</span><span class="k3"> password</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your password?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k0">match</span><span class="k2"> (</span><span class="k1">true</span><span class="k2">) {</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">&#x3C;</span><span class="k1"> 8</span><span class="k0"> =></span><span class="k4"> 'The password must be at least 8 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">        default</span><span class="k0"> =></span><span class="k1"> null</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>تتلقى الدالة المغلقة القيمة التي أُدخلت، ويمكنها أن تُرجع رسالة خطأ، أو <code dir="ltr">null</code> إذا نجح التحقق.</p>
+<p>وبدلًا من ذلك، يمكنك الاستفادة من قوة <a href="/php-docs-ar/docs/validation/">المدقّق</a> في Laravel. وللقيام بذلك، مرّر إلى الوسيط <code dir="ltr">validate</code> مصفوفة تحتوي على اسم السمة وقواعد التحقق المطلوبة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$password </span><span class="k0">=</span><span class="k3"> password</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your password?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: [</span><span class="k4">'password'</span><span class="k0"> =></span><span class="k4"> 'min:8'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="confirm">التأكيد<a class="anchor" href="#confirm" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا احتجت إلى طلب تأكيد «نعم أو لا» من المستخدم، فيمكنك استخدام الدالة <code dir="ltr">confirm</code>. ويمكن للمستخدمين استخدام مفاتيح الأسهم أو الضغط على <code dir="ltr">y</code> أو <code dir="ltr">n</code> لاختيار إجابتهم. وتُرجع هذه الدالة إما <code dir="ltr">true</code> أو <code dir="ltr">false</code>.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\confirm</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$confirmed </span><span class="k0">=</span><span class="k3"> confirm</span><span class="k2">(</span><span class="k4">'Do you accept the terms?'</span><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إضافة قيمة افتراضية، وصياغة مخصصة لتسميتَي «نعم» و«لا»، وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$confirmed </span><span class="k0">=</span><span class="k3"> confirm</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Do you accept the terms?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    default</span><span class="k2">: </span><span class="k1">false</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    yes</span><span class="k2">: </span><span class="k4">'I accept'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    no</span><span class="k2">: </span><span class="k4">'I decline'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'The terms must be accepted to continue.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="confirm-required">اشتراط «نعم»<a class="anchor" href="#confirm-required" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند الحاجة، يمكنك إلزام المستخدمين باختيار «نعم» بتمرير الوسيط <code dir="ltr">required</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$confirmed </span><span class="k0">=</span><span class="k3"> confirm</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Do you accept the terms?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت تخصيص رسالة التحقق، فيمكنك أيضًا تمرير سلسلة نصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$confirmed </span><span class="k0">=</span><span class="k3"> confirm</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Do you accept the terms?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k4">'You must accept the terms to continue.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="select">الاختيار<a class="anchor" href="#select" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا احتجت إلى أن يختار المستخدم من مجموعة محددة مسبقًا من الخيارات، فيمكنك استخدام الدالة <code dir="ltr">select</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\select</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$role </span><span class="k0">=</span><span class="k3"> select</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What role should the user have?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Member'</span><span class="k2">, </span><span class="k4">'Contributor'</span><span class="k2">, </span><span class="k4">'Owner'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا تحديد الخيار الافتراضي وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$role </span><span class="k0">=</span><span class="k3"> select</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What role should the user have?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Member'</span><span class="k2">, </span><span class="k4">'Contributor'</span><span class="k2">, </span><span class="k4">'Owner'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    default</span><span class="k2">: </span><span class="k4">'Owner'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'The role may be changed at any time.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا تمرير مصفوفة ترابطية (associative array) إلى الوسيط <code dir="ltr">options</code> ليُرجَع المفتاح المختار بدلًا من قيمته:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$role </span><span class="k0">=</span><span class="k3"> select</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What role should the user have?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">        'member'</span><span class="k0"> =></span><span class="k4"> 'Member'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'contributor'</span><span class="k0"> =></span><span class="k4"> 'Contributor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'owner'</span><span class="k0"> =></span><span class="k4"> 'Owner'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k3">    default</span><span class="k2">: </span><span class="k4">'owner'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>يُعرض ما يصل إلى خمسة خيارات قبل أن تبدأ القائمة بالتمرير. ويمكنك تخصيص ذلك بتمرير الوسيط <code dir="ltr">scroll</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$role </span><span class="k0">=</span><span class="k3"> select</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Which category would you like to assign?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k1">Category</span><span class="k0">::</span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">),</span></span>
+<span class="line"><span class="k3">    scroll</span><span class="k2">: </span><span class="k1">10</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="select-info">معلومات ثانوية<a class="anchor" href="#select-info" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام الوسيط <code dir="ltr">info</code> لعرض معلومات إضافية عن الخيار المميَّز (highlighted) حاليًا. وعند تمرير دالة مغلقة، فإنها تتلقى قيمة الخيار المميَّز حاليًا، وينبغي أن تُرجع سلسلة نصية أو <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$role </span><span class="k0">=</span><span class="k3"> select</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What role should the user have?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">        'member'</span><span class="k0"> =></span><span class="k4"> 'Member'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'contributor'</span><span class="k0"> =></span><span class="k4"> 'Contributor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'owner'</span><span class="k0"> =></span><span class="k4"> 'Owner'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k3">    info</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k0">match</span><span class="k2"> ($value) {</span></span>
+<span class="line"><span class="k4">        'member'</span><span class="k0"> =></span><span class="k4"> 'Can view and comment.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'contributor'</span><span class="k0"> =></span><span class="k4"> 'Can view, comment, and edit.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'owner'</span><span class="k0"> =></span><span class="k4"> 'Full access to all resources.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">        default</span><span class="k0"> =></span><span class="k1"> null</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا تمرير سلسلة نصية ثابتة إلى الوسيط <code dir="ltr">info</code> إذا كانت المعلومات لا تعتمد على الخيار المميَّز:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$role </span><span class="k0">=</span><span class="k3"> select</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What role should the user have?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Member'</span><span class="k2">, </span><span class="k4">'Contributor'</span><span class="k2">, </span><span class="k4">'Owner'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    info</span><span class="k2">: </span><span class="k4">'The role may be changed at any time.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="select-validation">تحقق إضافي<a class="anchor" href="#select-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بخلاف دوال الأسئلة الأخرى، لا تقبل الدالة <code dir="ltr">select</code> الوسيط <code dir="ltr">required</code> لأنه لا يمكن ألّا يختار المستخدم شيئًا. ومع ذلك، يمكنك تمرير دالة مغلقة إلى الوسيط <code dir="ltr">validate</code> إذا أردت عرض خيار ما مع منع اختياره:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$role </span><span class="k0">=</span><span class="k3"> select</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What role should the user have?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">        'member'</span><span class="k0"> =></span><span class="k4"> 'Member'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'contributor'</span><span class="k0"> =></span><span class="k4"> 'Contributor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'owner'</span><span class="k0"> =></span><span class="k4"> 'Owner'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) =></span></span>
+<span class="line"><span class="k2">        $value </span><span class="k0">===</span><span class="k4"> 'owner'</span><span class="k0"> &#x26;&#x26;</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k4">'role'</span><span class="k2">, </span><span class="k4">'owner'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">exists</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">            ?</span><span class="k4"> 'An owner already exists.'</span></span>
+<span class="line"><span class="k0">            :</span><span class="k1"> null</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>إذا كان الوسيط <code dir="ltr">options</code> مصفوفة ترابطية، فستتلقى الدالة المغلقة المفتاح المختار، وإلا فستتلقى القيمة المختارة. ويمكن للدالة المغلقة أن تُرجع رسالة خطأ، أو <code dir="ltr">null</code> إذا نجح التحقق.</p>
+
+<h3 id="multiselect">الاختيار المتعدد<a class="anchor" href="#multiselect" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت أن يتمكن المستخدم من اختيار عدة خيارات، فيمكنك استخدام الدالة <code dir="ltr">multiselect</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\multiselect</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$permissions </span><span class="k0">=</span><span class="k3"> multiselect</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What permissions should be assigned?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Read'</span><span class="k2">, </span><span class="k4">'Create'</span><span class="k2">, </span><span class="k4">'Update'</span><span class="k2">, </span><span class="k4">'Delete'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا تحديد الخيارات الافتراضية وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\multiselect</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$permissions </span><span class="k0">=</span><span class="k3"> multiselect</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What permissions should be assigned?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Read'</span><span class="k2">, </span><span class="k4">'Create'</span><span class="k2">, </span><span class="k4">'Update'</span><span class="k2">, </span><span class="k4">'Delete'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    default</span><span class="k2">: [</span><span class="k4">'Read'</span><span class="k2">, </span><span class="k4">'Create'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'Permissions may be updated at any time.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا تمرير مصفوفة ترابطية إلى الوسيط <code dir="ltr">options</code> لإرجاع مفاتيح الخيارات المختارة بدلًا من قيمها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$permissions </span><span class="k0">=</span><span class="k3"> multiselect</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What permissions should be assigned?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">        'read'</span><span class="k0"> =></span><span class="k4"> 'Read'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'create'</span><span class="k0"> =></span><span class="k4"> 'Create'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'update'</span><span class="k0"> =></span><span class="k4"> 'Update'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'delete'</span><span class="k0"> =></span><span class="k4"> 'Delete'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k3">    default</span><span class="k2">: [</span><span class="k4">'read'</span><span class="k2">, </span><span class="k4">'create'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>يُعرض ما يصل إلى خمسة خيارات قبل أن تبدأ القائمة بالتمرير. ويمكنك تخصيص ذلك بتمرير الوسيط <code dir="ltr">scroll</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$categories </span><span class="k0">=</span><span class="k3"> multiselect</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What categories should be assigned?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k1">Category</span><span class="k0">::</span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">),</span></span>
+<span class="line"><span class="k3">    scroll</span><span class="k2">: </span><span class="k1">10</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="multiselect-info">معلومات ثانوية<a class="anchor" href="#multiselect-info" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام الوسيط <code dir="ltr">info</code> لعرض معلومات إضافية عن الخيار المميَّز حاليًا. وعند تمرير دالة مغلقة، فإنها تتلقى قيمة الخيار المميَّز حاليًا، وينبغي أن تُرجع سلسلة نصية أو <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$permissions </span><span class="k0">=</span><span class="k3"> multiselect</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What permissions should be assigned?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">        'read'</span><span class="k0"> =></span><span class="k4"> 'Read'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'create'</span><span class="k0"> =></span><span class="k4"> 'Create'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'update'</span><span class="k0"> =></span><span class="k4"> 'Update'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'delete'</span><span class="k0"> =></span><span class="k4"> 'Delete'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k3">    info</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k0">match</span><span class="k2"> ($value) {</span></span>
+<span class="line"><span class="k4">        'read'</span><span class="k0"> =></span><span class="k4"> 'View resources and their properties.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'create'</span><span class="k0"> =></span><span class="k4"> 'Create new resources.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'update'</span><span class="k0"> =></span><span class="k4"> 'Modify existing resources.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'delete'</span><span class="k0"> =></span><span class="k4"> 'Permanently remove resources.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">        default</span><span class="k0"> =></span><span class="k1"> null</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="multiselect-required">اشتراط قيمة<a class="anchor" href="#multiselect-required" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، يمكن للمستخدم ألّا يختار شيئًا أو أن يختار خيارًا واحدًا أو أكثر. ويمكنك تمرير الوسيط <code dir="ltr">required</code> لإلزامه باختيار خيار واحد على الأقل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$categories </span><span class="k0">=</span><span class="k3"> multiselect</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What categories should be assigned?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k1">Category</span><span class="k0">::</span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">),</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت تخصيص رسالة التحقق، فيمكنك تمرير سلسلة نصية إلى الوسيط <code dir="ltr">required</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$categories </span><span class="k0">=</span><span class="k3"> multiselect</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What categories should be assigned?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k1">Category</span><span class="k0">::</span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">),</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k4">'You must select at least one category'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="multiselect-validation">تحقق إضافي<a class="anchor" href="#multiselect-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك تمرير دالة مغلقة إلى الوسيط <code dir="ltr">validate</code> إذا أردت عرض خيار ما مع منع اختياره:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$permissions </span><span class="k0">=</span><span class="k3"> multiselect</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What permissions should the user have?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">        'read'</span><span class="k0"> =></span><span class="k4"> 'Read'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'create'</span><span class="k0"> =></span><span class="k4"> 'Create'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'update'</span><span class="k0"> =></span><span class="k4"> 'Update'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'delete'</span><span class="k0"> =></span><span class="k4"> 'Delete'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">array</span><span class="k2"> $values) => </span><span class="k0">!</span><span class="k1"> in_array</span><span class="k2">(</span><span class="k4">'read'</span><span class="k2">, $values)</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k4"> 'All users require the read permission.'</span></span>
+<span class="line"><span class="k0">        :</span><span class="k1"> null</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>إذا كان الوسيط <code dir="ltr">options</code> مصفوفة ترابطية، فستتلقى الدالة المغلقة المفاتيح المختارة، وإلا فستتلقى القيم المختارة. ويمكن للدالة المغلقة أن تُرجع رسالة خطأ، أو <code dir="ltr">null</code> إذا نجح التحقق.</p>
+
+<h3 id="suggest">الاقتراح<a class="anchor" href="#suggest" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام الدالة <code dir="ltr">suggest</code> لتوفير الإكمال التلقائي للخيارات الممكنة. وما زال بإمكان المستخدم تقديم أي إجابة، بغض النظر عن تلميحات الإكمال التلقائي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\suggest</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> suggest</span><span class="k2">(</span><span class="k4">'What is your name?'</span><span class="k2">, [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">]);</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكنك تمرير دالة مغلقة وسيطًا ثانيًا إلى الدالة <code dir="ltr">suggest</code>. وتُستدعى الدالة المغلقة كلما كتب المستخدم حرفًا. وينبغي أن تقبل الدالة المغلقة معاملًا نصيًا يحتوي على ما أدخله المستخدم حتى الآن، وأن تُرجع مصفوفة من الخيارات للإكمال التلقائي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> suggest</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> ($value) => </span><span class="k3">collect</span><span class="k2">([</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">])</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">filter</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> ($name) => </span><span class="k1">Str</span><span class="k0">::</span><span class="k3">contains</span><span class="k2">($name, $value, </span><span class="k3">ignoreCase</span><span class="k2">: </span><span class="k1">true</span><span class="k2">))</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إضافة نص توضيحي وقيمة افتراضية وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> suggest</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    placeholder</span><span class="k2">: </span><span class="k4">'E.g. Taylor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    default</span><span class="k2">: $user</span><span class="k0">?-></span><span class="k2">name,</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'This will be displayed on your profile.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="suggest-info">معلومات ثانوية<a class="anchor" href="#suggest-info" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام الوسيط <code dir="ltr">info</code> لعرض معلومات إضافية عن الخيار المميَّز حاليًا. وعند تمرير دالة مغلقة، فإنها تتلقى قيمة الخيار المميَّز حاليًا، وينبغي أن تُرجع سلسلة نصية أو <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> suggest</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    info</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k0">match</span><span class="k2"> ($value) {</span></span>
+<span class="line"><span class="k4">        'Taylor'</span><span class="k0"> =></span><span class="k4"> 'Administrator'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'Dayle'</span><span class="k0"> =></span><span class="k4"> 'Contributor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">        default</span><span class="k0"> =></span><span class="k1"> null</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="suggest-required">القيم المطلوبة<a class="anchor" href="#suggest-required" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تشترط إدخال قيمة، فيمكنك تمرير الوسيط <code dir="ltr">required</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> suggest</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت تخصيص رسالة التحقق، فيمكنك أيضًا تمرير سلسلة نصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> suggest</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k4">'Your name is required.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="suggest-validation">تحقق إضافي<a class="anchor" href="#suggest-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وأخيرًا، إذا أردت تنفيذ منطق تحقق إضافي، فيمكنك تمرير دالة مغلقة إلى الوسيط <code dir="ltr">validate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> suggest</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k0">match</span><span class="k2"> (</span><span class="k1">true</span><span class="k2">) {</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">&#x3C;</span><span class="k1"> 3</span><span class="k0"> =></span><span class="k4"> 'The name must be at least 3 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 255</span><span class="k0"> =></span><span class="k4"> 'The name must not exceed 255 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">        default</span><span class="k0"> =></span><span class="k1"> null</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>تتلقى الدالة المغلقة القيمة التي أُدخلت، ويمكنها أن تُرجع رسالة خطأ، أو <code dir="ltr">null</code> إذا نجح التحقق.</p>
+<p>وبدلًا من ذلك، يمكنك الاستفادة من قوة <a href="/php-docs-ar/docs/validation/">المدقّق</a> في Laravel. وللقيام بذلك، مرّر إلى الوسيط <code dir="ltr">validate</code> مصفوفة تحتوي على اسم السمة وقواعد التحقق المطلوبة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> suggest</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: [</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'required|min:3|max:255'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="search">البحث<a class="anchor" href="#search" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان لديك كثير من الخيارات ليختار منها المستخدم، فإن الدالة <code dir="ltr">search</code> تتيح له كتابة استعلام بحث لتصفية النتائج قبل استخدام مفاتيح الأسهم لاختيار أحد الخيارات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\search</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$id </span><span class="k0">=</span><span class="k3"> search</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the user that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> []</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>تتلقى الدالة المغلقة النص الذي كتبه المستخدم حتى الآن، ويجب أن تُرجع مصفوفة من الخيارات. وإذا أرجعت مصفوفة ترابطية فسيُرجَع مفتاح الخيار المختار، وإلا فستُرجَع قيمته.</p>
+<p>وعند تصفية مصفوفة تنوي إرجاع قيمها، ينبغي استخدام الدالة <code dir="ltr">array_values</code> أو التابع <code dir="ltr">values</code> في المجموعات (Collection) لضمان ألّا تصبح المصفوفة ترابطية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$names </span><span class="k0">=</span><span class="k3"> collect</span><span class="k2">([</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Abigail'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$selected </span><span class="k0">=</span><span class="k3"> search</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the user that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => $names</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">filter</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> ($name) => </span><span class="k1">Str</span><span class="k0">::</span><span class="k3">contains</span><span class="k2">($name, $value, </span><span class="k3">ignoreCase</span><span class="k2">: </span><span class="k1">true</span><span class="k2">))</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">values</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">all</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إضافة نص توضيحي وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$id </span><span class="k0">=</span><span class="k3"> search</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the user that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    placeholder</span><span class="k2">: </span><span class="k4">'E.g. Taylor Otwell'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> [],</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'The user will receive an email immediately.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>يُعرض ما يصل إلى خمسة خيارات قبل أن تبدأ القائمة بالتمرير. ويمكنك تخصيص ذلك بتمرير الوسيط <code dir="ltr">scroll</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$id </span><span class="k0">=</span><span class="k3"> search</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the user that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> [],</span></span>
+<span class="line"><span class="k3">    scroll</span><span class="k2">: </span><span class="k1">10</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="search-info">معلومات ثانوية<a class="anchor" href="#search-info" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام الوسيط <code dir="ltr">info</code> لعرض معلومات إضافية عن الخيار المميَّز حاليًا. وعند تمرير دالة مغلقة، فإنها تتلقى قيمة الخيار المميَّز حاليًا، وينبغي أن تُرجع سلسلة نصية أو <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$id </span><span class="k0">=</span><span class="k3"> search</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the user that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> [],</span></span>
+<span class="line"><span class="k3">    info</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">int</span><span class="k2"> $userId) => </span><span class="k1">User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">($userId)</span><span class="k0">?-></span><span class="k2">email</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="search-validation">تحقق إضافي<a class="anchor" href="#search-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تنفيذ منطق تحقق إضافي، فيمكنك تمرير دالة مغلقة إلى الوسيط <code dir="ltr">validate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$id </span><span class="k0">=</span><span class="k3"> search</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the user that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> [],</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">int</span><span class="k2">|</span><span class="k0">string</span><span class="k2"> $value) {</span></span>
+<span class="line"><span class="k2">        $user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">findOrFail</span><span class="k2">($value);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        if</span><span class="k2"> ($user</span><span class="k0">-></span><span class="k2">opted_out) {</span></span>
+<span class="line"><span class="k0">            return</span><span class="k4"> 'This user has opted-out of receiving mail.'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>إذا أرجعت الدالة المغلقة الخاصة بـ<code dir="ltr">options</code> مصفوفة ترابطية، فستتلقى دالة التحقق المفتاح المختار، وإلا فستتلقى القيمة المختارة. ويمكن لدالة التحقق أن تُرجع رسالة خطأ، أو <code dir="ltr">null</code> إذا نجح التحقق.</p>
+
+<h3 id="multisearch">البحث المتعدد<a class="anchor" href="#multisearch" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان لديك كثير من الخيارات القابلة للبحث وأردت أن يتمكن المستخدم من اختيار عدة عناصر، فإن الدالة <code dir="ltr">multisearch</code> تتيح له كتابة استعلام بحث لتصفية النتائج قبل استخدام مفاتيح الأسهم ومفتاح المسافة لاختيار الخيارات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\multisearch</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$ids </span><span class="k0">=</span><span class="k3"> multisearch</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'Search for users who should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">    fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> []</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>تتلقى الدالة المغلقة النص الذي كتبه المستخدم حتى الآن، ويجب أن تُرجع مصفوفة من الخيارات. وإذا أرجعت مصفوفة ترابطية فستُرجَع مفاتيح الخيارات المختارة، وإلا فستُرجَع قيمها.</p>
+<p>وعند تصفية مصفوفة تنوي إرجاع قيمها، ينبغي استخدام الدالة <code dir="ltr">array_values</code> أو التابع <code dir="ltr">values</code> في المجموعات (Collection) لضمان ألّا تصبح المصفوفة ترابطية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$names </span><span class="k0">=</span><span class="k3"> collect</span><span class="k2">([</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Abigail'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$selected </span><span class="k0">=</span><span class="k3"> multisearch</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for users who should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => $names</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">filter</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> ($name) => </span><span class="k1">Str</span><span class="k0">::</span><span class="k3">contains</span><span class="k2">($name, $value, </span><span class="k3">ignoreCase</span><span class="k2">: </span><span class="k1">true</span><span class="k2">))</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">values</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">all</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إضافة نص توضيحي وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$ids </span><span class="k0">=</span><span class="k3"> multisearch</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for users who should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    placeholder</span><span class="k2">: </span><span class="k4">'E.g. Taylor Otwell'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> [],</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'The user will receive an email immediately.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>يُعرض ما يصل إلى خمسة خيارات قبل أن تبدأ القائمة بالتمرير. ويمكنك تخصيص ذلك بتمرير الوسيط <code dir="ltr">scroll</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$ids </span><span class="k0">=</span><span class="k3"> multisearch</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the users that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> [],</span></span>
+<span class="line"><span class="k3">    scroll</span><span class="k2">: </span><span class="k1">10</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="multisearch-info">معلومات ثانوية<a class="anchor" href="#multisearch-info" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام الوسيط <code dir="ltr">info</code> لعرض معلومات إضافية عن الخيار المميَّز حاليًا. وعند تمرير دالة مغلقة، فإنها تتلقى قيمة الخيار المميَّز حاليًا، وينبغي أن تُرجع سلسلة نصية أو <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$ids </span><span class="k0">=</span><span class="k3"> multisearch</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the users that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> [],</span></span>
+<span class="line"><span class="k3">    info</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">int</span><span class="k2"> $userId) => </span><span class="k1">User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">($userId)</span><span class="k0">?-></span><span class="k2">email</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="multisearch-required">اشتراط قيمة<a class="anchor" href="#multisearch-required" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، يمكن للمستخدم ألّا يختار شيئًا أو أن يختار خيارًا واحدًا أو أكثر. ويمكنك تمرير الوسيط <code dir="ltr">required</code> لإلزامه باختيار خيار واحد على الأقل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$ids </span><span class="k0">=</span><span class="k3"> multisearch</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the users that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> [],</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت تخصيص رسالة التحقق، فيمكنك أيضًا تمرير سلسلة نصية إلى الوسيط <code dir="ltr">required</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$ids </span><span class="k0">=</span><span class="k3"> multisearch</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the users that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> [],</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k4">'You must select at least one user.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="multisearch-validation">تحقق إضافي<a class="anchor" href="#multisearch-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تنفيذ منطق تحقق إضافي، فيمكنك تمرير دالة مغلقة إلى الوسيط <code dir="ltr">validate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$ids </span><span class="k0">=</span><span class="k3"> multisearch</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Search for the users that should receive the mail'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 0</span></span>
+<span class="line"><span class="k0">        ?</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">"%{</span><span class="k2">$value</span><span class="k4">}%"</span><span class="k2">)</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">all</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        :</span><span class="k2"> [],</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">array</span><span class="k2"> $values) {</span></span>
+<span class="line"><span class="k2">        $optedOut </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">whereLike</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'%a%'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">findMany</span><span class="k2">($values);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        if</span><span class="k2"> ($optedOut</span><span class="k0">-></span><span class="k3">isNotEmpty</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k0">            return</span><span class="k2"> $optedOut</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">join</span><span class="k2">(</span><span class="k4">', '</span><span class="k2">, </span><span class="k4">', and '</span><span class="k2">)</span><span class="k0">.</span><span class="k4">' have opted out.'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>إذا أرجعت الدالة المغلقة الخاصة بـ<code dir="ltr">options</code> مصفوفة ترابطية، فستتلقى دالة التحقق المفاتيح المختارة، وإلا فستتلقى القيم المختارة. ويمكن لدالة التحقق أن تُرجع رسالة خطأ، أو <code dir="ltr">null</code> إذا نجح التحقق.</p>
+
+<h3 id="pause">الإيقاف المؤقت<a class="anchor" href="#pause" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام الدالة <code dir="ltr">pause</code> لعرض نص معلوماتي للمستخدم وانتظار تأكيده رغبته في المتابعة بالضغط على مفتاح Enter / Return:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\pause</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">pause</span><span class="k2">(</span><span class="k4">'Press ENTER to continue.'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="autocomplete">الإكمال التلقائي<a class="anchor" href="#autocomplete" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام الدالة <code dir="ltr">autocomplete</code> لتوفير إكمال تلقائي مضمَّن في السطر للخيارات الممكنة. وأثناء كتابة المستخدم، تظهر الاقتراحات المطابقة لما أدخله على هيئة نص شبحي (ghost text) يمكن قبوله بالضغط على <code dir="ltr">Tab</code> أو مفتاح السهم الأيمن:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\autocomplete</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> autocomplete</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">, </span><span class="k4">'Jess'</span><span class="k2">, </span><span class="k4">'Nuno'</span><span class="k2">, </span><span class="k4">'Tim'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا إضافة نص توضيحي وقيمة افتراضية وتلميح معلوماتي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> autocomplete</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">, </span><span class="k4">'Jess'</span><span class="k2">, </span><span class="k4">'Nuno'</span><span class="k2">, </span><span class="k4">'Tim'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    placeholder</span><span class="k2">: </span><span class="k4">'E.g. Taylor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    default</span><span class="k2">: $user</span><span class="k0">?-></span><span class="k2">name,</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'Use tab to accept, up/down to cycle.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="autocomplete-closure">الخيارات الديناميكية<a class="anchor" href="#autocomplete-closure" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ويمكنك أيضًا تمرير دالة مغلقة لتوليد الخيارات ديناميكيًا بحسب ما يدخله المستخدم. وتُستدعى الدالة المغلقة كلما كتب المستخدم حرفًا، وينبغي أن تُرجع مصفوفة من الخيارات للإكمال التلقائي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$file </span><span class="k0">=</span><span class="k3"> autocomplete</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Which file?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k3">collect</span><span class="k2">($files)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">filter</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> ($file) => </span><span class="k1">str_starts_with</span><span class="k2">(</span><span class="k1">strtolower</span><span class="k2">($file), </span><span class="k1">strtolower</span><span class="k2">($value)))</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">values</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">all</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="autocomplete-required">القيم المطلوبة<a class="anchor" href="#autocomplete-required" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تشترط إدخال قيمة، فيمكنك تمرير الوسيط <code dir="ltr">required</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> autocomplete</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">, </span><span class="k4">'Jess'</span><span class="k2">, </span><span class="k4">'Nuno'</span><span class="k2">, </span><span class="k4">'Tim'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت تخصيص رسالة التحقق، فيمكنك أيضًا تمرير سلسلة نصية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> autocomplete</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">, </span><span class="k4">'Jess'</span><span class="k2">, </span><span class="k4">'Nuno'</span><span class="k2">, </span><span class="k4">'Tim'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    required</span><span class="k2">: </span><span class="k4">'Your name is required.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="autocomplete-validation">تحقق إضافي<a class="anchor" href="#autocomplete-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وأخيرًا، إذا أردت تنفيذ منطق تحقق إضافي، فيمكنك تمرير دالة مغلقة إلى الوسيط <code dir="ltr">validate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> autocomplete</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    options</span><span class="k2">: [</span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'Dayle'</span><span class="k2">, </span><span class="k4">'Jess'</span><span class="k2">, </span><span class="k4">'Nuno'</span><span class="k2">, </span><span class="k4">'Tim'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k0">match</span><span class="k2"> (</span><span class="k1">true</span><span class="k2">) {</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">&#x3C;</span><span class="k1"> 3</span><span class="k0"> =></span><span class="k4"> 'The name must be at least 3 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 255</span><span class="k0"> =></span><span class="k4"> 'The name must not exceed 255 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">        default</span><span class="k0"> =></span><span class="k1"> null</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>تتلقى الدالة المغلقة القيمة التي أُدخلت، ويمكنها أن تُرجع رسالة خطأ، أو <code dir="ltr">null</code> إذا نجح التحقق.</p>
+
+<h2 id="transforming-input-before-validation">تحويل المدخلات قبل التحقق<a class="anchor" href="#transforming-input-before-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد ترغب أحيانًا في تحويل مدخلات السؤال قبل إجراء التحقق. فمثلًا، قد تريد إزالة المسافات البيضاء من أي سلاسل نصية مُدخلة. ولتحقيق ذلك، توفّر كثير من دوال الأسئلة الوسيط <code dir="ltr">transform</code> الذي يقبل دالة مغلقة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k3"> text</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'What is your name?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    transform</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k1">trim</span><span class="k2">($value),</span></span>
+<span class="line"><span class="k3">    validate</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k0">match</span><span class="k2"> (</span><span class="k1">true</span><span class="k2">) {</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">&#x3C;</span><span class="k1"> 3</span><span class="k0"> =></span><span class="k4"> 'The name must be at least 3 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">        strlen</span><span class="k2">($value) </span><span class="k0">></span><span class="k1"> 255</span><span class="k0"> =></span><span class="k4"> 'The name must not exceed 255 characters.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k0">        default</span><span class="k0"> =></span><span class="k1"> null</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="forms">النماذج<a class="anchor" href="#forms" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>غالبًا ما يكون لديك عدة أسئلة تُعرض بالتتابع لجمع المعلومات قبل تنفيذ إجراءات إضافية. ويمكنك استخدام الدالة <code dir="ltr">form</code> لإنشاء مجموعة من الأسئلة يُكملها المستخدم معًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\form</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k3"> form</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">text</span><span class="k2">(</span><span class="k4">'What is your name?'</span><span class="k2">, </span><span class="k3">required</span><span class="k2">: </span><span class="k1">true</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">password</span><span class="k2">(</span><span class="k4">'What is your password?'</span><span class="k2">, </span><span class="k3">validate</span><span class="k2">: [</span><span class="k4">'password'</span><span class="k0"> =></span><span class="k4"> 'min:8'</span><span class="k2">])</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">confirm</span><span class="k2">(</span><span class="k4">'Do you accept the terms?'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">submit</span><span class="k2">();</span></span></code></pre></div>
+<p>يُرجع التابع <code dir="ltr">submit</code> مصفوفة مفهرسة رقميًا تحتوي على جميع إجابات أسئلة النموذج. ومع ذلك، يمكنك تحديد اسم لكل سؤال عبر الوسيط <code dir="ltr">name</code>. وعند تحديد الاسم، يمكن الوصول إلى إجابة السؤال المسمّى عبر ذلك الاسم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\form</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k3"> form</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">text</span><span class="k2">(</span><span class="k4">'What is your name?'</span><span class="k2">, </span><span class="k3">required</span><span class="k2">: </span><span class="k1">true</span><span class="k2">, </span><span class="k3">name</span><span class="k2">: </span><span class="k4">'name'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">password</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        label</span><span class="k2">: </span><span class="k4">'What is your password?'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">        validate</span><span class="k2">: [</span><span class="k4">'password'</span><span class="k0"> =></span><span class="k4"> 'min:8'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">        name</span><span class="k2">: </span><span class="k4">'password'</span></span>
+<span class="line"><span class="k2">    )</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">confirm</span><span class="k2">(</span><span class="k4">'Do you accept the terms?'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">submit</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">User</span><span class="k0">::</span><span class="k3">create</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k2"> $responses[</span><span class="k4">'name'</span><span class="k2">],</span></span>
+<span class="line"><span class="k4">    'password'</span><span class="k0"> =></span><span class="k2"> $responses[</span><span class="k4">'password'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>الفائدة الرئيسية من استخدام الدالة <code dir="ltr">form</code> هي قدرة المستخدم على العودة إلى الأسئلة السابقة في النموذج باستخدام <code dir="ltr">CTRL + U</code>. وهذا يتيح للمستخدم تصحيح الأخطاء أو تغيير اختياراته دون الحاجة إلى إلغاء النموذج بالكامل وإعادة تشغيله.</p>
+<p>وإذا احتجت إلى تحكم أدق في سؤال داخل نموذج، فيمكنك استدعاء التابع <code dir="ltr">add</code> بدلًا من استدعاء إحدى دوال الأسئلة مباشرةً. وتُمرَّر إلى التابع <code dir="ltr">add</code> جميع الإجابات السابقة التي قدّمها المستخدم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\form</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\outro</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\text</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k3"> form</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">text</span><span class="k2">(</span><span class="k4">'What is your name?'</span><span class="k2">, </span><span class="k3">required</span><span class="k2">: </span><span class="k1">true</span><span class="k2">, </span><span class="k3">name</span><span class="k2">: </span><span class="k4">'name'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">add</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> ($responses) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> text</span><span class="k2">(</span><span class="k4">"How old are you, {</span><span class="k2">$responses</span><span class="k4">['name']}?"</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }, </span><span class="k3">name</span><span class="k2">: </span><span class="k4">'age'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">submit</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">outro</span><span class="k2">(</span><span class="k4">"Your name is {</span><span class="k2">$responses</span><span class="k4">['name']} and you are {</span><span class="k2">$responses</span><span class="k4">['age']} years old."</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="informational-messages">الرسائل المعلوماتية<a class="anchor" href="#informational-messages" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكن استخدام الدوال <code dir="ltr">note</code> و<code dir="ltr">info</code> و<code dir="ltr">warning</code> و<code dir="ltr">error</code> و<code dir="ltr">alert</code> لعرض الرسائل المعلوماتية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\info</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">info</span><span class="k2">(</span><span class="k4">'Package installed successfully.'</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="callouts">مربعات التنبيه<a class="anchor" href="#callouts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تعرض الدالة <code dir="ltr">callout</code> رسالة داخل مربع مع تسمية ومحتوى. وتفيد مربعات التنبيه في عرض المعلومات المهمة التي ينبغي أن تبرز، مثل ملخصات النشر وتفاصيل الأخطاء وتحديثات الحالة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\callout</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">callout</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Environment Configured'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    content</span><span class="k2">: </span><span class="k4">'Your application is running in production mode with 4 workers.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك تمرير <code dir="ltr">warning</code> أو <code dir="ltr">error</code> قيمةً للوسيط <code dir="ltr">type</code> لتغيير الشكل المرئي لمربع التنبيه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">callout</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Deprecation Notice'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    content</span><span class="k2">: </span><span class="k4">'The `--prefer-stable` flag will be removed in v4.0. Use `--stability=stable` instead.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    type</span><span class="k2">: </span><span class="k4">'warning'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">callout</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Database Connection Failed'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    content</span><span class="k2">: </span><span class="k4">'Could not connect to MySQL on 127.0.0.1:3306.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    type</span><span class="k2">: </span><span class="k4">'error'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>يضيف الوسيط <code dir="ltr">info</code> سطرًا ختاميًا إلى مربع التنبيه، وهو مفيد لعرض بيانات وصفية مثل المعرّفات أو الطوابع الزمنية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">callout</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Deployment Summary'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    content</span><span class="k2">: </span><span class="k4">'Your application was deployed to production.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    info</span><span class="k2">: </span><span class="k4">'deploy-id: d4f8a2c'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="callout-rich-content">المحتوى الغني<a class="anchor" href="#callout-rich-content" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بدلًا من تمرير سلسلة نصية، يمكنك تمرير مصفوفة من السلاسل النصية والعناصر لبناء مربعات تنبيه غنية ومنظّمة. ويوفّر الصنف <code dir="ltr">Element</code> توابع مصنع (factory methods) لإنشاء العناوين والقوائم النقطية والقوائم المرقّمة وقوائم المفتاح والقيمة والروابط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Prompts\Elements\Element</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\callout</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">callout</span><span class="k2">(</span><span class="k4">'Deployment Summary'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'Your application was deployed to production at 2024-03-15 14:32 UTC.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">    Element</span><span class="k0">::</span><span class="k3">heading</span><span class="k2">(</span><span class="k4">'What Changed'</span><span class="k2">),</span></span>
+<span class="line"><span class="k1">    Element</span><span class="k0">::</span><span class="k3">bulletedList</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'Migrated 3 pending database migrations'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'Cleared and rebuilt route cache'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'Restarted 4 queue workers'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]),</span></span>
+<span class="line"><span class="k1">    Element</span><span class="k0">::</span><span class="k3">heading</span><span class="k2">(</span><span class="k4">'Next Steps'</span><span class="k2">),</span></span>
+<span class="line"><span class="k1">    Element</span><span class="k0">::</span><span class="k3">numberedList</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'Verify the health check endpoint at /up'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'Monitor error rates for the next 15 minutes'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'Confirm background jobs are processing'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>ويمكنك أيضًا استخدام <code dir="ltr">Element::keyValueList</code> لعرض بيانات ذات تسميات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">callout</span><span class="k2">(</span><span class="k4">'Database Connection Failed'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'Could not connect to the database server.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">    Element</span><span class="k0">::</span><span class="k3">keyValueList</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'Host'</span><span class="k0"> =></span><span class="k4"> '127.0.0.1'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'Port'</span><span class="k0"> =></span><span class="k4"> '3306'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'Database'</span><span class="k0"> =></span><span class="k4"> 'forge'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'Status'</span><span class="k0"> =></span><span class="k4"> 'Connection refused'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]),</span></span>
+<span class="line"><span class="k2">], </span><span class="k3">type</span><span class="k2">: </span><span class="k4">'error'</span><span class="k2">);</span></span></code></pre></div>
+<p>ينشئ التابع <code dir="ltr">Element::link</code> رابطًا تشعبيًا قابلًا للنقر في الطرفيات التي تدعم <a href="https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda" dir="ltr">OSC 8</a>. ويمكنك تقديم رابط URL وحده، أو رابط URL مع تسمية مخصصة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">callout</span><span class="k2">(</span><span class="k4">'Server Health Check'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'Multiple services are reporting degraded performance.'</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">    Element</span><span class="k0">::</span><span class="k3">heading</span><span class="k2">(</span><span class="k4">'Affected Services'</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'Look here: '</span><span class="k0">.</span><span class="k1">Element</span><span class="k0">::</span><span class="k3">link</span><span class="k2">(</span><span class="k4">'https://example.com/health'</span><span class="k2">, </span><span class="k4">'Health Dashboard'</span><span class="k2">),</span></span>
+<span class="line"><span class="k1">    Element</span><span class="k0">::</span><span class="k3">link</span><span class="k2">(</span><span class="k4">'https://example.com/health'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>وإذا لم تُقدَّم تسمية، فسيُعرض رابط URL نفسه نصًا للرابط التشعبي.</p>
+
+<h2 id="tables">الجداول<a class="anchor" href="#tables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تسهّل الدالة <code dir="ltr">table</code> عرض عدة صفوف وأعمدة من البيانات. وكل ما عليك فعله هو تقديم أسماء الأعمدة وبيانات الجدول:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\table</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">table</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    headers</span><span class="k2">: [</span><span class="k4">'Name'</span><span class="k2">, </span><span class="k4">'Email'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">    rows</span><span class="k2">: </span><span class="k1">User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">([</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'email'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">toArray</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="spin">مؤشر الانتظار<a class="anchor" href="#spin" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تعرض الدالة <code dir="ltr">spin</code> مؤشر انتظار دوّارًا (spinner) مع رسالة اختيارية أثناء تنفيذ دالة رد نداء (callback) محددة. وهي تُستخدم للدلالة على العمليات الجارية، وتُرجع نتائج دالة رد النداء عند اكتمالها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\spin</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k3"> spin</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> () => </span><span class="k1">Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com'</span><span class="k2">),</span></span>
+<span class="line"><span class="k3">    message</span><span class="k2">: </span><span class="k4">'Fetching response...'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>تتطلب الدالة <code dir="ltr">spin</code> امتداد PHP <a href="https://www.php.net/manual/en/book.pcntl.php" dir="ltr">PCNTL</a> لتحريك المؤشر. وعندما لا يكون هذا الامتداد متاحًا، ستظهر نسخة ثابتة من المؤشر بدلًا من ذلك.</p>
+</div>
+
+<h2 id="progress">أشرطة التقدم<a class="anchor" href="#progress" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>في المهام طويلة التشغيل، قد يفيد عرض شريط تقدم يُعلم المستخدمين بمدى اكتمال المهمة. وباستخدام الدالة <code dir="ltr">progress</code> سيعرض Laravel شريط تقدم ويقدّمه مع كل تكرار على قيمة قابلة للتكرار (iterable) معطاة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\progress</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k3"> progress</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Updating users'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    steps</span><span class="k2">: </span><span class="k1">User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">(),</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> ($user) => </span><span class="k1">$this</span><span class="k0">-></span><span class="k3">performTask</span><span class="k2">($user)</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>تعمل الدالة <code dir="ltr">progress</code> عمل دالة map، وتُرجع مصفوفة تحتوي على القيمة المُرجَعة من كل تكرار لدالة رد النداء لديك.</p>
+<p>ويمكن لدالة رد النداء أيضًا أن تقبل نسخة <code dir="ltr">Laravel\Prompts\Progress</code>، ما يتيح لك تعديل التسمية والتلميح في كل تكرار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k3"> progress</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Updating users'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    steps</span><span class="k2">: </span><span class="k1">User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">(),</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> ($user, $progress) {</span></span>
+<span class="line"><span class="k2">        $progress</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">label</span><span class="k2">(</span><span class="k4">"Updating {</span><span class="k2">$user</span><span class="k0">-></span><span class="k2">name</span><span class="k4">}"</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">hint</span><span class="k2">(</span><span class="k4">"Created on {</span><span class="k2">$user</span><span class="k0">-></span><span class="k2">created_at</span><span class="k4">}"</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">performTask</span><span class="k2">($user);</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k3">    hint</span><span class="k2">: </span><span class="k4">'This may take some time.'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>قد تحتاج أحيانًا إلى تحكم يدوي أكبر في كيفية تقدّم شريط التقدم. أولًا، حدّد العدد الكلي للخطوات التي ستمرّ بها العملية. ثم قدّم الشريط عبر التابع <code dir="ltr">advance</code> بعد معالجة كل عنصر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$progress </span><span class="k0">=</span><span class="k3"> progress</span><span class="k2">(</span><span class="k3">label</span><span class="k2">: </span><span class="k4">'Updating users'</span><span class="k2">, </span><span class="k3">steps</span><span class="k2">: </span><span class="k1">10</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$progress</span><span class="k0">-></span><span class="k3">start</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">foreach</span><span class="k2"> ($users </span><span class="k0">as</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">performTask</span><span class="k2">($user);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $progress</span><span class="k0">-></span><span class="k3">advance</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$progress</span><span class="k0">-></span><span class="k3">finish</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="task">المهمة<a class="anchor" href="#task" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تعرض الدالة <code dir="ltr">task</code> مهمة ذات تسمية مع مؤشر انتظار دوّار ومنطقة مخرجات حية متمرّرة أثناء تنفيذ دالة رد نداء معطاة. وهي مثالية لتغليف العمليات طويلة التشغيل مثل تثبيت التبعيات أو سكربتات النشر، إذ تتيح رؤية فورية لما يحدث:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\task</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">task</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Installing dependencies'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> ($logger) {</span></span>
+<span class="line"><span class="k5">        // Long-running process...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>تتلقى دالة رد النداء نسخة <code dir="ltr">Logger</code> يمكنك استخدامها لعرض أسطر السجل ورسائل الحالة والنص المتدفق في منطقة مخرجات المهمة.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>تتطلب الدالة <code dir="ltr">task</code> امتداد PHP <a href="https://www.php.net/manual/en/book.pcntl.php" dir="ltr">PCNTL</a> لتحريك المؤشر. وعندما لا يكون هذا الامتداد متاحًا، ستظهر نسخة ثابتة من المهمة بدلًا من ذلك.</p>
+</div>
+
+<h4 id="task-logging">تسجيل الأسطر<a class="anchor" href="#task-logging" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يكتب التابع <code dir="ltr">line</code> سطر سجل واحدًا في منطقة المخرجات المتمرّرة الخاصة بالمهمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">task</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Installing dependencies'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> ($logger) {</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">line</span><span class="k2">(</span><span class="k4">'Resolving packages...'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">line</span><span class="k2">(</span><span class="k4">'Downloading laravel/framework'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="task-status-messages">رسائل الحالة<a class="anchor" href="#task-status-messages" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك استخدام التوابع <code dir="ltr">success</code> و<code dir="ltr">warning</code> و<code dir="ltr">error</code> لعرض رسائل الحالة. وتظهر هذه الرسائل ثابتة ومميّزة فوق منطقة السجل المتمرّرة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">task</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Deploying application'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> ($logger) {</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">line</span><span class="k2">(</span><span class="k4">'Pulling latest changes...'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">success</span><span class="k2">(</span><span class="k4">'Changes pulled!'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">line</span><span class="k2">(</span><span class="k4">'Running migrations...'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">warning</span><span class="k2">(</span><span class="k4">'No new migrations to run.'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">line</span><span class="k2">(</span><span class="k4">'Clearing cache...'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">success</span><span class="k2">(</span><span class="k4">'Cache cleared!'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="task-label">تحديث التسمية<a class="anchor" href="#task-label" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتيح لك التابع <code dir="ltr">label</code> تحديث تسمية المهمة أثناء تشغيلها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">task</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Starting deployment...'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> ($logger) {</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">label</span><span class="k2">(</span><span class="k4">'Pulling latest changes...'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">label</span><span class="k2">(</span><span class="k4">'Running migrations...'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">label</span><span class="k2">(</span><span class="k4">'Clearing cache...'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="task-sub-label">عرض تسمية فرعية<a class="anchor" href="#task-sub-label" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يعرض التابع <code dir="ltr">subLabel</code> سطرًا خافتًا تحت التسمية الرئيسية للمهمة، وهو مفيد لإيصال حالة مؤقتة مثل الخطوة الجارية حاليًا. مرّر سلسلة نصية فارغة لمسح التسمية الفرعية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">task</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Deploying'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> ($logger) {</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">subLabel</span><span class="k2">(</span><span class="k4">'Building assets...'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">subLabel</span><span class="k2">(</span><span class="k4">'Running migrations...'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">subLabel</span><span class="k2">(</span><span class="k4">''</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>ويمكنك أيضًا تقديم تسمية فرعية أولية عبر الوسيط <code dir="ltr">subLabel</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">task</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Deploying'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> ($logger) {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k3">    subLabel</span><span class="k2">: </span><span class="k4">'Preparing...'</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="task-streaming">البثّ التدفّقي للنص<a class="anchor" href="#task-streaming" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>في العمليات التي تنتج مخرجاتها تدريجيًا، مثل الاستجابات التي يولّدها الذكاء الاصطناعي، يتيح لك التابع <code dir="ltr">partial</code> بثّ النص تدفّقيًا كلمة بكلمة أو جزءًا بجزء. وعند اكتمال البثّ، استدعِ <code dir="ltr">commitPartial</code> لإنهاء المخرجات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">task</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Generating response...'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> ($logger) {</span></span>
+<span class="line"><span class="k0">        foreach</span><span class="k2"> ($words </span><span class="k0">as</span><span class="k2"> $word) {</span></span>
+<span class="line"><span class="k2">            $logger</span><span class="k0">-></span><span class="k3">partial</span><span class="k2">($word </span><span class="k0">.</span><span class="k4"> ' '</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">commitPartial</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="task-limit">تخصيص حد المخرجات<a class="anchor" href="#task-limit" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، تعرض المهمة حتى 10 أسطر من المخرجات المتمرّرة. ويمكنك تخصيص ذلك عبر الوسيط <code dir="ltr">limit</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">task</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Installing dependencies'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> ($logger) {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k3">    limit</span><span class="k2">: </span><span class="k1">20</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="task-keep-summary">الاحتفاظ بالملخص<a class="anchor" href="#task-keep-summary" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، تُمسح مخرجات المهمة بمجرد انتهاء دالة رد النداء. وإذا أردت إبقاء رسائل الحالة على الشاشة بعد اكتمال المهمة، فيمكنك تمرير الوسيط <code dir="ltr">keepSummary</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">task</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">    label</span><span class="k2">: </span><span class="k4">'Deploying'</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    callback</span><span class="k2">: </span><span class="k0">function</span><span class="k2"> ($logger) {</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">success</span><span class="k2">(</span><span class="k4">'Assets built'</span><span class="k2">);</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">        $logger</span><span class="k0">-></span><span class="k3">success</span><span class="k2">(</span><span class="k4">'Migrations complete'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k3">    keepSummary</span><span class="k2">: </span><span class="k1">true</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="stream">البثّ التدفّقي<a class="anchor" href="#stream" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تعرض الدالة <code dir="ltr">stream</code> نصًا يتدفق إلى الطرفية، وهي مثالية لعرض المحتوى الذي يولّده الذكاء الاصطناعي أو أي نص يصل تدريجيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\stream</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$stream </span><span class="k0">=</span><span class="k3"> stream</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">foreach</span><span class="k2"> ($words </span><span class="k0">as</span><span class="k2"> $word) {</span></span>
+<span class="line"><span class="k2">    $stream</span><span class="k0">-></span><span class="k3">append</span><span class="k2">($word </span><span class="k0">.</span><span class="k4"> ' '</span><span class="k2">);</span></span>
+<span class="line"><span class="k1">    usleep</span><span class="k2">(</span><span class="k1">25_000</span><span class="k2">); </span><span class="k5">// Simulate delay between chunks...</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$stream</span><span class="k0">-></span><span class="k3">close</span><span class="k2">();</span></span></code></pre></div>
+<p>يضيف التابع <code dir="ltr">append</code> نصًا إلى البثّ التدفّقي، ويعرضه بتأثير ظهور تدريجي. وعند بث كل المحتوى، استدعِ التابع <code dir="ltr">close</code> لإنهاء المخرجات واستعادة مؤشر الكتابة.</p>
+
+<h2 id="terminal-title">عنوان الطرفية<a class="anchor" href="#terminal-title" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تحدّث الدالة <code dir="ltr">title</code> عنوان نافذة طرفية المستخدم أو علامة التبويب فيها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\title</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">title</span><span class="k2">(</span><span class="k4">'Installing Dependencies'</span><span class="k2">);</span></span></code></pre></div>
+<p>ولإعادة عنوان الطرفية إلى قيمته الافتراضية، مرّر سلسلة نصية فارغة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">title</span><span class="k2">(</span><span class="k4">''</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="clear">مسح الطرفية<a class="anchor" href="#clear" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكن استخدام الدالة <code dir="ltr">clear</code> لمسح طرفية المستخدم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Prompts\clear</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">clear</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="terminal-considerations">اعتبارات الطرفية<a class="anchor" href="#terminal-considerations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h4 id="terminal-width">عرض الطرفية<a class="anchor" href="#terminal-width" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا تجاوز طول أي تسمية أو خيار أو رسالة تحقق عدد «الأعمدة» في طرفية المستخدم، فسيُقتطع تلقائيًا ليناسبها. فكّر في تقليل طول هذه النصوص إذا كان مستخدموك قد يستخدمون طرفيات أضيق. والحد الأقصى الآمن عادةً هو 74 حرفًا لدعم طرفية بعرض 80 حرفًا.</p>
+
+<h4 id="terminal-height">ارتفاع الطرفية<a class="anchor" href="#terminal-height" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>في أي سؤال يقبل الوسيط <code dir="ltr">scroll</code>، تُخفَّض القيمة المضبوطة تلقائيًا لتناسب ارتفاع طرفية المستخدم، مع ترك مساحة لرسالة التحقق.</p>
+
+<h2 id="fallbacks">البيئات غير المدعومة والبدائل<a class="anchor" href="#fallbacks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تدعم Laravel Prompts أنظمة macOS وLinux وWindows عبر WSL. وبسبب قيود في إصدار PHP لنظام Windows، لا يمكن حاليًا استخدام Laravel Prompts على Windows خارج WSL.</p>
+<p>ولهذا السبب، تدعم Laravel Prompts الرجوع إلى تنفيذ بديل مثل <a href="https://symfony.com/doc/current/components/console/helpers/questionhelper.html" dir="ltr">Symfony Console Question Helper</a>.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>عند استخدام Laravel Prompts مع إطار عمل Laravel، تكون البدائل الخاصة بكل سؤال مضبوطة لك وتُفعَّل تلقائيًا في البيئات غير المدعومة.</p>
+</div>
+
+<h4 id="fallback-conditions">شروط الرجوع إلى البديل<a class="anchor" href="#fallback-conditions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت لا تستخدم Laravel أو احتجت إلى تخصيص وقت استخدام سلوك البديل، فيمكنك تمرير قيمة منطقية إلى التابع الساكن <code dir="ltr">fallbackWhen</code> في الصنف <code dir="ltr">Prompt</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Prompts\Prompt</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Prompt</span><span class="k0">::</span><span class="k3">fallbackWhen</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">    !</span><span class="k2"> $input</span><span class="k0">-></span><span class="k3">isInteractive</span><span class="k2">() </span><span class="k0">||</span><span class="k3"> windows_os</span><span class="k2">() </span><span class="k0">||</span><span class="k3"> app</span><span class="k2">()</span><span class="k0">-></span><span class="k3">runningUnitTests</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="fallback-behavior">سلوك البديل<a class="anchor" href="#fallback-behavior" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت لا تستخدم Laravel أو احتجت إلى تخصيص سلوك البديل، فيمكنك تمرير دالة مغلقة إلى التابع الساكن <code dir="ltr">fallbackUsing</code> في كل صنف من أصناف الأسئلة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Prompts\TextPrompt</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Console\Question\Question</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\Console\Style\SymfonyStyle</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">TextPrompt</span><span class="k0">::</span><span class="k3">fallbackUsing</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">TextPrompt</span><span class="k2"> $prompt) </span><span class="k0">use</span><span class="k2"> ($input, $output) {</span></span>
+<span class="line"><span class="k2">    $question </span><span class="k0">=</span><span class="k2"> (</span><span class="k0">new</span><span class="k1"> Question</span><span class="k2">($prompt</span><span class="k0">-></span><span class="k2">label, $prompt</span><span class="k0">-></span><span class="k2">default </span><span class="k0">?:</span><span class="k1"> null</span><span class="k2">))</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">setValidator</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> ($answer) </span><span class="k0">use</span><span class="k2"> ($prompt) {</span></span>
+<span class="line"><span class="k0">            if</span><span class="k2"> ($prompt</span><span class="k0">-></span><span class="k2">required </span><span class="k0">&#x26;&#x26;</span><span class="k2"> $answer </span><span class="k0">===</span><span class="k1"> null</span><span class="k2">) {</span></span>
+<span class="line"><span class="k0">                throw</span><span class="k0"> new</span><span class="k1"> \RuntimeException</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">                    is_string</span><span class="k2">($prompt</span><span class="k0">-></span><span class="k2">required) </span><span class="k0">?</span><span class="k2"> $prompt</span><span class="k0">-></span><span class="k2">required </span><span class="k0">:</span><span class="k4"> 'Required.'</span></span>
+<span class="line"><span class="k2">                );</span></span>
+<span class="line"><span class="k2">            }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">            if</span><span class="k2"> ($prompt</span><span class="k0">-></span><span class="k2">validate) {</span></span>
+<span class="line"><span class="k2">                $error </span><span class="k0">=</span><span class="k2"> ($prompt</span><span class="k0">-></span><span class="k2">validate)($answer </span><span class="k0">??</span><span class="k4"> ''</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">                if</span><span class="k2"> ($error) {</span></span>
+<span class="line"><span class="k0">                    throw</span><span class="k0"> new</span><span class="k1"> \RuntimeException</span><span class="k2">($error);</span></span>
+<span class="line"><span class="k2">                }</span></span>
+<span class="line"><span class="k2">            }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">            return</span><span class="k2"> $answer;</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> (</span><span class="k0">new</span><span class="k1"> SymfonyStyle</span><span class="k2">($input, $output))</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">askQuestion</span><span class="k2">($question);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يجب ضبط البدائل بشكل منفصل لكل صنف من أصناف الأسئلة. وتتلقى الدالة المغلقة نسخة من صنف السؤال، ويجب أن تُرجع قيمة من نوع مناسب لذلك السؤال.</p>
+
+<h2 id="testing">الاختبار<a class="anchor" href="#testing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر Laravel مجموعة متنوعة من التوابع لاختبار ما إذا كان أمرك يعرض رسائل الأسئلة المتوقعة:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c117t0" aria-controls="c117p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c117t1" aria-controls="c117p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c117p0" aria-labelledby="c117t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'report generation'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">artisan</span><span class="k2">(</span><span class="k4">'report:generate'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsInfo</span><span class="k2">(</span><span class="k4">'Welcome to the application!'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsWarning</span><span class="k2">(</span><span class="k4">'This action cannot be undone'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsError</span><span class="k2">(</span><span class="k4">'Something went wrong'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsAlert</span><span class="k2">(</span><span class="k4">'Important notice!'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsIntro</span><span class="k2">(</span><span class="k4">'Starting process...'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsOutro</span><span class="k2">(</span><span class="k4">'Process completed!'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsTable</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">            headers</span><span class="k2">: [</span><span class="k4">'Name'</span><span class="k2">, </span><span class="k4">'Email'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">            rows</span><span class="k2">: [</span></span>
+<span class="line"><span class="k2">                [</span><span class="k4">'Taylor Otwell'</span><span class="k2">, </span><span class="k4">'taylor@example.com'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">                [</span><span class="k4">'Jason Beggs'</span><span class="k2">, </span><span class="k4">'jason@example.com'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">            ]</span></span>
+<span class="line"><span class="k2">        )</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">assertExitCode</span><span class="k2">(</span><span class="k1">0</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c117p1" aria-labelledby="c117t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> test_report_generation</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">artisan</span><span class="k2">(</span><span class="k4">'report:generate'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsInfo</span><span class="k2">(</span><span class="k4">'Welcome to the application!'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsWarning</span><span class="k2">(</span><span class="k4">'This action cannot be undone'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsError</span><span class="k2">(</span><span class="k4">'Something went wrong'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsAlert</span><span class="k2">(</span><span class="k4">'Important notice!'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsIntro</span><span class="k2">(</span><span class="k4">'Starting process...'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsOutro</span><span class="k2">(</span><span class="k4">'Process completed!'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">expectsPromptsTable</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">            headers</span><span class="k2">: [</span><span class="k4">'Name'</span><span class="k2">, </span><span class="k4">'Email'</span><span class="k2">],</span></span>
+<span class="line"><span class="k3">            rows</span><span class="k2">: [</span></span>
+<span class="line"><span class="k2">                [</span><span class="k4">'Taylor Otwell'</span><span class="k2">, </span><span class="k4">'taylor@example.com'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">                [</span><span class="k4">'Jason Beggs'</span><span class="k2">, </span><span class="k4">'jason@example.com'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">            ]</span></span>
+<span class="line"><span class="k2">        )</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">assertExitCode</span><span class="k2">(</span><span class="k1">0</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/precognition/"><small>السابق</small><bdi dir="ltr">Precognition</bdi></a><a class="next" href="/php-docs-ar/docs/pulse/"><small>التالي</small><bdi dir="ltr">Laravel Pulse</bdi></a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a></li>
+<li><a href="#available-prompts">الأسئلة المتاحة</a>
+<ul>
+<li><a href="#text">النص</a></li>
+<li><a href="#textarea">منطقة النص</a></li>
+<li><a href="#number">الرقم</a></li>
+<li><a href="#password">كلمة المرور</a></li>
+<li><a href="#confirm">التأكيد</a></li>
+<li><a href="#select">الاختيار</a></li>
+<li><a href="#multiselect">الاختيار المتعدد</a></li>
+<li><a href="#suggest">الاقتراح</a></li>
+<li><a href="#search">البحث</a></li>
+<li><a href="#multisearch">البحث المتعدد</a></li>
+<li><a href="#pause">الإيقاف المؤقت</a></li>
+<li><a href="#autocomplete">الإكمال التلقائي</a></li>
+</ul>
+</li>
+<li><a href="#transforming-input-before-validation">تحويل المدخلات قبل التحقق</a></li>
+<li><a href="#forms">النماذج</a></li>
+<li><a href="#informational-messages">الرسائل المعلوماتية</a></li>
+<li><a href="#callouts">مربعات التنبيه</a></li>
+<li><a href="#tables">الجداول</a></li>
+<li><a href="#spin">مؤشر الانتظار</a></li>
+<li><a href="#progress">أشرطة التقدم</a></li>
+<li><a href="#task">المهمة</a></li>
+<li><a href="#stream">البثّ التدفّقي</a></li>
+<li><a href="#terminal-title">عنوان الطرفية</a></li>
+<li><a href="#clear">مسح الطرفية</a></li>
+<li><a href="#terminal-considerations">اعتبارات الطرفية</a></li>
+<li><a href="#fallbacks">البيئات غير المدعومة والبدائل</a></li>
+<li><a href="#testing">الاختبار</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

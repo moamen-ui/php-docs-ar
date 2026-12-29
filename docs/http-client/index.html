@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عميل HTTP | توثيق Laravel بالعربية</title>
+<meta name="description" content="يوفّر Laravel واجهة برمجية معبّرة ومبسّطة حول عميل Guzzle HTTP، تتيح لك إرسال طلبات HTTP صادرة بسرعة للتواصل مع تطبيقات الويب الأخرى. ويركّز غلاف (wrapper) Laravel حول…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/http-client/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/http-client/">
+<meta property="og:title" content="عميل HTTP | توثيق Laravel بالعربية">
+<meta property="og:description" content="يوفّر Laravel واجهة برمجية معبّرة ومبسّطة حول عميل Guzzle HTTP، تتيح لك إرسال طلبات HTTP صادرة بسرعة للتواصل مع تطبيقات الويب الأخرى. ويركّز غلاف (wrapper) Laravel حول…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/http-client" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/" aria-current="page">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>التعمّق</p>
+<article data-pagefind-body data-pagefind-meta="section:التعمّق">
+<h1>عميل HTTP</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#making-requests">إرسال الطلبات</a>
+<ul>
+<li><a href="#request-data">بيانات الطلب</a></li>
+<li><a href="#headers">الترويسات</a></li>
+<li><a href="#authentication">المصادقة</a></li>
+<li><a href="#timeout">المهلة</a></li>
+<li><a href="#retries">إعادة المحاولة</a></li>
+<li><a href="#error-handling">معالجة الأخطاء</a></li>
+<li><a href="#guzzle-middleware">البرمجيات الوسيطة في Guzzle</a></li>
+<li><a href="#guzzle-options">خيارات Guzzle</a></li>
+</ul>
+</li>
+<li><a href="#concurrent-requests">إرسال الطلبات بالتزامن</a>
+<ul>
+<li><a href="#request-pooling">تجميع الطلبات</a></li>
+<li><a href="#request-batching">تنفيذ الطلبات على دفعات</a></li>
+</ul>
+</li>
+<li><a href="#macros">الماكرو</a></li>
+<li><a href="#testing">الاختبار</a>
+<ul>
+<li><a href="#faking-responses">البدائل الوهمية للاستجابات</a></li>
+<li><a href="#inspecting-requests">فحص الطلبات</a></li>
+<li><a href="#preventing-stray-requests">منع الطلبات الشاردة</a></li>
+</ul>
+</li>
+<li><a href="#events">الأحداث</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر Laravel واجهة برمجية معبّرة ومبسّطة حول <a href="http://docs.guzzlephp.org/en/stable/">عميل Guzzle HTTP</a>، تتيح لك إرسال طلبات HTTP صادرة بسرعة للتواصل مع تطبيقات الويب الأخرى. ويركّز غلاف (wrapper) Laravel حول Guzzle على حالات الاستخدام الأكثر شيوعًا وعلى تجربة رائعة للمطوّر.</p>
+
+<h2 id="making-requests">إرسال الطلبات<a class="anchor" href="#making-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لإرسال الطلبات، يمكنك استخدام التوابع <code dir="ltr">head</code> و<code dir="ltr">get</code> و<code dir="ltr">post</code> و<code dir="ltr">put</code> و<code dir="ltr">patch</code> و<code dir="ltr">delete</code> التي توفّرها الواجهة الساكنة (facade) <code dir="ltr">Http</code>. أولًا، لنتعرّف على كيفية إرسال طلب <code dir="ltr">GET</code> أساسي إلى رابط URL آخر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com'</span><span class="k2">);</span></span></code></pre></div>
+<p>يُرجع التابع <code dir="ltr">get</code> نسخة من <code dir="ltr">Illuminate\Http\Client\Response</code>، التي توفّر مجموعة متنوعة من التوابع لفحص الاستجابة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">body</span><span class="k2">() : </span><span class="k0">string</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">json</span><span class="k2">($key </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">, $default </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">, $flags </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">) : </span><span class="k0">mixed</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">object</span><span class="k2">() : </span><span class="k0">object</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">collect</span><span class="k2">($key </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">) : </span><span class="k1">Illuminate</span><span class="k2">\</span><span class="k1">Support</span><span class="k2">\</span><span class="k1">Collection</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">resource</span><span class="k2">() : </span><span class="k1">resource</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">status</span><span class="k2">() : </span><span class="k0">int</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">successful</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">redirect</span><span class="k2">(): </span><span class="k0">bool</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">failed</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">clientError</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">header</span><span class="k2">($header) : </span><span class="k0">string</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">headers</span><span class="k2">() : </span><span class="k0">array</span><span class="k2">;</span></span></code></pre></div>
+<p>كما ينفّذ الكائن <code dir="ltr">Illuminate\Http\Client\Response</code> الواجهة (interface) <code dir="ltr">ArrayAccess</code> في PHP، مما يتيح لك الوصول إلى بيانات استجابة JSON مباشرةً من الاستجابة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com/users/1'</span><span class="k2">)[</span><span class="k4">'name'</span><span class="k2">];</span></span></code></pre></div>
+<p>بالإضافة إلى توابع الاستجابة المذكورة أعلاه، يمكن استخدام التوابع التالية لمعرفة ما إذا كانت الاستجابة تحمل رمز حالة (status code) معيّنًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">ok</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;                  </span><span class="k5">// 200 OK</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">created</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;             </span><span class="k5">// 201 Created</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">accepted</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;            </span><span class="k5">// 202 Accepted</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">noContent</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;           </span><span class="k5">// 204 No Content</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">movedPermanently</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;    </span><span class="k5">// 301 Moved Permanently</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">found</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;               </span><span class="k5">// 302 Found</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">badRequest</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;          </span><span class="k5">// 400 Bad Request</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">unauthorized</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;        </span><span class="k5">// 401 Unauthorized</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">paymentRequired</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;     </span><span class="k5">// 402 Payment Required</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">forbidden</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;           </span><span class="k5">// 403 Forbidden</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">notFound</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;            </span><span class="k5">// 404 Not Found</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">requestTimeout</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;      </span><span class="k5">// 408 Request Timeout</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">conflict</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;            </span><span class="k5">// 409 Conflict</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">unprocessableEntity</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">; </span><span class="k5">// 422 Unprocessable Entity</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">tooManyRequests</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;     </span><span class="k5">// 429 Too Many Requests</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">serverError</span><span class="k2">() : </span><span class="k0">bool</span><span class="k2">;         </span><span class="k5">// >= 500 Server Error</span></span></code></pre></div>
+
+<h4 id="uri-templates">قوالب URI<a class="anchor" href="#uri-templates" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتيح لك عميل HTTP أيضًا بناء روابط URL للطلبات باستخدام <a href="https://www.rfc-editor.org/rfc/rfc6570">مواصفة قوالب URI</a>. ولتعريف معاملات رابط URL التي يمكن لقالب URI توسيعها، يمكنك استخدام التابع <code dir="ltr">withUrlParameters</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">withUrlParameters</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'endpoint'</span><span class="k0"> =></span><span class="k4"> 'https://laravel.com'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'page'</span><span class="k0"> =></span><span class="k4"> 'docs'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'version'</span><span class="k0"> =></span><span class="k4"> '13.x'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'topic'</span><span class="k0"> =></span><span class="k4"> 'validation'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'{+endpoint}/{page}/{version}/{topic}'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="dumping-requests">عرض الطلبات للتصحيح<a class="anchor" href="#dumping-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت عرض نسخة الطلب الصادر قبل إرساله وإيقاف تنفيذ السكربت، فيمكنك إضافة التابع <code dir="ltr">dd</code> في بداية تعريف الطلب:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">dd</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="request-data">بيانات الطلب<a class="anchor" href="#request-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>من الشائع بالطبع عند إرسال طلبات <code dir="ltr">POST</code> و<code dir="ltr">PUT</code> و<code dir="ltr">PATCH</code> إرسال بيانات إضافية مع الطلب، ولذلك تقبل هذه التوابع مصفوفة من البيانات وسيطًا ثانيًا. افتراضيًا، تُرسَل البيانات بنوع المحتوى <code dir="ltr">application/json</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Steve'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'role'</span><span class="k0"> =></span><span class="k4"> 'Network Administrator'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="get-request-query-parameters">معاملات الاستعلام في طلبات GET<a class="anchor" href="#get-request-query-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند إرسال طلبات <code dir="ltr">GET</code>، يمكنك إما إلحاق سلسلة استعلام (query string) برابط URL مباشرةً، أو تمرير مصفوفة من أزواج مفتاح / قيمة وسيطًا ثانيًا إلى التابع <code dir="ltr">get</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Taylor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'page'</span><span class="k0"> =></span><span class="k1"> 1</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكن استخدام التابع <code dir="ltr">withQueryParameters</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">retry</span><span class="k2">(</span><span class="k1">3</span><span class="k2">, </span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">withQueryParameters</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Taylor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'page'</span><span class="k0"> =></span><span class="k1"> 1</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="sending-form-url-encoded-requests">إرسال طلبات بترميز النموذج (Form URL Encoded)<a class="anchor" href="#sending-form-url-encoded-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت إرسال البيانات بنوع المحتوى <code dir="ltr">application/x-www-form-urlencoded</code>، فعليك استدعاء التابع <code dir="ltr">asForm</code> قبل إرسال الطلب:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">asForm</span><span class="k2">()</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Sara'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'role'</span><span class="k0"> =></span><span class="k4"> 'Privacy Consultant'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="sending-a-raw-request-body">إرسال متن خام للطلب<a class="anchor" href="#sending-a-raw-request-body" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك استخدام التابع <code dir="ltr">withBody</code> إذا أردت تزويد الطلب بمتن (body) خام. ويمكن تحديد نوع المحتوى عبر الوسيط الثاني للتابع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withBody</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">    base64_encode</span><span class="k2">($photo), </span><span class="k4">'image/jpeg'</span></span>
+<span class="line"><span class="k2">)</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'http://example.com/photo'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="multi-part-requests">الطلبات متعددة الأجزاء<a class="anchor" href="#multi-part-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت إرسال ملفات بوصفها طلبات متعددة الأجزاء (multi-part)، فعليك استدعاء التابع <code dir="ltr">attach</code> قبل إرسال الطلب. يقبل هذا التابع اسم الملف ومحتواه. وعند الحاجة، يمكنك تمرير وسيط ثالث يُعدّ اسم الملف (filename)، بينما يمكن استخدام وسيط رابع لتزويد الملف بترويسات (headers) مرتبطة به:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">attach</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'attachment'</span><span class="k2">, </span><span class="k1">file_get_contents</span><span class="k2">(</span><span class="k4">'photo.jpg'</span><span class="k2">), </span><span class="k4">'photo.jpg'</span><span class="k2">, [</span><span class="k4">'Content-Type'</span><span class="k0"> =></span><span class="k4"> 'image/jpeg'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">)</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'http://example.com/attachments'</span><span class="k2">);</span></span></code></pre></div>
+<p>وبدلًا من تمرير المحتوى الخام للملف، يمكنك تمرير مورد دفق (stream resource):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$photo </span><span class="k0">=</span><span class="k1"> fopen</span><span class="k2">(</span><span class="k4">'photo.jpg'</span><span class="k2">, </span><span class="k4">'r'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">attach</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'attachment'</span><span class="k2">, $photo, </span><span class="k4">'photo.jpg'</span></span>
+<span class="line"><span class="k2">)</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'http://example.com/attachments'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="headers">الترويسات<a class="anchor" href="#headers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن إضافة الترويسات إلى الطلبات باستخدام التابع <code dir="ltr">withHeaders</code>. يقبل هذا التابع مصفوفة من أزواج مفتاح / قيمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withHeaders</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'X-First'</span><span class="k0"> =></span><span class="k4"> 'foo'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'X-Second'</span><span class="k0"> =></span><span class="k4"> 'bar'</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Taylor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>يمكنك استخدام التابع <code dir="ltr">accept</code> لتحديد نوع المحتوى الذي يتوقعه تطبيقك في استجابة طلبك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">accept</span><span class="k2">(</span><span class="k4">'application/json'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">);</span></span></code></pre></div>
+<p>وللتسهيل، يمكنك استخدام التابع <code dir="ltr">acceptJson</code> لتحدّد بسرعة أن تطبيقك يتوقع نوع المحتوى <code dir="ltr">application/json</code> في استجابة طلبك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">acceptJson</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">);</span></span></code></pre></div>
+<p>يدمج التابع <code dir="ltr">withHeaders</code> الترويسات الجديدة مع ترويسات الطلب الحالية. وعند الحاجة، يمكنك استبدال جميع الترويسات بالكامل باستخدام التابع <code dir="ltr">replaceHeaders</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withHeaders</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'X-Original'</span><span class="k0"> =></span><span class="k4"> 'foo'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">replaceHeaders</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'X-Replacement'</span><span class="k0"> =></span><span class="k4"> 'bar'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Taylor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h3 id="authentication">المصادقة<a class="anchor" href="#authentication" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تحديد بيانات اعتماد المصادقة الأساسية (basic) ومصادقة الملخّص (digest) باستخدام التابعين <code dir="ltr">withBasicAuth</code> و<code dir="ltr">withDigestAuth</code> على التوالي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Basic authentication...</span></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withBasicAuth</span><span class="k2">(</span><span class="k4">'taylor@laravel.com'</span><span class="k2">, </span><span class="k4">'secret'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Digest authentication...</span></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withDigestAuth</span><span class="k2">(</span><span class="k4">'taylor@laravel.com'</span><span class="k2">, </span><span class="k4">'secret'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="bearer-tokens">رموز Bearer<a class="anchor" href="#bearer-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت إضافة رمز Bearer (bearer token) بسرعة إلى ترويسة <code dir="ltr">Authorization</code> في الطلب، فيمكنك استخدام التابع <code dir="ltr">withToken</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withToken</span><span class="k2">(</span><span class="k4">'token'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="timeout">المهلة<a class="anchor" href="#timeout" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام التابع <code dir="ltr">timeout</code> لتحديد الحد الأقصى لعدد الثواني التي تُنتظر فيها الاستجابة. افتراضيًا، تنتهي مهلة عميل HTTP بعد 30 ثانية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">timeout</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا تجاوز الطلب المهلة المحددة، فسيُرمى استثناء من النوع <code dir="ltr">Illuminate\Http\Client\ConnectionException</code>.</p>
+<p>ويمكنك تحديد الحد الأقصى لعدد الثواني التي يُنتظر فيها أثناء محاولة الاتصال بخادم باستخدام التابع <code dir="ltr">connectTimeout</code>. والقيمة الافتراضية 10 ثوانٍ:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">connectTimeout</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="retries">إعادة المحاولة<a class="anchor" href="#retries" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت أن يعيد عميل HTTP محاولة الطلب تلقائيًا عند حدوث خطأ من جهة العميل أو الخادم، فيمكنك استخدام التابع <code dir="ltr">retry</code>. يقبل التابع <code dir="ltr">retry</code> الحد الأقصى لعدد مرات محاولة الطلب، وعدد المللي ثانية التي ينتظرها Laravel بين المحاولات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">retry</span><span class="k2">(</span><span class="k1">3</span><span class="k2">, </span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت حساب عدد المللي ثانية للانتظار بين المحاولات يدويًا، فيمكنك تمرير دالة مغلقة (closure) وسيطًا ثانيًا إلى التابع <code dir="ltr">retry</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Exception</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">retry</span><span class="k2">(</span><span class="k1">3</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">int</span><span class="k2"> $attempt, </span><span class="k1">Exception</span><span class="k2"> $exception) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $attempt </span><span class="k0">*</span><span class="k1"> 100</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+<p>وللتسهيل، يمكنك أيضًا تمرير مصفوفة وسيطًا أول إلى التابع <code dir="ltr">retry</code>. وتُستخدم هذه المصفوفة لتحديد عدد المللي ثانية للانتظار بين المحاولات اللاحقة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">retry</span><span class="k2">([</span><span class="k1">100</span><span class="k2">, </span><span class="k1">200</span><span class="k2">])</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+<p>وعند الحاجة، يمكنك تمرير وسيط ثالث إلى التابع <code dir="ltr">retry</code>. ينبغي أن يكون هذا الوسيط دالة قابلة للاستدعاء (callable) تحدد ما إذا كان ينبغي إجراء إعادة المحاولة فعلًا. فعلى سبيل المثال، قد ترغب في إعادة محاولة الطلب فقط إذا واجه الطلب الأول الاستثناء <code dir="ltr">ConnectionException</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\ConnectionException</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\PendingRequest</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Throwable</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">retry</span><span class="k2">(</span><span class="k1">3</span><span class="k2">, </span><span class="k1">100</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Throwable</span><span class="k2"> $exception, </span><span class="k1">PendingRequest</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $exception </span><span class="k0">instanceof</span><span class="k1"> ConnectionException</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا فشلت إحدى محاولات الطلب، فقد ترغب في تعديل الطلب قبل إجراء محاولة جديدة. ويمكنك تحقيق ذلك بتعديل وسيط الطلب الممرَّر إلى الدالة القابلة للاستدعاء التي زوّدت بها التابع <code dir="ltr">retry</code>. فعلى سبيل المثال، قد ترغب في إعادة محاولة الطلب برمز تفويض جديد إذا أرجعت المحاولة الأولى خطأ مصادقة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\PendingRequest</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\RequestException</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Throwable</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withToken</span><span class="k2">(</span><span class="k1">$this</span><span class="k0">-></span><span class="k3">getToken</span><span class="k2">())</span><span class="k0">-></span><span class="k3">retry</span><span class="k2">(</span><span class="k1">2</span><span class="k2">, </span><span class="k1">0</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Throwable</span><span class="k2"> $exception, </span><span class="k1">PendingRequest</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> (</span><span class="k0">!</span><span class="k2"> $exception </span><span class="k0">instanceof</span><span class="k1"> RequestException</span><span class="k0"> ||</span><span class="k2"> $exception</span><span class="k0">-></span><span class="k2">response</span><span class="k0">-></span><span class="k3">status</span><span class="k2">() </span><span class="k0">!==</span><span class="k1"> 401</span><span class="k2">) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> false</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $request</span><span class="k0">-></span><span class="k3">withToken</span><span class="k2">(</span><span class="k1">$this</span><span class="k0">-></span><span class="k3">getNewToken</span><span class="k2">());</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> true</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا فشلت جميع الطلبات، فسيُرمى استثناء من النوع <code dir="ltr">Illuminate\Http\Client\RequestException</code>. وإذا أردت تعطيل هذا السلوك، فيمكنك تمرير الوسيط <code dir="ltr">throw</code> بقيمة <code dir="ltr">false</code>. وعند تعطيله، ستُرجَع آخر استجابة استلمها العميل بعد استنفاد جميع المحاولات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">retry</span><span class="k2">(</span><span class="k1">3</span><span class="k2">, </span><span class="k1">100</span><span class="k2">, </span><span class="k3">throw</span><span class="k2">: </span><span class="k1">false</span><span class="k2">)</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>إذا فشلت جميع الطلبات بسبب مشكلة في الاتصال، فسيظل الاستثناء <code dir="ltr">Illuminate\Http\Client\ConnectionException</code> يُرمى حتى عندما يكون الوسيط <code dir="ltr">throw</code> مضبوطًا على <code dir="ltr">false</code>.</p>
+</div>
+
+<h3 id="error-handling">معالجة الأخطاء<a class="anchor" href="#error-handling" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>خلافًا للسلوك الافتراضي في Guzzle، لا يرمي غلاف عميل HTTP في Laravel استثناءات عند حدوث أخطاء من جهة العميل أو الخادم (استجابات الخادم من فئتَي <code dir="ltr">400</code> و<code dir="ltr">500</code>). ويمكنك معرفة ما إذا أُرجع أحد هذه الأخطاء باستخدام التوابع <code dir="ltr">successful</code> أو <code dir="ltr">clientError</code> أو <code dir="ltr">serverError</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Determine if the status code is >= 200 and &#x3C; 300...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">successful</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Determine if the status code is >= 400...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">failed</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Determine if the response has a 400 level status code...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">clientError</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Determine if the response has a 500 level status code...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">serverError</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Immediately execute the given callback if there was a client or server error...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">onError</span><span class="k2">(</span><span class="k1">callable</span><span class="k2"> $callback);</span></span></code></pre></div>
+
+<h4 id="throwing-exceptions">رمي الاستثناءات<a class="anchor" href="#throwing-exceptions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كانت لديك نسخة من استجابة وأردت رمي استثناء من النوع <code dir="ltr">Illuminate\Http\Client\RequestException</code> عندما يشير رمز حالة الاستجابة إلى خطأ من جهة العميل أو الخادم، فيمكنك استخدام التابع <code dir="ltr">throw</code> أو <code dir="ltr">throwIf</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Response</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Throw an exception if a client or server error occurred...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">throw</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Throw an exception if an error occurred and the given condition is true...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">throwIf</span><span class="k2">($condition);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Throw an exception if an error occurred and the given closure resolves to true...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">throwIf</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Response</span><span class="k2"> $response) => </span><span class="k1">true</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Throw an exception if an error occurred and the given condition is false...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">throwUnless</span><span class="k2">($condition);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Throw an exception if an error occurred and the given closure resolves to false...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">throwUnless</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Response</span><span class="k2"> $response) => </span><span class="k1">false</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Throw an exception if the response has a specific status code...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">throwIfStatus</span><span class="k2">(</span><span class="k1">403</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Throw an exception unless the response has a specific status code...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">throwUnlessStatus</span><span class="k2">(</span><span class="k1">200</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Throw an exception if a server error occurred (status >= 500)...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">throwIfServerError</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Throw an exception if a client error occurred (status >= 400 and &#x3C; 500)...</span></span>
+<span class="line"><span class="k2">$response</span><span class="k0">-></span><span class="k3">throwIfClientError</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k2"> $response[</span><span class="k4">'user'</span><span class="k2">][</span><span class="k4">'id'</span><span class="k2">];</span></span></code></pre></div>
+<p>تحتوي نسخة <code dir="ltr">Illuminate\Http\Client\RequestException</code> على الخاصية العامة <code dir="ltr">$response</code>، التي تتيح لك فحص الاستجابة المُرجَعة.</p>
+<p>يُرجع التابع <code dir="ltr">throw</code> نسخة الاستجابة إذا لم يحدث خطأ، مما يتيح لك تسلسل عمليات أخرى بعد التابع <code dir="ltr">throw</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">)</span><span class="k0">-></span><span class="k3">throw</span><span class="k2">()</span><span class="k0">-></span><span class="k3">json</span><span class="k2">();</span></span></code></pre></div>
+<p>وإذا أردت تنفيذ منطق إضافي قبل رمي الاستثناء، فيمكنك تمرير دالة مغلقة إلى التابع <code dir="ltr">throw</code>. وسيُرمى الاستثناء تلقائيًا بعد استدعاء الدالة المغلقة، فلا حاجة إلى إعادة رمي الاستثناء من داخلها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Response</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\RequestException</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">)</span><span class="k0">-></span><span class="k3">throw</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Response</span><span class="k2"> $response, </span><span class="k1">RequestException</span><span class="k2"> $e) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">json</span><span class="k2">();</span></span></code></pre></div>
+<p>افتراضيًا، تُقتطع رسائل <code dir="ltr">RequestException</code> إلى 120 محرفًا عند تسجيلها أو الإبلاغ عنها. ولتخصيص هذا السلوك أو تعطيله، يمكنك استخدام التابعين <code dir="ltr">truncateAt</code> و<code dir="ltr">dontTruncate</code> عند ضبط سلوك تطبيقك المسجَّل في الملف <code dir="ltr">bootstrap/app.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\RequestException</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">-></span><span class="k3">registered</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> ()</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">    // Truncate request exception messages to 240 characters...</span></span>
+<span class="line"><span class="k1">    RequestException</span><span class="k0">::</span><span class="k3">truncateAt</span><span class="k2">(</span><span class="k1">240</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Disable request exception message truncation...</span></span>
+<span class="line"><span class="k1">    RequestException</span><span class="k0">::</span><span class="k3">dontTruncate</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكنك تخصيص سلوك اقتطاع الاستثناءات لكل طلب على حدة باستخدام التابع <code dir="ltr">truncateExceptionsAt</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">truncateExceptionsAt</span><span class="k2">(</span><span class="k1">240</span><span class="k2">)</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="guzzle-middleware">البرمجيات الوسيطة في Guzzle<a class="anchor" href="#guzzle-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بما أن عميل HTTP في Laravel مبني على Guzzle، يمكنك الاستفادة من <a href="https://docs.guzzlephp.org/en/stable/handlers-and-middleware.html">البرمجيات الوسيطة في Guzzle (Guzzle Middleware)</a> لتعديل الطلب الصادر أو فحص الاستجابة الواردة. ولتعديل الطلب الصادر، سجّل برمجية وسيطة من Guzzle عبر التابع <code dir="ltr">withRequestMiddleware</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Psr\Http\Message\RequestInterface</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withRequestMiddleware</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">    function</span><span class="k2"> (</span><span class="k1">RequestInterface</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">withHeader</span><span class="k2">(</span><span class="k4">'X-Example'</span><span class="k2">, </span><span class="k4">'Value'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com'</span><span class="k2">);</span></span></code></pre></div>
+<p>وبالمثل، يمكنك فحص استجابة HTTP الواردة بتسجيل برمجية وسيطة عبر التابع <code dir="ltr">withResponseMiddleware</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Psr\Http\Message\ResponseInterface</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withResponseMiddleware</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">    function</span><span class="k2"> (</span><span class="k1">ResponseInterface</span><span class="k2"> $response) {</span></span>
+<span class="line"><span class="k2">        $header </span><span class="k0">=</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">getHeader</span><span class="k2">(</span><span class="k4">'X-Example'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $response;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="global-middleware">البرمجيات الوسيطة العامة<a class="anchor" href="#global-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد ترغب أحيانًا في تسجيل برمجية وسيطة تُطبَّق على كل طلب صادر وكل استجابة واردة. ولتحقيق ذلك، يمكنك استخدام التابعين <code dir="ltr">globalRequestMiddleware</code> و<code dir="ltr">globalResponseMiddleware</code>. وعادةً ما ينبغي استدعاء هذين التابعين في التابع <code dir="ltr">boot</code> الخاص بالصنف <code dir="ltr">AppServiceProvider</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">globalRequestMiddleware</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> ($request) => $request</span><span class="k0">-></span><span class="k3">withHeader</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'User-Agent'</span><span class="k2">, </span><span class="k4">'Example Application/1.0'</span></span>
+<span class="line"><span class="k2">));</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">globalResponseMiddleware</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> ($response) => $response</span><span class="k0">-></span><span class="k3">withHeader</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'X-Finished-At'</span><span class="k2">, </span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">toDateTimeString</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">));</span></span></code></pre></div>
+
+<h3 id="guzzle-options">خيارات Guzzle<a class="anchor" href="#guzzle-options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تحديد <a href="http://docs.guzzlephp.org/en/stable/request-options.html">خيارات طلبات Guzzle</a> إضافية للطلب الصادر باستخدام التابع <code dir="ltr">withOptions</code>. يقبل التابع <code dir="ltr">withOptions</code> مصفوفة من أزواج مفتاح / قيمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withOptions</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'debug'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="global-options">الخيارات العامة<a class="anchor" href="#global-options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لضبط خيارات افتراضية لكل طلب صادر، يمكنك استخدام التابع <code dir="ltr">globalOptions</code>. وعادةً ما ينبغي استدعاء هذا التابع من التابع <code dir="ltr">boot</code> الخاص بالصنف <code dir="ltr">AppServiceProvider</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Http</span><span class="k0">::</span><span class="k3">globalOptions</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'allow_redirects'</span><span class="k0"> =></span><span class="k1"> false</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="concurrent-requests">إرسال الطلبات بالتزامن<a class="anchor" href="#concurrent-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد ترغب أحيانًا في إرسال عدة طلبات HTTP بالتزامن (concurrently). أي أنك تريد إرسال عدة طلبات في الوقت نفسه بدلًا من إصدارها واحدًا تلو الآخر. وقد يؤدي ذلك إلى تحسينات كبيرة في الأداء عند التعامل مع واجهات HTTP البرمجية البطيئة.</p>
+
+<h3 id="request-pooling">تجميع الطلبات<a class="anchor" href="#request-pooling" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لحسن الحظ، يمكنك تحقيق ذلك باستخدام التابع <code dir="ltr">pool</code>. يقبل التابع <code dir="ltr">pool</code> دالة مغلقة تتلقى نسخة من <code dir="ltr">Illuminate\Http\Client\Pool</code>، مما يتيح لك إضافة الطلبات بسهولة إلى مجموعة الطلبات (request pool) لإرسالها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Pool</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">pool</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Pool</span><span class="k2"> $pool) => [</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/first'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/second'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/third'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k2"> $responses[</span><span class="k1">0</span><span class="k2">]</span><span class="k0">-></span><span class="k3">ok</span><span class="k2">() </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">       $responses[</span><span class="k1">1</span><span class="k2">]</span><span class="k0">-></span><span class="k3">ok</span><span class="k2">() </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">       $responses[</span><span class="k1">2</span><span class="k2">]</span><span class="k0">-></span><span class="k3">ok</span><span class="k2">();</span></span></code></pre></div>
+<p>كما ترى، يمكن الوصول إلى كل استجابة بحسب ترتيب إضافتها إلى المجموعة. وإذا أردت، يمكنك تسمية الطلبات باستخدام التابع <code dir="ltr">as</code>، مما يتيح لك الوصول إلى الاستجابات المقابلة بالاسم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Pool</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">pool</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Pool</span><span class="k2"> $pool) => [</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'first'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/first'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'second'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/second'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'third'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/third'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k2"> $responses[</span><span class="k4">'first'</span><span class="k2">]</span><span class="k0">-></span><span class="k3">ok</span><span class="k2">();</span></span></code></pre></div>
+<p>ويمكن التحكم في الحد الأقصى للتزامن في مجموعة الطلبات بتمرير الوسيط <code dir="ltr">concurrency</code> إلى التابع <code dir="ltr">pool</code>. تحدد هذه القيمة الحد الأقصى لعدد طلبات HTTP التي يمكن أن تكون قيد التنفيذ في الوقت نفسه أثناء معالجة مجموعة الطلبات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">pool</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Pool</span><span class="k2"> $pool) => [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">], </span><span class="k3">concurrency</span><span class="k2">: </span><span class="k1">5</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا فشل أحد الطلبات في المجموعة على مستوى الاتصال (مثل انتهاء المهلة أو فشل DNS)، فسيكون العنصر المقابل في المصفوفة <code dir="ltr">$responses</code> نسخة من <code dir="ltr">Illuminate\Http\Client\ConnectionException</code> بدلًا من نسخة من <code dir="ltr">Response</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">foreach</span><span class="k2"> ($responses </span><span class="k0">as</span><span class="k2"> $response) {</span></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> ($response </span><span class="k0">instanceof</span><span class="k1"> Throwable</span><span class="k2">) {</span></span>
+<span class="line"><span class="k5">        // The request failed to connect...</span></span>
+<span class="line"><span class="k2">    } </span><span class="k0">elseif</span><span class="k2"> ($response</span><span class="k0">-></span><span class="k3">failed</span><span class="k2">()) {</span></span>
+<span class="line"><span class="k5">        // The request connected but received an error response...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="customizing-concurrent-requests">تخصيص الطلبات المرسلة بالتزامن<a class="anchor" href="#customizing-concurrent-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لا يمكن ربط التابع <code dir="ltr">pool</code> بتوابع أخرى من عميل HTTP مثل <code dir="ltr">withHeaders</code> أو <code dir="ltr">middleware</code> في سلسلة استدعاءات. وإذا أردت تطبيق ترويسات أو برمجيات وسيطة مخصصة على الطلبات المجمّعة، فعليك ضبط هذه الخيارات على كل طلب داخل المجموعة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Pool</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$headers </span><span class="k0">=</span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">    'X-Example'</span><span class="k0"> =></span><span class="k4"> 'example'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">];</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">pool</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Pool</span><span class="k2"> $pool) => [</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">withHeaders</span><span class="k2">($headers)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://laravel.test/test'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">withHeaders</span><span class="k2">($headers)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://laravel.test/test'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $pool</span><span class="k0">-></span><span class="k3">withHeaders</span><span class="k2">($headers)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://laravel.test/test'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h3 id="request-batching">تنفيذ الطلبات على دفعات<a class="anchor" href="#request-batching" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>هناك طريقة أخرى للتعامل مع الطلبات المرسلة بالتزامن في Laravel، وهي استخدام التابع <code dir="ltr">batch</code>. وكما هو الحال مع التابع <code dir="ltr">pool</code>، يقبل دالة مغلقة تتلقى نسخة من <code dir="ltr">Illuminate\Http\Client\Batch</code>، مما يتيح لك إضافة الطلبات بسهولة إلى مجموعة الطلبات لإرسالها، لكنه يتيح لك أيضًا تعريف دوال رد نداء (callbacks) للإكمال:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Batch</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\ConnectionException</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\RequestException</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Response</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">batch</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Batch</span><span class="k2"> $batch) => [</span></span>
+<span class="line"><span class="k2">    $batch</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/first'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $batch</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/second'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $batch</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/third'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">before</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Batch</span><span class="k2"> $batch) {</span></span>
+<span class="line"><span class="k5">    // The batch has been created but no requests have been initialized...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">progress</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Batch</span><span class="k2"> $batch, </span><span class="k0">int</span><span class="k2">|</span><span class="k0">string</span><span class="k2"> $key, </span><span class="k1">Response</span><span class="k2"> $response) {</span></span>
+<span class="line"><span class="k5">    // An individual request has completed successfully...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">then</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Batch</span><span class="k2"> $batch, </span><span class="k0">array</span><span class="k2"> $results) {</span></span>
+<span class="line"><span class="k5">    // All requests completed successfully...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">catch</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Batch</span><span class="k2"> $batch, </span><span class="k0">int</span><span class="k2">|</span><span class="k0">string</span><span class="k2"> $key, </span><span class="k1">Response</span><span class="k2">|</span><span class="k1">RequestException</span><span class="k2">|</span><span class="k1">ConnectionException</span><span class="k2"> $response) {</span></span>
+<span class="line"><span class="k5">    // Batch request failure detected...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">finally</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Batch</span><span class="k2"> $batch, </span><span class="k0">array</span><span class="k2"> $results) {</span></span>
+<span class="line"><span class="k5">    // The batch has finished executing...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">send</span><span class="k2">();</span></span></code></pre></div>
+<p>وكما في التابع <code dir="ltr">pool</code>، يمكنك استخدام التابع <code dir="ltr">as</code> لتسمية طلباتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">batch</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Batch</span><span class="k2"> $batch) => [</span></span>
+<span class="line"><span class="k2">    $batch</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'first'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/first'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $batch</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'second'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/second'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $batch</span><span class="k0">-></span><span class="k3">as</span><span class="k2">(</span><span class="k4">'third'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/third'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">send</span><span class="k2">();</span></span></code></pre></div>
+<p>بعد بدء الدفعة (<code dir="ltr">batch</code>) باستدعاء التابع <code dir="ltr">send</code>، لا يمكنك إضافة طلبات جديدة إليها. ومحاولة ذلك ستؤدي إلى رمي الاستثناء <code dir="ltr">Illuminate\Http\Client\BatchInProgressException</code>.</p>
+<p>ويمكن التحكم في الحد الأقصى للتزامن في دفعة الطلبات عبر التابع <code dir="ltr">concurrency</code>. تحدد هذه القيمة الحد الأقصى لعدد طلبات HTTP التي يمكن أن تكون قيد التنفيذ في الوقت نفسه أثناء معالجة دفعة الطلبات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">batch</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Batch</span><span class="k2"> $batch) => [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">concurrency</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">send</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="inspecting-batches">فحص الدفعات<a class="anchor" href="#inspecting-batches" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تحتوي نسخة <code dir="ltr">Illuminate\Http\Client\Batch</code> الممرَّرة إلى دوال رد نداء إكمال الدفعة على مجموعة متنوعة من الخصائص والتوابع التي تساعدك على التعامل مع دفعة معيّنة من الطلبات وفحصها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// The number of requests assigned to the batch...</span></span>
+<span class="line"><span class="k2">$batch</span><span class="k0">-></span><span class="k2">totalRequests;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// The number of requests that have not been processed yet...</span></span>
+<span class="line"><span class="k2">$batch</span><span class="k0">-></span><span class="k2">pendingRequests;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// The number of requests that have failed...</span></span>
+<span class="line"><span class="k2">$batch</span><span class="k0">-></span><span class="k2">failedRequests;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// The number of requests that have been processed thus far...</span></span>
+<span class="line"><span class="k2">$batch</span><span class="k0">-></span><span class="k3">processedRequests</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Indicates if the batch has finished executing...</span></span>
+<span class="line"><span class="k2">$batch</span><span class="k0">-></span><span class="k3">finished</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Indicates if the batch has request failures...</span></span>
+<span class="line"><span class="k2">$batch</span><span class="k0">-></span><span class="k3">hasFailures</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="deferring-batches">تأجيل الدفعات<a class="anchor" href="#deferring-batches" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استدعاء التابع <code dir="ltr">defer</code>، لا تُنفَّذ دفعة الطلبات فورًا. وبدلًا من ذلك، سينفّذ Laravel الدفعة بعد إرسال استجابة HTTP الخاصة بطلب التطبيق الحالي إلى المستخدم، مما يُبقي تطبيقك سريعًا ومتجاوبًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Batch</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$responses </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">batch</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Batch</span><span class="k2"> $batch) => [</span></span>
+<span class="line"><span class="k2">    $batch</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/first'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $batch</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/second'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    $batch</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://localhost/third'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">then</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Batch</span><span class="k2"> $batch, </span><span class="k0">array</span><span class="k2"> $results) {</span></span>
+<span class="line"><span class="k5">    // All requests completed successfully...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">defer</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="macros">الماكرو<a class="anchor" href="#macros" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتيح لك عميل HTTP في Laravel تعريف «ماكرو» (macros)، وهي آلية سلسة ومعبّرة لضبط مسارات الطلبات والترويسات الشائعة عند التعامل مع الخدمات في أنحاء تطبيقك. وللبدء، يمكنك تعريف الماكرو داخل التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Http</span><span class="k0">::</span><span class="k3">macro</span><span class="k2">(</span><span class="k4">'github'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withHeaders</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">            'X-Example'</span><span class="k0"> =></span><span class="k4"> 'example'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ])</span><span class="k0">-></span><span class="k3">baseUrl</span><span class="k2">(</span><span class="k4">'https://github.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبعد ضبط الماكرو، يمكنك استدعاؤه من أي مكان في تطبيقك لإنشاء طلب معلّق (pending request) بالإعدادات المحددة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">github</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="testing">الاختبار<a class="anchor" href="#testing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>توفّر كثير من خدمات Laravel وظائف تساعدك على كتابة الاختبارات بسهولة ووضوح، وعميل HTTP في Laravel ليس استثناءً. يتيح لك التابع <code dir="ltr">fake</code> في الواجهة الساكنة <code dir="ltr">Http</code> توجيه عميل HTTP لإرجاع استجابات تجريبية (stubbed) / وهمية عند إرسال الطلبات.</p>
+
+<h3 id="faking-responses">البدائل الوهمية للاستجابات<a class="anchor" href="#faking-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>فعلى سبيل المثال، لتوجيه عميل HTTP لإرجاع استجابات فارغة برمز الحالة <code dir="ltr">200</code> لكل طلب، يمكنك استدعاء التابع <code dir="ltr">fake</code> دون أي وسائط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k5">/* ... */</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="faking-specific-urls">البدائل الوهمية لروابط URL محددة<a class="anchor" href="#faking-specific-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وبدلًا من ذلك، يمكنك تمرير مصفوفة إلى التابع <code dir="ltr">fake</code>. يجب أن تمثّل مفاتيح المصفوفة أنماط روابط URL التي تريد استخدام بديل وهمي (fake) لها، وقيمها الاستجابات المرتبطة بها. ويمكن استخدام المحرف <code dir="ltr">*</code> محرفًا بديلًا (wildcard). ويمكنك استخدام التابع <code dir="ltr">response</code> في الواجهة الساكنة <code dir="ltr">Http</code> لإنشاء استجابات تجريبية / وهمية لنقاط النهاية هذه (endpoints):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k5">    // Stub a JSON response for GitHub endpoints...</span></span>
+<span class="line"><span class="k4">    'github.com/*'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">([</span><span class="k4">'foo'</span><span class="k0"> =></span><span class="k4"> 'bar'</span><span class="k2">], </span><span class="k1">200</span><span class="k2">, $headers),</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Stub a string response for Google endpoints...</span></span>
+<span class="line"><span class="k4">    'google.com/*'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">, </span><span class="k1">200</span><span class="k2">, $headers),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>وأي طلبات تُرسَل إلى روابط URL ليس لها بديل وهمي ستُنفَّذ فعليًا. وإذا أردت تحديد نمط رابط URL احتياطي يكون بديلًا وهميًا لجميع روابط URL غير المطابقة، فيمكنك استخدام المحرف <code dir="ltr">*</code> وحده:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k5">    // Stub a JSON response for GitHub endpoints...</span></span>
+<span class="line"><span class="k4">    'github.com/*'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">([</span><span class="k4">'foo'</span><span class="k0"> =></span><span class="k4"> 'bar'</span><span class="k2">], </span><span class="k1">200</span><span class="k2">, [</span><span class="k4">'Headers'</span><span class="k2">]),</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Stub a string response for all other endpoints...</span></span>
+<span class="line"><span class="k4">    '*'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">, </span><span class="k1">200</span><span class="k2">, [</span><span class="k4">'Headers'</span><span class="k2">]),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>وللتسهيل، يمكن إنشاء استجابات بسيطة نصية أو JSON أو فارغة بتمرير سلسلة نصية أو مصفوفة أو عدد صحيح بوصفه الاستجابة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'google.com/*'</span><span class="k0"> =></span><span class="k4"> 'Hello World'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'github.com/*'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'foo'</span><span class="k0"> =></span><span class="k4"> 'bar'</span><span class="k2">],</span></span>
+<span class="line"><span class="k4">    'chatgpt.com/*'</span><span class="k0"> =></span><span class="k1"> 200</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>استدعاء <code dir="ltr">fake</code> مرة أخرى لا يستبدل الاستجابات التجريبية التي سجّلتها بالفعل. تُضاف الاستجابات الجديدة بعد الموجودة، وأول استجابة تجريبية تطابق رابط URL للطلب هي التي تقدّم استجابته. لذا إذا استخدم اختبار بديلًا وهميًا لرابط URL ثم استدعى <code dir="ltr">fake</code> لاحقًا بنمط الرابط نفسه، فستظل الاستجابة السابقة هي التي ترد. ومع ذلك، تُستدعى كل استجابة تجريبية مطابقة عند كل طلب، لذا فإن <a href="#faking-response-sequences">تسلسل الاستجابات</a> المسجَّل للرابط نفسه يُستهلَك حتى عندما تقدّم استجابة سابقة الرد.</p>
+
+<h4 id="faking-connection-exceptions">البدائل الوهمية للاستثناءات<a class="anchor" href="#faking-connection-exceptions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد تحتاج أحيانًا إلى اختبار سلوك تطبيقك إذا واجه عميل HTTP الاستثناء <code dir="ltr">Illuminate\Http\Client\ConnectionException</code> عند محاولة إرسال طلب. ويمكنك توجيه عميل HTTP لرمي استثناء اتصال باستخدام التابع <code dir="ltr">failedConnection</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'github.com/*'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">failedConnection</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>ولاختبار سلوك تطبيقك إذا رُمي الاستثناء <code dir="ltr">Illuminate\Http\Client\RequestException</code>، يمكنك استخدام التابع <code dir="ltr">failedRequest</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">mock</span><span class="k2">(</span><span class="k1">GithubService</span><span class="k0">::class</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">shouldReceive</span><span class="k2">(</span><span class="k4">'getUser'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">andThrow</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">        Http</span><span class="k0">::</span><span class="k3">failedRequest</span><span class="k2">([</span><span class="k4">'code'</span><span class="k0"> =></span><span class="k4"> 'not_found'</span><span class="k2">], </span><span class="k1">404</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    );</span></span></code></pre></div>
+
+<h4 id="faking-response-sequences">البدائل الوهمية لتسلسل الاستجابات<a class="anchor" href="#faking-response-sequences" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد تحتاج أحيانًا إلى تحديد أن رابط URL واحدًا ينبغي أن يُرجع سلسلة من الاستجابات الوهمية بترتيب معيّن. ويمكنك تحقيق ذلك باستخدام التابع <code dir="ltr">Http::sequence</code> لبناء الاستجابات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k5">    // Stub a series of responses for GitHub endpoints...</span></span>
+<span class="line"><span class="k4">    'github.com/*'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">sequence</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">push</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">, </span><span class="k1">200</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">push</span><span class="k2">([</span><span class="k4">'foo'</span><span class="k0"> =></span><span class="k4"> 'bar'</span><span class="k2">], </span><span class="k1">200</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">pushStatus</span><span class="k2">(</span><span class="k1">404</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>وعندما تُستهلك جميع الاستجابات في تسلسل الاستجابات، فإن أي طلبات أخرى ستجعل التسلسل يرمي استثناءً. وإذا أردت تحديد استجابة افتراضية تُرجَع عندما يفرغ التسلسل، فيمكنك استخدام التابع <code dir="ltr">whenEmpty</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k5">    // Stub a series of responses for GitHub endpoints...</span></span>
+<span class="line"><span class="k4">    'github.com/*'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">sequence</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">push</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">, </span><span class="k1">200</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">push</span><span class="k2">([</span><span class="k4">'foo'</span><span class="k0"> =></span><span class="k4"> 'bar'</span><span class="k2">], </span><span class="k1">200</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">        -></span><span class="k3">whenEmpty</span><span class="k2">(</span><span class="k1">Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">()),</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>وإذا أردت استخدام بديل وهمي لتسلسل من الاستجابات دون الحاجة إلى تحديد نمط رابط URL معيّن، فيمكنك استخدام التابع <code dir="ltr">Http::fakeSequence</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fakeSequence</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">push</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">, </span><span class="k1">200</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">whenEmpty</span><span class="k2">(</span><span class="k1">Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">());</span></span></code></pre></div>
+
+<h4 id="fake-callback">دالة رد نداء للبدائل الوهمية<a class="anchor" href="#fake-callback" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تحتاج إلى منطق أكثر تعقيدًا لتحديد الاستجابات التي ستُرجَع لنقاط نهاية معيّنة، فيمكنك تمرير دالة مغلقة إلى التابع <code dir="ltr">fake</code>. ستتلقى هذه الدالة نسخة من <code dir="ltr">Illuminate\Http\Client\Request</code> وينبغي أن تُرجع نسخة استجابة. وداخل الدالة المغلقة، يمكنك تنفيذ أي منطق لازم لتحديد نوع الاستجابة التي ستُرجَع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">, </span><span class="k1">200</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="inspecting-requests">فحص الطلبات<a class="anchor" href="#inspecting-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند استخدام بدائل وهمية للاستجابات، قد ترغب أحيانًا في فحص الطلبات التي يستلمها العميل للتأكد من أن تطبيقك يرسل البيانات أو الترويسات الصحيحة. ويمكنك تحقيق ذلك باستدعاء التابع <code dir="ltr">Http::assertSent</code> بعد استدعاء <code dir="ltr">Http::fake</code>.</p>
+<p>يقبل التابع <code dir="ltr">assertSent</code> دالة مغلقة تتلقى نسخة من <code dir="ltr">Illuminate\Http\Client\Request</code> وينبغي أن تُرجع قيمة منطقية تشير إلى ما إذا كان الطلب يطابق توقعاتك. ولكي ينجح الاختبار، يجب أن يكون قد أُرسل طلب واحد على الأقل يطابق التوقعات المحددة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">withHeaders</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'X-First'</span><span class="k0"> =></span><span class="k4"> 'foo'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Taylor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'role'</span><span class="k0"> =></span><span class="k4"> 'Developer'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">assertSent</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">hasHeader</span><span class="k2">(</span><span class="k4">'X-First'</span><span class="k2">, </span><span class="k4">'foo'</span><span class="k2">) </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $request</span><span class="k0">-></span><span class="k3">url</span><span class="k2">() </span><span class="k0">==</span><span class="k4"> 'http://example.com/users'</span><span class="k0"> &#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $request[</span><span class="k4">'name'</span><span class="k2">] </span><span class="k0">==</span><span class="k4"> 'Taylor'</span><span class="k0"> &#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $request[</span><span class="k4">'role'</span><span class="k2">] </span><span class="k0">==</span><span class="k4"> 'Developer'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وعند الحاجة، يمكنك التأكد من أن طلبًا معيّنًا لم يُرسَل باستخدام التابع <code dir="ltr">assertNotSent</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'http://example.com/users'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Taylor'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">    'role'</span><span class="k0"> =></span><span class="k4"> 'Developer'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">assertNotSent</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">url</span><span class="k2">() </span><span class="k0">===</span><span class="k4"> 'http://example.com/posts'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ويمكنك استخدام التابع <code dir="ltr">assertSentCount</code> للتأكد من عدد الطلبات التي «أُرسلت» أثناء الاختبار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">assertSentCount</span><span class="k2">(</span><span class="k1">5</span><span class="k2">);</span></span></code></pre></div>
+<p>أو يمكنك استخدام التابع <code dir="ltr">assertNothingSent</code> للتأكد من أنه لم يُرسَل أي طلب أثناء الاختبار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">assertNothingSent</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="recording-requests-and-responses">تسجيل الطلبات / الاستجابات<a class="anchor" href="#recording-requests-and-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك استخدام التابع <code dir="ltr">recorded</code> لجمع جميع الطلبات واستجاباتها المقابلة. يُرجع التابع <code dir="ltr">recorded</code> مجموعة (collection) من المصفوفات تحتوي على نسخ من <code dir="ltr">Illuminate\Http\Client\Request</code> و<code dir="ltr">Illuminate\Http\Client\Response</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'https://laravel.com'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">(</span><span class="k3">status</span><span class="k2">: </span><span class="k1">500</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'https://nova.laravel.com/'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'https://laravel.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'https://nova.laravel.com/'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$recorded </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">recorded</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">[$request, $response] </span><span class="k0">=</span><span class="k2"> $recorded[</span><span class="k1">0</span><span class="k2">];</span></span></code></pre></div>
+<p>بالإضافة إلى ذلك، يقبل التابع <code dir="ltr">recorded</code> دالة مغلقة تتلقى نسخة من <code dir="ltr">Illuminate\Http\Client\Request</code> ونسخة من <code dir="ltr">Illuminate\Http\Client\Response</code>، ويمكن استخدامها لتصفية أزواج الطلب / الاستجابة بحسب توقعاتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Response</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'https://laravel.com'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">(</span><span class="k3">status</span><span class="k2">: </span><span class="k1">500</span><span class="k2">),</span></span>
+<span class="line"><span class="k4">    'https://nova.laravel.com/'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'https://laravel.com'</span><span class="k2">);</span></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'https://nova.laravel.com/'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$recorded </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">recorded</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k1">Response</span><span class="k2"> $response) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">url</span><span class="k2">() </span><span class="k0">!==</span><span class="k4"> 'https://laravel.com'</span><span class="k0"> &#x26;&#x26;</span></span>
+<span class="line"><span class="k2">           $response</span><span class="k0">-></span><span class="k3">successful</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="preventing-stray-requests">منع الطلبات الشاردة<a class="anchor" href="#preventing-stray-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت التأكد من أن جميع الطلبات المرسلة عبر عميل HTTP قد استُخدمت لها بدائل وهمية في اختبارك الفردي أو في مجموعة اختباراتك كاملة، فيمكنك استدعاء التابع <code dir="ltr">preventStrayRequests</code>. وبعد استدعاء هذا التابع، أي طلب ليس له استجابة وهمية مقابلة سيرمي استثناءً بدلًا من إرسال طلب HTTP فعلي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">preventStrayRequests</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'github.com/*'</span><span class="k0"> =></span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">response</span><span class="k2">(</span><span class="k4">'ok'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// An "ok" response is returned...</span></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'https://github.com/laravel/framework'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// An exception is thrown...</span></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'https://laravel.com'</span><span class="k2">);</span></span></code></pre></div>
+<p>وقد ترغب أحيانًا في منع معظم الطلبات الشاردة مع السماح بتنفيذ طلبات محددة. ولتحقيق ذلك، يمكنك تمرير مصفوفة من أنماط روابط URL إلى التابع <code dir="ltr">allowStrayRequests</code>. وسيُسمح بأي طلب يطابق أحد الأنماط المعطاة، بينما تستمر بقية الطلبات في رمي استثناء:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">preventStrayRequests</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">allowStrayRequests</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'http://127.0.0.1:5000/*'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// This request is executed...</span></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'http://127.0.0.1:5000/generate'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// An exception is thrown...</span></span>
+<span class="line"><span class="k1">Http</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'https://laravel.com'</span><span class="k2">);</span></span></code></pre></div>
+
+<h2 id="events">الأحداث<a class="anchor" href="#events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يطلق Laravel ثلاثة أحداث أثناء عملية إرسال طلبات HTTP. يُطلَق الحدث <code dir="ltr">RequestSending</code> قبل إرسال الطلب، ويُطلَق الحدث <code dir="ltr">ResponseReceived</code> بعد استلام استجابة لطلب معيّن. أما الحدث <code dir="ltr">ConnectionFailed</code> فيُطلَق إذا لم تُستلم أي استجابة لطلب معيّن.</p>
+<p>يحتوي الحدثان <code dir="ltr">RequestSending</code> و<code dir="ltr">ConnectionFailed</code> على الخاصية العامة <code dir="ltr">$request</code> التي يمكنك استخدامها لفحص نسخة <code dir="ltr">Illuminate\Http\Client\Request</code>. وبالمثل، يحتوي الحدث <code dir="ltr">ResponseReceived</code> على الخاصية <code dir="ltr">$request</code> بالإضافة إلى الخاصية <code dir="ltr">$response</code> التي يمكن استخدامها لفحص نسخة <code dir="ltr">Illuminate\Http\Client\Response</code>. ويمكنك إنشاء <a href="/php-docs-ar/docs/events/">مستمعي أحداث</a> لهذه الأحداث داخل تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Client\Events\RequestSending</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> LogRequest</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">RequestSending</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // $event->request ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/helpers/"><small>السابق</small>الدوال المساعدة</a><a class="next" href="/php-docs-ar/docs/images/"><small>التالي</small>معالجة الصور</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#making-requests">إرسال الطلبات</a>
+<ul>
+<li><a href="#request-data">بيانات الطلب</a></li>
+<li><a href="#headers">الترويسات</a></li>
+<li><a href="#authentication">المصادقة</a></li>
+<li><a href="#timeout">المهلة</a></li>
+<li><a href="#retries">إعادة المحاولة</a></li>
+<li><a href="#error-handling">معالجة الأخطاء</a></li>
+<li><a href="#guzzle-middleware">البرمجيات الوسيطة في Guzzle</a></li>
+<li><a href="#guzzle-options">خيارات Guzzle</a></li>
+</ul>
+</li>
+<li><a href="#concurrent-requests">إرسال الطلبات بالتزامن</a>
+<ul>
+<li><a href="#request-pooling">تجميع الطلبات</a></li>
+<li><a href="#request-batching">تنفيذ الطلبات على دفعات</a></li>
+</ul>
+</li>
+<li><a href="#macros">الماكرو</a></li>
+<li><a href="#testing">الاختبار</a>
+<ul>
+<li><a href="#faking-responses">البدائل الوهمية للاستجابات</a></li>
+<li><a href="#inspecting-requests">فحص الطلبات</a></li>
+<li><a href="#preventing-stray-requests">منع الطلبات الشاردة</a></li>
+</ul>
+</li>
+<li><a href="#events">الأحداث</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

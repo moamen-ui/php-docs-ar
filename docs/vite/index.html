@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحزيم الأصول (Vite) | توثيق Laravel بالعربية</title>
+<meta name="description" content="Vite أداة بناء حديثة للواجهة الأمامية، توفّر بيئة تطوير سريعة جدًا وتحزّم شيفرتك للإنتاج. عند بناء التطبيقات باستخدام Laravel، ستستخدم Vite عادةً لتحزيم ملفات CSS…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/vite/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/vite/">
+<meta property="og:title" content="تحزيم الأصول (Vite) | توثيق Laravel بالعربية">
+<meta property="og:description" content="Vite أداة بناء حديثة للواجهة الأمامية، توفّر بيئة تطوير سريعة جدًا وتحزّم شيفرتك للإنتاج. عند بناء التطبيقات باستخدام Laravel، ستستخدم Vite عادةً لتحزيم ملفات CSS…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/vite" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details open><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/" aria-current="page">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الأساسيات</p>
+<article data-pagefind-body data-pagefind-meta="section:الأساسيات">
+<h1>تحزيم الأصول (Vite)</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت والإعداد</a>
+<ul>
+<li><a href="#installing-node">تثبيت Node</a></li>
+<li><a href="#installing-vite-and-laravel-plugin">تثبيت Vite وإضافة Laravel</a></li>
+<li><a href="#configuring-vite">إعداد Vite</a></li>
+<li><a href="#loading-your-scripts-and-styles">تحميل السكربتات وأوراق الأنماط</a></li>
+</ul>
+</li>
+<li><a href="#running-vite">تشغيل Vite</a></li>
+<li><a href="#working-with-scripts">العمل مع JavaScript</a>
+<ul>
+<li><a href="#aliases">الأسماء المستعارة</a></li>
+<li><bdi dir="ltr"><a href="#vue" dir="ltr">Vue</a></bdi></li>
+<li><bdi dir="ltr"><a href="#react" dir="ltr">React</a></bdi></li>
+<li><bdi dir="ltr"><a href="#svelte" dir="ltr">Svelte</a></bdi></li>
+<li><bdi dir="ltr"><a href="#inertia" dir="ltr">Inertia</a></bdi></li>
+<li><a href="#url-processing">معالجة روابط URL</a></li>
+</ul>
+</li>
+<li><a href="#working-with-stylesheets">العمل مع أوراق الأنماط</a></li>
+<li><a href="#working-with-fonts">العمل مع الخطوط</a>
+<ul>
+<li><a href="#font-providers">مزوّدو الخطوط</a></li>
+<li><a href="#local-fonts">الخطوط المحلية</a></li>
+<li><a href="#font-options">خيارات الخطوط</a></li>
+</ul>
+</li>
+<li><a href="#working-with-blade-and-routes">العمل مع Blade والمسارات</a>
+<ul>
+<li><a href="#blade-processing-static-assets">معالجة الأصول الثابتة باستخدام Vite</a></li>
+<li><a href="#blade-refreshing-on-save">التحديث عند الحفظ</a></li>
+<li><a href="#blade-aliases">الأسماء المستعارة</a></li>
+</ul>
+</li>
+<li><a href="#asset-prefetching">الجلب المسبق للأصول</a></li>
+<li><a href="#custom-base-urls">روابط URL الأساسية المخصصة</a></li>
+<li><a href="#environment-variables">متغيرات البيئة</a></li>
+<li><a href="#disabling-vite-in-tests">تعطيل Vite في الاختبارات</a></li>
+<li><a href="#ssr">التصيير من جهة الخادم (SSR)</a></li>
+<li><a href="#script-and-style-attributes">سمات وسوم السكربتات وأوراق الأنماط</a>
+<ul>
+<li><a href="#content-security-policy-csp-nonce">قيمة nonce لسياسة أمان المحتوى (CSP)</a></li>
+<li><a href="#subresource-integrity-sri">سلامة الموارد الفرعية (SRI)</a></li>
+<li><a href="#arbitrary-attributes">سمات إضافية</a></li>
+</ul>
+</li>
+<li><a href="#advanced-customization">التخصيص المتقدم</a>
+<ul>
+<li><a href="#cors">مشاركة الموارد عبر الأصول المختلفة (CORS) لخادم التطوير</a></li>
+<li><a href="#correcting-dev-server-urls">تصحيح روابط URL لخادم التطوير</a></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p><a href="https://vitejs.dev" dir="ltr">Vite</a> أداة بناء حديثة للواجهة الأمامية، توفّر بيئة تطوير سريعة جدًا وتحزّم شيفرتك للإنتاج. عند بناء التطبيقات باستخدام Laravel، ستستخدم Vite عادةً لتحزيم ملفات CSS وJavaScript الخاصة بتطبيقك في أصول جاهزة للإنتاج.</p>
+<p>يتكامل Laravel مع Vite بسلاسة، إذ يوفّر إضافة رسمية (plugin) وتوجيه Blade (directive) لتحميل أصولك في بيئتي التطوير والإنتاج.</p>
+
+<h2 id="installation">التثبيت والإعداد<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يشرح التوثيق التالي كيفية تثبيت إضافة Laravel Vite وإعدادها يدويًا. لكن <a href="/php-docs-ar/docs/starter-kits/">حزم البداية (starter kits)</a> في Laravel تتضمن كل هذه التهيئة مسبقًا، وهي أسرع طريقة للبدء مع Laravel وVite.</p>
+</div>
+
+<h3 id="installing-node">تثبيت Node<a class="anchor" href="#installing-node" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يجب أن تتأكد من تثبيت Node.js (الإصدار 16 فأحدث) وNPM قبل تشغيل Vite وإضافة Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">node</span><span class="k1"> -v</span></span>
+<span class="line"><span class="k3">npm</span><span class="k1"> -v</span></span></code></pre></div>
+<p>يمكنك بسهولة تثبيت أحدث إصدار من Node وNPM باستخدام برامج التثبيت الرسومية البسيطة من <a href="https://nodejs.org/en/download/">موقع Node الرسمي</a>. أو، إذا كنت تستخدم <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a>، فيمكنك استدعاء Node وNPM عبر Sail:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">./vendor/bin/sail</span><span class="k4"> node</span><span class="k1"> -v</span></span>
+<span class="line"><span class="k3">./vendor/bin/sail</span><span class="k4"> npm</span><span class="k1"> -v</span></span></code></pre></div>
+
+<h3 id="installing-vite-and-laravel-plugin">تثبيت Vite وإضافة Laravel<a class="anchor" href="#installing-vite-and-laravel-plugin" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>ستجد في تثبيت Laravel جديد ملف <code dir="ltr">package.json</code> في جذر بنية مجلدات تطبيقك. يتضمن ملف <code dir="ltr">package.json</code> الافتراضي كل ما تحتاجه للبدء باستخدام Vite وإضافة Laravel. يمكنك تثبيت تبعيات الواجهة الأمامية لتطبيقك عبر NPM:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span></span></code></pre></div>
+
+<h3 id="configuring-vite">إعداد Vite<a class="anchor" href="#configuring-vite" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تُضبط إعدادات Vite عبر ملف <code dir="ltr">vite.config.js</code> في جذر مشروعك. يمكنك تخصيص هذا الملف بحسب احتياجاتك، كما يمكنك تثبيت أي إضافات أخرى يتطلبها تطبيقك، مثل <code dir="ltr">@vitejs/plugin-react</code> أو <code dir="ltr">@sveltejs/vite-plugin-svelte</code> أو <code dir="ltr">@vitejs/plugin-vue</code>.</p>
+<p>تتطلب إضافة Laravel Vite أن تحدّد نقاط الدخول (entry points) لتطبيقك. ويمكن أن تكون ملفات JavaScript أو CSS، وتشمل اللغات المعالَجة مسبقًا مثل TypeScript وJSX وTSX وSass.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">            'resources/css/app.css'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">            'resources/js/app.js'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ]),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>إذا كنت تبني تطبيق صفحة واحدة (SPA)، بما في ذلك التطبيقات المبنية باستخدام Inertia، فإن Vite يعمل بأفضل شكل دون نقاط دخول CSS:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">([</span></span>
+<span class="line remove"><span class="k4">            'resources/css/app.css'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">            'resources/js/app.js'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ]),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>بدلًا من ذلك، يجب أن تستورد ملفات CSS عبر JavaScript. وعادةً يتم ذلك في ملف <code dir="ltr">resources/js/app.js</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k0">import</span><span class="k4"> './bootstrap'</span><span class="k2">;</span></span>
+<span class="line add"><span class="k0">import</span><span class="k4"> '../css/app.css'</span><span class="k2">;</span></span></code></pre></div>
+<p>تدعم إضافة Laravel أيضًا نقاط دخول متعددة وخيارات إعداد متقدمة مثل <a href="#ssr">نقاط دخول SSR</a>.</p>
+
+<h4 id="working-with-a-secure-development-server">العمل مع خادم تطوير آمن<a class="anchor" href="#working-with-a-secure-development-server" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان خادم الويب المحلي الخاص بالتطوير يخدم تطبيقك عبر HTTPS، فقد تواجه مشكلات في الاتصال بخادم تطوير Vite.</p>
+<p>إذا كنت تستخدم <a href="https://herd.laravel.com" dir="ltr">Laravel Herd</a> وقد أمّنت الموقع، أو تستخدم <a href="/php-docs-ar/docs/valet/" dir="ltr">Laravel Valet</a> وقد نفّذت <a href="/php-docs-ar/docs/valet/#securing-sites">أمر secure</a> على تطبيقك، فإن إضافة Laravel Vite ستكتشف شهادة TLS المولّدة وتستخدمها تلقائيًا نيابةً عنك.</p>
+<p>وإذا أمّنت الموقع باستخدام مضيف لا يطابق اسم مجلد التطبيق، فيمكنك تحديد المضيف يدويًا في ملف <code dir="ltr">vite.config.js</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line add"><span class="k2">            detectTls: </span><span class="k4">'my-app.test'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>عند استخدام خادم ويب آخر، يجب أن تولّد شهادة موثوقة وتضبط إعدادات Vite يدويًا ليستخدم الشهادات المولّدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k5">// ...</span></span>
+<span class="line add"><span class="k0">import</span><span class="k2"> fs </span><span class="k0">from</span><span class="k4"> 'fs'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line add"><span class="k0">const</span><span class="k1"> host</span><span class="k0"> =</span><span class="k4"> 'my-app.test'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line add"><span class="k2">    server: {</span></span>
+<span class="line add"><span class="k2">        host,</span></span>
+<span class="line add"><span class="k2">        hmr: { host },</span></span>
+<span class="line add"><span class="k2">        https: {</span></span>
+<span class="line add"><span class="k2">            key: fs.</span><span class="k3">readFileSync</span><span class="k2">(</span><span class="k4">`/path/to/${</span><span class="k2">host</span><span class="k4">}.key`</span><span class="k2">),</span></span>
+<span class="line add"><span class="k2">            cert: fs.</span><span class="k3">readFileSync</span><span class="k2">(</span><span class="k4">`/path/to/${</span><span class="k2">host</span><span class="k4">}.crt`</span><span class="k2">),</span></span>
+<span class="line add"><span class="k2">        },</span></span>
+<span class="line add"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>إذا تعذّر عليك توليد شهادة موثوقة لنظامك، فيمكنك تثبيت وإعداد <a href="https://github.com/vitejs/vite-plugin-basic-ssl">إضافة @vitejs/plugin-basic-ssl</a>. وعند استخدام شهادات غير موثوقة، ستحتاج إلى قبول تحذير الشهادة لخادم تطوير Vite في متصفحك، باتباع رابط «Local» في سطر الأوامر عند تشغيل الأمر <code dir="ltr">npm run dev</code>.</p>
+
+<h4 id="configuring-hmr-in-sail-on-wsl2">تشغيل خادم التطوير في Sail على WSL2<a class="anchor" href="#configuring-hmr-in-sail-on-wsl2" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند تشغيل خادم تطوير Vite داخل <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a> على نظام Windows Subsystem for Linux 2 (WSL2)، يجب أن تضيف الإعداد التالي إلى ملف <code dir="ltr">vite.config.js</code> لضمان قدرة المتصفح على التواصل مع خادم التطوير:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k5">// ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line add"><span class="k2">    server: {</span></span>
+<span class="line add"><span class="k2">        hmr: {</span></span>
+<span class="line add"><span class="k2">            host: </span><span class="k4">'localhost'</span><span class="k2">,</span></span>
+<span class="line add"><span class="k2">        },</span></span>
+<span class="line add"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وإذا لم تنعكس تغييرات ملفاتك في المتصفح أثناء تشغيل خادم التطوير، فقد تحتاج أيضًا إلى إعداد <a href="https://vitejs.dev/config/server-options.html#server-watch">الخيار server.watch.usePolling</a> في Vite.</p>
+
+<h3 id="loading-your-scripts-and-styles">تحميل السكربتات وأوراق الأنماط<a class="anchor" href="#loading-your-scripts-and-styles" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد إعداد نقاط دخول Vite، يمكنك الآن الإشارة إليها في توجيه Blade المسمى <code dir="ltr">@vite()</code> الذي تضيفه إلى وسم <code dir="ltr">&lt;head></code> في القالب الجذري لتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;!</span><span class="k6">DOCTYPE</span><span class="k3"> html</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">head</span><span class="k2">></span></span>
+<span class="line"><span class="k5">    {{-- ... --}}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    @vite</span><span class="k2">([</span><span class="k4">'resources/css/app.css'</span><span class="k2">, </span><span class="k4">'resources/js/app.js'</span><span class="k2">])</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">head</span><span class="k2">></span></span></code></pre></div>
+<p>وإذا كنت تستورد ملفات CSS عبر JavaScript، فيكفي أن تضمّن نقطة دخول JavaScript فقط:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;!</span><span class="k6">DOCTYPE</span><span class="k3"> html</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">head</span><span class="k2">></span></span>
+<span class="line"><span class="k5">    {{-- ... --}}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    @vite</span><span class="k2">(</span><span class="k4">'resources/js/app.js'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">head</span><span class="k2">></span></span></code></pre></div>
+<p>يكتشف التوجيه <code dir="ltr">@vite</code> خادم تطوير Vite تلقائيًا ويحقن عميل Vite لتفعيل استبدال الوحدات الفوري (Hot Module Replacement). وفي وضع البناء، يحمّل التوجيه أصولك المصرّفة ذات الإصدارات (versioned)، بما فيها أي ملفات CSS مستوردة.</p>
+<p>وإذا لزم الأمر، يمكنك أيضًا تحديد مسار البناء لأصولك المصرّفة عند استدعاء التوجيه <code dir="ltr">@vite</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;!</span><span class="k6">doctype</span><span class="k3"> html</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">head</span><span class="k2">></span></span>
+<span class="line"><span class="k5">    {{-- Given build path is relative to public path. --}}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    @vite</span><span class="k2">(</span><span class="k4">'resources/js/app.js'</span><span class="k2">, </span><span class="k4">'vendor/courier/build'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">head</span><span class="k2">></span></span></code></pre></div>
+
+<h4 id="inline-assets">الأصول المضمّنة<a class="anchor" href="#inline-assets" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد يلزم أحيانًا تضمين المحتوى الخام للأصول بدلًا من الربط برابط URL للأصل الذي يحمل رقم الإصدار. فعلى سبيل المثال، قد تحتاج إلى تضمين محتوى الأصل مباشرةً في صفحتك عند تمرير محتوى HTML إلى مولّد PDF. يمكنك إخراج محتوى أصول Vite باستخدام التابع <code dir="ltr">content</code> الذي توفّره الواجهة الساكنة (facade) المسماة <code dir="ltr">Vite</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@use</span><span class="k2">(</span><span class="k4">'Illuminate\Support\Facades\Vite'</span><span class="k2">)</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;!</span><span class="k6">doctype</span><span class="k3"> html</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">head</span><span class="k2">></span></span>
+<span class="line"><span class="k5">    {{-- ... --}}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">style</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        {!! </span><span class="k1">Vite</span><span class="k2">::</span><span class="k1">content</span><span class="k2">(</span><span class="k4">'resources/css/app.css'</span><span class="k2">) !!}</span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">style</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        {</span><span class="k0">!!</span><span class="k3"> Vite</span><span class="k2">::</span><span class="k3">content</span><span class="k2">(</span><span class="k4">'resources/js/app.js'</span><span class="k2">) </span><span class="k0">!!</span><span class="k2">}</span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">head</span><span class="k2">></span></span></code></pre></div>
+
+<h2 id="running-vite">تشغيل Vite<a class="anchor" href="#running-vite" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>توجد طريقتان لتشغيل Vite. يمكنك تشغيل خادم التطوير عبر الأمر <code dir="ltr">dev</code>، وهو مفيد أثناء التطوير المحلي. سيكتشف خادم التطوير التغييرات في ملفاتك تلقائيًا ويعكسها فورًا في أي نوافذ متصفح مفتوحة.</p>
+<p>أو يمكنك تنفيذ الأمر <code dir="ltr">build</code>، الذي يضيف أرقام الإصدارات إلى أصول تطبيقك ويحزّمها ويجهّزها للنشر في بيئة الإنتاج:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5"># Run the Vite development server...</span></span>
+<span class="line"><span class="k3">npm</span><span class="k4"> run</span><span class="k4"> dev</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># Build and version the assets for production...</span></span>
+<span class="line"><span class="k3">npm</span><span class="k4"> run</span><span class="k4"> build</span></span></code></pre></div>
+<p>وإذا كنت تشغّل خادم التطوير في <a href="/php-docs-ar/docs/sail/" dir="ltr">Sail</a> على WSL2، فقد تحتاج إلى بعض <a href="#configuring-hmr-in-sail-on-wsl2">خيارات الإعداد الإضافية</a>.</p>
+
+<h2 id="working-with-scripts">العمل مع JavaScript<a class="anchor" href="#working-with-scripts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="aliases">الأسماء المستعارة<a class="anchor" href="#aliases" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، توفّر إضافة Laravel اسمًا مستعارًا (alias) شائعًا يساعدك على الانطلاق بسرعة واستيراد أصول تطبيقك بسهولة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k4">    '@'</span><span class="k0"> =></span><span class="k4"> '/resources/js'</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>يمكنك استبدال الاسم المستعار <code dir="ltr">'@'</code> بإضافة اسم مستعار خاص بك في ملف الإعدادات <code dir="ltr">vite.config.js</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">([</span><span class="k4">'resources/ts/app.tsx'</span><span class="k2">]),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">    resolve: {</span></span>
+<span class="line"><span class="k2">        alias: {</span></span>
+<span class="line"><span class="k4">            '@'</span><span class="k2">: </span><span class="k4">'/resources/ts'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        },</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="vue"><bdi dir="ltr">Vue</bdi><a class="anchor" href="#vue" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت بناء واجهتك الأمامية باستخدام إطار العمل <a href="https://vuejs.org/" dir="ltr">Vue</a>، فستحتاج أيضًا إلى تثبيت الإضافة <code dir="ltr">@vitejs/plugin-vue</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k1"> --save-dev</span><span class="k4"> @vitejs/plugin-vue</span></span></code></pre></div>
+<p>يمكنك بعد ذلك تضمين الإضافة في ملف الإعدادات <code dir="ltr">vite.config.js</code>. وتوجد بعض الخيارات الإضافية التي ستحتاج إليها عند استخدام إضافة Vue مع Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> vue </span><span class="k0">from</span><span class="k4"> '@vitejs/plugin-vue'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">([</span><span class="k4">'resources/js/app.js'</span><span class="k2">]),</span></span>
+<span class="line"><span class="k3">        vue</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">            template: {</span></span>
+<span class="line"><span class="k2">                transformAssetUrls: {</span></span>
+<span class="line"><span class="k5">                    // The Vue plugin will re-write asset URLs, when referenced</span></span>
+<span class="line"><span class="k5">                    // in Single File Components, to point to the Laravel web</span></span>
+<span class="line"><span class="k5">                    // server. Setting this to `null` allows the Laravel plugin</span></span>
+<span class="line"><span class="k5">                    // to instead re-write asset URLs to point to the Vite</span></span>
+<span class="line"><span class="k5">                    // server instead.</span></span>
+<span class="line"><span class="k2">                    base: </span><span class="k1">null</span><span class="k2">,</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">                    // The Vue plugin will parse absolute URLs and treat them</span></span>
+<span class="line"><span class="k5">                    // as absolute paths to files on disk. Setting this to</span></span>
+<span class="line"><span class="k5">                    // `false` will leave absolute URLs un-touched so they can</span></span>
+<span class="line"><span class="k5">                    // reference assets in the public directory as expected.</span></span>
+<span class="line"><span class="k2">                    includeAbsolute: </span><span class="k1">false</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">                },</span></span>
+<span class="line"><span class="k2">            },</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>تتضمن <a href="/php-docs-ar/docs/starter-kits/">حزم البداية (starter kits)</a> في Laravel مسبقًا الإعدادات الصحيحة لـLaravel وVue وVite. وتوفّر حزم البداية هذه أسرع طريقة للبدء مع Laravel وVue وVite.</p>
+</div>
+
+<h3 id="react"><bdi dir="ltr">React</bdi><a class="anchor" href="#react" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت بناء واجهتك الأمامية باستخدام إطار العمل <a href="https://reactjs.org/" dir="ltr">React</a>، فستحتاج أيضًا إلى تثبيت الإضافة <code dir="ltr">@vitejs/plugin-react</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k1"> --save-dev</span><span class="k4"> @vitejs/plugin-react</span></span></code></pre></div>
+<p>يمكنك بعد ذلك تضمين الإضافة في ملف الإعدادات <code dir="ltr">vite.config.js</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> react </span><span class="k0">from</span><span class="k4"> '@vitejs/plugin-react'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">([</span><span class="k4">'resources/js/app.jsx'</span><span class="k2">]),</span></span>
+<span class="line"><span class="k3">        react</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يجب أن تتأكد من أن أي ملفات تحتوي على JSX لها الامتداد <code dir="ltr">.jsx</code> أو <code dir="ltr">.tsx</code>، مع تذكّر تحديث نقطة الدخول، عند الحاجة، كما <a href="#configuring-vite">هو موضح أعلاه</a>.</p>
+<p>ستحتاج أيضًا إلى تضمين توجيه Blade الإضافي <code dir="ltr">@viteReactRefresh</code> إلى جانب التوجيه <code dir="ltr">@vite</code> الموجود لديك.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">@viteReactRefresh</span></span>
+<span class="line"><span class="k0">@vite</span><span class="k2">(</span><span class="k4">'resources/js/app.jsx'</span><span class="k2">)</span></span></code></pre></div>
+<p>يجب استدعاء التوجيه <code dir="ltr">@viteReactRefresh</code> قبل التوجيه <code dir="ltr">@vite</code>.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>تتضمن <a href="/php-docs-ar/docs/starter-kits/">حزم البداية (starter kits)</a> في Laravel مسبقًا الإعدادات الصحيحة لـLaravel وReact وVite. وتوفّر حزم البداية هذه أسرع طريقة للبدء مع Laravel وReact وVite.</p>
+</div>
+
+<h3 id="svelte"><bdi dir="ltr">Svelte</bdi><a class="anchor" href="#svelte" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت بناء واجهتك الأمامية باستخدام إطار العمل <a href="https://svelte.dev/" dir="ltr">Svelte</a>، فستحتاج أيضًا إلى تثبيت الإضافة <code dir="ltr">@sveltejs/vite-plugin-svelte</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k1"> --save-dev</span><span class="k4"> @sveltejs/vite-plugin-svelte</span></span></code></pre></div>
+<p>يمكنك بعد ذلك تضمين الإضافة في ملف الإعدادات <code dir="ltr">vite.config.js</code>.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { svelte } </span><span class="k0">from</span><span class="k4"> '@sveltejs/vite-plugin-svelte'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">  plugins: [</span></span>
+<span class="line"><span class="k3">    laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">      input: [</span><span class="k4">'resources/js/app.ts'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">      ssr: </span><span class="k4">'resources/js/ssr.ts'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">      refresh: </span><span class="k1">true</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    }),</span></span>
+<span class="line"><span class="k3">    svelte</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">  ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>تتضمن <a href="/php-docs-ar/docs/starter-kits/">حزم البداية (starter kits)</a> في Laravel مسبقًا الإعدادات الصحيحة لـLaravel وSvelte وVite. وتوفّر حزم البداية هذه أسرع طريقة للبدء مع Laravel وSvelte وVite.</p>
+</div>
+
+<h3 id="inertia"><bdi dir="ltr">Inertia</bdi><a class="anchor" href="#inertia" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>توفّر إضافة Laravel Vite دالة مريحة باسم <code dir="ltr">resolvePageComponent</code> تساعدك على استخراج مكوّنات صفحات Inertia. وفيما يلي مثال على استخدام هذه الدالة المساعدة مع Vue 3؛ لكن يمكنك أيضًا استخدام الدالة في أطر عمل أخرى مثل React أو Svelte:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { createApp, h } </span><span class="k0">from</span><span class="k4"> 'vue'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { createInertiaApp } </span><span class="k0">from</span><span class="k4"> '@inertiajs/vue3'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { resolvePageComponent } </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin/inertia-helpers'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">createInertiaApp</span><span class="k2">({</span></span>
+<span class="line"><span class="k3">  resolve</span><span class="k2">: (</span><span class="k7">name</span><span class="k2">) </span><span class="k0">=></span><span class="k3"> resolvePageComponent</span><span class="k2">(</span><span class="k4">`./Pages/${</span><span class="k2">name</span><span class="k4">}.vue`</span><span class="k2">, </span><span class="k0">import</span><span class="k2">.</span><span class="k1">meta</span><span class="k2">.</span><span class="k3">glob</span><span class="k2">(</span><span class="k4">'./Pages/**/*.vue'</span><span class="k2">)),</span></span>
+<span class="line"><span class="k3">  setup</span><span class="k2">({ </span><span class="k7">el</span><span class="k2">, </span><span class="k7">App</span><span class="k2">, </span><span class="k7">props</span><span class="k2">, </span><span class="k7">plugin</span><span class="k2"> }) {</span></span>
+<span class="line"><span class="k3">    createApp</span><span class="k2">({ </span><span class="k3">render</span><span class="k2">: () </span><span class="k0">=></span><span class="k3"> h</span><span class="k2">(App, props) })</span></span>
+<span class="line"><span class="k2">      .</span><span class="k3">use</span><span class="k2">(plugin)</span></span>
+<span class="line"><span class="k2">      .</span><span class="k3">mount</span><span class="k2">(el)</span></span>
+<span class="line"><span class="k2">  },</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وإذا كنت تستخدم ميزة تقسيم الشيفرة (code splitting) في Vite مع Inertia، فنوصي بإعداد <a href="#asset-prefetching">الجلب المسبق للأصول</a>.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>تتضمن <a href="/php-docs-ar/docs/starter-kits/">حزم البداية (starter kits)</a> في Laravel مسبقًا الإعدادات الصحيحة لـLaravel وInertia وVite. وتوفّر حزم البداية هذه أسرع طريقة للبدء مع Laravel وInertia وVite.</p>
+</div>
+
+<h3 id="url-processing">معالجة روابط URL<a class="anchor" href="#url-processing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند استخدام Vite والإشارة إلى الأصول في HTML أو CSS أو JS الخاصة بتطبيقك، توجد بعض المحاذير التي ينبغي مراعاتها. أولًا، إذا أشرت إلى الأصول بمسار مطلق، فلن يضمّن Vite الأصل في البناء؛ لذلك يجب أن تتأكد من أن الأصل متاح في المجلد العام (public) لديك. ويجب تجنب المسارات المطلقة عند استخدام <a href="#configuring-vite">نقطة دخول CSS مخصصة</a>، لأن المتصفحات ستحاول أثناء التطوير تحميل هذه المسارات من خادم تطوير Vite الذي تُستضاف عليه ملفات CSS، لا من المجلد العام.</p>
+<p>وعند الإشارة إلى مسارات الأصول النسبية، يجب أن تتذكر أن هذه المسارات نسبية إلى الملف الذي يشير إليها. وأي أصول يُشار إليها بمسار نسبي سيعيد Vite كتابتها وإضافة أرقام الإصدارات إليها وتحزيمها.</p>
+<p>تأمّل بنية المشروع التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>public/</span></span>
+<span class="line"><span>  taylor.png</span></span>
+<span class="line"><span>resources/</span></span>
+<span class="line"><span>  js/</span></span>
+<span class="line"><span>    Pages/</span></span>
+<span class="line"><span>      Welcome.vue</span></span>
+<span class="line"><span>  images/</span></span>
+<span class="line"><span>    abigail.png</span></span></code></pre></div>
+<p>يوضح المثال التالي كيف يتعامل Vite مع روابط URL النسبية والمطلقة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">&#x3C;!-- This asset is not handled by Vite and will not be included in the build --></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">img</span><span class="k3"> src</span><span class="k2">=</span><span class="k4">"/taylor.png"</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">&#x3C;!-- This asset will be re-written, versioned, and bundled by Vite --></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">img</span><span class="k3"> src</span><span class="k2">=</span><span class="k4">"../../images/abigail.png"</span><span class="k2">></span></span></code></pre></div>
+
+<h2 id="working-with-stylesheets">العمل مع أوراق الأنماط<a class="anchor" href="#working-with-stylesheets" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>تتضمن <a href="/php-docs-ar/docs/starter-kits/">حزم البداية (starter kits)</a> في Laravel مسبقًا الإعدادات الصحيحة لـTailwind وVite. أو، إذا أردت استخدام Tailwind مع Laravel دون استخدام إحدى حزم البداية، فاطّلع على <a href="https://tailwindcss.com/docs/guides/laravel">دليل تثبيت Tailwind لـLaravel</a>.</p>
+</div>
+<p>تتضمن جميع تطبيقات Laravel مسبقًا Tailwind وملف <code dir="ltr">vite.config.js</code> مُعدًّا إعدادًا صحيحًا. لذلك ما عليك سوى تشغيل خادم تطوير Vite، أو تنفيذ الأمر <code dir="ltr">dev</code> في Composer، الذي يشغّل خادمي تطوير Laravel وVite معًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> run</span><span class="k4"> dev</span></span></code></pre></div>
+<p>يمكنك وضع شيفرة CSS الخاصة بتطبيقك في الملف <code dir="ltr">resources/css/app.css</code>.</p>
+
+<h2 id="working-with-fonts">العمل مع الخطوط<a class="anchor" href="#working-with-fonts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكن لإضافة Laravel Vite خدمة خطوط محسّنة مستضافة ذاتيًا لتطبيقك. عند إعداد الخطوط، تجلب الإضافة ملفات الخطوط المطلوبة، وتصدرها بوصفها أصول Vite، وتولّد CSS الخاص بالخطوط، وتكتب بيان خطوط (font manifest) يمكن أن يستخدمه <a href="/php-docs-ar/docs/blade/#fonts">التوجيه <code dir="ltr">@fonts</code></a> في Blade.</p>
+<p>لإعداد الخطوط، استورد دالة مساعدة واحدة أو أكثر من دوال مزوّدي الخطوط من <code dir="ltr">laravel-vite-plugin/fonts</code> وأضفها إلى الخيار <code dir="ltr">fonts</code> في إضافة Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { google } </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin/fonts'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">            input: </span><span class="k4">'resources/js/app.js'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">            fonts: [</span></span>
+<span class="line"><span class="k3">                google</span><span class="k2">(</span><span class="k4">'Inter'</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">                    alias: </span><span class="k4">'sans'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">                    weights: [</span><span class="k1">400</span><span class="k2">, </span><span class="k1">500</span><span class="k2">, </span><span class="k1">600</span><span class="k2">, </span><span class="k1">700</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">                    styles: [</span><span class="k4">'normal'</span><span class="k2">, </span><span class="k4">'italic'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">                    subsets: [</span><span class="k4">'latin'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">                    display: </span><span class="k4">'swap'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">                    preload: [</span></span>
+<span class="line"><span class="k2">                        { weight: </span><span class="k1">400</span><span class="k2"> },</span></span>
+<span class="line"><span class="k2">                        { weight: </span><span class="k1">700</span><span class="k2"> },</span></span>
+<span class="line"><span class="k2">                    ],</span></span>
+<span class="line"><span class="k2">                    fallbacks: [</span><span class="k4">'system-ui'</span><span class="k2">, </span><span class="k4">'sans-serif'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">                }),</span></span>
+<span class="line"><span class="k2">            ],</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>في هذا المثال، سيكون الخط <code dir="ltr">Inter</code> متاحًا عبر الاسم المستعار <code dir="ltr">sans</code>. وستولّد الإضافة متغير CSS باسم <code dir="ltr">--font-sans</code> وصنفًا مساعدًا (utility class) باسم <code dir="ltr">.font-sans</code> يطبّق مكدّس الخطوط المولّد.</p>
+
+<h3 id="font-providers">مزوّدو الخطوط<a class="anchor" href="#font-providers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تتضمن إضافة Laravel Vite دوال مساعدة لمزوّدي Google Fonts وBunny Fonts وFontsource والخطوط المحلية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { bunny, fontsource, google, local } </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin/fonts'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">            input: </span><span class="k4">'resources/js/app.js'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">            fonts: [</span></span>
+<span class="line"><span class="k3">                google</span><span class="k2">(</span><span class="k4">'Inter'</span><span class="k2">, { alias: </span><span class="k4">'sans'</span><span class="k2"> }),</span></span>
+<span class="line"><span class="k3">                bunny</span><span class="k2">(</span><span class="k4">'Figtree'</span><span class="k2">, { alias: </span><span class="k4">'body'</span><span class="k2"> }),</span></span>
+<span class="line"><span class="k3">                fontsource</span><span class="k2">(</span><span class="k4">'JetBrains Mono'</span><span class="k2">, { alias: </span><span class="k4">'mono'</span><span class="k2"> }),</span></span>
+<span class="line"><span class="k3">                local</span><span class="k2">(</span><span class="k4">'Brand Sans'</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">                    alias: </span><span class="k4">'brand'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">                    src: </span><span class="k4">'resources/fonts/brand-sans'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">                }),</span></span>
+<span class="line"><span class="k2">            ],</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يقرأ المزوّد <code dir="ltr">fontsource</code> الخطوط من حزمة Fontsource مثبّتة. وافتراضيًا يُشتق اسم الحزمة من عائلة الخط، مثل <code dir="ltr">@fontsource/jetbrains-mono</code>. وإذا كان تطبيقك يستخدم اسم حزمة مختلفًا، فيمكنك تحديده باستخدام الخيار <code dir="ltr">package</code>.</p>
+
+<h3 id="local-fonts">الخطوط المحلية<a class="anchor" href="#local-fonts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند استخدام الخطوط المحلية، يمكن أن يشير الخيار <code dir="ltr">src</code> إلى ملف خط واحد أو مجلد أو نمط glob. ستكتشف الإضافة ملفات الخطوط المدعومة وتستنتج وزنها ونمطها من أسماء ملفاتها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">local</span><span class="k2">(</span><span class="k4">'Brand Sans'</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">    alias: </span><span class="k4">'brand'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    src: </span><span class="k4">'resources/fonts/brand-sans/*.woff2'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+<p>وإذا احتجت إلى تحكم كامل في أشكال الخط المتاحة (variants)، فيمكنك تعريفها صراحةً باستخدام الخيار <code dir="ltr">variants</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">local</span><span class="k2">(</span><span class="k4">'Brand Sans'</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">    alias: </span><span class="k4">'brand'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    variants: [</span></span>
+<span class="line"><span class="k2">        { src: </span><span class="k4">'resources/fonts/BrandSans-Regular.woff2'</span><span class="k2">, weight: </span><span class="k1">400</span><span class="k2"> },</span></span>
+<span class="line"><span class="k2">        { src: </span><span class="k4">'resources/fonts/BrandSans-Italic.woff2'</span><span class="k2">, weight: </span><span class="k1">400</span><span class="k2">, style: </span><span class="k4">'italic'</span><span class="k2"> },</span></span>
+<span class="line"><span class="k2">        { src: [</span><span class="k4">'resources/fonts/BrandSans-Bold.woff2'</span><span class="k2">, </span><span class="k4">'resources/fonts/BrandSans-Bold.ttf'</span><span class="k2">], weight: </span><span class="k1">700</span><span class="k2"> },</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+
+<h3 id="font-options">خيارات الخطوط<a class="anchor" href="#font-options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بحسب المزوّد، قد تقبل تعريفات الخطوط عدة خيارات تتيح لك تخصيص CSS الخطوط المولّد:</p>
+<div class="content-list" markdown="1">
+<ul>
+<li>يحدّد <code dir="ltr">alias</code> الاسم الذي يستخدمه التوجيه <code dir="ltr">@fonts</code> في Blade، وقيمته الافتراضية الاسم المختصر (slug) لعائلة الخط.</li>
+<li>يحدّد <code dir="ltr">variable</code> متغير CSS المولّد، وقيمته الافتراضية <code dir="ltr">--font-{alias}</code>.</li>
+<li>يحدّد <code dir="ltr">weights</code> أوزان الخطوط البعيدة أو خطوط Fontsource التي يجب جلبها، وقيمته الافتراضية <code dir="ltr">[400]</code>.</li>
+<li>يحدّد <code dir="ltr">styles</code> أنماط الخطوط البعيدة أو خطوط Fontsource التي يجب جلبها، وقيمته الافتراضية <code dir="ltr">['normal']</code>.</li>
+<li>يحدّد <code dir="ltr">subsets</code> المجموعات الفرعية للخطوط البعيدة أو خطوط Fontsource التي يجب جلبها، وقيمته الافتراضية <code dir="ltr">['latin']</code>.</li>
+<li>يحدّد <code dir="ltr">display</code> قيمة <code dir="ltr">font-display</code>، وقيمته الافتراضية <code dir="ltr">swap</code>.</li>
+<li>يتحكم <code dir="ltr">preload</code> في أشكال الخطوط (variants) بصيغة WOFF2 التي يجب تحميلها مسبقًا. ويمكن أن تكون قيمة هذا الخيار <code dir="ltr">true</code> أو <code dir="ltr">false</code> أو مصفوفة من محددات <code dir="ltr">{ weight, style }</code>.</li>
+<li>يحدّد <code dir="ltr">fallbacks</code> الخطوط الاحتياطية الإضافية التي يجب إلحاقها بمكدّس الخطوط المولّد.</li>
+<li>يحاول <code dir="ltr">optimizedFallbacks</code> توليد وجوه خطوط احتياطية معدّلة المقاييس باستخدام الحزمة الاختيارية <code dir="ltr">fontaine</code>، وقيمته الافتراضية <code dir="ltr">true</code>.</li>
+</ul>
+</div>
+<p>تتطلب الخطوط الاحتياطية المحسّنة الحزمة <code dir="ltr">fontaine</code>، وهي غير مثبّتة افتراضيًا. وإذا أردت أن يولّد Laravel وجوه خطوط احتياطية معدّلة المقاييس، فيجب أن تثبّت <code dir="ltr">fontaine</code> بوصفها تبعية تطوير:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k1"> --save-dev</span><span class="k4"> fontaine</span></span></code></pre></div>
+<p>وإذا لم تكن <code dir="ltr">fontaine</code> مثبّتة أو تعذّرت عليها قراءة ملف خط، فسيتخطى Laravel الخط الاحتياطي المحسّن لذلك الخط ويواصل استخدام أي خطوط مُعدّة عبر الخيار <code dir="ltr">fallbacks</code>.</p>
+<p>تُحدَّد الخطوط المحلية من الخيار <code dir="ltr">src</code> أو <code dir="ltr">variants</code> الموصوف أعلاه، بدلًا من استخدام <code dir="ltr">weights</code> و<code dir="ltr">styles</code> و<code dir="ltr">subsets</code>.</p>
+
+<h2 id="working-with-blade-and-routes">العمل مع Blade والمسارات<a class="anchor" href="#working-with-blade-and-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="blade-processing-static-assets">معالجة الأصول الثابتة باستخدام Vite<a class="anchor" href="#blade-processing-static-assets" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند الإشارة إلى الأصول في ملفات JavaScript أو CSS، يعالجها Vite ويضيف أرقام الإصدارات إليها تلقائيًا. وإضافةً إلى ذلك، عند بناء تطبيقات تعتمد على Blade، يستطيع Vite أيضًا معالجة الأصول الثابتة التي تشير إليها في قوالب Blade فقط وإضافة أرقام الإصدارات إليها.</p>
+<p>لكن لتحقيق ذلك، يجب أن تجعل Vite على علم بأصولك بتحديدها في الخيار <code dir="ltr">assets</code> الخاص بالإضافة. هذا الخيار مخصص للملفات الثابتة التي تريد الإشارة إليها مباشرةً باستخدام <code dir="ltr">Vite::asset</code>. وإذا أردت أن يولّد Laravel CSS الخطوط وروابط التحميل المسبق، فاستخدم بدلًا من ذلك <a href="#working-with-fonts">الخيار <code dir="ltr">fonts</code></a>.</p>
+<p>فعلى سبيل المثال، إذا أردت معالجة جميع الصور المخزّنة في <code dir="ltr">resources/images</code> وجميع الخطوط المخزّنة في <code dir="ltr">resources/fonts</code> وإضافة أرقام الإصدارات إليها، فيجب أن تضيف ما يلي إلى إعدادات Vite:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    input: </span><span class="k4">'resources/js/app.js'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    assets: [</span><span class="k4">'resources/images/**'</span><span class="k2">, </span><span class="k4">'resources/fonts/**'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+<p>سيعالج Vite هذه الأصول الآن عند تشغيل <code dir="ltr">npm run build</code>. ويمكنك بعد ذلك الإشارة إلى هذه الأصول في قوالب Blade باستخدام التابع <code dir="ltr">Vite::asset</code>، الذي يُرجع رابط URL للأصل المعطى متضمنًا رقم الإصدار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">img</span><span class="k3"> src</span><span class="k2">=</span><span class="k4">"</span><span class="k1">{{</span><span class="k3"> Vite</span><span class="k0">::</span><span class="k3">asset</span><span class="k4">('resources/images/logo.png') </span><span class="k1">}}</span><span class="k4">"</span><span class="k2">></span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>قبل الإصدار 3 من إضافة Laravel Vite، كان يجب استيراد الأصول الثابتة في نقطة دخول تطبيقك باستخدام <code dir="ltr">import.meta.glob</code>. وقد أُضيف الخيار <code dir="ltr">assets</code> بسبب التغييرات في Vite 8.</p>
+</div>
+
+<h3 id="blade-refreshing-on-save">التحديث عند الحفظ<a class="anchor" href="#blade-refreshing-on-save" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عندما يُبنى تطبيقك باستخدام التصيير التقليدي من جهة الخادم مع Blade، يستطيع Vite تحسين سير عملك أثناء التطوير بتحديث المتصفح تلقائيًا عند إجراء تغييرات على ملفات العروض (views) في تطبيقك. وللبدء، يكفي أن تحدّد الخيار <code dir="ltr">refresh</code> بالقيمة <code dir="ltr">true</code>.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">            refresh: </span><span class="k1">true</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>عندما تكون قيمة الخيار <code dir="ltr">refresh</code> هي <code dir="ltr">true</code>، فإن حفظ الملفات في المجلدات التالية سيجعل المتصفح يحدّث الصفحة كاملة أثناء تشغيل <code dir="ltr">npm run dev</code>:</p>
+<ul>
+<li><code dir="ltr">app/Livewire/**</code></li>
+<li><code dir="ltr">app/View/Components/**</code></li>
+<li><code dir="ltr">lang/**</code></li>
+<li><code dir="ltr">resources/lang/**</code></li>
+<li><code dir="ltr">resources/views/**</code></li>
+<li><code dir="ltr">routes/**</code></li>
+</ul>
+<p>مراقبة المجلد <code dir="ltr">routes/**</code> مفيدة إذا كنت تستخدم <a href="https://github.com/tighten/ziggy" dir="ltr">Ziggy</a> لتوليد روابط المسارات داخل الواجهة الأمامية لتطبيقك.</p>
+<p>وإذا لم تناسب هذه المسارات الافتراضية احتياجاتك، فيمكنك تحديد قائمتك الخاصة من المسارات المراد مراقبتها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">            refresh: [</span><span class="k4">'resources/views/**'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>خلف الكواليس، تستخدم إضافة Laravel Vite الحزمة <a href="https://github.com/ElMassimo/vite-plugin-full-reload" dir="ltr">vite-plugin-full-reload</a>، التي توفّر بعض خيارات الإعداد المتقدمة لضبط سلوك هذه الميزة. وإذا احتجت إلى هذا المستوى من التخصيص، فيمكنك تقديم تعريف <code dir="ltr">config</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">            refresh: [{</span></span>
+<span class="line"><span class="k2">                paths: [</span><span class="k4">'path/to/watch/**'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">                config: { delay: </span><span class="k1">300</span><span class="k2"> }</span></span>
+<span class="line"><span class="k2">            }],</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="blade-aliases">الأسماء المستعارة<a class="anchor" href="#blade-aliases" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>من الشائع في تطبيقات JavaScript <a href="#aliases">إنشاء أسماء مستعارة</a> للمجلدات التي يُشار إليها باستمرار. لكن يمكنك أيضًا إنشاء أسماء مستعارة لاستخدامها في Blade باستخدام التابع <code dir="ltr">macro</code> في الصنف <code dir="ltr">Illuminate\Support\Facades\Vite</code>. وعادةً يجب تعريف «الماكرو» (macros) داخل التابع <code dir="ltr">boot</code> في <a href="/php-docs-ar/docs/providers/">مزوّد خدمة (service provider)</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Vite</span><span class="k0">::</span><span class="k3">macro</span><span class="k2">(</span><span class="k4">'image'</span><span class="k2">, </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $asset) => </span><span class="k1">$this</span><span class="k0">-></span><span class="k3">asset</span><span class="k2">(</span><span class="k4">"resources/images/{</span><span class="k2">$asset</span><span class="k4">}"</span><span class="k2">));</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بعد تعريف الماكرو، يمكن استدعاؤه داخل قوالبك. فعلى سبيل المثال، يمكننا استخدام الماكرو <code dir="ltr">image</code> المعرّف أعلاه للإشارة إلى أصل موجود في <code dir="ltr">resources/images/logo.png</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">img</span><span class="k3"> src</span><span class="k2">=</span><span class="k4">"</span><span class="k1">{{</span><span class="k3"> Vite</span><span class="k0">::</span><span class="k3">image</span><span class="k4">('logo.png') </span><span class="k1">}}</span><span class="k4">"</span><span class="k3"> alt</span><span class="k2">=</span><span class="k4">"Laravel Logo"</span><span class="k2">></span></span></code></pre></div>
+
+<h2 id="asset-prefetching">الجلب المسبق للأصول<a class="anchor" href="#asset-prefetching" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند بناء تطبيق صفحة واحدة (SPA) باستخدام ميزة تقسيم الشيفرة في Vite، تُجلب الأصول المطلوبة عند كل انتقال بين الصفحات. وقد يؤدي هذا السلوك إلى تأخر تصيير الواجهة. وإذا كانت هذه مشكلة في إطار عمل الواجهة الأمامية الذي تستخدمه، فإن Laravel يتيح جلب أصول JavaScript وCSS الخاصة بتطبيقك جلبًا استباقيًا عند التحميل الأول للصفحة.</p>
+<p>يمكنك توجيه Laravel إلى الجلب المسبق الاستباقي لأصولك باستدعاء التابع <code dir="ltr">Vite::prefetch</code> في التابع <code dir="ltr">boot</code> في <a href="/php-docs-ar/docs/providers/">مزوّد خدمة</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Vite</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\ServiceProvider</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> AppServiceProvider</span><span class="k0"> extends</span><span class="k3"> ServiceProvider</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Register any application services.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> register</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Vite</span><span class="k0">::</span><span class="k3">prefetch</span><span class="k2">(</span><span class="k3">concurrency</span><span class="k2">: </span><span class="k1">3</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>في المثال أعلاه، ستُجلب الأصول مسبقًا بحد أقصى <code dir="ltr">3</code> تنزيلات بالتزامن (concurrently) عند كل تحميل للصفحة. يمكنك تعديل عدد التنزيلات التي تجري بالتزامن بما يناسب احتياجات تطبيقك، أو عدم تحديد حد للتزامن إذا كان على التطبيق تنزيل جميع الأصول دفعة واحدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Vite</span><span class="k0">::</span><span class="k3">prefetch</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>افتراضيًا، يبدأ الجلب المسبق عند إطلاق <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event">حدث <em dir="ltr">load</em> للصفحة</a>. وإذا أردت تخصيص وقت بدء الجلب المسبق، فيمكنك تحديد حدث يستمع إليه Vite:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Vite</span><span class="k0">::</span><span class="k3">prefetch</span><span class="k2">(</span><span class="k3">event</span><span class="k2">: </span><span class="k4">'vite:prefetch'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بالنظر إلى الشيفرة أعلاه، سيبدأ الجلب المسبق الآن عندما تطلق الحدث <code dir="ltr">vite:prefetch</code> يدويًا على الكائن <code dir="ltr">window</code>. فعلى سبيل المثال، يمكنك جعل الجلب المسبق يبدأ بعد ثلاث ثوانٍ من تحميل الصفحة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k3">    addEventListener</span><span class="k2">(</span><span class="k4">'load'</span><span class="k2">, () </span><span class="k0">=></span><span class="k3"> setTimeout</span><span class="k2">(() </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k3">        dispatchEvent</span><span class="k2">(</span><span class="k0">new</span><span class="k3"> Event</span><span class="k2">(</span><span class="k4">'vite:prefetch'</span><span class="k2">))</span></span>
+<span class="line"><span class="k2">    }, </span><span class="k1">3000</span><span class="k2">))</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span></code></pre></div>
+
+<h2 id="custom-base-urls">روابط URL الأساسية المخصصة<a class="anchor" href="#custom-base-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إذا نُشرت أصولك المصرّفة بواسطة Vite على نطاق منفصل عن تطبيقك، كأن يكون عبر شبكة توصيل المحتوى (CDN)، فيجب أن تحدّد متغير البيئة <code dir="ltr">ASSET_URL</code> في ملف <code dir="ltr">.env</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k7">ASSET_URL</span><span class="k0">=</span><span class="k2">https://cdn.example.com</span></span></code></pre></div>
+<p>بعد إعداد رابط URL الخاص بالأصول، ستُضاف القيمة المُعدّة بادئةً إلى جميع روابط URL المعاد كتابتها لأصولك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>https://cdn.example.com/build/assets/app.9dce8d17.js</span></span></code></pre></div>
+<p>تذكّر أن <a href="#url-processing">Vite لا يعيد كتابة روابط URL المطلقة</a>، لذلك لن تُضاف إليها هذه البادئة.</p>
+
+<h2 id="environment-variables">متغيرات البيئة<a class="anchor" href="#environment-variables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك حقن متغيرات البيئة في شيفرة JavaScript بإضافة البادئة <code dir="ltr">VITE_</code> إليها في ملف <code dir="ltr">.env</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k7">VITE_SENTRY_DSN_PUBLIC</span><span class="k0">=</span><span class="k2">http://example.com</span></span></code></pre></div>
+<p>ويمكنك الوصول إلى متغيرات البيئة المحقونة عبر الكائن <code dir="ltr">import.meta.env</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2">.</span><span class="k1">meta</span><span class="k2">.env.</span><span class="k1">VITE_SENTRY_DSN_PUBLIC</span></span></code></pre></div>
+
+<h2 id="disabling-vite-in-tests">تعطيل Vite في الاختبارات<a class="anchor" href="#disabling-vite-in-tests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يحاول تكامل Laravel مع Vite العثور على أصولك أثناء تشغيل اختباراتك، مما يتطلب منك إما تشغيل خادم تطوير Vite أو بناء أصولك.</p>
+<p>وإذا فضّلت محاكاة (mock) Vite أثناء الاختبار، فيمكنك استدعاء التابع <code dir="ltr">withoutVite</code>، وهو متاح في أي اختبارات توسّع الصنف <code dir="ltr">TestCase</code> في Laravel:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c15t0" aria-controls="c15p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c15t1" aria-controls="c15p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c15p0" aria-labelledby="c15t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'without vite example'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">withoutVite</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c15p1" aria-labelledby="c15t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Tests\TestCase</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> ExampleTest</span><span class="k0"> extends</span><span class="k3"> TestCase</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> test_without_vite_example</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        $this</span><span class="k0">-></span><span class="k3">withoutVite</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+<p>وإذا أردت تعطيل Vite في جميع الاختبارات، فيمكنك استدعاء التابع <code dir="ltr">withoutVite</code> من التابع <code dir="ltr">setUp</code> في الصنف الأساسي <code dir="ltr">TestCase</code> لديك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> Tests</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Testing\TestCase</span><span class="k0"> as</span><span class="k3"> BaseTestCase</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">abstract</span><span class="k0"> class</span><span class="k3"> TestCase</span><span class="k0"> extends</span><span class="k3"> BaseTestCase</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line add"><span class="k0">    protected</span><span class="k0"> function</span><span class="k3"> setUp</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line add"><span class="k2">    {</span></span>
+<span class="line add"><span class="k0">        parent::</span><span class="k3">setUp</span><span class="k2">();</span></span>
+<span class="line add"></span>
+<span class="line add"><span class="k1">        $this</span><span class="k0">-></span><span class="k3">withoutVite</span><span class="k2">();</span></span>
+<span class="line add"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="ssr">التصيير من جهة الخادم (SSR)<a class="anchor" href="#ssr" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تجعل إضافة Laravel Vite إعداد التصيير من جهة الخادم (server-side rendering) مع Vite أمرًا سهلًا. وللبدء، أنشئ نقطة دخول SSR في <code dir="ltr">resources/js/ssr.js</code> وحدّد نقطة الدخول بتمرير خيار إعداد إلى إضافة Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">            input: </span><span class="k4">'resources/js/app.js'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">            ssr: </span><span class="k4">'resources/js/ssr.js'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ولضمان ألا تنسى إعادة بناء نقطة دخول SSR، نوصي بتوسيع سكربت «build» في ملف <code dir="ltr">package.json</code> الخاص بتطبيقك لإنشاء بناء SSR:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k4">"scripts"</span><span class="k2">: {</span></span>
+<span class="line"><span class="k1">     "dev"</span><span class="k2">: </span><span class="k4">"vite"</span><span class="k2">,</span></span>
+<span class="line remove"><span class="k1">     "build"</span><span class="k2">: </span><span class="k4">"vite build"</span></span>
+<span class="line add"><span class="k4">     "build"</span><span class="k9">:</span><span class="k4"> "vite build &#x26;&#x26; vite build --ssr"</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بعد ذلك، لبناء خادم SSR وتشغيله، يمكنك تنفيذ الأوامر التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> run</span><span class="k4"> build</span></span>
+<span class="line"><span class="k3">node</span><span class="k4"> bootstrap/ssr/ssr.js</span></span></code></pre></div>
+<p>وإذا كنت تستخدم <a href="https://inertiajs.com/server-side-rendering">SSR مع Inertia</a>، فيمكنك بدلًا من ذلك استخدام أمر Artisan المسمى <code dir="ltr">inertia:start-ssr</code> لتشغيل خادم SSR:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> inertia:start-ssr</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>تتضمن <a href="/php-docs-ar/docs/starter-kits/">حزم البداية (starter kits)</a> في Laravel مسبقًا الإعدادات الصحيحة لـLaravel وInertia SSR وVite. وتوفّر حزم البداية هذه أسرع طريقة للبدء مع Laravel وInertia SSR وVite.</p>
+</div>
+
+<h2 id="script-and-style-attributes">سمات وسوم السكربتات وأوراق الأنماط<a class="anchor" href="#script-and-style-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="content-security-policy-csp-nonce">قيمة nonce لسياسة أمان المحتوى (CSP)<a class="anchor" href="#content-security-policy-csp-nonce" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت تضمين <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce">السمة nonce</a> في وسوم السكربتات وأوراق الأنماط ضمن <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP">سياسة أمان المحتوى</a> (Content Security Policy) الخاصة بك، فيمكنك توليد قيمة nonce أو تحديدها باستخدام التابع <code dir="ltr">useCspNonce</code> داخل <a href="/php-docs-ar/docs/middleware/">برمجية وسيطة (middleware)</a> مخصصة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Middleware</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Closure</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Vite</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\HttpFoundation\Response</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> AddContentSecurityPolicyHeaders</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle an incoming request.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@param</span><span class="k1">  \Closure</span><span class="k5">(</span><span class="k1">\Illuminate\Http\Request</span><span class="k5">): (\Symfony\Component\HttpFoundation\Response)  $next</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k1">Closure</span><span class="k2"> $next)</span><span class="k0">:</span><span class="k1"> Response</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Vite</span><span class="k0">::</span><span class="k3">useCspNonce</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $next($request)</span><span class="k0">-></span><span class="k3">withHeaders</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">            'Content-Security-Policy'</span><span class="k0"> =></span><span class="k4"> "script-src 'nonce-"</span><span class="k0">.</span><span class="k1">Vite</span><span class="k0">::</span><span class="k3">cspNonce</span><span class="k2">()</span><span class="k0">.</span><span class="k4">"'"</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ]);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بعد استدعاء التابع <code dir="ltr">useCspNonce</code>، سيضمّن Laravel السمات <code dir="ltr">nonce</code> تلقائيًا في جميع وسوم السكربتات وأوراق الأنماط المولّدة.</p>
+<p>وإذا احتجت إلى تحديد قيمة nonce في مكان آخر، بما في ذلك <a href="https://github.com/tighten/ziggy#using-routes-with-a-content-security-policy">توجيه <code dir="ltr">@route</code> في Ziggy</a> المضمّن في <a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a> في Laravel، فيمكنك استرجاعها باستخدام التابع <code dir="ltr">cspNonce</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">@routes</span><span class="k2">(</span><span class="k1">nonce</span><span class="k2">: </span><span class="k3">Vite</span><span class="k0">::</span><span class="k3">cspNonce</span><span class="k2">())</span></span></code></pre></div>
+<p>وإذا كانت لديك قيمة nonce جاهزة وتريد توجيه Laravel إلى استخدامها، فيمكنك تمريرها إلى التابع <code dir="ltr">useCspNonce</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Vite</span><span class="k0">::</span><span class="k3">useCspNonce</span><span class="k2">($nonce);</span></span></code></pre></div>
+
+<h3 id="subresource-integrity-sri">سلامة الموارد الفرعية (SRI)<a class="anchor" href="#subresource-integrity-sri" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان بيان Vite (manifest) يتضمن تجزئات <code dir="ltr">integrity</code> لأصولك، فسيضيف Laravel تلقائيًا السمة <code dir="ltr">integrity</code> إلى أي وسوم سكربتات وأوراق أنماط يولّدها لفرض <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity">سلامة الموارد الفرعية</a> (Subresource Integrity). افتراضيًا لا يتضمن Vite تجزئة <code dir="ltr">integrity</code> في بيانه، لكن يمكنك تفعيلها بتثبيت إضافة NPM المسماة <a href="https://www.npmjs.com/package/vite-plugin-manifest-sri" dir="ltr">vite-plugin-manifest-sri</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k1"> --save-dev</span><span class="k4"> vite-plugin-manifest-sri</span></span></code></pre></div>
+<p>يمكنك بعد ذلك تفعيل هذه الإضافة في ملف <code dir="ltr">vite.config.js</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line add"><span class="k0">import</span><span class="k2"> manifestSRI </span><span class="k0">from</span><span class="k4"> 'vite-plugin-manifest-sri'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line add"><span class="k3">        manifestSRI</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وإذا لزم الأمر، يمكنك أيضًا تخصيص مفتاح البيان الذي يمكن العثور فيه على تجزئة integrity:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Vite</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Vite</span><span class="k0">::</span><span class="k3">useIntegrityKey</span><span class="k2">(</span><span class="k4">'custom-integrity-key'</span><span class="k2">);</span></span></code></pre></div>
+<p>وإذا أردت تعطيل هذا الاكتشاف التلقائي كليًا، فيمكنك تمرير <code dir="ltr">false</code> إلى التابع <code dir="ltr">useIntegrityKey</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Vite</span><span class="k0">::</span><span class="k3">useIntegrityKey</span><span class="k2">(</span><span class="k1">false</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="arbitrary-attributes">سمات إضافية<a class="anchor" href="#arbitrary-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا احتجت إلى تضمين سمات إضافية في وسوم السكربتات وأوراق الأنماط، مثل السمة <a href="https://turbo.hotwired.dev/handbook/drive#reloading-when-assets-change" dir="ltr">data-turbo-track</a>، فيمكنك تحديدها عبر التابعين <code dir="ltr">useScriptTagAttributes</code> و<code dir="ltr">useStyleTagAttributes</code>. وعادةً يجب استدعاء هذين التابعين من <a href="/php-docs-ar/docs/providers/">مزوّد خدمة</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Vite</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Vite</span><span class="k0">::</span><span class="k3">useScriptTagAttributes</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'data-turbo-track'</span><span class="k0"> =></span><span class="k4"> 'reload'</span><span class="k2">, </span><span class="k5">// Specify a value for the attribute...</span></span>
+<span class="line"><span class="k4">    'async'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">, </span><span class="k5">// Specify an attribute without a value...</span></span>
+<span class="line"><span class="k4">    'integrity'</span><span class="k0"> =></span><span class="k1"> false</span><span class="k2">, </span><span class="k5">// Exclude an attribute that would otherwise be included...</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Vite</span><span class="k0">::</span><span class="k3">useStyleTagAttributes</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'data-turbo-track'</span><span class="k0"> =></span><span class="k4"> 'reload'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>وإذا احتجت إلى إضافة السمات بشروط، فيمكنك تمرير دالة رد نداء (callback) تتلقى مسار مصدر الأصل ورابط URL الخاص به وجزء البيان (manifest chunk) الخاص به والبيان كاملًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Vite</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Vite</span><span class="k0">::</span><span class="k3">useScriptTagAttributes</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $src, </span><span class="k0">string</span><span class="k2"> $url, </span><span class="k0">array</span><span class="k2">|</span><span class="k0">null</span><span class="k2"> $chunk, </span><span class="k0">array</span><span class="k2">|</span><span class="k0">null</span><span class="k2"> $manifest) => [</span></span>
+<span class="line"><span class="k4">    'data-turbo-track'</span><span class="k0"> =></span><span class="k2"> $src </span><span class="k0">===</span><span class="k4"> 'resources/js/app.js'</span><span class="k0"> ?</span><span class="k4"> 'reload'</span><span class="k0"> :</span><span class="k1"> false</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Vite</span><span class="k0">::</span><span class="k3">useStyleTagAttributes</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $src, </span><span class="k0">string</span><span class="k2"> $url, </span><span class="k0">array</span><span class="k2">|</span><span class="k0">null</span><span class="k2"> $chunk, </span><span class="k0">array</span><span class="k2">|</span><span class="k0">null</span><span class="k2"> $manifest) => [</span></span>
+<span class="line"><span class="k4">    'data-turbo-track'</span><span class="k0"> =></span><span class="k2"> $chunk </span><span class="k0">&#x26;&#x26;</span><span class="k2"> $chunk[</span><span class="k4">'isEntry'</span><span class="k2">] </span><span class="k0">?</span><span class="k4"> 'reload'</span><span class="k0"> :</span><span class="k1"> false</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>ستكون قيمتا الوسيطين <code dir="ltr">$chunk</code> و<code dir="ltr">$manifest</code> هما <code dir="ltr">null</code> أثناء تشغيل خادم تطوير Vite.</p>
+</div>
+
+<h2 id="advanced-customization">التخصيص المتقدم<a class="anchor" href="#advanced-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>دون إعداد مسبق، تستخدم إضافة Laravel Vite اصطلاحات معقولة يُفترض أن تناسب غالبية التطبيقات؛ ومع ذلك، قد تحتاج أحيانًا إلى تخصيص سلوك Vite. ولتفعيل خيارات تخصيص إضافية، نوفّر التوابع والخيارات التالية التي يمكن استخدامها بدلًا من توجيه Blade المسمى <code dir="ltr">@vite</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;!</span><span class="k6">doctype</span><span class="k3"> html</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">head</span><span class="k2">></span></span>
+<span class="line"><span class="k5">    {{-- ... --}}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    {{</span></span>
+<span class="line"><span class="k3">        Vite</span><span class="k0">::</span><span class="k3">useHotFile</span><span class="k2">(</span><span class="k3">storage_path</span><span class="k2">(</span><span class="k4">'vite.hot'</span><span class="k2">)) </span><span class="k5">// Customize the "hot" file...</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">useBuildDirectory</span><span class="k2">(</span><span class="k4">'bundle'</span><span class="k2">) </span><span class="k5">// Customize the build directory...</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">useManifestFilename</span><span class="k2">(</span><span class="k4">'assets.json'</span><span class="k2">) </span><span class="k5">// Customize the manifest filename...</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">withEntryPoints</span><span class="k2">([</span><span class="k4">'resources/js/app.js'</span><span class="k2">]) </span><span class="k5">// Specify the entry points...</span></span>
+<span class="line"><span class="k0">            -></span><span class="k3">createAssetPathsUsing</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $path, ?</span><span class="k0">bool</span><span class="k2"> $secure) { </span><span class="k5">// Customize the backend path generation for built assets...</span></span>
+<span class="line"><span class="k0">                return</span><span class="k4"> "https://cdn.example.com/{</span><span class="k2">$path</span><span class="k4">}"</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">            })</span></span>
+<span class="line"><span class="k1">    }}</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">head</span><span class="k2">></span></span></code></pre></div>
+<p>بعد ذلك، يجب أن تحدّد الإعدادات نفسها داخل ملف <code dir="ltr">vite.config.js</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">            hotFile: </span><span class="k4">'storage/vite.hot'</span><span class="k2">, </span><span class="k5">// Customize the "hot" file...</span></span>
+<span class="line"><span class="k2">            buildDirectory: </span><span class="k4">'bundle'</span><span class="k2">, </span><span class="k5">// Customize the build directory...</span></span>
+<span class="line"><span class="k2">            input: [</span><span class="k4">'resources/js/app.js'</span><span class="k2">], </span><span class="k5">// Specify the entry points...</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">    build: {</span></span>
+<span class="line"><span class="k2">      manifest: </span><span class="k4">'assets.json'</span><span class="k2">, </span><span class="k5">// Customize the manifest filename...</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="cors">مشاركة الموارد عبر الأصول المختلفة (CORS) لخادم التطوير<a class="anchor" href="#cors" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا واجهت مشكلات في مشاركة الموارد عبر الأصول المختلفة (Cross-Origin Resource Sharing، أو CORS) في المتصفح أثناء جلب الأصول من خادم تطوير Vite، فقد تحتاج إلى منح أصلك المخصص (origin) حق الوصول إلى خادم التطوير. يسمح Vite مع إضافة Laravel بالأصول (origins) التالية دون أي إعداد إضافي:</p>
+<ul>
+<li><code dir="ltr">::1</code></li>
+<li><code dir="ltr">127.0.0.1</code></li>
+<li><code dir="ltr">localhost</code></li>
+<li><code dir="ltr">*.test</code></li>
+<li><code dir="ltr">*.localhost</code></li>
+<li><code dir="ltr">APP_URL</code> في ملف <code dir="ltr">.env</code> الخاص بالمشروع</li>
+</ul>
+<p>وأسهل طريقة للسماح بأصل مخصص لمشروعك هي التأكد من أن متغير البيئة <code dir="ltr">APP_URL</code> في تطبيقك يطابق الأصل الذي تزوره في متصفحك. فعلى سبيل المثال، إذا كنت تزور <code dir="ltr">https://my-app.laravel</code>، فيجب أن تحدّث ملف <code dir="ltr">.env</code> ليطابقه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k7">APP_URL</span><span class="k0">=</span><span class="k2">https://my-app.laravel</span></span></code></pre></div>
+<p>وإذا احتجت إلى تحكم أدق في الأصول، مثل دعم أصول متعددة، فيجب أن تستخدم <a href="https://vite.dev/config/server-options.html#server-cors">إعدادات CORS المدمجة الشاملة والمرنة لخادم Vite</a>. فعلى سبيل المثال، يمكنك تحديد أصول متعددة في خيار الإعداد <code dir="ltr">server.cors.origin</code> في ملف <code dir="ltr">vite.config.js</code> الخاص بالمشروع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">            input: </span><span class="k4">'resources/js/app.js'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">            refresh: </span><span class="k1">true</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line add"><span class="k2">    server: {</span></span>
+<span class="line add"><span class="k2">        cors: {</span></span>
+<span class="line add"><span class="k2">            origin: [</span></span>
+<span class="line add"><span class="k4">                'https://backend.laravel'</span><span class="k2">,</span></span>
+<span class="line add"><span class="k4">                'http://admin.laravel:8566'</span><span class="k2">,</span></span>
+<span class="line add"><span class="k2">            ],</span></span>
+<span class="line add"><span class="k2">        },</span></span>
+<span class="line add"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>ويمكنك أيضًا تضمين تعبيرات نمطية (regex)، وهو أمر مفيد إذا أردت السماح بجميع الأصول لنطاق معيّن من المستوى الأعلى، مثل <code dir="ltr">*.laravel</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">            input: </span><span class="k4">'resources/js/app.js'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">            refresh: </span><span class="k1">true</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line add"><span class="k2">    server: {</span></span>
+<span class="line add"><span class="k2">        cors: {</span></span>
+<span class="line add"><span class="k2">            origin: [</span></span>
+<span class="line add"><span class="k5">                // Supports: SCHEME://DOMAIN.laravel[:PORT]</span></span>
+<span class="line add"><span class="k4">                /</span><span class="k0">^</span><span class="k8">https</span><span class="k0">?</span><span class="k8">:</span><span class="k10">\/\/</span><span class="k1">.</span><span class="k0">*</span><span class="k10">\.</span><span class="k8">laravel(:</span><span class="k1">\d</span><span class="k0">+</span><span class="k8">)</span><span class="k0">?$</span><span class="k4">/</span><span class="k2">,</span></span>
+<span class="line add"><span class="k2">            ],</span></span>
+<span class="line add"><span class="k2">        },</span></span>
+<span class="line add"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h3 id="correcting-dev-server-urls">تصحيح روابط URL لخادم التطوير<a class="anchor" href="#correcting-dev-server-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تفترض بعض الإضافات في منظومة Vite أن روابط URL التي تبدأ بشرطة مائلة ستشير دائمًا إلى خادم تطوير Vite. لكن ذلك لا ينطبق هنا بسبب طبيعة التكامل مع Laravel.</p>
+<p>فعلى سبيل المثال، تُخرج الإضافة <code dir="ltr">vite-imagetools</code> روابط URL كالتالية أثناء خدمة Vite لأصولك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">img</span><span class="k3"> src</span><span class="k2">=</span><span class="k4">"/@imagetools/f0b2f404b13f052c604e632f2fb60381bf61a520"</span><span class="k2">></span></span></code></pre></div>
+<p>تتوقع الإضافة <code dir="ltr">vite-imagetools</code> أن يعترض Vite رابط URL الناتج، وأن تتمكن الإضافة بعد ذلك من معالجة جميع روابط URL التي تبدأ بـ<code dir="ltr">/@imagetools</code>. وإذا كنت تستخدم إضافات تتوقع هذا السلوك، فستحتاج إلى تصحيح روابط URL يدويًا. يمكنك فعل ذلك في ملف <code dir="ltr">vite.config.js</code> باستخدام الخيار <code dir="ltr">transformOnServe</code>.</p>
+<p>في هذا المثال بالتحديد، سنضيف رابط URL الخاص بخادم التطوير في بداية كل ورود للنص <code dir="ltr">/@imagetools</code> داخل الشيفرة المولّدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> { defineConfig } </span><span class="k0">from</span><span class="k4"> 'vite'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> laravel </span><span class="k0">from</span><span class="k4"> 'laravel-vite-plugin'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { imagetools } </span><span class="k0">from</span><span class="k4"> 'vite-imagetools'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k3"> defineConfig</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    plugins: [</span></span>
+<span class="line"><span class="k3">        laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k3">            transformOnServe</span><span class="k2">: (</span><span class="k7">code</span><span class="k2">, </span><span class="k7">devServerUrl</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> code.</span><span class="k3">replaceAll</span><span class="k2">(</span><span class="k4">'/@imagetools'</span><span class="k2">, devServerUrl</span><span class="k0">+</span><span class="k4">'/@imagetools'</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">        }),</span></span>
+<span class="line"><span class="k3">        imagetools</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>الآن، أثناء خدمة Vite للأصول، سيُخرج روابط URL تشير إلى خادم تطوير Vite:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line remove"><span class="k2">&#x3C;</span><span class="k6">img</span><span class="k3"> src</span><span class="k2">=</span><span class="k4">"/@imagetools/f0b2f404b13f052c604e632f2fb60381bf61a520"</span><span class="k2">></span></span>
+<span class="line add"><span class="k2">&#x3C;</span><span class="k6">img</span><span class="k3"> src</span><span class="k2">=</span><span class="k4">"http://[::1]:5173/@imagetools/f0b2f404b13f052c604e632f2fb60381bf61a520"</span><span class="k2">></span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/blade/"><small>السابق</small>قوالب Blade</a><a class="next" href="/php-docs-ar/docs/urls/"><small>التالي</small>توليد الروابط</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت والإعداد</a>
+<ul>
+<li><a href="#installing-node">تثبيت Node</a></li>
+<li><a href="#installing-vite-and-laravel-plugin">تثبيت Vite وإضافة Laravel</a></li>
+<li><a href="#configuring-vite">إعداد Vite</a></li>
+<li><a href="#loading-your-scripts-and-styles">تحميل السكربتات وأوراق الأنماط</a></li>
+</ul>
+</li>
+<li><a href="#running-vite">تشغيل Vite</a></li>
+<li><a href="#working-with-scripts">العمل مع JavaScript</a>
+<ul>
+<li><a href="#aliases">الأسماء المستعارة</a></li>
+<li><bdi dir="ltr"><a href="#vue" dir="ltr">Vue</a></bdi></li>
+<li><bdi dir="ltr"><a href="#react" dir="ltr">React</a></bdi></li>
+<li><bdi dir="ltr"><a href="#svelte" dir="ltr">Svelte</a></bdi></li>
+<li><bdi dir="ltr"><a href="#inertia" dir="ltr">Inertia</a></bdi></li>
+<li><a href="#url-processing">معالجة روابط URL</a></li>
+</ul>
+</li>
+<li><a href="#working-with-stylesheets">العمل مع أوراق الأنماط</a></li>
+<li><a href="#working-with-fonts">العمل مع الخطوط</a>
+<ul>
+<li><a href="#font-providers">مزوّدو الخطوط</a></li>
+<li><a href="#local-fonts">الخطوط المحلية</a></li>
+<li><a href="#font-options">خيارات الخطوط</a></li>
+</ul>
+</li>
+<li><a href="#working-with-blade-and-routes">العمل مع Blade والمسارات</a>
+<ul>
+<li><a href="#blade-processing-static-assets">معالجة الأصول الثابتة باستخدام Vite</a></li>
+<li><a href="#blade-refreshing-on-save">التحديث عند الحفظ</a></li>
+<li><a href="#blade-aliases">الأسماء المستعارة</a></li>
+</ul>
+</li>
+<li><a href="#asset-prefetching">الجلب المسبق للأصول</a></li>
+<li><a href="#custom-base-urls">روابط URL الأساسية المخصصة</a></li>
+<li><a href="#environment-variables">متغيرات البيئة</a></li>
+<li><a href="#disabling-vite-in-tests">تعطيل Vite في الاختبارات</a></li>
+<li><a href="#ssr">التصيير من جهة الخادم (SSR)</a></li>
+<li><a href="#script-and-style-attributes">سمات وسوم السكربتات وأوراق الأنماط</a>
+<ul>
+<li><a href="#content-security-policy-csp-nonce">قيمة nonce لسياسة أمان المحتوى (CSP)</a></li>
+<li><a href="#subresource-integrity-sri">سلامة الموارد الفرعية (SRI)</a></li>
+<li><a href="#arbitrary-attributes">سمات إضافية</a></li>
+</ul>
+</li>
+<li><a href="#advanced-customization">التخصيص المتقدم</a>
+<ul>
+<li><a href="#cors">مشاركة الموارد عبر الأصول المختلفة (CORS) لخادم التطوير</a></li>
+<li><a href="#correcting-dev-server-urls">تصحيح روابط URL لخادم التطوير</a></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

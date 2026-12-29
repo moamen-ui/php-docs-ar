@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Sanctum | توثيق Laravel بالعربية</title>
+<meta name="description" content="يوفّر Laravel Sanctum نظام مصادقة (authentication) خفيف الوزن للتطبيقات أحادية الصفحة (SPAs)، وتطبيقات الجوال، وواجهات API البسيطة القائمة على الرموز (tokens). ويتيح…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/sanctum/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/sanctum/">
+<meta property="og:title" content="Laravel Sanctum | توثيق Laravel بالعربية">
+<meta property="og:description" content="يوفّر Laravel Sanctum نظام مصادقة (authentication) خفيف الوزن للتطبيقات أحادية الصفحة (SPAs)، وتطبيقات الجوال، وواجهات API البسيطة القائمة على الرموز (tokens). ويتيح…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/sanctum" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/" aria-current="page"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الحزم</p>
+<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<h1><bdi dir="ltr">Laravel Sanctum</bdi></h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><a href="#how-it-works">كيف يعمل</a></li>
+</ul>
+</li>
+<li><a href="#installation">التثبيت</a></li>
+<li><a href="#configuration">الإعدادات</a>
+<ul>
+<li><a href="#overriding-default-models">تجاوز النماذج الافتراضية</a></li>
+</ul>
+</li>
+<li><a href="#api-token-authentication">مصادقة رموز API</a>
+<ul>
+<li><a href="#issuing-api-tokens">إصدار رموز API</a></li>
+<li><a href="#token-abilities">قدرات الرموز</a></li>
+<li><a href="#protecting-routes">حماية المسارات</a></li>
+<li><a href="#revoking-tokens">إلغاء الرموز</a></li>
+<li><a href="#token-expiration">انتهاء صلاحية الرموز</a></li>
+</ul>
+</li>
+<li><a href="#spa-authentication">مصادقة SPA</a>
+<ul>
+<li><a href="#spa-configuration">الإعدادات</a></li>
+<li><a href="#spa-authenticating">المصادقة</a></li>
+<li><a href="#protecting-spa-routes">حماية المسارات</a></li>
+<li><a href="#authorizing-private-broadcast-channels">تفويض قنوات البث الخاصة</a></li>
+</ul>
+</li>
+<li><a href="#mobile-application-authentication">مصادقة تطبيقات الجوال</a>
+<ul>
+<li><a href="#issuing-mobile-api-tokens">إصدار رموز API</a></li>
+<li><a href="#protecting-mobile-api-routes">حماية المسارات</a></li>
+<li><a href="#revoking-mobile-api-tokens">إلغاء الرموز</a></li>
+</ul>
+</li>
+<li><a href="#testing">الاختبار</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر <a href="https://github.com/laravel/sanctum" dir="ltr">Laravel Sanctum</a> نظام مصادقة (authentication) خفيف الوزن للتطبيقات أحادية الصفحة (SPAs)، وتطبيقات الجوال، وواجهات API البسيطة القائمة على الرموز (tokens). ويتيح Sanctum لكل مستخدم في تطبيقك إنشاء عدة رموز API لحسابه. ويمكن منح هذه الرموز قدرات (abilities) / نطاقات (scopes) تحدّد الإجراءات المسموح للرموز بتنفيذها.</p>
+
+<h3 id="how-it-works">كيف يعمل<a class="anchor" href="#how-it-works" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>وُجد Laravel Sanctum لحل مشكلتين منفصلتين. لنناقش كلًا منهما قبل التعمق في المكتبة.</p>
+
+<h4 id="how-it-works-api-tokens">رموز API<a class="anchor" href="#how-it-works-api-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>أولًا، Sanctum حزمة بسيطة يمكنك استخدامها لإصدار رموز API لمستخدميك دون تعقيد OAuth. وهذه الميزة مستوحاة من GitHub وتطبيقات أخرى تصدر «رموز الوصول الشخصية» (personal access tokens). فعلى سبيل المثال، تخيّل أن «إعدادات الحساب» في تطبيقك تتضمن شاشة يمكن للمستخدم من خلالها إنشاء رمز API لحسابه. يمكنك استخدام Sanctum لإنشاء هذه الرموز وإدارتها. وعادةً تكون مدة صلاحية هذه الرموز طويلة جدًا (سنوات)، لكن يمكن للمستخدم إلغاؤها يدويًا في أي وقت.</p>
+<p>يوفّر Laravel Sanctum هذه الميزة بتخزين رموز API الخاصة بالمستخدمين في جدول واحد في قاعدة البيانات، وبمصادقة طلبات HTTP الواردة عبر الترويسة <code dir="ltr">Authorization</code> التي ينبغي أن تحتوي على رمز API صالح.</p>
+
+<h4 id="how-it-works-spa-authentication">مصادقة SPA<a class="anchor" href="#how-it-works-spa-authentication" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ثانيًا، وُجد Sanctum لتوفير طريقة بسيطة لمصادقة التطبيقات أحادية الصفحة (SPAs) التي تحتاج إلى التواصل مع API مبني على Laravel. وقد توجد هذه التطبيقات في المستودع نفسه الذي يحتوي تطبيق Laravel، أو في مستودع منفصل تمامًا، كتطبيق SPA منشأ باستخدام Next.js أو Nuxt.</p>
+<p>ولا يستخدم Sanctum في هذه الميزة أي نوع من الرموز. وإنما يستخدم خدمات مصادقة الجلسة (session) القائمة على ملفات تعريف الارتباط (cookies) المدمجة في Laravel. وعادةً يستخدم Sanctum حارس (guard) المصادقة <code dir="ltr">web</code> في Laravel لتحقيق ذلك. وهذا يمنح مزايا الحماية من CSRF ومصادقة الجلسة، كما يحمي من تسرّب بيانات اعتماد المصادقة عبر XSS.</p>
+<p>لا يحاول Sanctum المصادقة باستخدام ملفات تعريف الارتباط إلا عندما يكون الطلب الوارد صادرًا من واجهة SPA الأمامية الخاصة بك. وعندما يفحص Sanctum طلب HTTP واردًا، فإنه يتحقق أولًا من وجود ملف تعريف ارتباط للمصادقة، وإذا لم يجده فسيفحص الترويسة <code dir="ltr">Authorization</code> بحثًا عن رمز API صالح.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>لا بأس إطلاقًا في استخدام Sanctum لمصادقة رموز API فقط أو لمصادقة SPA فقط. فاستخدامك Sanctum لا يعني أنك مضطر إلى استخدام الميزتين اللتين يقدمهما معًا.</p>
+</div>
+
+<h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك تثبيت Laravel Sanctum عبر أمر Artisan <code dir="ltr">install:api</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> install:api</span></span></code></pre></div>
+<p>بعد ذلك، إذا كنت تنوي استخدام Sanctum لمصادقة SPA، فراجع قسم <a href="#spa-authentication">مصادقة SPA</a> في هذا التوثيق.</p>
+
+<h2 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="overriding-default-models">تجاوز النماذج الافتراضية<a class="anchor" href="#overriding-default-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>مع أن ذلك غير مطلوب عادةً، يمكنك توسيع النموذج <code dir="ltr">PersonalAccessToken</code> الذي يستخدمه Sanctum داخليًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Sanctum\PersonalAccessToken</span><span class="k0"> as</span><span class="k3"> SanctumPersonalAccessToken</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> PersonalAccessToken</span><span class="k0"> extends</span><span class="k3"> SanctumPersonalAccessToken</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بعد ذلك، يمكنك توجيه Sanctum إلى استخدام نموذجك المخصص عبر التابع <code dir="ltr">usePersonalAccessTokenModel</code> الذي يوفره Sanctum. وعادةً ينبغي استدعاء هذا التابع في التابع <code dir="ltr">boot</code> في الملف <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Sanctum\PersonalAccessToken</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Sanctum\Sanctum</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Sanctum</span><span class="k0">::</span><span class="k3">usePersonalAccessTokenModel</span><span class="k2">(</span><span class="k1">PersonalAccessToken</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="api-token-authentication">مصادقة رموز API<a class="anchor" href="#api-token-authentication" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>لا ينبغي استخدام رموز API لمصادقة تطبيق SPA التابع لك (first-party). استخدم بدلًا من ذلك <a href="#spa-authentication">ميزات مصادقة SPA</a> المدمجة في Sanctum.</p>
+</div>
+
+<h3 id="issuing-api-tokens">إصدار رموز API<a class="anchor" href="#issuing-api-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتيح لك Sanctum إصدار رموز API / رموز وصول شخصية يمكن استخدامها لمصادقة طلبات API إلى تطبيقك. وعند إجراء الطلبات باستخدام رموز API، ينبغي تضمين الرمز في الترويسة <code dir="ltr">Authorization</code> بوصفه رمز <code dir="ltr">Bearer</code>.</p>
+<p>وللبدء في إصدار الرموز للمستخدمين، ينبغي أن يستخدم نموذج User لديك السمة (trait) <code dir="ltr">Laravel\Sanctum\HasApiTokens</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Sanctum\HasApiTokens</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> User</span><span class="k0"> extends</span><span class="k3"> Authenticatable</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> HasApiTokens</span><span class="k2">, </span><span class="k1">HasFactory</span><span class="k2">, </span><span class="k1">Notifiable</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>لإصدار رمز، يمكنك استخدام التابع <code dir="ltr">createToken</code>. ويُرجع هذا التابع نسخة من <code dir="ltr">Laravel\Sanctum\NewAccessToken</code>. وتُجزَّأ رموز API باستخدام تجزئة SHA-256 قبل تخزينها في قاعدة بياناتك، لكن يمكنك الوصول إلى القيمة النصية الصريحة للرمز عبر الخاصية <code dir="ltr">plainTextToken</code> في نسخة <code dir="ltr">NewAccessToken</code>. وينبغي عرض هذه القيمة للمستخدم فور إنشاء الرمز:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/tokens/create'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k2">    $token </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">createToken</span><span class="k2">($request</span><span class="k0">-></span><span class="k2">token_name);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span><span class="k4">'token'</span><span class="k0"> =></span><span class="k2"> $token</span><span class="k0">-></span><span class="k2">plainTextToken];</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>يمكنك الوصول إلى جميع رموز المستخدم عبر علاقة Eloquent المسماة <code dir="ltr">tokens</code> التي توفرها السمة (trait) <code dir="ltr">HasApiTokens</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">foreach</span><span class="k2"> ($user</span><span class="k0">-></span><span class="k2">tokens </span><span class="k0">as</span><span class="k2"> $token) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="token-abilities">قدرات الرموز<a class="anchor" href="#token-abilities" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتيح لك Sanctum إسناد «قدرات» (abilities) إلى الرموز. وتخدم القدرات غرضًا مشابهًا لـ «النطاقات» (scopes) في OAuth. ويمكنك تمرير مصفوفة من القدرات النصية وسيطًا ثانيًا إلى التابع <code dir="ltr">createToken</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k3">createToken</span><span class="k2">(</span><span class="k4">'token-name'</span><span class="k2">, [</span><span class="k4">'server:update'</span><span class="k2">])</span><span class="k0">-></span><span class="k2">plainTextToken;</span></span></code></pre></div>
+<p>وعند معالجة طلب وارد صودق عليه بواسطة Sanctum، يمكنك تحديد ما إذا كان الرمز يملك قدرة معيّنة باستخدام التابع <code dir="ltr">tokenCan</code> أو <code dir="ltr">tokenCant</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> ($user</span><span class="k0">-></span><span class="k3">tokenCan</span><span class="k2">(</span><span class="k4">'server:update'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">if</span><span class="k2"> ($user</span><span class="k0">-></span><span class="k3">tokenCant</span><span class="k2">(</span><span class="k4">'server:update'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="token-ability-middleware">البرمجيات الوسيطة لقدرات الرموز<a class="anchor" href="#token-ability-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتضمن Sanctum أيضًا برمجيتين وسيطتين (middleware) يمكن استخدامهما للتحقق من أن الطلب الوارد مصادَق عليه برمز مُنحت له قدرة معيّنة. وللبدء، عرّف الأسماء المستعارة (aliases) التالية للبرمجيات الوسيطة في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Sanctum\Http\Middleware\CheckAbilities</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Sanctum\Http\Middleware\CheckForAnyAbility</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">alias</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'abilities'</span><span class="k0"> =></span><span class="k1"> CheckAbilities</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'ability'</span><span class="k0"> =></span><span class="k1"> CheckForAnyAbility</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+<p>يمكن إسناد البرمجية الوسيطة <code dir="ltr">abilities</code> إلى مسار (route) للتحقق من أن رمز الطلب الوارد يملك جميع القدرات المدرجة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/orders'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Token has both "check-status" and "place-orders" abilities...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">([</span><span class="k4">'auth:sanctum'</span><span class="k2">, </span><span class="k4">'abilities:check-status,place-orders'</span><span class="k2">]);</span></span></code></pre></div>
+<p>ويمكن إسناد البرمجية الوسيطة <code dir="ltr">ability</code> إلى مسار للتحقق من أن رمز الطلب الوارد يملك <em>قدرة واحدة على الأقل</em> من القدرات المدرجة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/orders'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Token has the "check-status" or "place-orders" ability...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">([</span><span class="k4">'auth:sanctum'</span><span class="k2">, </span><span class="k4">'ability:check-status,place-orders'</span><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="first-party-ui-initiated-requests">الطلبات الصادرة من واجهة تطبيقك<a class="anchor" href="#first-party-ui-initiated-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لتسهيل الأمر، سيُرجع التابع <code dir="ltr">tokenCan</code> دائمًا القيمة <code dir="ltr">true</code> إذا كان الطلب الوارد المصادَق عليه صادرًا من تطبيق SPA التابع لك وكنت تستخدم <a href="#spa-authentication">مصادقة SPA</a> المدمجة في Sanctum.</p>
+<p>ومع ذلك، لا يعني هذا بالضرورة أن على تطبيقك السماح للمستخدم بتنفيذ الإجراء. فعادةً ستحدد <a href="/php-docs-ar/docs/authorization/#creating-policies">سياسات التفويض</a> (authorization policies) في تطبيقك ما إذا كان الرمز قد مُنح صلاحية تنفيذ القدرات، وستتحقق كذلك من أن نسخة المستخدم نفسها مسموح لها بتنفيذ الإجراء.</p>
+<p>فمثلًا، إذا تخيلنا تطبيقًا يدير الخوادم، فقد يعني ذلك التحقق من أن الرمز مخوَّل بتحديث الخوادم <strong>وأن</strong> الخادم يخص المستخدم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $server</span><span class="k0">-></span><span class="k2">user_id </span><span class="k0">&#x26;&#x26;</span></span>
+<span class="line"><span class="k2">       $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">tokenCan</span><span class="k2">(</span><span class="k4">'server:update'</span><span class="k2">);</span></span></code></pre></div>
+<p>قد يبدو غريبًا في البداية السماح باستدعاء التابع <code dir="ltr">tokenCan</code> وإرجاعه دائمًا <code dir="ltr">true</code> للطلبات الصادرة من واجهة تطبيقك نفسه؛ ومع ذلك فمن المريح أن تفترض دائمًا وجود رمز API يمكن فحصه عبر التابع <code dir="ltr">tokenCan</code>. وبهذا النهج، يمكنك دائمًا استدعاء التابع <code dir="ltr">tokenCan</code> داخل سياسات التفويض في تطبيقك دون القلق بشأن ما إذا كان الطلب قد صدر من واجهة تطبيقك أو من أحد مستهلكي API الخاص بك من الأطراف الخارجية.</p>
+
+<h3 id="protecting-routes">حماية المسارات<a class="anchor" href="#protecting-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لحماية المسارات بحيث يجب مصادقة جميع الطلبات الواردة، ينبغي إرفاق حارس المصادقة <code dir="ltr">sanctum</code> بالمسارات المحمية في ملفي المسارات <code dir="ltr">routes/web.php</code> و<code dir="ltr">routes/api.php</code>. وسيضمن هذا الحارس أن تكون الطلبات الواردة إما طلبات ذات حالة (stateful) مصادَقًا عليها عبر ملفات تعريف الارتباط، أو طلبات تحتوي على ترويسة رمز API صالحة إذا كان الطلب من طرف خارجي.</p>
+<p>قد تتساءل لماذا نقترح مصادقة المسارات في الملف <code dir="ltr">routes/web.php</code> باستخدام الحارس <code dir="ltr">sanctum</code>. تذكّر أن Sanctum سيحاول أولًا مصادقة الطلبات الواردة باستخدام ملف تعريف ارتباط مصادقة الجلسة المعتاد في Laravel. وإذا لم يكن ملف تعريف الارتباط هذا موجودًا، فسيحاول Sanctum مصادقة الطلب باستخدام رمز في الترويسة <code dir="ltr">Authorization</code> للطلب. وإضافة إلى ذلك، فإن مصادقة جميع الطلبات باستخدام Sanctum تضمن أن نتمكن دائمًا من استدعاء التابع <code dir="ltr">tokenCan</code> على نسخة المستخدم المصادَق عليه حاليًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'auth:sanctum'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="revoking-tokens">إلغاء الرموز<a class="anchor" href="#revoking-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك «إلغاء» الرموز بحذفها من قاعدة بياناتك باستخدام العلاقة <code dir="ltr">tokens</code> التي توفرها السمة (trait) <code dir="ltr">Laravel\Sanctum\HasApiTokens</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Revoke all tokens...</span></span>
+<span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">tokens</span><span class="k2">()</span><span class="k0">-></span><span class="k3">delete</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Revoke the token that was used to authenticate the current request...</span></span>
+<span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">currentAccessToken</span><span class="k2">()</span><span class="k0">-></span><span class="k3">delete</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Revoke a specific token...</span></span>
+<span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">tokens</span><span class="k2">()</span><span class="k0">-></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">, $tokenId)</span><span class="k0">-></span><span class="k3">delete</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="token-expiration">انتهاء صلاحية الرموز<a class="anchor" href="#token-expiration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، لا تنتهي صلاحية رموز Sanctum أبدًا ولا يمكن إبطالها إلا عبر <a href="#revoking-tokens">إلغاء الرمز</a>. ومع ذلك، إذا أردت ضبط مدة انتهاء صلاحية لرموز API في تطبيقك، فيمكنك ذلك عبر خيار الإعدادات <code dir="ltr">expiration</code> المعرَّف في ملف الإعدادات <code dir="ltr">sanctum</code> في تطبيقك. ويحدد هذا الخيار عدد الدقائق التي تمضي قبل أن يُعدّ الرمز المُصدَر منتهي الصلاحية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'expiration'</span><span class="k0"> =></span><span class="k1"> 525600</span><span class="k2">,</span></span></code></pre></div>
+<p>وإذا أردت تحديد وقت انتهاء صلاحية كل رمز على حدة، فيمكنك ذلك بتمرير وقت الانتهاء وسيطًا ثالثًا إلى التابع <code dir="ltr">createToken</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k3">createToken</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'token-name'</span><span class="k2">, [</span><span class="k4">'*'</span><span class="k2">], </span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">weeks</span><span class="k2">: </span><span class="k1">1</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">)</span><span class="k0">-></span><span class="k2">plainTextToken;</span></span></code></pre></div>
+<p>وإذا ضبطت مدة انتهاء صلاحية للرموز في تطبيقك، فقد ترغب أيضًا في <a href="/php-docs-ar/docs/scheduling/">جدولة مهمة</a> لتقليم (prune) الرموز المنتهية الصلاحية في تطبيقك. ولحسن الحظ، يتضمن Sanctum أمر Artisan باسم <code dir="ltr">sanctum:prune-expired</code> يمكنك استخدامه لتحقيق ذلك. فمثلًا، يمكنك ضبط مهمة مجدولة لحذف جميع سجلات الرموز المنتهية الصلاحية في قاعدة البيانات التي مضى على انتهائها 24 ساعة على الأقل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'sanctum:prune-expired --hours=24'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="spa-authentication">مصادقة SPA<a class="anchor" href="#spa-authentication" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>وُجد Sanctum أيضًا لتوفير طريقة بسيطة لمصادقة التطبيقات أحادية الصفحة (SPAs) التي تحتاج إلى التواصل مع API مبني على Laravel. وقد توجد هذه التطبيقات في المستودع نفسه الذي يحتوي تطبيق Laravel، أو في مستودع منفصل تمامًا.</p>
+<p>ولا يستخدم Sanctum في هذه الميزة أي نوع من الرموز. وإنما يستخدم خدمات مصادقة الجلسة القائمة على ملفات تعريف الارتباط المدمجة في Laravel. ويمنح هذا النهج في المصادقة مزايا الحماية من CSRF ومصادقة الجلسة، كما يحمي من تسرّب بيانات اعتماد المصادقة عبر XSS.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لكي تنجح المصادقة، يجب أن يتشارك تطبيق SPA وAPI النطاق (domain) من المستوى الأعلى نفسه. ومع ذلك، يمكن وضعهما على نطاقات فرعية مختلفة. وإضافة إلى ذلك، ينبغي أن تتأكد من إرسال الترويسة <code dir="ltr">Accept: application/json</code> مع إحدى الترويستين <code dir="ltr">Referer</code> أو <code dir="ltr">Origin</code> في طلبك.</p>
+</div>
+
+<h3 id="spa-configuration">الإعدادات<a class="anchor" href="#spa-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="configuring-your-first-party-domains">إعداد نطاقات تطبيقك<a class="anchor" href="#configuring-your-first-party-domains" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>أولًا، ينبغي أن تحدد النطاقات التي سيرسل منها تطبيق SPA طلباته. ويمكنك ضبط هذه النطاقات باستخدام خيار الإعدادات <code dir="ltr">stateful</code> في ملف الإعدادات <code dir="ltr">sanctum</code>. ويحدد هذا الخيار النطاقات التي ستحافظ على مصادقة «ذات حالة» (stateful) باستخدام ملفات تعريف ارتباط جلسة Laravel عند إرسال الطلبات إلى API الخاص بك.</p>
+<p>ولمساعدتك في إعداد نطاقات تطبيقك ذات الحالة، يوفّر Sanctum دالتين مساعدتين يمكنك تضمينهما في الإعدادات. الأولى، <code dir="ltr">Sanctum::currentApplicationUrlWithPort()</code>، تُرجع رابط URL الحالي للتطبيق من متغير البيئة <code dir="ltr">APP_URL</code>. والثانية، <code dir="ltr">Sanctum::currentRequestHost()</code>، تحقن عنصرًا نائبًا (placeholder) في قائمة النطاقات ذات الحالة، يُستبدل وقت التشغيل بمضيف (host) الطلب الحالي، بحيث تُعدّ جميع الطلبات ذات النطاق نفسه ذات حالة.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>إذا كنت تصل إلى تطبيقك عبر رابط URL يتضمن منفذًا (<code dir="ltr">127.0.0.1:8000</code>)، فتأكد من تضمين رقم المنفذ مع النطاق.</p>
+</div>
+
+<h4 id="sanctum-middleware">البرمجية الوسيطة لـSanctum<a class="anchor" href="#sanctum-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد ذلك، ينبغي أن تُعلم Laravel بأن الطلبات الواردة من تطبيق SPA الخاص بك يمكنها المصادقة باستخدام ملفات تعريف ارتباط جلسة Laravel، مع الاستمرار في السماح للطلبات الصادرة من أطراف خارجية أو من تطبيقات الجوال بالمصادقة باستخدام رموز API. ويمكن تحقيق ذلك بسهولة باستدعاء التابع <code dir="ltr">statefulApi</code> الخاص بالبرمجيات الوسيطة في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">statefulApi</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+
+<h4 id="cors-and-cookies">CORS وملفات تعريف الارتباط<a class="anchor" href="#cors-and-cookies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا واجهت مشكلة في المصادقة مع تطبيقك من تطبيق SPA يعمل على نطاق فرعي منفصل، فمن المرجح أنك أخطأت في ضبط إعدادات CORS (مشاركة الموارد عبر الأصول المختلفة) أو إعدادات ملف تعريف ارتباط الجلسة.</p>
+<p>لا يُنشر ملف الإعدادات <code dir="ltr">config/cors.php</code> افتراضيًا. وإذا احتجت إلى تخصيص خيارات CORS في Laravel، فينبغي أن تنشر ملف الإعدادات الكامل <code dir="ltr">cors</code> باستخدام أمر Artisan <code dir="ltr">config:publish</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> config:publish</span><span class="k4"> cors</span></span></code></pre></div>
+<p>بعد ذلك، تأكد من أن إعدادات CORS في تطبيقك تُرجع الترويسة <code dir="ltr">Access-Control-Allow-Credentials</code> بالقيمة <code dir="ltr">True</code>. ويمكن تحقيق ذلك بضبط الخيار <code dir="ltr">supports_credentials</code> على <code dir="ltr">true</code> في ملف الإعدادات <code dir="ltr">config/cors.php</code> في تطبيقك.</p>
+<p>وإضافة إلى ذلك، ينبغي تفعيل الخيارين <code dir="ltr">withCredentials</code> و<code dir="ltr">withXSRFToken</code> في نسخة <code dir="ltr">axios</code> العامة في تطبيقك. ويمكن فعل ذلك في الملف <code dir="ltr">resources/js/app.js</code>. وإذا كنت لا تستخدم Axios لإجراء طلبات HTTP من واجهتك الأمامية، فينبغي أن تجري الإعداد المكافئ في عميل HTTP الخاص بك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">axios.defaults.withCredentials </span><span class="k0">=</span><span class="k1"> true</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">axios.defaults.withXSRFToken </span><span class="k0">=</span><span class="k1"> true</span><span class="k2">;</span></span></code></pre></div>
+<p>وأخيرًا، تأكد من أن إعدادات نطاق ملف تعريف ارتباط الجلسة في تطبيقك تدعم أي نطاق فرعي من نطاقك الجذر. ويمكنك تحقيق ذلك بإضافة <code dir="ltr">.</code> في بداية النطاق في ملف الإعدادات <code dir="ltr">config/session.php</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'domain'</span><span class="k0"> =></span><span class="k4"> '.domain.com'</span><span class="k2">,</span></span></code></pre></div>
+
+<h3 id="spa-authenticating">المصادقة<a class="anchor" href="#spa-authenticating" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="csrf-protection">الحماية من CSRF<a class="anchor" href="#csrf-protection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لمصادقة تطبيق SPA، ينبغي أن ترسل صفحة «تسجيل الدخول» في تطبيق SPA أولًا طلبًا إلى نقطة النهاية (endpoint) <code dir="ltr">/sanctum/csrf-cookie</code> لتهيئة الحماية من CSRF للتطبيق:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">axios.</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/sanctum/csrf-cookie'</span><span class="k2">).</span><span class="k3">then</span><span class="k2">(</span><span class="k7">response</span><span class="k0"> =></span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">    // Login...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>أثناء هذا الطلب، سيضبط Laravel ملف تعريف ارتباط باسم <code dir="ltr">XSRF-TOKEN</code> يحتوي على رمز CSRF الحالي. وينبغي بعد ذلك فك ترميز هذا الرمز (URL decode) وتمريره في الترويسة <code dir="ltr">X-XSRF-TOKEN</code> في الطلبات اللاحقة، وهو ما تفعله بعض مكتبات عملاء HTTP تلقائيًا، مثل Axios وAngular HttpClient. وإذا لم تضبط مكتبة HTTP في JavaScript لديك القيمة نيابةً عنك، فسيتعين عليك ضبط الترويسة <code dir="ltr">X-XSRF-TOKEN</code> يدويًا لتطابق القيمة بعد فك ترميزها من ملف تعريف الارتباط <code dir="ltr">XSRF-TOKEN</code> الذي يضبطه هذا المسار.</p>
+
+<h4 id="logging-in">تسجيل الدخول<a class="anchor" href="#logging-in" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد تهيئة الحماية من CSRF، ينبغي أن ترسل طلب <code dir="ltr">POST</code> إلى المسار <code dir="ltr">/login</code> في تطبيق Laravel. ويمكن <a href="/php-docs-ar/docs/authentication/#authenticating-users">تنفيذ هذا المسار يدويًا</a> أو باستخدام حزمة مصادقة بلا واجهة (headless) مثل <a href="/php-docs-ar/docs/fortify/" dir="ltr">Laravel Fortify</a>.</p>
+<p>وإذا نجح طلب تسجيل الدخول، فستصبح مصادَقًا عليك، وستُصادَق الطلبات اللاحقة إلى مسارات تطبيقك تلقائيًا عبر ملف تعريف ارتباط الجلسة الذي أصدره تطبيق Laravel لعميلك. وإضافة إلى ذلك، بما أن تطبيقك أرسل أصلًا طلبًا إلى المسار <code dir="ltr">/sanctum/csrf-cookie</code>، فينبغي أن تحظى الطلبات اللاحقة بالحماية من CSRF تلقائيًا ما دام عميل HTTP في JavaScript يرسل قيمة ملف تعريف الارتباط <code dir="ltr">XSRF-TOKEN</code> في الترويسة <code dir="ltr">X-XSRF-TOKEN</code>.</p>
+<p>وبالطبع، إذا انتهت جلسة المستخدم بسبب عدم النشاط، فقد تتلقى الطلبات اللاحقة إلى تطبيق Laravel استجابة خطأ HTTP برمز 401 أو 419. وفي هذه الحالة، ينبغي أن تعيد توجيه المستخدم إلى صفحة تسجيل الدخول في تطبيق SPA.</p>
+<p>وبما أن هذا النهج في مصادقة SPA يعتمد على الجلسة، فيمكنك استخدام خدمات المصادقة القياسية في Laravel، بما فيها وظيفة <a href="/php-docs-ar/docs/authentication/#remembering-users">«تذكّرني»</a>.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لك حرية كتابة نقطة النهاية <code dir="ltr">/login</code> الخاصة بك؛ ومع ذلك ينبغي أن تتأكد من أنها تصادق المستخدم باستخدام <a href="/php-docs-ar/docs/authentication/#authenticating-users">خدمات المصادقة القياسية القائمة على الجلسة التي يوفرها Laravel</a>. وعادةً يعني ذلك استخدام حارس المصادقة <code dir="ltr">web</code>.</p>
+</div>
+
+<h3 id="protecting-spa-routes">حماية المسارات<a class="anchor" href="#protecting-spa-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لحماية المسارات بحيث يجب مصادقة جميع الطلبات الواردة، ينبغي إرفاق حارس المصادقة <code dir="ltr">sanctum</code> بمسارات API في الملف <code dir="ltr">routes/api.php</code>. وسيضمن هذا الحارس أن تكون الطلبات الواردة إما طلبات ذات حالة مصادَقًا عليها من تطبيق SPA الخاص بك، أو طلبات تحتوي على ترويسة رمز API صالحة إذا كان الطلب من طرف خارجي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'auth:sanctum'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="authorizing-private-broadcast-channels">تفويض قنوات البث الخاصة<a class="anchor" href="#authorizing-private-broadcast-channels" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان تطبيق SPA يحتاج إلى المصادقة مع <a href="/php-docs-ar/docs/broadcasting/#authorizing-channels">قنوات البث الخاصة / قنوات الحضور</a> (private / presence broadcast channels)، فينبغي أن تحذف العنصر <code dir="ltr">channels</code> من التابع <code dir="ltr">withRouting</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك. وبدلًا من ذلك، استدعِ التابع <code dir="ltr">withBroadcasting</code> لتتمكن من تحديد البرمجية الوسيطة الصحيحة لمسارات البث في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Application</span><span class="k0">::</span><span class="k3">configure</span><span class="k2">(</span><span class="k3">basePath</span><span class="k2">: </span><span class="k1">dirname</span><span class="k2">(</span><span class="k1">__DIR__</span><span class="k2">))</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">withRouting</span><span class="k2">(</span></span>
+<span class="line"><span class="k3">        web</span><span class="k2">: </span><span class="k1">__DIR__</span><span class="k0">.</span><span class="k4">'/../routes/web.php'</span><span class="k2">,</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    )</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">withBroadcasting</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">        __DIR__</span><span class="k0">.</span><span class="k4">'/../routes/channels.php'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        [</span><span class="k4">'prefix'</span><span class="k0"> =></span><span class="k4"> 'api'</span><span class="k2">, </span><span class="k4">'middleware'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'api'</span><span class="k2">, </span><span class="k4">'auth:sanctum'</span><span class="k2">]],</span></span>
+<span class="line"><span class="k2">    )</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
+<p>بعد ذلك، لكي تنجح طلبات التفويض من Pusher، ستحتاج إلى توفير <code dir="ltr">authorizer</code> مخصص لـPusher عند تهيئة <a href="/php-docs-ar/docs/broadcasting/#client-side-installation" dir="ltr">Laravel Echo</a>. ويتيح ذلك لتطبيقك ضبط Pusher لاستخدام نسخة <code dir="ltr">axios</code> <a href="#cors-and-cookies">المضبوطة ضبطًا صحيحًا للطلبات عبر النطاقات المختلفة</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">window.Echo </span><span class="k0">=</span><span class="k0"> new</span><span class="k3"> Echo</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    broadcaster: </span><span class="k4">"pusher"</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    cluster: </span><span class="k0">import</span><span class="k2">.</span><span class="k1">meta</span><span class="k2">.env.</span><span class="k1">VITE_PUSHER_APP_CLUSTER</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    encrypted: </span><span class="k1">true</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    key: </span><span class="k0">import</span><span class="k2">.</span><span class="k1">meta</span><span class="k2">.env.</span><span class="k1">VITE_PUSHER_APP_KEY</span><span class="k2">,</span></span>
+<span class="line"><span class="k3">    authorizer</span><span class="k2">: (</span><span class="k7">channel</span><span class="k2">, </span><span class="k7">options</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> {</span></span>
+<span class="line"><span class="k3">            authorize</span><span class="k2">: (</span><span class="k7">socketId</span><span class="k2">, </span><span class="k7">callback</span><span class="k2">) </span><span class="k0">=></span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">                axios.</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/api/broadcasting/auth'</span><span class="k2">, {</span></span>
+<span class="line"><span class="k2">                    socket_id: socketId,</span></span>
+<span class="line"><span class="k2">                    channel_name: channel.name</span></span>
+<span class="line"><span class="k2">                })</span></span>
+<span class="line"><span class="k2">                .</span><span class="k3">then</span><span class="k2">(</span><span class="k7">response</span><span class="k0"> =></span><span class="k2"> {</span></span>
+<span class="line"><span class="k3">                    callback</span><span class="k2">(</span><span class="k1">false</span><span class="k2">, response.data);</span></span>
+<span class="line"><span class="k2">                })</span></span>
+<span class="line"><span class="k2">                .</span><span class="k3">catch</span><span class="k2">(</span><span class="k7">error</span><span class="k0"> =></span><span class="k2"> {</span></span>
+<span class="line"><span class="k3">                    callback</span><span class="k2">(</span><span class="k1">true</span><span class="k2">, error);</span></span>
+<span class="line"><span class="k2">                });</span></span>
+<span class="line"><span class="k2">            }</span></span>
+<span class="line"><span class="k2">        };</span></span>
+<span class="line"><span class="k2">    },</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+
+<h2 id="mobile-application-authentication">مصادقة تطبيقات الجوال<a class="anchor" href="#mobile-application-authentication" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك أيضًا استخدام رموز Sanctum لمصادقة طلبات تطبيق الجوال الخاص بك إلى API. وعملية مصادقة طلبات تطبيقات الجوال مشابهة لمصادقة طلبات API من الأطراف الخارجية؛ إلا أن هناك فروقًا صغيرة في طريقة إصدار رموز API.</p>
+
+<h3 id="issuing-mobile-api-tokens">إصدار رموز API<a class="anchor" href="#issuing-mobile-api-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>للبدء، أنشئ مسارًا يقبل البريد الإلكتروني / اسم المستخدم وكلمة المرور واسم الجهاز، ثم يستبدل بهذه البيانات رمز Sanctum جديدًا. و«اسم الجهاز» الممرَّر إلى نقطة النهاية هذه غرضه التعريف فقط، ويمكن أن يكون أي قيمة تريدها. وبصورة عامة، ينبغي أن تكون قيمة اسم الجهاز اسمًا يتعرف عليه المستخدم، مثل «iPhone 17 الخاص بـNuno».</p>
+<p>وعادةً سترسل طلبًا إلى نقطة نهاية الرمز من شاشة «تسجيل الدخول» في تطبيق الجوال. وستُرجع نقطة النهاية رمز API بصيغته النصية الصريحة، ويمكن بعد ذلك تخزينه على الجهاز المحمول واستخدامه لإجراء طلبات API إضافية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Hash</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Validation\ValidationException</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/sanctum/token'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k2">    $request</span><span class="k0">-></span><span class="k3">validate</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        'email'</span><span class="k0"> =></span><span class="k4"> 'required|email'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'password'</span><span class="k0"> =></span><span class="k4"> 'required'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'device_name'</span><span class="k0"> =></span><span class="k4"> 'required'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">, $request</span><span class="k0">-></span><span class="k2">email)</span><span class="k0">-></span><span class="k3">first</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> (</span><span class="k0">!</span><span class="k2"> $user </span><span class="k0">||</span><span class="k0"> !</span><span class="k1"> Hash</span><span class="k0">::</span><span class="k3">check</span><span class="k2">($request</span><span class="k0">-></span><span class="k2">password, $user</span><span class="k0">-></span><span class="k2">password)) {</span></span>
+<span class="line"><span class="k0">        throw</span><span class="k1"> ValidationException</span><span class="k0">::</span><span class="k3">withMessages</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">            'email'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'The provided credentials are incorrect.'</span><span class="k2">],</span></span>
+<span class="line"><span class="k2">        ]);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k3">createToken</span><span class="k2">($request</span><span class="k0">-></span><span class="k2">device_name)</span><span class="k0">-></span><span class="k2">plainTextToken;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وعندما يستخدم تطبيق الجوال الرمز لإجراء طلب API إلى تطبيقك، ينبغي أن يمرّره في الترويسة <code dir="ltr">Authorization</code> بوصفه رمز <code dir="ltr">Bearer</code>.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>عند إصدار الرموز لتطبيق جوال، يمكنك أيضًا تحديد <a href="#token-abilities">قدرات الرموز</a>.</p>
+</div>
+
+<h3 id="protecting-mobile-api-routes">حماية المسارات<a class="anchor" href="#protecting-mobile-api-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>كما سبق ذكره، يمكنك حماية المسارات بحيث يجب مصادقة جميع الطلبات الواردة، بإرفاق حارس المصادقة <code dir="ltr">sanctum</code> بالمسارات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'auth:sanctum'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="revoking-mobile-api-tokens">إلغاء الرموز<a class="anchor" href="#revoking-mobile-api-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>للسماح للمستخدمين بإلغاء رموز API الصادرة للأجهزة المحمولة، يمكنك عرضها بأسمائها، مع زر «إلغاء» (Revoke)، في جزء «إعدادات الحساب» من واجهة تطبيق الويب. وعندما ينقر المستخدم على زر «إلغاء»، يمكنك حذف الرمز من قاعدة البيانات. وتذكّر أنه يمكنك الوصول إلى رموز API الخاصة بالمستخدم عبر العلاقة <code dir="ltr">tokens</code> التي توفرها السمة (trait) <code dir="ltr">Laravel\Sanctum\HasApiTokens</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Revoke all tokens...</span></span>
+<span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">tokens</span><span class="k2">()</span><span class="k0">-></span><span class="k3">delete</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Revoke a specific token...</span></span>
+<span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">tokens</span><span class="k2">()</span><span class="k0">-></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">, $tokenId)</span><span class="k0">-></span><span class="k3">delete</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="testing">الاختبار<a class="anchor" href="#testing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>أثناء الاختبار، يمكن استخدام التابع <code dir="ltr">Sanctum::actingAs</code> لمصادقة مستخدم وتحديد القدرات التي ينبغي منحها لرمزه:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c118t0" aria-controls="c118p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c118t1" aria-controls="c118p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c118p0" aria-labelledby="c118t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Sanctum\Sanctum</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'task list can be retrieved'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    Sanctum</span><span class="k0">::</span><span class="k3">actingAs</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">        User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">        [</span><span class="k4">'view-tasks'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/api/task'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response</span><span class="k0">-></span><span class="k3">assertOk</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c118p1" aria-labelledby="c118t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Sanctum\Sanctum</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> test_task_list_can_be_retrieved</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Sanctum</span><span class="k0">::</span><span class="k3">actingAs</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">        User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">        [</span><span class="k4">'view-tasks'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/api/task'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $response</span><span class="k0">-></span><span class="k3">assertOk</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+<p>وإذا أردت منح الرمز جميع القدرات، فينبغي أن تضمّن <code dir="ltr">*</code> في قائمة القدرات الممرَّرة إلى التابع <code dir="ltr">actingAs</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Sanctum</span><span class="k0">::</span><span class="k3">actingAs</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">    User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">    [</span><span class="k4">'*'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/sail/"><small>السابق</small><bdi dir="ltr">Laravel Sail</bdi></a><a class="next" href="/php-docs-ar/docs/scout/"><small>التالي</small><bdi dir="ltr">Laravel Scout</bdi></a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><a href="#how-it-works">كيف يعمل</a></li>
+</ul>
+</li>
+<li><a href="#installation">التثبيت</a></li>
+<li><a href="#configuration">الإعدادات</a>
+<ul>
+<li><a href="#overriding-default-models">تجاوز النماذج الافتراضية</a></li>
+</ul>
+</li>
+<li><a href="#api-token-authentication">مصادقة رموز API</a>
+<ul>
+<li><a href="#issuing-api-tokens">إصدار رموز API</a></li>
+<li><a href="#token-abilities">قدرات الرموز</a></li>
+<li><a href="#protecting-routes">حماية المسارات</a></li>
+<li><a href="#revoking-tokens">إلغاء الرموز</a></li>
+<li><a href="#token-expiration">انتهاء صلاحية الرموز</a></li>
+</ul>
+</li>
+<li><a href="#spa-authentication">مصادقة SPA</a>
+<ul>
+<li><a href="#spa-configuration">الإعدادات</a></li>
+<li><a href="#spa-authenticating">المصادقة</a></li>
+<li><a href="#protecting-spa-routes">حماية المسارات</a></li>
+<li><a href="#authorizing-private-broadcast-channels">تفويض قنوات البث الخاصة</a></li>
+</ul>
+</li>
+<li><a href="#mobile-application-authentication">مصادقة تطبيقات الجوال</a>
+<ul>
+<li><a href="#issuing-mobile-api-tokens">إصدار رموز API</a></li>
+<li><a href="#protecting-mobile-api-routes">حماية المسارات</a></li>
+<li><a href="#revoking-mobile-api-tokens">إلغاء الرموز</a></li>
+</ul>
+</li>
+<li><a href="#testing">الاختبار</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

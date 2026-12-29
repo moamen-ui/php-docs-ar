@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحماية من CSRF | توثيق Laravel بالعربية</title>
+<meta name="description" content="تزوير الطلبات عبر المواقع (cross-site request forgery) نوع من الهجمات الخبيثة تُنفَّذ فيه أوامر غير مصرّح بها نيابةً عن مستخدم مصادَق عليه. لحسن الحظ، يسهّل Laravel…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/csrf/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/csrf/">
+<meta property="og:title" content="الحماية من CSRF | توثيق Laravel بالعربية">
+<meta property="og:description" content="تزوير الطلبات عبر المواقع (cross-site request forgery) نوع من الهجمات الخبيثة تُنفَّذ فيه أوامر غير مصرّح بها نيابةً عن مستخدم مصادَق عليه. لحسن الحظ، يسهّل Laravel…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/csrf" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details open><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/" aria-current="page">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الأساسيات</p>
+<article data-pagefind-body data-pagefind-meta="section:الأساسيات">
+<h1>الحماية من CSRF</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#csrf-introduction">مقدمة</a></li>
+<li><a href="#preventing-csrf-requests">منع طلبات CSRF</a>
+<ul>
+<li><a href="#origin-verification">التحقق من المصدر</a></li>
+<li><a href="#csrf-excluding-uris">استثناء عناوين URI من الحماية من CSRF</a></li>
+</ul>
+</li>
+<li><bdi dir="ltr"><a href="#csrf-x-csrf-token" dir="ltr">X-CSRF-TOKEN</a></bdi></li>
+<li><bdi dir="ltr"><a href="#csrf-x-xsrf-token" dir="ltr">X-XSRF-TOKEN</a></bdi></li>
+</ul></details>
+
+
+
+<h2 id="csrf-introduction">مقدمة<a class="anchor" href="#csrf-introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تزوير الطلبات عبر المواقع (cross-site request forgery) نوع من الهجمات الخبيثة تُنفَّذ فيه أوامر غير مصرّح بها نيابةً عن مستخدم مصادَق عليه. لحسن الحظ، يسهّل Laravel حماية تطبيقك من هجمات <a href="https://en.wikipedia.org/wiki/Cross-site_request_forgery">تزوير الطلبات عبر المواقع</a> (CSRF).</p>
+
+<h4 id="csrf-explanation">شرح الثغرة<a class="anchor" href="#csrf-explanation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إن لم تكن على دراية بتزوير الطلبات عبر المواقع، فلنناقش مثالًا على كيفية استغلال هذه الثغرة. تخيّل أن تطبيقك يحتوي على مسار (route) <code dir="ltr">/user/email</code> يقبل طلب <code dir="ltr">POST</code> لتغيير البريد الإلكتروني للمستخدم المصادَق عليه. من المرجح أن يتوقع هذا المسار حقل إدخال <code dir="ltr">email</code> يحمل عنوان البريد الذي يرغب المستخدم في البدء باستخدامه.</p>
+<p>من دون الحماية من CSRF، يمكن لموقع خبيث إنشاء نموذج HTML (form) يشير إلى المسار <code dir="ltr">/user/email</code> في تطبيقك ويرسل عنوان البريد الإلكتروني الخاص بالمستخدم الخبيث:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">form</span><span class="k3"> action</span><span class="k2">=</span><span class="k4">"https://your-application.com/user/email"</span><span class="k3"> method</span><span class="k2">=</span><span class="k4">"POST"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">input</span><span class="k3"> type</span><span class="k2">=</span><span class="k4">"email"</span><span class="k3"> value</span><span class="k2">=</span><span class="k4">"malicious-email@example.com"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">form</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">script</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    document.forms[</span><span class="k1">0</span><span class="k2">].</span><span class="k3">submit</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">script</span><span class="k2">></span></span></code></pre></div>
+<p>إذا أرسل الموقع الخبيث النموذج تلقائيًا عند تحميل الصفحة، فكل ما يحتاجه المستخدم الخبيث هو استدراج أحد مستخدمي تطبيقك غير المنتبهين إلى زيارة موقعه، فيتغيّر بريد ذلك المستخدم في تطبيقك إلى بريد المهاجم.</p>
+<p>لمنع هذه الثغرة، يجب أن نفحص كل طلب وارد من نوع <code dir="ltr">POST</code> أو <code dir="ltr">PUT</code> أو <code dir="ltr">PATCH</code> أو <code dir="ltr">DELETE</code> أو <code dir="ltr">QUERY</code> بحثًا عن قيمة سرّية في الجلسة لا يستطيع التطبيق الخبيث الوصول إليها.</p>
+
+<h2 id="preventing-csrf-requests">منع طلبات CSRF<a class="anchor" href="#preventing-csrf-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تحمي <a href="/php-docs-ar/docs/middleware/">البرمجية الوسيطة</a> (middleware) <code dir="ltr">Illuminate\Foundation\Http\Middleware\PreventRequestForgery</code>، المضمّنة افتراضيًا في مجموعة البرمجيات الوسيطة <code dir="ltr">web</code>، تطبيقك من تزوير الطلبات عبر المواقع بنهج من طبقتين.</p>
+<p>أولًا، تفحص البرمجية الوسيطة ترويسة <code dir="ltr">Sec-Fetch-Site</code> الخاصة بالمتصفح. تضبط المتصفحات الحديثة هذه الترويسة تلقائيًا في كل طلب، لتبيّن ما إذا كان الطلب قد صدر من المصدر نفسه (same origin) أو من الموقع نفسه (same site) أو من مصدر عبر المواقع (cross-site). إذا دلّت الترويسة على أن الطلب صدر من المصدر نفسه، يُسمح بالطلب فورًا دون أي تحقق من الرمز.</p>
+<p>إذا لم ينجح التحقق من المصدر، كأن يأتي الطلب من متصفح أقدم لا يرسل ترويسة <code dir="ltr">Sec-Fetch-Site</code> أو لأن الاتصال غير آمن، تعود البرمجية الوسيطة إلى التحقق التقليدي من رمز CSRF.</p>
+<p>يولّد Laravel تلقائيًا «رمزًا» (token) لـCSRF لكل <a href="/php-docs-ar/docs/session/">جلسة مستخدم</a> نشطة يديرها التطبيق. يُستخدم هذا الرمز للتحقق من أن المستخدم المصادَق عليه هو الشخص الذي يرسل الطلبات إلى التطبيق فعلًا. ولأن هذا الرمز مخزّن في جلسة المستخدم ويتغيّر في كل مرة يُعاد فيها توليد الجلسة، لا يستطيع التطبيق الخبيث الوصول إليه.</p>
+<p>يمكن الوصول إلى رمز CSRF الخاص بالجلسة الحالية عبر جلسة الطلب أو عبر الدالة المساعدة <code dir="ltr">csrf_token</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/token'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
+<span class="line"><span class="k2">    $token </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">token</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $token </span><span class="k0">=</span><span class="k3"> csrf_token</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>في أي وقت تعرّف فيه نموذج HTML من نوع «POST» أو «PUT» أو «PATCH» أو «DELETE» في تطبيقك، يجب أن تضمّن في النموذج حقل <code dir="ltr">_token</code> مخفيًا لرمز CSRF حتى تتمكن البرمجية الوسيطة الخاصة بالحماية من CSRF من التحقق من الطلب. وللتسهيل، يمكنك استخدام التوجيه (directive) <code dir="ltr">@csrf</code> في Blade لتوليد حقل الرمز المخفي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">form</span><span class="k3"> method</span><span class="k2">=</span><span class="k4">"POST"</span><span class="k3"> action</span><span class="k2">=</span><span class="k4">"/profile"</span><span class="k2">></span></span>
+<span class="line"><span class="k0">    @csrf</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    &#x3C;!-- Equivalent to... --></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">input</span><span class="k3"> type</span><span class="k2">=</span><span class="k4">"hidden"</span><span class="k3"> name</span><span class="k2">=</span><span class="k4">"_token"</span><span class="k3"> value</span><span class="k2">=</span><span class="k4">"</span><span class="k1">{{</span><span class="k3"> csrf_token</span><span class="k4">() </span><span class="k1">}}</span><span class="k4">"</span><span class="k2"> /></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">form</span><span class="k2">></span></span></code></pre></div>
+
+<h4 id="csrf-tokens-and-spas">رموز CSRF وتطبيقات الصفحة الواحدة<a class="anchor" href="#csrf-tokens-and-spas" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تبني تطبيق صفحة واحدة (SPA) يستخدم Laravel كواجهة خلفية لـAPI، فراجع <a href="/php-docs-ar/docs/sanctum/">توثيق Laravel Sanctum</a> لمعرفة كيفية المصادقة مع الـAPI والحماية من ثغرات CSRF.</p>
+
+<h3 id="origin-verification">التحقق من المصدر<a class="anchor" href="#origin-verification" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>كما ذُكر أعلاه، تفحص برمجية Laravel الوسيطة الخاصة بمنع تزوير الطلبات ترويسة <code dir="ltr">Sec-Fetch-Site</code> أولًا لتحديد ما إذا كان الطلب من المصدر نفسه. وافتراضيًا، إذا لم ينجح هذا الفحص، تعود البرمجية الوسيطة إلى التحقق من رمز CSRF.</p>
+<p>ولكن إذا أردت الاعتماد على التحقق من المصدر وحده وتعطيل الرجوع إلى رمز CSRF بالكامل، فيمكنك ذلك باستخدام التابع <code dir="ltr">preventRequestForgery</code> في ملف <code dir="ltr">bootstrap/app.php</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">preventRequestForgery</span><span class="k2">(</span><span class="k3">originOnly</span><span class="k2">: </span><span class="k1">true</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+<p>عند استخدام وضع المصدر فقط، تتلقى الطلبات التي تفشل في التحقق من المصدر استجابة HTTP برمز <code dir="ltr">403</code> بدلًا من الاستجابة <code dir="ltr">419</code> المرتبطة عادةً بعدم تطابق رمز CSRF.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لا ترسل المتصفحات ترويسة <code dir="ltr">Sec-Fetch-Site</code> إلا عبر اتصالات آمنة (HTTPS). إذا لم يكن تطبيقك مقدَّمًا عبر HTTPS، فلن يتوفر التحقق من المصدر وستعود البرمجية الوسيطة إلى التحقق من رمز CSRF.</p>
+</div>
+<p>إذا احتاج تطبيقك إلى قبول طلبات من نطاقات فرعية (subdomains)، كأن يقبل <code dir="ltr">dashboard.example.com</code> طلبات من <code dir="ltr">example.com</code>، فيمكنك السماح بالطلبات من الموقع نفسه (same-site) إضافةً إلى الطلبات من المصدر نفسه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">preventRequestForgery</span><span class="k2">(</span><span class="k3">allowSameSite</span><span class="k2">: </span><span class="k1">true</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+
+<h3 id="csrf-excluding-uris">استثناء عناوين URI من الحماية من CSRF<a class="anchor" href="#csrf-excluding-uris" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في استثناء مجموعة من عناوين URI من الحماية من CSRF. فمثلًا، إذا كنت تستخدم <a href="https://stripe.com" dir="ltr">Stripe</a> لمعالجة المدفوعات وتعتمد على نظام webhook الخاص بها، فستحتاج إلى استثناء مسار معالج webhook الخاص بـStripe من الحماية من CSRF، لأن Stripe لا تعرف أي رمز CSRF يجب إرساله إلى مساراتك.</p>
+<p>عادةً، يجب أن تضع هذا النوع من المسارات خارج مجموعة البرمجيات الوسيطة <code dir="ltr">web</code> التي يطبّقها Laravel على جميع المسارات في ملف <code dir="ltr">routes/web.php</code>. ومع ذلك، يمكنك أيضًا استثناء مسارات محددة بتمرير عناوين URI الخاصة بها إلى التابع <code dir="ltr">preventRequestForgery</code> في ملف <code dir="ltr">bootstrap/app.php</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
+<span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">preventRequestForgery</span><span class="k2">(</span><span class="k3">except</span><span class="k2">: [</span></span>
+<span class="line"><span class="k4">        'stripe/*'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'http://example.com/foo/bar'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'http://example.com/foo/*'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">})</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>للتسهيل، تُعطَّل البرمجية الوسيطة الخاصة بـCSRF تلقائيًا لجميع المسارات عند <a href="/php-docs-ar/docs/testing/">تشغيل الاختبارات</a>.</p>
+</div>
+
+<h2 id="csrf-x-csrf-token"><bdi dir="ltr">X-CSRF-TOKEN</bdi><a class="anchor" href="#csrf-x-csrf-token" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إضافةً إلى البحث عن رمز CSRF بوصفه معاملًا في طلب POST، ستفحص البرمجية الوسيطة <code dir="ltr">PreventRequestForgery</code> أيضًا ترويسة الطلب <code dir="ltr">X-CSRF-TOKEN</code>. يمكنك مثلًا تخزين الرمز في وسم HTML من نوع <code dir="ltr">meta</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> name</span><span class="k2">=</span><span class="k4">"csrf-token"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"</span><span class="k1">{{</span><span class="k3"> csrf_token</span><span class="k4">() </span><span class="k1">}}</span><span class="k4">"</span><span class="k2">></span></span></code></pre></div>
+<p>بعد ذلك، يمكنك توجيه مكتبة مثل jQuery لإضافة الرمز تلقائيًا إلى ترويسات جميع الطلبات. يوفّر هذا حماية بسيطة ومريحة من CSRF لتطبيقات AJAX التي تستخدم تقنيات JavaScript القديمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$.</span><span class="k3">ajaxSetup</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    headers: {</span></span>
+<span class="line"><span class="k4">        'X-CSRF-TOKEN'</span><span class="k2">: </span><span class="k3">$</span><span class="k2">(</span><span class="k4">'meta[name="csrf-token"]'</span><span class="k2">).</span><span class="k3">attr</span><span class="k2">(</span><span class="k4">'content'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h2 id="csrf-x-xsrf-token"><bdi dir="ltr">X-XSRF-TOKEN</bdi><a class="anchor" href="#csrf-x-xsrf-token" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يخزّن Laravel رمز CSRF الحالي في ملف تعريف ارتباط (cookie) مشفّر باسم <code dir="ltr">XSRF-TOKEN</code> يُضمَّن مع كل استجابة يولّدها إطار العمل. يمكنك استخدام قيمة هذا الملف لضبط ترويسة الطلب <code dir="ltr">X-XSRF-TOKEN</code>.</p>
+<p>يُرسل ملف تعريف الارتباط هذا أساسًا لتسهيل عمل المطوّر، لأن بعض أطر JavaScript ومكتباتها، مثل Angular وAxios، تضع قيمته تلقائيًا في ترويسة <code dir="ltr">X-XSRF-TOKEN</code> في الطلبات من المصدر نفسه.</p>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/middleware/"><small>السابق</small>البرمجيات الوسيطة (Middleware)</a><a class="next" href="/php-docs-ar/docs/controllers/"><small>التالي</small>المتحكّمات (Controllers)</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#csrf-introduction">مقدمة</a></li>
+<li><a href="#preventing-csrf-requests">منع طلبات CSRF</a>
+<ul>
+<li><a href="#origin-verification">التحقق من المصدر</a></li>
+<li><a href="#csrf-excluding-uris">استثناء عناوين URI من الحماية من CSRF</a></li>
+</ul>
+</li>
+<li><bdi dir="ltr"><a href="#csrf-x-csrf-token" dir="ltr">X-CSRF-TOKEN</a></bdi></li>
+<li><bdi dir="ltr"><a href="#csrf-x-xsrf-token" dir="ltr">X-XSRF-TOKEN</a></bdi></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Envoy | توثيق Laravel بالعربية</title>
+<meta name="description" content="Laravel Envoy أداة لتنفيذ المهام الشائعة التي تشغّلها على خوادمك البعيدة. باستخدام صياغة (syntax) على غرار Blade، يمكنك بسهولة إعداد مهام للنشر وأوامر Artisan وغيرها.…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/envoy/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/envoy/">
+<meta property="og:title" content="Laravel Envoy | توثيق Laravel بالعربية">
+<meta property="og:description" content="Laravel Envoy أداة لتنفيذ المهام الشائعة التي تشغّلها على خوادمك البعيدة. باستخدام صياغة (syntax) على غرار Blade، يمكنك بسهولة إعداد مهام للنشر وأوامر Artisan وغيرها.…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/envoy" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/" aria-current="page"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الحزم</p>
+<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<h1><bdi dir="ltr">Laravel Envoy</bdi></h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a></li>
+<li><a href="#writing-tasks">كتابة المهام</a>
+<ul>
+<li><a href="#defining-tasks">تعريف المهام</a></li>
+<li><a href="#multiple-servers">الخوادم المتعددة</a></li>
+<li><a href="#setup">الإعداد المسبق</a></li>
+<li><a href="#variables">المتغيرات</a></li>
+<li><a href="#stories">القصص</a></li>
+<li><a href="#completion-hooks">الخطافات</a></li>
+</ul>
+</li>
+<li><a href="#running-tasks">تشغيل المهام</a>
+<ul>
+<li><a href="#confirming-task-execution">تأكيد تنفيذ المهمة</a></li>
+</ul>
+</li>
+<li><a href="#notifications">الإشعارات</a>
+<ul>
+<li><bdi dir="ltr"><a href="#slack" dir="ltr">Slack</a></bdi></li>
+<li><bdi dir="ltr"><a href="#discord" dir="ltr">Discord</a></bdi></li>
+<li><bdi dir="ltr"><a href="#telegram" dir="ltr">Telegram</a></bdi></li>
+<li><bdi dir="ltr"><a href="#microsoft-teams" dir="ltr">Microsoft Teams</a></bdi></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p><a href="https://github.com/laravel/envoy" dir="ltr">Laravel Envoy</a> أداة لتنفيذ المهام الشائعة التي تشغّلها على خوادمك البعيدة. باستخدام صياغة (syntax) على غرار <a href="/php-docs-ar/docs/blade/" dir="ltr">Blade</a>، يمكنك بسهولة إعداد مهام للنشر وأوامر Artisan وغيرها. يدعم Envoy حاليًا نظامي التشغيل Mac وLinux فقط، لكن يمكن تشغيله على Windows باستخدام <a href="https://docs.microsoft.com/en-us/windows/wsl/install-win10" dir="ltr">WSL2</a>.</p>
+
+<h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>ثبّت Envoy أولًا في مشروعك باستخدام مدير الحزم Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/envoy</span><span class="k1"> --dev</span></span></code></pre></div>
+<p>بعد تثبيت Envoy، سيتوفر الملف التنفيذي الخاص به في المجلد <code dir="ltr">vendor/bin</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> vendor/bin/envoy</span></span></code></pre></div>
+
+<h2 id="writing-tasks">كتابة المهام<a class="anchor" href="#writing-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="defining-tasks">تعريف المهام<a class="anchor" href="#defining-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>المهام هي اللبنة الأساسية في Envoy. تحدّد المهمة أوامر الصدفة (shell) التي يجب أن تُنفَّذ على خوادمك البعيدة عند استدعاء المهمة. فمثلًا، يمكنك تعريف مهمة تنفّذ الأمر <code dir="ltr">php artisan queue:restart</code> على جميع الخوادم التي تشغّل عمّال قوائم الانتظار في تطبيقك.</p>
+<p>يجب تعريف جميع مهام Envoy في ملف <code dir="ltr">Envoy.blade.php</code> في جذر تطبيقك. إليك مثالًا للبدء:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@servers</span><span class="k2">([</span><span class="k4">'web'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'user@192.168.1.1'</span><span class="k2">], </span><span class="k4">'workers'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'user@192.168.1.2'</span><span class="k2">]])</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@task</span><span class="k2">(</span><span class="k4">'restart-queues'</span><span class="k2">, [</span><span class="k4">'on'</span><span class="k0"> =></span><span class="k4"> 'workers'</span><span class="k2">])</span></span>
+<span class="line"><span class="k2">    cd /home/user/example.com</span></span>
+<span class="line"><span class="k2">    php artisan queue:restart</span></span>
+<span class="line"><span class="k0">@endtask</span></span></code></pre></div>
+<p>كما ترى، تُعرَّف مصفوفة <code dir="ltr">@servers</code> في أعلى الملف، مما يتيح لك الإشارة إلى هذه الخوادم عبر الخيار <code dir="ltr">on</code> في تعريفات المهام. يجب أن يكون التصريح <code dir="ltr">@servers</code> دائمًا في سطر واحد. ضع داخل التصريحات <code dir="ltr">@task</code> أوامر الصدفة التي يجب تنفيذها على خوادمك عند استدعاء المهمة.</p>
+
+<h4 id="local-tasks">المهام المحلية<a class="anchor" href="#local-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك إجبار سكربت على العمل على حاسوبك المحلي بتحديد عنوان IP الخاص بالخادم على أنه <code dir="ltr">127.0.0.1</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@servers</span><span class="k2">([</span><span class="k4">'localhost'</span><span class="k0"> =></span><span class="k4"> '127.0.0.1'</span><span class="k2">])</span></span></code></pre></div>
+
+<h4 id="importing-envoy-tasks">استيراد مهام Envoy<a class="anchor" href="#importing-envoy-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>باستخدام التوجيه (directive) <code dir="ltr">@import</code> يمكنك استيراد ملفات Envoy أخرى لتُضاف قصصها (stories) ومهامها إلى ملفك. بعد استيراد الملفات، يمكنك تنفيذ المهام التي تحتوي عليها كما لو كانت معرّفة في ملف Envoy الخاص بك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">@import</span><span class="k2">(</span><span class="k4">'vendor/package/Envoy.blade.php'</span><span class="k2">)</span></span></code></pre></div>
+
+<h3 id="multiple-servers">الخوادم المتعددة<a class="anchor" href="#multiple-servers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتيح لك Envoy تشغيل مهمة على عدة خوادم بسهولة. أضف أولًا خوادم إضافية إلى التصريح <code dir="ltr">@servers</code>، وأعطِ كل خادم اسمًا فريدًا. بعد تعريف الخوادم الإضافية، يمكنك سرد كل خادم في المصفوفة <code dir="ltr">on</code> الخاصة بالمهمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@servers</span><span class="k2">([</span><span class="k4">'web-1'</span><span class="k0"> =></span><span class="k4"> '192.168.1.1'</span><span class="k2">, </span><span class="k4">'web-2'</span><span class="k0"> =></span><span class="k4"> '192.168.1.2'</span><span class="k2">])</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@task</span><span class="k2">(</span><span class="k4">'deploy'</span><span class="k2">, [</span><span class="k4">'on'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'web-1'</span><span class="k2">, </span><span class="k4">'web-2'</span><span class="k2">]])</span></span>
+<span class="line"><span class="k2">    cd /home/user/example.com</span></span>
+<span class="line"><span class="k2">    git pull origin </span><span class="k1">{{</span><span class="k2"> $branch </span><span class="k1">}}</span></span>
+<span class="line"><span class="k2">    php artisan migrate --force</span></span>
+<span class="line"><span class="k0">@endtask</span></span></code></pre></div>
+
+<h4 id="parallel-execution">التنفيذ المتوازي<a class="anchor" href="#parallel-execution" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، تُنفَّذ المهام على كل خادم بالتسلسل. أي إن المهمة تنتهي من العمل على الخادم الأول قبل أن تبدأ على الخادم الثاني. إذا أردت تشغيل مهمة على عدة خوادم بالتوازي، فأضف الخيار <code dir="ltr">parallel</code> إلى تعريف المهمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@servers</span><span class="k2">([</span><span class="k4">'web-1'</span><span class="k0"> =></span><span class="k4"> '192.168.1.1'</span><span class="k2">, </span><span class="k4">'web-2'</span><span class="k0"> =></span><span class="k4"> '192.168.1.2'</span><span class="k2">])</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@task</span><span class="k2">(</span><span class="k4">'deploy'</span><span class="k2">, [</span><span class="k4">'on'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'web-1'</span><span class="k2">, </span><span class="k4">'web-2'</span><span class="k2">], </span><span class="k4">'parallel'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">])</span></span>
+<span class="line"><span class="k2">    cd /home/user/example.com</span></span>
+<span class="line"><span class="k2">    git pull origin </span><span class="k1">{{</span><span class="k2"> $branch </span><span class="k1">}}</span></span>
+<span class="line"><span class="k2">    php artisan migrate --force</span></span>
+<span class="line"><span class="k0">@endtask</span></span></code></pre></div>
+
+<h3 id="setup">الإعداد المسبق<a class="anchor" href="#setup" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تحتاج أحيانًا إلى تنفيذ شيفرة PHP أيًّا كانت قبل تشغيل مهام Envoy. يمكنك استخدام التوجيه <code dir="ltr">@setup</code> لتعريف كتلة من شيفرة PHP تُنفَّذ قبل مهامك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">@setup</span></span>
+<span class="line"><span class="k2">    $now </span><span class="k0">=</span><span class="k0"> new</span><span class="k1"> DateTime</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">@endsetup</span></span></code></pre></div>
+<p>إذا احتجت إلى تضمين ملفات PHP أخرى قبل تنفيذ مهمتك، فيمكنك استخدام التوجيه <code dir="ltr">@include</code> في أعلى ملف <code dir="ltr">Envoy.blade.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@include</span><span class="k2">(</span><span class="k4">'vendor/autoload.php'</span><span class="k2">)</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@task</span><span class="k2">(</span><span class="k4">'restart-queues'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    # ...</span></span>
+<span class="line"><span class="k0">@endtask</span></span></code></pre></div>
+
+<h3 id="variables">المتغيرات<a class="anchor" href="#variables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند الحاجة، يمكنك تمرير وسائط إلى مهام Envoy بتحديدها في سطر الأوامر عند استدعاء Envoy:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> vendor/bin/envoy</span><span class="k4"> run</span><span class="k4"> deploy</span><span class="k1"> --branch=master</span></span></code></pre></div>
+<p>يمكنك الوصول إلى هذه الخيارات داخل مهامك باستخدام صياغة «الطباعة» (echo) في Blade. ويمكنك أيضًا تعريف عبارات <code dir="ltr">if</code> وحلقات تكرار من Blade داخل مهامك. فمثلًا، لنتحقق من وجود المتغير <code dir="ltr">$branch</code> قبل تنفيذ الأمر <code dir="ltr">git pull</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@servers</span><span class="k2">([</span><span class="k4">'web'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'user@192.168.1.1'</span><span class="k2">]])</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@task</span><span class="k2">(</span><span class="k4">'deploy'</span><span class="k2">, [</span><span class="k4">'on'</span><span class="k0"> =></span><span class="k4"> 'web'</span><span class="k2">])</span></span>
+<span class="line"><span class="k2">    cd /home/user/example.com</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    @if </span><span class="k2">($branch)</span></span>
+<span class="line"><span class="k2">        git pull origin </span><span class="k1">{{</span><span class="k2"> $branch </span><span class="k1">}}</span></span>
+<span class="line"><span class="k0">    @endif</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    php artisan migrate --force</span></span>
+<span class="line"><span class="k0">@endtask</span></span></code></pre></div>
+
+<h3 id="stories">القصص<a class="anchor" href="#stories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تجمع القصص (stories) مجموعة من المهام تحت اسم واحد مناسب. فمثلًا، قد تشغّل القصة <code dir="ltr">deploy</code> المهمتين <code dir="ltr">update-code</code> و<code dir="ltr">install-dependencies</code> بسرد اسمي المهمتين داخل تعريفها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@servers</span><span class="k2">([</span><span class="k4">'web'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'user@192.168.1.1'</span><span class="k2">]])</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@story</span><span class="k2">(</span><span class="k4">'deploy'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    update-code</span></span>
+<span class="line"><span class="k2">    install-dependencies</span></span>
+<span class="line"><span class="k0">@endstory</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@task</span><span class="k2">(</span><span class="k4">'update-code'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    cd /home/user/example.com</span></span>
+<span class="line"><span class="k2">    git pull origin master</span></span>
+<span class="line"><span class="k0">@endtask</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@task</span><span class="k2">(</span><span class="k4">'install-dependencies'</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">    cd /home/user/example.com</span></span>
+<span class="line"><span class="k2">    composer install</span></span>
+<span class="line"><span class="k0">@endtask</span></span></code></pre></div>
+<p>بعد كتابة القصة، يمكنك استدعاؤها بالطريقة نفسها التي تستدعي بها المهمة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> vendor/bin/envoy</span><span class="k4"> run</span><span class="k4"> deploy</span></span></code></pre></div>
+
+<h3 id="completion-hooks">الخطافات<a class="anchor" href="#completion-hooks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يُنفَّذ عدد من الخطافات (hooks) عند تشغيل المهام والقصص. أنواع الخطافات التي يدعمها Envoy هي <code dir="ltr">@before</code> و<code dir="ltr">@after</code> و<code dir="ltr">@error</code> و<code dir="ltr">@success</code> و<code dir="ltr">@finished</code>. تُفسَّر كل الشيفرة داخل هذه الخطافات على أنها PHP وتُنفَّذ محليًا، لا على الخوادم البعيدة التي تتعامل معها مهامك.</p>
+<p>يمكنك تعريف أي عدد تريده من كل نوع من هذه الخطافات. وستُنفَّذ بالترتيب الذي تظهر به في سكربت Envoy.</p>
+
+<h4 id="hook-before"><code dir="ltr">@before</code><a class="anchor" href="#hook-before" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قبل تنفيذ كل مهمة، تُنفَّذ جميع خطافات <code dir="ltr">@before</code> المسجلة في سكربت Envoy. تتلقى خطافات <code dir="ltr">@before</code> اسم المهمة التي ستُنفَّذ:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">@before</span></span>
+<span class="line"><span class="k2">    if ($task === 'deploy') {</span></span>
+<span class="line"><span class="k2">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k3">@endbefore</span></span></code></pre></div>
+
+<h4 id="completion-after"><code dir="ltr">@after</code><a class="anchor" href="#completion-after" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد تنفيذ كل مهمة، تُنفَّذ جميع خطافات <code dir="ltr">@after</code> المسجلة في سكربت Envoy. تتلقى خطافات <code dir="ltr">@after</code> اسم المهمة التي نُفِّذت:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">@after</span></span>
+<span class="line"><span class="k2">    if ($task === 'deploy') {</span></span>
+<span class="line"><span class="k2">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k3">@endafter</span></span></code></pre></div>
+
+<h4 id="completion-error"><code dir="ltr">@error</code><a class="anchor" href="#completion-error" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد كل فشل لمهمة (أي انتهائها برمز حالة أكبر من <code dir="ltr">0</code>)، تُنفَّذ جميع خطافات <code dir="ltr">@error</code> المسجلة في سكربت Envoy. تتلقى خطافات <code dir="ltr">@error</code> اسم المهمة التي نُفِّذت:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@error</span></span>
+<span class="line"><span class="k2">    if ($task === 'deploy') {</span></span>
+<span class="line"><span class="k2">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k0">@enderror</span></span></code></pre></div>
+
+<h4 id="completion-success"><code dir="ltr">@success</code><a class="anchor" href="#completion-success" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا نُفِّذت جميع المهام دون أخطاء، تُنفَّذ جميع خطافات <code dir="ltr">@success</code> المسجلة في سكربت Envoy:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">@success</span></span>
+<span class="line"><span class="k2">    // ...</span></span>
+<span class="line"><span class="k3">@endsuccess</span></span></code></pre></div>
+
+<h4 id="completion-finished"><code dir="ltr">@finished</code><a class="anchor" href="#completion-finished" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد تنفيذ جميع المهام (بصرف النظر عن حالة الخروج)، تُنفَّذ جميع خطافات <code dir="ltr">@finished</code>. تتلقى خطافات <code dir="ltr">@finished</code> رمز حالة المهمة المنتهية، وقد يكون <code dir="ltr">null</code> أو عددًا صحيحًا (<code dir="ltr">integer</code>) أكبر من أو يساوي <code dir="ltr">0</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@finished</span></span>
+<span class="line"><span class="k2">    if ($exitCode > 0) {</span></span>
+<span class="line"><span class="k2">        // There were errors in one of the tasks...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k0">@endfinished</span></span></code></pre></div>
+
+<h2 id="running-tasks">تشغيل المهام<a class="anchor" href="#running-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لتشغيل مهمة أو قصة معرّفة في ملف <code dir="ltr">Envoy.blade.php</code> في تطبيقك، نفّذ الأمر <code dir="ltr">run</code> في Envoy ومرّر إليه اسم المهمة أو القصة التي تريد تنفيذها. سينفّذ Envoy المهمة ويعرض المخرجات القادمة من خوادمك البعيدة أثناء تشغيلها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> vendor/bin/envoy</span><span class="k4"> run</span><span class="k4"> deploy</span></span></code></pre></div>
+
+<h3 id="confirming-task-execution">تأكيد تنفيذ المهمة<a class="anchor" href="#confirming-task-execution" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت أن يُطلب منك التأكيد قبل تشغيل مهمة معينة على خوادمك، فأضف التوجيه <code dir="ltr">confirm</code> إلى تعريف المهمة. هذا الخيار مفيد خصوصًا في العمليات المدمّرة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@task</span><span class="k2">(</span><span class="k4">'deploy'</span><span class="k2">, [</span><span class="k4">'on'</span><span class="k0"> =></span><span class="k4"> 'web'</span><span class="k2">, </span><span class="k4">'confirm'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">])</span></span>
+<span class="line"><span class="k2">    cd /home/user/example.com</span></span>
+<span class="line"><span class="k2">    git pull origin </span><span class="k1">{{</span><span class="k2"> $branch </span><span class="k1">}}</span></span>
+<span class="line"><span class="k2">    php artisan migrate</span></span>
+<span class="line"><span class="k0">@endtask</span></span></code></pre></div>
+
+<h2 id="notifications">الإشعارات<a class="anchor" href="#notifications" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="slack"><bdi dir="ltr">Slack</bdi><a class="anchor" href="#slack" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يدعم Envoy إرسال الإشعارات إلى <a href="https://slack.com" dir="ltr">Slack</a> بعد تنفيذ كل مهمة. يقبل التوجيه <code dir="ltr">@slack</code> رابط URL لـwebhook في Slack واسم قناة أو مستخدم. يمكنك الحصول على رابط URL الخاص بالـwebhook بإنشاء تكامل «Incoming WebHooks» من لوحة تحكم Slack.</p>
+<p>يجب أن تمرّر رابط URL الكامل للـwebhook وسيطًا أول إلى التوجيه <code dir="ltr">@slack</code>. أما الوسيط الثاني فيجب أن يكون اسم قناة (<code dir="ltr">#channel</code>) أو اسم مستخدم (<code dir="ltr">@user</code>):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@finished</span></span>
+<span class="line"><span class="k0">    @slack</span><span class="k2">(</span><span class="k4">'webhook-url'</span><span class="k2">, </span><span class="k4">'#bots'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">@endfinished</span></span></code></pre></div>
+<p>افتراضيًا، سيرسل Envoy إلى قناة الإشعارات رسالة تصف المهمة التي نُفِّذت. لكن يمكنك استبدال هذه الرسالة برسالة مخصصة من عندك بتمرير وسيط ثالث إلى التوجيه <code dir="ltr">@slack</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@finished</span></span>
+<span class="line"><span class="k0">    @slack</span><span class="k2">(</span><span class="k4">'webhook-url'</span><span class="k2">, </span><span class="k4">'#bots'</span><span class="k2">, </span><span class="k4">'Hello, Slack.'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">@endfinished</span></span></code></pre></div>
+
+<h3 id="discord"><bdi dir="ltr">Discord</bdi><a class="anchor" href="#discord" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يدعم Envoy أيضًا إرسال الإشعارات إلى <a href="https://discord.com" dir="ltr">Discord</a> بعد تنفيذ كل مهمة. يقبل التوجيه <code dir="ltr">@discord</code> رابط URL لـwebhook في Discord ورسالة. يمكنك الحصول على رابط URL الخاص بالـwebhook بإنشاء «Webhook» في إعدادات الخادم واختيار القناة التي سينشر فيها. يجب أن تمرّر رابط URL الكامل للـwebhook إلى التوجيه <code dir="ltr">@discord</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@finished</span></span>
+<span class="line"><span class="k3">    @discord</span><span class="k2">(</span><span class="k4">'discord-webhook-url'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">@endfinished</span></span></code></pre></div>
+
+<h3 id="telegram"><bdi dir="ltr">Telegram</bdi><a class="anchor" href="#telegram" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يدعم Envoy أيضًا إرسال الإشعارات إلى <a href="https://telegram.org" dir="ltr">Telegram</a> بعد تنفيذ كل مهمة. يقبل التوجيه <code dir="ltr">@telegram</code> معرّف بوت Telegram (Bot ID) ومعرّف محادثة (Chat ID). يمكنك الحصول على معرّف البوت بإنشاء بوت جديد باستخدام <a href="https://t.me/botfather" dir="ltr">BotFather</a>. ويمكنك الحصول على معرّف محادثة صالح باستخدام <a href="https://t.me/username_to_id_bot" dir="ltr">@username_to_id_bot</a>. يجب أن تمرّر معرّف البوت ومعرّف المحادثة كاملين إلى التوجيه <code dir="ltr">@telegram</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@finished</span></span>
+<span class="line"><span class="k3">    @telegram</span><span class="k2">(</span><span class="k4">'bot-id'</span><span class="k2">,</span><span class="k4">'chat-id'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">@endfinished</span></span></code></pre></div>
+
+<h3 id="microsoft-teams"><bdi dir="ltr">Microsoft Teams</bdi><a class="anchor" href="#microsoft-teams" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يدعم Envoy أيضًا إرسال الإشعارات إلى <a href="https://www.microsoft.com/en-us/microsoft-teams" dir="ltr">Microsoft Teams</a> بعد تنفيذ كل مهمة. يقبل التوجيه <code dir="ltr">@microsoftTeams</code> رابط Teams Webhook (مطلوب)، ورسالة، ولون المظهر (success أو info أو warning أو error)، ومصفوفة خيارات. يمكنك الحصول على رابط Teams Webhook بإنشاء <a href="https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook" dir="ltr">incoming webhook</a> جديد. وتوفّر واجهة Teams البرمجية (API) سمات كثيرة أخرى لتخصيص مربع الرسالة، مثل العنوان والملخص والأقسام. يمكنك الاطلاع على مزيد من المعلومات في <a href="https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using?tabs=cURL#example-of-connector-message">توثيق Microsoft Teams</a>. يجب أن تمرّر رابط URL الكامل للـwebhook إلى التوجيه <code dir="ltr">@microsoftTeams</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@finished</span></span>
+<span class="line"><span class="k3">    @microsoftTeams</span><span class="k2">(</span><span class="k4">'webhook-url'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">@endfinished</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/cashier-paddle/"><small>السابق</small><bdi dir="ltr">Laravel Cashier (Paddle)</bdi></a><a class="next" href="/php-docs-ar/docs/fortify/"><small>التالي</small><bdi dir="ltr">Laravel Fortify</bdi></a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a></li>
+<li><a href="#writing-tasks">كتابة المهام</a>
+<ul>
+<li><a href="#defining-tasks">تعريف المهام</a></li>
+<li><a href="#multiple-servers">الخوادم المتعددة</a></li>
+<li><a href="#setup">الإعداد المسبق</a></li>
+<li><a href="#variables">المتغيرات</a></li>
+<li><a href="#stories">القصص</a></li>
+<li><a href="#completion-hooks">الخطافات</a></li>
+</ul>
+</li>
+<li><a href="#running-tasks">تشغيل المهام</a>
+<ul>
+<li><a href="#confirming-task-execution">تأكيد تنفيذ المهمة</a></li>
+</ul>
+</li>
+<li><a href="#notifications">الإشعارات</a>
+<ul>
+<li><bdi dir="ltr"><a href="#slack" dir="ltr">Slack</a></bdi></li>
+<li><bdi dir="ltr"><a href="#discord" dir="ltr">Discord</a></bdi></li>
+<li><bdi dir="ltr"><a href="#telegram" dir="ltr">Telegram</a></bdi></li>
+<li><bdi dir="ltr"><a href="#microsoft-teams" dir="ltr">Microsoft Teams</a></bdi></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

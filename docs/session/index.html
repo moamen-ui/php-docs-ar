@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جلسة HTTP | توثيق Laravel بالعربية</title>
+<meta name="description" content="بما أن التطبيقات المبنية على HTTP لا تحتفظ بالحالة (stateless)، توفّر الجلسات طريقة لتخزين معلومات عن المستخدم عبر عدة طلبات. وتوضع هذه المعلومات عادةً في مخزن دائم أو…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/session/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/session/">
+<meta property="og:title" content="جلسة HTTP | توثيق Laravel بالعربية">
+<meta property="og:description" content="بما أن التطبيقات المبنية على HTTP لا تحتفظ بالحالة (stateless)، توفّر الجلسات طريقة لتخزين معلومات عن المستخدم عبر عدة طلبات. وتوضع هذه المعلومات عادةً في مخزن دائم أو…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/session" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details open><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/" aria-current="page">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الأساسيات</p>
+<article data-pagefind-body data-pagefind-meta="section:الأساسيات">
+<h1>جلسة HTTP</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><a href="#configuration">الإعدادات</a></li>
+<li><a href="#driver-prerequisites">المتطلبات المسبقة للمشغّلات</a></li>
+</ul>
+</li>
+<li><a href="#interacting-with-the-session">التعامل مع الجلسة</a>
+<ul>
+<li><a href="#retrieving-data">استرجاع البيانات</a></li>
+<li><a href="#storing-data">تخزين البيانات</a></li>
+<li><a href="#flash-data">بيانات الومضة (Flash Data)</a></li>
+<li><a href="#deleting-data">حذف البيانات</a></li>
+<li><a href="#regenerating-the-session-id">إعادة توليد معرّف الجلسة</a></li>
+</ul>
+</li>
+<li><a href="#session-cache">التخزين المؤقت للجلسة</a></li>
+<li><a href="#session-blocking">قفل الجلسة (Session Blocking)</a></li>
+<li><a href="#adding-custom-session-drivers">إضافة مشغّلات جلسة مخصصة</a>
+<ul>
+<li><a href="#implementing-the-driver">تنفيذ المشغّل</a></li>
+<li><a href="#registering-the-driver">تسجيل المشغّل</a></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>بما أن التطبيقات المبنية على HTTP لا تحتفظ بالحالة (stateless)، توفّر الجلسات طريقة لتخزين معلومات عن المستخدم عبر عدة طلبات. وتوضع هذه المعلومات عادةً في مخزن دائم أو خلفية تخزين (backend) يمكن الوصول إليها من الطلبات اللاحقة.</p>
+<p>يأتي Laravel مع مجموعة متنوعة من خلفيات تخزين الجلسات، يمكن الوصول إليها عبر واجهة برمجية معبّرة وموحدة. ويشمل الدعم خلفيات شائعة مثل <a href="https://memcached.org" dir="ltr">Memcached</a> و<a href="https://redis.io" dir="ltr">Redis</a> وقواعد البيانات.</p>
+
+<h3 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يوجد ملف إعدادات الجلسة في تطبيقك عند <code dir="ltr">config/session.php</code>. احرص على مراجعة الخيارات المتاحة لك في هذا الملف. افتراضيًا، يُضبط Laravel لاستخدام مشغّل (driver) الجلسة <code dir="ltr">database</code>.</p>
+<p>يحدد خيار الإعدادات <code dir="ltr">driver</code> للجلسة المكان الذي ستُخزَّن فيه بيانات الجلسة لكل طلب. ويتضمن Laravel مجموعة متنوعة من المشغّلات:</p>
+<div class="content-list" markdown="1">
+<ul>
+<li><code dir="ltr">file</code> - تُخزَّن الجلسات في <code dir="ltr">storage/framework/sessions</code>.</li>
+<li><code dir="ltr">cookie</code> - تُخزَّن الجلسات في ملفات تعريف ارتباط (cookies) آمنة ومشفّرة.</li>
+<li><code dir="ltr">database</code> - تُخزَّن الجلسات في قاعدة بيانات علائقية.</li>
+<li><code dir="ltr">memcached</code> / <code dir="ltr">redis</code> - تُخزَّن الجلسات في أحد هذين المخزنين السريعين القائمين على التخزين المؤقت.</li>
+<li><code dir="ltr">dynamodb</code> - تُخزَّن الجلسات في AWS DynamoDB.</li>
+<li><code dir="ltr">array</code> - تُخزَّن الجلسات في مصفوفة PHP ولا تُحفظ بشكل دائم.</li>
+</ul>
+</div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يُستخدم مشغّل array أساسًا أثناء <a href="/php-docs-ar/docs/testing/">الاختبار</a>، ويمنع حفظ البيانات المخزنة في الجلسة بشكل دائم.</p>
+</div>
+
+<h3 id="driver-prerequisites">المتطلبات المسبقة للمشغّلات<a class="anchor" href="#driver-prerequisites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="database">قاعدة البيانات<a class="anchor" href="#database" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استخدام مشغّل الجلسة <code dir="ltr">database</code>، عليك التأكد من وجود جدول في قاعدة البيانات يحتوي على بيانات الجلسة. وعادةً يكون هذا الجدول ضمن <a href="/php-docs-ar/docs/migrations/">تهجير قاعدة البيانات (migration)</a> الافتراضي في Laravel المسمى <code dir="ltr">0001_01_01_000000_create_users_table.php</code>؛ لكن إن لم يكن لديك جدول <code dir="ltr">sessions</code> لأي سبب، فيمكنك استخدام أمر Artisan <code dir="ltr">make:session-table</code> لإنشاء هذا التهجير:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:session-table</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span></span></code></pre></div>
+
+<h4 id="redis"><bdi dir="ltr">Redis</bdi><a class="anchor" href="#redis" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قبل استخدام جلسات Redis مع Laravel، عليك إما تثبيت امتداد PHP المسمى PhpRedis عبر PECL، أو تثبيت حزمة <code dir="ltr">predis/predis</code> عبر Composer. وللمزيد من المعلومات حول إعداد Redis، راجع <a href="/php-docs-ar/docs/redis/#configuration">توثيق Redis</a> في Laravel.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يمكن استخدام متغير البيئة <code dir="ltr">SESSION_CONNECTION</code>، أو الخيار <code dir="ltr">connection</code> في ملف الإعدادات <code dir="ltr">session.php</code>، لتحديد اتصال Redis المستخدم في تخزين الجلسات.</p>
+</div>
+
+<h2 id="interacting-with-the-session">التعامل مع الجلسة<a class="anchor" href="#interacting-with-the-session" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="retrieving-data">استرجاع البيانات<a class="anchor" href="#retrieving-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>هناك طريقتان أساسيتان للتعامل مع بيانات الجلسة في Laravel: الدالة المساعدة العامة <code dir="ltr">session</code>، والتعامل عبر نسخة من <code dir="ltr">Request</code>. لنبدأ بالوصول إلى الجلسة عبر نسخة من <code dir="ltr">Request</code>، التي يمكن تحديد نوعها (type-hint) في دالة مغلقة (closure) للمسار أو في تابع المتحكّم. تذكّر أن تبعيات توابع المتحكّم تُحقن تلقائيًا عبر <a href="/php-docs-ar/docs/container/">حاوية الخدمات (service container)</a> في Laravel:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\View\View</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> UserController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Show the profile for the given user.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> show</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k0">string</span><span class="k2"> $id)</span><span class="k0">:</span><span class="k1"> View</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $value </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        $user </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">users</span><span class="k0">-></span><span class="k3">find</span><span class="k2">($id);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'user.profile'</span><span class="k2">, [</span><span class="k4">'user'</span><span class="k0"> =></span><span class="k2"> $user]);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>عند استرجاع عنصر من الجلسة، يمكنك أيضًا تمرير قيمة افتراضية وسيطًا ثانيًا إلى التابع <code dir="ltr">get</code>. وتُرجع هذه القيمة الافتراضية إذا لم يكن المفتاح المطلوب موجودًا في الجلسة. وإذا مررت دالة مغلقة كقيمة افتراضية إلى التابع <code dir="ltr">get</code> ولم يكن المفتاح المطلوب موجودًا، فستُنفَّذ الدالة المغلقة وتُرجع نتيجتها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'default'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k4"> 'default'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h4 id="the-global-session-helper">الدالة المساعدة العامة session<a class="anchor" href="#the-global-session-helper" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك أيضًا استخدام دالة PHP العامة <code dir="ltr">session</code> لاسترجاع البيانات وتخزينها في الجلسة. فعند استدعاء الدالة المساعدة <code dir="ltr">session</code> بوسيط واحد من نوع سلسلة نصية، تُرجع قيمة مفتاح الجلسة هذا. وعند استدعائها بمصفوفة من أزواج المفتاح / القيمة، تُخزَّن هذه القيم في الجلسة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/home'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // Retrieve a piece of data from the session...</span></span>
+<span class="line"><span class="k2">    $value </span><span class="k0">=</span><span class="k3"> session</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Specifying a default value...</span></span>
+<span class="line"><span class="k2">    $value </span><span class="k0">=</span><span class="k3"> session</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'default'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Store a piece of data in the session...</span></span>
+<span class="line"><span class="k3">    session</span><span class="k2">([</span><span class="k4">'key'</span><span class="k0"> =></span><span class="k4"> 'value'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>هناك فرق عملي ضئيل بين استخدام الجلسة عبر نسخة من طلب HTTP واستخدام الدالة المساعدة العامة <code dir="ltr">session</code>. فكلتا الطريقتين <a href="/php-docs-ar/docs/testing/">قابلة للاختبار</a> عبر التابع <code dir="ltr">assertSessionHas</code> المتاح في جميع حالات الاختبار لديك.</p>
+</div>
+
+<h4 id="retrieving-all-session-data">استرجاع جميع بيانات الجلسة<a class="anchor" href="#retrieving-all-session-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت استرجاع جميع البيانات في الجلسة، فيمكنك استخدام التابع <code dir="ltr">all</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$data </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">all</span><span class="k2">();</span></span></code></pre></div>
+
+<h4 id="retrieving-a-portion-of-the-session-data">استرجاع جزء من بيانات الجلسة<a class="anchor" href="#retrieving-a-portion-of-the-session-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابعين <code dir="ltr">only</code> و<code dir="ltr">except</code> لاسترجاع مجموعة فرعية من بيانات الجلسة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$data </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">only</span><span class="k2">([</span><span class="k4">'username'</span><span class="k2">, </span><span class="k4">'email'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$data </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">except</span><span class="k2">([</span><span class="k4">'username'</span><span class="k2">, </span><span class="k4">'email'</span><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="determining-if-an-item-exists-in-the-session">التحقق من وجود عنصر في الجلسة<a class="anchor" href="#determining-if-an-item-exists-in-the-session" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لمعرفة ما إذا كان عنصر موجودًا في الجلسة، يمكنك استخدام التابع <code dir="ltr">has</code>. يُرجع التابع <code dir="ltr">has</code> القيمة <code dir="ltr">true</code> إذا كان العنصر موجودًا وليس <code dir="ltr">null</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> ($request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">has</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ولمعرفة ما إذا كان العنصر موجودًا في الجلسة حتى لو كانت قيمته <code dir="ltr">null</code>، يمكنك استخدام التابع <code dir="ltr">exists</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> ($request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">exists</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ولمعرفة ما إذا كان العنصر غير موجود في الجلسة، يمكنك استخدام التابع <code dir="ltr">missing</code>. يُرجع التابع <code dir="ltr">missing</code> القيمة <code dir="ltr">true</code> إذا لم يكن العنصر موجودًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> ($request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">missing</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="storing-data">تخزين البيانات<a class="anchor" href="#storing-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لتخزين البيانات في الجلسة، ستستخدم عادةً التابع <code dir="ltr">put</code> في نسخة الطلب أو الدالة المساعدة العامة <code dir="ltr">session</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Via a request instance...</span></span>
+<span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Via the global "session" helper...</span></span>
+<span class="line"><span class="k3">session</span><span class="k2">([</span><span class="k4">'key'</span><span class="k0"> =></span><span class="k4"> 'value'</span><span class="k2">]);</span></span></code></pre></div>
+
+<h4 id="pushing-to-array-session-values">الإضافة إلى قيم الجلسة من نوع مصفوفة<a class="anchor" href="#pushing-to-array-session-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن استخدام التابع <code dir="ltr">push</code> لإضافة قيمة جديدة إلى قيمة في الجلسة هي مصفوفة. فمثلًا، إذا كان المفتاح <code dir="ltr">user.teams</code> يحتوي على مصفوفة بأسماء الفرق، فيمكنك إضافة قيمة جديدة إلى المصفوفة هكذا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">push</span><span class="k2">(</span><span class="k4">'user.teams'</span><span class="k2">, </span><span class="k4">'developers'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="retrieving-deleting-an-item">استرجاع عنصر وحذفه<a class="anchor" href="#retrieving-deleting-an-item" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يسترجع التابع <code dir="ltr">pull</code> عنصرًا من الجلسة ويحذفه في عبارة واحدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">pull</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">, </span><span class="k4">'default'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="incrementing-and-decrementing-session-values">زيادة قيم الجلسة وإنقاصها<a class="anchor" href="#incrementing-and-decrementing-session-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كانت بيانات الجلسة تحتوي على عدد صحيح تريد زيادته أو إنقاصه، فيمكنك استخدام التابعين <code dir="ltr">increment</code> و<code dir="ltr">decrement</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">increment</span><span class="k2">(</span><span class="k4">'count'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">increment</span><span class="k2">(</span><span class="k4">'count'</span><span class="k2">, $incrementBy </span><span class="k0">=</span><span class="k1"> 2</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">decrement</span><span class="k2">(</span><span class="k4">'count'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">decrement</span><span class="k2">(</span><span class="k4">'count'</span><span class="k2">, $decrementBy </span><span class="k0">=</span><span class="k1"> 2</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="flash-data">بيانات الومضة (Flash Data)<a class="anchor" href="#flash-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في تخزين عناصر في الجلسة للطلب التالي. يمكنك ذلك باستخدام التابع <code dir="ltr">flash</code>. فالبيانات المخزنة في الجلسة بهذه الطريقة تكون متاحة فورًا وخلال طلب HTTP التالي. وبعد طلب HTTP التالي تُحذف بيانات الومضة. وتفيد بيانات الومضة أساسًا في رسائل الحالة قصيرة العمر:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">flash</span><span class="k2">(</span><span class="k4">'status'</span><span class="k2">, </span><span class="k4">'Task was successful!'</span><span class="k2">);</span></span></code></pre></div>
+<p>إذا احتجت إلى إبقاء بيانات الومضة لعدة طلبات، فيمكنك استخدام التابع <code dir="ltr">reflash</code>، الذي يُبقي جميع بيانات الومضة لطلب إضافي. وإذا أردت إبقاء بيانات ومضة محددة فقط، فيمكنك استخدام التابع <code dir="ltr">keep</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">reflash</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">keep</span><span class="k2">([</span><span class="k4">'username'</span><span class="k2">, </span><span class="k4">'email'</span><span class="k2">]);</span></span></code></pre></div>
+<p>ولإبقاء بيانات الومضة للطلب الحالي فقط، يمكنك استخدام التابع <code dir="ltr">now</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">now</span><span class="k2">(</span><span class="k4">'status'</span><span class="k2">, </span><span class="k4">'Task was successful!'</span><span class="k2">);</span></span></code></pre></div>
+
+<h3 id="deleting-data">حذف البيانات<a class="anchor" href="#deleting-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يزيل التابع <code dir="ltr">forget</code> جزءًا من البيانات من الجلسة. وإذا أردت إزالة جميع البيانات من الجلسة، فيمكنك استخدام التابع <code dir="ltr">flush</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Forget a single key...</span></span>
+<span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">forget</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">// Forget multiple keys...</span></span>
+<span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">forget</span><span class="k2">([</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'status'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">flush</span><span class="k2">();</span></span></code></pre></div>
+
+<h3 id="regenerating-the-session-id">إعادة توليد معرّف الجلسة<a class="anchor" href="#regenerating-the-session-id" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>كثيرًا ما يُعاد توليد معرّف الجلسة لمنع المستخدمين الخبثاء من شنّ هجوم <a href="https://owasp.org/www-community/attacks/Session_fixation">تثبيت الجلسة (session fixation)</a> على تطبيقك.</p>
+<p>يعيد Laravel توليد معرّف الجلسة تلقائيًا أثناء المصادقة إذا كنت تستخدم إحدى <a href="/php-docs-ar/docs/starter-kits/">حزم بداية التطبيقات (starter kits)</a> في Laravel أو <a href="/php-docs-ar/docs/fortify/" dir="ltr">Laravel Fortify</a>؛ لكن إذا احتجت إلى إعادة توليد معرّف الجلسة يدويًا، فيمكنك استخدام التابع <code dir="ltr">regenerate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">regenerate</span><span class="k2">();</span></span></code></pre></div>
+<p>وإذا احتجت إلى إعادة توليد معرّف الجلسة وإزالة جميع البيانات من الجلسة في عبارة واحدة، فيمكنك استخدام التابع <code dir="ltr">invalidate</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">invalidate</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="session-cache">التخزين المؤقت للجلسة<a class="anchor" href="#session-cache" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر التخزين المؤقت للجلسة في Laravel طريقة مريحة لتخزين بيانات مؤقتًا يقتصر نطاقها على جلسة مستخدم واحدة. وخلافًا لذاكرة التخزين المؤقت العامة للتطبيق، تُعزل بيانات التخزين المؤقت للجلسة تلقائيًا لكل جلسة، وتُنظَّف عند انتهاء الجلسة أو إتلافها. ويدعم التخزين المؤقت للجلسة جميع <a href="/php-docs-ar/docs/cache/">توابع التخزين المؤقت في Laravel</a> المألوفة مثل <code dir="ltr">get</code> و<code dir="ltr">put</code> و<code dir="ltr">remember</code> و<code dir="ltr">forget</code> وغيرها، لكن بنطاق يقتصر على الجلسة الحالية.</p>
+<p>والتخزين المؤقت للجلسة مثالي لحفظ بيانات مؤقتة خاصة بالمستخدم تريد أن تبقى عبر عدة طلبات ضمن الجلسة نفسها، دون الحاجة إلى حفظها بشكل دائم. ويشمل ذلك أشياء مثل بيانات النماذج والحسابات المؤقتة واستجابات API أو أي بيانات عابرة أخرى ينبغي ربطها بجلسة مستخدم محدد.</p>
+<p>يمكنك الوصول إلى التخزين المؤقت للجلسة عبر التابع <code dir="ltr">cache</code> في الجلسة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$discount </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">cache</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">(</span><span class="k4">'discount'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$request</span><span class="k0">-></span><span class="k3">session</span><span class="k2">()</span><span class="k0">-></span><span class="k3">cache</span><span class="k2">()</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span></span>
+<span class="line"><span class="k4">    'discount'</span><span class="k2">, </span><span class="k1">10</span><span class="k2">, </span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">minutes</span><span class="k2">: </span><span class="k1">5</span><span class="k2">)</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<p>وللمزيد من المعلومات حول توابع التخزين المؤقت في Laravel، راجع <a href="/php-docs-ar/docs/cache/">توثيق التخزين المؤقت</a>.</p>
+
+<h2 id="session-blocking">قفل الجلسة (Session Blocking)<a class="anchor" href="#session-blocking" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لاستخدام قفل الجلسة، يجب أن يستخدم تطبيقك مشغّل ذاكرة تخزين مؤقت يدعم <a href="/php-docs-ar/docs/cache/#atomic-locks">الأقفال الذرّية (atomic locks)</a>. وتشمل هذه المشغّلات حاليًا: <code dir="ltr">memcached</code> و<code dir="ltr">dynamodb</code> و<code dir="ltr">redis</code> و<code dir="ltr">mongodb</code> (المضمّن في الحزمة الرسمية <code dir="ltr">mongodb/laravel-mongodb</code>) و<code dir="ltr">database</code> و<code dir="ltr">file</code> و<code dir="ltr">array</code>. كما لا يمكنك استخدام مشغّل الجلسة <code dir="ltr">cookie</code>.</p>
+</div>
+<p>افتراضيًا، يسمح Laravel بتنفيذ الطلبات التي تستخدم الجلسة نفسها بالتزامن (concurrently). فمثلًا، إذا استخدمت مكتبة HTTP بلغة JavaScript لإرسال طلبي HTTP إلى تطبيقك، فسيُنفَّذان في الوقت نفسه. وهذا ليس مشكلة في كثير من التطبيقات؛ لكن قد يحدث فقدان لبيانات الجلسة في عدد قليل من التطبيقات التي ترسل طلبات متزامنة إلى نقطتي نهاية مختلفتين في التطبيق تكتب كلتاهما بيانات في الجلسة.</p>
+<p>للتخفيف من ذلك، يوفّر Laravel ميزة تتيح لك تقييد الطلبات المتزامنة لجلسة معينة. وللبدء، يمكنك ببساطة استدعاء التابع <code dir="ltr">block</code> على تعريف المسار. في هذا المثال، سيحصل الطلب الوارد إلى نقطة النهاية <code dir="ltr">/profile</code> على قفل للجلسة. وما دام هذا القفل محتجزًا، فإن أي طلبات واردة إلى نقطتي النهاية <code dir="ltr">/profile</code> أو <code dir="ltr">/order</code> تشترك في معرّف الجلسة نفسه ستنتظر حتى ينتهي الطلب الأول من التنفيذ قبل أن تتابع تنفيذها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/profile'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">block</span><span class="k2">($lockSeconds </span><span class="k0">=</span><span class="k1"> 10</span><span class="k2">, $waitSeconds </span><span class="k0">=</span><span class="k1"> 10</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/order'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">block</span><span class="k2">($lockSeconds </span><span class="k0">=</span><span class="k1"> 10</span><span class="k2">, $waitSeconds </span><span class="k0">=</span><span class="k1"> 10</span><span class="k2">);</span></span></code></pre></div>
+<p>يقبل التابع <code dir="ltr">block</code> وسيطين اختياريين. الوسيط الأول هو الحد الأقصى لعدد الثواني التي يُحتجز فيها قفل الجلسة قبل تحريره. وبالطبع، إذا انتهى تنفيذ الطلب قبل هذه المدة، فسيُحرَّر القفل قبل ذلك.</p>
+<p>والوسيط الثاني هو عدد الثواني التي ينتظرها الطلب أثناء محاولة الحصول على قفل الجلسة. وسيُرمى الاستثناء <code dir="ltr">Illuminate\Contracts\Cache\LockTimeoutException</code> إذا لم يتمكن الطلب من الحصول على قفل الجلسة خلال عدد الثواني المحدد.</p>
+<p>وإذا لم يُمرَّر أي من هذين الوسيطين، فسيُحتجز القفل لمدة أقصاها 10 ثوانٍ، وستنتظر الطلبات 10 ثوانٍ كحد أقصى أثناء محاولة الحصول على القفل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/profile'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">block</span><span class="k2">();</span></span></code></pre></div>
+
+<h2 id="adding-custom-session-drivers">إضافة مشغّلات جلسة مخصصة<a class="anchor" href="#adding-custom-session-drivers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="implementing-the-driver">تنفيذ المشغّل<a class="anchor" href="#implementing-the-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا لم يناسب أيٌّ من مشغّلات الجلسة الموجودة احتياجات تطبيقك، فإن Laravel يتيح لك كتابة معالج جلسة (session handler) خاص بك. ينبغي أن ينفّذ (implement) مشغّل الجلسة المخصص الواجهة <code dir="ltr">SessionHandlerInterface</code> المضمّنة في PHP. وتحتوي هذه الواجهة على بضعة توابع بسيطة فقط. وفيما يلي تنفيذ هيكلي لـMongoDB:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Extensions</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> MongoSessionHandler</span><span class="k0"> implements</span><span class="k1"> \SessionHandlerInterface</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> open</span><span class="k2">($savePath, $sessionName) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> close</span><span class="k2">() {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> read</span><span class="k2">($sessionId) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> write</span><span class="k2">($sessionId, $data) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> destroy</span><span class="k2">($sessionId) {}</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> gc</span><span class="k2">($lifetime) {}</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بما أن Laravel لا يتضمن مجلدًا افتراضيًا لاحتواء امتداداتك، فأنت حر في وضعها في أي مكان تشاء. في هذا المثال أنشأنا مجلدًا باسم <code dir="ltr">Extensions</code> ليحتوي على <code dir="ltr">MongoSessionHandler</code>.</p>
+<p>ولأن الغرض من هذه التوابع ليس مفهومًا بسهولة، إليك نظرة عامة على الغرض من كل تابع:</p>
+<div class="content-list" markdown="1">
+<ul>
+<li>يُستخدم التابع <code dir="ltr">open</code> عادةً في أنظمة تخزين الجلسات القائمة على الملفات. وبما أن Laravel يأتي مع مشغّل الجلسة <code dir="ltr">file</code>، فنادرًا ما ستحتاج إلى وضع أي شيء في هذا التابع. ويمكنك ببساطة تركه فارغًا.</li>
+<li>يمكن عادةً تجاهل التابع <code dir="ltr">close</code> أيضًا، مثل التابع <code dir="ltr">open</code>. فهو غير مطلوب في معظم المشغّلات.</li>
+<li>ينبغي أن يُرجع التابع <code dir="ltr">read</code> النسخة النصية لبيانات الجلسة المرتبطة بـ<code dir="ltr">$sessionId</code> المعطى. ولا حاجة إلى أي تسلسل (serialization) أو ترميز آخر عند استرجاع بيانات الجلسة أو تخزينها في مشغّلك، لأن Laravel سيتولى التسلسل نيابةً عنك.</li>
+<li>ينبغي أن يكتب التابع <code dir="ltr">write</code> السلسلة النصية <code dir="ltr">$data</code> المعطاة والمرتبطة بـ<code dir="ltr">$sessionId</code> في نظام تخزين دائم ما، مثل MongoDB أو أي نظام تخزين آخر تختاره. ومرة أخرى، لا ينبغي أن تجري أي تسلسل، فقد تولى Laravel ذلك نيابةً عنك.</li>
+<li>ينبغي أن يزيل التابع <code dir="ltr">destroy</code> البيانات المرتبطة بـ<code dir="ltr">$sessionId</code> من التخزين الدائم.</li>
+<li>ينبغي أن يتلف التابع <code dir="ltr">gc</code> جميع بيانات الجلسات الأقدم من <code dir="ltr">$lifetime</code> المعطى، وهو عدد من الثواني. وفي الأنظمة ذاتية انتهاء الصلاحية مثل Memcached وRedis، يمكن ترك هذا التابع فارغًا.</li>
+</ul>
+</div>
+
+<h3 id="registering-the-driver">تسجيل المشغّل<a class="anchor" href="#registering-the-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد تنفيذ مشغّلك، تصبح جاهزًا لتسجيله في Laravel. ولإضافة مشغّلات إضافية إلى خلفية الجلسات في Laravel، يمكنك استخدام التابع <code dir="ltr">extend</code> الذي توفره <a href="/php-docs-ar/docs/facades/">الواجهة الساكنة (facade)</a> <code dir="ltr">Session</code>. ينبغي أن تستدعي التابع <code dir="ltr">extend</code> من التابع <code dir="ltr">boot</code> في <a href="/php-docs-ar/docs/providers/">مزوّد خدمة (service provider)</a>. ويمكنك فعل ذلك من <code dir="ltr">App\Providers\AppServiceProvider</code> الموجود، أو بإنشاء مزوّد جديد كليًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Extensions\MongoSessionHandler</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Session</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\ServiceProvider</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SessionServiceProvider</span><span class="k0"> extends</span><span class="k3"> ServiceProvider</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Register any application services.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> register</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Session</span><span class="k0">::</span><span class="k3">extend</span><span class="k2">(</span><span class="k4">'mongo'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Application</span><span class="k2"> $app) {</span></span>
+<span class="line"><span class="k5">            // Return an implementation of SessionHandlerInterface...</span></span>
+<span class="line"><span class="k0">            return</span><span class="k0"> new</span><span class="k1"> MongoSessionHandler</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>بعد تسجيل مشغّل الجلسة، يمكنك تحديد المشغّل <code dir="ltr">mongo</code> ليكون مشغّل الجلسة في تطبيقك باستخدام متغير البيئة <code dir="ltr">SESSION_DRIVER</code> أو داخل ملف الإعدادات <code dir="ltr">config/session.php</code> في التطبيق.</p>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/urls/"><small>السابق</small>توليد الروابط</a><a class="next" href="/php-docs-ar/docs/validation/"><small>التالي</small>التحقق من الصحة</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a>
+<ul>
+<li><a href="#configuration">الإعدادات</a></li>
+<li><a href="#driver-prerequisites">المتطلبات المسبقة للمشغّلات</a></li>
+</ul>
+</li>
+<li><a href="#interacting-with-the-session">التعامل مع الجلسة</a>
+<ul>
+<li><a href="#retrieving-data">استرجاع البيانات</a></li>
+<li><a href="#storing-data">تخزين البيانات</a></li>
+<li><a href="#flash-data">بيانات الومضة (Flash Data)</a></li>
+<li><a href="#deleting-data">حذف البيانات</a></li>
+<li><a href="#regenerating-the-session-id">إعادة توليد معرّف الجلسة</a></li>
+</ul>
+</li>
+<li><a href="#session-cache">التخزين المؤقت للجلسة</a></li>
+<li><a href="#session-blocking">قفل الجلسة (Session Blocking)</a></li>
+<li><a href="#adding-custom-session-drivers">إضافة مشغّلات جلسة مخصصة</a>
+<ul>
+<li><a href="#implementing-the-driver">تنفيذ المشغّل</a></li>
+<li><a href="#registering-the-driver">تسجيل المشغّل</a></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

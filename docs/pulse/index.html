@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Pulse | توثيق Laravel بالعربية</title>
+<meta name="description" content="يقدّم Laravel Pulse رؤى سريعة عن أداء تطبيقك واستخدامه. باستخدام Pulse يمكنك تتبّع الاختناقات مثل المهام (jobs) ونقاط النهاية (endpoints) البطيئة، ومعرفة مستخدميك الأكثر…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/pulse/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/pulse/">
+<meta property="og:title" content="Laravel Pulse | توثيق Laravel بالعربية">
+<meta property="og:description" content="يقدّم Laravel Pulse رؤى سريعة عن أداء تطبيقك واستخدامه. باستخدام Pulse يمكنك تتبّع الاختناقات مثل المهام (jobs) ونقاط النهاية (endpoints) البطيئة، ومعرفة مستخدميك الأكثر…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/pulse" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/" aria-current="page"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الحزم</p>
+<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<h1><bdi dir="ltr">Laravel Pulse</bdi></h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a>
+<ul>
+<li><a href="#configuration">الإعدادات</a></li>
+</ul>
+</li>
+<li><a href="#dashboard">لوحة التحكم</a>
+<ul>
+<li><a href="#dashboard-authorization">التفويض</a></li>
+<li><a href="#dashboard-customization">التخصيص</a></li>
+<li><a href="#dashboard-resolving-users">استخراج المستخدمين</a></li>
+<li><a href="#dashboard-cards">البطاقات</a></li>
+</ul>
+</li>
+<li><a href="#capturing-entries">التقاط الإدخالات</a>
+<ul>
+<li><a href="#recorders">المسجّلات</a></li>
+<li><a href="#filtering">التصفية</a></li>
+</ul>
+</li>
+<li><a href="#performance">الأداء</a>
+<ul>
+<li><a href="#using-a-different-database">استخدام قاعدة بيانات مختلفة</a></li>
+<li><a href="#ingest">الاستيعاب عبر Redis</a></li>
+<li><a href="#sampling">أخذ العينات</a></li>
+<li><a href="#trimming">التقليم</a></li>
+<li><a href="#pulse-exceptions">معالجة استثناءات Pulse</a></li>
+</ul>
+</li>
+<li><a href="#custom-cards">البطاقات المخصصة</a>
+<ul>
+<li><a href="#custom-card-components">مكوّنات البطاقة</a></li>
+<li><a href="#custom-card-styling">التنسيق</a></li>
+<li><a href="#custom-card-data">التقاط البيانات وتجميعها</a></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يقدّم <a href="https://github.com/laravel/pulse" dir="ltr">Laravel Pulse</a> رؤى سريعة عن أداء تطبيقك واستخدامه. باستخدام Pulse يمكنك تتبّع الاختناقات مثل المهام (jobs) ونقاط النهاية (endpoints) البطيئة، ومعرفة مستخدميك الأكثر نشاطًا، وغير ذلك.</p>
+<p>ولتصحيح أخطاء الأحداث الفردية بتعمّق، اطّلع على <a href="/php-docs-ar/docs/telescope/" dir="ltr">Laravel Telescope</a>.</p>
+
+<h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>يتطلب تنفيذ التخزين الرسمي في Pulse حاليًا قاعدة بيانات MySQL أو MariaDB أو PostgreSQL. إذا كنت تستخدم محرك قاعدة بيانات مختلفًا، فستحتاج إلى قاعدة بيانات MySQL أو MariaDB أو PostgreSQL منفصلة لبيانات Pulse.</p>
+</div>
+<p>يمكنك تثبيت Pulse باستخدام مدير الحزم Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/pulse</span></span></code></pre></div>
+<p>بعد ذلك، ينبغي أن تنشر ملفات إعدادات Pulse وملفات التهجير (migration) باستخدام أمر Artisan <code dir="ltr">vendor:publish</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --provider=</span><span class="k4">"Laravel\Pulse\PulseServiceProvider"</span></span></code></pre></div>
+<p>وأخيرًا، ينبغي أن تشغّل الأمر <code dir="ltr">migrate</code> لإنشاء الجداول اللازمة لتخزين بيانات Pulse:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span></span></code></pre></div>
+<p>بعد تشغيل تهجيرات قاعدة بيانات Pulse، يمكنك الوصول إلى لوحة تحكم Pulse عبر المسار <code dir="ltr">/pulse</code>.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>إذا كنت لا تريد تخزين بيانات Pulse في قاعدة البيانات الرئيسية لتطبيقك، فيمكنك <a href="#using-a-different-database">تحديد اتصال قاعدة بيانات مخصص</a>.</p>
+</div>
+
+<h3 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن التحكم في كثير من خيارات إعدادات Pulse باستخدام متغيرات البيئة. للاطلاع على الخيارات المتاحة، أو لتسجيل مسجّلات (recorders) جديدة، أو لضبط الخيارات المتقدمة، يمكنك نشر ملف الإعدادات <code dir="ltr">config/pulse.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --tag=pulse-config</span></span></code></pre></div>
+<p>إذا كانت إعدادات ذاكرة التخزين المؤقت لديك تعرّف مصفوفة <code dir="ltr">serializable_classes</code>، فستحتاج إلى إضافة هذه الأصناف إلى تلك المصفوفة لدعم بطاقات Pulse الافتراضية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'serializable_classes'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k1">    Carbon\CarbonImmutable</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">    Illuminate\Support\Collection</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">    stdClass</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+
+<h2 id="dashboard">لوحة التحكم<a class="anchor" href="#dashboard" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="dashboard-authorization">التفويض<a class="anchor" href="#dashboard-authorization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن الوصول إلى لوحة تحكم Pulse عبر المسار <code dir="ltr">/pulse</code>. افتراضيًا، لن تتمكن من الوصول إليها إلا في بيئة <code dir="ltr">local</code>، لذا ستحتاج إلى ضبط التفويض لبيئات الإنتاج عبر تخصيص بوابة التفويض (gate) <code dir="ltr">'viewPulse'</code>. يمكنك ذلك داخل ملف <code dir="ltr">app/Providers/AppServiceProvider.php</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Gate</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Gate</span><span class="k0">::</span><span class="k3">define</span><span class="k2">(</span><span class="k4">'viewPulse'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k3">isAdmin</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="dashboard-customization">التخصيص<a class="anchor" href="#dashboard-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن ضبط بطاقات لوحة تحكم Pulse وتخطيطها بنشر عرض (view) لوحة التحكم. سيُنشر عرض لوحة التحكم في <code dir="ltr">resources/views/vendor/pulse/dashboard.blade.php</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --tag=pulse-dashboard</span></span></code></pre></div>
+<p>تعمل لوحة التحكم بواسطة <a href="https://livewire.laravel.com/" dir="ltr">Livewire</a>، وتتيح لك تخصيص البطاقات والتخطيط دون الحاجة إلى إعادة بناء أي أصول JavaScript.</p>
+<p>داخل هذا الملف، يتولى المكوّن <code dir="ltr">&lt;x-pulse></code> تصيير لوحة التحكم ويوفّر تخطيط شبكة للبطاقات. إذا أردت أن تمتد لوحة التحكم على عرض الشاشة كاملًا، فيمكنك تمرير الخاصية <code dir="ltr">full-width</code> إلى المكوّن:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-pulse</span><span class="k3"> full-width</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    ...</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-pulse</span><span class="k2">></span></span></code></pre></div>
+<p>افتراضيًا، ينشئ المكوّن <code dir="ltr">&lt;x-pulse></code> شبكة من 12 عمودًا، لكن يمكنك تخصيص ذلك باستخدام الخاصية <code dir="ltr">cols</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-pulse</span><span class="k3"> cols</span><span class="k2">=</span><span class="k4">"16"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    ...</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-pulse</span><span class="k2">></span></span></code></pre></div>
+<p>تقبل كل بطاقة الخاصيتين <code dir="ltr">cols</code> و<code dir="ltr">rows</code> للتحكم في المساحة والموضع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">livewire:pulse.usage</span><span class="k3"> cols</span><span class="k2">=</span><span class="k4">"4"</span><span class="k3"> rows</span><span class="k2">=</span><span class="k4">"2"</span><span class="k2"> /></span></span></code></pre></div>
+<p>تقبل معظم البطاقات أيضًا الخاصية <code dir="ltr">expand</code> لعرض البطاقة كاملة بدلًا من التمرير:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">livewire:pulse.slow-queries</span><span class="k3"> expand</span><span class="k2"> /></span></span></code></pre></div>
+
+<h3 id="dashboard-resolving-users">استخراج المستخدمين<a class="anchor" href="#dashboard-resolving-users" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بالنسبة إلى البطاقات التي تعرض معلومات عن مستخدميك، مثل بطاقة استخدام التطبيق (Application Usage)، يسجّل Pulse معرّف المستخدم فقط. وعند تصيير لوحة التحكم، يستخرج Pulse الحقلين <code dir="ltr">name</code> و<code dir="ltr">email</code> من نموذج <code dir="ltr">Authenticatable</code> الافتراضي لديك، ويعرض الصور الرمزية (avatars) باستخدام خدمة الويب Gravatar.</p>
+<p>يمكنك تخصيص الحقول والصورة الرمزية باستدعاء التابع <code dir="ltr">Pulse::user</code> داخل الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> في تطبيقك.</p>
+<p>يقبل التابع <code dir="ltr">user</code> دالة مغلقة (closure) تستقبل نموذج <code dir="ltr">Authenticatable</code> المراد عرضه، وينبغي أن تُرجع مصفوفة تحتوي على معلومات <code dir="ltr">name</code> و<code dir="ltr">extra</code> و<code dir="ltr">avatar</code> للمستخدم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pulse\Facades\Pulse</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Pulse</span><span class="k0">::</span><span class="k3">user</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> ($user) => [</span></span>
+<span class="line"><span class="k4">        'name'</span><span class="k0"> =></span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">name,</span></span>
+<span class="line"><span class="k4">        'extra'</span><span class="k0"> =></span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">email,</span></span>
+<span class="line"><span class="k4">        'avatar'</span><span class="k0"> =></span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">avatar_url,</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يمكنك تخصيص طريقة التقاط المستخدم المصادَق عليه واسترجاعه بالكامل بتنفيذ العقد (contract) <code dir="ltr">Laravel\Pulse\Contracts\ResolvesUsers</code> وربطه في <a href="/php-docs-ar/docs/container/#binding-a-singleton">حاوية الخدمات</a> (service container) في Laravel.</p>
+</div>
+
+<h3 id="dashboard-cards">البطاقات<a class="anchor" href="#dashboard-cards" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="servers-card">الخوادم<a class="anchor" href="#servers-card" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تعرض البطاقة <code dir="ltr">&lt;livewire:pulse.servers /></code> استخدام موارد النظام لجميع الخوادم التي تشغّل الأمر <code dir="ltr">pulse:check</code>. راجع التوثيق الخاص بـ<a href="#servers-recorder">مسجّل الخوادم</a> لمزيد من المعلومات عن الإبلاغ عن موارد النظام.</p>
+<p>إذا استبدلت خادمًا في بنيتك التحتية، فقد ترغب في التوقف عن عرض الخادم غير النشط في لوحة تحكم Pulse بعد مدة معينة. يمكنك ذلك باستخدام الخاصية <code dir="ltr">ignore-after</code>، التي تقبل عدد الثواني التي تُزال بعدها الخوادم غير النشطة من لوحة تحكم Pulse. وبدلًا من ذلك، يمكنك تمرير سلسلة نصية بصيغة وقت نسبي، مثل <code dir="ltr">1 hour</code> أو <code dir="ltr">3 days and 1 hour</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">livewire:pulse.servers</span><span class="k3"> ignore-after</span><span class="k2">=</span><span class="k4">"3 hours"</span><span class="k2"> /></span></span></code></pre></div>
+
+<h4 id="application-usage-card">استخدام التطبيق<a class="anchor" href="#application-usage-card" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تعرض البطاقة <code dir="ltr">&lt;livewire:pulse.usage /></code> المستخدمين العشرة الأكثر إرسالًا للطلبات إلى تطبيقك، وإرسالًا للمهام، وتعرّضًا للطلبات البطيئة.</p>
+<p>إذا أردت عرض جميع مقاييس الاستخدام على الشاشة في الوقت نفسه، فيمكنك تضمين البطاقة عدة مرات وتحديد السمة <code dir="ltr">type</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">livewire:pulse.usage</span><span class="k3"> type</span><span class="k2">=</span><span class="k4">"requests"</span><span class="k2"> /></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">livewire:pulse.usage</span><span class="k3"> type</span><span class="k2">=</span><span class="k4">"slow_requests"</span><span class="k2"> /></span></span>
+<span class="line"><span class="k2">&#x3C;</span><span class="k6">livewire:pulse.usage</span><span class="k3"> type</span><span class="k2">=</span><span class="k4">"jobs"</span><span class="k2"> /></span></span></code></pre></div>
+<p>لمعرفة كيفية تخصيص طريقة استرجاع Pulse لمعلومات المستخدم وعرضها، راجع توثيقنا حول <a href="#dashboard-resolving-users">استخراج المستخدمين</a>.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>إذا كان تطبيقك يتلقى كثيرًا من الطلبات أو يرسل كثيرًا من المهام، فقد ترغب في تفعيل <a href="#sampling">أخذ العينات</a> (sampling). راجع توثيق <a href="#user-requests-recorder">مسجّل طلبات المستخدم</a> و<a href="#user-jobs-recorder">مسجّل مهام المستخدم</a> و<a href="#slow-jobs-recorder">مسجّل المهام البطيئة</a> لمزيد من المعلومات.</p>
+</div>
+
+<h4 id="exceptions-card">الاستثناءات<a class="anchor" href="#exceptions-card" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تعرض البطاقة <code dir="ltr">&lt;livewire:pulse.exceptions /></code> معدل تكرار الاستثناءات التي تحدث في تطبيقك ووقت آخر حدوث لها. افتراضيًا، تُجمَّع الاستثناءات بحسب صنف الاستثناء والموضع الذي حدث فيه. راجع توثيق <a href="#exceptions-recorder">مسجّل الاستثناءات</a> لمزيد من المعلومات.</p>
+
+<h4 id="queues-card">قوائم الانتظار<a class="anchor" href="#queues-card" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تعرض البطاقة <code dir="ltr">&lt;livewire:pulse.queues /></code> معدل الإنجاز في قوائم الانتظار (queues) بتطبيقك، بما في ذلك عدد المهام المنتظرة والجارية والمنجزة والمُعادة إلى القائمة والفاشلة. راجع توثيق <a href="#queues-recorder">مسجّل قوائم الانتظار</a> لمزيد من المعلومات.</p>
+
+<h4 id="slow-requests-card">الطلبات البطيئة<a class="anchor" href="#slow-requests-card" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تعرض البطاقة <code dir="ltr">&lt;livewire:pulse.slow-requests /></code> الطلبات الواردة إلى تطبيقك التي تتجاوز الحد المضبوط، وهو 1,000ms افتراضيًا. راجع توثيق <a href="#slow-requests-recorder">مسجّل الطلبات البطيئة</a> لمزيد من المعلومات.</p>
+
+<h4 id="slow-jobs-card">المهام البطيئة<a class="anchor" href="#slow-jobs-card" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تعرض البطاقة <code dir="ltr">&lt;livewire:pulse.slow-jobs /></code> المهام الموضوعة في قائمة الانتظار بتطبيقك والتي تتجاوز الحد المضبوط، وهو 1,000ms افتراضيًا. راجع توثيق <a href="#slow-jobs-recorder">مسجّل المهام البطيئة</a> لمزيد من المعلومات.</p>
+
+<h4 id="slow-queries-card">الاستعلامات البطيئة<a class="anchor" href="#slow-queries-card" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تعرض البطاقة <code dir="ltr">&lt;livewire:pulse.slow-queries /></code> استعلامات قاعدة البيانات في تطبيقك التي تتجاوز الحد المضبوط، وهو 1,000ms افتراضيًا.</p>
+<p>افتراضيًا، تُجمَّع الاستعلامات البطيئة بحسب استعلام SQL (دون القيم المربوطة) والموضع الذي حدث فيه، لكن يمكنك اختيار عدم التقاط الموضع إذا أردت التجميع بحسب استعلام SQL وحده.</p>
+<p>إذا واجهت مشكلات في أداء التصيير بسبب إبراز الصياغة لاستعلامات SQL كبيرة جدًا، فيمكنك تعطيل الإبراز بإضافة الخاصية <code dir="ltr">without-highlighting</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">livewire:pulse.slow-queries</span><span class="k3"> without-highlighting</span><span class="k2"> /></span></span></code></pre></div>
+<p>راجع توثيق <a href="#slow-queries-recorder">مسجّل الاستعلامات البطيئة</a> لمزيد من المعلومات.</p>
+
+<h4 id="slow-outgoing-requests-card">الطلبات الصادرة البطيئة<a class="anchor" href="#slow-outgoing-requests-card" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تعرض البطاقة <code dir="ltr">&lt;livewire:pulse.slow-outgoing-requests /></code> الطلبات الصادرة التي أُجريت باستخدام <a href="/php-docs-ar/docs/http-client/">عميل HTTP</a> في Laravel وتتجاوز الحد المضبوط، وهو 1,000ms افتراضيًا.</p>
+<p>افتراضيًا، تُجمَّع الإدخالات بحسب الرابط الكامل. ومع ذلك، قد ترغب في توحيد الطلبات الصادرة المتشابهة أو تجميعها باستخدام التعبيرات النمطية (regular expressions). راجع توثيق <a href="#slow-outgoing-requests-recorder">مسجّل الطلبات الصادرة البطيئة</a> لمزيد من المعلومات.</p>
+
+<h4 id="cache-card">التخزين المؤقت<a class="anchor" href="#cache-card" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تعرض البطاقة <code dir="ltr">&lt;livewire:pulse.cache /></code> إحصاءات العثور وعدم العثور (hit / miss) في ذاكرة التخزين المؤقت لتطبيقك، على المستوى العام وعلى مستوى كل مفتاح.</p>
+<p>افتراضيًا، تُجمَّع الإدخالات بحسب المفتاح. ومع ذلك، قد ترغب في توحيد المفاتيح المتشابهة أو تجميعها باستخدام التعبيرات النمطية. راجع توثيق <a href="#cache-interactions-recorder">مسجّل تفاعلات ذاكرة التخزين المؤقت</a> لمزيد من المعلومات.</p>
+
+<h2 id="capturing-entries">التقاط الإدخالات<a class="anchor" href="#capturing-entries" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تلتقط معظم مسجّلات Pulse الإدخالات تلقائيًا بناءً على أحداث إطار العمل التي يطلقها Laravel. ومع ذلك، يجب على <a href="#servers-recorder">مسجّل الخوادم</a> وبعض البطاقات التابعة لجهات خارجية استطلاع المعلومات (polling) بانتظام. لاستخدام هذه البطاقات، يجب أن تشغّل الخدمة الخلفية (daemon) <code dir="ltr">pulse:check</code> على جميع خوادم تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> pulse:check</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>للإبقاء على عملية <code dir="ltr">pulse:check</code> قيد التشغيل دائمًا في الخلفية، ينبغي أن تستخدم مراقب عمليات مثل Supervisor لضمان عدم توقف الأمر عن العمل.</p>
+</div>
+<p>وبما أن الأمر <code dir="ltr">pulse:check</code> عملية طويلة التشغيل، فلن يرى التغييرات التي تطرأ على شيفرة تطبيقك دون إعادة تشغيله. ينبغي أن تعيد تشغيل الأمر بسلاسة باستدعاء الأمر <code dir="ltr">pulse:restart</code> أثناء عملية نشر تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> pulse:restart</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يستخدم Pulse <a href="/php-docs-ar/docs/cache/">ذاكرة التخزين المؤقت</a> لتخزين إشارات إعادة التشغيل، لذا تأكد من ضبط مشغّل (driver) ذاكرة تخزين مؤقت بشكل صحيح لتطبيقك قبل استخدام هذه الميزة.</p>
+</div>
+
+<h3 id="recorders">المسجّلات<a class="anchor" href="#recorders" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>المسجّلات (recorders) مسؤولة عن التقاط الإدخالات من تطبيقك لتسجيلها في قاعدة بيانات Pulse. تُسجَّل المسجّلات وتُضبط في قسم <code dir="ltr">recorders</code> من <a href="#configuration">ملف إعدادات Pulse</a>.</p>
+
+<h4 id="cache-interactions-recorder">تفاعلات ذاكرة التخزين المؤقت<a class="anchor" href="#cache-interactions-recorder" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يلتقط المسجّل <code dir="ltr">CacheInteractions</code> معلومات عن حالات العثور وعدم العثور في <a href="/php-docs-ar/docs/cache/">ذاكرة التخزين المؤقت</a> التي تحدث في تطبيقك لعرضها في بطاقة <a href="#cache-card">التخزين المؤقت</a>.</p>
+<p>يمكنك اختياريًا ضبط <a href="#sampling">معدل أخذ العينات</a> وأنماط المفاتيح المتجاهَلة.</p>
+<p>ويمكنك أيضًا ضبط تجميع المفاتيح بحيث تُجمَّع المفاتيح المتشابهة في إدخال واحد. فمثلًا، قد ترغب في إزالة المعرّفات الفريدة من المفاتيح التي تخزّن النوع نفسه من المعلومات. تُضبط المجموعات باستخدام تعبير نمطي «للبحث والاستبدال» في أجزاء من المفتاح. يوجد مثال في ملف الإعدادات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Recorders\CacheInteractions</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k4">    'groups'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">        // '/:\d+/' => ':*',</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>يُستخدم أول نمط يتطابق. وإذا لم يتطابق أي نمط، يُلتقط المفتاح كما هو.</p>
+
+<h4 id="exceptions-recorder">الاستثناءات<a class="anchor" href="#exceptions-recorder" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يلتقط المسجّل <code dir="ltr">Exceptions</code> معلومات عن الاستثناءات القابلة للإبلاغ التي تحدث في تطبيقك لعرضها في بطاقة <a href="#exceptions-card">الاستثناءات</a>.</p>
+<p>يمكنك اختياريًا ضبط <a href="#sampling">معدل أخذ العينات</a> وأنماط الاستثناءات المتجاهَلة. ويمكنك أيضًا ضبط ما إذا كان سيُلتقط الموضع الذي نشأ منه الاستثناء. سيُعرض الموضع الملتقَط في لوحة تحكم Pulse، مما قد يساعد في تتبّع مصدر الاستثناء؛ لكن إذا حدث الاستثناء نفسه في عدة مواضع، فسيظهر عدة مرات، مرة لكل موضع فريد.</p>
+
+<h4 id="queues-recorder">قوائم الانتظار<a class="anchor" href="#queues-recorder" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يلتقط المسجّل <code dir="ltr">Queues</code> معلومات عن قوائم الانتظار في تطبيقك لعرضها في بطاقة <a href="#queues-card">قوائم الانتظار</a>.</p>
+<p>يمكنك اختياريًا ضبط <a href="#sampling">معدل أخذ العينات</a> وأنماط المهام المتجاهَلة.</p>
+
+<h4 id="slow-jobs-recorder">المهام البطيئة<a class="anchor" href="#slow-jobs-recorder" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يلتقط المسجّل <code dir="ltr">SlowJobs</code> معلومات عن المهام البطيئة التي تحدث في تطبيقك لعرضها في بطاقة <a href="#slow-jobs-recorder">المهام البطيئة</a>.</p>
+<p>يمكنك اختياريًا ضبط حد المهمة البطيئة و<a href="#sampling">معدل أخذ العينات</a> وأنماط المهام المتجاهَلة.</p>
+<p>قد يكون لديك بعض المهام التي تتوقع أن تستغرق وقتًا أطول من غيرها. في هذه الحالات، يمكنك ضبط حدود لكل مهمة على حدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Recorders\SlowJobs</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k4">    'threshold'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        '#^App</span><span class="k1">\\</span><span class="k4">Jobs</span><span class="k1">\\</span><span class="k4">GenerateYearlyReports$#'</span><span class="k0"> =></span><span class="k1"> 5000</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'default'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'PULSE_SLOW_JOBS_THRESHOLD'</span><span class="k2">, </span><span class="k1">1000</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>إذا لم يتطابق أي تعبير نمطي مع اسم صنف المهمة، فستُستخدم القيمة <code dir="ltr">'default'</code>.</p>
+
+<h4 id="slow-outgoing-requests-recorder">الطلبات الصادرة البطيئة<a class="anchor" href="#slow-outgoing-requests-recorder" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يلتقط المسجّل <code dir="ltr">SlowOutgoingRequests</code> معلومات عن طلبات HTTP الصادرة التي أُجريت باستخدام <a href="/php-docs-ar/docs/http-client/">عميل HTTP</a> في Laravel وتتجاوز الحد المضبوط، لعرضها في بطاقة <a href="#slow-outgoing-requests-card">الطلبات الصادرة البطيئة</a>.</p>
+<p>يمكنك اختياريًا ضبط حد الطلب الصادر البطيء و<a href="#sampling">معدل أخذ العينات</a> وأنماط الروابط المتجاهَلة.</p>
+<p>قد يكون لديك بعض الطلبات الصادرة التي تتوقع أن تستغرق وقتًا أطول من غيرها. في هذه الحالات، يمكنك ضبط حدود لكل طلب على حدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Recorders\SlowOutgoingRequests</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k4">    'threshold'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        '#backup.zip$#'</span><span class="k0"> =></span><span class="k1"> 5000</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'default'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'PULSE_SLOW_OUTGOING_REQUESTS_THRESHOLD'</span><span class="k2">, </span><span class="k1">1000</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>إذا لم يتطابق أي تعبير نمطي مع رابط الطلب، فستُستخدم القيمة <code dir="ltr">'default'</code>.</p>
+<p>ويمكنك أيضًا ضبط تجميع الروابط بحيث تُجمَّع الروابط المتشابهة في إدخال واحد. فمثلًا، قد ترغب في إزالة المعرّفات الفريدة من مسارات الروابط أو التجميع بحسب النطاق (domain) فقط. تُضبط المجموعات باستخدام تعبير نمطي «للبحث والاستبدال» في أجزاء من الرابط. توجد بعض الأمثلة في ملف الإعدادات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Recorders\SlowOutgoingRequests</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k4">    'groups'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">        // '#^https://api\.github\.com/repos/.*$#' => 'api.github.com/repos/*',</span></span>
+<span class="line"><span class="k5">        // '#^https?://([^/]*).*$#' => '\1',</span></span>
+<span class="line"><span class="k5">        // '#/\d+#' => '/*',</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>يُستخدم أول نمط يتطابق. وإذا لم يتطابق أي نمط، يُلتقط الرابط كما هو.</p>
+
+<h4 id="slow-queries-recorder">الاستعلامات البطيئة<a class="anchor" href="#slow-queries-recorder" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يلتقط المسجّل <code dir="ltr">SlowQueries</code> أي استعلامات قاعدة بيانات في تطبيقك تتجاوز الحد المضبوط، لعرضها في بطاقة <a href="#slow-queries-card">الاستعلامات البطيئة</a>.</p>
+<p>يمكنك اختياريًا ضبط حد الاستعلام البطيء و<a href="#sampling">معدل أخذ العينات</a> وأنماط الاستعلامات المتجاهَلة. ويمكنك أيضًا ضبط ما إذا كان سيُلتقط موضع الاستعلام. سيُعرض الموضع الملتقَط في لوحة تحكم Pulse، مما قد يساعد في تتبّع مصدر الاستعلام؛ لكن إذا نُفّذ الاستعلام نفسه في عدة مواضع، فسيظهر عدة مرات، مرة لكل موضع فريد.</p>
+<p>قد يكون لديك بعض الاستعلامات التي تتوقع أن تستغرق وقتًا أطول من غيرها. في هذه الحالات، يمكنك ضبط حدود لكل استعلام على حدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Recorders\SlowQueries</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k4">    'threshold'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        '#^insert into `yearly_reports`#'</span><span class="k0"> =></span><span class="k1"> 5000</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'default'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'PULSE_SLOW_QUERIES_THRESHOLD'</span><span class="k2">, </span><span class="k1">1000</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>إذا لم يتطابق أي تعبير نمطي مع نص SQL الخاص بالاستعلام، فستُستخدم القيمة <code dir="ltr">'default'</code>.</p>
+
+<h4 id="slow-requests-recorder">الطلبات البطيئة<a class="anchor" href="#slow-requests-recorder" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يلتقط المسجّل <code dir="ltr">Requests</code> معلومات عن الطلبات المرسلة إلى تطبيقك لعرضها في بطاقتَي <a href="#slow-requests-card">الطلبات البطيئة</a> و<a href="#application-usage-card">استخدام التطبيق</a>.</p>
+<p>يمكنك اختياريًا ضبط حد المسار البطيء (route) و<a href="#sampling">معدل أخذ العينات</a> ومسارات URL المتجاهَلة.</p>
+<p>قد يكون لديك بعض الطلبات التي تتوقع أن تستغرق وقتًا أطول من غيرها. في هذه الحالات، يمكنك ضبط حدود لكل طلب على حدة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Recorders\SlowRequests</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k4">    'threshold'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        '#^/admin/#'</span><span class="k0"> =></span><span class="k1"> 5000</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'default'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'PULSE_SLOW_REQUESTS_THRESHOLD'</span><span class="k2">, </span><span class="k1">1000</span><span class="k2">),</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">],</span></span></code></pre></div>
+<p>إذا لم يتطابق أي تعبير نمطي مع رابط الطلب، فستُستخدم القيمة <code dir="ltr">'default'</code>.</p>
+
+<h4 id="servers-recorder">الخوادم<a class="anchor" href="#servers-recorder" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يلتقط المسجّل <code dir="ltr">Servers</code> استخدام المعالج والذاكرة والتخزين في الخوادم التي يعمل عليها تطبيقك لعرضه في بطاقة <a href="#servers-card">الخوادم</a>. يتطلب هذا المسجّل تشغيل <a href="#capturing-entries">الأمر pulse:check</a> على كل خادم تريد مراقبته.</p>
+<p>يجب أن يكون لكل خادم يُبلّغ اسم فريد. افتراضيًا، يستخدم Pulse القيمة التي تُرجعها الدالة <code dir="ltr">gethostname</code> في PHP. إذا أردت تخصيص ذلك، فيمكنك ضبط متغير البيئة <code dir="ltr">PULSE_SERVER_NAME</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k7">PULSE_SERVER_NAME</span><span class="k0">=</span><span class="k2">load-balancer</span></span></code></pre></div>
+<p>يتيح لك ملف إعدادات Pulse أيضًا تخصيص المجلدات التي تُراقَب.</p>
+
+<h4 id="user-jobs-recorder">مهام المستخدم<a class="anchor" href="#user-jobs-recorder" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يلتقط المسجّل <code dir="ltr">UserJobs</code> معلومات عن المستخدمين الذين يرسلون المهام في تطبيقك لعرضها في بطاقة <a href="#application-usage-card">استخدام التطبيق</a>.</p>
+<p>يمكنك اختياريًا ضبط <a href="#sampling">معدل أخذ العينات</a> وأنماط المهام المتجاهَلة.</p>
+
+<h4 id="user-requests-recorder">طلبات المستخدم<a class="anchor" href="#user-requests-recorder" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يلتقط المسجّل <code dir="ltr">UserRequests</code> معلومات عن المستخدمين الذين يرسلون طلبات إلى تطبيقك لعرضها في بطاقة <a href="#application-usage-card">استخدام التطبيق</a>.</p>
+<p>يمكنك اختياريًا ضبط <a href="#sampling">معدل أخذ العينات</a> وأنماط الروابط المتجاهَلة.</p>
+
+<h3 id="filtering">التصفية<a class="anchor" href="#filtering" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>كما رأينا، توفّر كثير من <a href="#recorders">المسجّلات</a> إمكانية «تجاهل» الإدخالات الواردة عبر الإعدادات بناءً على قيمتها، مثل رابط الطلب. ولكن قد يكون من المفيد أحيانًا استبعاد السجلات بناءً على عوامل أخرى، مثل المستخدم المصادَق عليه حاليًا. لاستبعاد هذه السجلات، يمكنك تمرير دالة مغلقة إلى التابع <code dir="ltr">filter</code> في Pulse. وعادةً ينبغي استدعاء التابع <code dir="ltr">filter</code> داخل التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Auth</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pulse\Entry</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pulse\Facades\Pulse</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pulse\Value</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Pulse</span><span class="k0">::</span><span class="k3">filter</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Entry</span><span class="k2">|</span><span class="k1">Value</span><span class="k2"> $entry) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> Auth</span><span class="k0">::</span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">isNotAdmin</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="performance">الأداء<a class="anchor" href="#performance" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>صُمّم Pulse ليُضاف إلى تطبيق قائم دون الحاجة إلى أي بنية تحتية إضافية. ومع ذلك، في التطبيقات ذات الزيارات الكثيفة، توجد عدة طرق لإزالة أي تأثير قد يتركه Pulse في أداء تطبيقك.</p>
+
+<h3 id="using-a-different-database">استخدام قاعدة بيانات مختلفة<a class="anchor" href="#using-a-different-database" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>في التطبيقات ذات الزيارات الكثيفة، قد تفضّل استخدام اتصال قاعدة بيانات مخصص لـPulse لتجنّب التأثير في قاعدة بيانات تطبيقك.</p>
+<p>يمكنك تخصيص <a href="/php-docs-ar/docs/database/#configuration">اتصال قاعدة البيانات</a> الذي يستخدمه Pulse بضبط متغير البيئة <code dir="ltr">PULSE_DB_CONNECTION</code>.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k7">PULSE_DB_CONNECTION</span><span class="k0">=</span><span class="k2">pulse</span></span></code></pre></div>
+
+<h3 id="ingest">الاستيعاب عبر Redis<a class="anchor" href="#ingest" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>يتطلب الاستيعاب عبر Redis (Redis Ingest) الإصدار 6.2 من Redis أو أحدث، و<code dir="ltr">phpredis</code> أو <code dir="ltr">predis</code> بوصفه مشغّل عميل Redis المضبوط في التطبيق.</p>
+</div>
+<p>افتراضيًا، يخزّن Pulse الإدخالات مباشرةً في <a href="#using-a-different-database">اتصال قاعدة البيانات المضبوط</a> بعد إرسال استجابة HTTP إلى العميل أو بعد معالجة المهمة؛ ومع ذلك، يمكنك استخدام مشغّل الاستيعاب عبر Redis في Pulse لإرسال الإدخالات إلى دفق (stream) في Redis بدلًا من ذلك. يمكن تفعيل ذلك بضبط متغير البيئة <code dir="ltr">PULSE_INGEST_DRIVER</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">PULSE_INGEST_DRIVER</span><span class="k2">=redis</span></span></code></pre></div>
+<p>سيستخدم Pulse <a href="/php-docs-ar/docs/redis/#configuration">اتصال Redis</a> الافتراضي لديك، لكن يمكنك تخصيص ذلك عبر متغير البيئة <code dir="ltr">PULSE_REDIS_CONNECTION</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">PULSE_REDIS_CONNECTION</span><span class="k2">=pulse</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>عند استخدام مشغّل الاستيعاب عبر Redis، ينبغي أن يستخدم تثبيت Pulse لديك دائمًا اتصال Redis مختلفًا عن اتصال قائمة الانتظار التي تعمل بـRedis، إن وُجدت.</p>
+</div>
+<p>عند استخدام الاستيعاب عبر Redis، ستحتاج إلى تشغيل الأمر <code dir="ltr">pulse:work</code> لمراقبة الدفق ونقل الإدخالات من Redis إلى جداول قاعدة بيانات Pulse.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> pulse:work</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>للإبقاء على عملية <code dir="ltr">pulse:work</code> قيد التشغيل دائمًا في الخلفية، ينبغي أن تستخدم مراقب عمليات مثل Supervisor لضمان عدم توقف عامل Pulse (worker) عن العمل.</p>
+</div>
+<p>وبما أن الأمر <code dir="ltr">pulse:work</code> عملية طويلة التشغيل، فلن يرى التغييرات التي تطرأ على شيفرة تطبيقك دون إعادة تشغيله. ينبغي أن تعيد تشغيل الأمر بسلاسة باستدعاء الأمر <code dir="ltr">pulse:restart</code> أثناء عملية نشر تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> pulse:restart</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يستخدم Pulse <a href="/php-docs-ar/docs/cache/">ذاكرة التخزين المؤقت</a> لتخزين إشارات إعادة التشغيل، لذا تأكد من ضبط مشغّل ذاكرة تخزين مؤقت بشكل صحيح لتطبيقك قبل استخدام هذه الميزة.</p>
+</div>
+
+<h3 id="sampling">أخذ العينات<a class="anchor" href="#sampling" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، يلتقط Pulse كل حدث ذي صلة يقع في تطبيقك. وفي التطبيقات ذات الزيارات الكثيفة، قد يؤدي ذلك إلى الحاجة إلى تجميع ملايين الصفوف من قاعدة البيانات في لوحة التحكم، خصوصًا للفترات الزمنية الأطول.</p>
+<p>يمكنك بدلًا من ذلك اختيار تفعيل «أخذ العينات» (sampling) في بعض مسجّلات بيانات Pulse. فمثلًا، ضبط معدل أخذ العينات على <code dir="ltr">0.1</code> في مسجّل <a href="#user-requests-recorder">طلبات المستخدم</a> يعني أنك ستسجّل نحو 10% فقط من الطلبات المرسلة إلى تطبيقك. وفي لوحة التحكم، ستُضخَّم القيم وتُسبق بالرمز <code dir="ltr">~</code> للإشارة إلى أنها تقريبية.</p>
+<p>وبوجه عام، كلما زاد عدد الإدخالات لديك لمقياس معين، أمكنك خفض معدل أخذ العينات بأمان دون التضحية بكثير من الدقة.</p>
+
+<h3 id="trimming">التقليم<a class="anchor" href="#trimming" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يقلّم Pulse إدخالاته المخزّنة تلقائيًا بمجرد خروجها من نافذة لوحة التحكم. ويحدث التقليم أثناء استيعاب البيانات باستخدام نظام يانصيب (lottery) يمكن تخصيصه في <a href="#configuration">ملف إعدادات</a> Pulse.</p>
+
+<h3 id="pulse-exceptions">معالجة استثناءات Pulse<a class="anchor" href="#pulse-exceptions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا حدث استثناء أثناء التقاط بيانات Pulse، مثل تعذّر الاتصال بقاعدة بيانات التخزين، فسيفشل Pulse بصمت لتجنّب التأثير في تطبيقك.</p>
+<p>إذا أردت تخصيص طريقة معالجة هذه الاستثناءات، فيمكنك تمرير دالة مغلقة إلى التابع <code dir="ltr">handleExceptionsUsing</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pulse\Facades\Pulse</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Log</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Pulse</span><span class="k0">::</span><span class="k3">handleExceptionsUsing</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> ($e) {</span></span>
+<span class="line"><span class="k1">    Log</span><span class="k0">::</span><span class="k3">debug</span><span class="k2">(</span><span class="k4">'An exception happened in Pulse'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">        'message'</span><span class="k0"> =></span><span class="k2"> $e</span><span class="k0">-></span><span class="k3">getMessage</span><span class="k2">(),</span></span>
+<span class="line"><span class="k4">        'stack'</span><span class="k0"> =></span><span class="k2"> $e</span><span class="k0">-></span><span class="k3">getTraceAsString</span><span class="k2">(),</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h2 id="custom-cards">البطاقات المخصصة<a class="anchor" href="#custom-cards" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتيح لك Pulse بناء بطاقات مخصصة لعرض البيانات المرتبطة باحتياجات تطبيقك الخاصة. يستخدم Pulse إطار <a href="https://livewire.laravel.com" dir="ltr">Livewire</a>، لذا قد ترغب في <a href="https://livewire.laravel.com/docs">مراجعة توثيقه</a> قبل بناء أول بطاقة مخصصة.</p>
+
+<h3 id="custom-card-components">مكوّنات البطاقة<a class="anchor" href="#custom-card-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يبدأ إنشاء بطاقة مخصصة في Laravel Pulse بتوسيع مكوّن Livewire الأساسي <code dir="ltr">Card</code> وتعريف عرض مقابل له:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">namespace</span><span class="k3"> App\Livewire\Pulse</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pulse\Livewire\Card</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Livewire\Attributes\Lazy</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Lazy</span><span class="k2">]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> TopSellers</span><span class="k0"> extends</span><span class="k3"> Card</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> render</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'livewire.pulse.top-sellers'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>عند استخدام ميزة <a href="https://livewire.laravel.com/docs/lazy">التحميل الكسول</a> (lazy loading) في Livewire، سيوفّر المكوّن <code dir="ltr">Card</code> تلقائيًا عنصرًا نائبًا يراعي السمتين <code dir="ltr">cols</code> و<code dir="ltr">rows</code> الممرَّرتين إلى مكوّنك.</p>
+<p>عند كتابة العرض المقابل لبطاقة Pulse، يمكنك الاستفادة من مكوّنات Blade الخاصة بـPulse للحصول على مظهر وأسلوب متسقين:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-pulse::card</span><span class="k3"> :cols</span><span class="k2">=</span><span class="k4">"</span><span class="k2">$cols</span><span class="k4">"</span><span class="k3"> :rows</span><span class="k2">=</span><span class="k4">"</span><span class="k2">$rows</span><span class="k4">"</span><span class="k3"> :class</span><span class="k2">=</span><span class="k4">"</span><span class="k2">$class</span><span class="k4">"</span><span class="k3"> wire:poll.5s</span><span class="k2">=</span><span class="k4">""</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">x-pulse::card-header</span><span class="k3"> name</span><span class="k2">=</span><span class="k4">"Top Sellers"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">x-slot:icon</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            ...</span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k6">x-slot:icon</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">x-pulse::card-header</span><span class="k2">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">x-pulse::scroll</span><span class="k3"> :expand</span><span class="k2">=</span><span class="k4">"</span><span class="k2">$expand</span><span class="k4">"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        ...</span></span>
+<span class="line"><span class="k2">    &#x3C;/</span><span class="k6">x-pulse::scroll</span><span class="k2">></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-pulse::card</span><span class="k2">></span></span></code></pre></div>
+<p>ينبغي تمرير المتغيرات <code dir="ltr">$cols</code> و<code dir="ltr">$rows</code> و<code dir="ltr">$class</code> و<code dir="ltr">$expand</code> إلى مكوّنات Blade المقابلة لها حتى يمكن تخصيص تخطيط البطاقة من عرض لوحة التحكم. ويمكنك أيضًا تضمين السمة <code dir="ltr">wire:poll.5s=""</code> في العرض لتحديث البطاقة تلقائيًا.</p>
+<p>بعد تعريف مكوّن Livewire وقالبه، يمكن تضمين البطاقة في <a href="#dashboard-customization">عرض لوحة التحكم</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-pulse</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    &#x3C;</span><span class="k6">livewire:pulse.top-sellers</span><span class="k3"> cols</span><span class="k2">=</span><span class="k4">"4"</span><span class="k2"> /></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-pulse</span><span class="k2">></span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>إذا كانت بطاقتك مضمّنة في حزمة، فستحتاج إلى تسجيل المكوّن في Livewire باستخدام التابع <code dir="ltr">Livewire::component</code>.</p>
+</div>
+
+<h3 id="custom-card-styling">التنسيق<a class="anchor" href="#custom-card-styling" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كانت بطاقتك تتطلب تنسيقًا إضافيًا يتجاوز الأصناف والمكوّنات المضمّنة في Pulse، فهناك عدة خيارات لتضمين CSS مخصص لبطاقاتك.</p>
+
+<h4 id="custom-card-styling-vite">التكامل مع Laravel Vite<a class="anchor" href="#custom-card-styling-vite" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كانت بطاقتك المخصصة موجودة ضمن شيفرة تطبيقك وكنت تستخدم <a href="/php-docs-ar/docs/vite/">تكامل Vite</a> في Laravel، فيمكنك تحديث ملف <code dir="ltr">vite.config.js</code> لتضمين نقطة دخول CSS مخصصة لبطاقتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">laravel</span><span class="k2">({</span></span>
+<span class="line"><span class="k2">    input: [</span></span>
+<span class="line"><span class="k4">        'resources/css/pulse/top-sellers.css'</span><span class="k2">,</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">}),</span></span></code></pre></div>
+<p>يمكنك بعد ذلك استخدام التوجيه (directive) <code dir="ltr">@vite</code> في Blade داخل <a href="#dashboard-customization">عرض لوحة التحكم</a>، مع تحديد نقطة دخول CSS الخاصة ببطاقتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-pulse</span><span class="k2">></span></span>
+<span class="line"><span class="k0">    @vite</span><span class="k2">(</span><span class="k4">'resources/css/pulse/top-sellers.css'</span><span class="k2">)</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    ...</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-pulse</span><span class="k2">></span></span></code></pre></div>
+
+<h4 id="custom-card-styling-css">ملفات CSS<a class="anchor" href="#custom-card-styling-css" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>في حالات الاستخدام الأخرى، بما فيها بطاقات Pulse الموجودة داخل حزمة، يمكنك توجيه Pulse إلى تحميل أوراق أنماط إضافية بتعريف تابع <code dir="ltr">css</code> في مكوّن Livewire لديك يُرجع مسار ملف CSS:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">class</span><span class="k3"> TopSellers</span><span class="k0"> extends</span><span class="k3"> Card</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    protected</span><span class="k0"> function</span><span class="k3"> css</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> __DIR__</span><span class="k0">.</span><span class="k4">'/../../dist/top-sellers.css'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>عندما تُضمَّن هذه البطاقة في لوحة التحكم، سيضمّن Pulse محتويات هذا الملف تلقائيًا داخل وسم <code dir="ltr">&lt;style></code>، فلا حاجة إلى نشره في المجلد <code dir="ltr">public</code>.</p>
+
+<h4 id="custom-card-styling-tailwind"><bdi dir="ltr">Tailwind CSS</bdi><a class="anchor" href="#custom-card-styling-tailwind" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استخدام Tailwind CSS، ينبغي أن تنشئ نقطة دخول CSS مخصصة. يستبعد المثال التالي أنماط <a href="https://tailwindcss.com/docs/preflight" dir="ltr">Preflight</a> الأساسية في Tailwind لأن Pulse يضمّنها مسبقًا، ويحصر نطاق Tailwind باستخدام محدّد CSS لتجنّب التعارض مع أصناف Tailwind في Pulse:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@import</span><span class="k4"> "tailwindcss/theme.css"</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@custom-variant</span><span class="k2"> dark (&#x26;:where(.dark, .dark *));</span></span>
+<span class="line"><span class="k0">@source</span><span class="k2"> "./../../views/livewire/pulse/top-sellers.blade.php";</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">@theme</span><span class="k2"> {</span></span>
+<span class="line"><span class="k5">  /* ... */</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">#top-sellers</span><span class="k2"> {</span></span>
+<span class="line"><span class="k0">  @import</span><span class="k4"> "tailwindcss/utilities.css"</span><span class="k2"> source(none);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ستحتاج أيضًا إلى تضمين السمة <code dir="ltr">id</code> أو <code dir="ltr">class</code> في عرض بطاقتك بحيث تطابق محدّد CSS في نقطة الدخول:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-pulse::card</span><span class="k3"> id</span><span class="k2">=</span><span class="k4">"top-sellers"</span><span class="k3"> :cols</span><span class="k2">=</span><span class="k4">"</span><span class="k2">$cols</span><span class="k4">"</span><span class="k3"> :rows</span><span class="k2">=</span><span class="k4">"</span><span class="k2">$rows</span><span class="k4">"</span><span class="k3"> class</span><span class="k2">=</span><span class="k4">"$class"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    ...</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">x-pulse::card</span><span class="k2">></span></span></code></pre></div>
+
+<h3 id="custom-card-data">التقاط البيانات وتجميعها<a class="anchor" href="#custom-card-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن للبطاقات المخصصة جلب البيانات وعرضها من أي مصدر؛ ومع ذلك، قد ترغب في الاستفادة من نظام Pulse القوي والفعّال لتسجيل البيانات وتجميعها.</p>
+
+<h4 id="custom-card-data-capture">التقاط الإدخالات<a class="anchor" href="#custom-card-data-capture" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتيح لك Pulse تسجيل «الإدخالات» (entries) باستخدام التابع <code dir="ltr">Pulse::record</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pulse\Facades\Pulse</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Pulse</span><span class="k0">::</span><span class="k3">record</span><span class="k2">(</span><span class="k4">'user_sale'</span><span class="k2">, $user</span><span class="k0">-></span><span class="k2">id, $sale</span><span class="k0">-></span><span class="k2">amount)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">sum</span><span class="k2">()</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">count</span><span class="k2">();</span></span></code></pre></div>
+<p>الوسيط الأول الممرَّر إلى التابع <code dir="ltr">record</code> هو <code dir="ltr">type</code> الخاص بالإدخال الذي تسجّله، أما الوسيط الثاني فهو <code dir="ltr">key</code> الذي يحدد المجموعات التي تُقسَّم إليها البيانات المجمَّعة. وفي معظم توابع التجميع ستحتاج أيضًا إلى تحديد <code dir="ltr">value</code> ليجري تجميعها. في المثال أعلاه، القيمة المجمَّعة هي <code dir="ltr">$sale->amount</code>. يمكنك بعد ذلك استدعاء تابع تجميع واحد أو أكثر (مثل <code dir="ltr">sum</code>) ليلتقط Pulse قيمًا مجمَّعة مسبقًا في «سلال» (buckets) لاسترجاعها بكفاءة لاحقًا.</p>
+<p>توابع التجميع المتاحة هي:</p>
+<ul>
+<li><code dir="ltr">avg</code></li>
+<li><code dir="ltr">count</code></li>
+<li><code dir="ltr">max</code></li>
+<li><code dir="ltr">min</code></li>
+<li><code dir="ltr">sum</code></li>
+</ul>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>عند بناء حزمة بطاقة تلتقط معرّف المستخدم المصادَق عليه حاليًا، ينبغي أن تستخدم التابع <code dir="ltr">Pulse::resolveAuthenticatedUserId()</code>، الذي يراعي أي <a href="#dashboard-resolving-users">تخصيصات لمستخرج المستخدمين</a> أُجريت على التطبيق.</p>
+</div>
+
+<h4 id="custom-card-data-retrieval">استرجاع البيانات المجمَّعة<a class="anchor" href="#custom-card-data-retrieval" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند توسيع مكوّن Livewire <code dir="ltr">Card</code> الخاص بـPulse، يمكنك استخدام التابع <code dir="ltr">aggregate</code> لاسترجاع البيانات المجمَّعة للفترة المعروضة في لوحة التحكم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">class</span><span class="k3"> TopSellers</span><span class="k0"> extends</span><span class="k3"> Card</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> render</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'livewire.pulse.top-sellers'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">            'topSellers'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">aggregate</span><span class="k2">(</span><span class="k4">'user_sale'</span><span class="k2">, [</span><span class="k4">'sum'</span><span class="k2">, </span><span class="k4">'count'</span><span class="k2">])</span></span>
+<span class="line"><span class="k2">        ]);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>يُرجع التابع <code dir="ltr">aggregate</code> مجموعة (collection) من كائنات <code dir="ltr">stdClass</code> في PHP. يحتوي كل كائن على الخاصية <code dir="ltr">key</code> التي التُقطت سابقًا، إضافةً إلى مفاتيح لكل تجميع مطلوب:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@foreach </span><span class="k2">($topSellers </span><span class="k0">as</span><span class="k2"> $seller)</span></span>
+<span class="line"><span class="k1">    {{</span><span class="k2"> $seller</span><span class="k0">-></span><span class="k2">key </span><span class="k1">}}</span></span>
+<span class="line"><span class="k1">    {{</span><span class="k2"> $seller</span><span class="k0">-></span><span class="k2">sum </span><span class="k1">}}</span></span>
+<span class="line"><span class="k1">    {{</span><span class="k2"> $seller</span><span class="k0">-></span><span class="k2">count </span><span class="k1">}}</span></span>
+<span class="line"><span class="k0">@endforeach</span></span></code></pre></div>
+<p>سيسترجع Pulse البيانات في المقام الأول من السلال المجمَّعة مسبقًا؛ لذلك يجب أن تكون التجميعات المحددة قد التُقطت مسبقًا باستخدام التابع <code dir="ltr">Pulse::record</code>. وغالبًا ما تقع أقدم سلة جزئيًا خارج الفترة، لذا سيجمّع Pulse أقدم الإدخالات لسد الفجوة وإعطاء قيمة دقيقة للفترة كلها، دون الحاجة إلى تجميع الفترة بأكملها في كل طلب استطلاع (polling).</p>
+<p>يمكنك أيضًا استرجاع القيمة الإجمالية لنوع معين باستخدام التابع <code dir="ltr">aggregateTotal</code>. فمثلًا، سيسترجع التابع التالي إجمالي مبيعات جميع المستخدمين بدلًا من تجميعها بحسب المستخدم.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$total </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">aggregateTotal</span><span class="k2">(</span><span class="k4">'user_sale'</span><span class="k2">, </span><span class="k4">'sum'</span><span class="k2">);</span></span></code></pre></div>
+
+<h4 id="custom-card-displaying-users">عرض المستخدمين<a class="anchor" href="#custom-card-displaying-users" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند العمل مع تجميعات تسجّل معرّف المستخدم بوصفه المفتاح، يمكنك تحويل المفاتيح إلى سجلات مستخدمين باستخدام التابع <code dir="ltr">Pulse::resolveUsers</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$aggregates </span><span class="k0">=</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">aggregate</span><span class="k2">(</span><span class="k4">'user_sale'</span><span class="k2">, [</span><span class="k4">'sum'</span><span class="k2">, </span><span class="k4">'count'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> Pulse</span><span class="k0">::</span><span class="k3">resolveUsers</span><span class="k2">($aggregates</span><span class="k0">-></span><span class="k3">pluck</span><span class="k2">(</span><span class="k4">'key'</span><span class="k2">));</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'livewire.pulse.top-sellers'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">    'sellers'</span><span class="k0"> =></span><span class="k2"> $aggregates</span><span class="k0">-></span><span class="k3">map</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> ($aggregate) => (</span><span class="k0">object</span><span class="k2">) [</span></span>
+<span class="line"><span class="k4">        'user'</span><span class="k0"> =></span><span class="k2"> $users</span><span class="k0">-></span><span class="k3">find</span><span class="k2">($aggregate</span><span class="k0">-></span><span class="k2">key),</span></span>
+<span class="line"><span class="k4">        'sum'</span><span class="k0"> =></span><span class="k2"> $aggregate</span><span class="k0">-></span><span class="k2">sum,</span></span>
+<span class="line"><span class="k4">        'count'</span><span class="k0"> =></span><span class="k2"> $aggregate</span><span class="k0">-></span><span class="k2">count,</span></span>
+<span class="line"><span class="k2">    ])</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>يُرجع التابع <code dir="ltr">find</code> كائنًا يحتوي على المفاتيح <code dir="ltr">name</code> و<code dir="ltr">extra</code> و<code dir="ltr">avatar</code>، ويمكنك اختياريًا تمريره مباشرةً إلى مكوّن Blade <code dir="ltr">&lt;x-pulse::user-card></code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-pulse::user-card</span><span class="k3"> :user</span><span class="k2">=</span><span class="k4">"</span><span class="k1">{{</span><span class="k2"> $seller</span><span class="k0">-></span><span class="k2">user </span><span class="k1">}}</span><span class="k4">"</span><span class="k3"> :stats</span><span class="k2">=</span><span class="k4">"</span><span class="k1">{{</span><span class="k2"> $seller</span><span class="k0">-></span><span class="k2">sum </span><span class="k1">}}</span><span class="k4">"</span><span class="k2"> /></span></span></code></pre></div>
+
+<h4 id="custom-recorders">المسجّلات المخصصة<a class="anchor" href="#custom-recorders" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد يرغب مؤلفو الحزم في توفير أصناف مسجّلات (recorders) تتيح للمستخدمين ضبط التقاط البيانات.</p>
+<p>تُسجَّل المسجّلات في القسم <code dir="ltr">recorders</code> من ملف إعدادات <code dir="ltr">config/pulse.php</code> في التطبيق:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">[</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k4">    'recorders'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">        Acme\Recorders\Deployments</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">]</span></span></code></pre></div>
+<p>يمكن للمسجّلات الاستماع إلى الأحداث بتحديد الخاصية <code dir="ltr">$listen</code>. سيسجّل Pulse المستمعين تلقائيًا ويستدعي التابع <code dir="ltr">record</code> في المسجّلات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> Acme\Recorders</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Acme\Events\Deployment</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Config</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pulse\Facades\Pulse</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> Deployments</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * The events to listen for.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@var</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">int</span><span class="k5">, class-string></span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> array</span><span class="k2"> $listen </span><span class="k0">=</span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">        Deployment</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ];</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Record the deployment.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> record</span><span class="k2">(</span><span class="k1">Deployment</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $config </span><span class="k0">=</span><span class="k1"> Config</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'pulse.recorders.'</span><span class="k0">.</span><span class="k0">static::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">        Pulse</span><span class="k0">::</span><span class="k3">record</span><span class="k2">(</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">        );</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/prompts/"><small>السابق</small>الأسئلة التفاعلية (Prompts)</a><a class="next" href="/php-docs-ar/docs/reverb/"><small>التالي</small><bdi dir="ltr">Laravel Reverb</bdi></a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a>
+<ul>
+<li><a href="#configuration">الإعدادات</a></li>
+</ul>
+</li>
+<li><a href="#dashboard">لوحة التحكم</a>
+<ul>
+<li><a href="#dashboard-authorization">التفويض</a></li>
+<li><a href="#dashboard-customization">التخصيص</a></li>
+<li><a href="#dashboard-resolving-users">استخراج المستخدمين</a></li>
+<li><a href="#dashboard-cards">البطاقات</a></li>
+</ul>
+</li>
+<li><a href="#capturing-entries">التقاط الإدخالات</a>
+<ul>
+<li><a href="#recorders">المسجّلات</a></li>
+<li><a href="#filtering">التصفية</a></li>
+</ul>
+</li>
+<li><a href="#performance">الأداء</a>
+<ul>
+<li><a href="#using-a-different-database">استخدام قاعدة بيانات مختلفة</a></li>
+<li><a href="#ingest">الاستيعاب عبر Redis</a></li>
+<li><a href="#sampling">أخذ العينات</a></li>
+<li><a href="#trimming">التقليم</a></li>
+<li><a href="#pulse-exceptions">معالجة استثناءات Pulse</a></li>
+</ul>
+</li>
+<li><a href="#custom-cards">البطاقات المخصصة</a>
+<ul>
+<li><a href="#custom-card-components">مكوّنات البطاقة</a></li>
+<li><a href="#custom-card-styling">التنسيق</a></li>
+<li><a href="#custom-card-data">التقاط البيانات وتجميعها</a></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأحداث | توثيق Laravel بالعربية</title>
+<meta name="description" content="توفّر الأحداث (events) في Laravel تنفيذًا بسيطًا لنمط المراقب (observer pattern)، وتتيح لك الاشتراك في الأحداث المختلفة التي تقع داخل تطبيقك والاستماع إليها. تُخزَّن…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/events/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/events/">
+<meta property="og:title" content="الأحداث | توثيق Laravel بالعربية">
+<meta property="og:description" content="توفّر الأحداث (events) في Laravel تنفيذًا بسيطًا لنمط المراقب (observer pattern)، وتتيح لك الاشتراك في الأحداث المختلفة التي تقع داخل تطبيقك والاستماع إليها. تُخزَّن…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/events" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/" aria-current="page">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>التعمّق</p>
+<article data-pagefind-body data-pagefind-meta="section:التعمّق">
+<h1>الأحداث</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#generating-events-and-listeners">توليد الأحداث والمستمعات</a></li>
+<li><a href="#registering-events-and-listeners">تسجيل الأحداث والمستمعات</a>
+<ul>
+<li><a href="#event-discovery">اكتشاف الأحداث</a></li>
+<li><a href="#manually-registering-events">تسجيل الأحداث يدويًا</a></li>
+<li><a href="#closure-listeners">مستمعات الدوال المغلقة</a></li>
+</ul>
+</li>
+<li><a href="#defining-events">تعريف الأحداث</a></li>
+<li><a href="#defining-listeners">تعريف المستمعات</a></li>
+<li><a href="#queued-event-listeners">مستمعات الأحداث في قائمة الانتظار</a>
+<ul>
+<li><a href="#manually-interacting-with-the-queue">التعامل مع قائمة الانتظار يدويًا</a></li>
+<li><a href="#queued-event-listeners-and-database-transactions">مستمعات الأحداث في قائمة الانتظار ومعاملات قاعدة البيانات</a></li>
+<li><a href="#queued-listener-middleware">البرمجيات الوسيطة للمستمعات في قائمة الانتظار</a></li>
+<li><a href="#encrypted-queued-listeners">المستمعات المشفّرة في قائمة الانتظار</a></li>
+<li><a href="#unique-event-listeners">مستمعات الأحداث الفريدة</a>
+<ul>
+<li><a href="#keeping-listeners-unique-until-processing-begins">إبقاء المستمعات فريدة حتى تبدأ المعالجة</a></li>
+<li><a href="#unique-listener-locks">أقفال المستمعات الفريدة</a></li>
+</ul>
+</li>
+<li><a href="#debounced-event-listeners">مستمعات الأحداث المؤجَّلة بالتجميع</a></li>
+<li><a href="#handling-failed-jobs">معالجة المهام الفاشلة</a></li>
+</ul>
+</li>
+<li><a href="#dispatching-events">إطلاق الأحداث</a>
+<ul>
+<li><a href="#dispatching-events-after-database-transactions">إطلاق الأحداث بعد معاملات قاعدة البيانات</a></li>
+<li><a href="#deferring-events">تأجيل الأحداث</a></li>
+</ul>
+</li>
+<li><a href="#event-subscribers">مشتركو الأحداث</a>
+<ul>
+<li><a href="#writing-event-subscribers">كتابة مشتركي الأحداث</a></li>
+<li><a href="#registering-event-subscribers">تسجيل مشتركي الأحداث</a></li>
+</ul>
+</li>
+<li><a href="#testing">الاختبار</a>
+<ul>
+<li><a href="#faking-a-subset-of-events">البدائل الوهمية لبعض الأحداث فقط</a></li>
+<li><a href="#scoped-event-fakes">البدائل الوهمية المحدودة النطاق للأحداث</a></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>توفّر الأحداث (events) في Laravel تنفيذًا بسيطًا لنمط المراقب (observer pattern)، وتتيح لك الاشتراك في الأحداث المختلفة التي تقع داخل تطبيقك والاستماع إليها. تُخزَّن أصناف الأحداث عادةً في المجلد <code dir="ltr">app/Events</code>، بينما تُخزَّن مستمعاتها (listeners) في <code dir="ltr">app/Listeners</code>. لا تقلق إن لم تجد هذين المجلدين في تطبيقك، فسيُنشآن لك تلقائيًا عند توليد الأحداث والمستمعات باستخدام أوامر Artisan.</p>
+<p>تُعدّ الأحداث وسيلة ممتازة لفصل جوانب التطبيق المختلفة بعضها عن بعض، إذ يمكن أن يكون للحدث الواحد عدة مستمعات لا يعتمد بعضها على بعض. فعلى سبيل المثال، قد ترغب في إرسال إشعار Slack إلى المستخدم كلما شُحن طلبه. وبدلًا من ربط شيفرة معالجة الطلبات بشيفرة إشعارات Slack، يمكنك إطلاق الحدث <code dir="ltr">App\Events\OrderShipped</code> ليستقبله مستمع ويستخدمه لإرسال إشعار Slack.</p>
+
+<h2 id="generating-events-and-listeners">توليد الأحداث والمستمعات<a class="anchor" href="#generating-events-and-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لتوليد الأحداث والمستمعات بسرعة، يمكنك استخدام أمرَي Artisan <code dir="ltr">make:event</code> و<code dir="ltr">make:listener</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:event</span><span class="k4"> PodcastProcessed</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:listener</span><span class="k4"> SendPodcastNotification</span><span class="k1"> --event=PodcastProcessed</span></span></code></pre></div>
+<p>ولمزيد من الراحة، يمكنك أيضًا استدعاء الأمرين <code dir="ltr">make:event</code> و<code dir="ltr">make:listener</code> دون وسائط إضافية. وعندئذٍ سيسألك Laravel تلقائيًا عن اسم الصنف، وإذا كنت تنشئ مستمعًا فسيسألك أيضًا عن الحدث الذي ينبغي أن يستمع إليه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:event</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:listener</span></span></code></pre></div>
+
+<h2 id="registering-events-and-listeners">تسجيل الأحداث والمستمعات<a class="anchor" href="#registering-events-and-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="event-discovery">اكتشاف الأحداث<a class="anchor" href="#event-discovery" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، يعثر Laravel على مستمعات الأحداث ويسجّلها تلقائيًا بفحص المجلد <code dir="ltr">Listeners</code> في تطبيقك. وعندما يجد Laravel أي تابع في صنف مستمع يبدأ اسمه بـ<code dir="ltr">handle</code> أو <code dir="ltr">__invoke</code>، فإنه يسجّل هذا التابع مستمعًا للحدث الذي حُدّد نوعه (type-hint) في توقيع التابع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Events\PodcastProcessed</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendPodcastNotification</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">PodcastProcessed</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>يمكنك الاستماع إلى عدة أحداث باستخدام الأنواع الاتحادية (union types) في PHP:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Handle the event.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">PodcastProcessed</span><span class="k2">|</span><span class="k1">PodcastPublished</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>إذا كنت تنوي تخزين مستمعاتك في مجلد مختلف أو في عدة مجلدات، فيمكنك توجيه Laravel إلى فحص تلك المجلدات باستخدام التابع <code dir="ltr">withEvents</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withEvents</span><span class="k2">(</span><span class="k3">discover</span><span class="k2">: [</span></span>
+<span class="line"><span class="k1">    __DIR__</span><span class="k0">.</span><span class="k4">'/../app/Domain/Orders/Listeners'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">])</span></span></code></pre></div>
+<p>ويمكنك فحص عدة مجلدات متشابهة بحثًا عن المستمعات باستخدام المحرف <code dir="ltr">*</code> محرفًا بديلًا (wildcard):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withEvents</span><span class="k2">(</span><span class="k3">discover</span><span class="k2">: [</span></span>
+<span class="line"><span class="k1">    __DIR__</span><span class="k0">.</span><span class="k4">'/../app/Domain/*/Listeners'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">])</span></span></code></pre></div>
+<p>يمكن استخدام الأمر <code dir="ltr">event:list</code> لعرض جميع المستمعات المسجّلة في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> event:list</span></span></code></pre></div>
+
+<h4 id="event-discovery-in-production">اكتشاف الأحداث في بيئة الإنتاج<a class="anchor" href="#event-discovery-in-production" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لتسريع تطبيقك، ينبغي أن تخزّن مؤقتًا قائمة (manifest) بجميع مستمعات تطبيقك باستخدام الأمر <code dir="ltr">optimize</code> أو <code dir="ltr">event:cache</code> من أوامر Artisan. وعادةً ينبغي تشغيل هذا الأمر ضمن <a href="/php-docs-ar/docs/deployment/#optimization">عملية نشر</a> تطبيقك. وسيستخدم إطار العمل (framework) هذه القائمة لتسريع عملية تسجيل الأحداث. ويمكن استخدام الأمر <code dir="ltr">event:clear</code> لحذف ذاكرة التخزين المؤقت للأحداث.</p>
+
+<h4 id="dynamic-event-discovery">الاكتشاف الديناميكي للأحداث<a class="anchor" href="#dynamic-event-discovery" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>للتحكم ديناميكيًا في اكتشاف مستمع معيّن من عدمه، يمكنك تنفيذ الواجهة (interface) <code dir="ltr">ShouldBeDiscovered</code> في صنف المستمع وتعريف تابع <code dir="ltr">shouldBeDiscovered</code> يُرجع قيمة منطقية. وإذا أرجع التابع <code dir="ltr">false</code>، فلن يُسجَّل المستمع أثناء اكتشاف الأحداث:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Events\ShouldBeDiscovered</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendPodcastNotification</span><span class="k0"> implements</span><span class="k3"> ShouldBeDiscovered</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">PodcastProcessed</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Determine if the listener should be discovered.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> static</span><span class="k0"> function</span><span class="k3"> shouldBeDiscovered</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> bool</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> app</span><span class="k2">()</span><span class="k0">-></span><span class="k3">environment</span><span class="k2">(</span><span class="k4">'production'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="manually-registering-events">تسجيل الأحداث يدويًا<a class="anchor" href="#manually-registering-events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>باستخدام الواجهة الساكنة (facade) <code dir="ltr">Event</code>، يمكنك تسجيل الأحداث ومستمعاتها المقابلة يدويًا داخل التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Domain\Orders\Events\PodcastProcessed</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Domain\Orders\Listeners\SendPodcastNotification</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">listen</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">        PodcastProcessed</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">        SendPodcastNotification</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    );</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>يمكن استخدام الأمر <code dir="ltr">event:list</code> لعرض جميع المستمعات المسجّلة في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> event:list</span></span></code></pre></div>
+
+<h3 id="closure-listeners">مستمعات الدوال المغلقة<a class="anchor" href="#closure-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عادةً تُعرَّف المستمعات أصنافًا، ومع ذلك يمكنك أيضًا تسجيل مستمعات قائمة على الدوال المغلقة (closures) يدويًا في التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Events\PodcastProcessed</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">listen</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">PodcastProcessed</span><span class="k2"> $event) {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="queueable-anonymous-event-listeners">مستمعات الأحداث المجهولة القابلة للإضافة إلى قائمة الانتظار<a class="anchor" href="#queueable-anonymous-event-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند تسجيل مستمعات قائمة على الدوال المغلقة، يمكنك تغليف الدالة المغلقة للمستمع بالدالة <code dir="ltr">Illuminate\Events\queueable</code> لتوجيه Laravel إلى تنفيذ المستمع باستخدام <a href="/php-docs-ar/docs/queues/">قائمة الانتظار</a> (queue):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Events\PodcastProcessed</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Illuminate\Events\queueable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">listen</span><span class="k2">(</span><span class="k3">queueable</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">PodcastProcessed</span><span class="k2"> $event) {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }));</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وكما في المهام (jobs) المُضافة إلى قائمة الانتظار، يمكنك استخدام التوابع <code dir="ltr">onConnection</code> و<code dir="ltr">onQueue</code> و<code dir="ltr">delay</code> لتخصيص تنفيذ المستمع المُضاف إلى قائمة الانتظار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Event</span><span class="k0">::</span><span class="k3">listen</span><span class="k2">(</span><span class="k3">queueable</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">PodcastProcessed</span><span class="k2"> $event) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">onConnection</span><span class="k2">(</span><span class="k4">'redis'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">onQueue</span><span class="k2">(</span><span class="k4">'podcasts'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">delay</span><span class="k2">(</span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">seconds</span><span class="k2">: </span><span class="k1">10</span><span class="k2">)));</span></span></code></pre></div>
+<p>إذا أردت معالجة إخفاقات المستمعات المجهولة المُضافة إلى قائمة الانتظار، فيمكنك تمرير دالة مغلقة إلى التابع <code dir="ltr">catch</code> أثناء تعريف المستمع <code dir="ltr">queueable</code>. وستستقبل هذه الدالة نسخة الحدث ونسخة <code dir="ltr">Throwable</code> التي تسبّبت في إخفاق المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Events\PodcastProcessed</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Illuminate\Events\queueable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Throwable</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Event</span><span class="k0">::</span><span class="k3">listen</span><span class="k2">(</span><span class="k3">queueable</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">PodcastProcessed</span><span class="k2"> $event) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">catch</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">PodcastProcessed</span><span class="k2"> $event, </span><span class="k1">Throwable</span><span class="k2"> $e) {</span></span>
+<span class="line"><span class="k5">    // The queued listener failed...</span></span>
+<span class="line"><span class="k2">}));</span></span></code></pre></div>
+
+<h4 id="wildcard-event-listeners">مستمعات الأحداث ذات المحرف البديل<a class="anchor" href="#wildcard-event-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك أيضًا تسجيل المستمعات باستخدام المحرف <code dir="ltr">*</code> معاملًا بديلًا (wildcard)، مما يتيح لك التقاط عدة أحداث في المستمع نفسه. وتستقبل المستمعات ذات المحرف البديل اسم الحدث وسيطًا أول، ومصفوفة بيانات الحدث كاملةً وسيطًا ثانيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Event</span><span class="k0">::</span><span class="k3">listen</span><span class="k2">(</span><span class="k4">'event.*'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $eventName, </span><span class="k0">array</span><span class="k2"> $data) {</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+
+<h2 id="defining-events">تعريف الأحداث<a class="anchor" href="#defining-events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>صنف الحدث هو في جوهره حاوية بيانات تحمل المعلومات المتعلقة بالحدث. فعلى سبيل المثال، لنفترض أن الحدث <code dir="ltr">App\Events\OrderShipped</code> يستقبل كائن <a href="/php-docs-ar/docs/eloquent/" dir="ltr">Eloquent ORM</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Events</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Broadcasting\InteractsWithSockets</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Events\Dispatchable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> OrderShipped</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> Dispatchable</span><span class="k2">, </span><span class="k1">InteractsWithSockets</span><span class="k2">, </span><span class="k1">SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a new event instance.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">        public</span><span class="k1"> Order</span><span class="k2"> $order,</span></span>
+<span class="line"><span class="k2">    ) {}</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>كما ترى، لا يحتوي صنف الحدث هذا على أي منطق. فهو حاوية لنسخة <code dir="ltr">App\Models\Order</code> التي جرى شراؤها. وتُسلسل (serialize) السمة (trait) <code dir="ltr">SerializesModels</code> المستخدمة في الحدث أي نماذج Eloquent بسلاسة إذا سُلسل كائن الحدث باستخدام الدالة <code dir="ltr">serialize</code> في PHP، كما يحدث عند استخدام <a href="#queued-event-listeners">المستمعات المُضافة إلى قائمة الانتظار</a>.</p>
+
+<h2 id="defining-listeners">تعريف المستمعات<a class="anchor" href="#defining-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لننتقل الآن إلى المستمع الخاص بحدث المثال. تستقبل المستمعات نسخ الأحداث في التابع <code dir="ltr">handle</code>. وعند استدعاء الأمر <code dir="ltr">make:listener</code> مع الخيار <code dir="ltr">--event</code>، فإنه يستورد صنف الحدث المناسب تلقائيًا ويحدّد نوع الحدث (type-hint) في التابع <code dir="ltr">handle</code>. وداخل التابع <code dir="ltr">handle</code> يمكنك تنفيذ أي إجراءات لازمة للاستجابة للحدث:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create the event listener.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">() {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // Access the order using $event->order...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يمكن لمستمعات الأحداث أيضًا أن تحدّد نوع أي تبعيات (dependencies) تحتاجها في دوالها البانية (constructors). وتُستخرج جميع مستمعات الأحداث عبر <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a> (service container) في Laravel، لذا تُحقن التبعيات تلقائيًا.</p>
+</div>
+
+<h4 id="stopping-the-propagation-of-an-event">إيقاف انتشار الحدث<a class="anchor" href="#stopping-the-propagation-of-an-event" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد ترغب أحيانًا في إيقاف انتشار الحدث إلى بقية المستمعات. ويمكنك ذلك بإرجاع <code dir="ltr">false</code> من التابع <code dir="ltr">handle</code> في المستمع.</p>
+
+<h2 id="queued-event-listeners">مستمعات الأحداث في قائمة الانتظار<a class="anchor" href="#queued-event-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد يكون وضع المستمعات في قائمة الانتظار مفيدًا إذا كان المستمع سينفّذ مهمة بطيئة، كإرسال بريد إلكتروني أو إجراء طلب HTTP. وقبل استخدام المستمعات في قائمة الانتظار، تأكد من <a href="/php-docs-ar/docs/queues/">إعداد قائمة الانتظار</a> وتشغيل عامل (worker) لقائمة الانتظار على خادمك أو في بيئة التطوير المحلية.</p>
+<p>لتحديد أن المستمع يجب أن يُضاف إلى قائمة الانتظار، أضف الواجهة <code dir="ltr">ShouldQueue</code> إلى صنف المستمع. وتكون هذه الواجهة مستوردة أصلًا في مساحة الأسماء (namespace) الحالية في المستمعات التي يولّدها أمر Artisan <code dir="ltr">make:listener</code>، فيمكنك استخدامها فورًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>هذا كل شيء! الآن، عندما يُطلَق حدث يعالجه هذا المستمع، سيضيف مُطلِق الأحداث (event dispatcher) المستمع إلى قائمة الانتظار تلقائيًا باستخدام <a href="/php-docs-ar/docs/queues/">نظام قوائم الانتظار</a> في Laravel. وإذا لم تُرمَ أي استثناءات عند تنفيذ المستمع بواسطة قائمة الانتظار، فستُحذف المهمة تلقائيًا من القائمة بعد انتهاء معالجتها.</p>
+
+<h4 id="customizing-the-queue-connection-queue-name">تخصيص اتصال قائمة الانتظار واسمها والتأخير<a class="anchor" href="#customizing-the-queue-connection-queue-name" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تخصيص اتصال قائمة الانتظار أو اسمها أو مدة تأخير المستمع، فيمكنك استخدام سمات PHP (attributes) <code dir="ltr">Connection</code> و<code dir="ltr">Queue</code> و<code dir="ltr">Delay</code> في صنف المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\Connection</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\Delay</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\Queue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Connection</span><span class="k2">(</span><span class="k4">'sqs'</span><span class="k2">)]</span></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Queue</span><span class="k2">(</span><span class="k4">'listeners'</span><span class="k2">)]</span></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Delay</span><span class="k2">(</span><span class="k1">60</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا أردت تعريف اتصال قائمة الانتظار للمستمع أو اسمها أو تأخيره وقت التشغيل، فيمكنك تعريف التوابع <code dir="ltr">viaConnection</code> أو <code dir="ltr">viaQueue</code> أو <code dir="ltr">withDelay</code> في المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the name of the listener's queue connection.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> viaConnection</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k4"> 'sqs'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the name of the listener's queue.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> viaQueue</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k4"> 'listeners'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the number of seconds before the job should be processed.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> withDelay</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> int</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $event</span><span class="k0">-></span><span class="k2">highPriority </span><span class="k0">?</span><span class="k1"> 0</span><span class="k0"> :</span><span class="k1"> 60</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا أردت أن تستخدم جميع مستمعاتك المُضافة إلى قائمة الانتظار القائمة نفسها دون تخصيص كل صنف مستمع، فيمكنك بدلًا من ذلك <a href="/php-docs-ar/docs/queues/#queue-routing">توجيه العقد <code dir="ltr">ShouldQueue</code> إلى قائمة انتظار</a>.</p>
+
+<h4 id="conditionally-queueing-listeners">إضافة المستمعات إلى قائمة الانتظار بشروط<a class="anchor" href="#conditionally-queueing-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد تحتاج أحيانًا إلى تحديد ما إذا كان ينبغي إضافة المستمع إلى قائمة الانتظار بناءً على بيانات لا تتوفر إلا وقت التشغيل. ولتحقيق ذلك، يمكن إضافة التابع <code dir="ltr">shouldQueue</code> إلى المستمع لتحديد ما إذا كان ينبغي إضافته إلى قائمة الانتظار. وإذا أرجع التابع <code dir="ltr">shouldQueue</code> القيمة <code dir="ltr">false</code>، فلن يُضاف المستمع إلى قائمة الانتظار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderCreated</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> RewardGiftCard</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Reward a gift card to the customer.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">OrderCreated</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Determine whether the listener should be queued.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> shouldQueue</span><span class="k2">(</span><span class="k1">OrderCreated</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> bool</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $event</span><span class="k0">-></span><span class="k2">order</span><span class="k0">-></span><span class="k2">subtotal </span><span class="k0">>=</span><span class="k1"> 5000</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="manually-interacting-with-the-queue">التعامل مع قائمة الانتظار يدويًا<a class="anchor" href="#manually-interacting-with-the-queue" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا احتجت إلى الوصول يدويًا إلى التابعين <code dir="ltr">delete</code> و<code dir="ltr">release</code> في مهمة قائمة الانتظار التي يقوم عليها المستمع، فيمكنك ذلك باستخدام السمة (trait) <code dir="ltr">Illuminate\Queue\InteractsWithQueue</code>. وتكون هذه السمة (trait) مستوردة افتراضيًا في المستمعات المولَّدة، وتتيح الوصول إلى هذين التابعين:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\InteractsWithQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> InteractsWithQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        if</span><span class="k2"> ($condition) {</span></span>
+<span class="line"><span class="k1">            $this</span><span class="k0">-></span><span class="k3">release</span><span class="k2">(</span><span class="k1">30</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">        }</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="queued-event-listeners-and-database-transactions">مستمعات الأحداث في قائمة الانتظار ومعاملات قاعدة البيانات<a class="anchor" href="#queued-event-listeners-and-database-transactions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عندما تُرسَل المستمعات إلى قائمة الانتظار داخل معاملات (transactions) قاعدة البيانات، فقد تعالجها قائمة الانتظار قبل أن تُعتمد المعاملة (commit). وعندئذٍ قد لا تنعكس في قاعدة البيانات بعدُ أي تحديثات أجريتها على النماذج أو السجلات أثناء المعاملة. وإضافة إلى ذلك، قد لا تكون النماذج أو السجلات التي أُنشئت داخل المعاملة موجودة في قاعدة البيانات. وإذا كان المستمع يعتمد على هذه النماذج، فقد تحدث أخطاء غير متوقعة عند معالجة المهمة التي ترسل المستمع إلى قائمة الانتظار.</p>
+<p>إذا كان خيار الإعدادات <code dir="ltr">after_commit</code> في اتصال قائمة الانتظار لديك مضبوطًا على <code dir="ltr">false</code>، فلا يزال بإمكانك تحديد أن مستمعًا معيّنًا في قائمة الانتظار يجب إرساله بعد اعتماد جميع معاملات قاعدة البيانات المفتوحة، وذلك بتنفيذ الواجهة <code dir="ltr">ShouldQueueAfterCommit</code> في صنف المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueueAfterCommit</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\InteractsWithQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueueAfterCommit</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> InteractsWithQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>لمعرفة المزيد عن طرق التعامل مع هذه المشكلات، يرجى مراجعة التوثيق المتعلق بـ<a href="/php-docs-ar/docs/queues/#jobs-and-database-transactions">المهام في قائمة الانتظار ومعاملات قاعدة البيانات</a>.</p>
+</div>
+
+<h3 id="queued-listener-middleware">البرمجيات الوسيطة للمستمعات في قائمة الانتظار<a class="anchor" href="#queued-listener-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن للمستمعات في قائمة الانتظار أيضًا استخدام <a href="/php-docs-ar/docs/queues/#job-middleware">البرمجيات الوسيطة للمهام</a> (job middleware). وتتيح لك البرمجيات الوسيطة للمهام إحاطة تنفيذ المستمعات في قائمة الانتظار بمنطق مخصص، مما يقلّل الشيفرة المتكررة في المستمعات نفسها. وبعد إنشاء البرمجية الوسيطة للمهام، يمكن إرفاقها بالمستمع بإرجاعها من التابع <code dir="ltr">middleware</code> في المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Jobs\Middleware\RateLimited</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // Process the event...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the middleware the listener should pass through.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">int</span><span class="k5">, object></span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> middleware</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> [</span><span class="k0">new</span><span class="k1"> RateLimited</span><span class="k2">];</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="encrypted-queued-listeners">المستمعات المشفّرة في قائمة الانتظار<a class="anchor" href="#encrypted-queued-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتيح لك Laravel ضمان خصوصية بيانات المستمع في قائمة الانتظار وسلامتها عبر <a href="/php-docs-ar/docs/encryption/">التشفير</a>. وللبدء، أضف الواجهة <code dir="ltr">ShouldBeEncrypted</code> إلى صنف المستمع. وبعد إضافة هذه الواجهة إلى الصنف، سيشفّر Laravel المستمع تلقائيًا قبل دفعه إلى قائمة الانتظار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldBeEncrypted</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span><span class="k2">, </span><span class="k3">ShouldBeEncrypted</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="unique-event-listeners">مستمعات الأحداث الفريدة<a class="anchor" href="#unique-event-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>تتطلب المستمعات الفريدة مشغّل (driver) ذاكرة تخزين مؤقت يدعم <a href="/php-docs-ar/docs/cache/#atomic-locks">الأقفال</a>. وحاليًا تدعم مشغّلات ذاكرة التخزين المؤقت <code dir="ltr">memcached</code> و<code dir="ltr">redis</code> و<code dir="ltr">dynamodb</code> و<code dir="ltr">database</code> و<code dir="ltr">file</code> و<code dir="ltr">array</code> الأقفال الذرّية (atomic locks).</p>
+</div>
+<p>قد ترغب أحيانًا في ضمان وجود نسخة واحدة فقط من مستمع معيّن في قائمة الانتظار في أي وقت. ويمكنك ذلك بتنفيذ الواجهة <code dir="ltr">ShouldBeUnique</code> في صنف المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\LicenseSaved</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldBeUnique</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> AcquireProductKey</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span><span class="k2">, </span><span class="k3">ShouldBeUnique</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __invoke</span><span class="k2">(</span><span class="k1">LicenseSaved</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>في المثال أعلاه، المستمع <code dir="ltr">AcquireProductKey</code> فريد. لذلك لن يُضاف المستمع إلى قائمة الانتظار إذا كانت هناك نسخة أخرى منه في القائمة لم تنتهِ معالجتها بعد. وهذا يضمن الحصول على مفتاح منتج واحد فقط لكل ترخيص، حتى لو حُفظ الترخيص عدة مرات في تتابع سريع.</p>
+<p>وفي بعض الحالات، قد ترغب في تحديد «مفتاح» معيّن يجعل المستمع فريدًا، أو في تحديد مهلة (timeout) لا يبقى المستمع بعدها فريدًا. ولتحقيق ذلك، يمكنك تعريف الخاصيتين أو التابعين <code dir="ltr">uniqueId</code> و<code dir="ltr">uniqueFor</code> في صنف المستمع. وتستقبل هذه التوابع نسخة الحدث، مما يتيح لك استخدام بيانات الحدث لبناء القيمة المُرجعة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\LicenseSaved</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldBeUnique</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> AcquireProductKey</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span><span class="k2">, </span><span class="k3">ShouldBeUnique</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * The number of seconds after which the listener's unique lock will be released.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@var</span><span class="k0"> int</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k2"> $uniqueFor </span><span class="k0">=</span><span class="k1"> 3600</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __invoke</span><span class="k2">(</span><span class="k1">LicenseSaved</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the unique ID for the listener.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> uniqueId</span><span class="k2">(</span><span class="k1">LicenseSaved</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k4"> 'listener:'</span><span class="k0">.</span><span class="k2">$event</span><span class="k0">-></span><span class="k2">license</span><span class="k0">-></span><span class="k2">id;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>في المثال أعلاه، المستمع <code dir="ltr">AcquireProductKey</code> فريد بحسب معرّف الترخيص. لذلك ستُتجاهل أي عمليات إرسال جديدة لهذا المستمع تخص الترخيص نفسه إلى أن تنتهي معالجة المستمع الحالي. وهذا يمنع الحصول على مفاتيح منتج مكررة للترخيص نفسه. وإضافة إلى ذلك، إذا لم يُعالَج المستمع الحالي خلال ساعة واحدة، فسيُحرَّر القفل الفريد ويمكن إضافة مستمع آخر بالمفتاح الفريد نفسه إلى قائمة الانتظار.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>إذا كان تطبيقك يطلق الأحداث من عدة خوادم ويب أو حاويات (containers)، فعليك التأكد من أن جميع خوادمك تتصل بخادم ذاكرة التخزين المؤقت المركزي نفسه، حتى يتمكن Laravel من أن يحدّد بدقة ما إذا كان المستمع فريدًا.</p>
+</div>
+
+<h4 id="keeping-listeners-unique-until-processing-begins">إبقاء المستمعات فريدة حتى تبدأ المعالجة<a class="anchor" href="#keeping-listeners-unique-until-processing-begins" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، يُفتح قفل المستمعات الفريدة بعد أن تنتهي معالجة المستمع أو بعد أن تفشل جميع محاولات إعادة تنفيذه. ومع ذلك، قد تكون هناك حالات ترغب فيها في أن يُفتح قفل المستمع مباشرةً قبل معالجته. ولتحقيق ذلك، ينبغي أن ينفّذ المستمع العقد <code dir="ltr">ShouldBeUniqueUntilProcessing</code> بدلًا من العقد <code dir="ltr">ShouldBeUnique</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\LicenseSaved</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> AcquireProductKey</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span><span class="k2">, </span><span class="k3">ShouldBeUniqueUntilProcessing</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="unique-listener-locks">أقفال المستمعات الفريدة<a class="anchor" href="#unique-listener-locks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>خلف الكواليس، عندما يُرسَل مستمع ينفّذ <code dir="ltr">ShouldBeUnique</code>، يحاول Laravel الحصول على <a href="/php-docs-ar/docs/cache/#atomic-locks">قفل</a> بالمفتاح <code dir="ltr">uniqueId</code>. وإذا كان القفل محجوزًا أصلًا، فلا يُرسَل المستمع. ويُحرَّر هذا القفل عندما تنتهي معالجة المستمع أو تفشل جميع محاولات إعادة تنفيذه. وافتراضيًا، يستخدم Laravel مشغّل ذاكرة التخزين المؤقت الافتراضي للحصول على هذا القفل. ومع ذلك، إذا أردت استخدام مشغّل آخر للحصول على القفل، فيمكنك تعريف التابع <code dir="ltr">uniqueVia</code> الذي يُرجع مشغّل ذاكرة التخزين المؤقت الذي ينبغي استخدامه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\LicenseSaved</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Cache\Repository</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> AcquireProductKey</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span><span class="k2">, </span><span class="k3">ShouldBeUnique</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the cache driver for the unique listener lock.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> uniqueVia</span><span class="k2">(</span><span class="k1">LicenseSaved</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k1"> Repository</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">driver</span><span class="k2">(</span><span class="k4">'redis'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>إذا كنت تحتاج فقط إلى تقييد معالجة المستمع بالتزامن (concurrently)، فاستخدم بدلًا من ذلك البرمجية الوسيطة للمهام <a href="/php-docs-ar/docs/queues/#preventing-job-overlaps" dir="ltr">WithoutOverlapping</a>.</p>
+</div>
+
+<h3 id="debounced-event-listeners">مستمعات الأحداث المؤجَّلة بالتجميع<a class="anchor" href="#debounced-event-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في معالجة أحدث نسخة فقط من حدث يُطلَق مرارًا خلال فترة قصيرة. ويمكنك ذلك بإضافة سمة PHP <code dir="ltr">DebounceFor</code> إلى مستمع في قائمة الانتظار:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\ProductUpdated</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\DebounceFor</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">DebounceFor</span><span class="k2">(</span><span class="k1">30</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> UpdateProductSearchIndex</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">ProductUpdated</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // Update the product's search index...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the debounce ID for the listener.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> debounceId</span><span class="k2">(</span><span class="k1">ProductUpdated</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> (</span><span class="k0">string</span><span class="k2">) $event</span><span class="k0">-></span><span class="k2">product</span><span class="k0">-></span><span class="k3">getKey</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>في المثال أعلاه، يؤدي إطلاق أحداث <code dir="ltr">ProductUpdated</code> مرارًا للمنتج نفسه خلال <code dir="ltr">30</code> ثانية إلى تأجيل المستمع بالتجميع (debounce)، بحيث يُعالَج أحدث حدث فقط. وتُعالَج معرّفات التجميع المختلفة كلٌّ منها على حدة.</p>
+<p>وإذا أردت وضع حد أقصى للمدة التي يمكن أن يؤجّل فيها حدثٌ متكرر الإطلاق تنفيذَ المستمع، فيمكنك تمرير الوسيط <code dir="ltr">maxWait</code> إلى سمة PHP <code dir="ltr">DebounceFor</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">#[</span><span class="k1">DebounceFor</span><span class="k2">(</span><span class="k1">30</span><span class="k2">, </span><span class="k3">maxWait</span><span class="k2">: </span><span class="k1">120</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> UpdateProductSearchIndex</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ويمكنك تخصيص مخزن (store) ذاكرة التخزين المؤقت المستخدم لتتبّع التجميع بتعريف التابع <code dir="ltr">debounceVia</code> في المستمع. ويستقبل التابع نسخة الحدث، وينبغي أن يُرجع مستودع تخزين مؤقت (cache repository):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Cache\Repository</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Cache</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> debounceVia</span><span class="k2">(</span><span class="k1">ProductUpdated</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k1"> Repository</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> Cache</span><span class="k0">::</span><span class="k3">driver</span><span class="k2">(</span><span class="k4">'redis'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>لا يمكن الجمع بين المستمعات المؤجَّلة بالتجميع والمستمعات الفريدة. فلا ينبغي أن ينفّذ المستمع الذي يستخدم سمة PHP <code dir="ltr">DebounceFor</code> الواجهة <code dir="ltr">ShouldBeUnique</code>.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>إذا كان تطبيقك يطلق الأحداث من عدة خوادم ويب أو حاويات، فعليك التأكد من أن جميع خوادمك تتصل بخادم ذاكرة التخزين المؤقت المركزي نفسه.</p>
+</div>
+
+<h3 id="handling-failed-jobs">معالجة المهام الفاشلة<a class="anchor" href="#handling-failed-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تفشل أحيانًا مستمعات الأحداث في قائمة الانتظار. فإذا تجاوز المستمع العدد الأقصى للمحاولات الذي يحدده عامل قائمة الانتظار، فسيُستدعى التابع <code dir="ltr">failed</code> في المستمع. ويستقبل التابع <code dir="ltr">failed</code> نسخة الحدث و<code dir="ltr">Throwable</code> الذي تسبّب في الفشل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\InteractsWithQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Throwable</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> InteractsWithQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle a job failure.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> failed</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k2"> $event, </span><span class="k1">Throwable</span><span class="k2"> $exception)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="specifying-queued-listener-maximum-attempts">تحديد العدد الأقصى لمحاولات المستمع في قائمة الانتظار<a class="anchor" href="#specifying-queued-listener-maximum-attempts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان أحد مستمعاتك في قائمة الانتظار يواجه خطأً، فلعلك لا تريد أن يظل يعيد المحاولة إلى ما لا نهاية. لذلك يوفّر Laravel عدة طرق لتحديد عدد مرات المحاولة أو المدة التي يمكن خلالها محاولة تنفيذ المستمع.</p>
+<p>يمكنك استخدام سمة PHP <code dir="ltr">Tries</code> في صنف المستمع لتحديد عدد المرات التي يمكن فيها محاولة تنفيذ المستمع قبل اعتباره فاشلًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\Tries</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\InteractsWithQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Tries</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> InteractsWithQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وبدلًا من تحديد عدد مرات محاولة تنفيذ المستمع قبل أن يفشل، يمكنك تحديد وقت لا تُجرى بعده أي محاولة أخرى. وهذا يتيح محاولة تنفيذ المستمع أي عدد من المرات ضمن إطار زمني معيّن. ولتحديد الوقت الذي لا ينبغي بعده محاولة تنفيذ المستمع، أضف التابع <code dir="ltr">retryUntil</code> إلى صنف المستمع. وينبغي أن يُرجع هذا التابع نسخة من <code dir="ltr">DateTimeInterface</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> DateTimeInterface</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Determine the time at which the listener should timeout.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> retryUntil</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> DateTimeInterface</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k3"> now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">minutes</span><span class="k2">: </span><span class="k1">5</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا عُرّف كل من <code dir="ltr">retryUntil</code> و<code dir="ltr">tries</code>، فإن Laravel يعطي الأولوية للتابع <code dir="ltr">retryUntil</code>.</p>
+<p>وبدلًا من ذلك، يمكنك تحديد مدة نسبية لإعادة المحاولة باستخدام سمة PHP <code dir="ltr">RetryFor</code> في صنف المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\RetryFor</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">RetryFor</span><span class="k2">(</span><span class="k3">minutes</span><span class="k2">: </span><span class="k1">5</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="specifying-queued-listener-backoff">تحديد مهلة التراجع (backoff) للمستمع في قائمة الانتظار<a class="anchor" href="#specifying-queued-listener-backoff" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت ضبط عدد الثواني التي ينتظرها Laravel قبل إعادة محاولة تنفيذ مستمع واجه استثناءً، فيمكنك استخدام سمة PHP <code dir="ltr">Backoff</code> في صنف المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\Backoff</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Backoff</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا كنت تحتاج إلى منطق أكثر تعقيدًا لتحديد مدة التراجع للمستمع، فيمكنك تعريف التابع <code dir="ltr">backoff</code> في صنف المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Calculate the number of seconds to wait before retrying the queued listener.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> backoff</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> int</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> 3</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>ويمكنك بسهولة ضبط مهل تراجع «متصاعدة أُسّيًا» بإرجاع مصفوفة من قيم التراجع من التابع <code dir="ltr">backoff</code>. في هذا المثال، ستكون مدة التأخير ثانية واحدة في إعادة المحاولة الأولى، و5 ثوانٍ في الثانية، و10 ثوانٍ في الثالثة، و10 ثوانٍ في كل إعادة محاولة لاحقة إذا بقيت محاولات أخرى:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Calculate the number of seconds to wait before retrying the queued listener.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k1"> list</span><span class="k5">&#x3C;</span><span class="k0">int</span><span class="k5">></span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> backoff</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> [</span><span class="k1">1</span><span class="k2">, </span><span class="k1">5</span><span class="k2">, </span><span class="k1">10</span><span class="k2">];</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="specifying-queued-listener-max-exceptions">تحديد العدد الأقصى للاستثناءات للمستمع في قائمة الانتظار<a class="anchor" href="#specifying-queued-listener-max-exceptions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد ترغب أحيانًا في تحديد أن المستمع في قائمة الانتظار يمكن محاولة تنفيذه مرات كثيرة، لكن ينبغي أن يفشل إذا تسبّب في إعادة المحاولات عددٌ معيّن من الاستثناءات غير المعالجة (بخلاف إعادته مباشرةً إلى قائمة الانتظار بالتابع <code dir="ltr">release</code>). ولتحقيق ذلك، يمكنك استخدام سمتَي PHP <code dir="ltr">Tries</code> و<code dir="ltr">MaxExceptions</code> في صنف المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\MaxExceptions</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\Tries</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\InteractsWithQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Tries</span><span class="k2">(</span><span class="k1">25</span><span class="k2">)]</span></span>
+<span class="line"><span class="k2">#[</span><span class="k1">MaxExceptions</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> InteractsWithQueue</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle the event.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handle</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k5">        // Process the event...</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>في هذا المثال، ستُعاد محاولة تنفيذ المستمع حتى 25 مرة. ومع ذلك، سيفشل المستمع إذا رمى ثلاثة استثناءات غير معالجة.</p>
+
+<h4 id="specifying-queued-listener-timeout">تحديد مهلة المستمع في قائمة الانتظار<a class="anchor" href="#specifying-queued-listener-timeout" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>غالبًا ما تعرف تقريبًا المدة التي تتوقعها لمستمعاتك في قائمة الانتظار. ولهذا يتيح لك Laravel تحديد قيمة «مهلة» (timeout). فإذا استغرقت معالجة المستمع وقتًا أطول من عدد الثواني المحدد في المهلة، فسيخرج العامل الذي يعالج المستمع بخطأ. ويمكنك تعريف العدد الأقصى للثواني المسموح بها لتشغيل المستمع باستخدام سمة PHP <code dir="ltr">Timeout</code> في صنف المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\Timeout</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">Timeout</span><span class="k2">(</span><span class="k1">120</span><span class="k2">)]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا أردت الإشارة إلى أن المستمع ينبغي أن يُعلَّم فاشلًا عند انتهاء المهلة، فيمكنك استخدام سمة PHP <code dir="ltr">FailOnTimeout</code> في صنف المستمع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Queue\ShouldQueue</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\Attributes\FailOnTimeout</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">#[</span><span class="k1">FailOnTimeout</span><span class="k2">]</span></span>
+<span class="line"><span class="k0">class</span><span class="k3"> SendShipmentNotification</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    // ...</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="dispatching-events">إطلاق الأحداث<a class="anchor" href="#dispatching-events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لإطلاق حدث، يمكنك استدعاء التابع الساكن <code dir="ltr">dispatch</code> في الحدث. ويصبح هذا التابع متاحًا في الحدث بفضل السمة (trait) <code dir="ltr">Illuminate\Foundation\Events\Dispatchable</code>. وأي وسائط تُمرَّر إلى التابع <code dir="ltr">dispatch</code> تُمرَّر إلى الدالة البانية (constructor) للحدث:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\RedirectResponse</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> OrderShipmentController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Ship the given order.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> store</span><span class="k2">(</span><span class="k1">Request</span><span class="k2"> $request)</span><span class="k0">:</span><span class="k1"> RedirectResponse</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $order </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">findOrFail</span><span class="k2">($request</span><span class="k0">-></span><span class="k2">order_id);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Order shipment logic...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">        OrderShipped</span><span class="k0">::</span><span class="k3">dispatch</span><span class="k2">($order);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/orders'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا أردت إطلاق حدث بشرط، فيمكنك استخدام التابعين <code dir="ltr">dispatchIf</code> و<code dir="ltr">dispatchUnless</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">OrderShipped</span><span class="k0">::</span><span class="k3">dispatchIf</span><span class="k2">($condition, $order);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">OrderShipped</span><span class="k0">::</span><span class="k3">dispatchUnless</span><span class="k2">($condition, $order);</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>عند الاختبار، قد يكون من المفيد التأكد من أن أحداثًا معيّنة أُطلقت دون تشغيل مستمعاتها فعليًا. وتجعل <a href="#testing">دوال الاختبار المساعدة المدمجة</a> في Laravel ذلك أمرًا في غاية السهولة.</p>
+</div>
+
+<h3 id="dispatching-events-after-database-transactions">إطلاق الأحداث بعد معاملات قاعدة البيانات<a class="anchor" href="#dispatching-events-after-database-transactions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في توجيه Laravel إلى عدم إطلاق الحدث إلا بعد اعتماد معاملة قاعدة البيانات النشطة. ولتحقيق ذلك، يمكنك تنفيذ الواجهة <code dir="ltr">ShouldDispatchAfterCommit</code> في صنف الحدث.</p>
+<p>وتوجّه هذه الواجهة Laravel إلى عدم إطلاق الحدث حتى تُعتمد معاملة قاعدة البيانات الحالية. وإذا فشلت المعاملة، فسيُتجاهل الحدث. وإذا لم تكن هناك معاملة قاعدة بيانات جارية عند إطلاق الحدث، فسيُطلَق الحدث فورًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Events</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Broadcasting\InteractsWithSockets</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Events\ShouldDispatchAfterCommit</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Events\Dispatchable</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Queue\SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> OrderShipped</span><span class="k0"> implements</span><span class="k3"> ShouldDispatchAfterCommit</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    use</span><span class="k1"> Dispatchable</span><span class="k2">, </span><span class="k1">InteractsWithSockets</span><span class="k2">, </span><span class="k1">SerializesModels</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Create a new event instance.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k1"> __construct</span><span class="k2">(</span></span>
+<span class="line"><span class="k0">        public</span><span class="k1"> Order</span><span class="k2"> $order,</span></span>
+<span class="line"><span class="k2">    ) {}</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="deferring-events">تأجيل الأحداث<a class="anchor" href="#deferring-events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تتيح لك الأحداث المؤجلة تأخير إطلاق أحداث النماذج وتنفيذ مستمعات الأحداث إلى ما بعد اكتمال كتلة شيفرة معيّنة. وهذا مفيد بصفة خاصة عندما تحتاج إلى التأكد من إنشاء جميع السجلات ذات الصلة قبل تشغيل مستمعات الأحداث.</p>
+<p>ولتأجيل الأحداث، مرّر دالة مغلقة إلى التابع <code dir="ltr">Event::defer()</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Event</span><span class="k0">::</span><span class="k3">defer</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">    $user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">create</span><span class="k2">([</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'Victoria Otwell'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $user</span><span class="k0">-></span><span class="k3">posts</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">([</span><span class="k4">'title'</span><span class="k0"> =></span><span class="k4"> 'My first post!'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وستُطلَق جميع الأحداث التي تقع داخل الدالة المغلقة بعد تنفيذها. وهذا يضمن أن مستمعات الأحداث تستطيع الوصول إلى جميع السجلات ذات الصلة التي أُنشئت أثناء التنفيذ المؤجل. وإذا وقع استثناء داخل الدالة المغلقة، فلن تُطلَق الأحداث المؤجلة.</p>
+<p>ولتأجيل أحداث محددة فقط، مرّر مصفوفة من الأحداث وسيطًا ثانيًا إلى التابع <code dir="ltr">defer</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Event</span><span class="k0">::</span><span class="k3">defer</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">    $user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">create</span><span class="k2">([</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'Victoria Otwell'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $user</span><span class="k0">-></span><span class="k3">posts</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">([</span><span class="k4">'title'</span><span class="k0"> =></span><span class="k4"> 'My first post!'</span><span class="k2">]);</span></span>
+<span class="line"><span class="k2">}, [</span><span class="k4">'eloquent.created: '</span><span class="k0">.</span><span class="k1">User</span><span class="k0">::class</span><span class="k2">]);</span></span></code></pre></div>
+
+<h2 id="event-subscribers">مشتركو الأحداث<a class="anchor" href="#event-subscribers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="writing-event-subscribers">كتابة مشتركي الأحداث<a class="anchor" href="#writing-event-subscribers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>المشتركون في الأحداث (event subscribers) أصناف يمكنها الاشتراك في عدة أحداث من داخل صنف المشترك نفسه، مما يتيح لك تعريف عدة معالجات للأحداث في صنف واحد. وينبغي أن يعرّف المشتركون التابع <code dir="ltr">subscribe</code>، الذي يستقبل نسخة من مُطلِق الأحداث. ويمكنك استدعاء التابع <code dir="ltr">listen</code> في المُطلِق الممرَّر لتسجيل مستمعات الأحداث:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Auth\Events\Login</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Auth\Events\Logout</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Events\Dispatcher</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> UserEventSubscriber</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle user login events.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handleUserLogin</span><span class="k2">(</span><span class="k1">Login</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle user logout events.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handleUserLogout</span><span class="k2">(</span><span class="k1">Logout</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Register the listeners for the subscriber.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> subscribe</span><span class="k2">(</span><span class="k1">Dispatcher</span><span class="k2"> $events)</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $events</span><span class="k0">-></span><span class="k3">listen</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">            Login</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">            [</span><span class="k1">UserEventSubscriber</span><span class="k0">::class</span><span class="k2">, </span><span class="k4">'handleUserLogin'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">        );</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">        $events</span><span class="k0">-></span><span class="k3">listen</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">            Logout</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">            [</span><span class="k1">UserEventSubscriber</span><span class="k0">::class</span><span class="k2">, </span><span class="k4">'handleUserLogout'</span><span class="k2">]</span></span>
+<span class="line"><span class="k2">        );</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>وإذا كانت توابع مستمعات الأحداث معرّفة داخل المشترك نفسه، فقد تجد أنه من الأنسب إرجاع مصفوفة من الأحداث وأسماء التوابع من التابع <code dir="ltr">subscribe</code> في المشترك. وسيحدد Laravel اسم صنف المشترك تلقائيًا عند تسجيل مستمعات الأحداث:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Listeners</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Auth\Events\Login</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Auth\Events\Logout</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Events\Dispatcher</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> UserEventSubscriber</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle user login events.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handleUserLogin</span><span class="k2">(</span><span class="k1">Login</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Handle user logout events.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> handleUserLogout</span><span class="k2">(</span><span class="k1">Logout</span><span class="k2"> $event)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Register the listeners for the subscriber.</span></span>
+<span class="line"><span class="k5">     *</span></span>
+<span class="line"><span class="k5">     * </span><span class="k0">@return</span><span class="k0"> array</span><span class="k5">&#x3C;</span><span class="k0">string</span><span class="k5">, string></span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> subscribe</span><span class="k2">(</span><span class="k1">Dispatcher</span><span class="k2"> $events)</span><span class="k0">:</span><span class="k0"> array</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k1">            Login</span><span class="k0">::class</span><span class="k0"> =></span><span class="k4"> 'handleUserLogin'</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">            Logout</span><span class="k0">::class</span><span class="k0"> =></span><span class="k4"> 'handleUserLogout'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">        ];</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="registering-event-subscribers">تسجيل مشتركي الأحداث<a class="anchor" href="#registering-event-subscribers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد كتابة المشترك، سيسجّل Laravel تلقائيًا توابع المعالجة داخل المشترك إذا اتبعت <a href="#event-discovery">اصطلاحات اكتشاف الأحداث</a> في Laravel. وبخلاف ذلك، يمكنك تسجيل المشترك يدويًا باستخدام التابع <code dir="ltr">subscribe</code> في الواجهة الساكنة <code dir="ltr">Event</code>. وعادةً ينبغي فعل ذلك داخل التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Listeners\UserEventSubscriber</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\ServiceProvider</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> AppServiceProvider</span><span class="k0"> extends</span><span class="k3"> ServiceProvider</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Bootstrap any application services.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Event</span><span class="k0">::</span><span class="k3">subscribe</span><span class="k2">(</span><span class="k1">UserEventSubscriber</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="testing">الاختبار<a class="anchor" href="#testing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند اختبار الشيفرة التي تطلق الأحداث، قد ترغب في توجيه Laravel إلى عدم تنفيذ مستمعات الحدث فعليًا، لأن شيفرة المستمع يمكن اختبارها مباشرةً وبمعزل عن الشيفرة التي تطلق الحدث المقابل. وبالطبع، لاختبار المستمع نفسه، يمكنك إنشاء نسخة من المستمع واستدعاء التابع <code dir="ltr">handle</code> مباشرةً في اختبارك.</p>
+<p>وباستخدام التابع <code dir="ltr">fake</code> في الواجهة الساكنة <code dir="ltr">Event</code>، يمكنك منع المستمعات من التنفيذ، ثم تشغيل الشيفرة قيد الاختبار، ثم التأكد من الأحداث التي أطلقها تطبيقك باستخدام التوابع <code dir="ltr">assertDispatched</code> و<code dir="ltr">assertNotDispatched</code> و<code dir="ltr">assertNothingDispatched</code>:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c31t0" aria-controls="c31p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c31t1" aria-controls="c31p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c31p0" aria-labelledby="c31t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderFailedToShip</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'orders can be shipped'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Perform order shipping...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert that an event was dispatched...</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">assertDispatched</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert an event was dispatched twice...</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">assertDispatched</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">2</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert an event was dispatched once...</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">assertDispatchedOnce</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert an event was not dispatched...</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">assertNotDispatched</span><span class="k2">(</span><span class="k1">OrderFailedToShip</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Assert that no events were dispatched...</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">assertNothingDispatched</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c31p1" aria-labelledby="c31t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> Tests\Feature</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderFailedToShip</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderShipped</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Tests\TestCase</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> ExampleTest</span><span class="k0"> extends</span><span class="k3"> TestCase</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Test order shipping.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> test_orders_can_be_shipped</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        Event</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Perform order shipping...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert that an event was dispatched...</span></span>
+<span class="line"><span class="k1">        Event</span><span class="k0">::</span><span class="k3">assertDispatched</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert an event was dispatched twice...</span></span>
+<span class="line"><span class="k1">        Event</span><span class="k0">::</span><span class="k3">assertDispatched</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">2</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert an event was dispatched once...</span></span>
+<span class="line"><span class="k1">        Event</span><span class="k0">::</span><span class="k3">assertDispatchedOnce</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert an event was not dispatched...</span></span>
+<span class="line"><span class="k1">        Event</span><span class="k0">::</span><span class="k3">assertNotDispatched</span><span class="k2">(</span><span class="k1">OrderFailedToShip</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Assert that no events were dispatched...</span></span>
+<span class="line"><span class="k1">        Event</span><span class="k0">::</span><span class="k3">assertNothingDispatched</span><span class="k2">();</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+<p>يمكنك تمرير دالة مغلقة إلى التابع <code dir="ltr">assertDispatched</code> أو <code dir="ltr">assertNotDispatched</code> للتأكد من إطلاق حدث يجتاز «اختبار صحة» (truth test) معيّنًا. وإذا أُطلق حدث واحد على الأقل يجتاز اختبار الصحة المحدد، فسينجح التأكيد (assertion):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Event</span><span class="k0">::</span><span class="k3">assertDispatched</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">OrderShipped</span><span class="k2"> $event) </span><span class="k0">use</span><span class="k2"> ($order) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $event</span><span class="k0">-></span><span class="k2">order</span><span class="k0">-></span><span class="k2">id </span><span class="k0">===</span><span class="k2"> $order</span><span class="k0">-></span><span class="k2">id;</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div>
+<p>وبدلًا من ذلك، يمكنك تمرير مصفوفة من قيم الخصائص المتوقعة وسيطًا ثانيًا إلى <code dir="ltr">assertDispatched</code> أو <code dir="ltr">assertNotDispatched</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Event</span><span class="k0">::</span><span class="k3">assertDispatched</span><span class="k2">(</span><span class="k1">OrderShipped</span><span class="k0">::class</span><span class="k2">, [</span><span class="k4">'order'</span><span class="k0"> =></span><span class="k2"> $order]);</span></span></code></pre></div>
+<p>يجب أن تتطابق جميع الخصائص المحددة. وتُقارَن القيم بالمساواة الصارمة، بينما تُقارَن نماذج Eloquent باستخدام التابع <code dir="ltr">is</code> فيها.</p>
+<p>وإذا أردت ببساطة التأكد من أن مستمع حدث يستمع إلى حدث معيّن، فيمكنك استخدام التابع <code dir="ltr">assertListening</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Event</span><span class="k0">::</span><span class="k3">assertListening</span><span class="k2">(</span></span>
+<span class="line"><span class="k1">    OrderShipped</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k1">    SendShipmentNotification</span><span class="k0">::class</span></span>
+<span class="line"><span class="k2">);</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>بعد استدعاء <code dir="ltr">Event::fake()</code>، لن يُنفَّذ أي من مستمعات الأحداث. لذا، إذا كانت اختباراتك تستخدم مصانع النماذج (model factories) التي تعتمد على الأحداث، كإنشاء UUID أثناء الحدث <code dir="ltr">creating</code> للنموذج، فعليك استدعاء <code dir="ltr">Event::fake()</code> <strong>بعد</strong> استخدام مصانعك.</p>
+</div>
+
+<h3 id="faking-a-subset-of-events">البدائل الوهمية لبعض الأحداث فقط<a class="anchor" href="#faking-a-subset-of-events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت استخدام بديل وهمي (fake) لمستمعات مجموعة محددة من الأحداث فقط، فيمكنك تمريرها إلى التابع <code dir="ltr">fake</code> أو <code dir="ltr">fakeFor</code>:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c32t0" aria-controls="c32p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c32t1" aria-controls="c32p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c32p0" aria-labelledby="c32t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'orders can be processed'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k1">        OrderCreated</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $order </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">assertDispatched</span><span class="k2">(</span><span class="k1">OrderCreated</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Other events are dispatched as normal...</span></span>
+<span class="line"><span class="k2">    $order</span><span class="k0">-></span><span class="k3">update</span><span class="k2">([</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c32p1" aria-labelledby="c32t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Test order process.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> test_orders_can_be_processed</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">([</span></span>
+<span class="line"><span class="k1">        OrderCreated</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k2">    $order </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">assertDispatched</span><span class="k2">(</span><span class="k1">OrderCreated</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Other events are dispatched as normal...</span></span>
+<span class="line"><span class="k2">    $order</span><span class="k0">-></span><span class="k3">update</span><span class="k2">([</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+<p>ويمكنك استخدام بدائل وهمية لجميع الأحداث باستثناء مجموعة محددة منها باستخدام التابع <code dir="ltr">except</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Event</span><span class="k0">::</span><span class="k3">fake</span><span class="k2">()</span><span class="k0">-></span><span class="k3">except</span><span class="k2">([</span></span>
+<span class="line"><span class="k1">    OrderCreated</span><span class="k0">::class</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h3 id="scoped-event-fakes">البدائل الوهمية المحدودة النطاق للأحداث<a class="anchor" href="#scoped-event-fakes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت استخدام بديل وهمي لمستمعات الأحداث في جزء من اختبارك فقط، فيمكنك استخدام التابع <code dir="ltr">fakeFor</code>:</p>
+<div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c33t0" aria-controls="c33p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c33t1" aria-controls="c33p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c33p0" aria-labelledby="c33t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderCreated</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'orders can be processed'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">    $order </span><span class="k0">=</span><span class="k1"> Event</span><span class="k0">::</span><span class="k3">fakeFor</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">        $order </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">        Event</span><span class="k0">::</span><span class="k3">assertDispatched</span><span class="k2">(</span><span class="k1">OrderCreated</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $order;</span></span>
+<span class="line"><span class="k2">    });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Events are dispatched as normal and observers will run...</span></span>
+<span class="line"><span class="k2">    $order</span><span class="k0">-></span><span class="k3">update</span><span class="k2">([</span></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    ]);</span></span>
+<span class="line"><span class="k2">});</span></span></code></pre></div><div role="tabpanel" id="c33p1" aria-labelledby="c33t1" data-value="PHPUnit" hidden data-pagefind-ignore><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> Tests\Feature</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Events\OrderCreated</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Event</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Tests\TestCase</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> ExampleTest</span><span class="k0"> extends</span><span class="k3"> TestCase</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Test order process.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> test_orders_can_be_processed</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k2">        $order </span><span class="k0">=</span><span class="k1"> Event</span><span class="k0">::</span><span class="k3">fakeFor</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
+<span class="line"><span class="k2">            $order </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">            Event</span><span class="k0">::</span><span class="k3">assertDispatched</span><span class="k2">(</span><span class="k1">OrderCreated</span><span class="k0">::class</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">            return</span><span class="k2"> $order;</span></span>
+<span class="line"><span class="k2">        });</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // Events are dispatched as normal and observers will run...</span></span>
+<span class="line"><span class="k2">        $order</span><span class="k0">-></span><span class="k3">update</span><span class="k2">([</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">        ]);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/contracts/"><small>السابق</small>العقود (Contracts)</a><a class="next" href="/php-docs-ar/docs/filesystem/"><small>التالي</small>تخزين الملفات</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#generating-events-and-listeners">توليد الأحداث والمستمعات</a></li>
+<li><a href="#registering-events-and-listeners">تسجيل الأحداث والمستمعات</a>
+<ul>
+<li><a href="#event-discovery">اكتشاف الأحداث</a></li>
+<li><a href="#manually-registering-events">تسجيل الأحداث يدويًا</a></li>
+<li><a href="#closure-listeners">مستمعات الدوال المغلقة</a></li>
+</ul>
+</li>
+<li><a href="#defining-events">تعريف الأحداث</a></li>
+<li><a href="#defining-listeners">تعريف المستمعات</a></li>
+<li><a href="#queued-event-listeners">مستمعات الأحداث في قائمة الانتظار</a>
+<ul>
+<li><a href="#manually-interacting-with-the-queue">التعامل مع قائمة الانتظار يدويًا</a></li>
+<li><a href="#queued-event-listeners-and-database-transactions">مستمعات الأحداث في قائمة الانتظار ومعاملات قاعدة البيانات</a></li>
+<li><a href="#queued-listener-middleware">البرمجيات الوسيطة للمستمعات في قائمة الانتظار</a></li>
+<li><a href="#encrypted-queued-listeners">المستمعات المشفّرة في قائمة الانتظار</a></li>
+<li><a href="#unique-event-listeners">مستمعات الأحداث الفريدة</a>
+<ul>
+<li><a href="#keeping-listeners-unique-until-processing-begins">إبقاء المستمعات فريدة حتى تبدأ المعالجة</a></li>
+<li><a href="#unique-listener-locks">أقفال المستمعات الفريدة</a></li>
+</ul>
+</li>
+<li><a href="#debounced-event-listeners">مستمعات الأحداث المؤجَّلة بالتجميع</a></li>
+<li><a href="#handling-failed-jobs">معالجة المهام الفاشلة</a></li>
+</ul>
+</li>
+<li><a href="#dispatching-events">إطلاق الأحداث</a>
+<ul>
+<li><a href="#dispatching-events-after-database-transactions">إطلاق الأحداث بعد معاملات قاعدة البيانات</a></li>
+<li><a href="#deferring-events">تأجيل الأحداث</a></li>
+</ul>
+</li>
+<li><a href="#event-subscribers">مشتركو الأحداث</a>
+<ul>
+<li><a href="#writing-event-subscribers">كتابة مشتركي الأحداث</a></li>
+<li><a href="#registering-event-subscribers">تسجيل مشتركي الأحداث</a></li>
+</ul>
+</li>
+<li><a href="#testing">الاختبار</a>
+<ul>
+<li><a href="#faking-a-subset-of-events">البدائل الوهمية لبعض الأحداث فقط</a></li>
+<li><a href="#scoped-event-fakes">البدائل الوهمية المحدودة النطاق للأحداث</a></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Homestead | توثيق Laravel بالعربية</title>
+<meta name="description" content="يسعى Laravel إلى جعل تجربة التطوير بلغة PHP ممتعة بالكامل، بما في ذلك بيئة التطوير المحلية لديك. Laravel Homestead صندوق Vagrant رسمي مُعدّ مسبقًا يوفّر لك بيئة تطوير…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/homestead/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/homestead/">
+<meta property="og:title" content="Laravel Homestead | توثيق Laravel بالعربية">
+<meta property="og:description" content="يسعى Laravel إلى جعل تجربة التطوير بلغة PHP ممتعة بالكامل، بما في ذلك بيئة التطوير المحلية لديك. Laravel Homestead صندوق Vagrant رسمي مُعدّ مسبقًا يوفّر لك بيئة تطوير…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/homestead" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/" aria-current="page"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الحزم</p>
+<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<h1><bdi dir="ltr">Laravel Homestead</bdi></h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation-and-setup">التثبيت والإعداد</a>
+<ul>
+<li><a href="#first-steps">الخطوات الأولى</a></li>
+<li><a href="#configuring-homestead">إعداد Homestead</a></li>
+<li><a href="#configuring-nginx-sites">إعداد مواقع Nginx</a></li>
+<li><a href="#configuring-services">إعداد الخدمات</a></li>
+<li><a href="#launching-the-vagrant-box">تشغيل صندوق Vagrant</a></li>
+<li><a href="#per-project-installation">التثبيت لكل مشروع</a></li>
+<li><a href="#installing-optional-features">تثبيت الميزات الاختيارية</a></li>
+<li><a href="#aliases">الأسماء المستعارة</a></li>
+</ul>
+</li>
+<li><a href="#updating-homestead">تحديث Homestead</a></li>
+<li><a href="#daily-usage">الاستخدام اليومي</a>
+<ul>
+<li><a href="#connecting-via-ssh">الاتصال عبر SSH</a></li>
+<li><a href="#adding-additional-sites">إضافة مواقع أخرى</a></li>
+<li><a href="#environment-variables">متغيرات البيئة</a></li>
+<li><a href="#ports">المنافذ</a></li>
+<li><a href="#php-versions">إصدارات PHP</a></li>
+<li><a href="#connecting-to-databases">الاتصال بقواعد البيانات</a></li>
+<li><a href="#database-backups">النسخ الاحتياطي لقواعد البيانات</a></li>
+<li><a href="#configuring-cron-schedules">إعداد جداول Cron</a></li>
+<li><a href="#configuring-mailpit">إعداد Mailpit</a></li>
+<li><a href="#configuring-minio">إعداد Minio</a></li>
+<li><bdi dir="ltr"><a href="#laravel-dusk" dir="ltr">Laravel Dusk</a></bdi></li>
+<li><a href="#sharing-your-environment">مشاركة بيئتك</a></li>
+</ul>
+</li>
+<li><a href="#debugging-and-profiling">تصحيح الأخطاء وقياس الأداء</a>
+<ul>
+<li><a href="#debugging-web-requests">تصحيح أخطاء طلبات الويب باستخدام Xdebug</a></li>
+<li><a href="#debugging-cli-applications">تصحيح أخطاء تطبيقات سطر الأوامر</a></li>
+<li><a href="#profiling-applications-with-blackfire">قياس أداء التطبيقات باستخدام Blackfire</a></li>
+</ul>
+</li>
+<li><a href="#network-interfaces">واجهات الشبكة</a></li>
+<li><a href="#extending-homestead">توسيع Homestead</a></li>
+<li><a href="#provider-specific-settings">إعدادات خاصة بالمزوّد</a>
+<ul>
+<li><bdi dir="ltr"><a href="#provider-specific-virtualbox" dir="ltr">VirtualBox</a></bdi></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>Laravel Homestead حزمة قديمة لم تعد تُصان بشكل نشط. يمكن استخدام <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a> بديلًا حديثًا.</p>
+</div>
+<p>يسعى Laravel إلى جعل تجربة التطوير بلغة PHP ممتعة بالكامل، بما في ذلك بيئة التطوير المحلية لديك. <a href="https://github.com/laravel/homestead" dir="ltr">Laravel Homestead</a> صندوق Vagrant رسمي مُعدّ مسبقًا يوفّر لك بيئة تطوير رائعة دون الحاجة إلى تثبيت PHP أو خادم ويب أو أي برنامج خادم آخر على جهازك المحلي.</p>
+<p>يوفّر <a href="https://www.vagrantup.com" dir="ltr">Vagrant</a> طريقة بسيطة وأنيقة لإدارة الأجهزة الافتراضية وتجهيزها (provisioning). وصناديق Vagrant قابلة للتخلص منها بالكامل. فإذا حدث خطأ ما، يمكنك تدمير الصندوق وإعادة إنشائه في دقائق!</p>
+<p>يعمل Homestead على أي نظام Windows أو macOS أو Linux، ويتضمن Nginx وPHP وMySQL وPostgreSQL وRedis وMemcached وNode وكل البرامج الأخرى التي تحتاجها لتطوير تطبيقات Laravel رائعة.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>إذا كنت تستخدم Windows، فقد تحتاج إلى تفعيل المحاكاة الافتراضية للعتاد (VT-x). ويمكن تفعيلها عادةً من خلال BIOS. وإذا كنت تستخدم Hyper-V على نظام UEFI، فقد تحتاج أيضًا إلى تعطيل Hyper-V للوصول إلى VT-x.</p>
+</div>
+
+<h3 id="included-software">البرامج المضمَّنة<a class="anchor" href="#included-software" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<div markdown="1" class="software-list">
+<ul>
+<li><bdi dir="ltr">Ubuntu 22.04</bdi></li>
+<li><bdi dir="ltr">Git</bdi></li>
+<li><bdi dir="ltr">PHP 8.3</bdi></li>
+<li><bdi dir="ltr">PHP 8.2</bdi></li>
+<li><bdi dir="ltr">PHP 8.1</bdi></li>
+<li><bdi dir="ltr">PHP 8.0</bdi></li>
+<li><bdi dir="ltr">PHP 7.4</bdi></li>
+<li><bdi dir="ltr">PHP 7.3</bdi></li>
+<li><bdi dir="ltr">PHP 7.2</bdi></li>
+<li><bdi dir="ltr">PHP 7.1</bdi></li>
+<li><bdi dir="ltr">PHP 7.0</bdi></li>
+<li><bdi dir="ltr">PHP 5.6</bdi></li>
+<li><bdi dir="ltr">Nginx</bdi></li>
+<li><bdi dir="ltr">MySQL 8.0</bdi></li>
+<li><bdi dir="ltr">lmm</bdi></li>
+<li><bdi dir="ltr">Sqlite3</bdi></li>
+<li><bdi dir="ltr">PostgreSQL 15</bdi></li>
+<li><bdi dir="ltr">Composer</bdi></li>
+<li><bdi dir="ltr">Docker</bdi></li>
+<li>Node (مع Yarn وBower وGrunt وGulp)</li>
+<li><bdi dir="ltr">Redis</bdi></li>
+<li><bdi dir="ltr">Memcached</bdi></li>
+<li><bdi dir="ltr">Beanstalkd</bdi></li>
+<li><bdi dir="ltr">Mailpit</bdi></li>
+<li><bdi dir="ltr">avahi</bdi></li>
+<li><bdi dir="ltr">ngrok</bdi></li>
+<li><bdi dir="ltr">Xdebug</bdi></li>
+<li><bdi dir="ltr">XHProf / Tideways / XHGui</bdi></li>
+<li><bdi dir="ltr">wp-cli</bdi></li>
+</ul>
+</div>
+
+<h3 id="optional-software">البرامج الاختيارية<a class="anchor" href="#optional-software" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<div markdown="1" class="software-list">
+<ul>
+<li><bdi dir="ltr">Apache</bdi></li>
+<li><bdi dir="ltr">Blackfire</bdi></li>
+<li><bdi dir="ltr">Cassandra</bdi></li>
+<li><bdi dir="ltr">Chronograf</bdi></li>
+<li><bdi dir="ltr">CouchDB</bdi></li>
+<li><bdi dir="ltr">Crystal &amp; Lucky Framework</bdi></li>
+<li><bdi dir="ltr">Elasticsearch</bdi></li>
+<li><bdi dir="ltr">EventStoreDB</bdi></li>
+<li><bdi dir="ltr">Flyway</bdi></li>
+<li><bdi dir="ltr">Gearman</bdi></li>
+<li><bdi dir="ltr">Go</bdi></li>
+<li><bdi dir="ltr">Grafana</bdi></li>
+<li><bdi dir="ltr">InfluxDB</bdi></li>
+<li><bdi dir="ltr">Logstash</bdi></li>
+<li><bdi dir="ltr">MariaDB</bdi></li>
+<li><bdi dir="ltr">Meilisearch</bdi></li>
+<li><bdi dir="ltr">MinIO</bdi></li>
+<li><bdi dir="ltr">MongoDB</bdi></li>
+<li><bdi dir="ltr">Neo4j</bdi></li>
+<li><bdi dir="ltr">Oh My Zsh</bdi></li>
+<li><bdi dir="ltr">Open Resty</bdi></li>
+<li><bdi dir="ltr">PM2</bdi></li>
+<li><bdi dir="ltr">Python</bdi></li>
+<li><bdi dir="ltr">R</bdi></li>
+<li><bdi dir="ltr">RabbitMQ</bdi></li>
+<li><bdi dir="ltr">Rust</bdi></li>
+<li><bdi dir="ltr">RVM (Ruby Version Manager)</bdi></li>
+<li><bdi dir="ltr">Solr</bdi></li>
+<li><bdi dir="ltr">TimescaleDB</bdi></li>
+<li>Trader <small>(امتداد PHP)</small></li>
+<li><bdi dir="ltr">Webdriver &amp; Laravel Dusk Utilities</bdi></li>
+</ul>
+</div>
+
+<h2 id="installation-and-setup">التثبيت والإعداد<a class="anchor" href="#installation-and-setup" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="first-steps">الخطوات الأولى<a class="anchor" href="#first-steps" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قبل تشغيل بيئة Homestead، يجب أن تثبّت <a href="https://developer.hashicorp.com/vagrant/downloads" dir="ltr">Vagrant</a> بالإضافة إلى أحد المزوّدين (providers) المدعومين التاليين:</p>
+<ul>
+<li><bdi dir="ltr"><a href="https://www.virtualbox.org/wiki/Download_Old_Builds_6_1" dir="ltr">VirtualBox 6.1.x</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://www.parallels.com/products/desktop/" dir="ltr">Parallels</a></bdi></li>
+</ul>
+<p>توفّر جميع هذه البرامج مثبّتات رسومية سهلة الاستخدام لجميع أنظمة التشغيل الشائعة.</p>
+<p>لاستخدام مزوّد Parallels، ستحتاج إلى تثبيت <a href="https://github.com/Parallels/vagrant-parallels">إضافة Parallels لـVagrant</a>. وهي مجانية.</p>
+
+<h4 id="installing-homestead">تثبيت Homestead<a class="anchor" href="#installing-homestead" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك تثبيت Homestead باستنساخ مستودع Homestead على جهازك المضيف. يُفضَّل استنساخ المستودع داخل مجلد <code dir="ltr">Homestead</code> في مجلدك «الرئيسي» (home)، لأن الجهاز الافتراضي لـHomestead سيعمل مضيفًا لجميع تطبيقات Laravel لديك. وسنشير إلى هذا المجلد في هذا التوثيق باسم «مجلد Homestead»:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">git</span><span class="k4"> clone</span><span class="k4"> https://github.com/laravel/homestead.git</span><span class="k4"> ~/Homestead</span></span></code></pre></div>
+<p>بعد استنساخ مستودع Laravel Homestead، ينبغي أن تنتقل إلى الفرع <code dir="ltr">release</code>. يحتوي هذا الفرع دائمًا على أحدث إصدار مستقر من Homestead:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">cd</span><span class="k4"> ~/Homestead</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">git</span><span class="k4"> checkout</span><span class="k4"> release</span></span></code></pre></div>
+<p>بعد ذلك، نفّذ الأمر <code dir="ltr">bash init.sh</code> من مجلد Homestead لإنشاء ملف الإعدادات <code dir="ltr">Homestead.yaml</code>. في ملف <code dir="ltr">Homestead.yaml</code> ستضبط جميع إعدادات تثبيت Homestead لديك. وسيوضع هذا الملف في مجلد Homestead:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5"># macOS / Linux...</span></span>
+<span class="line"><span class="k3">bash</span><span class="k4"> init.sh</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># Windows...</span></span>
+<span class="line"><span class="k3">init.bat</span></span></code></pre></div>
+
+<h3 id="configuring-homestead">إعداد Homestead<a class="anchor" href="#configuring-homestead" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="setting-your-provider">تحديد المزوّد<a class="anchor" href="#setting-your-provider" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يحدد المفتاح <code dir="ltr">provider</code> في ملف <code dir="ltr">Homestead.yaml</code> مزوّد Vagrant الذي ينبغي استخدامه: <code dir="ltr">virtualbox</code> أو <code dir="ltr">parallels</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>provider: virtualbox</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>إذا كنت تستخدم Apple Silicon فإن مزوّد Parallels مطلوب.</p>
+</div>
+
+<h4 id="configuring-shared-folders">إعداد المجلدات المشتركة<a class="anchor" href="#configuring-shared-folders" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تسرد الخاصية <code dir="ltr">folders</code> في ملف <code dir="ltr">Homestead.yaml</code> جميع المجلدات التي تريد مشاركتها مع بيئة Homestead. وكلما تغيّرت الملفات داخل هذه المجلدات، ستبقى متزامنة بين جهازك المحلي وبيئة Homestead الافتراضية. ويمكنك إعداد ما تحتاجه من مجلدات مشتركة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">folders</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">~/code/project1</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project1</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>ينبغي ألا يستخدم مستخدمو Windows صيغة المسار <code dir="ltr">~/</code>، وعليهم بدلًا من ذلك استخدام المسار الكامل لمشروعهم، مثل <code dir="ltr">C:\Users\user\Code\project1</code>.</p>
+</div>
+<p>ينبغي دائمًا ربط كل تطبيق بمجلده الخاص بدلًا من ربط مجلد كبير واحد يحتوي على جميع تطبيقاتك. فعند ربط مجلد، يجب على الجهاز الافتراضي تتبّع جميع عمليات إدخال/إخراج القرص (disk IO) لـ<em>كل</em> ملف في المجلد. وقد يتراجع الأداء لديك إذا كان في المجلد عدد كبير من الملفات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">folders</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">~/code/project1</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project1</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">~/code/project2</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project2</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>يجب ألا تربط <code dir="ltr">.</code> (المجلد الحالي) أبدًا عند استخدام Homestead. فهذا يمنع Vagrant من ربط المجلد الحالي بالمسار <code dir="ltr">/vagrant</code>، ويُعطّل الميزات الاختيارية، ويسبب نتائج غير متوقعة أثناء التجهيز.</p>
+</div>
+<p>لتفعيل <a href="https://developer.hashicorp.com/vagrant/docs/synced-folders/nfs" dir="ltr">NFS</a>، يمكنك إضافة الخيار <code dir="ltr">type</code> إلى ربط المجلد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">folders</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">~/code/project1</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project1</span></span>
+<span class="line"><span class="k6">      type</span><span class="k2">: </span><span class="k4">"nfs"</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>عند استخدام NFS على Windows، يُفضَّل أن تثبّت الإضافة <a href="https://github.com/winnfsd/vagrant-winnfsd" dir="ltr">vagrant-winnfsd</a>. تحافظ هذه الإضافة على صلاحيات المستخدم / المجموعة الصحيحة للملفات والمجلدات داخل الجهاز الافتراضي لـHomestead.</p>
+</div>
+<p>ويمكنك أيضًا تمرير أي خيارات تدعمها <a href="https://developer.hashicorp.com/vagrant/docs/synced-folders/basic_usage">المجلدات المتزامنة (Synced Folders)</a> في Vagrant بسردها تحت المفتاح <code dir="ltr">options</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">folders</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">~/code/project1</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project1</span></span>
+<span class="line"><span class="k6">      type</span><span class="k2">: </span><span class="k4">"rsync"</span></span>
+<span class="line"><span class="k6">      options</span><span class="k2">:</span></span>
+<span class="line"><span class="k6">          rsync__args</span><span class="k2">: [</span><span class="k4">"--verbose"</span><span class="k2">, </span><span class="k4">"--archive"</span><span class="k2">, </span><span class="k4">"--delete"</span><span class="k2">, </span><span class="k4">"-zz"</span><span class="k2">]</span></span>
+<span class="line"><span class="k6">          rsync__exclude</span><span class="k2">: [</span><span class="k4">"node_modules"</span><span class="k2">]</span></span></code></pre></div>
+
+<h3 id="configuring-nginx-sites">إعداد مواقع Nginx<a class="anchor" href="#configuring-nginx-sites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لست على دراية بـNginx؟ لا مشكلة. تتيح لك الخاصية <code dir="ltr">sites</code> في ملف <code dir="ltr">Homestead.yaml</code> ربط «نطاق» (domain) بمجلد في بيئة Homestead بسهولة. وقد أُدرج مثال لإعداد موقع في ملف <code dir="ltr">Homestead.yaml</code>. ومرة أخرى، يمكنك إضافة ما تحتاجه من المواقع إلى بيئة Homestead. ويمكن أن يكون Homestead بيئة افتراضية مريحة لكل تطبيق Laravel تعمل عليه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">sites</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">homestead.test</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project1/public</span></span></code></pre></div>
+<p>إذا غيّرت الخاصية <code dir="ltr">sites</code> بعد تجهيز الجهاز الافتراضي لـHomestead، فعليك تنفيذ الأمر <code dir="ltr">vagrant reload --provision</code> في الطرفية لتحديث إعدادات Nginx على الجهاز الافتراضي.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>سكربتات Homestead مبنية لتكون متماثلة التنفيذ (idempotent) قدر الإمكان. ومع ذلك، إذا واجهت مشكلات أثناء التجهيز فعليك تدمير الجهاز وإعادة بنائه بتنفيذ الأمر <code dir="ltr">vagrant destroy &amp;&amp; vagrant up</code>.</p>
+</div>
+
+<h4 id="hostname-resolution">حل أسماء المضيفين<a class="anchor" href="#hostname-resolution" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينشر Homestead أسماء المضيفين باستخدام <code dir="ltr">mDNS</code> لحلّها تلقائيًا. فإذا ضبطت <code dir="ltr">hostname: homestead</code> في ملف <code dir="ltr">Homestead.yaml</code>، فسيكون المضيف متاحًا على <code dir="ltr">homestead.local</code>. تتضمن أنظمة macOS وiOS وتوزيعات Linux المكتبية دعم <code dir="ltr">mDNS</code> افتراضيًا. وإذا كنت تستخدم Windows، فيجب أن تثبّت <a href="https://support.apple.com/kb/DL999?viewlocale=en_US&amp;locale=en_US" dir="ltr">Bonjour Print Services for Windows</a>.</p>
+<p>يكون استخدام أسماء المضيفين التلقائية أنسب مع <a href="#per-project-installation">التثبيت لكل مشروع</a> لـHomestead. وإذا كنت تستضيف عدة مواقع على نسخة Homestead واحدة، فيمكنك إضافة «نطاقات» مواقعك إلى ملف <code dir="ltr">hosts</code> على جهازك. سيعيد ملف <code dir="ltr">hosts</code> توجيه الطلبات الموجَّهة إلى مواقع Homestead إلى الجهاز الافتراضي لـHomestead. وفي macOS وLinux يوجد هذا الملف في <code dir="ltr">/etc/hosts</code>. وفي Windows يوجد في <code dir="ltr">C:\Windows\System32\drivers\etc\hosts</code>. وستبدو الأسطر التي تضيفها إلى هذا الملف كما يلي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>192.168.56.56  homestead.test</span></span></code></pre></div>
+<p>تأكد من أن عنوان IP المذكور هو العنوان المضبوط في ملف <code dir="ltr">Homestead.yaml</code>. وبعد إضافة النطاق إلى ملف <code dir="ltr">hosts</code> وتشغيل صندوق Vagrant، ستتمكن من الوصول إلى الموقع عبر متصفحك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">http://homestead.test</span></span></code></pre></div>
+
+<h3 id="configuring-services">إعداد الخدمات<a class="anchor" href="#configuring-services" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يشغّل Homestead عدة خدمات افتراضيًا؛ ومع ذلك يمكنك تخصيص الخدمات المفعّلة أو المعطّلة أثناء التجهيز. فعلى سبيل المثال، يمكنك تفعيل PostgreSQL وتعطيل MySQL بتعديل الخيار <code dir="ltr">services</code> في ملف <code dir="ltr">Homestead.yaml</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">services</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">enabled</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">        - </span><span class="k4">"postgresql"</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">disabled</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">        - </span><span class="k4">"mysql"</span></span></code></pre></div>
+<p>ستُشغَّل الخدمات المحددة أو تُوقَف بحسب ترتيبها في التوجيهين <code dir="ltr">enabled</code> و<code dir="ltr">disabled</code>.</p>
+
+<h3 id="launching-the-vagrant-box">تشغيل صندوق Vagrant<a class="anchor" href="#launching-the-vagrant-box" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد تعديل <code dir="ltr">Homestead.yaml</code> بما يناسبك، نفّذ الأمر <code dir="ltr">vagrant up</code> من مجلد Homestead. سيشغّل Vagrant الجهاز الافتراضي ويُعدّ المجلدات المشتركة ومواقع Nginx تلقائيًا.</p>
+<p>ولتدمير الجهاز، يمكنك استخدام الأمر <code dir="ltr">vagrant destroy</code>.</p>
+
+<h3 id="per-project-installation">التثبيت لكل مشروع<a class="anchor" href="#per-project-installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بدلًا من تثبيت Homestead على مستوى النظام ومشاركة الجهاز الافتراضي نفسه بين جميع مشاريعك، يمكنك إعداد نسخة Homestead لكل مشروع تديره. قد يكون تثبيت Homestead لكل مشروع مفيدًا إذا أردت إرفاق ملف <code dir="ltr">Vagrantfile</code> بمشروعك، مما يتيح للآخرين العاملين على المشروع تنفيذ <code dir="ltr">vagrant up</code> فور استنساخ مستودعه.</p>
+<p>يمكنك تثبيت Homestead في مشروعك باستخدام مدير الحزم Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/homestead</span><span class="k1"> --dev</span></span></code></pre></div>
+<p>بعد تثبيت Homestead، استدعِ الأمر <code dir="ltr">make</code> في Homestead لتوليد ملفي <code dir="ltr">Vagrantfile</code> و<code dir="ltr">Homestead.yaml</code> لمشروعك. سيوضع هذان الملفان في جذر مشروعك. وسيُعدّ الأمر <code dir="ltr">make</code> التوجيهين <code dir="ltr">sites</code> و<code dir="ltr">folders</code> في ملف <code dir="ltr">Homestead.yaml</code> تلقائيًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5"># macOS / Linux...</span></span>
+<span class="line"><span class="k3">php</span><span class="k4"> vendor/bin/homestead</span><span class="k4"> make</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># Windows...</span></span>
+<span class="line"><span class="k3">vendor\\bin\\homestead</span><span class="k4"> make</span></span></code></pre></div>
+<p>بعد ذلك، نفّذ الأمر <code dir="ltr">vagrant up</code> في الطرفية وافتح مشروعك على <code dir="ltr">http://homestead.test</code> في متصفحك. تذكّر أنك ستظل بحاجة إلى إضافة مدخل في ملف <code dir="ltr">/etc/hosts</code> للنطاق <code dir="ltr">homestead.test</code> أو لأي نطاق تختاره إذا كنت لا تستخدم <a href="#hostname-resolution">حل أسماء المضيفين</a> التلقائي.</p>
+
+<h3 id="installing-optional-features">تثبيت الميزات الاختيارية<a class="anchor" href="#installing-optional-features" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تُثبَّت البرامج الاختيارية باستخدام الخيار <code dir="ltr">features</code> في ملف <code dir="ltr">Homestead.yaml</code>. يمكن تفعيل معظم الميزات أو تعطيلها بقيمة منطقية، بينما تتيح بعض الميزات عدة خيارات إعداد:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">features</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">blackfire</span><span class="k2">:</span></span>
+<span class="line"><span class="k6">        server_id</span><span class="k2">: </span><span class="k4">"server_id"</span></span>
+<span class="line"><span class="k6">        server_token</span><span class="k2">: </span><span class="k4">"server_value"</span></span>
+<span class="line"><span class="k6">        client_id</span><span class="k2">: </span><span class="k4">"client_id"</span></span>
+<span class="line"><span class="k6">        client_token</span><span class="k2">: </span><span class="k4">"client_value"</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">cassandra</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">chronograf</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">couchdb</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">crystal</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">dragonflydb</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">elasticsearch</span><span class="k2">:</span></span>
+<span class="line"><span class="k6">        version</span><span class="k2">: </span><span class="k1">7.9.0</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">eventstore</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k6">        version</span><span class="k2">: </span><span class="k1">21.2.0</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">flyway</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">gearman</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">golang</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">grafana</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">influxdb</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">logstash</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">mariadb</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">meilisearch</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">minio</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">mongodb</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">neo4j</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">ohmyzsh</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">openresty</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">pm2</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">python</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">r-base</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">rabbitmq</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">rustc</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">rvm</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">solr</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">timescaledb</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">trader</span><span class="k2">: </span><span class="k1">true</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">webdriver</span><span class="k2">: </span><span class="k1">true</span></span></code></pre></div>
+
+<h4 id="elasticsearch"><bdi dir="ltr">Elasticsearch</bdi><a class="anchor" href="#elasticsearch" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك تحديد إصدار مدعوم من Elasticsearch، ويجب أن يكون رقم إصدار دقيقًا (major.minor.patch). سيُنشئ التثبيت الافتراضي عنقودًا (cluster) باسم «homestead». ينبغي ألا تمنح Elasticsearch أكثر من نصف ذاكرة نظام التشغيل، لذا تأكد من أن الجهاز الافتراضي لـHomestead لديك يملك ضعف ما خُصّص لـElasticsearch على الأقل.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>اطّلع على <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current">توثيق Elasticsearch</a> لتتعلم كيفية تخصيص إعداداتك.</p>
+</div>
+
+<h4 id="mariadb"><bdi dir="ltr">MariaDB</bdi><a class="anchor" href="#mariadb" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يؤدي تفعيل MariaDB إلى إزالة MySQL وتثبيت MariaDB. ينبغي أن يستخدم تطبيقك مشغّل (driver) قاعدة البيانات <code dir="ltr">mariadb</code> بدلًا من <code dir="ltr">mysql</code>: كلاهما سيتصل، لكن المشغّل <code dir="ltr">mariadb</code> وحده يولّد عبارات SQL الخاصة بـMariaDB، مثل استعلامات المسافة المتجهية (vector distance).</p>
+
+<h4 id="mongodb"><bdi dir="ltr">MongoDB</bdi><a class="anchor" href="#mongodb" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>سيضبط التثبيت الافتراضي لـMongoDB اسم مستخدم قاعدة البيانات على <code dir="ltr">homestead</code> وكلمة المرور المقابلة على <code dir="ltr">secret</code>.</p>
+
+<h4 id="neo4j"><bdi dir="ltr">Neo4j</bdi><a class="anchor" href="#neo4j" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>سيضبط التثبيت الافتراضي لـNeo4j اسم مستخدم قاعدة البيانات على <code dir="ltr">homestead</code> وكلمة المرور المقابلة على <code dir="ltr">secret</code>. للوصول إلى متصفح Neo4j، افتح <code dir="ltr">http://homestead.test:7474</code> في متصفحك. والمنافذ <code dir="ltr">7687</code> (Bolt) و<code dir="ltr">7474</code> (HTTP) و<code dir="ltr">7473</code> (HTTPS) جاهزة لخدمة الطلبات من عميل Neo4j.</p>
+
+<h3 id="aliases">الأسماء المستعارة<a class="anchor" href="#aliases" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك إضافة أسماء مستعارة (aliases) لـBash إلى الجهاز الافتراضي لـHomestead بتعديل ملف <code dir="ltr">aliases</code> في مجلد Homestead:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">alias</span><span class="k2"> c</span><span class="k0">=</span><span class="k4">'clear'</span></span>
+<span class="line"><span class="k1">alias</span><span class="k4"> ..='cd ..'</span></span></code></pre></div>
+<p>بعد تحديث ملف <code dir="ltr">aliases</code>، ينبغي أن تعيد تجهيز الجهاز الافتراضي لـHomestead بالأمر <code dir="ltr">vagrant reload --provision</code>. وهذا يضمن توفر أسمائك المستعارة الجديدة على الجهاز.</p>
+
+<h2 id="updating-homestead">تحديث Homestead<a class="anchor" href="#updating-homestead" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قبل البدء بتحديث Homestead، تأكد من أنك أزلت جهازك الافتراضي الحالي بتنفيذ الأمر التالي في مجلد Homestead:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">vagrant</span><span class="k4"> destroy</span></span></code></pre></div>
+<p>بعد ذلك، عليك تحديث شيفرة Homestead المصدرية. إذا كنت قد استنسخت المستودع، فيمكنك تنفيذ الأوامر التالية في المكان الذي استنسخت فيه المستودع أصلًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">git</span><span class="k4"> fetch</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">git</span><span class="k4"> pull</span><span class="k4"> origin</span><span class="k4"> release</span></span></code></pre></div>
+<p>تسحب هذه الأوامر أحدث شيفرة Homestead من مستودع GitHub، وتجلب أحدث الوسوم (tags)، ثم تنتقل إلى أحدث إصدار موسوم. يمكنك العثور على رقم أحدث إصدار مستقر في <a href="https://github.com/laravel/homestead/releases">صفحة إصدارات Homestead على GitHub</a>.</p>
+<p>وإذا ثبّت Homestead عبر ملف <code dir="ltr">composer.json</code> الخاص بمشروعك، فتأكد من أن ملف <code dir="ltr">composer.json</code> يحتوي على <code dir="ltr">"laravel/homestead": "^12"</code> ثم حدّث تبعياتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> update</span></span></code></pre></div>
+<p>بعد ذلك، ينبغي أن تحدّث صندوق Vagrant باستخدام الأمر <code dir="ltr">vagrant box update</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">vagrant</span><span class="k4"> box</span><span class="k4"> update</span></span></code></pre></div>
+<p>بعد تحديث صندوق Vagrant، ينبغي أن تنفّذ الأمر <code dir="ltr">bash init.sh</code> من مجلد Homestead لتحديث ملفات الإعدادات الإضافية في Homestead. وستُسأل عما إذا كنت تريد الكتابة فوق ملفات <code dir="ltr">Homestead.yaml</code> و<code dir="ltr">after.sh</code> و<code dir="ltr">aliases</code> الموجودة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5"># macOS / Linux...</span></span>
+<span class="line"><span class="k3">bash</span><span class="k4"> init.sh</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># Windows...</span></span>
+<span class="line"><span class="k3">init.bat</span></span></code></pre></div>
+<p>وأخيرًا، ستحتاج إلى إعادة توليد الجهاز الافتراضي لـHomestead للاستفادة من أحدث تثبيت لـVagrant:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">vagrant</span><span class="k4"> up</span></span></code></pre></div>
+
+<h2 id="daily-usage">الاستخدام اليومي<a class="anchor" href="#daily-usage" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="connecting-via-ssh">الاتصال عبر SSH<a class="anchor" href="#connecting-via-ssh" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك الاتصال بجهازك الافتراضي عبر SSH بتنفيذ أمر الطرفية <code dir="ltr">vagrant ssh</code> من مجلد Homestead.</p>
+
+<h3 id="adding-additional-sites">إضافة مواقع أخرى<a class="anchor" href="#adding-additional-sites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد تجهيز بيئة Homestead وتشغيلها، قد ترغب في إضافة مواقع Nginx أخرى لمشاريع Laravel الأخرى لديك. يمكنك تشغيل أي عدد تريده من مشاريع Laravel في بيئة Homestead واحدة. ولإضافة موقع آخر، أضفه إلى ملف <code dir="ltr">Homestead.yaml</code>.</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">sites</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">homestead.test</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project1/public</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">another.test</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project2/public</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>تأكد من أنك أعددت <a href="#configuring-shared-folders">ربط مجلد</a> لمجلد المشروع قبل إضافة الموقع.</p>
+</div>
+<p>وإذا كان Vagrant لا يدير ملف «hosts» تلقائيًا، فقد تحتاج إلى إضافة الموقع الجديد إلى ذلك الملف أيضًا. في macOS وLinux يوجد هذا الملف في <code dir="ltr">/etc/hosts</code>. وفي Windows يوجد في <code dir="ltr">C:\Windows\System32\drivers\etc\hosts</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>192.168.56.56  homestead.test</span></span>
+<span class="line"><span>192.168.56.56  another.test</span></span></code></pre></div>
+<p>بعد إضافة الموقع، نفّذ أمر الطرفية <code dir="ltr">vagrant reload --provision</code> من مجلد Homestead.</p>
+
+<h4 id="site-types">أنواع المواقع<a class="anchor" href="#site-types" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يدعم Homestead عدة «أنواع» من المواقع تتيح لك تشغيل مشاريع غير مبنية على Laravel بسهولة. فعلى سبيل المثال، يمكننا إضافة تطبيق Statamic إلى Homestead بسهولة باستخدام نوع الموقع <code dir="ltr">statamic</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">sites</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">statamic.test</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/my-symfony-project/web</span></span>
+<span class="line"><span class="k6">      type</span><span class="k2">: </span><span class="k4">"statamic"</span></span></code></pre></div>
+<p>أنواع المواقع المتاحة هي: <code dir="ltr">apache</code> و<code dir="ltr">apache-proxy</code> و<code dir="ltr">apigility</code> و<code dir="ltr">expressive</code> و<code dir="ltr">laravel</code> (الافتراضي) و<code dir="ltr">proxy</code> (لـnginx) و<code dir="ltr">silverstripe</code> و<code dir="ltr">statamic</code> و<code dir="ltr">symfony2</code> و<code dir="ltr">symfony4</code> و<code dir="ltr">zf</code>.</p>
+
+<h4 id="site-parameters">معاملات الموقع<a class="anchor" href="#site-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك إضافة قيم <code dir="ltr">fastcgi_param</code> إضافية في Nginx إلى موقعك عبر التوجيه <code dir="ltr">params</code> الخاص بالموقع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">sites</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">homestead.test</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project1/public</span></span>
+<span class="line"><span class="k6">      params</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">          - </span><span class="k6">key</span><span class="k2">: </span><span class="k4">FOO</span></span>
+<span class="line"><span class="k6">            value</span><span class="k2">: </span><span class="k4">BAR</span></span></code></pre></div>
+
+<h3 id="environment-variables">متغيرات البيئة<a class="anchor" href="#environment-variables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تعريف متغيرات بيئة عامة بإضافتها إلى ملف <code dir="ltr">Homestead.yaml</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">variables</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">key</span><span class="k2">: </span><span class="k4">APP_ENV</span></span>
+<span class="line"><span class="k6">      value</span><span class="k2">: </span><span class="k4">local</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">key</span><span class="k2">: </span><span class="k4">FOO</span></span>
+<span class="line"><span class="k6">      value</span><span class="k2">: </span><span class="k4">bar</span></span></code></pre></div>
+<p>بعد تحديث ملف <code dir="ltr">Homestead.yaml</code>، احرص على إعادة تجهيز الجهاز بتنفيذ الأمر <code dir="ltr">vagrant reload --provision</code>. سيحدّث ذلك إعدادات PHP-FPM لجميع إصدارات PHP المثبّتة، ويحدّث أيضًا البيئة للمستخدم <code dir="ltr">vagrant</code>.</p>
+
+<h3 id="ports">المنافذ<a class="anchor" href="#ports" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، يُعاد توجيه المنافذ التالية إلى بيئة Homestead:</p>
+<div class="content-list" markdown="1">
+<ul>
+<li><strong dir="ltr">HTTP:</strong> 8000 → يُعاد توجيهه إلى 80</li>
+<li><strong dir="ltr">HTTPS:</strong> 44300 → يُعاد توجيهه إلى 443</li>
+</ul>
+</div>
+
+<h4 id="forwarding-additional-ports">إعادة توجيه منافذ إضافية<a class="anchor" href="#forwarding-additional-ports" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت، يمكنك إعادة توجيه منافذ إضافية إلى صندوق Vagrant بتعريف مدخل الإعداد <code dir="ltr">ports</code> في ملف <code dir="ltr">Homestead.yaml</code>. بعد تحديث ملف <code dir="ltr">Homestead.yaml</code>، احرص على إعادة تجهيز الجهاز بتنفيذ الأمر <code dir="ltr">vagrant reload --provision</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">ports</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">send</span><span class="k2">: </span><span class="k1">50000</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k1">5000</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">send</span><span class="k2">: </span><span class="k1">7777</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k1">777</span></span>
+<span class="line"><span class="k6">      protocol</span><span class="k2">: </span><span class="k4">udp</span></span></code></pre></div>
+<p>فيما يلي قائمة بمنافذ خدمات Homestead الإضافية التي قد ترغب في ربطها من جهازك المضيف بصندوق Vagrant:</p>
+<div class="content-list" markdown="1">
+<ul>
+<li><strong dir="ltr">SSH:</strong> 2222 → إلى 22</li>
+<li><strong dir="ltr">ngrok UI:</strong> 4040 → إلى 4040</li>
+<li><strong dir="ltr">MySQL:</strong> 33060 → إلى 3306</li>
+<li><strong dir="ltr">PostgreSQL:</strong> 54320 → إلى 5432</li>
+<li><strong dir="ltr">MongoDB:</strong> 27017 → إلى 27017</li>
+<li><strong dir="ltr">Mailpit:</strong> 8025 → إلى 8025</li>
+<li><strong dir="ltr">Minio:</strong> 9600 → إلى 9600</li>
+</ul>
+</div>
+
+<h3 id="php-versions">إصدارات PHP<a class="anchor" href="#php-versions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يدعم Homestead تشغيل عدة إصدارات من PHP على الجهاز الافتراضي نفسه. ويمكنك تحديد إصدار PHP المستخدم لموقع معيّن في ملف <code dir="ltr">Homestead.yaml</code>. إصدارات PHP المتاحة هي: «5.6» و«7.0» و«7.1» و«7.2» و«7.3» و«7.4» و«8.0» و«8.1» و«8.2» و«8.3» (الافتراضي):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">sites</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">homestead.test</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project1/public</span></span>
+<span class="line"><span class="k6">      php</span><span class="k2">: </span><span class="k4">"7.1"</span></span></code></pre></div>
+<p><a href="#connecting-via-ssh">داخل الجهاز الافتراضي لـHomestead</a>، يمكنك استخدام أي من إصدارات PHP المدعومة عبر سطر الأوامر (CLI):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php5.6</span><span class="k4"> artisan</span><span class="k4"> list</span></span>
+<span class="line"><span class="k3">php7.0</span><span class="k4"> artisan</span><span class="k4"> list</span></span>
+<span class="line"><span class="k3">php7.1</span><span class="k4"> artisan</span><span class="k4"> list</span></span>
+<span class="line"><span class="k3">php7.2</span><span class="k4"> artisan</span><span class="k4"> list</span></span>
+<span class="line"><span class="k3">php7.3</span><span class="k4"> artisan</span><span class="k4"> list</span></span>
+<span class="line"><span class="k3">php7.4</span><span class="k4"> artisan</span><span class="k4"> list</span></span>
+<span class="line"><span class="k3">php8.0</span><span class="k4"> artisan</span><span class="k4"> list</span></span>
+<span class="line"><span class="k3">php8.1</span><span class="k4"> artisan</span><span class="k4"> list</span></span>
+<span class="line"><span class="k3">php8.2</span><span class="k4"> artisan</span><span class="k4"> list</span></span>
+<span class="line"><span class="k3">php8.3</span><span class="k4"> artisan</span><span class="k4"> list</span></span></code></pre></div>
+<p>ويمكنك تغيير إصدار PHP الافتراضي المستخدم في سطر الأوامر بتنفيذ الأوامر التالية من داخل الجهاز الافتراضي لـHomestead:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php56</span></span>
+<span class="line"><span class="k3">php70</span></span>
+<span class="line"><span class="k3">php71</span></span>
+<span class="line"><span class="k3">php72</span></span>
+<span class="line"><span class="k3">php73</span></span>
+<span class="line"><span class="k3">php74</span></span>
+<span class="line"><span class="k3">php80</span></span>
+<span class="line"><span class="k3">php81</span></span>
+<span class="line"><span class="k3">php82</span></span>
+<span class="line"><span class="k3">php83</span></span></code></pre></div>
+
+<h3 id="connecting-to-databases">الاتصال بقواعد البيانات<a class="anchor" href="#connecting-to-databases" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تُعدّ قاعدة بيانات <code dir="ltr">homestead</code> جاهزة لكل من MySQL وPostgreSQL دون إعداد مسبق. وللاتصال بقاعدة بيانات MySQL أو PostgreSQL من عميل قواعد البيانات على جهازك المضيف، اتصل بالعنوان <code dir="ltr">127.0.0.1</code> على المنفذ <code dir="ltr">33060</code> (MySQL) أو <code dir="ltr">54320</code> (PostgreSQL). واسم المستخدم وكلمة المرور لكلتا القاعدتين هما <code dir="ltr">homestead</code> / <code dir="ltr">secret</code>.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>ينبغي ألا تستخدم هذه المنافذ غير القياسية إلا عند الاتصال بقواعد البيانات من جهازك المضيف. أما في ملف إعدادات <code dir="ltr">database</code> في تطبيق Laravel فستستخدم المنفذين الافتراضيين 3306 و5432 لأن Laravel يعمل <em>داخل</em> الجهاز الافتراضي.</p>
+</div>
+
+<h3 id="database-backups">النسخ الاحتياطي لقواعد البيانات<a class="anchor" href="#database-backups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن لـHomestead نسخ قواعد بياناتك احتياطيًا تلقائيًا عند تدمير الجهاز الافتراضي لـHomestead. ولاستخدام هذه الميزة، يجب أن تستخدم Vagrant بالإصدار 2.1.0 أو أحدث. أما إذا كنت تستخدم إصدارًا أقدم من Vagrant، فيجب أن تثبّت الإضافة <code dir="ltr">vagrant-triggers</code>. ولتفعيل النسخ الاحتياطي التلقائي لقواعد البيانات، أضف السطر التالي إلى ملف <code dir="ltr">Homestead.yaml</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">backup</span><span class="k2">: </span><span class="k1">true</span></span></code></pre></div>
+<p>بعد الإعداد، سيصدّر Homestead قواعد بياناتك إلى المجلدين <code dir="ltr">.backup/mysql_backup</code> و<code dir="ltr">.backup/postgres_backup</code> عند تنفيذ الأمر <code dir="ltr">vagrant destroy</code>. ويمكنك العثور على هذين المجلدين في المجلد الذي ثبّتّ فيه Homestead، أو في جذر مشروعك إذا كنت تستخدم طريقة <a href="#per-project-installation">التثبيت لكل مشروع</a>.</p>
+
+<h3 id="configuring-cron-schedules">إعداد جداول Cron<a class="anchor" href="#configuring-cron-schedules" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يوفّر Laravel طريقة مريحة <a href="/php-docs-ar/docs/scheduling/">لجدولة مهام cron</a> بجدولة أمر Artisan واحد هو <code dir="ltr">schedule:run</code> يعمل كل دقيقة. سيفحص الأمر <code dir="ltr">schedule:run</code> جدول المهام المعرَّف في ملف <code dir="ltr">routes/console.php</code> ليحدد المهام المجدولة التي ينبغي تشغيلها.</p>
+<p>وإذا أردت تشغيل الأمر <code dir="ltr">schedule:run</code> لموقع في Homestead، فيمكنك ضبط الخيار <code dir="ltr">schedule</code> على <code dir="ltr">true</code> عند تعريف الموقع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">sites</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">map</span><span class="k2">: </span><span class="k4">homestead.test</span></span>
+<span class="line"><span class="k6">      to</span><span class="k2">: </span><span class="k4">/home/vagrant/project1/public</span></span>
+<span class="line"><span class="k6">      schedule</span><span class="k2">: </span><span class="k1">true</span></span></code></pre></div>
+<p>ستُعرَّف مهمة cron الخاصة بالموقع في المجلد <code dir="ltr">/etc/cron.d</code> داخل الجهاز الافتراضي لـHomestead.</p>
+
+<h3 id="configuring-mailpit">إعداد Mailpit<a class="anchor" href="#configuring-mailpit" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتيح لك <a href="https://github.com/axllent/mailpit" dir="ltr">Mailpit</a> اعتراض بريدك الصادر وفحصه دون إرساله فعليًا إلى مستلميه. للبدء، حدّث ملف <code dir="ltr">.env</code> في تطبيقك لاستخدام إعدادات البريد التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">MAIL_MAILER</span><span class="k2">=smtp</span></span>
+<span class="line"><span class="k0">MAIL_HOST</span><span class="k2">=localhost</span></span>
+<span class="line"><span class="k0">MAIL_PORT</span><span class="k2">=1025</span></span>
+<span class="line"><span class="k0">MAIL_USERNAME</span><span class="k2">=null</span></span>
+<span class="line"><span class="k0">MAIL_PASSWORD</span><span class="k2">=null</span></span>
+<span class="line"><span class="k0">MAIL_ENCRYPTION</span><span class="k2">=null</span></span></code></pre></div>
+<p>بعد إعداد Mailpit، يمكنك الوصول إلى لوحة تحكم Mailpit على <code dir="ltr">http://localhost:8025</code>.</p>
+
+<h3 id="configuring-minio">إعداد Minio<a class="anchor" href="#configuring-minio" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p><a href="https://github.com/minio/minio" dir="ltr">Minio</a> خادم تخزين كائنات مفتوح المصدر بواجهة API متوافقة مع Amazon S3. لتثبيت Minio، حدّث ملف <code dir="ltr">Homestead.yaml</code> بخيار الإعداد التالي في قسم <a href="#installing-optional-features" dir="ltr">features</a>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>minio: true</span></span></code></pre></div>
+<p>افتراضيًا، يتوفر Minio على المنفذ 9600. ويمكنك الوصول إلى لوحة تحكم Minio بزيارة <code dir="ltr">http://localhost:9600</code>. مفتاح الوصول الافتراضي هو <code dir="ltr">homestead</code>، بينما المفتاح السري الافتراضي هو <code dir="ltr">secretkey</code>. وعند الوصول إلى Minio، ينبغي دائمًا استخدام المنطقة <code dir="ltr">us-east-1</code>.</p>
+<p>ولاستخدام Minio، تأكد من أن ملف <code dir="ltr">.env</code> يحتوي على الخيارات التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">AWS_USE_PATH_STYLE_ENDPOINT</span><span class="k2">=true</span></span>
+<span class="line"><span class="k0">AWS_ENDPOINT</span><span class="k2">=http://localhost:9600</span></span>
+<span class="line"><span class="k0">AWS_ACCESS_KEY_ID</span><span class="k2">=homestead</span></span>
+<span class="line"><span class="k0">AWS_SECRET_ACCESS_KEY</span><span class="k2">=secretkey</span></span>
+<span class="line"><span class="k0">AWS_DEFAULT_REGION</span><span class="k2">=us-east-1</span></span></code></pre></div>
+<p>ولتجهيز دلاء (buckets) «S3» تعمل بواسطة Minio، أضف التوجيه <code dir="ltr">buckets</code> إلى ملف <code dir="ltr">Homestead.yaml</code>. وبعد تعريف الدلاء، ينبغي أن تنفّذ الأمر <code dir="ltr">vagrant reload --provision</code> في الطرفية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">buckets</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">name</span><span class="k2">: </span><span class="k4">your-bucket</span></span>
+<span class="line"><span class="k6">      policy</span><span class="k2">: </span><span class="k4">public</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">name</span><span class="k2">: </span><span class="k4">your-private-bucket</span></span>
+<span class="line"><span class="k6">      policy</span><span class="k2">: </span><span class="k4">none</span></span></code></pre></div>
+<p>تشمل قيم <code dir="ltr">policy</code> المدعومة: <code dir="ltr">none</code> و<code dir="ltr">download</code> و<code dir="ltr">upload</code> و<code dir="ltr">public</code>.</p>
+
+<h3 id="laravel-dusk"><bdi dir="ltr">Laravel Dusk</bdi><a class="anchor" href="#laravel-dusk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لتشغيل اختبارات <a href="/php-docs-ar/docs/dusk/" dir="ltr">Laravel Dusk</a> داخل Homestead، ينبغي أن تفعّل <a href="#installing-optional-features">ميزة webdriver</a> في إعدادات Homestead:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">features</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">webdriver</span><span class="k2">: </span><span class="k1">true</span></span></code></pre></div>
+<p>بعد تفعيل الميزة <code dir="ltr">webdriver</code>، ينبغي أن تنفّذ الأمر <code dir="ltr">vagrant reload --provision</code> في الطرفية.</p>
+
+<h3 id="sharing-your-environment">مشاركة بيئتك<a class="anchor" href="#sharing-your-environment" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في مشاركة ما تعمل عليه حاليًا مع زملائك أو مع عميل. يدعم Vagrant ذلك بشكل مدمج عبر الأمر <code dir="ltr">vagrant share</code>؛ لكنه لن يعمل إذا كانت لديك عدة مواقع مُعدّة في ملف <code dir="ltr">Homestead.yaml</code>.</p>
+<p>ولحل هذه المشكلة، يتضمن Homestead أمر <code dir="ltr">share</code> خاصًا به. للبدء، <a href="#connecting-via-ssh">اتصل بالجهاز الافتراضي لـHomestead عبر SSH</a> بتنفيذ <code dir="ltr">vagrant ssh</code> ثم نفّذ الأمر <code dir="ltr">share homestead.test</code>. سيشارك هذا الأمر الموقع <code dir="ltr">homestead.test</code> من ملف إعدادات <code dir="ltr">Homestead.yaml</code>. ويمكنك استبدال <code dir="ltr">homestead.test</code> بأي من مواقعك الأخرى المُعدّة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">share</span><span class="k4"> homestead.test</span></span></code></pre></div>
+<p>بعد تشغيل الأمر، ستظهر لك شاشة Ngrok تحتوي على سجل النشاط وروابط URL المتاحة للعموم للموقع المشارَك. وإذا أردت تحديد منطقة (region) مخصصة أو نطاق فرعي (subdomain) أو أي خيار تشغيل آخر في Ngrok، فيمكنك إضافتها إلى أمر <code dir="ltr">share</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">share</span><span class="k4"> homestead.test</span><span class="k1"> -region=eu</span><span class="k1"> -subdomain=laravel</span></span></code></pre></div>
+<p>وإذا احتجت إلى مشاركة المحتوى عبر HTTPS بدلًا من HTTP، فإن استخدام الأمر <code dir="ltr">sshare</code> بدلًا من <code dir="ltr">share</code> يتيح لك ذلك.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>تذكّر أن Vagrant غير آمن بطبيعته، وأنك تعرّض جهازك الافتراضي للإنترنت عند تشغيل الأمر <code dir="ltr">share</code>.</p>
+</div>
+
+<h2 id="debugging-and-profiling">تصحيح الأخطاء وقياس الأداء<a class="anchor" href="#debugging-and-profiling" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="debugging-web-requests">تصحيح أخطاء طلبات الويب باستخدام Xdebug<a class="anchor" href="#debugging-web-requests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتضمن Homestead دعمًا للتصحيح خطوة بخطوة باستخدام <a href="https://xdebug.org" dir="ltr">Xdebug</a>. فعلى سبيل المثال، يمكنك فتح صفحة في متصفحك فتتصل PHP ببيئة التطوير المتكاملة (IDE) لديك لتتيح لك فحص الشيفرة قيد التشغيل وتعديلها.</p>
+<p>افتراضيًا، يكون Xdebug قيد التشغيل وجاهزًا لقبول الاتصالات. وإذا احتجت إلى تفعيل Xdebug في سطر الأوامر، فنفّذ الأمر <code dir="ltr">sudo phpenmod xdebug</code> داخل الجهاز الافتراضي لـHomestead. بعد ذلك، اتبع تعليمات بيئة التطوير المتكاملة (IDE) لديك لتفعيل التصحيح. وأخيرًا، اضبط متصفحك لتشغيل Xdebug باستخدام إضافة للمتصفح أو <a href="https://www.jetbrains.com/phpstorm/marklets/">إشارة مرجعية برمجية (bookmarklet)</a>.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>يتسبب Xdebug في بطء تشغيل PHP بشكل ملحوظ. ولتعطيل Xdebug، نفّذ <code dir="ltr">sudo phpdismod xdebug</code> داخل الجهاز الافتراضي لـHomestead ثم أعد تشغيل خدمة FPM.</p>
+</div>
+
+<h4 id="autostarting-xdebug">تشغيل Xdebug تلقائيًا<a class="anchor" href="#autostarting-xdebug" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند تصحيح أخطاء اختبارات وظيفية ترسل طلبات إلى خادم الويب، يكون من الأسهل تشغيل التصحيح تلقائيًا بدلًا من تعديل الاختبارات لتمرير ترويسة أو ملف تعريف ارتباط (cookie) مخصص يُشغّل التصحيح. ولإجبار Xdebug على البدء تلقائيًا، عدّل الملف <code dir="ltr">/etc/php/7.x/fpm/conf.d/20-xdebug.ini</code> داخل الجهاز الافتراضي لـHomestead وأضف الإعدادات التالية:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">; If Homestead.yaml contains a different subnet for the IP address, this address may be different...</span></span>
+<span class="line"><span class="k0">xdebug.client_host</span><span class="k2"> = 192.168.10.1</span></span>
+<span class="line"><span class="k0">xdebug.mode</span><span class="k2"> = debug</span></span>
+<span class="line"><span class="k0">xdebug.start_with_request</span><span class="k2"> = yes</span></span></code></pre></div>
+
+<h3 id="debugging-cli-applications">تصحيح أخطاء تطبيقات سطر الأوامر<a class="anchor" href="#debugging-cli-applications" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لتصحيح أخطاء تطبيق PHP يعمل في سطر الأوامر، استخدم الاسم المستعار <code dir="ltr">xphp</code> في shell داخل الجهاز الافتراضي لـHomestead:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">xphp</span><span class="k4"> /path/to/script</span></span></code></pre></div>
+
+<h3 id="profiling-applications-with-blackfire">قياس أداء التطبيقات باستخدام Blackfire<a class="anchor" href="#profiling-applications-with-blackfire" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p><a href="https://blackfire.io/docs/introduction" dir="ltr">Blackfire</a> خدمة لقياس أداء (profiling) طلبات الويب وتطبيقات سطر الأوامر. وتوفّر واجهة مستخدم تفاعلية تعرض بيانات القياس في مخططات استدعاءات (call-graphs) وخطوط زمنية. وهي مبنية للاستخدام في بيئات التطوير والتجهيز (staging) والإنتاج، دون أي عبء على المستخدمين النهائيين. بالإضافة إلى ذلك، يوفّر Blackfire فحوصات للأداء والجودة والأمان على الشيفرة وإعدادات <code dir="ltr">php.ini</code>.</p>
+<p><a href="https://blackfire.io/docs/player/index" dir="ltr">Blackfire Player</a> تطبيق مفتوح المصدر للزحف على الويب واختباره واستخلاص البيانات منه، ويمكنه العمل مع Blackfire لكتابة سيناريوهات قياس الأداء برمجيًا.</p>
+<p>لتفعيل Blackfire، استخدم الإعداد «features» في ملف إعدادات Homestead:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">features</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">blackfire</span><span class="k2">:</span></span>
+<span class="line"><span class="k6">        server_id</span><span class="k2">: </span><span class="k4">"server_id"</span></span>
+<span class="line"><span class="k6">        server_token</span><span class="k2">: </span><span class="k4">"server_value"</span></span>
+<span class="line"><span class="k6">        client_id</span><span class="k2">: </span><span class="k4">"client_id"</span></span>
+<span class="line"><span class="k6">        client_token</span><span class="k2">: </span><span class="k4">"client_value"</span></span></code></pre></div>
+<p>تتطلب بيانات اعتماد خادم Blackfire وبيانات اعتماد العميل <a href="https://blackfire.io/signup">حساب Blackfire</a>. ويوفّر Blackfire خيارات متعددة لقياس أداء تطبيق، منها أداة سطر أوامر وإضافة للمتصفح. يُرجى <a href="https://blackfire.io/docs/php/integrations/laravel/index">مراجعة توثيق Blackfire لمزيد من التفاصيل</a>.</p>
+
+<h2 id="network-interfaces">واجهات الشبكة<a class="anchor" href="#network-interfaces" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تُعدّ الخاصية <code dir="ltr">networks</code> في ملف <code dir="ltr">Homestead.yaml</code> واجهات الشبكة للجهاز الافتراضي لـHomestead. ويمكنك إعداد ما تحتاجه من الواجهات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">networks</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">type</span><span class="k2">: </span><span class="k4">"private_network"</span></span>
+<span class="line"><span class="k6">      ip</span><span class="k2">: </span><span class="k4">"192.168.10.20"</span></span></code></pre></div>
+<p>ولتفعيل واجهة <a href="https://developer.hashicorp.com/vagrant/docs/networking/public_network">جسرية (bridged)</a>، اضبط الإعداد <code dir="ltr">bridge</code> للشبكة وغيّر نوع الشبكة إلى <code dir="ltr">public_network</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">networks</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">type</span><span class="k2">: </span><span class="k4">"public_network"</span></span>
+<span class="line"><span class="k6">      ip</span><span class="k2">: </span><span class="k4">"192.168.10.20"</span></span>
+<span class="line"><span class="k6">      bridge</span><span class="k2">: </span><span class="k4">"en1: Wi-Fi (AirPort)"</span></span></code></pre></div>
+<p>ولتفعيل <a href="https://developer.hashicorp.com/vagrant/docs/networking/public_network#dhcp" dir="ltr">DHCP</a>، ما عليك سوى حذف الخيار <code dir="ltr">ip</code> من إعداداتك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">networks</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">type</span><span class="k2">: </span><span class="k4">"public_network"</span></span>
+<span class="line"><span class="k6">      bridge</span><span class="k2">: </span><span class="k4">"en1: Wi-Fi (AirPort)"</span></span></code></pre></div>
+<p>ولتحديث الجهاز الذي تستخدمه الشبكة، يمكنك إضافة الخيار <code dir="ltr">dev</code> إلى إعدادات الشبكة. والقيمة الافتراضية لـ<code dir="ltr">dev</code> هي <code dir="ltr">eth0</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">networks</span><span class="k2">:</span></span>
+<span class="line"><span class="k2">    - </span><span class="k6">type</span><span class="k2">: </span><span class="k4">"public_network"</span></span>
+<span class="line"><span class="k6">      ip</span><span class="k2">: </span><span class="k4">"192.168.10.20"</span></span>
+<span class="line"><span class="k6">      bridge</span><span class="k2">: </span><span class="k4">"en1: Wi-Fi (AirPort)"</span></span>
+<span class="line"><span class="k6">      dev</span><span class="k2">: </span><span class="k4">"enp2s0"</span></span></code></pre></div>
+
+<h2 id="extending-homestead">توسيع Homestead<a class="anchor" href="#extending-homestead" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك توسيع Homestead باستخدام السكربت <code dir="ltr">after.sh</code> في جذر مجلد Homestead. ويمكنك أن تضيف داخل هذا الملف أي أوامر shell لازمة لإعداد جهازك الافتراضي وتخصيصه بالشكل الصحيح.</p>
+<p>عند تخصيص Homestead، قد يسألك Ubuntu عما إذا كنت تريد الإبقاء على الإعدادات الأصلية لحزمة ما أو استبدالها بملف إعدادات جديد. ولتجنب ذلك، ينبغي أن تستخدم الأمر التالي عند تثبيت الحزم لتفادي الكتابة فوق أي إعدادات كتبها Homestead سابقًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">sudo</span><span class="k4"> apt-get</span><span class="k1"> -y</span><span class="k1"> \</span></span>
+<span class="line"><span class="k1">    -o</span><span class="k4"> Dpkg::Options::="--force-confdef"</span><span class="k1"> \</span></span>
+<span class="line"><span class="k1">    -o</span><span class="k4"> Dpkg::Options::="--force-confold"</span><span class="k1"> \</span></span>
+<span class="line"><span class="k4">    install</span><span class="k4"> package-name</span></span></code></pre></div>
+
+<h3 id="user-customizations">التخصيصات الشخصية<a class="anchor" href="#user-customizations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند استخدام Homestead مع فريقك، قد ترغب في تعديله ليناسب أسلوبك الشخصي في التطوير. ولتحقيق ذلك، يمكنك إنشاء ملف <code dir="ltr">user-customizations.sh</code> في جذر مجلد Homestead (المجلد نفسه الذي يحتوي على ملف <code dir="ltr">Homestead.yaml</code>). ويمكنك داخل هذا الملف إجراء أي تخصيصات تريدها؛ لكن ينبغي ألا يخضع الملف <code dir="ltr">user-customizations.sh</code> لإدارة الإصدارات.</p>
+
+<h2 id="provider-specific-settings">إعدادات خاصة بالمزوّد<a class="anchor" href="#provider-specific-settings" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="provider-specific-virtualbox"><bdi dir="ltr">VirtualBox</bdi><a class="anchor" href="#provider-specific-virtualbox" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+
+<h4 id="natdnshostresolver"><code dir="ltr">natdnshostresolver</code><a class="anchor" href="#natdnshostresolver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، يضبط Homestead الإعداد <code dir="ltr">natdnshostresolver</code> على <code dir="ltr">on</code>. يتيح ذلك لـHomestead استخدام إعدادات DNS في نظام التشغيل المضيف. وإذا أردت تجاوز هذا السلوك، فأضف خيارات الإعداد التالية إلى ملف <code dir="ltr">Homestead.yaml</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">provider</span><span class="k2">: </span><span class="k4">virtualbox</span></span>
+<span class="line"><span class="k6">natdnshostresolver</span><span class="k2">: </span><span class="k4">'off'</span></span></code></pre></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/head/"><small>السابق</small><bdi dir="ltr">Laravel Head</bdi></a><a class="next" href="/php-docs-ar/docs/horizon/"><small>التالي</small><bdi dir="ltr">Laravel Horizon</bdi></a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation-and-setup">التثبيت والإعداد</a>
+<ul>
+<li><a href="#first-steps">الخطوات الأولى</a></li>
+<li><a href="#configuring-homestead">إعداد Homestead</a></li>
+<li><a href="#configuring-nginx-sites">إعداد مواقع Nginx</a></li>
+<li><a href="#configuring-services">إعداد الخدمات</a></li>
+<li><a href="#launching-the-vagrant-box">تشغيل صندوق Vagrant</a></li>
+<li><a href="#per-project-installation">التثبيت لكل مشروع</a></li>
+<li><a href="#installing-optional-features">تثبيت الميزات الاختيارية</a></li>
+<li><a href="#aliases">الأسماء المستعارة</a></li>
+</ul>
+</li>
+<li><a href="#updating-homestead">تحديث Homestead</a></li>
+<li><a href="#daily-usage">الاستخدام اليومي</a>
+<ul>
+<li><a href="#connecting-via-ssh">الاتصال عبر SSH</a></li>
+<li><a href="#adding-additional-sites">إضافة مواقع أخرى</a></li>
+<li><a href="#environment-variables">متغيرات البيئة</a></li>
+<li><a href="#ports">المنافذ</a></li>
+<li><a href="#php-versions">إصدارات PHP</a></li>
+<li><a href="#connecting-to-databases">الاتصال بقواعد البيانات</a></li>
+<li><a href="#database-backups">النسخ الاحتياطي لقواعد البيانات</a></li>
+<li><a href="#configuring-cron-schedules">إعداد جداول Cron</a></li>
+<li><a href="#configuring-mailpit">إعداد Mailpit</a></li>
+<li><a href="#configuring-minio">إعداد Minio</a></li>
+<li><bdi dir="ltr"><a href="#laravel-dusk" dir="ltr">Laravel Dusk</a></bdi></li>
+<li><a href="#sharing-your-environment">مشاركة بيئتك</a></li>
+</ul>
+</li>
+<li><a href="#debugging-and-profiling">تصحيح الأخطاء وقياس الأداء</a>
+<ul>
+<li><a href="#debugging-web-requests">تصحيح أخطاء طلبات الويب باستخدام Xdebug</a></li>
+<li><a href="#debugging-cli-applications">تصحيح أخطاء تطبيقات سطر الأوامر</a></li>
+<li><a href="#profiling-applications-with-blackfire">قياس أداء التطبيقات باستخدام Blackfire</a></li>
+</ul>
+</li>
+<li><a href="#network-interfaces">واجهات الشبكة</a></li>
+<li><a href="#extending-homestead">توسيع Homestead</a></li>
+<li><a href="#provider-specific-settings">إعدادات خاصة بالمزوّد</a>
+<ul>
+<li><bdi dir="ltr"><a href="#provider-specific-virtualbox" dir="ltr">VirtualBox</a></bdi></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

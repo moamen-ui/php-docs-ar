@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Valet | توثيق Laravel بالعربية</title>
+<meta name="description" content="Laravel Valet بيئة تطوير مخصصة لمحبي البساطة على macOS. يهيّئ Laravel Valet جهاز Mac ليشغّل Nginx في الخلفية دائمًا عند بدء تشغيل الجهاز. ثم يوجّه Valet، باستخدام…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/valet/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/valet/">
+<meta property="og:title" content="Laravel Valet | توثيق Laravel بالعربية">
+<meta property="og:description" content="Laravel Valet بيئة تطوير مخصصة لمحبي البساطة على macOS. يهيّئ Laravel Valet جهاز Mac ليشغّل Nginx في الخلفية دائمًا عند بدء تشغيل الجهاز. ثم يوجّه Valet، باستخدام…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/valet" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/" aria-current="page"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الحزم</p>
+<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<h1><bdi dir="ltr">Laravel Valet</bdi></h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a>
+<ul>
+<li><a href="#upgrading-valet">ترقية Valet</a></li>
+</ul>
+</li>
+<li><a href="#serving-sites">تشغيل المواقع</a>
+<ul>
+<li><a href="#the-park-command">الأمر <code dir="ltr">park</code></a></li>
+<li><a href="#the-link-command">الأمر <code dir="ltr">link</code></a></li>
+<li><a href="#securing-sites">تأمين المواقع باستخدام TLS</a></li>
+<li><a href="#serving-a-default-site">تشغيل موقع افتراضي</a></li>
+<li><a href="#per-site-php-versions">إصدار PHP لكل موقع</a></li>
+</ul>
+</li>
+<li><a href="#sharing-sites">مشاركة المواقع</a>
+<ul>
+<li><a href="#sharing-sites-on-your-local-network">مشاركة المواقع على شبكتك المحلية</a></li>
+</ul>
+</li>
+<li><a href="#site-specific-environment-variables">متغيرات البيئة الخاصة بالموقع</a></li>
+<li><a href="#proxying-services">تمرير الطلبات إلى الخدمات (Proxying)</a></li>
+<li><a href="#custom-valet-drivers">مشغّلات Valet المخصصة</a>
+<ul>
+<li><a href="#local-drivers">المشغّلات المحلية</a></li>
+</ul>
+</li>
+<li><a href="#other-valet-commands">أوامر Valet الأخرى</a></li>
+<li><a href="#valet-directories-and-files">مجلدات Valet وملفاته</a>
+<ul>
+<li><a href="#disk-access">الوصول إلى القرص</a></li>
+</ul>
+</li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>هل تبحث عن طريقة أسهل لتطوير تطبيقات Laravel على macOS أو Windows؟ جرّب <a href="https://herd.laravel.com" dir="ltr">Laravel Herd</a>. يضم Herd كل ما تحتاجه للبدء في التطوير باستخدام Laravel، بما في ذلك Valet وPHP وComposer.</p>
+</div>
+<p><a href="https://github.com/laravel/valet" dir="ltr">Laravel Valet</a> بيئة تطوير مخصصة لمحبي البساطة على macOS. يهيّئ Laravel Valet جهاز Mac ليشغّل <a href="https://www.nginx.com/" dir="ltr">Nginx</a> في الخلفية دائمًا عند بدء تشغيل الجهاز. ثم يوجّه Valet، باستخدام <a href="https://en.wikipedia.org/wiki/Dnsmasq" dir="ltr">DnsMasq</a>، جميع الطلبات الموجهة إلى النطاق <code dir="ltr">*.test</code> إلى المواقع المثبّتة على جهازك المحلي.</p>
+<p>بعبارة أخرى، Valet بيئة تطوير سريعة جدًا لـLaravel لا تستهلك سوى نحو 7 ميغابايت من الذاكرة (RAM). لا يُعدّ Valet بديلًا كاملًا عن <a href="/php-docs-ar/docs/sail/" dir="ltr">Sail</a> أو <a href="/php-docs-ar/docs/homestead/" dir="ltr">Homestead</a>، لكنه بديل ممتاز إذا كنت تريد أساسيات مرنة، أو تفضّل السرعة القصوى، أو تعمل على جهاز ذاكرته محدودة.</p>
+<p>يدعم Valet دون إعداد مسبق أنواعًا كثيرة من المشاريع، منها على سبيل المثال لا الحصر:</p>
+
+<div markdown="1" class="valet-support">
+<ul>
+<li><bdi dir="ltr"><a href="https://laravel.com" dir="ltr">Laravel</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://roots.io/bedrock/" dir="ltr">Bedrock</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://cakephp.org" dir="ltr">CakePHP 3</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://www.concretecms.com/" dir="ltr">ConcreteCMS</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://contao.org/en/" dir="ltr">Contao</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://craftcms.com" dir="ltr">Craft</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://www.drupal.org/" dir="ltr">Drupal</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://www.expressionengine.com/" dir="ltr">ExpressionEngine</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://jigsaw.tighten.co" dir="ltr">Jigsaw</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://www.joomla.org/" dir="ltr">Joomla</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://github.com/themsaid/katana" dir="ltr">Katana</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://getkirby.com/" dir="ltr">Kirby</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://magento.com/" dir="ltr">Magento</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://octobercms.com/" dir="ltr">OctoberCMS</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://sculpin.io/" dir="ltr">Sculpin</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://www.slimframework.com" dir="ltr">Slim</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://statamic.com" dir="ltr">Statamic</a></bdi></li>
+<li>HTML ثابت (Static HTML)</li>
+<li><bdi dir="ltr"><a href="https://symfony.com" dir="ltr">Symfony</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://wordpress.org" dir="ltr">WordPress</a></bdi></li>
+<li><bdi dir="ltr"><a href="https://framework.zend.com" dir="ltr">Zend</a></bdi></li>
+</ul>
+</div>
+<p>ومع ذلك، يمكنك توسيع Valet بإضافة <a href="#custom-valet-drivers">مشغّلات مخصصة</a> (drivers) خاصة بك.</p>
+
+<h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>يتطلب Valet نظام macOS وأداة <a href="https://brew.sh/" dir="ltr">Homebrew</a>. قبل التثبيت، تأكد من أن أي برنامج آخر، مثل Apache أو Nginx، لا يستخدم المنفذ 80 على جهازك المحلي.</p>
+</div>
+<p>للبدء، تأكد أولًا من تحديث Homebrew باستخدام الأمر <code dir="ltr">update</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">brew</span><span class="k4"> update</span></span></code></pre></div>
+<p>بعد ذلك، استخدم Homebrew لتثبيت PHP:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">brew</span><span class="k4"> install</span><span class="k4"> php</span></span></code></pre></div>
+<p>بعد تثبيت PHP، تصبح جاهزًا لتثبيت <a href="https://getcomposer.org">مدير الحزم Composer</a>. كذلك تأكد من وجود المجلد <code dir="ltr">$HOME/.composer/vendor/bin</code> ضمن متغير «PATH» في نظامك. بعد تثبيت Composer، يمكنك تثبيت Laravel Valet بوصفه حزمة Composer عامة (global):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> global</span><span class="k4"> require</span><span class="k4"> laravel/valet</span></span></code></pre></div>
+<p>وأخيرًا، يمكنك تنفيذ الأمر <code dir="ltr">install</code> الخاص بـValet. سيهيّئ هذا الأمر Valet وDnsMasq ويثبّتهما. كما ستُهيَّأ الخدمات الخلفية (daemons) التي يعتمد عليها Valet لتعمل عند بدء تشغيل نظامك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> install</span></span></code></pre></div>
+<p>بعد تثبيت Valet، جرّب تنفيذ الأمر <code dir="ltr">ping</code> على أي نطاق <code dir="ltr">*.test</code> في الطرفية، مثل <code dir="ltr">ping foobar.test</code>. إذا ثُبّت Valet بشكل صحيح، فسترى هذا النطاق يستجيب على العنوان <code dir="ltr">127.0.0.1</code>.</p>
+<p>سيشغّل Valet الخدمات التي يحتاجها تلقائيًا في كل مرة يُقلع فيها جهازك.</p>
+
+<h4 id="php-versions">إصدارات PHP<a class="anchor" href="#php-versions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>بدلًا من تعديل إصدار PHP العام، يمكنك أن تطلب من Valet استخدام إصدار PHP مختلف لكل موقع عبر <a href="#per-site-php-versions">الأمر</a> <code dir="ltr">isolate</code>.</p>
+</div>
+<p>يتيح لك Valet التبديل بين إصدارات PHP باستخدام الأمر <code dir="ltr">valet use php@version</code>. وسيثبّت Valet إصدار PHP المحدد عبر Homebrew إذا لم يكن مثبّتًا:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> use</span><span class="k4"> php@8.2</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> use</span><span class="k4"> php</span></span></code></pre></div>
+<p>يمكنك أيضًا إنشاء ملف <code dir="ltr">.valetrc</code> في جذر مشروعك. يجب أن يحتوي ملف <code dir="ltr">.valetrc</code> على إصدار PHP الذي ينبغي أن يستخدمه الموقع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">php</span><span class="k0">=</span><span class="k4">php@8.2</span></span></code></pre></div>
+<p>بعد إنشاء هذا الملف، يكفي أن تنفّذ الأمر <code dir="ltr">valet use</code> وسيحدّد الأمر إصدار PHP المفضل للموقع بقراءة الملف.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لا يشغّل Valet سوى إصدار واحد من PHP في الوقت نفسه، حتى لو كانت لديك عدة إصدارات مثبّتة.</p>
+</div>
+
+<h4 id="database">قاعدة البيانات<a class="anchor" href="#database" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان تطبيقك يحتاج إلى قاعدة بيانات، فجرّب <a href="https://dbngin.com" dir="ltr">DBngin</a>، وهي أداة مجانية متكاملة لإدارة قواعد البيانات تضم MySQL وPostgreSQL وRedis. بعد تثبيت DBngin، يمكنك الاتصال بقاعدة بياناتك على العنوان <code dir="ltr">127.0.0.1</code> باستخدام اسم المستخدم <code dir="ltr">root</code> وسلسلة نصية فارغة ككلمة مرور.</p>
+
+<h4 id="resetting-your-installation">إعادة ضبط التثبيت<a class="anchor" href="#resetting-your-installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا واجهت مشكلة في تشغيل Valet بشكل صحيح، فإن تنفيذ الأمر <code dir="ltr">composer global require laravel/valet</code> متبوعًا بالأمر <code dir="ltr">valet install</code> سيعيد ضبط التثبيت وقد يحل مجموعة متنوعة من المشكلات. وفي حالات نادرة قد يلزم إجراء «إعادة ضبط كاملة» (hard reset) لـValet بتنفيذ الأمر <code dir="ltr">valet uninstall --force</code> متبوعًا بالأمر <code dir="ltr">valet install</code>.</p>
+
+<h3 id="upgrading-valet">ترقية Valet<a class="anchor" href="#upgrading-valet" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تحديث تثبيت Valet بتنفيذ الأمر <code dir="ltr">composer global require laravel/valet</code> في الطرفية. وبعد الترقية، من الجيد تشغيل الأمر <code dir="ltr">valet install</code> ليتمكن Valet من إجراء ترقيات إضافية على ملفات الإعدادات إذا لزم الأمر.</p>
+
+<h4 id="upgrading-to-valet-4">الترقية إلى Valet 4<a class="anchor" href="#upgrading-to-valet-4" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تنتقل من Valet 3 إلى Valet 4، فاتبع الخطوات التالية لترقية تثبيت Valet بشكل صحيح:</p>
+<div class="content-list" markdown="1">
+<ul>
+<li>إذا أضفت ملفات <code dir="ltr">.valetphprc</code> لتخصيص إصدار PHP لموقعك، فأعد تسمية كل ملف <code dir="ltr">.valetphprc</code> إلى <code dir="ltr">.valetrc</code>. ثم أضف <code dir="ltr">php=</code> في بداية المحتوى الحالي لملف <code dir="ltr">.valetrc</code>.</li>
+<li>حدّث أي مشغّلات مخصصة لتطابق مساحة الأسماء (namespace) والصنف الموسَّع (extension) وتحديدات النوع (type-hints) وتحديدات نوع القيمة المُرجَعة في نظام المشغّلات الجديد. يمكنك الرجوع إلى <a href="https://github.com/laravel/valet/blob/d7787c025e60abc24a5195dc7d4c5c6f2d984339/cli/stubs/SampleValetDriver.php" dir="ltr">SampleValetDriver</a> الخاص بـValet مثالًا على ذلك.</li>
+<li>إذا كنت تستخدم PHP 7.1 - 7.4 لتشغيل مواقعك، فاحرص مع ذلك على استخدام Homebrew لتثبيت إصدار PHP 8.0 أو أحدث، لأن Valet سيستخدم هذا الإصدار لتشغيل بعض سكربتاته، حتى لو لم يكن هو الإصدار المرتبط الأساسي لديك.</li>
+</ul>
+</div>
+
+<h2 id="serving-sites">تشغيل المواقع<a class="anchor" href="#serving-sites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>بعد تثبيت Valet، تصبح جاهزًا لبدء تشغيل تطبيقات Laravel الخاصة بك. يوفّر Valet أمرين لمساعدتك في ذلك: <code dir="ltr">park</code> و<code dir="ltr">link</code>.</p>
+
+<h3 id="the-park-command">الأمر <code dir="ltr">park</code><a class="anchor" href="#the-park-command" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يسجّل الأمر <code dir="ltr">park</code> مجلدًا على جهازك يحتوي على تطبيقاتك. وبعد «ركن» (park) المجلد في Valet، يمكن الوصول إلى جميع المجلدات الموجودة داخله من المتصفح على العنوان <code dir="ltr">http://&lt;directory-name>.test</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">cd</span><span class="k4"> ~/Sites</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> park</span></span></code></pre></div>
+<p>هذا كل ما في الأمر. الآن سيُشغَّل تلقائيًا أي تطبيق تنشئه داخل مجلدك «المركون» وفق الصيغة <code dir="ltr">http://&lt;directory-name>.test</code>. فإذا كان المجلد المركون يحتوي على مجلد باسم «laravel»، فيمكن الوصول إلى التطبيق الموجود فيه على العنوان <code dir="ltr">http://laravel.test</code>. كما يتيح لك Valet تلقائيًا الوصول إلى الموقع باستخدام نطاقات فرعية بمحرف بديل (wildcard) مثل <code dir="ltr">http://foo.laravel.test</code>.</p>
+
+<h3 id="the-link-command">الأمر <code dir="ltr">link</code><a class="anchor" href="#the-link-command" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن أيضًا استخدام الأمر <code dir="ltr">link</code> لتشغيل تطبيقات Laravel الخاصة بك. وهو مفيد إذا أردت تشغيل موقع واحد في مجلد بدلًا من المجلد بأكمله:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">cd</span><span class="k4"> ~/Sites/laravel</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> link</span></span></code></pre></div>
+<p>بعد ربط تطبيق بـValet باستخدام الأمر <code dir="ltr">link</code>، يمكنك الوصول إلى التطبيق باستخدام اسم مجلده. وهكذا يمكن الوصول إلى الموقع الذي رُبط في المثال أعلاه على العنوان <code dir="ltr">http://laravel.test</code>. كما يتيح لك Valet تلقائيًا الوصول إلى الموقع باستخدام نطاقات فرعية بمحرف بديل (wildcard) مثل <code dir="ltr">http://foo.laravel.test</code>.</p>
+<p>إذا أردت تشغيل التطبيق على اسم مضيف (hostname) مختلف، فيمكنك تمرير اسم المضيف إلى الأمر <code dir="ltr">link</code>. فمثلًا، يمكنك تنفيذ الأمر التالي لإتاحة التطبيق على العنوان <code dir="ltr">http://application.test</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">cd</span><span class="k4"> ~/Sites/laravel</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> link</span><span class="k4"> application</span></span></code></pre></div>
+<p>وبالطبع يمكنك أيضًا تشغيل التطبيقات على نطاقات فرعية باستخدام الأمر <code dir="ltr">link</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> link</span><span class="k4"> api.application</span></span></code></pre></div>
+<p>يمكنك تنفيذ الأمر <code dir="ltr">links</code> لعرض قائمة بجميع المجلدات المرتبطة لديك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> links</span></span></code></pre></div>
+<p>ويمكن استخدام الأمر <code dir="ltr">unlink</code> لحذف الرابط الرمزي (symbolic link) الخاص بموقع ما:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">cd</span><span class="k4"> ~/Sites/laravel</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> unlink</span></span></code></pre></div>
+
+<h3 id="securing-sites">تأمين المواقع باستخدام TLS<a class="anchor" href="#securing-sites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، يشغّل Valet المواقع عبر HTTP. ولكن إذا أردت تشغيل موقع عبر TLS المشفّر باستخدام HTTP/2، فيمكنك استخدام الأمر <code dir="ltr">secure</code>. فمثلًا، إذا كان Valet يشغّل موقعك على النطاق <code dir="ltr">laravel.test</code>، فعليك تنفيذ الأمر التالي لتأمينه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> secure</span><span class="k4"> laravel</span></span></code></pre></div>
+<p>ولإلغاء تأمين موقع والعودة إلى تمرير حركة بياناته عبر HTTP العادي، استخدم الأمر <code dir="ltr">unsecure</code>. وكما هو الحال مع الأمر <code dir="ltr">secure</code>، يقبل هذا الأمر اسم المضيف الذي تريد إلغاء تأمينه:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> unsecure</span><span class="k4"> laravel</span></span></code></pre></div>
+
+<h3 id="serving-a-default-site">تشغيل موقع افتراضي<a class="anchor" href="#serving-a-default-site" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في ضبط Valet ليعرض موقعًا «افتراضيًا» بدلًا من الخطأ <code dir="ltr">404</code> عند زيارة نطاق <code dir="ltr">test</code> غير معروف. ولتحقيق ذلك، يمكنك إضافة الخيار <code dir="ltr">default</code> إلى ملف الإعدادات <code dir="ltr">~/.config/valet/config.json</code>، بحيث يحتوي على مسار الموقع الذي ينبغي أن يكون موقعك الافتراضي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>"default": "/Users/Sally/Sites/example-site",</span></span></code></pre></div>
+
+<h3 id="per-site-php-versions">إصدار PHP لكل موقع<a class="anchor" href="#per-site-php-versions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، يستخدم Valet تثبيت PHP العام لديك لتشغيل مواقعك. ولكن إذا احتجت إلى دعم عدة إصدارات من PHP عبر مواقع مختلفة، فيمكنك استخدام الأمر <code dir="ltr">isolate</code> لتحديد إصدار PHP الذي ينبغي أن يستخدمه موقع بعينه. يهيّئ الأمر <code dir="ltr">isolate</code> برنامج Valet لاستخدام إصدار PHP المحدد للموقع الموجود في مجلد العمل الحالي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">cd</span><span class="k4"> ~/Sites/example-site</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> isolate</span><span class="k4"> php@8.0</span></span></code></pre></div>
+<p>إذا كان اسم موقعك لا يطابق اسم المجلد الذي يحتويه، فيمكنك تحديد اسم الموقع باستخدام الخيار <code dir="ltr">--site</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> isolate</span><span class="k4"> php@8.0</span><span class="k1"> --site=</span><span class="k4">"site-name"</span></span></code></pre></div>
+<p>للتسهيل، يمكنك استخدام الأوامر <code dir="ltr">valet php</code> و<code dir="ltr">composer</code> و<code dir="ltr">which-php</code> لتمرير الاستدعاءات إلى واجهة سطر أوامر PHP (CLI) أو الأداة المناسبة بحسب إصدار PHP المضبوط للموقع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> php</span></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> composer</span></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> which-php</span></span></code></pre></div>
+<p>يمكنك تنفيذ الأمر <code dir="ltr">isolated</code> لعرض قائمة بجميع مواقعك المعزولة وإصدارات PHP الخاصة بها:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> isolated</span></span></code></pre></div>
+<p>ولإعادة موقع إلى إصدار PHP العام المثبّت في Valet، يمكنك استدعاء الأمر <code dir="ltr">unisolate</code> من المجلد الجذر للموقع:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> unisolate</span></span></code></pre></div>
+
+<h2 id="sharing-sites">مشاركة المواقع<a class="anchor" href="#sharing-sites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتضمن Valet أمرًا لمشاركة مواقعك المحلية مع العالم، مما يوفّر طريقة سهلة لاختبار موقعك على الأجهزة المحمولة أو مشاركته مع أعضاء الفريق والعملاء.</p>
+<p>يدعم Valet دون إعداد مسبق مشاركة مواقعك عبر ngrok أو Expose. وقبل مشاركة موقع، ينبغي أن تحدّث إعدادات Valet باستخدام الأمر <code dir="ltr">share-tool</code>، مع تحديد <code dir="ltr">ngrok</code> أو <code dir="ltr">expose</code> أو <code dir="ltr">cloudflared</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> share-tool</span><span class="k4"> ngrok</span></span></code></pre></div>
+<p>إذا اخترت أداة غير مثبّتة لديك عبر Homebrew (لـngrok وcloudflared) أو عبر Composer (لـExpose)، فسيعرض عليك Valet تلقائيًا تثبيتها. وبالطبع تتطلب الأداتان كلتاهما مصادقة حسابك في ngrok أو Expose قبل أن تبدأ مشاركة المواقع.</p>
+<p>لمشاركة موقع، انتقل إلى مجلد الموقع في الطرفية ونفّذ الأمر <code dir="ltr">share</code> الخاص بـValet. سيوضع رابط URL يمكن الوصول إليه علنًا في الحافظة، وسيكون جاهزًا للصقه مباشرة في المتصفح أو لمشاركته مع فريقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">cd</span><span class="k4"> ~/Sites/laravel</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> share</span></span></code></pre></div>
+<p>ولإيقاف مشاركة موقعك، يمكنك الضغط على <code dir="ltr">Control + C</code>.</p>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>إذا كنت تستخدم خادم DNS مخصصًا (مثل <code dir="ltr">1.1.1.1</code>)، فقد لا تعمل المشاركة عبر ngrok بشكل صحيح. إذا كان هذا هو الحال على جهازك، فافتح إعدادات النظام في Mac، ثم انتقل إلى إعدادات الشبكة (Network)، وافتح الإعدادات المتقدمة (Advanced)، ثم انتقل إلى تبويب DNS وأضف <code dir="ltr">127.0.0.1</code> بوصفه أول خادم DNS.</p>
+</div>
+
+<h4 id="sharing-sites-via-ngrok">مشاركة المواقع عبر Ngrok<a class="anchor" href="#sharing-sites-via-ngrok" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تتطلب مشاركة موقعك باستخدام ngrok أن <a href="https://dashboard.ngrok.com/signup">تنشئ حسابًا في ngrok</a> وأن <a href="https://dashboard.ngrok.com/get-started/your-authtoken">تُعدّ رمز مصادقة</a> (authentication token). وبعد الحصول على رمز المصادقة، يمكنك تحديث إعدادات Valet بهذا الرمز:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> set-ngrok-token</span><span class="k4"> YOUR_TOKEN_HERE</span></span></code></pre></div>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>يمكنك تمرير معاملات إضافية خاصة بـngrok إلى الأمر share، مثل <code dir="ltr">valet share --region=eu</code>. لمزيد من المعلومات، راجع <a href="https://ngrok.com/docs">توثيق ngrok</a>.</p>
+</div>
+
+<h4 id="sharing-sites-via-expose">مشاركة المواقع عبر Expose<a class="anchor" href="#sharing-sites-via-expose" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تتطلب مشاركة موقعك باستخدام Expose أن <a href="https://expose.dev/register">تنشئ حسابًا في Expose</a> وأن <a href="https://expose.dev/docs/getting-started/authentication">تصادق على Expose عبر رمز المصادقة الخاص بك</a>.</p>
+<p>يمكنك الرجوع إلى <a href="https://expose.dev/docs">توثيق Expose</a> لمعرفة المعاملات الإضافية لسطر الأوامر التي يدعمها.</p>
+
+<h3 id="sharing-sites-on-your-local-network">مشاركة المواقع على شبكتك المحلية<a class="anchor" href="#sharing-sites-on-your-local-network" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، يقصر Valet حركة البيانات الواردة على الواجهة الداخلية <code dir="ltr">127.0.0.1</code> حتى لا يتعرض جهاز التطوير لديك لمخاطر أمنية قادمة من الإنترنت.</p>
+<p>إذا أردت السماح للأجهزة الأخرى على شبكتك المحلية بالوصول إلى مواقع Valet على جهازك عبر عنوان IP الخاص به (مثل: <code dir="ltr">192.168.1.10/application.test</code>)، فعليك تعديل ملف إعدادات Nginx المناسب لذلك الموقع يدويًا لإزالة القيد المفروض على التوجيه <code dir="ltr">listen</code>. يجب أن تزيل البادئة <code dir="ltr">127.0.0.1:</code> من التوجيه <code dir="ltr">listen</code> الخاص بالمنفذين 80 و443.</p>
+<p>إذا لم تنفّذ الأمر <code dir="ltr">valet secure</code> على المشروع، فيمكنك فتح الوصول عبر الشبكة لجميع المواقع التي لا تستخدم HTTPS بتعديل الملف <code dir="ltr">/usr/local/etc/nginx/valet/valet.conf</code>. أما إذا كنت تشغّل موقع المشروع عبر HTTPS (أي نفّذت الأمر <code dir="ltr">valet secure</code> للموقع)، فعليك تعديل الملف <code dir="ltr">~/.config/valet/Nginx/app-name.test</code>.</p>
+<p>بعد تحديث إعدادات Nginx، نفّذ الأمر <code dir="ltr">valet restart</code> لتطبيق التغييرات.</p>
+
+<h2 id="site-specific-environment-variables">متغيرات البيئة الخاصة بالموقع<a class="anchor" href="#site-specific-environment-variables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تعتمد بعض التطبيقات المبنية على أطر عمل أخرى على متغيرات بيئة الخادم، لكنها لا توفّر طريقة لضبط هذه المتغيرات داخل المشروع. يتيح لك Valet ضبط متغيرات بيئة خاصة بكل موقع بإضافة ملف <code dir="ltr">.valet-env.php</code> في جذر مشروعك. يجب أن يُرجع هذا الملف مصفوفة من أزواج موقع / متغير بيئة، وستُضاف هذه الأزواج إلى المصفوفة العامة <code dir="ltr">$_SERVER</code> لكل موقع محدد في المصفوفة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">return</span><span class="k2"> [</span></span>
+<span class="line"><span class="k5">    // Set $_SERVER['key'] to "value" for the laravel.test site...</span></span>
+<span class="line"><span class="k4">    'laravel'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        'key'</span><span class="k0"> =></span><span class="k4"> 'value'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    // Set $_SERVER['key'] to "value" for all sites...</span></span>
+<span class="line"><span class="k4">    '*'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        'key'</span><span class="k0"> =></span><span class="k4"> 'value'</span><span class="k2">,</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">];</span></span></code></pre></div>
+
+<h2 id="proxying-services">تمرير الطلبات إلى الخدمات (Proxying)<a class="anchor" href="#proxying-services" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد ترغب أحيانًا في تمرير نطاق من نطاقات Valet إلى خدمة أخرى على جهازك المحلي. فمثلًا، قد تحتاج أحيانًا إلى تشغيل Valet مع تشغيل موقع آخر منفصل في Docker؛ لكن Valet وDocker لا يستطيعان معًا استخدام المنفذ 80 في الوقت نفسه.</p>
+<p>ولحل هذه المشكلة، يمكنك استخدام الأمر <code dir="ltr">proxy</code> لإنشاء وكيل (proxy). فمثلًا، يمكنك تمرير كل حركة البيانات من <code dir="ltr">http://elasticsearch.test</code> إلى <code dir="ltr">http://127.0.0.1:9200</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5"># Proxy over HTTP...</span></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> proxy</span><span class="k4"> elasticsearch</span><span class="k4"> http://127.0.0.1:9200</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># Proxy over TLS + HTTP/2...</span></span>
+<span class="line"><span class="k3">valet</span><span class="k4"> proxy</span><span class="k4"> elasticsearch</span><span class="k4"> http://127.0.0.1:9200</span><span class="k1"> --secure</span></span></code></pre></div>
+<p>ويمكنك إزالة الوكيل باستخدام الأمر <code dir="ltr">unproxy</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> unproxy</span><span class="k4"> elasticsearch</span></span></code></pre></div>
+<p>ويمكنك استخدام الأمر <code dir="ltr">proxies</code> لعرض قائمة بجميع إعدادات المواقع التي تُمرَّر عبر وكيل:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">valet</span><span class="k4"> proxies</span></span></code></pre></div>
+
+<h2 id="custom-valet-drivers">مشغّلات Valet المخصصة<a class="anchor" href="#custom-valet-drivers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك كتابة «مشغّل» (driver) خاص بك في Valet لتشغيل تطبيقات PHP المبنية على إطار عمل أو نظام إدارة محتوى لا يدعمه Valet بشكل أصلي. عند تثبيت Valet، يُنشأ المجلد <code dir="ltr">~/.config/valet/Drivers</code> الذي يحتوي على ملف <code dir="ltr">SampleValetDriver.php</code>. يتضمن هذا الملف نموذجًا لتنفيذ مشغّل يوضح كيفية كتابة مشغّل مخصص. تتطلب كتابة المشغّل أن تنفّذ (implement) ثلاثة توابع فقط: <code dir="ltr">serves</code> و<code dir="ltr">isStaticFile</code> و<code dir="ltr">frontControllerPath</code>.</p>
+<p>تستقبل التوابع الثلاثة جميعها القيم <code dir="ltr">$sitePath</code> و<code dir="ltr">$siteName</code> و<code dir="ltr">$uri</code> وسائطَ لها. القيمة <code dir="ltr">$sitePath</code> هي المسار الكامل للموقع الذي يُشغَّل على جهازك، مثل <code dir="ltr">/Users/Lisa/Sites/my-project</code>. والقيمة <code dir="ltr">$siteName</code> هي جزء «المضيف» / «اسم الموقع» من النطاق (<code dir="ltr">my-project</code>). أما <code dir="ltr">$uri</code> فهي URI الطلب الوارد (<code dir="ltr">/foo/bar</code>).</p>
+<p>بعد أن تنتهي من كتابة مشغّل Valet المخصص، ضعه في المجلد <code dir="ltr">~/.config/valet/Drivers</code> مع الالتزام بنمط التسمية <code dir="ltr">FrameworkValetDriver.php</code>. فمثلًا، إذا كنت تكتب مشغّل Valet مخصصًا لـWordPress، فيجب أن يكون اسم الملف <code dir="ltr">WordPressValetDriver.php</code>.</p>
+<p>لنلقِ نظرة على مثال لتنفيذ كل تابع من التوابع التي يجب أن ينفّذها مشغّل Valet المخصص.</p>
+
+<h4 id="the-serves-method">التابع <code dir="ltr">serves</code><a class="anchor" href="#the-serves-method" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يجب أن يُرجع التابع <code dir="ltr">serves</code> القيمة <code dir="ltr">true</code> إذا كان ينبغي لمشغّلك معالجة الطلب الوارد، وإلا فيجب أن يُرجع <code dir="ltr">false</code>. لذا ينبغي أن تحاول داخل هذا التابع تحديد ما إذا كان المسار <code dir="ltr">$sitePath</code> المعطى يحتوي على مشروع من النوع الذي تريد تشغيله.</p>
+<p>فمثلًا، لنفترض أننا نكتب <code dir="ltr">WordPressValetDriver</code>. قد يبدو التابع <code dir="ltr">serves</code> لدينا على النحو التالي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Determine if the driver serves the request.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> serves</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $sitePath, </span><span class="k0">string</span><span class="k2"> $siteName, </span><span class="k0">string</span><span class="k2"> $uri)</span><span class="k0">:</span><span class="k0"> bool</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> is_dir</span><span class="k2">($sitePath</span><span class="k0">.</span><span class="k4">'/wp-admin'</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h4 id="the-isstaticfile-method">التابع <code dir="ltr">isStaticFile</code><a class="anchor" href="#the-isstaticfile-method" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>ينبغي أن يحدّد التابع <code dir="ltr">isStaticFile</code> ما إذا كان الطلب الوارد موجّهًا إلى ملف «ثابت»، مثل صورة أو ورقة أنماط (stylesheet). إذا كان الملف ثابتًا، فيجب أن يُرجع التابع المسار الكامل للملف الثابت على القرص. وإذا لم يكن الطلب الوارد موجّهًا إلى ملف ثابت، فيجب أن يُرجع التابع <code dir="ltr">false</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Determine if the incoming request is for a static file.</span></span>
+<span class="line"><span class="k5"> *</span></span>
+<span class="line"><span class="k5"> * </span><span class="k0">@return</span><span class="k0"> string</span><span class="k5">|</span><span class="k0">false</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> isStaticFile</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $sitePath, </span><span class="k0">string</span><span class="k2"> $siteName, </span><span class="k0">string</span><span class="k2"> $uri)</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> (</span><span class="k1">file_exists</span><span class="k2">($staticFilePath </span><span class="k0">=</span><span class="k2"> $sitePath</span><span class="k0">.</span><span class="k4">'/</span><span class="k8">public</span><span class="k4">/'</span><span class="k0">.</span><span class="k2">$uri)) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $staticFilePath;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k1"> false</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
+<p>لن يُستدعى التابع <code dir="ltr">isStaticFile</code> إلا إذا أرجع التابع <code dir="ltr">serves</code> القيمة <code dir="ltr">true</code> للطلب الوارد، وكان URI الطلب مختلفًا عن <code dir="ltr">/</code>.</p>
+</div>
+
+<h4 id="the-frontcontrollerpath-method">التابع <code dir="ltr">frontControllerPath</code><a class="anchor" href="#the-frontcontrollerpath-method" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يجب أن يُرجع التابع <code dir="ltr">frontControllerPath</code> المسار الكامل إلى «المتحكّم الأمامي» (front controller) لتطبيقك، وهو عادةً ملف «index.php» أو ما يعادله:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
+<span class="line"><span class="k5"> * Get the fully resolved path to the application's front controller.</span></span>
+<span class="line"><span class="k5"> */</span></span>
+<span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> frontControllerPath</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $sitePath, </span><span class="k0">string</span><span class="k2"> $siteName, </span><span class="k0">string</span><span class="k2"> $uri)</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $sitePath</span><span class="k0">.</span><span class="k4">'/public/index.php'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h3 id="local-drivers">المشغّلات المحلية<a class="anchor" href="#local-drivers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت تعريف مشغّل Valet مخصص لتطبيق واحد فقط، فأنشئ ملف <code dir="ltr">LocalValetDriver.php</code> في المجلد الجذر للتطبيق. يمكن لمشغّلك المخصص أن يوسّع الصنف الأساسي <code dir="ltr">ValetDriver</code>، أو أن يوسّع مشغّلًا موجودًا خاصًا بتطبيق معين مثل <code dir="ltr">LaravelValetDriver</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Valet\Drivers\LaravelValetDriver</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> LocalValetDriver</span><span class="k0"> extends</span><span class="k3"> LaravelValetDriver</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Determine if the driver serves the request.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> serves</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $sitePath, </span><span class="k0">string</span><span class="k2"> $siteName, </span><span class="k0">string</span><span class="k2"> $uri)</span><span class="k0">:</span><span class="k0"> bool</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> true</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Get the fully resolved path to the application's front controller.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> frontControllerPath</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $sitePath, </span><span class="k0">string</span><span class="k2"> $siteName, </span><span class="k0">string</span><span class="k2"> $uri)</span><span class="k0">:</span><span class="k0"> string</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k2"> $sitePath</span><span class="k0">.</span><span class="k4">'/public_html/index.php'</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+
+<h2 id="other-valet-commands">أوامر Valet الأخرى<a class="anchor" href="#other-valet-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>الأمر</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="ltr">valet list</code></td>
+<td>يعرض قائمة بجميع أوامر Valet.</td>
+</tr>
+<tr>
+<td><code dir="ltr">valet diagnose</code></td>
+<td>يُخرج معلومات تشخيصية للمساعدة في تصحيح أخطاء Valet.</td>
+</tr>
+<tr>
+<td><code dir="ltr">valet directory-listing</code></td>
+<td>يحدّد سلوك عرض محتويات المجلدات. القيمة الافتراضية «off»، وهي تعرض صفحة 404 للمجلدات.</td>
+</tr>
+<tr>
+<td><code dir="ltr">valet forget</code></td>
+<td>نفّذ هذا الأمر من مجلد «مركون» لإزالته من قائمة المجلدات المركونة.</td>
+</tr>
+<tr>
+<td><code dir="ltr">valet log</code></td>
+<td>يعرض قائمة بالسجلات التي تكتبها خدمات Valet.</td>
+</tr>
+<tr>
+<td><code dir="ltr">valet paths</code></td>
+<td>يعرض جميع مساراتك «المركونة».</td>
+</tr>
+<tr>
+<td><code dir="ltr">valet restart</code></td>
+<td>يعيد تشغيل خدمات Valet الخلفية (daemons).</td>
+</tr>
+<tr>
+<td><code dir="ltr">valet start</code></td>
+<td>يبدأ تشغيل خدمات Valet الخلفية.</td>
+</tr>
+<tr>
+<td><code dir="ltr">valet stop</code></td>
+<td>يوقف خدمات Valet الخلفية.</td>
+</tr>
+<tr>
+<td><code dir="ltr">valet trust</code></td>
+<td>يضيف ملفات sudoers لـBrew وValet للسماح بتنفيذ أوامر Valet دون أن يُطلب منك إدخال كلمة المرور.</td>
+</tr>
+<tr>
+<td><code dir="ltr">valet uninstall</code></td>
+<td>يزيل Valet: يعرض تعليمات الإزالة اليدوية. مرّر الخيار <code dir="ltr">--force</code> لحذف جميع موارد Valet حذفًا شاملًا.</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<h2 id="valet-directories-and-files">مجلدات Valet وملفاته<a class="anchor" href="#valet-directories-and-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد تجد معلومات المجلدات والملفات التالية مفيدة أثناء استكشاف مشكلات بيئة Valet وإصلاحها:</p>
+<h4><code dir="ltr">~/.config/valet</code></h4>
+<p>يحتوي على جميع إعدادات Valet. قد ترغب في الاحتفاظ بنسخة احتياطية من هذا المجلد.</p>
+<h4><code dir="ltr">~/.config/valet/dnsmasq.d/</code></h4>
+<p>يحتوي هذا المجلد على إعدادات DNSMasq.</p>
+<h4><code dir="ltr">~/.config/valet/Drivers/</code></h4>
+<p>يحتوي هذا المجلد على مشغّلات Valet. تحدّد المشغّلات كيفية تشغيل إطار عمل أو نظام إدارة محتوى معين.</p>
+<h4><code dir="ltr">~/.config/valet/Nginx/</code></h4>
+<p>يحتوي هذا المجلد على جميع إعدادات مواقع Valet في Nginx. ويُعاد بناء هذه الملفات عند تنفيذ الأمرين <code dir="ltr">install</code> و<code dir="ltr">secure</code>.</p>
+<h4><code dir="ltr">~/.config/valet/Sites/</code></h4>
+<p>يحتوي هذا المجلد على جميع الروابط الرمزية الخاصة بـ<a href="#the-link-command">مشاريعك المرتبطة</a>.</p>
+<h4><code dir="ltr">~/.config/valet/config.json</code></h4>
+<p>هذا الملف هو ملف الإعدادات الرئيسي لـValet.</p>
+<h4><code dir="ltr">~/.config/valet/valet.sock</code></h4>
+<p>هذا الملف هو مقبس (socket) PHP-FPM الذي يستخدمه تثبيت Nginx الخاص بـValet. لن يوجد إلا إذا كان PHP يعمل بشكل صحيح.</p>
+<h4><code dir="ltr">~/.config/valet/Log/fpm-php.www.log</code></h4>
+<p>هذا الملف هو سجل المستخدم لأخطاء PHP.</p>
+<h4><code dir="ltr">~/.config/valet/Log/nginx-error.log</code></h4>
+<p>هذا الملف هو سجل المستخدم لأخطاء Nginx.</p>
+<h4><code dir="ltr">/usr/local/var/log/php-fpm.log</code></h4>
+<p>هذا الملف هو سجل النظام لأخطاء PHP-FPM.</p>
+<h4><code dir="ltr">/usr/local/var/log/nginx</code></h4>
+<p>يحتوي هذا المجلد على سجلات الوصول والأخطاء الخاصة بـNginx.</p>
+<h4><code dir="ltr">/usr/local/etc/php/X.X/conf.d</code></h4>
+<p>يحتوي هذا المجلد على ملفات <code dir="ltr">*.ini</code> الخاصة بإعدادات PHP المختلفة.</p>
+<h4><code dir="ltr">/usr/local/etc/php/X.X/php-fpm.d/valet-fpm.conf</code></h4>
+<p>هذا الملف هو ملف إعدادات مجمّع (pool) PHP-FPM.</p>
+<h4><code dir="ltr">~/.composer/vendor/laravel/valet/cli/stubs/secure.valet.conf</code></h4>
+<p>هذا الملف هو إعدادات Nginx الافتراضية المستخدمة لبناء شهادات SSL لمواقعك.</p>
+
+<h3 id="disk-access">الوصول إلى القرص<a class="anchor" href="#disk-access" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>منذ macOS 10.14، <a href="https://manuals.info.apple.com/MANUALS/1000/MA1902/en_US/apple-platform-security-guide.pdf">أصبح الوصول إلى بعض الملفات والمجلدات مقيّدًا افتراضيًا</a>. وتشمل هذه القيود مجلدات سطح المكتب (Desktop) والمستندات (Documents) والتنزيلات (Downloads). كما يُقيَّد الوصول إلى وحدات تخزين الشبكة ووحدات التخزين القابلة للإزالة. لذلك يوصي Valet بأن تكون مجلدات مواقعك خارج هذه المواقع المحمية.</p>
+<p>ومع ذلك، إذا أردت تشغيل مواقع من داخل أحد تلك المواقع، فعليك منح Nginx «وصولًا كاملًا إلى القرص» (Full Disk Access). وإلا فقد تواجه أخطاء في الخادم أو سلوكًا غير متوقع من Nginx، خاصة عند تقديم الأصول الثابتة. وعادةً سيطلب منك نظام macOS تلقائيًا منح Nginx وصولًا كاملًا إلى هذه المواقع. أو يمكنك فعل ذلك يدويًا عبر <code dir="ltr">System Preferences</code> > <code dir="ltr">Security &amp; Privacy</code> > <code dir="ltr">Privacy</code> ثم اختيار <code dir="ltr">Full Disk Access</code>. بعد ذلك، فعّل أي إدخالات باسم <code dir="ltr">nginx</code> في اللوحة الرئيسية.</p>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/telescope/"><small>السابق</small><bdi dir="ltr">Laravel Telescope</bdi></a><span></span></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a>
+<ul>
+<li><a href="#upgrading-valet">ترقية Valet</a></li>
+</ul>
+</li>
+<li><a href="#serving-sites">تشغيل المواقع</a>
+<ul>
+<li><a href="#the-park-command">الأمر <code dir="ltr">park</code></a></li>
+<li><a href="#the-link-command">الأمر <code dir="ltr">link</code></a></li>
+<li><a href="#securing-sites">تأمين المواقع باستخدام TLS</a></li>
+<li><a href="#serving-a-default-site">تشغيل موقع افتراضي</a></li>
+<li><a href="#per-site-php-versions">إصدار PHP لكل موقع</a></li>
+</ul>
+</li>
+<li><a href="#sharing-sites">مشاركة المواقع</a>
+<ul>
+<li><a href="#sharing-sites-on-your-local-network">مشاركة المواقع على شبكتك المحلية</a></li>
+</ul>
+</li>
+<li><a href="#site-specific-environment-variables">متغيرات البيئة الخاصة بالموقع</a></li>
+<li><a href="#proxying-services">تمرير الطلبات إلى الخدمات (Proxying)</a></li>
+<li><a href="#custom-valet-drivers">مشغّلات Valet المخصصة</a>
+<ul>
+<li><a href="#local-drivers">المشغّلات المحلية</a></li>
+</ul>
+</li>
+<li><a href="#other-valet-commands">أوامر Valet الأخرى</a></li>
+<li><a href="#valet-directories-and-files">مجلدات Valet وملفاته</a>
+<ul>
+<li><a href="#disk-access">الوصول إلى القرص</a></li>
+</ul>
+</li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

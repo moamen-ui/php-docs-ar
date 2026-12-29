@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الواجهة الأمامية | توثيق Laravel بالعربية</title>
+<meta name="description" content="Laravel هو إطار عمل (framework) للواجهة الخلفية، ويوفّر جميع الميزات التي تحتاج إليها لبناء تطبيقات الويب الحديثة، مثل التوجيه والتحقق من الصحة والتخزين المؤقت وقوائم…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/frontend/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/frontend/">
+<meta property="og:title" content="الواجهة الأمامية | توثيق Laravel بالعربية">
+<meta property="og:description" content="Laravel هو إطار عمل (framework) للواجهة الخلفية، ويوفّر جميع الميزات التي تحتاج إليها لبناء تطبيقات الويب الحديثة، مثل التوجيه والتحقق من الصحة والتخزين المؤقت وقوائم…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/frontend" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details open><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/" aria-current="page">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>البداية</p>
+<article data-pagefind-body data-pagefind-meta="section:البداية">
+<h1>الواجهة الأمامية</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#using-php">استخدام PHP</a>
+<ul>
+<li><a href="#php-and-blade">PHP وBlade</a></li>
+<li><bdi dir="ltr"><a href="#livewire" dir="ltr">Livewire</a></bdi></li>
+<li><a href="#php-starter-kits">حزم البداية</a></li>
+</ul>
+</li>
+<li><a href="#using-react-svelte-or-vue">استخدام React أو Svelte أو Vue</a>
+<ul>
+<li><bdi dir="ltr"><a href="#inertia" dir="ltr">Inertia</a></bdi></li>
+<li><a href="#inertia-starter-kits">حزم البداية</a></li>
+</ul>
+</li>
+<li><a href="#bundling-assets">تحزيم الأصول</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>Laravel هو إطار عمل (framework) للواجهة الخلفية، ويوفّر جميع الميزات التي تحتاج إليها لبناء تطبيقات الويب الحديثة، مثل <a href="/php-docs-ar/docs/routing/">التوجيه</a> و<a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a> و<a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a> و<a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a> و<a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a> وغيرها. ومع ذلك، نرى أن من المهم أن نقدّم للمطوّرين تجربة متكاملة وأنيقة تشمل الواجهتين الخلفية والأمامية، بما في ذلك طرق قوية لبناء الواجهة الأمامية لتطبيقك.</p>
+<p>هناك طريقتان رئيسيتان لتطوير الواجهة الأمامية عند بناء تطبيق باستخدام Laravel، ويعتمد اختيارك بينهما على ما إذا كنت تريد بناء الواجهة الأمامية باستخدام PHP أو باستخدام أطر عمل JavaScript مثل React وSvelte وVue. سنناقش كلا الخيارين أدناه لتتمكن من اتخاذ قرار مدروس بشأن أنسب طريقة لتطوير الواجهة الأمامية لتطبيقك.</p>
+
+<h2 id="using-php">استخدام PHP<a class="anchor" href="#using-php" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+
+<h3 id="php-and-blade">PHP وBlade<a class="anchor" href="#php-and-blade" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>في الماضي، كانت معظم تطبيقات PHP تصيّر HTML للمتصفح باستخدام قوالب HTML بسيطة تتخللها عبارات <code dir="ltr">echo</code> الخاصة بـPHP، وهي تعرض بيانات جُلبت من قاعدة البيانات أثناء الطلب:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    &#x3C;?php </span><span class="k0">foreach</span><span class="k2"> ($users </span><span class="k0">as</span><span class="k2"> $user): ?></span></span>
+<span class="line"><span class="k2">        Hello, &#x3C;?php </span><span class="k1">echo</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">name; ?> &#x3C;</span><span class="k6">br</span><span class="k2"> /></span></span>
+<span class="line"><span class="k2">    &#x3C;?php </span><span class="k0">endforeach</span><span class="k2">; ?></span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+<p>في Laravel، لا يزال بالإمكان تصيير HTML بهذه الطريقة باستخدام <a href="/php-docs-ar/docs/views/">العروض (views)</a> و<a href="/php-docs-ar/docs/blade/" dir="ltr">Blade</a>. Blade لغة قوالب خفيفة جدًا، توفّر صياغة قصيرة ومريحة لعرض البيانات والتكرار عليها وغير ذلك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k0">    @foreach </span><span class="k2">($users </span><span class="k0">as</span><span class="k2"> $user)</span></span>
+<span class="line"><span class="k2">        Hello, </span><span class="k1">{{</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">name </span><span class="k1">}}</span><span class="k2"> &#x3C;</span><span class="k6">br</span><span class="k2"> /></span></span>
+<span class="line"><span class="k0">    @endforeach</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+<p>عند بناء التطبيقات بهذه الطريقة، تتلقى عمليات إرسال النماذج وتفاعلات الصفحة الأخرى عادةً مستند HTML جديدًا كليًا من الخادم، ويعيد المتصفح تصيير الصفحة بأكملها. وحتى اليوم، قد تناسب هذه الطريقة تطبيقات كثيرة تمامًا، فتُبنى واجهاتها الأمامية بقوالب Blade بسيطة.</p>
+
+<h4 id="growing-expectations">توقعات متزايدة<a class="anchor" href="#growing-expectations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لكن مع نضج توقعات المستخدمين من تطبيقات الويب، وجد كثير من المطوّرين أنهم بحاجة إلى بناء واجهات أمامية أكثر ديناميكية، بتفاعلات أكثر سلاسة. ولهذا السبب، يختار بعض المطوّرين بناء الواجهة الأمامية لتطبيقهم باستخدام أطر عمل JavaScript مثل React وSvelte وVue.</p>
+<p>وطوّر آخرون، ممن يفضّلون البقاء مع لغة الواجهة الخلفية التي يرتاحون إليها، حلولًا تتيح بناء واجهات مستخدم لتطبيقات ويب حديثة مع الاعتماد أساسًا على لغة الواجهة الخلفية التي اختاروها. ففي منظومة <a href="https://rubyonrails.org/" dir="ltr">Rails</a> مثلًا، أدى ذلك إلى ظهور مكتبات مثل <a href="https://turbo.hotwired.dev/" dir="ltr">Turbo</a> و<a href="https://hotwired.dev/" dir="ltr">Hotwire</a> و<a href="https://stimulus.hotwired.dev/" dir="ltr">Stimulus</a>.</p>
+<p>وفي منظومة Laravel، أدت الحاجة إلى إنشاء واجهات أمامية حديثة وديناميكية باستخدام PHP أساسًا إلى ظهور <a href="https://livewire.laravel.com" dir="ltr">Laravel Livewire</a> و<a href="https://alpinejs.dev/" dir="ltr">Alpine.js</a>.</p>
+
+<h3 id="livewire"><bdi dir="ltr">Livewire</bdi><a class="anchor" href="#livewire" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p><a href="https://livewire.laravel.com" dir="ltr">Laravel Livewire</a> إطار عمل لبناء واجهات أمامية مدعومة بـLaravel، تبدو ديناميكية وحديثة وحيّة تمامًا مثل الواجهات المبنية بأطر عمل JavaScript الحديثة كـReact وSvelte وVue.</p>
+<p>عند استخدام Livewire، تنشئ «مكوّنات» Livewire تصيّر جزءًا مستقلًا من واجهة المستخدم، وتتيح توابع وبيانات يمكن استدعاؤها والتفاعل معها من الواجهة الأمامية لتطبيقك. فعلى سبيل المثال، قد يبدو مكوّن «عدّاد» بسيط على النحو التالي:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Livewire\Component</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">new</span><span class="k0"> class</span><span class="k0"> extends</span><span class="k3"> Component</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k0">    public</span><span class="k2"> $count </span><span class="k0">=</span><span class="k1"> 0</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> increment</span><span class="k2">()</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k1">        $this</span><span class="k0">-></span><span class="k2">count</span><span class="k0">++</span><span class="k2">;</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">};</span></span>
+<span class="line"><span class="k0">?></span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">&#x3C;</span><span class="k1">div</span><span class="k0">></span></span>
+<span class="line"><span class="k0">    &#x3C;</span><span class="k1">button</span><span class="k1"> wire</span><span class="k0">:</span><span class="k1">click</span><span class="k0">=</span><span class="k4">"increment"</span><span class="k0">>+&#x3C;/</span><span class="k1">button</span><span class="k0">></span></span>
+<span class="line"><span class="k0">    &#x3C;</span><span class="k1">h1</span><span class="k0">></span><span class="k2">{{ $count }}</span><span class="k0">&#x3C;/</span><span class="k1">h1</span><span class="k0">></span></span>
+<span class="line"><span class="k0">&#x3C;/</span><span class="k1">div</span><span class="k0">></span></span>
+<span class="line"></span></code></pre></div>
+<p>كما ترى، يتيح لك Livewire كتابة سمات HTML جديدة مثل <code dir="ltr">wire:click</code> تربط الواجهة الأمامية لتطبيق Laravel بواجهته الخلفية. كما يمكنك عرض الحالة الحالية للمكوّن باستخدام تعبيرات Blade بسيطة.</p>
+<p>بالنسبة إلى كثيرين، غيّر Livewire تطوير الواجهات الأمامية مع Laravel جذريًا، إذ يتيح لهم البقاء ضمن بيئة Laravel المريحة أثناء بناء تطبيقات ويب حديثة وديناميكية. وعادةً ما يستخدم المطوّرون الذين يعتمدون Livewire مكتبة <a href="https://alpinejs.dev/" dir="ltr">Alpine.js</a> أيضًا لإضافة «لمسات» من JavaScript إلى الواجهة الأمامية في المواضع التي تحتاج إليه فقط، مثل تصيير نافذة حوار.</p>
+<p>إذا كنت جديدًا على Laravel، فنوصيك بأن تتعرف أولًا على الاستخدام الأساسي لـ<a href="/php-docs-ar/docs/views/">العروض (views)</a> و<a href="/php-docs-ar/docs/blade/" dir="ltr">Blade</a>. ثم راجع <a href="https://livewire.laravel.com/docs">توثيق Laravel Livewire</a> الرسمي لتتعلم كيف ترتقي بتطبيقك بمكوّنات Livewire التفاعلية.</p>
+
+<h3 id="php-starter-kits">حزم البداية<a class="anchor" href="#php-starter-kits" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت بناء الواجهة الأمامية باستخدام PHP وLivewire، فيمكنك الاستفادة من <a href="/php-docs-ar/docs/starter-kits/">حزمة البداية الخاصة بـLivewire</a> لتسريع بدء تطوير تطبيقك.</p>
+
+<h2 id="using-react-svelte-or-vue">استخدام React أو Svelte أو Vue<a class="anchor" href="#using-react-svelte-or-vue" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>مع أن بناء واجهات أمامية حديثة ممكن باستخدام Laravel وLivewire، لا يزال كثير من المطوّرين يفضّلون الاستفادة من قوة إطار عمل JavaScript مثل React أو Svelte أو Vue. فهذا يتيح لهم الاستفادة من المنظومة الغنية لحزم JavaScript وأدواتها المتاحة عبر NPM.</p>
+<p>لكن من دون أدوات إضافية، سيضعنا الجمع بين Laravel وReact أو Svelte أو Vue أمام مشكلات معقدة متنوعة، مثل التوجيه من جهة العميل وتعبئة البيانات (data hydration) والمصادقة. وغالبًا ما يُبسَّط التوجيه من جهة العميل باستخدام أطر عمل React / Svelte / Vue التي تفرض أسلوبًا محددًا (opinionated) مثل <a href="https://nextjs.org/" dir="ltr">Next</a> و<a href="https://nuxt.com/" dir="ltr">Nuxt</a>، إلا أن تعبئة البيانات والمصادقة تبقيان مشكلتين معقدتين ومرهقتين عند الجمع بين إطار عمل خلفي مثل Laravel وهذه الأطر الأمامية.</p>
+<p>إضافة إلى ذلك، يجد المطوّرون أنفسهم مضطرين إلى صيانة مستودعين برمجيين منفصلين، وغالبًا ما يحتاجون إلى تنسيق الصيانة والإصدارات والنشر في كليهما. ومع أن هذه المشكلات ليست مستعصية، فإننا لا نعتقد أن هذه طريقة منتجة أو ممتعة لتطوير التطبيقات.</p>
+
+<h3 id="inertia"><bdi dir="ltr">Inertia</bdi><a class="anchor" href="#inertia" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لحسن الحظ، يجمع لك Laravel أفضل ما في الطريقتين. يسدّ <a href="https://inertiajs.com" dir="ltr">Inertia</a> الفجوة بين تطبيق Laravel وواجهتك الأمامية الحديثة المبنية بـReact أو Svelte أو Vue، فيتيح لك بناء واجهات أمامية حديثة متكاملة باستخدام React أو Svelte أو Vue، مع الاستفادة من مسارات Laravel ومتحكّماته في التوجيه وتعبئة البيانات والمصادقة، وكل ذلك داخل مستودع برمجي واحد. وبهذه الطريقة يمكنك التمتع بكامل قوة Laravel وReact / Svelte / Vue دون أن تقيّد إمكانيات أي منهما.</p>
+<p>بعد تثبيت Inertia في تطبيق Laravel، ستكتب المسارات والمتحكّمات كالمعتاد. لكن بدلًا من إرجاع قالب Blade من المتحكّم، سترجع صفحة Inertia:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Inertia\Inertia</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Inertia\Response</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">class</span><span class="k3"> UserController</span><span class="k0"> extends</span><span class="k3"> Controller</span></span>
+<span class="line"><span class="k2">{</span></span>
+<span class="line"><span class="k5">    /**</span></span>
+<span class="line"><span class="k5">     * Show the profile for a given user.</span></span>
+<span class="line"><span class="k5">     */</span></span>
+<span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> show</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $id)</span><span class="k0">:</span><span class="k1"> Response</span></span>
+<span class="line"><span class="k2">    {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k1"> Inertia</span><span class="k0">::</span><span class="k3">render</span><span class="k2">(</span><span class="k4">'users/show'</span><span class="k2">, [</span></span>
+<span class="line"><span class="k4">            'user'</span><span class="k0"> =></span><span class="k1"> User</span><span class="k0">::</span><span class="k3">findOrFail</span><span class="k2">($id)</span></span>
+<span class="line"><span class="k2">        ]);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>تقابل صفحة Inertia مكوّن React أو Svelte أو Vue، وتُخزَّن عادةً في المجلد <code dir="ltr">resources/js/pages</code> من تطبيقك. وتُستخدم البيانات الممرَّرة إلى الصفحة عبر التابع <code dir="ltr">Inertia::render</code> لتعبئة «خصائص» (props) مكوّن الصفحة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">import</span><span class="k2"> Layout </span><span class="k0">from</span><span class="k4"> '@/layouts/authenticated'</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">import</span><span class="k2"> { Head } </span><span class="k0">from</span><span class="k4"> '@inertiajs/react'</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">export</span><span class="k0"> default</span><span class="k0"> function</span><span class="k3"> Show</span><span class="k2">({ </span><span class="k7">user</span><span class="k2"> }) {</span></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> (</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k1">Layout</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k1">Head</span><span class="k3"> title</span><span class="k0">=</span><span class="k4">"Welcome"</span><span class="k2"> /></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">h1</span><span class="k2">>Welcome&#x3C;/</span><span class="k6">h1</span><span class="k2">></span></span>
+<span class="line"><span class="k2">            &#x3C;</span><span class="k6">p</span><span class="k2">>Hello {user.name}, welcome to Inertia.&#x3C;/</span><span class="k6">p</span><span class="k2">></span></span>
+<span class="line"><span class="k2">        &#x3C;/</span><span class="k1">Layout</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    )</span></span>
+<span class="line"><span class="k2">}</span></span></code></pre></div>
+<p>كما ترى، يتيح لك Inertia الاستفادة من كامل قوة React أو Svelte أو Vue عند بناء الواجهة الأمامية، ويوفّر في الوقت نفسه جسرًا خفيفًا بين واجهتك الخلفية المدعومة بـLaravel وواجهتك الأمامية المدعومة بـJavaScript.</p>
+<h4>التصيير من جهة الخادم</h4>
+<p>إذا كان ترددك في اعتماد Inertia سببه أن تطبيقك يحتاج إلى التصيير من جهة الخادم (server-side rendering)، فلا داعي للقلق. يوفّر Inertia <a href="https://inertiajs.com/server-side-rendering">دعمًا للتصيير من جهة الخادم</a>. وعند نشر تطبيقك عبر <a href="https://cloud.laravel.com" dir="ltr">Laravel Cloud</a> أو <a href="https://forge.laravel.com" dir="ltr">Laravel Forge</a>، يصبح ضمان بقاء عملية التصيير من جهة الخادم الخاصة بـInertia قيد التشغيل دائمًا أمرًا سهلًا جدًا.</p>
+
+<h3 id="inertia-starter-kits">حزم البداية<a class="anchor" href="#inertia-starter-kits" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت بناء الواجهة الأمامية باستخدام Inertia وReact / Svelte / Vue، فيمكنك الاستفادة من <a href="/php-docs-ar/docs/starter-kits/">حزم البداية للتطبيقات بـReact أو Svelte أو Vue</a> لتسريع بدء تطوير تطبيقك. وتهيّئ جميع حزم البداية هذه تدفق المصادقة في الواجهتين الخلفية والأمامية باستخدام Inertia وReact / Svelte / Vue و<a href="https://tailwindcss.com" dir="ltr">Tailwind</a> و<a href="https://vitejs.dev" dir="ltr">Vite</a>، لتتمكن من البدء في بناء فكرتك الكبيرة التالية.</p>
+
+<h2 id="bundling-assets">تحزيم الأصول<a class="anchor" href="#bundling-assets" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>سواء اخترت تطوير الواجهة الأمامية باستخدام Blade وLivewire أو باستخدام React / Svelte / Vue وInertia، فمن المرجح أنك ستحتاج إلى تحزيم ملفات CSS الخاصة بتطبيقك في أصول (assets) جاهزة لبيئة الإنتاج. وبالطبع، إذا اخترت بناء الواجهة الأمامية بـReact أو Svelte أو Vue، فستحتاج أيضًا إلى تحزيم مكوّناتك في أصول JavaScript جاهزة للمتصفح.</p>
+<p>افتراضيًا، يستخدم Laravel أداة <a href="https://vitejs.dev" dir="ltr">Vite</a> لتحزيم الأصول. يوفّر Vite أوقات بناء فائقة السرعة، واستبدالًا شبه لحظي للوحدات (Hot Module Replacement أو HMR) أثناء التطوير المحلي. وفي جميع تطبيقات Laravel الجديدة، بما فيها تلك التي تستخدم <a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a>، ستجد الملف <code dir="ltr">vite.config.js</code> الذي يحمّل إضافة Laravel Vite الخفيفة التي تجعل استخدام Vite مع تطبيقات Laravel ممتعًا.</p>
+<p>أسرع طريقة للبدء مع Laravel وVite هي بدء تطوير تطبيقك باستخدام <a href="/php-docs-ar/docs/starter-kits/">حزم بداية التطبيقات لدينا</a>، التي تسرّع بدء تطبيقك بتوفير هيكل المصادقة للواجهتين الأمامية والخلفية.</p>
+<div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
+<p>لمزيد من التفاصيل حول استخدام Vite مع Laravel، راجع <a href="/php-docs-ar/docs/vite/">التوثيق المخصص لتحزيم الأصول وتصريفها</a>.</p>
+</div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/structure/"><small>السابق</small>بنية المجلدات</a><a class="next" href="/php-docs-ar/docs/starter-kits/"><small>التالي</small>حزم البداية</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#using-php">استخدام PHP</a>
+<ul>
+<li><a href="#php-and-blade">PHP وBlade</a></li>
+<li><bdi dir="ltr"><a href="#livewire" dir="ltr">Livewire</a></bdi></li>
+<li><a href="#php-starter-kits">حزم البداية</a></li>
+</ul>
+</li>
+<li><a href="#using-react-svelte-or-vue">استخدام React أو Svelte أو Vue</a>
+<ul>
+<li><bdi dir="ltr"><a href="#inertia" dir="ltr">Inertia</a></bdi></li>
+<li><a href="#inertia-starter-kits">حزم البداية</a></li>
+</ul>
+</li>
+<li><a href="#bundling-assets">تحزيم الأصول</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>

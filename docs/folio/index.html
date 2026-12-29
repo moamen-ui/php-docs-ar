@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Folio | توثيق Laravel بالعربية</title>
+<meta name="description" content="Laravel Folio موجّه (router) قوي قائم على الصفحات، صُمّم لتبسيط التوجيه (routing) في تطبيقات Laravel. مع Laravel Folio يصبح إنشاء مسار (route) بسهولة إنشاء قالب Blade…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/folio/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/folio/">
+<meta property="og:title" content="Laravel Folio | توثيق Laravel بالعربية">
+<meta property="og:description" content="Laravel Folio موجّه (router) قوي قائم على الصفحات، صُمّم لتبسيط التوجيه (routing) في تطبيقات Laravel. مع Laravel Folio يصبح إنشاء مسار (route) بسهولة إنشاء قالب Blade…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x/folio" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/" aria-current="page"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>الحزم</p>
+<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<h1><bdi dir="ltr">Laravel Folio</bdi></h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a>
+<ul>
+<li><a href="#page-paths-uris">مسارات الصفحات (Paths) / معرّفات URI</a></li>
+<li><a href="#subdomain-routing">توجيه النطاقات الفرعية</a></li>
+</ul>
+</li>
+<li><a href="#creating-routes">إنشاء المسارات</a>
+<ul>
+<li><a href="#nested-routes">المسارات المتداخلة</a></li>
+<li><a href="#index-routes">مسارات الفهرس</a></li>
+</ul>
+</li>
+<li><a href="#route-parameters">معاملات المسار</a></li>
+<li><a href="#route-model-binding">ربط النماذج بالمسارات</a>
+<ul>
+<li><a href="#soft-deleted-models">النماذج المحذوفة حذفًا ناعمًا</a></li>
+</ul>
+</li>
+<li><a href="#render-hooks">خطافات التصيير</a></li>
+<li><a href="#named-routes">المسارات المسمّاة</a></li>
+<li><a href="#middleware">البرمجيات الوسيطة</a></li>
+<li><a href="#route-caching">التخزين المؤقت للمسارات</a></li>
+</ul></details>
+
+
+
+<h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p><a href="https://github.com/laravel/folio" dir="ltr">Laravel Folio</a> موجّه (router) قوي قائم على الصفحات، صُمّم لتبسيط التوجيه (routing) في تطبيقات Laravel. مع Laravel Folio يصبح إنشاء مسار (route) بسهولة إنشاء قالب Blade داخل المجلد <code dir="ltr">resources/views/pages</code> في تطبيقك.</p>
+<p>على سبيل المثال، لإنشاء صفحة يمكن الوصول إليها عبر الرابط <code dir="ltr">/greeting</code>، يكفي أن تنشئ الملف <code dir="ltr">greeting.blade.php</code> في المجلد <code dir="ltr">resources/views/pages</code> في تطبيقك:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    Hello World</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+
+<h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>للبدء، ثبّت Folio في مشروعك باستخدام مدير الحزم Composer:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/folio</span></span></code></pre></div>
+<p>بعد تثبيت Folio، يمكنك تنفيذ أمر Artisan المسمّى <code dir="ltr">folio:install</code>، وهو يثبّت مزوّد خدمة (service provider) Folio في تطبيقك. يسجّل مزوّد الخدمة هذا المجلد الذي يبحث فيه Folio عن المسارات / الصفحات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> folio:install</span></span></code></pre></div>
+
+<h3 id="page-paths-uris">مسارات الصفحات (Paths) / معرّفات URI<a class="anchor" href="#page-paths-uris" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، يقدّم Folio الصفحات من المجلد <code dir="ltr">resources/views/pages</code> في تطبيقك، لكن يمكنك تخصيص هذه المجلدات في التابع <code dir="ltr">boot</code> الخاص بمزوّد خدمة Folio.</p>
+<p>فعلى سبيل المثال، قد يكون من المفيد أحيانًا تحديد عدة مسارات لـFolio في تطبيق Laravel نفسه. فقد ترغب في مجلد منفصل لصفحات Folio الخاصة بمنطقة «الإدارة» (admin) في تطبيقك، مع استخدام مجلد آخر لبقية صفحات التطبيق.</p>
+<p>يمكنك تحقيق ذلك باستخدام التابعين <code dir="ltr">Folio::path</code> و<code dir="ltr">Folio::uri</code>. يسجّل التابع <code dir="ltr">path</code> مجلدًا يفحصه Folio بحثًا عن الصفحات عند توجيه طلبات HTTP الواردة، بينما يحدد التابع <code dir="ltr">uri</code> «معرّف URI الأساسي» (base URI) لذلك المجلد من الصفحات:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Folio\Folio</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Folio</span><span class="k0">::</span><span class="k3">path</span><span class="k2">(</span><span class="k3">resource_path</span><span class="k2">(</span><span class="k4">'views/pages/guest'</span><span class="k2">))</span><span class="k0">-></span><span class="k3">uri</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Folio</span><span class="k0">::</span><span class="k3">path</span><span class="k2">(</span><span class="k3">resource_path</span><span class="k2">(</span><span class="k4">'views/pages/admin'</span><span class="k2">))</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">uri</span><span class="k2">(</span><span class="k4">'/admin'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">middleware</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">        '*'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">            'auth'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">            'verified'</span><span class="k2">,</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"><span class="k2">        ],</span></span>
+<span class="line"><span class="k2">    ]);</span></span></code></pre></div>
+
+<h3 id="subdomain-routing">توجيه النطاقات الفرعية<a class="anchor" href="#subdomain-routing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك أيضًا توجيه الطلبات إلى الصفحات بحسب النطاق الفرعي (subdomain) للطلب الوارد. فعلى سبيل المثال، قد ترغب في توجيه الطلبات القادمة عبر <code dir="ltr">admin.example.com</code> إلى مجلد صفحات غير مجلد بقية صفحات Folio. يمكنك تحقيق ذلك باستدعاء التابع <code dir="ltr">domain</code> بعد استدعاء التابع <code dir="ltr">Folio::path</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Folio\Folio</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Folio</span><span class="k0">::</span><span class="k3">domain</span><span class="k2">(</span><span class="k4">'admin.example.com'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">path</span><span class="k2">(</span><span class="k3">resource_path</span><span class="k2">(</span><span class="k4">'views/pages/admin'</span><span class="k2">));</span></span></code></pre></div>
+<p>كما يتيح لك التابع <code dir="ltr">domain</code> التقاط أجزاء من النطاق أو النطاق الفرعي على هيئة معاملات. وتُحقن هذه المعاملات في قالب الصفحة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Folio\Folio</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Folio</span><span class="k0">::</span><span class="k3">domain</span><span class="k2">(</span><span class="k4">'{account}.example.com'</span><span class="k2">)</span></span>
+<span class="line"><span class="k0">    -></span><span class="k3">path</span><span class="k2">(</span><span class="k3">resource_path</span><span class="k2">(</span><span class="k4">'views/pages/admin'</span><span class="k2">));</span></span></code></pre></div>
+
+<h2 id="creating-routes">إنشاء المسارات<a class="anchor" href="#creating-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك إنشاء مسار Folio بوضع قالب Blade في أي من المجلدات المركّبة (mounted) في Folio. افتراضيًا يركّب Folio المجلد <code dir="ltr">resources/views/pages</code>، لكن يمكنك تخصيص هذه المجلدات في التابع <code dir="ltr">boot</code> الخاص بمزوّد خدمة Folio.</p>
+<p>بمجرد وضع قالب Blade في مجلد مركّب في Folio، يمكنك الوصول إليه فورًا عبر المتصفح. فعلى سبيل المثال، يمكن الوصول إلى صفحة موضوعة في <code dir="ltr">pages/schedule.blade.php</code> في المتصفح عبر <code dir="ltr">http://example.com/schedule</code>.</p>
+<p>لعرض قائمة بجميع صفحات / مسارات Folio بسرعة، يمكنك استدعاء أمر Artisan المسمّى <code dir="ltr">folio:list</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> folio:list</span></span></code></pre></div>
+
+<h3 id="nested-routes">المسارات المتداخلة<a class="anchor" href="#nested-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك إنشاء مسار متداخل بإنشاء مجلد واحد أو أكثر داخل أحد مجلدات Folio. فمثلًا، لإنشاء صفحة يمكن الوصول إليها عبر <code dir="ltr">/user/profile</code>، أنشئ القالب <code dir="ltr">profile.blade.php</code> داخل المجلد <code dir="ltr">pages/user</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> folio:page</span><span class="k4"> user/profile</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># pages/user/profile.blade.php → /user/profile</span></span></code></pre></div>
+
+<h3 id="index-routes">مسارات الفهرس<a class="anchor" href="#index-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في جعل صفحة معيّنة «فهرس» (index) المجلد. بوضع القالب <code dir="ltr">index.blade.php</code> داخل مجلد Folio، تُوجَّه أي طلبات إلى جذر ذلك المجلد إلى هذه الصفحة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> folio:page</span><span class="k4"> index</span></span>
+<span class="line"><span class="k5"># pages/index.blade.php → /</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> folio:page</span><span class="k4"> users/index</span></span>
+<span class="line"><span class="k5"># pages/users/index.blade.php → /users</span></span></code></pre></div>
+
+<h2 id="route-parameters">معاملات المسار<a class="anchor" href="#route-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>كثيرًا ما تحتاج إلى حقن أجزاء من رابط الطلب الوارد في صفحتك لتتعامل معها. فعلى سبيل المثال، قد تحتاج إلى الوصول إلى «المعرّف» (ID) الخاص بالمستخدم الذي يُعرض ملفه الشخصي. لتحقيق ذلك، يمكنك وضع جزء من اسم ملف الصفحة بين أقواس مربعة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> folio:page</span><span class="k4"> "users/[id]"</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># pages/users/[id].blade.php → /users/1</span></span></code></pre></div>
+<p>يمكن الوصول إلى الأجزاء الملتقطة كمتغيرات داخل قالب Blade:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    User {{ $id }}</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+<p>لالتقاط عدة أجزاء، يمكنك إضافة ثلاث نقاط <code dir="ltr">...</code> قبل الجزء الموضوع بين الأقواس:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> folio:page</span><span class="k4"> "users/[...ids]"</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># pages/users/[...ids].blade.php → /users/1/2/3</span></span></code></pre></div>
+<p>عند التقاط عدة أجزاء، تُحقن الأجزاء الملتقطة في الصفحة على هيئة مصفوفة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">ul</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    @foreach ($ids as $id)</span></span>
+<span class="line"><span class="k2">        &#x3C;</span><span class="k6">li</span><span class="k2">>User {{ $id }}&#x3C;/</span><span class="k6">li</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    @endforeach</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">ul</span><span class="k2">></span></span></code></pre></div>
+
+<h2 id="route-model-binding">ربط النماذج بالمسارات<a class="anchor" href="#route-model-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إذا كان جزء بديل (wildcard) من اسم ملف قالب الصفحة يقابل أحد نماذج Eloquent في تطبيقك، فسيستفيد Folio تلقائيًا من إمكانات ربط النماذج بالمسارات (route model binding) في Laravel، ويحاول حقن نسخة النموذج المستخرجة في الصفحة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> folio:page</span><span class="k4"> "users/[User]"</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># pages/users/[User].blade.php → /users/1</span></span></code></pre></div>
+<p>يمكن الوصول إلى النماذج الملتقطة كمتغيرات داخل قالب Blade. ويُحوَّل اسم متغير النموذج إلى نمط «camel case»:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    User {{ $user->id }}</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span></code></pre></div>
+<h4>تخصيص المفتاح</h4>
+<p>قد ترغب أحيانًا في استخراج نماذج Eloquent المربوطة باستخدام عمود غير <code dir="ltr">id</code>. للقيام بذلك، يمكنك تحديد العمود في اسم ملف الصفحة. فعلى سبيل المثال، ستحاول الصفحة ذات اسم الملف <code dir="ltr">[Post:slug].blade.php</code> استخراج النموذج المربوط عبر العمود <code dir="ltr">slug</code> بدلًا من العمود <code dir="ltr">id</code>.</p>
+<p>في Windows، استخدم <code dir="ltr">-</code> للفصل بين اسم النموذج والمفتاح: <code dir="ltr">[Post-slug].blade.php</code>.</p>
+<h4>موقع النموذج</h4>
+<p>افتراضيًا، يبحث Folio عن نموذجك داخل المجلد <code dir="ltr">app/Models</code> في تطبيقك. لكن يمكنك عند الحاجة تحديد الاسم الكامل لصنف النموذج (fully-qualified) في اسم ملف القالب:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> folio:page</span><span class="k4"> "users/[.App.Models.User]"</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5"># pages/users/[.App.Models.User].blade.php → /users/1</span></span></code></pre></div>
+
+<h3 id="soft-deleted-models">النماذج المحذوفة حذفًا ناعمًا<a class="anchor" href="#soft-deleted-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، لا تُجلب النماذج المحذوفة حذفًا ناعمًا (soft delete) عند استخراج الربط الضمني للنماذج. لكن يمكنك عند الرغبة توجيه Folio إلى جلب هذه النماذج باستدعاء الدالة <code dir="ltr">withTrashed</code> داخل قالب الصفحة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Folio\</span><span class="k2">{</span><span class="k1">withTrashed</span><span class="k2">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">withTrashed</span><span class="k2">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">?></span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">&#x3C;</span><span class="k1">div</span><span class="k0">></span></span>
+<span class="line"><span class="k1">    User</span><span class="k2"> {{ $user</span><span class="k0">-></span><span class="k2">id }}</span></span>
+<span class="line"><span class="k0">&#x3C;/</span><span class="k1">div</span><span class="k0">></span></span></code></pre></div>
+
+<h2 id="render-hooks">خطافات التصيير<a class="anchor" href="#render-hooks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>افتراضيًا، يُرجع Folio محتوى قالب Blade الخاص بالصفحة كاستجابة للطلب الوارد. لكن يمكنك تخصيص الاستجابة باستدعاء الدالة <code dir="ltr">render</code> داخل قالب الصفحة.</p>
+<p>تقبل الدالة <code dir="ltr">render</code> دالة مغلقة (closure) تستقبل نسخة <code dir="ltr">View</code> التي يصيّرها Folio، مما يتيح لك إضافة بيانات إضافية إلى العرض أو تخصيص الاستجابة بالكامل. وإلى جانب نسخة <code dir="ltr">View</code>، تُمرَّر إلى الدالة المغلقة الخاصة بـ<code dir="ltr">render</code> أيضًا أي معاملات مسار إضافية أو نماذج مربوطة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Auth</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\View\View</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Folio\render</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">render</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">View</span><span class="k2"> $view, </span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
+<span class="line"><span class="k0">    if</span><span class="k2"> (</span><span class="k0">!</span><span class="k1"> Auth</span><span class="k0">::</span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">can</span><span class="k2">(</span><span class="k4">'view'</span><span class="k2">, $post)) {</span></span>
+<span class="line"><span class="k0">        return</span><span class="k3"> response</span><span class="k2">(</span><span class="k4">'Unauthorized'</span><span class="k2">, </span><span class="k1">403</span><span class="k2">);</span></span>
+<span class="line"><span class="k2">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">    return</span><span class="k2"> $view</span><span class="k0">-></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'photos'</span><span class="k2">, $post</span><span class="k0">-></span><span class="k2">author</span><span class="k0">-></span><span class="k2">photos);</span></span>
+<span class="line"><span class="k2">}); </span><span class="k0">?></span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">&#x3C;</span><span class="k1">div</span><span class="k0">></span></span>
+<span class="line"><span class="k2">    {{ $post</span><span class="k0">-></span><span class="k2">content }}</span></span>
+<span class="line"><span class="k0">&#x3C;/</span><span class="k1">div</span><span class="k0">></span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">&#x3C;</span><span class="k1">div</span><span class="k0">></span></span>
+<span class="line"><span class="k1">    This</span><span class="k1"> author</span><span class="k1"> has</span><span class="k1"> also</span><span class="k1"> taken</span><span class="k2"> {{ </span><span class="k1">count</span><span class="k2">($photos) }} </span><span class="k1">photos</span><span class="k0">.</span></span>
+<span class="line"><span class="k0">&#x3C;/</span><span class="k1">div</span><span class="k0">></span></span></code></pre></div>
+
+<h2 id="named-routes">المسارات المسمّاة<a class="anchor" href="#named-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك تحديد اسم لمسار صفحة معيّنة باستخدام الدالة <code dir="ltr">name</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Folio\name</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">name</span><span class="k2">(</span><span class="k4">'users.index'</span><span class="k2">);</span></span></code></pre></div>
+<p>مثل المسارات المسمّاة في Laravel، يمكنك استخدام الدالة <code dir="ltr">route</code> لتوليد روابط إلى صفحات Folio التي أُسند إليها اسم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">a</span><span class="k3"> href</span><span class="k2">=</span><span class="k4">"</span><span class="k1">{{</span><span class="k3"> route</span><span class="k4">('users.index') </span><span class="k1">}}</span><span class="k4">"</span><span class="k2">></span></span>
+<span class="line"><span class="k2">    All Users</span></span>
+<span class="line"><span class="k2">&#x3C;/</span><span class="k6">a</span><span class="k2">></span></span></code></pre></div>
+<p>إذا كانت للصفحة معاملات، فيمكنك ببساطة تمرير قيمها إلى الدالة <code dir="ltr">route</code>:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">route</span><span class="k2">(</span><span class="k4">'users.show'</span><span class="k2">, [</span><span class="k4">'user'</span><span class="k0"> =></span><span class="k2"> $user]);</span></span></code></pre></div>
+
+<h2 id="middleware">البرمجيات الوسيطة<a class="anchor" href="#middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك تطبيق برمجية وسيطة (middleware) على صفحة معيّنة باستدعاء الدالة <code dir="ltr">middleware</code> داخل قالب الصفحة:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">use</span><span class="k0"> function</span><span class="k1"> Laravel\Folio\</span><span class="k2">{</span><span class="k1">middleware</span><span class="k2">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="k3">middleware</span><span class="k2">([</span><span class="k4">'auth'</span><span class="k2">, </span><span class="k4">'verified'</span><span class="k2">]);</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">?></span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">&#x3C;</span><span class="k1">div</span><span class="k0">></span></span>
+<span class="line"><span class="k1">    Dashboard</span></span>
+<span class="line"><span class="k0">&#x3C;/</span><span class="k1">div</span><span class="k0">></span></span></code></pre></div>
+<p>أو، لإسناد برمجيات وسيطة إلى مجموعة من الصفحات، يمكنك تسلسل استدعاء التابع <code dir="ltr">middleware</code> بعد استدعاء التابع <code dir="ltr">Folio::path</code>.</p>
+<p>لتحديد الصفحات التي تُطبَّق عليها البرمجيات الوسيطة، يمكن جعل مفاتيح مصفوفة البرمجيات الوسيطة أنماط الروابط المقابلة للصفحات المراد تطبيقها عليها. ويمكن استخدام المحرف <code dir="ltr">*</code> كمحرف بديل (wildcard):</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Folio\Folio</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Folio</span><span class="k0">::</span><span class="k3">path</span><span class="k2">(</span><span class="k3">resource_path</span><span class="k2">(</span><span class="k4">'views/pages'</span><span class="k2">))</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'admin/*'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        'auth'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'verified'</span><span class="k2">,</span></span>
+<span class="line"></span>
+<span class="line"><span class="k5">        // ...</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+<p>يمكنك تضمين دوال مغلقة في مصفوفة البرمجيات الوسيطة لتعريف برمجيات وسيطة مضمّنة ومجهولة الاسم:</p>
+<div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Closure</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
+<span class="line"><span class="k0">use</span><span class="k1"> Laravel\Folio\Folio</span><span class="k2">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="k1">Folio</span><span class="k0">::</span><span class="k3">path</span><span class="k2">(</span><span class="k3">resource_path</span><span class="k2">(</span><span class="k4">'views/pages'</span><span class="k2">))</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">([</span></span>
+<span class="line"><span class="k4">    'admin/*'</span><span class="k0"> =></span><span class="k2"> [</span></span>
+<span class="line"><span class="k4">        'auth'</span><span class="k2">,</span></span>
+<span class="line"><span class="k4">        'verified'</span><span class="k2">,</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">        function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k1">Closure</span><span class="k2"> $next) {</span></span>
+<span class="line"><span class="k5">            // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="k0">            return</span><span class="k2"> $next($request);</span></span>
+<span class="line"><span class="k2">        },</span></span>
+<span class="line"><span class="k2">    ],</span></span>
+<span class="line"><span class="k2">]);</span></span></code></pre></div>
+
+<h2 id="route-caching">التخزين المؤقت للمسارات<a class="anchor" href="#route-caching" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند استخدام Folio، ينبغي لك دائمًا الاستفادة من <a href="/php-docs-ar/docs/routing/#route-caching">إمكانات التخزين المؤقت للمسارات في Laravel</a>. يستمع Folio إلى أمر Artisan المسمّى <code dir="ltr">route:cache</code> ليضمن تخزين تعريفات صفحات Folio وأسماء المسارات مؤقتًا على النحو الصحيح لتحقيق أفضل أداء.</p>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/fortify/"><small>السابق</small><bdi dir="ltr">Laravel Fortify</bdi></a><a class="next" href="/php-docs-ar/docs/head/"><small>التالي</small><bdi dir="ltr">Laravel Head</bdi></a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#introduction">مقدمة</a></li>
+<li><a href="#installation">التثبيت</a>
+<ul>
+<li><a href="#page-paths-uris">مسارات الصفحات (Paths) / معرّفات URI</a></li>
+<li><a href="#subdomain-routing">توجيه النطاقات الفرعية</a></li>
+</ul>
+</li>
+<li><a href="#creating-routes">إنشاء المسارات</a>
+<ul>
+<li><a href="#nested-routes">المسارات المتداخلة</a></li>
+<li><a href="#index-routes">مسارات الفهرس</a></li>
+</ul>
+</li>
+<li><a href="#route-parameters">معاملات المسار</a></li>
+<li><a href="#route-model-binding">ربط النماذج بالمسارات</a>
+<ul>
+<li><a href="#soft-deleted-models">النماذج المحذوفة حذفًا ناعمًا</a></li>
+</ul>
+</li>
+<li><a href="#render-hooks">خطافات التصيير</a></li>
+<li><a href="#named-routes">المسارات المسمّاة</a></li>
+<li><a href="#middleware">البرمجيات الوسيطة</a></li>
+<li><a href="#route-caching">التخزين المؤقت للمسارات</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>
