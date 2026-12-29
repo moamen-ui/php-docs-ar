@@ -1,0 +1,618 @@
+# حزم البداية
+
+- [مقدمة](#introduction)
+- [إنشاء تطبيق باستخدام حزمة بداية](#creating-an-application)
+- [حزم البداية المتاحة](#available-starter-kits)
+    - [React](#react)
+    - [Svelte](#svelte)
+    - [Vue](#vue)
+    - [Livewire](#livewire)
+    - [Agent Kit](#agent-kit)
+- [تخصيص حزمة البداية](#starter-kit-customization)
+    - [React](#react-customization)
+    - [Svelte](#svelte-customization)
+    - [Vue](#vue-customization)
+    - [Livewire](#livewire-customization)
+- [المصادقة](#authentication)
+    - [تفعيل الميزات وتعطيلها](#enabling-and-disabling-features)
+    - [تخصيص إنشاء المستخدم وإعادة تعيين كلمة المرور](#customizing-actions)
+    - [المصادقة الثنائية](#two-factor-authentication)
+    - [مفاتيح المرور](#passkeys)
+    - [تحديد المعدل](#rate-limiting)
+- [الفرق](#teams)
+- [مصادقة WorkOS AuthKit](#workos)
+    - [إعداد حزمة البداية الخاصة بـWorkOS](#configuring-your-workos-starter-kit)
+- [Inertia SSR](#inertia-ssr)
+- [حزم البداية التي يصونها المجتمع](#community-maintained-starter-kits)
+- [الأسئلة الشائعة](#faqs)
+
+<a name="introduction"></a>
+## مقدمة
+
+لمنحك انطلاقة سريعة في بناء تطبيق Laravel الجديد، يسعدنا أن نقدّم [حزم بداية التطبيقات (starter kits)](https://laravel.com/starter-kits). تمنحك هذه الحزم انطلاقة سريعة في بناء تطبيق Laravel القادم، وتتضمن المسارات (routes) والمتحكّمات (controllers) والعروض (views) التي تحتاج إليها لتسجيل مستخدمي تطبيقك ومصادقتهم. وتستخدم حزم البداية [Laravel Fortify](/docs/{{version}}/fortify) لتوفير المصادقة.
+
+ومع أنك مرحَّب بك في استخدام حزم البداية هذه، فإنها ليست إلزامية. يمكنك بناء تطبيقك الخاص من الصفر ببساطة عبر تثبيت نسخة جديدة من Laravel. وفي الحالتين، نحن على ثقة بأنك ستبني شيئًا رائعًا!
+
+<a name="creating-an-application"></a>
+## إنشاء تطبيق باستخدام حزمة بداية
+
+لإنشاء تطبيق Laravel جديد باستخدام إحدى حزم البداية لدينا، ينبغي أولًا [تثبيت PHP وأداة Laravel CLI](/docs/{{version}}/installation#installing-php). وإذا كان PHP وComposer مثبّتين لديك بالفعل، فيمكنك تثبيت Laravel CLI مباشرةً:
+
+```shell tab=macOS / Linux
+curl -fsSL https://laravel.com/install.sh | sh
+```
+
+```powershell tab=Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
+```
+
+ثم أنشئ تطبيق Laravel جديدًا باستخدام Laravel CLI. ستطلب منك الأداة اختيار لغتك وحزمة البداية المفضلة لديك:
+
+```shell
+laravel new my-app
+```
+
+بعد إنشاء تطبيق Laravel، كل ما عليك هو تثبيت تبعيات الواجهة الأمامية (frontend) عبر NPM وتشغيل خادم التطوير في Laravel:
+
+```shell
+cd my-app
+npm install && npm run build
+composer run dev
+```
+
+بعد تشغيل خادم التطوير في Laravel، سيكون تطبيقك متاحًا في المتصفح على العنوان [http://localhost:8000](http://localhost:8000).
+
+<a name="available-starter-kits"></a>
+## حزم البداية المتاحة
+
+<a name="react"></a>
+### React
+
+توفّر حزمة البداية الخاصة بـReact نقطة انطلاق متينة وحديثة لبناء تطبيقات Laravel بواجهة أمامية مبنية على React باستخدام [Inertia](https://inertiajs.com).
+
+يتيح لك Inertia بناء تطبيقات React حديثة أحادية الصفحة (single-page) باستخدام التوجيه والمتحكّمات التقليدية في جانب الخادم. وبذلك تجمع بين قوة React في الواجهة الأمامية والإنتاجية المذهلة لـLaravel في الواجهة الخلفية والتصريف السريع جدًا عبر Vite.
+
+تستخدم حزمة البداية هذه React 19 وTypeScript وTailwind ومكتبة المكوّنات [shadcn/ui](https://ui.shadcn.com).
+
+<a name="svelte"></a>
+### Svelte
+
+توفّر حزمة البداية الخاصة بـSvelte نقطة انطلاق متينة وحديثة لبناء تطبيقات Laravel بواجهة أمامية مبنية على Svelte باستخدام [Inertia](https://inertiajs.com).
+
+يتيح لك Inertia بناء تطبيقات Svelte حديثة أحادية الصفحة باستخدام التوجيه والمتحكّمات التقليدية في جانب الخادم. وبذلك تجمع بين قوة Svelte في الواجهة الأمامية والإنتاجية المذهلة لـLaravel في الواجهة الخلفية والتصريف السريع جدًا عبر Vite.
+
+تستخدم حزمة البداية هذه Svelte 5 وTypeScript وTailwind ومكتبة المكوّنات [shadcn-svelte](https://www.shadcn-svelte.com/).
+
+<a name="vue"></a>
+### Vue
+
+توفّر حزمة البداية الخاصة بـVue نقطة انطلاق رائعة لبناء تطبيقات Laravel بواجهة أمامية مبنية على Vue باستخدام [Inertia](https://inertiajs.com).
+
+يتيح لك Inertia بناء تطبيقات Vue حديثة أحادية الصفحة باستخدام التوجيه والمتحكّمات التقليدية في جانب الخادم. وبذلك تجمع بين قوة Vue في الواجهة الأمامية والإنتاجية المذهلة لـLaravel في الواجهة الخلفية والتصريف السريع جدًا عبر Vite.
+
+تستخدم حزمة Vue واجهة Vue Composition API وTypeScript وTailwind ومكتبة المكوّنات [shadcn-vue](https://www.shadcn-vue.com/).
+
+<a name="livewire"></a>
+### Livewire
+
+توفّر حزمة البداية الخاصة بـLivewire نقطة الانطلاق المثالية لبناء تطبيقات Laravel بواجهة أمامية مبنية على [Laravel Livewire](https://livewire.laravel.com).
+
+Livewire طريقة قوية لبناء واجهات مستخدم ديناميكية وتفاعلية باستخدام PHP وحدها. وهي مناسبة جدًا للفرق التي تعتمد أساسًا على قوالب Blade وتبحث عن بديل أبسط لأطر SPA المعتمدة على JavaScript مثل React وSvelte وVue.
+
+تستخدم حزمة Livewire كلًّا من Livewire وTailwind ومكتبة المكوّنات [Flux UI](https://fluxui.dev).
+
+<a name="agent-kit"></a>
+### Agent Kit
+
+[Agent Kit](/docs/{{version}}/agent-kit) حزمة بداية لبناء وكلاء ذكاء اصطناعي (AI agents) يعملون في Slack وTelegram وGitHub. وعلى عكس حزم البداية الأخرى، لا تتضمن واجهة ويب أمامية ولا مصادقة للمستخدمين. يمكنك إنشاء تطبيق Agent Kit باستخدام Composer:
+
+```shell
+composer create-project laravel/agent-kit my-agent
+```
+
+<a name="starter-kit-customization"></a>
+## تخصيص حزمة البداية
+
+<a name="react-customization"></a>
+### React
+
+بُنيت حزمة البداية الخاصة بـReact باستخدام Inertia 3 وReact 19 وTailwind 4 و[shadcn/ui](https://ui.shadcn.com). وكما في جميع حزم البداية لدينا، توجد جميع شيفرات الواجهة الخلفية والأمامية داخل تطبيقك، ما يتيح التخصيص الكامل.
+
+توجد غالبية شيفرة الواجهة الأمامية في المجلد `resources/js`. ولك مطلق الحرية في تعديل أي جزء من الشيفرة لتخصيص مظهر تطبيقك وسلوكه:
+
+```text
+resources/js/
+├── components/    # Reusable React components
+├── hooks/         # React hooks
+├── layouts/       # Application layouts
+├── lib/           # Utility functions and configuration
+├── pages/         # Page components
+└── types/         # TypeScript definitions
+```
+
+لنشر مكوّنات shadcn إضافية، [ابحث أولًا عن المكوّن الذي تريد نشره](https://ui.shadcn.com). ثم انشر المكوّن باستخدام `npx`:
+
+```shell
+npx shadcn@latest add switch
+```
+
+في هذا المثال، سينشر الأمر المكوّن Switch في `resources/js/components/ui/switch.tsx`. وبعد نشر المكوّن، يمكنك استخدامه في أي من صفحاتك:
+
+```jsx
+import { Switch } from "@/components/ui/switch"
+
+const MyPage = () => {
+  return (
+    <div>
+      <Switch />
+    </div>
+  );
+};
+
+export default MyPage;
+```
+
+<a name="react-available-layouts"></a>
+#### التخطيطات المتاحة
+
+تتضمن حزمة React تخطيطين رئيسيين لتختار بينهما: تخطيط «الشريط الجانبي» (sidebar) وتخطيط «الترويسة» (header). تخطيط الشريط الجانبي هو الافتراضي، لكن يمكنك التحويل إلى تخطيط الترويسة بتعديل التخطيط المستورد في أعلى الملف `resources/js/layouts/app-layout.tsx` في تطبيقك:
+
+```js
+import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout'; // [tl! remove]
+import AppLayoutTemplate from '@/layouts/app/app-header-layout'; // [tl! add]
+```
+
+<a name="react-sidebar-variants"></a>
+#### أنماط الشريط الجانبي
+
+يتضمن تخطيط الشريط الجانبي ثلاثة أنماط مختلفة: النمط الافتراضي، والنمط «المضمَّن» (inset)، والنمط «العائم» (floating). يمكنك اختيار النمط الذي يعجبك أكثر بتعديل المكوّن `resources/js/components/app-sidebar.tsx`:
+
+```text
+<Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
+<Sidebar collapsible="icon" variant="inset"> [tl! add]
+```
+
+<a name="react-authentication-page-layout-variants"></a>
+#### أنماط تخطيط صفحات المصادقة
+
+تقدّم صفحات المصادقة المضمّنة في حزمة React، مثل صفحة تسجيل الدخول وصفحة التسجيل، ثلاثة أنماط مختلفة للتخطيط أيضًا: «بسيط» (simple) و«بطاقة» (card) و«مقسوم» (split).
+
+لتغيير تخطيط المصادقة، عدّل التخطيط المستورد في أعلى الملف `resources/js/layouts/auth-layout.tsx` في تطبيقك:
+
+```js
+import AuthLayoutTemplate from '@/layouts/auth/auth-simple-layout'; // [tl! remove]
+import AuthLayoutTemplate from '@/layouts/auth/auth-split-layout'; // [tl! add]
+```
+
+<a name="svelte-customization"></a>
+### Svelte
+
+بُنيت حزمة البداية الخاصة بـSvelte باستخدام Inertia 3 وSvelte 5 وTailwind و[shadcn-svelte](https://www.shadcn-svelte.com/). وكما في جميع حزم البداية لدينا، توجد جميع شيفرات الواجهة الخلفية والأمامية داخل تطبيقك، ما يتيح التخصيص الكامل.
+
+توجد غالبية شيفرة الواجهة الأمامية في المجلد `resources/js`. ولك مطلق الحرية في تعديل أي جزء من الشيفرة لتخصيص مظهر تطبيقك وسلوكه:
+
+```text
+resources/js/
+├── components/    # Reusable Svelte components
+├── layouts/       # Application layouts
+├── lib/           # Utility functions and configuration and Svelte rune modules
+├── pages/         # Page components
+└── types/         # TypeScript definitions
+```
+
+لنشر مكوّنات shadcn-svelte إضافية، [ابحث أولًا عن المكوّن الذي تريد نشره](https://www.shadcn-svelte.com). ثم انشر المكوّن باستخدام `npx`:
+
+```shell
+npx shadcn-svelte@latest add switch
+```
+
+في هذا المثال، سينشر الأمر المكوّن Switch في `resources/js/components/ui/switch/switch.svelte`. وبعد نشر المكوّن، يمكنك استخدامه في أي من صفحاتك:
+
+```svelte
+<script lang="ts">
+    import { Switch } from '@/components/ui/switch'
+</script>
+
+<div>
+    <Switch />
+</div>
+```
+
+<a name="svelte-available-layouts"></a>
+#### التخطيطات المتاحة
+
+تتضمن حزمة Svelte تخطيطين رئيسيين لتختار بينهما: تخطيط «الشريط الجانبي» (sidebar) وتخطيط «الترويسة» (header). تخطيط الشريط الجانبي هو الافتراضي، لكن يمكنك التحويل إلى تخطيط الترويسة بتعديل التخطيط المستورد في أعلى الملف `resources/js/layouts/AppLayout.svelte` في تطبيقك:
+
+```js
+import AppLayout from '@/layouts/app/AppSidebarLayout.svelte'; // [tl! remove]
+import AppLayout from '@/layouts/app/AppHeaderLayout.svelte'; // [tl! add]
+```
+
+<a name="svelte-sidebar-variants"></a>
+#### أنماط الشريط الجانبي
+
+يتضمن تخطيط الشريط الجانبي ثلاثة أنماط مختلفة: النمط الافتراضي، والنمط «المضمَّن» (inset)، والنمط «العائم» (floating). يمكنك اختيار النمط الذي يعجبك أكثر بتعديل المكوّن `resources/js/components/AppSidebar.svelte`:
+
+```text
+<Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
+<Sidebar collapsible="icon" variant="inset"> [tl! add]
+```
+
+<a name="svelte-authentication-page-layout-variants"></a>
+#### أنماط تخطيط صفحات المصادقة
+
+تقدّم صفحات المصادقة المضمّنة في حزمة Svelte، مثل صفحة تسجيل الدخول وصفحة التسجيل، ثلاثة أنماط مختلفة للتخطيط أيضًا: «بسيط» (simple) و«بطاقة» (card) و«مقسوم» (split).
+
+لتغيير تخطيط المصادقة، عدّل التخطيط المستورد في أعلى الملف `resources/js/layouts/AuthLayout.svelte` في تطبيقك:
+
+```js
+import AuthLayout from '@/layouts/auth/AuthSimpleLayout.svelte'; // [tl! remove]
+import AuthLayout from '@/layouts/auth/AuthSplitLayout.svelte'; // [tl! add]
+```
+
+<a name="vue-customization"></a>
+### Vue
+
+بُنيت حزمة البداية الخاصة بـVue باستخدام Inertia 3 وVue 3 Composition API وTailwind و[shadcn-vue](https://www.shadcn-vue.com/). وكما في جميع حزم البداية لدينا، توجد جميع شيفرات الواجهة الخلفية والأمامية داخل تطبيقك، ما يتيح التخصيص الكامل.
+
+توجد غالبية شيفرة الواجهة الأمامية في المجلد `resources/js`. ولك مطلق الحرية في تعديل أي جزء من الشيفرة لتخصيص مظهر تطبيقك وسلوكه:
+
+```text
+resources/js/
+├── components/    # Reusable Vue components
+├── composables/   # Vue composables / hooks
+├── layouts/       # Application layouts
+├── lib/           # Utility functions and configuration
+├── pages/         # Page components
+└── types/         # TypeScript definitions
+```
+
+لنشر مكوّنات shadcn-vue إضافية، [ابحث أولًا عن المكوّن الذي تريد نشره](https://www.shadcn-vue.com). ثم انشر المكوّن باستخدام `npx`:
+
+```shell
+npx shadcn-vue@latest add switch
+```
+
+في هذا المثال، سينشر الأمر المكوّن Switch في `resources/js/components/ui/Switch.vue`. وبعد نشر المكوّن، يمكنك استخدامه في أي من صفحاتك:
+
+```vue
+<script setup lang="ts">
+import { Switch } from '@/components/ui/switch'
+</script>
+
+<template>
+    <div>
+        <Switch />
+    </div>
+</template>
+```
+
+<a name="vue-available-layouts"></a>
+#### التخطيطات المتاحة
+
+تتضمن حزمة Vue تخطيطين رئيسيين لتختار بينهما: تخطيط «الشريط الجانبي» (sidebar) وتخطيط «الترويسة» (header). تخطيط الشريط الجانبي هو الافتراضي، لكن يمكنك التحويل إلى تخطيط الترويسة بتعديل التخطيط المستورد في أعلى الملف `resources/js/layouts/AppLayout.vue` في تطبيقك:
+
+```js
+import AppLayout from '@/layouts/app/AppSidebarLayout.vue'; // [tl! remove]
+import AppLayout from '@/layouts/app/AppHeaderLayout.vue'; // [tl! add]
+```
+
+<a name="vue-sidebar-variants"></a>
+#### أنماط الشريط الجانبي
+
+يتضمن تخطيط الشريط الجانبي ثلاثة أنماط مختلفة: النمط الافتراضي، والنمط «المضمَّن» (inset)، والنمط «العائم» (floating). يمكنك اختيار النمط الذي يعجبك أكثر بتعديل المكوّن `resources/js/components/AppSidebar.vue`:
+
+```text
+<Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
+<Sidebar collapsible="icon" variant="inset"> [tl! add]
+```
+
+<a name="vue-authentication-page-layout-variants"></a>
+#### أنماط تخطيط صفحات المصادقة
+
+تقدّم صفحات المصادقة المضمّنة في حزمة Vue، مثل صفحة تسجيل الدخول وصفحة التسجيل، ثلاثة أنماط مختلفة للتخطيط أيضًا: «بسيط» (simple) و«بطاقة» (card) و«مقسوم» (split).
+
+لتغيير تخطيط المصادقة، عدّل التخطيط المستورد في أعلى الملف `resources/js/layouts/AuthLayout.vue` في تطبيقك:
+
+```js
+import AuthLayout from '@/layouts/auth/AuthSimpleLayout.vue'; // [tl! remove]
+import AuthLayout from '@/layouts/auth/AuthSplitLayout.vue'; // [tl! add]
+```
+
+<a name="livewire-customization"></a>
+### Livewire
+
+بُنيت حزمة البداية الخاصة بـLivewire باستخدام Livewire 4 وTailwind و[Flux UI](https://fluxui.dev/). وكما في جميع حزم البداية لدينا، توجد جميع شيفرات الواجهة الخلفية والأمامية داخل تطبيقك، ما يتيح التخصيص الكامل.
+
+توجد غالبية شيفرة الواجهة الأمامية في المجلد `resources/views`. ولك مطلق الحرية في تعديل أي جزء من الشيفرة لتخصيص مظهر تطبيقك وسلوكه:
+
+```text
+resources/views
+├── components            # Reusable components
+├── flux                  # Customized Flux components
+├── layouts               # Application layouts
+├── pages                 # Livewire pages
+├── partials              # Reusable Blade partials
+├── dashboard.blade.php   # Authenticated user dashboard
+├── welcome.blade.php     # Guest user welcome page
+```
+
+<a name="livewire-available-layouts"></a>
+#### التخطيطات المتاحة
+
+تتضمن حزمة Livewire تخطيطين رئيسيين لتختار بينهما: تخطيط «الشريط الجانبي» (sidebar) وتخطيط «الترويسة» (header). تخطيط الشريط الجانبي هو الافتراضي، لكن يمكنك التحويل إلى تخطيط الترويسة بتعديل التخطيط الذي يستخدمه الملف `resources/views/layouts/app.blade.php` في تطبيقك. وإضافةً إلى ذلك، ينبغي أن تضيف السمة `container` إلى مكوّن Flux الرئيسي:
+
+```blade
+<x-layouts::app.header>
+    <flux:main container>
+        {{ $slot }}
+    </flux:main>
+</x-layouts::app.header>
+```
+
+<a name="livewire-authentication-page-layout-variants"></a>
+#### أنماط تخطيط صفحات المصادقة
+
+تقدّم صفحات المصادقة المضمّنة في حزمة Livewire، مثل صفحة تسجيل الدخول وصفحة التسجيل، ثلاثة أنماط مختلفة للتخطيط أيضًا: «بسيط» (simple) و«بطاقة» (card) و«مقسوم» (split).
+
+لتغيير تخطيط المصادقة، عدّل التخطيط الذي يستخدمه الملف `resources/views/layouts/auth.blade.php` في تطبيقك:
+
+```blade
+<x-layouts::auth.split>
+    {{ $slot }}
+</x-layouts::auth.split>
+```
+
+<a name="authentication"></a>
+## المصادقة
+
+تستخدم جميع حزم البداية [Laravel Fortify](/docs/{{version}}/fortify) لمعالجة المصادقة. يوفّر Fortify المسارات والمتحكّمات والمنطق اللازم لتسجيل الدخول والتسجيل وإعادة تعيين كلمة المرور والتحقق من البريد الإلكتروني وغيرها.
+
+يسجّل Fortify تلقائيًا مسارات المصادقة التالية بحسب الميزات المفعّلة في ملف الإعدادات `config/fortify.php` في تطبيقك:
+
+<div class="overflow-auto">
+
+| المسار                             | الفعل | الوصف                               |
+| ---------------------------------- | ------ | ----------------------------------- |
+| `/login`                           | `GET`    | عرض نموذج تسجيل الدخول              |
+| `/login`                           | `POST`   | مصادقة المستخدم                     |
+| `/logout`                          | `POST`   | تسجيل خروج المستخدم                 |
+| `/register`                        | `GET`    | عرض نموذج التسجيل                   |
+| `/register`                        | `POST`   | إنشاء مستخدم جديد                   |
+| `/forgot-password`                 | `GET`    | عرض نموذج طلب إعادة تعيين كلمة المرور |
+| `/forgot-password`                 | `POST`   | إرسال رابط إعادة تعيين كلمة المرور  |
+| `/reset-password/{token}`          | `GET`    | عرض نموذج إعادة تعيين كلمة المرور   |
+| `/reset-password`                  | `POST`   | تحديث كلمة المرور                   |
+| `/email/verify`                    | `GET`    | عرض إشعار التحقق من البريد الإلكتروني |
+| `/email/verify/{id}/{hash}`        | `GET`    | التحقق من عنوان البريد الإلكتروني   |
+| `/email/verification-notification` | `POST`   | إعادة إرسال رسالة التحقق            |
+| `/user/confirm-password`           | `GET`    | عرض نموذج تأكيد كلمة المرور         |
+| `/user/confirm-password`           | `POST`   | تأكيد كلمة المرور                   |
+| `/two-factor-challenge`            | `GET`    | عرض نموذج تحدّي المصادقة الثنائية   |
+| `/two-factor-challenge`            | `POST`   | التحقق من رمز المصادقة الثنائية     |
+
+</div>
+
+يمكن استخدام أمر Artisan المسمى `php artisan route:list` لعرض جميع المسارات في تطبيقك.
+
+<a name="enabling-and-disabling-features"></a>
+### تفعيل الميزات وتعطيلها
+
+يمكنك التحكم في ميزات Fortify المفعّلة في تطبيقك من خلال ملف الإعدادات `config/fortify.php`:
+
+```php
+use Laravel\Fortify\Features;
+
+'features' => [
+    Features::registration(),
+    Features::resetPasswords(),
+    Features::emailVerification(),
+    Features::twoFactorAuthentication([
+        'confirm' => true,
+        'confirmPassword' => true,
+    ]),
+    Features::passkeys([
+        'confirmPassword' => true,
+    ]),
+],
+```
+
+لتعطيل ميزة، حوّل مدخل هذه الميزة في المصفوفة `features` إلى تعليق أو احذفه. فعلى سبيل المثال، احذف `Features::registration()` لتعطيل التسجيل العام.
+
+عند استخدام حزم البداية [React](#react) أو [Svelte](#svelte) أو [Vue](#vue)، ستحتاج أيضًا إلى إزالة أي إشارات إلى مسارات الميزة المعطّلة في شيفرة الواجهة الأمامية. فعلى سبيل المثال، إذا عطّلت التحقق من البريد الإلكتروني، فينبغي أن تزيل عمليات الاستيراد والإشارات إلى مسارات `verification` في مكوّنات React أو Svelte أو Vue. وهذا ضروري لأن حزم البداية هذه تستخدم Wayfinder لتوجيه آمن من حيث الأنواع (type-safe)، يولّد تعريفات المسارات وقت البناء. وإذا أشرت إلى مسارات لم تعد موجودة، فسيفشل بناء تطبيقك.
+
+<a name="customizing-actions"></a>
+### تخصيص إنشاء المستخدم وإعادة تعيين كلمة المرور
+
+عندما يسجّل مستخدم حسابًا أو يعيد تعيين كلمة مروره، يستدعي Fortify أصناف الإجراءات الموجودة في المجلد `app/Actions/Fortify` في تطبيقك:
+
+<div class="overflow-auto">
+
+| الملف                         | الوصف                                 |
+| ----------------------------- | ------------------------------------- |
+| `CreateNewUser.php`           | يتحقق من صحة بيانات المستخدمين الجدد وينشئهم |
+| `ResetUserPassword.php`       | يتحقق من صحة كلمات مرور المستخدمين ويحدّثها |
+| `PasswordValidationRules.php` | يعرّف قواعد التحقق من كلمة المرور     |
+
+</div>
+
+فعلى سبيل المثال، لتخصيص منطق التسجيل في تطبيقك، عدّل الإجراء `CreateNewUser`:
+
+```php
+public function create(array $input): User
+{
+    Validator::make($input, [
+        'name' => ['required', 'string', 'max:255'],
+        'email' => ['required', 'email', 'max:255', 'unique:users'],
+        'phone' => ['required', 'string', 'max:20'], // [tl! add]
+        'password' => $this->passwordRules(),
+    ])->validate();
+
+    return User::create([
+        'name' => $input['name'],
+        'email' => $input['email'],
+        'phone' => $input['phone'], // [tl! add]
+        'password' => Hash::make($input['password']),
+    ]);
+}
+```
+
+<a name="two-factor-authentication"></a>
+### المصادقة الثنائية
+
+تتضمن حزم البداية مصادقة ثنائية (2FA) مدمجة، تتيح للمستخدمين تأمين حساباتهم باستخدام أي تطبيق مصادقة متوافق مع TOTP. وتكون المصادقة الثنائية مفعّلة افتراضيًا عبر `Features::twoFactorAuthentication()` في ملف الإعدادات `config/fortify.php` في تطبيقك.
+
+يتطلب الخيار `confirm` أن يؤكّد المستخدمون رمز تحقق قبل تفعيل المصادقة الثنائية بالكامل، بينما يتطلب الخيار `confirmPassword` تأكيد كلمة المرور قبل تفعيل المصادقة الثنائية أو تعطيلها. لمزيد من التفاصيل، راجع [توثيق المصادقة الثنائية في Fortify](/docs/{{version}}/fortify#two-factor-authentication).
+
+<a name="passkeys"></a>
+### مفاتيح المرور
+
+تتضمن حزم البداية دعمًا مدمجًا لمفاتيح المرور (passkeys)، يتيح للمستخدمين تسجيل الدخول باستخدام Face ID أو Touch ID أو Windows Hello أو مفتاح أمان مادي بدلًا من كلمة المرور. وتكون مفاتيح المرور مفعّلة افتراضيًا عبر `Features::passkeys()` في ملف الإعدادات `config/fortify.php` في تطبيقك.
+
+يتطلب الخيار `confirmPassword` تأكيد كلمة المرور قبل أن يسجّل المستخدم مفتاح مرور أو يحذفه. لمزيد من التفاصيل، راجع [توثيق مفاتيح المرور في Fortify](/docs/{{version}}/fortify#passkeys).
+
+<a name="rate-limiting"></a>
+### تحديد المعدل
+
+يمنع تحديد المعدل (rate limiting) هجمات التخمين بالقوة الغاشمة ومحاولات تسجيل الدخول المتكررة من إغراق نقاط نهاية المصادقة لديك. ويمكنك تخصيص سلوك تحديد المعدل في Fortify داخل `FortifyServiceProvider` في تطبيقك:
+
+```php
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Cache\RateLimiting\Limit;
+
+RateLimiter::for('login', function ($request) {
+    return Limit::perMinute(5)->by($request->email.$request->ip());
+});
+```
+
+<a name="teams"></a>
+## الفرق
+
+يمكن أيضًا توليد حزم البداية React وSvelte وVue وLivewire مع دعم الفرق. وعند تفعيل ميزة الفرق، ينتمي كل مستخدم إلى فريق واحد أو أكثر، ويكون له فريق حالي. وأثناء التسجيل، يُمنح المستخدمون الجدد فريقًا شخصيًا تلقائيًا. كما تتضمن حزم البداية شاشات لإدارة الفرق، لإنشاء الفرق، والتبديل بينها، ودعوة الأعضاء، وتحديث تفاصيل الفريق.
+
+عندما يكون المسار مقيّدًا بالفريق الحالي، يُضمَّن الاسم المختصر (slug) للفريق الحالي في رابط URL. فعلى سبيل المثال، يصبح مسار لوحة التحكم `/{current_team}/dashboard`، بينما تستخدم صفحات إدارة الفرق مسارات مثل `settings/teams/{team}`. وعند استخدام معاملَي المسار `{current_team}` و`{team}`، تتأكد حزم البداية تلقائيًا من أن المستخدم المصادَق عليه ينتمي إلى الفريق المطلوب قبل السماح له بالوصول إلى المسار.
+
+ولتسهيل توليد روابط URL المراعية للفرق، تسجّل حزم البداية قيمًا افتراضية لروابط URL تخص الفريق الحالي للمستخدم المصادَق عليه. وهذا يتيح لاستدعاءات الدوال المساعدة مثل `route('dashboard')` أن تضمّن الاسم المختصر للفريق الحالي تلقائيًا. وعندما يسجّل المستخدم الدخول أو ينشئ حسابًا أو يبدّل الفريق، تحدّث حزم البداية الفريق الحالي وتجدّد هذه القيم الافتراضية، حتى تواصل الروابط المولَّدة استخدام سياق الفريق الصحيح.
+
+وعند إنشاء فريق أو إعادة تسميته، تمنع حزم البداية أيضًا المستخدمين من اختيار أسماء محجوزة قد تنتج أجزاء مسار غير آمنة أو متعارضة. فعلى سبيل المثال، لا يمكن استخدام الأسماء التي قد تتعارض مع بادئات المسارات مثل `settings` أو `login` أو `dashboard`.
+
+<a name="workos"></a>
+## مصادقة WorkOS AuthKit
+
+افتراضيًا، تستخدم حزم البداية React وSvelte وVue وLivewire جميعها نظام المصادقة المدمج في Laravel لتوفير تسجيل الدخول والتسجيل وإعادة تعيين كلمة المرور والتحقق من البريد الإلكتروني وغيرها. وإضافةً إلى ذلك، نقدّم لكل حزمة بداية نسخة بديلة تعمل بـ[WorkOS AuthKit](https://authkit.com) وتوفّر:
+
+<div class="content-list" markdown="1">
+
+- المصادقة الاجتماعية (Google وMicrosoft وGitHub وApple)
+- المصادقة بمفاتيح المرور
+- «Magic Auth» المعتمدة على البريد الإلكتروني
+- SSO
+
+</div>
+
+يتطلب استخدام WorkOS بوصفه مزوّد المصادقة [حسابًا في WorkOS](https://workos.com). وتقدّم WorkOS مصادقة مجانية للتطبيقات التي لا يتجاوز عدد مستخدميها النشطين شهريًا مليون مستخدم.
+
+لاستخدام WorkOS AuthKit بوصفه مزوّد المصادقة في تطبيقك، اختر خيار WorkOS عند إنشاء تطبيقك الجديد المعتمد على حزمة بداية عبر `laravel new`.
+
+<a name="configuring-your-workos-starter-kit"></a>
+### إعداد حزمة البداية الخاصة بـWorkOS
+
+بعد إنشاء تطبيق جديد باستخدام حزمة بداية تعمل بـWorkOS، ينبغي أن تضبط متغيرات البيئة `WORKOS_CLIENT_ID` و`WORKOS_API_KEY` و`WORKOS_REDIRECT_URL` في ملف `.env` الخاص بتطبيقك. ويجب أن تطابق هذه المتغيرات القيم التي توفّرها لك لوحة تحكم WorkOS لتطبيقك:
+
+```ini
+WORKOS_CLIENT_ID=your-client-id
+WORKOS_API_KEY=your-api-key
+WORKOS_REDIRECT_URL="${APP_URL}/authenticate"
+```
+
+وإضافةً إلى ذلك، ينبغي أن تضبط رابط URL للصفحة الرئيسية لتطبيقك في لوحة تحكم WorkOS. وهذا هو الرابط الذي سيُعاد توجيه المستخدمين إليه بعد تسجيل خروجهم من تطبيقك.
+
+<a name="configuring-authkit-authentication-methods"></a>
+#### إعداد طرق المصادقة في AuthKit
+
+عند استخدام حزمة بداية تعمل بـWorkOS، نوصي بتعطيل المصادقة بـ«البريد الإلكتروني + كلمة المرور» في إعدادات WorkOS AuthKit لتطبيقك، بحيث لا تجري مصادقة المستخدمين إلا عبر مزوّدي المصادقة الاجتماعية ومفاتيح المرور و«Magic Auth» وSSO. وبهذا يتجنب تطبيقك تمامًا التعامل مع كلمات مرور المستخدمين.
+
+<a name="configuring-authkit-session-timeouts"></a>
+#### إعداد مهلات الجلسة في AuthKit
+
+وإضافةً إلى ذلك، نوصي بضبط مهلة عدم النشاط للجلسة في WorkOS AuthKit بحيث تطابق حد مهلة الجلسة المضبوط في تطبيق Laravel لديك، وهو عادةً ساعتان.
+
+<a name="inertia-ssr"></a>
+### Inertia SSR
+
+حزم البداية React وSvelte وVue متوافقة مع إمكانات [التصيير في جانب الخادم (server-side rendering)](https://inertiajs.com/server-side-rendering) في Inertia. ولبناء حزمة (bundle) متوافقة مع Inertia SSR لتطبيقك، شغّل الأمر `build:ssr`:
+
+```shell
+npm run build:ssr
+```
+
+وللتسهيل، يتوفر أيضًا الأمر `composer dev:ssr`. يشغّل هذا الأمر خادم التطوير في Laravel وخادم Inertia SSR بعد بناء حزمة متوافقة مع SSR لتطبيقك، ما يتيح لك اختبار تطبيقك محليًا باستخدام محرك التصيير في جانب الخادم في Inertia:
+
+```shell
+composer dev:ssr
+```
+
+<a name="community-maintained-starter-kits"></a>
+### حزم البداية التي يصونها المجتمع
+
+عند إنشاء تطبيق Laravel جديد باستخدام مثبّت Laravel (Laravel installer)، يمكنك تمرير أي حزمة بداية يصونها المجتمع ومتاحة على Packagist إلى الراية `--using`:
+
+```shell
+laravel new my-app --using=example/starter-kit
+```
+
+<a name="creating-starter-kits"></a>
+#### إنشاء حزم البداية
+
+لضمان توفّر حزمة البداية للآخرين، ستحتاج إلى نشرها على [Packagist](https://packagist.org). وينبغي أن تعرّف حزمة البداية متغيرات البيئة التي تحتاج إليها في ملف `.env.example` الخاص بها، وأن تُدرج أي أوامر لازمة بعد التثبيت في المصفوفة `post-create-project-cmd` في ملف `composer.json` الخاص بحزمة البداية.
+
+<a name="faqs"></a>
+### الأسئلة الشائعة
+
+<a name="faq-upgrade"></a>
+#### كيف أرقّي حزمة البداية؟
+
+تمنحك كل حزمة بداية نقطة انطلاق متينة لتطبيقك القادم. وبفضل ملكيتك الكاملة للشيفرة، يمكنك التعديل والتخصيص وبناء تطبيقك تمامًا كما تتصوره. ومع ذلك، لا حاجة إلى تحديث حزمة البداية نفسها.
+
+<a name="faq-enable-email-verification"></a>
+#### كيف أفعّل التحقق من البريد الإلكتروني؟
+
+يمكن إضافة التحقق من البريد الإلكتروني بإلغاء التعليق عن استيراد `MustVerifyEmail` في النموذج `App/Models/User.php` والتأكد من أن النموذج ينفّذ (implement) الواجهة `MustVerifyEmail`:
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+// ...
+
+class User extends Authenticatable implements MustVerifyEmail
+{
+    // ...
+}
+```
+
+بعد التسجيل، سيتلقى المستخدمون رسالة بريد للتحقق. ولتقييد الوصول إلى مسارات معينة إلى أن يُتحقَّق من عنوان البريد الإلكتروني للمستخدم، أضِف البرمجية الوسيطة (middleware) `verified` إلى المسارات:
+
+```php
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('dashboard', function () {
+        return Inertia::render('dashboard');
+    })->name('dashboard');
+});
+```
+
+> [!NOTE]
+> لا يُشترط التحقق من البريد الإلكتروني عند استخدام نسخة [WorkOS](#workos) من حزم البداية.
+
+<a name="faq-modify-email-template"></a>
+#### كيف أعدّل قالب البريد الإلكتروني الافتراضي؟
+
+قد ترغب في تخصيص قالب البريد الإلكتروني الافتراضي ليتوافق أكثر مع هوية تطبيقك. ولتعديل هذا القالب، انشر عروض البريد الإلكتروني في تطبيقك بالأمر التالي:
+
+```shell
+php artisan vendor:publish --tag=laravel-mail
+```
+
+سيولّد هذا عدة ملفات في `resources/views/vendor/mail`. ويمكنك تعديل أي منها، إضافةً إلى الملف `resources/views/vendor/mail/themes/default.css`، لتغيير شكل قالب البريد الإلكتروني الافتراضي ومظهره.

@@ -1,0 +1,1180 @@
+# تحزيم الأصول (Vite)
+
+- [مقدمة](#introduction)
+- [التثبيت والإعداد](#installation)
+  - [تثبيت Node](#installing-node)
+  - [تثبيت Vite وإضافة Laravel](#installing-vite-and-laravel-plugin)
+  - [إعداد Vite](#configuring-vite)
+  - [تحميل السكربتات وأوراق الأنماط](#loading-your-scripts-and-styles)
+- [تشغيل Vite](#running-vite)
+- [العمل مع JavaScript](#working-with-scripts)
+  - [الأسماء المستعارة](#aliases)
+  - [Vue](#vue)
+  - [React](#react)
+  - [Svelte](#svelte)
+  - [Inertia](#inertia)
+  - [معالجة روابط URL](#url-processing)
+- [العمل مع أوراق الأنماط](#working-with-stylesheets)
+- [العمل مع الخطوط](#working-with-fonts)
+  - [مزوّدو الخطوط](#font-providers)
+  - [الخطوط المحلية](#local-fonts)
+  - [خيارات الخطوط](#font-options)
+- [العمل مع Blade والمسارات](#working-with-blade-and-routes)
+  - [معالجة الأصول الثابتة باستخدام Vite](#blade-processing-static-assets)
+  - [التحديث عند الحفظ](#blade-refreshing-on-save)
+  - [الأسماء المستعارة](#blade-aliases)
+- [الجلب المسبق للأصول](#asset-prefetching)
+- [روابط URL الأساسية المخصصة](#custom-base-urls)
+- [متغيرات البيئة](#environment-variables)
+- [تعطيل Vite في الاختبارات](#disabling-vite-in-tests)
+- [التصيير من جهة الخادم (SSR)](#ssr)
+- [سمات وسوم السكربتات وأوراق الأنماط](#script-and-style-attributes)
+  - [قيمة nonce لسياسة أمان المحتوى (CSP)](#content-security-policy-csp-nonce)
+  - [سلامة الموارد الفرعية (SRI)](#subresource-integrity-sri)
+  - [سمات إضافية](#arbitrary-attributes)
+- [التخصيص المتقدم](#advanced-customization)
+  - [مشاركة الموارد عبر الأصول المختلفة (CORS) لخادم التطوير](#cors)
+  - [تصحيح روابط URL لخادم التطوير](#correcting-dev-server-urls)
+
+<a name="introduction"></a>
+## مقدمة
+
+[Vite](https://vitejs.dev) أداة بناء حديثة للواجهة الأمامية، توفّر بيئة تطوير سريعة جدًا وتحزّم شيفرتك للإنتاج. عند بناء التطبيقات باستخدام Laravel، ستستخدم Vite عادةً لتحزيم ملفات CSS وJavaScript الخاصة بتطبيقك في أصول جاهزة للإنتاج.
+
+يتكامل Laravel مع Vite بسلاسة، إذ يوفّر إضافة رسمية (plugin) وتوجيه Blade (directive) لتحميل أصولك في بيئتي التطوير والإنتاج.
+
+<a name="installation"></a>
+## التثبيت والإعداد
+
+> [!NOTE]
+> يشرح التوثيق التالي كيفية تثبيت إضافة Laravel Vite وإعدادها يدويًا. لكن [حزم البداية (starter kits)](/docs/{{version}}/starter-kits) في Laravel تتضمن كل هذه التهيئة مسبقًا، وهي أسرع طريقة للبدء مع Laravel وVite.
+
+<a name="installing-node"></a>
+### تثبيت Node
+
+يجب أن تتأكد من تثبيت Node.js (الإصدار 16 فأحدث) وNPM قبل تشغيل Vite وإضافة Laravel:
+
+```shell
+node -v
+npm -v
+```
+
+يمكنك بسهولة تثبيت أحدث إصدار من Node وNPM باستخدام برامج التثبيت الرسومية البسيطة من [موقع Node الرسمي](https://nodejs.org/en/download/). أو، إذا كنت تستخدم [Laravel Sail](https://laravel.com/docs/{{version}}/sail)، فيمكنك استدعاء Node وNPM عبر Sail:
+
+```shell
+./vendor/bin/sail node -v
+./vendor/bin/sail npm -v
+```
+
+<a name="installing-vite-and-laravel-plugin"></a>
+### تثبيت Vite وإضافة Laravel
+
+ستجد في تثبيت Laravel جديد ملف `package.json` في جذر بنية مجلدات تطبيقك. يتضمن ملف `package.json` الافتراضي كل ما تحتاجه للبدء باستخدام Vite وإضافة Laravel. يمكنك تثبيت تبعيات الواجهة الأمامية لتطبيقك عبر NPM:
+
+```shell
+npm install
+```
+
+<a name="configuring-vite"></a>
+### إعداد Vite
+
+تُضبط إعدادات Vite عبر ملف `vite.config.js` في جذر مشروعك. يمكنك تخصيص هذا الملف بحسب احتياجاتك، كما يمكنك تثبيت أي إضافات أخرى يتطلبها تطبيقك، مثل `@vitejs/plugin-react` أو `@sveltejs/vite-plugin-svelte` أو `@vitejs/plugin-vue`.
+
+تتطلب إضافة Laravel Vite أن تحدّد نقاط الدخول (entry points) لتطبيقك. ويمكن أن تكون ملفات JavaScript أو CSS، وتشمل اللغات المعالَجة مسبقًا مثل TypeScript وJSX وTSX وSass.
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel([
+            'resources/css/app.css',
+            'resources/js/app.js',
+        ]),
+    ],
+});
+```
+
+إذا كنت تبني تطبيق صفحة واحدة (SPA)، بما في ذلك التطبيقات المبنية باستخدام Inertia، فإن Vite يعمل بأفضل شكل دون نقاط دخول CSS:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel([
+            'resources/css/app.css', // [tl! remove]
+            'resources/js/app.js',
+        ]),
+    ],
+});
+```
+
+بدلًا من ذلك، يجب أن تستورد ملفات CSS عبر JavaScript. وعادةً يتم ذلك في ملف `resources/js/app.js` الخاص بتطبيقك:
+
+```js
+import './bootstrap';
+import '../css/app.css'; // [tl! add]
+```
+
+تدعم إضافة Laravel أيضًا نقاط دخول متعددة وخيارات إعداد متقدمة مثل [نقاط دخول SSR](#ssr).
+
+<a name="working-with-a-secure-development-server"></a>
+#### العمل مع خادم تطوير آمن
+
+إذا كان خادم الويب المحلي الخاص بالتطوير يخدم تطبيقك عبر HTTPS، فقد تواجه مشكلات في الاتصال بخادم تطوير Vite.
+
+إذا كنت تستخدم [Laravel Herd](https://herd.laravel.com) وقد أمّنت الموقع، أو تستخدم [Laravel Valet](/docs/{{version}}/valet) وقد نفّذت [أمر secure](/docs/{{version}}/valet#securing-sites) على تطبيقك، فإن إضافة Laravel Vite ستكتشف شهادة TLS المولّدة وتستخدمها تلقائيًا نيابةً عنك.
+
+وإذا أمّنت الموقع باستخدام مضيف لا يطابق اسم مجلد التطبيق، فيمكنك تحديد المضيف يدويًا في ملف `vite.config.js` الخاص بتطبيقك:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            // ...
+            detectTls: 'my-app.test', // [tl! add]
+        }),
+    ],
+});
+```
+
+عند استخدام خادم ويب آخر، يجب أن تولّد شهادة موثوقة وتضبط إعدادات Vite يدويًا ليستخدم الشهادات المولّدة:
+
+```js
+// ...
+import fs from 'fs'; // [tl! add]
+
+const host = 'my-app.test'; // [tl! add]
+
+export default defineConfig({
+    // ...
+    server: { // [tl! add]
+        host, // [tl! add]
+        hmr: { host }, // [tl! add]
+        https: { // [tl! add]
+            key: fs.readFileSync(`/path/to/${host}.key`), // [tl! add]
+            cert: fs.readFileSync(`/path/to/${host}.crt`), // [tl! add]
+        }, // [tl! add]
+    }, // [tl! add]
+});
+```
+
+إذا تعذّر عليك توليد شهادة موثوقة لنظامك، فيمكنك تثبيت وإعداد [إضافة @vitejs/plugin-basic-ssl](https://github.com/vitejs/vite-plugin-basic-ssl). وعند استخدام شهادات غير موثوقة، ستحتاج إلى قبول تحذير الشهادة لخادم تطوير Vite في متصفحك، باتباع رابط «Local» في سطر الأوامر عند تشغيل الأمر `npm run dev`.
+
+<a name="configuring-hmr-in-sail-on-wsl2"></a>
+#### تشغيل خادم التطوير في Sail على WSL2
+
+عند تشغيل خادم تطوير Vite داخل [Laravel Sail](/docs/{{version}}/sail) على نظام Windows Subsystem for Linux 2 (WSL2)، يجب أن تضيف الإعداد التالي إلى ملف `vite.config.js` لضمان قدرة المتصفح على التواصل مع خادم التطوير:
+
+```js
+// ...
+
+export default defineConfig({
+    // ...
+    server: { // [tl! add:start]
+        hmr: {
+            host: 'localhost',
+        },
+    }, // [tl! add:end]
+});
+```
+
+وإذا لم تنعكس تغييرات ملفاتك في المتصفح أثناء تشغيل خادم التطوير، فقد تحتاج أيضًا إلى إعداد [الخيار server.watch.usePolling](https://vitejs.dev/config/server-options.html#server-watch) في Vite.
+
+<a name="loading-your-scripts-and-styles"></a>
+### تحميل السكربتات وأوراق الأنماط
+
+بعد إعداد نقاط دخول Vite، يمكنك الآن الإشارة إليها في توجيه Blade المسمى `@vite()` الذي تضيفه إلى وسم `<head>` في القالب الجذري لتطبيقك:
+
+```blade
+<!DOCTYPE html>
+<head>
+    {{-- ... --}}
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+```
+
+وإذا كنت تستورد ملفات CSS عبر JavaScript، فيكفي أن تضمّن نقطة دخول JavaScript فقط:
+
+```blade
+<!DOCTYPE html>
+<head>
+    {{-- ... --}}
+
+    @vite('resources/js/app.js')
+</head>
+```
+
+يكتشف التوجيه `@vite` خادم تطوير Vite تلقائيًا ويحقن عميل Vite لتفعيل استبدال الوحدات الفوري (Hot Module Replacement). وفي وضع البناء، يحمّل التوجيه أصولك المصرّفة ذات الإصدارات (versioned)، بما فيها أي ملفات CSS مستوردة.
+
+وإذا لزم الأمر، يمكنك أيضًا تحديد مسار البناء لأصولك المصرّفة عند استدعاء التوجيه `@vite`:
+
+```blade
+<!doctype html>
+<head>
+    {{-- Given build path is relative to public path. --}}
+
+    @vite('resources/js/app.js', 'vendor/courier/build')
+</head>
+```
+
+<a name="inline-assets"></a>
+#### الأصول المضمّنة
+
+قد يلزم أحيانًا تضمين المحتوى الخام للأصول بدلًا من الربط برابط URL للأصل الذي يحمل رقم الإصدار. فعلى سبيل المثال، قد تحتاج إلى تضمين محتوى الأصل مباشرةً في صفحتك عند تمرير محتوى HTML إلى مولّد PDF. يمكنك إخراج محتوى أصول Vite باستخدام التابع `content` الذي توفّره الواجهة الساكنة (facade) المسماة `Vite`:
+
+```blade
+@use('Illuminate\Support\Facades\Vite')
+
+<!doctype html>
+<head>
+    {{-- ... --}}
+
+    <style>
+        {!! Vite::content('resources/css/app.css') !!}
+    </style>
+    <script>
+        {!! Vite::content('resources/js/app.js') !!}
+    </script>
+</head>
+```
+
+<a name="running-vite"></a>
+## تشغيل Vite
+
+توجد طريقتان لتشغيل Vite. يمكنك تشغيل خادم التطوير عبر الأمر `dev`، وهو مفيد أثناء التطوير المحلي. سيكتشف خادم التطوير التغييرات في ملفاتك تلقائيًا ويعكسها فورًا في أي نوافذ متصفح مفتوحة.
+
+أو يمكنك تنفيذ الأمر `build`، الذي يضيف أرقام الإصدارات إلى أصول تطبيقك ويحزّمها ويجهّزها للنشر في بيئة الإنتاج:
+
+```shell
+# Run the Vite development server...
+npm run dev
+
+# Build and version the assets for production...
+npm run build
+```
+
+وإذا كنت تشغّل خادم التطوير في [Sail](/docs/{{version}}/sail) على WSL2، فقد تحتاج إلى بعض [خيارات الإعداد الإضافية](#configuring-hmr-in-sail-on-wsl2).
+
+<a name="working-with-scripts"></a>
+## العمل مع JavaScript
+
+<a name="aliases"></a>
+### الأسماء المستعارة
+
+افتراضيًا، توفّر إضافة Laravel اسمًا مستعارًا (alias) شائعًا يساعدك على الانطلاق بسرعة واستيراد أصول تطبيقك بسهولة:
+
+```js
+{
+    '@' => '/resources/js'
+}
+```
+
+يمكنك استبدال الاسم المستعار `'@'` بإضافة اسم مستعار خاص بك في ملف الإعدادات `vite.config.js`:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel(['resources/ts/app.tsx']),
+    ],
+    resolve: {
+        alias: {
+            '@': '/resources/ts',
+        },
+    },
+});
+```
+
+<a name="vue"></a>
+### Vue
+
+إذا أردت بناء واجهتك الأمامية باستخدام إطار العمل [Vue](https://vuejs.org/)، فستحتاج أيضًا إلى تثبيت الإضافة `@vitejs/plugin-vue`:
+
+```shell
+npm install --save-dev @vitejs/plugin-vue
+```
+
+يمكنك بعد ذلك تضمين الإضافة في ملف الإعدادات `vite.config.js`. وتوجد بعض الخيارات الإضافية التي ستحتاج إليها عند استخدام إضافة Vue مع Laravel:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import vue from '@vitejs/plugin-vue';
+
+export default defineConfig({
+    plugins: [
+        laravel(['resources/js/app.js']),
+        vue({
+            template: {
+                transformAssetUrls: {
+                    // The Vue plugin will re-write asset URLs, when referenced
+                    // in Single File Components, to point to the Laravel web
+                    // server. Setting this to `null` allows the Laravel plugin
+                    // to instead re-write asset URLs to point to the Vite
+                    // server instead.
+                    base: null,
+
+                    // The Vue plugin will parse absolute URLs and treat them
+                    // as absolute paths to files on disk. Setting this to
+                    // `false` will leave absolute URLs un-touched so they can
+                    // reference assets in the public directory as expected.
+                    includeAbsolute: false,
+                },
+            },
+        }),
+    ],
+});
+```
+
+> [!NOTE]
+> تتضمن [حزم البداية (starter kits)](/docs/{{version}}/starter-kits) في Laravel مسبقًا الإعدادات الصحيحة لـLaravel وVue وVite. وتوفّر حزم البداية هذه أسرع طريقة للبدء مع Laravel وVue وVite.
+
+<a name="react"></a>
+### React
+
+إذا أردت بناء واجهتك الأمامية باستخدام إطار العمل [React](https://reactjs.org/)، فستحتاج أيضًا إلى تثبيت الإضافة `@vitejs/plugin-react`:
+
+```shell
+npm install --save-dev @vitejs/plugin-react
+```
+
+يمكنك بعد ذلك تضمين الإضافة في ملف الإعدادات `vite.config.js`:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+    plugins: [
+        laravel(['resources/js/app.jsx']),
+        react(),
+    ],
+});
+```
+
+يجب أن تتأكد من أن أي ملفات تحتوي على JSX لها الامتداد `.jsx` أو `.tsx`، مع تذكّر تحديث نقطة الدخول، عند الحاجة، كما [هو موضح أعلاه](#configuring-vite).
+
+ستحتاج أيضًا إلى تضمين توجيه Blade الإضافي `@viteReactRefresh` إلى جانب التوجيه `@vite` الموجود لديك.
+
+```blade
+@viteReactRefresh
+@vite('resources/js/app.jsx')
+```
+
+يجب استدعاء التوجيه `@viteReactRefresh` قبل التوجيه `@vite`.
+
+> [!NOTE]
+> تتضمن [حزم البداية (starter kits)](/docs/{{version}}/starter-kits) في Laravel مسبقًا الإعدادات الصحيحة لـLaravel وReact وVite. وتوفّر حزم البداية هذه أسرع طريقة للبدء مع Laravel وReact وVite.
+
+<a name="svelte"></a>
+### Svelte
+
+إذا أردت بناء واجهتك الأمامية باستخدام إطار العمل [Svelte](https://svelte.dev/)، فستحتاج أيضًا إلى تثبيت الإضافة `@sveltejs/vite-plugin-svelte`:
+
+```shell
+npm install --save-dev @sveltejs/vite-plugin-svelte
+```
+
+يمكنك بعد ذلك تضمين الإضافة في ملف الإعدادات `vite.config.js`.
+
+```js
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+import laravel from 'laravel-vite-plugin';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [
+    laravel({
+      input: ['resources/js/app.ts'],
+      ssr: 'resources/js/ssr.ts',
+      refresh: true,
+    }),
+    svelte(),
+  ],
+});
+```
+
+> [!NOTE]
+> تتضمن [حزم البداية (starter kits)](/docs/{{version}}/starter-kits) في Laravel مسبقًا الإعدادات الصحيحة لـLaravel وSvelte وVite. وتوفّر حزم البداية هذه أسرع طريقة للبدء مع Laravel وSvelte وVite.
+
+<a name="inertia"></a>
+### Inertia
+
+توفّر إضافة Laravel Vite دالة مريحة باسم `resolvePageComponent` تساعدك على استخراج مكوّنات صفحات Inertia. وفيما يلي مثال على استخدام هذه الدالة المساعدة مع Vue 3؛ لكن يمكنك أيضًا استخدام الدالة في أطر عمل أخرى مثل React أو Svelte:
+
+```js
+import { createApp, h } from 'vue';
+import { createInertiaApp } from '@inertiajs/vue3';
+import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+
+createInertiaApp({
+  resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
+  setup({ el, App, props, plugin }) {
+    createApp({ render: () => h(App, props) })
+      .use(plugin)
+      .mount(el)
+  },
+});
+```
+
+وإذا كنت تستخدم ميزة تقسيم الشيفرة (code splitting) في Vite مع Inertia، فنوصي بإعداد [الجلب المسبق للأصول](#asset-prefetching).
+
+> [!NOTE]
+> تتضمن [حزم البداية (starter kits)](/docs/{{version}}/starter-kits) في Laravel مسبقًا الإعدادات الصحيحة لـLaravel وInertia وVite. وتوفّر حزم البداية هذه أسرع طريقة للبدء مع Laravel وInertia وVite.
+
+<a name="url-processing"></a>
+### معالجة روابط URL
+
+عند استخدام Vite والإشارة إلى الأصول في HTML أو CSS أو JS الخاصة بتطبيقك، توجد بعض المحاذير التي ينبغي مراعاتها. أولًا، إذا أشرت إلى الأصول بمسار مطلق، فلن يضمّن Vite الأصل في البناء؛ لذلك يجب أن تتأكد من أن الأصل متاح في المجلد العام (public) لديك. ويجب تجنب المسارات المطلقة عند استخدام [نقطة دخول CSS مخصصة](#configuring-vite)، لأن المتصفحات ستحاول أثناء التطوير تحميل هذه المسارات من خادم تطوير Vite الذي تُستضاف عليه ملفات CSS، لا من المجلد العام.
+
+وعند الإشارة إلى مسارات الأصول النسبية، يجب أن تتذكر أن هذه المسارات نسبية إلى الملف الذي يشير إليها. وأي أصول يُشار إليها بمسار نسبي سيعيد Vite كتابتها وإضافة أرقام الإصدارات إليها وتحزيمها.
+
+تأمّل بنية المشروع التالية:
+
+```text
+public/
+  taylor.png
+resources/
+  js/
+    Pages/
+      Welcome.vue
+  images/
+    abigail.png
+```
+
+يوضح المثال التالي كيف يتعامل Vite مع روابط URL النسبية والمطلقة:
+
+```html
+<!-- This asset is not handled by Vite and will not be included in the build -->
+<img src="/taylor.png">
+
+<!-- This asset will be re-written, versioned, and bundled by Vite -->
+<img src="../../images/abigail.png">
+```
+
+<a name="working-with-stylesheets"></a>
+## العمل مع أوراق الأنماط
+
+> [!NOTE]
+> تتضمن [حزم البداية (starter kits)](/docs/{{version}}/starter-kits) في Laravel مسبقًا الإعدادات الصحيحة لـTailwind وVite. أو، إذا أردت استخدام Tailwind مع Laravel دون استخدام إحدى حزم البداية، فاطّلع على [دليل تثبيت Tailwind لـLaravel](https://tailwindcss.com/docs/guides/laravel).
+
+تتضمن جميع تطبيقات Laravel مسبقًا Tailwind وملف `vite.config.js` مُعدًّا إعدادًا صحيحًا. لذلك ما عليك سوى تشغيل خادم تطوير Vite، أو تنفيذ الأمر `dev` في Composer، الذي يشغّل خادمي تطوير Laravel وVite معًا:
+
+```shell
+composer run dev
+```
+
+يمكنك وضع شيفرة CSS الخاصة بتطبيقك في الملف `resources/css/app.css`.
+
+<a name="working-with-fonts"></a>
+## العمل مع الخطوط
+
+يمكن لإضافة Laravel Vite خدمة خطوط محسّنة مستضافة ذاتيًا لتطبيقك. عند إعداد الخطوط، تجلب الإضافة ملفات الخطوط المطلوبة، وتصدرها بوصفها أصول Vite، وتولّد CSS الخاص بالخطوط، وتكتب بيان خطوط (font manifest) يمكن أن يستخدمه [التوجيه `@fonts`](/docs/{{version}}/blade#fonts) في Blade.
+
+لإعداد الخطوط، استورد دالة مساعدة واحدة أو أكثر من دوال مزوّدي الخطوط من `laravel-vite-plugin/fonts` وأضفها إلى الخيار `fonts` في إضافة Laravel:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import { google } from 'laravel-vite-plugin/fonts';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: 'resources/js/app.js',
+            fonts: [
+                google('Inter', {
+                    alias: 'sans',
+                    weights: [400, 500, 600, 700],
+                    styles: ['normal', 'italic'],
+                    subsets: ['latin'],
+                    display: 'swap',
+                    preload: [
+                        { weight: 400 },
+                        { weight: 700 },
+                    ],
+                    fallbacks: ['system-ui', 'sans-serif'],
+                }),
+            ],
+        }),
+    ],
+});
+```
+
+في هذا المثال، سيكون الخط `Inter` متاحًا عبر الاسم المستعار `sans`. وستولّد الإضافة متغير CSS باسم `--font-sans` وصنفًا مساعدًا (utility class) باسم `.font-sans` يطبّق مكدّس الخطوط المولّد.
+
+<a name="font-providers"></a>
+### مزوّدو الخطوط
+
+تتضمن إضافة Laravel Vite دوال مساعدة لمزوّدي Google Fonts وBunny Fonts وFontsource والخطوط المحلية:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import { bunny, fontsource, google, local } from 'laravel-vite-plugin/fonts';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: 'resources/js/app.js',
+            fonts: [
+                google('Inter', { alias: 'sans' }),
+                bunny('Figtree', { alias: 'body' }),
+                fontsource('JetBrains Mono', { alias: 'mono' }),
+                local('Brand Sans', {
+                    alias: 'brand',
+                    src: 'resources/fonts/brand-sans',
+                }),
+            ],
+        }),
+    ],
+});
+```
+
+يقرأ المزوّد `fontsource` الخطوط من حزمة Fontsource مثبّتة. وافتراضيًا يُشتق اسم الحزمة من عائلة الخط، مثل `@fontsource/jetbrains-mono`. وإذا كان تطبيقك يستخدم اسم حزمة مختلفًا، فيمكنك تحديده باستخدام الخيار `package`.
+
+<a name="local-fonts"></a>
+### الخطوط المحلية
+
+عند استخدام الخطوط المحلية، يمكن أن يشير الخيار `src` إلى ملف خط واحد أو مجلد أو نمط glob. ستكتشف الإضافة ملفات الخطوط المدعومة وتستنتج وزنها ونمطها من أسماء ملفاتها:
+
+```js
+local('Brand Sans', {
+    alias: 'brand',
+    src: 'resources/fonts/brand-sans/*.woff2',
+})
+```
+
+وإذا احتجت إلى تحكم كامل في أشكال الخط المتاحة (variants)، فيمكنك تعريفها صراحةً باستخدام الخيار `variants`:
+
+```js
+local('Brand Sans', {
+    alias: 'brand',
+    variants: [
+        { src: 'resources/fonts/BrandSans-Regular.woff2', weight: 400 },
+        { src: 'resources/fonts/BrandSans-Italic.woff2', weight: 400, style: 'italic' },
+        { src: ['resources/fonts/BrandSans-Bold.woff2', 'resources/fonts/BrandSans-Bold.ttf'], weight: 700 },
+    ],
+})
+```
+
+<a name="font-options"></a>
+### خيارات الخطوط
+
+بحسب المزوّد، قد تقبل تعريفات الخطوط عدة خيارات تتيح لك تخصيص CSS الخطوط المولّد:
+
+<div class="content-list" markdown="1">
+
+- يحدّد `alias` الاسم الذي يستخدمه التوجيه `@fonts` في Blade، وقيمته الافتراضية الاسم المختصر (slug) لعائلة الخط.
+- يحدّد `variable` متغير CSS المولّد، وقيمته الافتراضية `--font-{alias}`.
+- يحدّد `weights` أوزان الخطوط البعيدة أو خطوط Fontsource التي يجب جلبها، وقيمته الافتراضية `[400]`.
+- يحدّد `styles` أنماط الخطوط البعيدة أو خطوط Fontsource التي يجب جلبها، وقيمته الافتراضية `['normal']`.
+- يحدّد `subsets` المجموعات الفرعية للخطوط البعيدة أو خطوط Fontsource التي يجب جلبها، وقيمته الافتراضية `['latin']`.
+- يحدّد `display` قيمة `font-display`، وقيمته الافتراضية `swap`.
+- يتحكم `preload` في أشكال الخطوط (variants) بصيغة WOFF2 التي يجب تحميلها مسبقًا. ويمكن أن تكون قيمة هذا الخيار `true` أو `false` أو مصفوفة من محددات `{ weight, style }`.
+- يحدّد `fallbacks` الخطوط الاحتياطية الإضافية التي يجب إلحاقها بمكدّس الخطوط المولّد.
+- يحاول `optimizedFallbacks` توليد وجوه خطوط احتياطية معدّلة المقاييس باستخدام الحزمة الاختيارية `fontaine`، وقيمته الافتراضية `true`.
+
+</div>
+
+تتطلب الخطوط الاحتياطية المحسّنة الحزمة `fontaine`، وهي غير مثبّتة افتراضيًا. وإذا أردت أن يولّد Laravel وجوه خطوط احتياطية معدّلة المقاييس، فيجب أن تثبّت `fontaine` بوصفها تبعية تطوير:
+
+```shell
+npm install --save-dev fontaine
+```
+
+وإذا لم تكن `fontaine` مثبّتة أو تعذّرت عليها قراءة ملف خط، فسيتخطى Laravel الخط الاحتياطي المحسّن لذلك الخط ويواصل استخدام أي خطوط مُعدّة عبر الخيار `fallbacks`.
+
+تُحدَّد الخطوط المحلية من الخيار `src` أو `variants` الموصوف أعلاه، بدلًا من استخدام `weights` و`styles` و`subsets`.
+
+<a name="working-with-blade-and-routes"></a>
+## العمل مع Blade والمسارات
+
+<a name="blade-processing-static-assets"></a>
+### معالجة الأصول الثابتة باستخدام Vite
+
+عند الإشارة إلى الأصول في ملفات JavaScript أو CSS، يعالجها Vite ويضيف أرقام الإصدارات إليها تلقائيًا. وإضافةً إلى ذلك، عند بناء تطبيقات تعتمد على Blade، يستطيع Vite أيضًا معالجة الأصول الثابتة التي تشير إليها في قوالب Blade فقط وإضافة أرقام الإصدارات إليها.
+
+لكن لتحقيق ذلك، يجب أن تجعل Vite على علم بأصولك بتحديدها في الخيار `assets` الخاص بالإضافة. هذا الخيار مخصص للملفات الثابتة التي تريد الإشارة إليها مباشرةً باستخدام `Vite::asset`. وإذا أردت أن يولّد Laravel CSS الخطوط وروابط التحميل المسبق، فاستخدم بدلًا من ذلك [الخيار `fonts`](#working-with-fonts).
+
+فعلى سبيل المثال، إذا أردت معالجة جميع الصور المخزّنة في `resources/images` وجميع الخطوط المخزّنة في `resources/fonts` وإضافة أرقام الإصدارات إليها، فيجب أن تضيف ما يلي إلى إعدادات Vite:
+
+```js
+laravel({
+    input: 'resources/js/app.js',
+    assets: ['resources/images/**', 'resources/fonts/**'],
+})
+```
+
+سيعالج Vite هذه الأصول الآن عند تشغيل `npm run build`. ويمكنك بعد ذلك الإشارة إلى هذه الأصول في قوالب Blade باستخدام التابع `Vite::asset`، الذي يُرجع رابط URL للأصل المعطى متضمنًا رقم الإصدار:
+
+```blade
+<img src="{{ Vite::asset('resources/images/logo.png') }}">
+```
+
+> [!NOTE]
+> قبل الإصدار 3 من إضافة Laravel Vite، كان يجب استيراد الأصول الثابتة في نقطة دخول تطبيقك باستخدام `import.meta.glob`. وقد أُضيف الخيار `assets` بسبب التغييرات في Vite 8.
+
+<a name="blade-refreshing-on-save"></a>
+### التحديث عند الحفظ
+
+عندما يُبنى تطبيقك باستخدام التصيير التقليدي من جهة الخادم مع Blade، يستطيع Vite تحسين سير عملك أثناء التطوير بتحديث المتصفح تلقائيًا عند إجراء تغييرات على ملفات العروض (views) في تطبيقك. وللبدء، يكفي أن تحدّد الخيار `refresh` بالقيمة `true`.
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            // ...
+            refresh: true,
+        }),
+    ],
+});
+```
+
+عندما تكون قيمة الخيار `refresh` هي `true`، فإن حفظ الملفات في المجلدات التالية سيجعل المتصفح يحدّث الصفحة كاملة أثناء تشغيل `npm run dev`:
+
+- `app/Livewire/**`
+- `app/View/Components/**`
+- `lang/**`
+- `resources/lang/**`
+- `resources/views/**`
+- `routes/**`
+
+مراقبة المجلد `routes/**` مفيدة إذا كنت تستخدم [Ziggy](https://github.com/tighten/ziggy) لتوليد روابط المسارات داخل الواجهة الأمامية لتطبيقك.
+
+وإذا لم تناسب هذه المسارات الافتراضية احتياجاتك، فيمكنك تحديد قائمتك الخاصة من المسارات المراد مراقبتها:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            // ...
+            refresh: ['resources/views/**'],
+        }),
+    ],
+});
+```
+
+خلف الكواليس، تستخدم إضافة Laravel Vite الحزمة [vite-plugin-full-reload](https://github.com/ElMassimo/vite-plugin-full-reload)، التي توفّر بعض خيارات الإعداد المتقدمة لضبط سلوك هذه الميزة. وإذا احتجت إلى هذا المستوى من التخصيص، فيمكنك تقديم تعريف `config`:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            // ...
+            refresh: [{
+                paths: ['path/to/watch/**'],
+                config: { delay: 300 }
+            }],
+        }),
+    ],
+});
+```
+
+<a name="blade-aliases"></a>
+### الأسماء المستعارة
+
+من الشائع في تطبيقات JavaScript [إنشاء أسماء مستعارة](#aliases) للمجلدات التي يُشار إليها باستمرار. لكن يمكنك أيضًا إنشاء أسماء مستعارة لاستخدامها في Blade باستخدام التابع `macro` في الصنف `Illuminate\Support\Facades\Vite`. وعادةً يجب تعريف «الماكرو» (macros) داخل التابع `boot` في [مزوّد خدمة (service provider)](/docs/{{version}}/providers):
+
+```php
+/**
+ * Bootstrap any application services.
+ */
+public function boot(): void
+{
+    Vite::macro('image', fn (string $asset) => $this->asset("resources/images/{$asset}"));
+}
+```
+
+بعد تعريف الماكرو، يمكن استدعاؤه داخل قوالبك. فعلى سبيل المثال، يمكننا استخدام الماكرو `image` المعرّف أعلاه للإشارة إلى أصل موجود في `resources/images/logo.png`:
+
+```blade
+<img src="{{ Vite::image('logo.png') }}" alt="Laravel Logo">
+```
+
+<a name="asset-prefetching"></a>
+## الجلب المسبق للأصول
+
+عند بناء تطبيق صفحة واحدة (SPA) باستخدام ميزة تقسيم الشيفرة في Vite، تُجلب الأصول المطلوبة عند كل انتقال بين الصفحات. وقد يؤدي هذا السلوك إلى تأخر تصيير الواجهة. وإذا كانت هذه مشكلة في إطار عمل الواجهة الأمامية الذي تستخدمه، فإن Laravel يتيح جلب أصول JavaScript وCSS الخاصة بتطبيقك جلبًا استباقيًا عند التحميل الأول للصفحة.
+
+يمكنك توجيه Laravel إلى الجلب المسبق الاستباقي لأصولك باستدعاء التابع `Vite::prefetch` في التابع `boot` في [مزوّد خدمة](/docs/{{version}}/providers):
+
+```php
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\Facades\Vite;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        // ...
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        Vite::prefetch(concurrency: 3);
+    }
+}
+```
+
+في المثال أعلاه، ستُجلب الأصول مسبقًا بحد أقصى `3` تنزيلات بالتزامن (concurrently) عند كل تحميل للصفحة. يمكنك تعديل عدد التنزيلات التي تجري بالتزامن بما يناسب احتياجات تطبيقك، أو عدم تحديد حد للتزامن إذا كان على التطبيق تنزيل جميع الأصول دفعة واحدة:
+
+```php
+/**
+ * Bootstrap any application services.
+ */
+public function boot(): void
+{
+    Vite::prefetch();
+}
+```
+
+افتراضيًا، يبدأ الجلب المسبق عند إطلاق [حدث _load_ للصفحة](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event). وإذا أردت تخصيص وقت بدء الجلب المسبق، فيمكنك تحديد حدث يستمع إليه Vite:
+
+```php
+/**
+ * Bootstrap any application services.
+ */
+public function boot(): void
+{
+    Vite::prefetch(event: 'vite:prefetch');
+}
+```
+
+بالنظر إلى الشيفرة أعلاه، سيبدأ الجلب المسبق الآن عندما تطلق الحدث `vite:prefetch` يدويًا على الكائن `window`. فعلى سبيل المثال، يمكنك جعل الجلب المسبق يبدأ بعد ثلاث ثوانٍ من تحميل الصفحة:
+
+```html
+<script>
+    addEventListener('load', () => setTimeout(() => {
+        dispatchEvent(new Event('vite:prefetch'))
+    }, 3000))
+</script>
+```
+
+<a name="custom-base-urls"></a>
+## روابط URL الأساسية المخصصة
+
+إذا نُشرت أصولك المصرّفة بواسطة Vite على نطاق منفصل عن تطبيقك، كأن يكون عبر شبكة توصيل المحتوى (CDN)، فيجب أن تحدّد متغير البيئة `ASSET_URL` في ملف `.env` الخاص بتطبيقك:
+
+```env
+ASSET_URL=https://cdn.example.com
+```
+
+بعد إعداد رابط URL الخاص بالأصول، ستُضاف القيمة المُعدّة بادئةً إلى جميع روابط URL المعاد كتابتها لأصولك:
+
+```text
+https://cdn.example.com/build/assets/app.9dce8d17.js
+```
+
+تذكّر أن [Vite لا يعيد كتابة روابط URL المطلقة](#url-processing)، لذلك لن تُضاف إليها هذه البادئة.
+
+<a name="environment-variables"></a>
+## متغيرات البيئة
+
+يمكنك حقن متغيرات البيئة في شيفرة JavaScript بإضافة البادئة `VITE_` إليها في ملف `.env` الخاص بتطبيقك:
+
+```env
+VITE_SENTRY_DSN_PUBLIC=http://example.com
+```
+
+ويمكنك الوصول إلى متغيرات البيئة المحقونة عبر الكائن `import.meta.env`:
+
+```js
+import.meta.env.VITE_SENTRY_DSN_PUBLIC
+```
+
+<a name="disabling-vite-in-tests"></a>
+## تعطيل Vite في الاختبارات
+
+يحاول تكامل Laravel مع Vite العثور على أصولك أثناء تشغيل اختباراتك، مما يتطلب منك إما تشغيل خادم تطوير Vite أو بناء أصولك.
+
+وإذا فضّلت محاكاة (mock) Vite أثناء الاختبار، فيمكنك استدعاء التابع `withoutVite`، وهو متاح في أي اختبارات توسّع الصنف `TestCase` في Laravel:
+
+```php tab=Pest
+test('without vite example', function () {
+    $this->withoutVite();
+
+    // ...
+});
+```
+
+```php tab=PHPUnit
+use Tests\TestCase;
+
+class ExampleTest extends TestCase
+{
+    public function test_without_vite_example(): void
+    {
+        $this->withoutVite();
+
+        // ...
+    }
+}
+```
+
+وإذا أردت تعطيل Vite في جميع الاختبارات، فيمكنك استدعاء التابع `withoutVite` من التابع `setUp` في الصنف الأساسي `TestCase` لديك:
+
+```php
+<?php
+
+namespace Tests;
+
+use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+
+abstract class TestCase extends BaseTestCase
+{
+    protected function setUp(): void// [tl! add:start]
+    {
+        parent::setUp();
+
+        $this->withoutVite();
+    }// [tl! add:end]
+}
+```
+
+<a name="ssr"></a>
+## التصيير من جهة الخادم (SSR)
+
+تجعل إضافة Laravel Vite إعداد التصيير من جهة الخادم (server-side rendering) مع Vite أمرًا سهلًا. وللبدء، أنشئ نقطة دخول SSR في `resources/js/ssr.js` وحدّد نقطة الدخول بتمرير خيار إعداد إلى إضافة Laravel:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: 'resources/js/app.js',
+            ssr: 'resources/js/ssr.js',
+        }),
+    ],
+});
+```
+
+ولضمان ألا تنسى إعادة بناء نقطة دخول SSR، نوصي بتوسيع سكربت «build» في ملف `package.json` الخاص بتطبيقك لإنشاء بناء SSR:
+
+```json
+"scripts": {
+     "dev": "vite",
+     "build": "vite build" // [tl! remove]
+     "build": "vite build && vite build --ssr" // [tl! add]
+}
+```
+
+بعد ذلك، لبناء خادم SSR وتشغيله، يمكنك تنفيذ الأوامر التالية:
+
+```shell
+npm run build
+node bootstrap/ssr/ssr.js
+```
+
+وإذا كنت تستخدم [SSR مع Inertia](https://inertiajs.com/server-side-rendering)، فيمكنك بدلًا من ذلك استخدام أمر Artisan المسمى `inertia:start-ssr` لتشغيل خادم SSR:
+
+```shell
+php artisan inertia:start-ssr
+```
+
+> [!NOTE]
+> تتضمن [حزم البداية (starter kits)](/docs/{{version}}/starter-kits) في Laravel مسبقًا الإعدادات الصحيحة لـLaravel وInertia SSR وVite. وتوفّر حزم البداية هذه أسرع طريقة للبدء مع Laravel وInertia SSR وVite.
+
+<a name="script-and-style-attributes"></a>
+## سمات وسوم السكربتات وأوراق الأنماط
+
+<a name="content-security-policy-csp-nonce"></a>
+### قيمة nonce لسياسة أمان المحتوى (CSP)
+
+إذا أردت تضمين [السمة nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce) في وسوم السكربتات وأوراق الأنماط ضمن [سياسة أمان المحتوى](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) (Content Security Policy) الخاصة بك، فيمكنك توليد قيمة nonce أو تحديدها باستخدام التابع `useCspNonce` داخل [برمجية وسيطة (middleware)](/docs/{{version}}/middleware) مخصصة:
+
+```php
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Vite;
+use Symfony\Component\HttpFoundation\Response;
+
+class AddContentSecurityPolicyHeaders
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        Vite::useCspNonce();
+
+        return $next($request)->withHeaders([
+            'Content-Security-Policy' => "script-src 'nonce-".Vite::cspNonce()."'",
+        ]);
+    }
+}
+```
+
+بعد استدعاء التابع `useCspNonce`، سيضمّن Laravel السمات `nonce` تلقائيًا في جميع وسوم السكربتات وأوراق الأنماط المولّدة.
+
+وإذا احتجت إلى تحديد قيمة nonce في مكان آخر، بما في ذلك [توجيه `@route` في Ziggy](https://github.com/tighten/ziggy#using-routes-with-a-content-security-policy) المضمّن في [حزم البداية](/docs/{{version}}/starter-kits) في Laravel، فيمكنك استرجاعها باستخدام التابع `cspNonce`:
+
+```blade
+@routes(nonce: Vite::cspNonce())
+```
+
+وإذا كانت لديك قيمة nonce جاهزة وتريد توجيه Laravel إلى استخدامها، فيمكنك تمريرها إلى التابع `useCspNonce`:
+
+```php
+Vite::useCspNonce($nonce);
+```
+
+<a name="subresource-integrity-sri"></a>
+### سلامة الموارد الفرعية (SRI)
+
+إذا كان بيان Vite (manifest) يتضمن تجزئات `integrity` لأصولك، فسيضيف Laravel تلقائيًا السمة `integrity` إلى أي وسوم سكربتات وأوراق أنماط يولّدها لفرض [سلامة الموارد الفرعية](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) (Subresource Integrity). افتراضيًا لا يتضمن Vite تجزئة `integrity` في بيانه، لكن يمكنك تفعيلها بتثبيت إضافة NPM المسماة [vite-plugin-manifest-sri](https://www.npmjs.com/package/vite-plugin-manifest-sri):
+
+```shell
+npm install --save-dev vite-plugin-manifest-sri
+```
+
+يمكنك بعد ذلك تفعيل هذه الإضافة في ملف `vite.config.js`:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import manifestSRI from 'vite-plugin-manifest-sri';// [tl! add]
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            // ...
+        }),
+        manifestSRI(),// [tl! add]
+    ],
+});
+```
+
+وإذا لزم الأمر، يمكنك أيضًا تخصيص مفتاح البيان الذي يمكن العثور فيه على تجزئة integrity:
+
+```php
+use Illuminate\Support\Facades\Vite;
+
+Vite::useIntegrityKey('custom-integrity-key');
+```
+
+وإذا أردت تعطيل هذا الاكتشاف التلقائي كليًا، فيمكنك تمرير `false` إلى التابع `useIntegrityKey`:
+
+```php
+Vite::useIntegrityKey(false);
+```
+
+<a name="arbitrary-attributes"></a>
+### سمات إضافية
+
+إذا احتجت إلى تضمين سمات إضافية في وسوم السكربتات وأوراق الأنماط، مثل السمة [data-turbo-track](https://turbo.hotwired.dev/handbook/drive#reloading-when-assets-change)، فيمكنك تحديدها عبر التابعين `useScriptTagAttributes` و`useStyleTagAttributes`. وعادةً يجب استدعاء هذين التابعين من [مزوّد خدمة](/docs/{{version}}/providers):
+
+```php
+use Illuminate\Support\Facades\Vite;
+
+Vite::useScriptTagAttributes([
+    'data-turbo-track' => 'reload', // Specify a value for the attribute...
+    'async' => true, // Specify an attribute without a value...
+    'integrity' => false, // Exclude an attribute that would otherwise be included...
+]);
+
+Vite::useStyleTagAttributes([
+    'data-turbo-track' => 'reload',
+]);
+```
+
+وإذا احتجت إلى إضافة السمات بشروط، فيمكنك تمرير دالة رد نداء (callback) تتلقى مسار مصدر الأصل ورابط URL الخاص به وجزء البيان (manifest chunk) الخاص به والبيان كاملًا:
+
+```php
+use Illuminate\Support\Facades\Vite;
+
+Vite::useScriptTagAttributes(fn (string $src, string $url, array|null $chunk, array|null $manifest) => [
+    'data-turbo-track' => $src === 'resources/js/app.js' ? 'reload' : false,
+]);
+
+Vite::useStyleTagAttributes(fn (string $src, string $url, array|null $chunk, array|null $manifest) => [
+    'data-turbo-track' => $chunk && $chunk['isEntry'] ? 'reload' : false,
+]);
+```
+
+> [!WARNING]
+> ستكون قيمتا الوسيطين `$chunk` و`$manifest` هما `null` أثناء تشغيل خادم تطوير Vite.
+
+<a name="advanced-customization"></a>
+## التخصيص المتقدم
+
+دون إعداد مسبق، تستخدم إضافة Laravel Vite اصطلاحات معقولة يُفترض أن تناسب غالبية التطبيقات؛ ومع ذلك، قد تحتاج أحيانًا إلى تخصيص سلوك Vite. ولتفعيل خيارات تخصيص إضافية، نوفّر التوابع والخيارات التالية التي يمكن استخدامها بدلًا من توجيه Blade المسمى `@vite`:
+
+```blade
+<!doctype html>
+<head>
+    {{-- ... --}}
+
+    {{
+        Vite::useHotFile(storage_path('vite.hot')) // Customize the "hot" file...
+            ->useBuildDirectory('bundle') // Customize the build directory...
+            ->useManifestFilename('assets.json') // Customize the manifest filename...
+            ->withEntryPoints(['resources/js/app.js']) // Specify the entry points...
+            ->createAssetPathsUsing(function (string $path, ?bool $secure) { // Customize the backend path generation for built assets...
+                return "https://cdn.example.com/{$path}";
+            })
+    }}
+</head>
+```
+
+بعد ذلك، يجب أن تحدّد الإعدادات نفسها داخل ملف `vite.config.js`:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            hotFile: 'storage/vite.hot', // Customize the "hot" file...
+            buildDirectory: 'bundle', // Customize the build directory...
+            input: ['resources/js/app.js'], // Specify the entry points...
+        }),
+    ],
+    build: {
+      manifest: 'assets.json', // Customize the manifest filename...
+    },
+});
+```
+
+<a name="cors"></a>
+### مشاركة الموارد عبر الأصول المختلفة (CORS) لخادم التطوير
+
+إذا واجهت مشكلات في مشاركة الموارد عبر الأصول المختلفة (Cross-Origin Resource Sharing، أو CORS) في المتصفح أثناء جلب الأصول من خادم تطوير Vite، فقد تحتاج إلى منح أصلك المخصص (origin) حق الوصول إلى خادم التطوير. يسمح Vite مع إضافة Laravel بالأصول (origins) التالية دون أي إعداد إضافي:
+
+- `::1`
+- `127.0.0.1`
+- `localhost`
+- `*.test`
+- `*.localhost`
+- `APP_URL` في ملف `.env` الخاص بالمشروع
+
+وأسهل طريقة للسماح بأصل مخصص لمشروعك هي التأكد من أن متغير البيئة `APP_URL` في تطبيقك يطابق الأصل الذي تزوره في متصفحك. فعلى سبيل المثال، إذا كنت تزور `https://my-app.laravel`، فيجب أن تحدّث ملف `.env` ليطابقه:
+
+```env
+APP_URL=https://my-app.laravel
+```
+
+وإذا احتجت إلى تحكم أدق في الأصول، مثل دعم أصول متعددة، فيجب أن تستخدم [إعدادات CORS المدمجة الشاملة والمرنة لخادم Vite](https://vite.dev/config/server-options.html#server-cors). فعلى سبيل المثال، يمكنك تحديد أصول متعددة في خيار الإعداد `server.cors.origin` في ملف `vite.config.js` الخاص بالمشروع:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: 'resources/js/app.js',
+            refresh: true,
+        }),
+    ],
+    server: {  // [tl! add]
+        cors: {  // [tl! add]
+            origin: [  // [tl! add]
+                'https://backend.laravel',  // [tl! add]
+                'http://admin.laravel:8566',  // [tl! add]
+            ],  // [tl! add]
+        },  // [tl! add]
+    },  // [tl! add]
+});
+```
+
+ويمكنك أيضًا تضمين تعبيرات نمطية (regex)، وهو أمر مفيد إذا أردت السماح بجميع الأصول لنطاق معيّن من المستوى الأعلى، مثل `*.laravel`:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: 'resources/js/app.js',
+            refresh: true,
+        }),
+    ],
+    server: {  // [tl! add]
+        cors: {  // [tl! add]
+            origin: [ // [tl! add]
+                // Supports: SCHEME://DOMAIN.laravel[:PORT] [tl! add]
+                /^https?:\/\/.*\.laravel(:\d+)?$/, //[tl! add]
+            ], // [tl! add]
+        }, // [tl! add]
+    }, // [tl! add]
+});
+```
+
+<a name="correcting-dev-server-urls"></a>
+### تصحيح روابط URL لخادم التطوير
+
+تفترض بعض الإضافات في منظومة Vite أن روابط URL التي تبدأ بشرطة مائلة ستشير دائمًا إلى خادم تطوير Vite. لكن ذلك لا ينطبق هنا بسبب طبيعة التكامل مع Laravel.
+
+فعلى سبيل المثال، تُخرج الإضافة `vite-imagetools` روابط URL كالتالية أثناء خدمة Vite لأصولك:
+
+```html
+<img src="/@imagetools/f0b2f404b13f052c604e632f2fb60381bf61a520">
+```
+
+تتوقع الإضافة `vite-imagetools` أن يعترض Vite رابط URL الناتج، وأن تتمكن الإضافة بعد ذلك من معالجة جميع روابط URL التي تبدأ بـ`/@imagetools`. وإذا كنت تستخدم إضافات تتوقع هذا السلوك، فستحتاج إلى تصحيح روابط URL يدويًا. يمكنك فعل ذلك في ملف `vite.config.js` باستخدام الخيار `transformOnServe`.
+
+في هذا المثال بالتحديد، سنضيف رابط URL الخاص بخادم التطوير في بداية كل ورود للنص `/@imagetools` داخل الشيفرة المولّدة:
+
+```js
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import { imagetools } from 'vite-imagetools';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            // ...
+            transformOnServe: (code, devServerUrl) => code.replaceAll('/@imagetools', devServerUrl+'/@imagetools'),
+        }),
+        imagetools(),
+    ],
+});
+```
+
+الآن، أثناء خدمة Vite للأصول، سيُخرج روابط URL تشير إلى خادم تطوير Vite:
+
+```html
+- <img src="/@imagetools/f0b2f404b13f052c604e632f2fb60381bf61a520"><!-- [tl! remove] -->
++ <img src="http://[::1]:5173/@imagetools/f0b2f404b13f052c604e632f2fb60381bf61a520"><!-- [tl! add] -->
+```
