@@ -1,86 +1,86 @@
-# قوائم الانتظار
+# الـ queues
 
 - [مقدمة](#introduction)
-    - [الاتصالات مقابل قوائم الانتظار](#connections-vs-queues)
-    - [ملاحظات المشغّلات ومتطلباتها المسبقة](#driver-prerequisites)
-- [إنشاء المهام](#creating-jobs)
-    - [توليد أصناف المهام](#generating-job-classes)
+    - [الاتصالات مقابل الـ queues](#connections-vs-queues)
+    - [ملاحظات الـ drivers ومتطلباتها المسبقة](#driver-prerequisites)
+- [إنشاء الـ jobs](#creating-jobs)
+    - [توليد أصناف الـ jobs](#generating-job-classes)
     - [بنية الصنف](#class-structure)
-    - [المهام الفريدة](#unique-jobs)
-    - [المهام المؤجَّلة بالتجميع](#debounced-jobs)
-    - [المهام المشفّرة](#encrypted-jobs)
-- [البرمجيات الوسيطة للمهام](#job-middleware)
-    - [تحديد المعدل](#rate-limiting)
-    - [منع تداخل المهام](#preventing-job-overlaps)
-    - [تقييد الاستثناءات](#throttling-exceptions)
-    - [إعادة المهام إلى قائمة الانتظار](#releasing-jobs)
-    - [تخطي المهام](#skipping-jobs)
-- [إرسال المهام](#dispatching-jobs)
-    - [الإرسال المؤجَّل](#delayed-dispatching)
-    - [الإرسال المتزامن](#synchronous-dispatching)
-    - [الإرسال بالجملة](#bulk-dispatching)
-    - [تحضير المهام قبل الإرسال](#preparing-jobs-before-dispatch)
-    - [المهام ومعاملات قاعدة البيانات](#jobs-and-database-transactions)
-    - [سلاسل المهام](#job-chaining)
-    - [تخصيص قائمة الانتظار والاتصال](#customizing-the-queue-and-connection)
-    - [تحديد الحد الأقصى لمحاولات المهمة وقيم المهلة](#max-job-attempts-and-timeout)
-    - [قوائم SQS من نوع FIFO والقوائم العادلة](#sqs-fifo-and-fair-queues)
-    - [التبديل عند الفشل في قوائم الانتظار](#queue-failover)
+    - [الـ jobs الفريدة](#unique-jobs)
+    - [الـ jobs المؤجَّلة بالتجميع](#debounced-jobs)
+    - [الـ jobs المشفّرة](#encrypted-jobs)
+- [الـ middleware الخاصة بالـ jobs](#job-middleware)
+    - [الـ rate limiting](#rate-limiting)
+    - [منع تداخل الـ jobs](#preventing-job-overlaps)
+    - [عمل throttle للاستثناءات](#throttling-exceptions)
+    - [إعادة الـ jobs إلى الـ queue](#releasing-jobs)
+    - [تخطي الـ jobs](#skipping-jobs)
+- [عمل dispatch للـ jobs](#dispatching-jobs)
+    - [الـ dispatch المؤجَّل](#delayed-dispatching)
+    - [الـ dispatch المتزامن](#synchronous-dispatching)
+    - [الـ dispatch بالجملة](#bulk-dispatching)
+    - [تحضير الـ jobs قبل الـ dispatch](#preparing-jobs-before-dispatch)
+    - [الـ jobs والـ database transactions](#jobs-and-database-transactions)
+    - [ربط الـ jobs في chains](#job-chaining)
+    - [تخصيص الـ queue والاتصال](#customizing-the-queue-and-connection)
+    - [تحديد الحد الأقصى لمحاولات الـ job وقيم الـ timeout](#max-job-attempts-and-timeout)
+    - [الـ queues من نوع FIFO في SQS والـ queues العادلة](#sqs-fifo-and-fair-queues)
+    - [الـ failover في الـ queue](#queue-failover)
     - [معالجة الأخطاء](#error-handling)
-- [دفعات المهام](#job-batching)
-    - [تعريف المهام القابلة للتجميع في دفعات](#defining-batchable-jobs)
-    - [إرسال الدفعات](#dispatching-batches)
-    - [السلاسل والدفعات](#chains-and-batches)
-    - [إضافة مهام إلى الدفعات](#adding-jobs-to-batches)
-    - [فحص الدفعات](#inspecting-batches)
-    - [إلغاء الدفعات](#cancelling-batches)
-    - [فشل الدفعات](#batch-failures)
-    - [تقليم الدفعات](#pruning-batches)
-    - [تخزين الدفعات في DynamoDB](#storing-batches-in-dynamodb)
-- [وضع الدوال المغلقة في قائمة الانتظار](#queueing-closures)
-- [تشغيل عامل قائمة الانتظار](#running-the-queue-worker)
+- [تجميع الـ jobs في batches](#job-batching)
+    - [تعريف الـ jobs القابلة للتجميع في batches](#defining-batchable-jobs)
+    - [عمل dispatch للـ batches](#dispatching-batches)
+    - [الـ chains والـ batches](#chains-and-batches)
+    - [إضافة jobs إلى الـ batches](#adding-jobs-to-batches)
+    - [فحص الـ batches](#inspecting-batches)
+    - [إلغاء الـ batches](#cancelling-batches)
+    - [فشل الـ batches](#batch-failures)
+    - [pruning الـ batches](#pruning-batches)
+    - [تخزين الـ batches في DynamoDB](#storing-batches-in-dynamodb)
+- [وضع الـ closures في الـ queue](#queueing-closures)
+- [تشغيل الـ queue worker](#running-the-queue-worker)
     - [الأمر `queue:work`](#the-queue-work-command)
-    - [أولويات قوائم الانتظار](#queue-priorities)
-    - [عمّال قائمة الانتظار والنشر](#queue-workers-and-deployment)
-    - [الاستجابة لإشارات العامل](#reacting-to-worker-signals)
-    - [انتهاء صلاحية المهام ومهلاتها](#job-expirations-and-timeouts)
-    - [إيقاف عمّال قائمة الانتظار مؤقتًا واستئنافهم](#pausing-and-resuming-queue-workers)
+    - [أولويات الـ queues](#queue-priorities)
+    - [الـ queue workers والنشر](#queue-workers-and-deployment)
+    - [الاستجابة لإشارات الـ worker](#reacting-to-worker-signals)
+    - [انتهاء صلاحية الـ jobs والـ timeouts](#job-expirations-and-timeouts)
+    - [إيقاف الـ queue workers مؤقتًا واستئنافهم](#pausing-and-resuming-queue-workers)
 - [إعدادات Supervisor](#supervisor-configuration)
-- [التعامل مع المهام الفاشلة](#dealing-with-failed-jobs)
-    - [التنظيف بعد المهام الفاشلة](#cleaning-up-after-failed-jobs)
-    - [إعادة محاولة المهام الفاشلة](#retrying-failed-jobs)
-    - [تجاهل النماذج المفقودة](#ignoring-missing-models)
-    - [تقليم المهام الفاشلة](#pruning-failed-jobs)
-    - [تخزين المهام الفاشلة في DynamoDB](#storing-failed-jobs-in-dynamodb)
-    - [تعطيل تخزين المهام الفاشلة](#disabling-failed-job-storage)
-    - [أحداث المهام الفاشلة](#failed-job-events)
-- [تفريغ المهام من قوائم الانتظار](#clearing-jobs-from-queues)
-- [مراقبة قوائم الانتظار](#monitoring-your-queues)
+- [التعامل مع الـ failed jobs](#dealing-with-failed-jobs)
+    - [التنظيف بعد الـ failed jobs](#cleaning-up-after-failed-jobs)
+    - [إعادة محاولة الـ failed jobs](#retrying-failed-jobs)
+    - [تجاهل الـ models المفقودة](#ignoring-missing-models)
+    - [الـ pruning للـ failed jobs](#pruning-failed-jobs)
+    - [تخزين الـ failed jobs في DynamoDB](#storing-failed-jobs-in-dynamodb)
+    - [تعطيل تخزين الـ failed jobs](#disabling-failed-job-storage)
+    - [أحداث الـ failed jobs](#failed-job-events)
+- [تفريغ الـ jobs من الـ queues](#clearing-jobs-from-queues)
+- [مراقبة الـ queues](#monitoring-your-queues)
 - [الاختبار](#testing)
-    - [البدائل الوهمية لبعض المهام](#faking-a-subset-of-jobs)
-    - [اختبار سلاسل المهام](#testing-job-chains)
-    - [اختبار دفعات المهام](#testing-job-batches)
-    - [اختبار التفاعل بين المهمة وقائمة الانتظار](#testing-job-queue-interactions)
-- [أحداث المهام](#job-events)
+    - [عمل fake لبعض الـ jobs فقط](#faking-a-subset-of-jobs)
+    - [اختبار الـ job chains](#testing-job-chains)
+    - [اختبار الـ job batches](#testing-job-batches)
+    - [اختبار التفاعل بين الـ job والـ queue](#testing-job-queue-interactions)
+- [أحداث الـ jobs](#job-events)
 
 <a name="introduction"></a>
 ## مقدمة
 
-أثناء بناء تطبيق الويب الخاص بك، قد تواجه مهام تستغرق وقتًا طويلًا جدًا بحيث لا يمكن تنفيذها ضمن طلب ويب عادي، مثل تحليل ملف CSV مرفوع وتخزينه. لحسن الحظ، يتيح لك Laravel إنشاء مهام (jobs) موضوعة في قائمة الانتظار بسهولة، بحيث تُعالَج في الخلفية. وبنقل المهام التي تستهلك وقتًا طويلًا إلى قائمة انتظار (queue)، يستطيع تطبيقك الاستجابة لطلبات الويب بسرعة فائقة، ويقدّم تجربة أفضل لعملائك.
+أثناء بناء تطبيق الويب الخاص بك، قد تواجه مهام تستغرق وقتًا طويلًا جدًا بحيث لا يمكن تنفيذها ضمن طلب ويب (request) عادي، مثل تحليل ملف CSV مرفوع وتخزينه. لحسن الحظ، يتيح لك Laravel إنشاء jobs موضوعة في الـ queue بسهولة، بحيث تُعالَج في الخلفية. وبنقل المهام التي تستهلك وقتًا طويلًا إلى الـ queue، يستطيع تطبيقك الاستجابة لطلبات الويب بسرعة فائقة، ويقدّم تجربة أفضل لعملائك.
 
-توفّر قوائم الانتظار في Laravel واجهة برمجية موحّدة للتعامل مع قوائم الانتظار عبر مجموعة متنوعة من الخلفيات (backends)، مثل [Amazon SQS](https://aws.amazon.com/sqs/) و[Redis](https://redis.io)، أو حتى قاعدة بيانات علائقية.
+توفّر الـ queues في Laravel API موحّدًا للتعامل مع الـ queues عبر مجموعة متنوعة من الـ backends، مثل [Amazon SQS](https://aws.amazon.com/sqs/) و[Redis](https://redis.io)، أو حتى قاعدة بيانات علائقية.
 
-تُحفظ خيارات إعداد قوائم الانتظار في Laravel في ملف الإعدادات `config/queue.php` الخاص بتطبيقك. ستجد في هذا الملف إعدادات الاتصال بكل مشغّل (driver) من مشغّلات قوائم الانتظار المضمَّنة في إطار العمل، وهي مشغّلات قاعدة البيانات و[Amazon SQS](https://aws.amazon.com/sqs/) و[Redis](https://redis.io) و[Beanstalkd](https://beanstalkd.github.io/)، إضافةً إلى مشغّل متزامن (synchronous) ينفّذ المهام فورًا (للاستخدام أثناء التطوير أو الاختبار). كما يتضمن الملف مشغّل قائمة انتظار باسم `null` يتخلص من المهام الموضوعة في قائمة الانتظار.
+تُحفظ خيارات إعداد الـ queues في Laravel في ملف الإعدادات `config/queue.php` الخاص بتطبيقك. ستجد في هذا الملف إعدادات الاتصال بكل driver من الـ drivers المضمَّنة في إطار العمل (framework)، وهي drivers لقاعدة البيانات و[Amazon SQS](https://aws.amazon.com/sqs/) و[Redis](https://redis.io) و[Beanstalkd](https://beanstalkd.github.io/)، إضافةً إلى driver متزامن (synchronous) ينفّذ الـ jobs فورًا (للاستخدام أثناء التطوير أو الاختبار). كما يتضمن الملف driver للـ queue باسم `null` يتخلص من الـ jobs الموضوعة في الـ queue.
 
 > [!NOTE]
-> Laravel Horizon هو لوحة تحكم أنيقة ونظام إعدادات لقوائم الانتظار التي تعمل على Redis. اطّلع على [توثيق Horizon](/docs/{{version}}/horizon) الكامل لمزيد من المعلومات.
+> Laravel Horizon هو لوحة تحكم أنيقة ونظام إعدادات للـ queues التي تعمل على Redis. اطّلع على [توثيق Horizon](/docs/{{version}}/horizon) الكامل لمزيد من المعلومات.
 
 <a name="connections-vs-queues"></a>
-### الاتصالات مقابل قوائم الانتظار
+### الاتصالات مقابل الـ queues
 
-قبل البدء في استخدام قوائم الانتظار في Laravel، من المهم أن تفهم الفرق بين «الاتصالات» (connections) و«قوائم الانتظار» (queues). في ملف الإعدادات `config/queue.php` توجد مصفوفة إعدادات اسمها `connections`. يعرّف هذا الخيار الاتصالات بخدمات قوائم الانتظار الخلفية مثل Amazon SQS أو Beanstalk أو Redis. غير أن أي اتصال بقائمة انتظار قد يحتوي على عدة «قوائم انتظار»، ويمكن اعتبارها أكوامًا أو مكدّسات مختلفة من المهام الموضوعة في قائمة الانتظار.
+قبل البدء في استخدام الـ queues في Laravel، من المهم أن تفهم الفرق بين «الاتصالات» (connections) و«الـ queues». في ملف الإعدادات `config/queue.php` توجد مصفوفة (array) إعدادات اسمها `connections`. يعرّف هذا الخيار الاتصالات بخدمات الـ queues الخلفية مثل Amazon SQS أو Beanstalk أو Redis. غير أن أي اتصال بالـ queue معيّن قد يحتوي على عدة «queues»، ويمكن اعتبارها أكوامًا أو مكدّسات مختلفة من الـ jobs الموضوعة في الـ queue.
 
-لاحظ أن كل مثال لإعداد اتصال في ملف إعدادات `queue` يحتوي على السمة `queue`. هذه هي قائمة الانتظار الافتراضية التي تُرسَل إليها المهام عند إرسالها إلى اتصال معيّن. وبعبارة أخرى، إذا أرسلتَ مهمة دون أن تحدّد صراحةً قائمة الانتظار التي يجب إرسالها إليها، فستوضع المهمة في قائمة الانتظار المعرَّفة في السمة `queue` ضمن إعدادات الاتصال:
+لاحظ أن كل مثال لإعداد اتصال في ملف إعدادات `queue` يحتوي على السمة (attribute) `queue`. هذا هو الـ queue الافتراضي الذي تعمل dispatch للـ jobs إليه عندما ترسلها إلى اتصال معيّن. وبعبارة أخرى، إذا عملتَ dispatch لـ job دون أن تحدّد صراحةً الـ queue المستهدف بالـ dispatch، فسيوضع الـ job في الـ queue المعرَّف في السمة `queue` ضمن إعدادات الاتصال:
 
 ```php
 use App\Jobs\ProcessPodcast;
@@ -92,19 +92,19 @@ ProcessPodcast::dispatch();
 ProcessPodcast::dispatch()->onQueue('emails');
 ```
 
-قد لا تحتاج بعض التطبيقات إلى دفع المهام إلى عدة قوائم انتظار، وتفضّل بدلًا من ذلك استخدام قائمة انتظار واحدة بسيطة. لكن دفع المهام إلى عدة قوائم انتظار يكون مفيدًا بصورة خاصة للتطبيقات التي ترغب في ترتيب أولويات معالجة المهام أو تقسيمها إلى شرائح، لأن عامل قائمة الانتظار (queue worker) في Laravel يتيح لك تحديد قوائم الانتظار التي يجب أن يعالجها حسب الأولوية. فعلى سبيل المثال، إذا دفعتَ المهام إلى قائمة انتظار باسم `high`، فيمكنك تشغيل عامل يمنحها أولوية معالجة أعلى:
+قد لا تحتاج بعض التطبيقات إلى وضع الـ jobs في عدة queues أبدًا، وتفضّل بدلًا من ذلك queue واحدًا بسيطًا. لكن وضع الـ jobs في عدة queues يكون مفيدًا بصورة خاصة للتطبيقات التي ترغب في ترتيب أولويات معالجة الـ jobs أو تقسيمها إلى شرائح، لأن الـ queue worker في Laravel يتيح لك تحديد الـ queues التي ينبغي أن يعالجها حسب الأولوية. فعلى سبيل المثال، إذا وضعتَ الـ jobs في queue باسم `high`، فيمكنك تشغيل worker يمنحها أولوية معالجة أعلى:
 
 ```shell
 php artisan queue:work --queue=high,default
 ```
 
 <a name="driver-prerequisites"></a>
-### ملاحظات المشغّلات ومتطلباتها المسبقة
+### ملاحظات الـ drivers ومتطلباتها المسبقة
 
 <a name="database"></a>
 #### قاعدة البيانات
 
-لاستخدام مشغّل قائمة الانتظار `database`، ستحتاج إلى جدول في قاعدة البيانات لحفظ المهام. يكون هذا الجدول عادةً ضمن [تهجير قاعدة البيانات](/docs/{{version}}/migrations) (migration) الافتراضي في Laravel، وهو `0001_01_01_000002_create_jobs_table.php`. أما إذا كان تطبيقك لا يحتوي على هذا التهجير، فيمكنك استخدام أمر Artisan `make:queue-table` لإنشائه:
+لاستخدام الـ queue driver `database`، ستحتاج إلى جدول في قاعدة البيانات لحفظ الـ jobs. يكون هذا الجدول عادةً ضمن [الـ migration](/docs/{{version}}/migrations) الافتراضي لقاعدة البيانات في Laravel، وهو `0001_01_01_000002_create_jobs_table.php`. أما إذا كان تطبيقك لا يحتوي على هذا الـ migration، فيمكنك استخدام أمر Artisan `make:queue-table` لإنشائه:
 
 ```shell
 php artisan make:queue-table
@@ -115,17 +115,17 @@ php artisan migrate
 <a name="redis"></a>
 #### Redis
 
-لاستخدام مشغّل قائمة الانتظار `redis`، يجب أن تضبط اتصالًا بقاعدة بيانات Redis في ملف الإعدادات `config/database.php`.
+لاستخدام الـ queue driver `redis`، يجب أن تضبط اتصالًا بقاعدة بيانات Redis في ملف الإعدادات `config/database.php`.
 
-إذا كانت عدة نسخ من تطبيقك تتشارك خادم Redis واحدًا، فيجب أن تستخدم كل نسخة [بادئة مفاتيح](/docs/{{version}}/redis#key-prefixes) خاصة بها أو قاعدة بيانات Redis خاصة بها. وإلا فقد يعالج عامل قائمة الانتظار في إحدى النسخ مهامَّ أرسلتها نسخة أخرى.
+إذا كانت عدة نسخ (instance) من تطبيقك تتشارك خادم (server) Redis واحدًا، فيجب أن تستخدم كل نسخة [بادئة مفاتيح](/docs/{{version}}/redis#key-prefixes) خاصة بها أو قاعدة بيانات Redis خاصة بها. وإلا فقد يعالج الـ queue worker في إحدى النسخ jobs عملت نسخة أخرى dispatch لها.
 
 > [!WARNING]
-> الخياران `serializer` و`compression` في Redis غير مدعومين من مشغّل قائمة الانتظار `redis`.
+> الخياران `serializer` و`compression` في Redis غير مدعومين من الـ queue driver `redis`.
 
 <a name="redis-cluster"></a>
 ##### عنقود Redis
 
-إذا كان اتصالك بقائمة الانتظار في Redis يستخدم [عنقود Redis](https://redis.io/docs/latest/operate/rs/databases/durability-ha/clustering) (Redis Cluster)، فيجب أن تحتوي أسماء قوائم الانتظار لديك على [وسم تجزئة للمفاتيح](https://redis.io/docs/latest/develop/using-commands/keyspace/#hashtags) (key hash tag). وهذا مطلوب لضمان وضع جميع مفاتيح Redis الخاصة بقائمة انتظار معيّنة في خانة التجزئة (hash slot) نفسها:
+إذا كان اتصالك بالـ queue في Redis يستخدم [عنقود Redis](https://redis.io/docs/latest/operate/rs/databases/durability-ha/clustering) (Redis Cluster)، فيجب أن تحتوي أسماء الـ queues لديك على [وسم تجزئة للمفاتيح](https://redis.io/docs/latest/develop/using-commands/keyspace/#hashtags) (key hash tag). وهذا مطلوب لضمان وضع جميع مفاتيح Redis الخاصة بـ queue معيّن في خانة التجزئة (hash slot) نفسها:
 
 ```php
 'redis' => [
@@ -141,9 +141,9 @@ php artisan migrate
 <a name="blocking"></a>
 ##### الحجب
 
-عند استخدام قائمة انتظار Redis، يمكنك استخدام خيار الإعدادات `block_for` لتحديد المدة التي ينتظرها المشغّل حتى تتوفر مهمة، قبل أن يتابع حلقة العامل ويعيد استطلاع قاعدة بيانات Redis (polling).
+عند استخدام الـ queue في Redis، يمكنك استخدام خيار الإعدادات `block_for` لتحديد المدة التي ينتظرها الـ driver حتى يتوفر job، قبل أن يتابع حلقة الـ worker ويعيد استطلاع قاعدة بيانات Redis (polling).
 
-قد يكون ضبط هذه القيمة بحسب حِمل قائمة الانتظار لديك أكثر كفاءة من الاستطلاع المتواصل لقاعدة بيانات Redis بحثًا عن مهام جديدة. فعلى سبيل المثال، يمكنك ضبط القيمة على `5` للإشارة إلى أن المشغّل يجب أن يبقى محجوبًا مدة خمس ثوانٍ أثناء انتظار توفر مهمة:
+قد يكون ضبط هذه القيمة بحسب حِمل الـ queue لديك أكثر كفاءة من الاستطلاع المتواصل لقاعدة بيانات Redis بحثًا عن jobs جديدة. فعلى سبيل المثال، يمكنك ضبط القيمة على `5` للإشارة إلى أن الـ driver يجب أن يبقى محجوبًا مدة خمس ثوانٍ أثناء انتظار توفر job:
 
 ```php
 'redis' => [
@@ -157,12 +157,12 @@ php artisan migrate
 ```
 
 > [!WARNING]
-> يؤدي ضبط `block_for` على `0` إلى بقاء عمّال قائمة الانتظار محجوبين إلى أجل غير مسمى حتى تتوفر مهمة. وهذا يمنع أيضًا معالجة الإشارات مثل `SIGTERM` إلى أن تُعالَج المهمة التالية.
+> يؤدي ضبط `block_for` على `0` إلى بقاء الـ queue workers محجوبة إلى أجل غير مسمى حتى يتوفر job. وهذا يمنع أيضًا معالجة الإشارات مثل `SIGTERM` إلى أن يُعالَج الـ job التالي.
 
 <a name="sqs-overflow-storage"></a>
 #### تخزين الفائض في SQS
 
-تحدّ Amazon SQS من الحجم الأقصى لحمولة (payload) الرسالة الموضوعة في قائمة الانتظار. وإذا كنت تحتاج إلى إرسال مهام قد تتجاوز حمولاتها هذا الحد، فيمكنك ضبط Laravel ليخزّن حمولات SQS كبيرة الحجم في مخزن للتخزين المؤقت (cache store) ويرسل مؤشرًا إليها عبر SQS بدلًا منها. لتفعيل هذه الميزة، أضف مصفوفة `overflow` إلى إعدادات اتصال قائمة انتظار SQS:
+تحدّ Amazon SQS من الحجم الأقصى للـ payload الخاص بالرسالة الموضوعة في الـ queue. وإذا كنت تحتاج إلى عمل dispatch لـ jobs قد يتجاوز الـ payload الخاص بها هذا الحد، فيمكنك ضبط Laravel ليخزّن الـ payloads الكبيرة الحجم الخاصة بـ SQS في cache store ويرسل مؤشرًا إليها عبر SQS بدلًا منها. لتفعيل هذه الميزة، أضف مصفوفة `overflow` إلى إعدادات اتصال الـ queue الخاص بـ SQS:
 
 ```php
 'sqs' => [
@@ -184,14 +184,14 @@ php artisan migrate
 ],
 ```
 
-عند تفعيل تخزين الفائض، سيخزّن Laravel الحمولات التي يبلغ حجمها 1 ميغابايت على الأقل في مخزن التخزين المؤقت المحدَّد. وإذا كانت قيمة الخيار `always` هي `true`، فستُخزَّن كل حمولة SQS في مخزن التخزين المؤقت بغض النظر عن حجمها. ولأن المهام الموضوعة في قائمة الانتظار ستحتاج إلى استرجاع حمولاتها من مخزن التخزين المؤقت عند معالجتها، فيجب أن تختار مخزنًا قادرًا على الاحتفاظ بالحمولات إلى أن يعالجها عمّالك. وافتراضيًا، تُحذف الحمولات المخزَّنة بعد معالجة مهامها بنجاح وحذفها من SQS.
+عند تفعيل تخزين الفائض، سيخزّن Laravel الـ payloads التي يبلغ حجمها 1 ميغابايت على الأقل في الـ cache store المحدَّد. وإذا كانت قيمة الخيار `always` هي `true`، فسيُخزَّن كل payload من SQS في الـ cache store بغض النظر عن حجمه. ولأن الـ jobs الموضوعة في الـ queue ستحتاج إلى جلب الـ payloads الخاصة بها من الـ cache store عند معالجتها، فيجب أن تختار cache store قادرًا على الاحتفاظ بالـ payloads إلى أن تعالجها الـ workers لديك. وافتراضيًا، تُحذف الـ payloads المخزَّنة بعد معالجة الـ jobs الخاصة بها بنجاح وحذفها من SQS.
 
-وإذا كانت قيمة الخيار `flush_on_clear` هي `true`، فسيُفرَّغ مخزن التخزين المؤقت المحدَّد للفائض عندما يمسح الأمر `queue:clear` قائمة انتظار SQS. ولأن تفريغ مخزن التخزين المؤقت قد يزيل جميع العناصر الموجودة فيه، فيجب أن تضبط تخزين الفائض في SQS على استخدام مخزن مخصَّص لهذا الغرض عند تفعيل هذا الخيار.
+وإذا كانت قيمة الخيار `flush_on_clear` هي `true`، فسيُفرَّغ الـ cache store المحدَّد للفائض عندما يمسح الأمر `queue:clear` queue SQS. ولأن تفريغ cache store قد يزيل جميع العناصر الموجودة فيه، فيجب أن تضبط تخزين الفائض في SQS على استخدام cache store مخصَّص لهذا الغرض عند تفعيل هذا الخيار.
 
 <a name="other-driver-prerequisites"></a>
-#### المتطلبات المسبقة للمشغّلات الأخرى
+#### المتطلبات المسبقة للـ drivers الأخرى
 
-التبعيات التالية مطلوبة لمشغّلات قوائم الانتظار المذكورة. ويمكن تثبيتها عبر مدير الحزم Composer:
+الـ dependencies التالية مطلوبة للـ queue drivers المذكورة. ويمكن تثبيت هذه الـ dependencies عبر مدير الـ packages Composer:
 
 <div class="content-list" markdown="1">
 
@@ -203,26 +203,26 @@ php artisan migrate
 </div>
 
 <a name="creating-jobs"></a>
-## إنشاء المهام
+## إنشاء الـ jobs
 
 <a name="generating-job-classes"></a>
-### توليد أصناف المهام
+### توليد أصناف الـ jobs
 
-افتراضيًا، تُخزَّن جميع المهام القابلة للوضع في قائمة الانتظار في تطبيقك داخل المجلد `app/Jobs`. وإذا لم يكن المجلد `app/Jobs` موجودًا، فسيُنشأ عند تشغيل أمر Artisan `make:job`:
+افتراضيًا، تُخزَّن جميع الـ jobs القابلة للوضع في الـ queue في تطبيقك داخل المجلد `app/Jobs`. وإذا لم يكن المجلد `app/Jobs` موجودًا، فسيُنشأ عند تشغيل أمر Artisan `make:job`:
 
 ```shell
 php artisan make:job ProcessPodcast
 ```
 
-سينفّذ الصنف المولَّد الواجهة `Illuminate\Contracts\Queue\ShouldQueue`، وهذا يخبر Laravel بأن المهمة يجب أن تُدفع إلى قائمة الانتظار لتعمل بصورة غير متزامنة (asynchronously).
+سينفّذ الصنف (class) المولَّد الواجهة `Illuminate\Contracts\Queue\ShouldQueue`، وهذا يخبر Laravel بأن الـ job يجب أن يوضع في الـ queue ليعمل بصورة غير متزامنة (asynchronous).
 
 > [!NOTE]
-> يمكن تخصيص الملفات النموذجية (stubs) الخاصة بالمهام باستخدام [نشر الملفات النموذجية](/docs/{{version}}/artisan#stub-customization).
+> يمكن تخصيص الـ stubs الخاصة بالـ jobs باستخدام [نشر الـ stubs](/docs/{{version}}/artisan#stub-customization).
 
 <a name="class-structure"></a>
 ### بنية الصنف
 
-أصناف المهام بسيطة جدًا، وتحتوي عادةً على التابع `handle` فقط، وهو الذي يُستدعى عندما تعالج قائمة الانتظار المهمة. للبدء، لنلقِ نظرة على مثال لصنف مهمة. في هذا المثال، سنفترض أننا ندير خدمة لنشر البودكاست، ونحتاج إلى معالجة ملفات البودكاست المرفوعة قبل نشرها:
+أصناف (class) الـ jobs بسيطة جدًا، وتحتوي عادةً على الدالة `handle` فقط، وهي التي تُستدعى عندما يعالج الـ queue الـ job. للبدء، لنلقِ نظرة على مثال لصنف job. في هذا المثال، سنفترض أننا ندير خدمة لنشر البودكاست، ونحتاج إلى معالجة ملفات البودكاست المرفوعة قبل نشرها:
 
 ```php
 <?php
@@ -255,16 +255,16 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-لاحظ في هذا المثال أننا استطعنا تمرير [نموذج Eloquent](/docs/{{version}}/eloquent) مباشرةً إلى الدالة البانية (constructor) للمهمة الموضوعة في قائمة الانتظار. وبفضل السمة (trait) `Queueable` التي تستخدمها المهمة، تُسلسَل نماذج Eloquent وعلاقاتها المحمَّلة وتُعاد من التسلسل بسلاسة أثناء معالجة المهمة.
+لاحظ في هذا المثال أننا استطعنا تمرير [Eloquent model](/docs/{{version}}/eloquent) مباشرةً إلى constructor الـ job الموضوع في الـ queue. وبفضل الـ trait `Queueable` الذي يستخدمه الـ job، يُعمل serialize وdeserialize لـ Eloquent models وعلاقاتها (relationship) المحمَّلة بسلاسة أثناء معالجة الـ job.
 
-وإذا كانت مهمتك تقبل نموذج Eloquent في دالتها البانية، فلن يُسلسَل إلى قائمة الانتظار إلا معرّف النموذج. وعند معالجة المهمة فعليًا، يعيد نظام قائمة الانتظار تلقائيًا جلب نسخة النموذج الكاملة وعلاقاتها المحمَّلة من قاعدة البيانات. ويتيح هذا الأسلوب في تسلسل النماذج إرسال حمولات مهام أصغر بكثير إلى مشغّل قائمة الانتظار.
+وإذا كان الـ job الموضوع في الـ queue يقبل Eloquent model في constructor الخاص به، فلن يُعمل serialize في الـ queue إلا لمعرّف الـ model. وعند معالجة الـ job فعليًا، يعيد نظام الـ queue تلقائيًا جلب نسخة (instance) الـ model الكاملة وعلاقاتها المحمَّلة من قاعدة البيانات. ويتيح هذا الأسلوب في serialization الـ models إرسال payloads أصغر بكثير للـ jobs إلى الـ queue driver لديك.
 
 <a name="handle-method-dependency-injection"></a>
-#### حقن التبعيات في التابع `handle`
+#### الـ dependency injection في الدالة `handle`
 
-يُستدعى التابع `handle` عندما تعالج قائمة الانتظار المهمة. لاحظ أننا نستطيع تحديد أنواع التبعيات (type-hint) في التابع `handle` الخاص بالمهمة. وتحقن [حاوية الخدمات](/docs/{{version}}/container) (service container) في Laravel هذه التبعيات تلقائيًا.
+تُستدعى الدالة `handle` عندما يعالج الـ queue الـ job. لاحظ أننا نستطيع تحديد نوع الـ dependencies (type-hint) في الدالة `handle` الخاصة بالـ job. ويحقن [الـ service container](/docs/{{version}}/container) في Laravel هذه الـ dependencies تلقائيًا.
 
-إذا أردتَ التحكم الكامل في كيفية حقن الحاوية للتبعيات في التابع `handle`، فيمكنك استخدام التابع `bindMethod` الخاص بالحاوية. يقبل `bindMethod` دالة رد نداء (callback) تستقبل المهمة والحاوية. وداخل هذه الدالة يمكنك استدعاء التابع `handle` بالطريقة التي تريدها. وعادةً ما يجب أن تستدعي هذا التابع من التابع `boot` في [مزوّد الخدمة](/docs/{{version}}/providers) (service provider) `App\Providers\AppServiceProvider`:
+إذا أردتَ التحكم الكامل في كيفية حقن الـ container للـ dependencies في الدالة `handle`، فيمكنك استخدام الدالة `bindMethod` الخاصة بالـ container. تقبل `bindMethod` callback يستقبل الـ job والـ container. وداخل هذا الـ callback يمكنك استدعاء الدالة `handle` بالطريقة التي تريدها. وعادةً ما يجب أن تستدعي هذه الدالة من الدالة `boot` في [الـ service provider](/docs/{{version}}/providers) `App\Providers\AppServiceProvider`:
 
 ```php
 use App\Jobs\ProcessPodcast;
@@ -277,14 +277,14 @@ $this->app->bindMethod([ProcessPodcast::class, 'handle'], function (ProcessPodca
 ```
 
 > [!WARNING]
-> يجب تمرير البيانات الثنائية، مثل محتويات الصور الخام، عبر الدالة `base64_encode` قبل تمريرها إلى مهمة موضوعة في قائمة الانتظار. وإلا فقد لا تُسلسَل المهمة إلى JSON بصورة صحيحة عند وضعها في قائمة الانتظار.
+> يجب تمرير البيانات الثنائية، مثل محتويات الصور الخام، عبر الدالة (function) `base64_encode` قبل تمريرها إلى job موضوع في الـ queue. وإلا فقد لا يُعمل serialize للـ job إلى JSON بصورة صحيحة عند وضعه في الـ queue.
 
 <a name="handling-relationships"></a>
-#### العلاقات في المهام الموضوعة في قائمة الانتظار
+#### العلاقات في الـ jobs الموضوعة في الـ queue
 
-لأن جميع علاقات نماذج Eloquent المحمَّلة تُسلسَل أيضًا عند وضع المهمة في قائمة الانتظار، فقد تصبح السلسلة النصية الناتجة عن تسلسل المهمة كبيرة جدًا أحيانًا. وعلاوة على ذلك، عندما تُعاد المهمة من التسلسل وتُجلب علاقات النموذج من قاعدة البيانات مرة أخرى، فإنها تُجلب كاملةً. وأي قيود طُبِّقت على العلاقات قبل تسلسل النموذج أثناء وضع المهمة في قائمة الانتظار لن تُطبَّق عند إعادة المهمة من التسلسل. لذلك، إذا أردتَ العمل مع جزء من علاقة معيّنة، فيجب أن تعيد تقييد تلك العلاقة داخل مهمتك.
+لأن جميع علاقات (relationship) Eloquent models المحمَّلة يُعمل لها serialize أيضًا عند وضع الـ job في الـ queue، فقد تصبح السلسلة النصية (string) الناتجة عن عمل serialize للـ job كبيرة جدًا أحيانًا. وعلاوة على ذلك، عندما يُعمل deserialize للـ job وتُجلب علاقات الـ model من قاعدة البيانات مرة أخرى، فإنها تُجلب كاملةً. وأي قيود (constraint) على العلاقة طُبِّقت قبل عمل serialize للـ model أثناء وضع الـ job في الـ queue لن تُطبَّق عند عمل deserialize للـ job. لذلك، إذا أردتَ العمل مع جزء من علاقة معيّنة، فيجب أن تعيد تقييد تلك العلاقة داخل الـ job الموضوع في الـ queue.
 
-أو، لمنع تسلسل العلاقات، يمكنك استدعاء التابع `withoutRelations` على النموذج عند ضبط قيمة الخاصية. يُرجع هذا التابع نسخة من النموذج دون علاقاته المحمَّلة:
+أو، لمنع عمل serialize للعلاقات، يمكنك استدعاء الدالة `withoutRelations` على الـ model عند ضبط قيمة خاصية (property). تُرجع هذه الدالة نسخة (instance) من الـ model دون علاقاته المحمَّلة:
 
 ```php
 /**
@@ -297,13 +297,13 @@ public function __construct(
 }
 ```
 
-وإذا كنت تحتاج إلى إزالة علاقات محددة فقط مع الإبقاء على الباقي، فيمكنك استخدام التابع `withoutRelation`:
+وإذا كنت تحتاج إلى إزالة علاقات محددة فقط مع الإبقاء على الباقي، فيمكنك استخدام الدالة `withoutRelation`:
 
 ```php
 $this->podcast = $podcast->withoutRelation('comments');
 ```
 
-وإذا كنت تستخدم [ترقية خصائص الدالة البانية في PHP](https://www.php.net/manual/en/language.oop5.decon.php#language.oop5.decon.constructor.promotion) (constructor property promotion) وتريد الإشارة إلى أن نموذج Eloquent معيّن يجب ألا تُسلسَل علاقاته، فيمكنك استخدام سمة PHP (attribute) `WithoutRelations`:
+وإذا كنت تستخدم [ترقية خصائص الـ constructor في PHP](https://www.php.net/manual/en/language.oop5.decon.php#language.oop5.decon.constructor.promotion) (constructor property promotion) وتريد الإشارة إلى أنه ينبغي ألا يُعمل serialize لعلاقات Eloquent model معيّن، فيمكنك استخدام سمة (attribute) PHP `WithoutRelations`:
 
 ```php
 use Illuminate\Queue\Attributes\WithoutRelations;
@@ -317,7 +317,7 @@ public function __construct(
 ) {}
 ```
 
-ولتسهيل الأمر، إذا أردتَ تسلسل جميع النماذج دون علاقاتها، فيمكنك تطبيق سمة PHP `WithoutRelations` على الصنف بأكمله بدلًا من تطبيقها على كل نموذج على حدة:
+ولتسهيل الأمر، إذا أردتَ عمل serialize لجميع الـ models دون علاقاتها، فيمكنك تطبيق سمة PHP `WithoutRelations` على الصنف (class) بأكمله بدلًا من تطبيقها على كل model على حدة:
 
 ```php
 <?php
@@ -345,18 +345,18 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-وإذا استقبلت المهمة مجموعة (collection) أو مصفوفة من نماذج Eloquent بدلًا من نموذج واحد، فلن تُستعاد علاقات النماذج الموجودة في تلك المجموعة عند إعادة المهمة من التسلسل وتنفيذها. وذلك لمنع الاستهلاك المفرط للموارد في المهام التي تتعامل مع أعداد كبيرة من النماذج.
+وإذا استقبل الـ job مصفوفة (array) أو collection من Eloquent models بدلًا من model واحد، فلن تُستعاد علاقات الـ models الموجودة في ذلك الـ collection عند عمل deserialize للـ job وتنفيذه. وذلك لمنع الاستهلاك المفرط للموارد في الـ jobs التي تتعامل مع أعداد كبيرة من الـ models.
 
 <a name="unique-jobs"></a>
-### المهام الفريدة
+### الـ jobs الفريدة
 
 > [!WARNING]
-> تتطلب المهام الفريدة مشغّل تخزين مؤقت يدعم [الأقفال](/docs/{{version}}/cache#atomic-locks). حاليًا، تدعم مشغّلات التخزين المؤقت `memcached` و`redis` و`dynamodb` و`database` و`file` و`array` الأقفال الذرّية (atomic locks).
+> تتطلب الـ jobs الفريدة cache driver يدعم [الأقفال](/docs/{{version}}/cache#atomic-locks). حاليًا، تدعم الـ cache drivers `memcached` و`redis` و`dynamodb` و`database` و`file` و`array` الـ atomic locks.
 
 > [!WARNING]
-> لا تنطبق قيود المهام الفريدة على المهام الموجودة داخل الدفعات (batches).
+> لا تنطبق قيود (constraint) الـ jobs الفريدة على الـ jobs الموجودة داخل الـ batches.
 
-قد ترغب أحيانًا في التأكد من وجود نسخة واحدة فقط من مهمة معيّنة في قائمة الانتظار في أي لحظة. يمكنك ذلك بتنفيذ الواجهة `ShouldBeUnique` في صنف المهمة. لا تتطلب هذه الواجهة تعريف أي توابع إضافية في صنفك:
+قد ترغب أحيانًا في التأكد من وجود نسخة (instance) واحدة فقط من job معيّن في الـ queue في أي لحظة. يمكنك ذلك بتنفيذ الواجهة `ShouldBeUnique` في صنف (class) الـ job. لا تتطلب هذه الواجهة (interface) تعريف أي دوال إضافية في صنفك:
 
 ```php
 <?php
@@ -370,9 +370,9 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 }
 ```
 
-في المثال أعلاه، المهمة `UpdateSearchIndex` فريدة. لذلك لن تُرسَل المهمة إذا كانت هناك نسخة أخرى منها موجودة في قائمة الانتظار ولم تنتهِ معالجتها بعد.
+في المثال أعلاه، الـ job `UpdateSearchIndex` فريد. لذلك لن يُعمل dispatch للـ job إذا كانت هناك نسخة أخرى منه موجودة في الـ queue ولم تنتهِ معالجتها بعد.
 
-في بعض الحالات، قد ترغب في تعريف «مفتاح» محدد يجعل المهمة فريدة، أو قد ترغب في تحديد مهلة (timeout) تفقد المهمة بعدها صفة الفرادة. ولتحقيق ذلك، يمكنك استخدام سمة PHP `UniqueFor` وتعريف التابع `uniqueId` في صنف مهمتك:
+في بعض الحالات، قد ترغب في تعريف «مفتاح» محدد يجعل الـ job فريدًا، أو قد ترغب في تحديد timeout لا يبقى الـ job بعده فريدًا. ولتحقيق ذلك، يمكنك استخدام سمة (attribute) PHP `UniqueFor` وتعريف الدالة `uniqueId` في صنف الـ job لديك:
 
 ```php
 <?php
@@ -402,15 +402,15 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
     }
 }
 ```
-في المثال أعلاه، المهمة `UpdateSearchIndex` فريدة بحسب معرّف المنتج. لذلك ستُتجاهل أي عمليات إرسال جديدة للمهمة بمعرّف المنتج نفسه إلى أن تكتمل معالجة المهمة الحالية. وبالإضافة إلى ذلك، إذا لم تُعالَج المهمة الحالية خلال ساعة واحدة، فسيُحرَّر قفل الفرادة، ويمكن حينئذٍ إرسال مهمة أخرى بمفتاح الفرادة نفسه إلى قائمة الانتظار.
+في المثال أعلاه، الـ job `UpdateSearchIndex` فريد بحسب معرّف المنتج. لذلك ستُتجاهل أي عمليات dispatch جديدة للـ job بمعرّف المنتج نفسه إلى أن تكتمل معالجة الـ job الحالي. وبالإضافة إلى ذلك، إذا لم يُعالَج الـ job الحالي خلال ساعة واحدة، فسيُحرَّر قفل الفرادة، ويمكن حينئذٍ عمل dispatch لـ job آخر بالمفتاح الفريد نفسه إلى الـ queue.
 
 > [!WARNING]
-> إذا كان تطبيقك يرسل المهام من عدة خوادم ويب أو حاويات، فيجب أن تتأكد من أن جميع خوادمك تتصل بخادم التخزين المؤقت المركزي نفسه، ليتمكن Laravel من أن يحدّد بدقة ما إذا كانت المهمة فريدة.
+> إذا كان تطبيقك يعمل dispatch للـ jobs من عدة خوادم (server) ويب أو حاويات، فيجب أن تتأكد من أن جميع خوادمك تتصل بخادم الـ cache المركزي نفسه، ليتمكن Laravel من أن يحدّد بدقة ما إذا كان الـ job فريدًا.
 
 <a name="keeping-jobs-unique-until-processing-begins"></a>
-#### إبقاء المهام فريدة حتى بدء المعالجة
+#### إبقاء الـ jobs فريدة حتى بدء المعالجة
 
-افتراضيًا، يُرفع القفل عن المهام الفريدة بعد اكتمال معالجة المهمة أو بعد فشلها في جميع مرات إعادة المحاولة. ومع ذلك، قد تكون هناك حالات ترغب فيها في رفع القفل عن مهمتك قُبيل معالجتها مباشرةً. ولتحقيق ذلك، يجب أن تنفّذ مهمتك العقد `ShouldBeUniqueUntilProcessing` بدلًا من العقد `ShouldBeUnique`:
+افتراضيًا، يُرفع القفل عن الـ jobs الفريدة بعد اكتمال معالجة الـ job أو بعد فشله في جميع مرات إعادة المحاولة. ومع ذلك، قد تكون هناك حالات ترغب فيها في رفع القفل عن الـ job قُبيل معالجته مباشرةً. ولتحقيق ذلك، يجب أن ينفّذ الـ job لديك الـ contract `ShouldBeUniqueUntilProcessing` بدلًا من الـ contract `ShouldBeUnique`:
 
 ```php
 <?php
@@ -425,9 +425,9 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUniqueUntilProcessing
 ```
 
 <a name="unique-job-locks"></a>
-#### أقفال المهام الفريدة
+#### أقفال الـ jobs الفريدة
 
-خلف الكواليس، عندما تُرسَل مهمة تنفّذ `ShouldBeUnique`، يحاول Laravel الحصول على [قفل](/docs/{{version}}/cache#atomic-locks) بالمفتاح `uniqueId`. وإذا كان القفل محجوزًا بالفعل، فلن تُرسَل المهمة. ويُحرَّر هذا القفل عندما تكتمل معالجة المهمة أو تفشل في جميع مرات إعادة المحاولة. وافتراضيًا، يستخدم Laravel مشغّل التخزين المؤقت الافتراضي للحصول على هذا القفل. ومع ذلك، إذا أردتَ استخدام مشغّل آخر للحصول على القفل، فيمكنك تعريف التابع `uniqueVia` الذي يُرجع مشغّل التخزين المؤقت الذي يجب استخدامه:
+خلف الكواليس، عندما يُعمل dispatch لـ job ينفّذ `ShouldBeUnique`، يحاول Laravel الحصول على [قفل](/docs/{{version}}/cache#atomic-locks) بالمفتاح `uniqueId`. وإذا كان القفل محجوزًا بالفعل، فلن يُعمل dispatch للـ job. ويُحرَّر هذا القفل عندما تكتمل معالجة الـ job أو يفشل في جميع مرات إعادة المحاولة. وافتراضيًا، يستخدم Laravel الـ cache driver الافتراضي للحصول على هذا القفل. ومع ذلك، إذا أردتَ استخدام driver آخر للحصول على القفل، فيمكنك تعريف الدالة `uniqueVia` التي تُرجع الـ cache driver الذي ينبغي استخدامه:
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -448,12 +448,12 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 ```
 
 > [!NOTE]
-> إذا كنت تحتاج فقط إلى الحدّ من معالجة مهمة ما بالتزامن (concurrently)، فاستخدم البرمجية الوسيطة (middleware) الخاصة بالمهام [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps) بدلًا من ذلك.
+> إذا كنت تحتاج فقط إلى الحدّ من معالجة الـ job في الوقت نفسه (concurrent)، فاستخدم الـ job middleware [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps) بدلًا من ذلك.
 
 <a name="debounced-jobs"></a>
-### المهام المؤجَّلة بالتجميع
+### الـ jobs المؤجَّلة بالتجميع
 
-قد ترغب أحيانًا في التأكد من أنه عند إرسال المهمة نفسها مرات كثيرة خلال فترة قصيرة، لا يُنفَّذ فعليًا إلا آخر إرسال. يمكنك ذلك بإضافة سمة PHP `DebounceFor` إلى مهمتك:
+قد ترغب أحيانًا في التأكد من أنه عند عمل dispatch للـ job نفسه مرات كثيرة خلال فترة قصيرة، لا يُنفَّذ فعليًا إلا آخر dispatch. يمكنك ذلك بإضافة سمة (attribute) PHP `DebounceFor` إلى الـ job لديك:
 
 ```php
 <?php
@@ -486,9 +486,9 @@ class UpdateSearchIndex implements ShouldQueue
 }
 ```
 
-في المثال أعلاه، يؤدي إرسال `UpdateSearchIndex` مرارًا للمنتج نفسه خلال `30` ثانية إلى تجميع الإرسالات (debounce) بحيث لا يعمل إلا آخر إرسال.
+في المثال أعلاه، يؤدي عمل dispatch لـ `UpdateSearchIndex` مرارًا للمنتج نفسه خلال `30` ثانية إلى تجميع الـ job (debounce) بحيث لا يعمل إلا آخر dispatch.
 
-وإذا أردتَ وضع حد أقصى لمدة تأجيل مهمة يُعاد إرسالها كثيرًا، فيمكنك تمرير الوسيط `maxWait` إلى سمة PHP `DebounceFor`:
+وإذا أردتَ وضع حد أقصى لمدة تأجيل job يُعمل dispatch له كثيرًا، فيمكنك تمرير الوسيط `maxWait` إلى سمة PHP `DebounceFor`:
 
 ```php
 #[DebounceFor(30, maxWait: 120)]
@@ -500,7 +500,7 @@ class UpdateSearchIndex implements ShouldQueue
 }
 ```
 
-يمكنك تخصيص مخزن التخزين المؤقت المستخدم لتتبّع التجميع بتعريف التابع `debounceVia` في مهمتك:
+يمكنك تخصيص الـ cache store المستخدم لتتبّع التجميع بتعريف الدالة `debounceVia` في الـ job لديك:
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -512,18 +512,18 @@ public function debounceVia(): Repository
 }
 ```
 
-وإذا حلّ إرسال أحدث محل مهمة مؤجَّلة بالتجميع، فسيطلق Laravel الحدث `Illuminate\Queue\Events\JobDebounced` ويزيل المهمة التي حلّ محلها من قائمة الانتظار.
+وإذا حلّ dispatch أحدث محل job مؤجَّل بالتجميع، فسيعمل Laravel dispatch للحدث (event) `Illuminate\Queue\Events\JobDebounced` ويزيل الـ job الذي حلّ محله من الـ queue.
 
 > [!WARNING]
-> لا يمكن الجمع بين المهام المؤجَّلة بالتجميع والمهام الفريدة. يجب ألا تنفّذ المهمة التي تستخدم سمة PHP `DebounceFor` الواجهة `ShouldBeUnique`.
+> لا يمكن الجمع بين الـ jobs المؤجَّلة بالتجميع والـ jobs الفريدة. يجب ألا ينفّذ الـ job الذي يستخدم سمة PHP `DebounceFor` الواجهة `ShouldBeUnique`.
 
 > [!WARNING]
-> إذا كان تطبيقك يرسل المهام المؤجَّلة بالتجميع من عدة خوادم ويب أو حاويات، فيجب أن تتأكد من أن جميع خوادمك تتصل بخادم التخزين المؤقت المركزي نفسه.
+> إذا كان تطبيقك يعمل dispatch للـ jobs المؤجَّلة بالتجميع من عدة خوادم (server) ويب أو حاويات، فيجب أن تتأكد من أن جميع خوادمك تتصل بخادم الـ cache المركزي نفسه.
 
 <a name="encrypted-jobs"></a>
-### المهام المشفّرة
+### الـ jobs المشفّرة
 
-يتيح لك Laravel ضمان خصوصية بيانات المهمة وسلامتها عبر [التشفير](/docs/{{version}}/encryption). للبدء، أضف الواجهة `ShouldBeEncrypted` إلى صنف المهمة. وبمجرد إضافة هذه الواجهة إلى الصنف، سيشفّر Laravel مهمتك تلقائيًا قبل دفعها إلى قائمة الانتظار:
+يتيح لك Laravel ضمان خصوصية بيانات الـ job وسلامتها عبر [التشفير (encryption)](/docs/{{version}}/encryption). للبدء، أضف الواجهة `ShouldBeEncrypted` إلى صنف (class) الـ job. وبمجرد إضافة هذه الواجهة (interface) إلى الصنف، سيشفّر Laravel الـ job تلقائيًا قبل وضعه في الـ queue:
 
 ```php
 <?php
@@ -538,9 +538,9 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeEncrypted
 ```
 
 <a name="job-middleware"></a>
-## البرمجيات الوسيطة للمهام
+## الـ middleware الخاصة بالـ jobs
 
-تتيح لك البرمجيات الوسيطة للمهام (job middleware) تغليف منطق مخصص حول تنفيذ المهام الموضوعة في قائمة الانتظار، مما يقلل الشيفرة المتكررة (boilerplate) داخل المهام نفسها. فعلى سبيل المثال، تأمّل التابع `handle` التالي الذي يستفيد من ميزات تحديد المعدل (rate limiting) في Laravel عبر Redis للسماح بمعالجة مهمة واحدة فقط كل خمس ثوانٍ:
+تتيح لك الـ middleware الخاصة بالـ jobs تغليف منطق مخصص حول تنفيذ الـ jobs الموضوعة في الـ queue، مما يقلل من الـ boilerplate داخل الـ jobs نفسها. فعلى سبيل المثال، تأمّل الدالة `handle` التالية التي تستفيد من ميزات rate limiting في Laravel عبر Redis للسماح بمعالجة job واحد فقط كل خمس ثوانٍ:
 
 ```php
 use Illuminate\Support\Facades\Redis;
@@ -562,7 +562,7 @@ public function handle(): void
 }
 ```
 
-على الرغم من أن هذه الشيفرة صحيحة، فإن تنفيذ التابع `handle` يصبح مزدحمًا لأنه مليء بمنطق تحديد المعدل في Redis. وبالإضافة إلى ذلك، يجب تكرار منطق تحديد المعدل هذا في أي مهام أخرى نريد تحديد معدلها. وبدلًا من تحديد المعدل داخل التابع handle، يمكننا تعريف برمجية وسيطة للمهمة تتولى تحديد المعدل:
+على الرغم من أن هذه الشيفرة صحيحة، فإن تنفيذ الدالة `handle` يصبح مزدحمًا لأنه مليء بمنطق rate limiting في Redis. وبالإضافة إلى ذلك، يجب تكرار منطق rate limiting هذا في أي jobs أخرى نريد تحديد معدلها. وبدلًا من تحديد المعدل داخل الدالة handle، يمكننا تعريف job middleware يتولى تحديد المعدل:
 
 ```php
 <?php
@@ -596,9 +596,9 @@ class RateLimited
 }
 ```
 
-كما ترى، وعلى غرار [البرمجيات الوسيطة للمسارات](/docs/{{version}}/middleware)، تستقبل البرمجيات الوسيطة للمهام المهمةَ التي تجري معالجتها ودالة رد نداء (callback) يجب استدعاؤها لمتابعة معالجة المهمة.
+كما ترى، وعلى غرار [الـ route middleware](/docs/{{version}}/middleware)، تستقبل الـ job middleware الـ job الذي يجري معالجته وcallback يجب استدعاؤه لمتابعة معالجة الـ job.
 
-يمكنك توليد صنف جديد لبرمجية وسيطة للمهام باستخدام أمر Artisan `make:job-middleware`. وبعد إنشاء البرمجية الوسيطة، يمكن ربطها بالمهمة بإرجاعها من التابع `middleware` الخاص بالمهمة. لا يوجد هذا التابع في المهام التي يهيّئها أمر Artisan `make:job`، لذا ستحتاج إلى إضافته يدويًا إلى صنف مهمتك:
+يمكنك توليد صنف (class) جديد لـ job middleware باستخدام أمر Artisan `make:job-middleware`. وبعد إنشاء الـ job middleware، يمكن ربطه بـ job بإرجاعه من الدالة `middleware` الخاصة بالـ job. لا توجد هذه الدالة في الـ jobs التي يهيّئها أمر Artisan `make:job`، لذا ستحتاج إلى إضافتها يدويًا إلى صنف الـ job لديك:
 
 ```php
 use App\Jobs\Middleware\RateLimited;
@@ -615,14 +615,14 @@ public function middleware(): array
 ```
 
 > [!NOTE]
-> يمكن أيضًا إسناد البرمجيات الوسيطة للمهام إلى [مستمعي الأحداث القابلين للوضع في قائمة الانتظار](/docs/{{version}}/events#queued-event-listeners) و[أصناف البريد (mailables)](/docs/{{version}}/mail#queueing-mail) و[الإشعارات](/docs/{{version}}/notifications#queueing-notifications).
+> يمكن أيضًا إسناد الـ job middleware إلى [الـ listeners الخاصة بالأحداث (event) التي تعمل في الـ queue](/docs/{{version}}/events#queued-event-listeners) و[الـ mailables](/docs/{{version}}/mail#queueing-mail) و[الإشعارات](/docs/{{version}}/notifications#queueing-notifications).
 
 <a name="rate-limiting"></a>
-### تحديد المعدل
+### الـ rate limiting
 
-على الرغم من أننا عرضنا للتو كيفية كتابة برمجية وسيطة خاصة بك لتحديد معدل المهام، فإن Laravel يتضمن في الواقع برمجية وسيطة لتحديد المعدل يمكنك استخدامها لتحديد معدل تنفيذ المهام. وعلى غرار [محددات معدل المسارات](/docs/{{version}}/routing#defining-rate-limiters)، تُعرَّف محددات معدل المهام باستخدام التابع `for` في الواجهة الساكنة (facade) `RateLimiter`.
+على الرغم من أننا عرضنا للتو كيفية كتابة job middleware خاص بك لتحديد معدل الـ jobs، فإن Laravel يتضمن في الواقع middleware لـ rate limiting يمكنك استخدامه لتحديد معدل الـ jobs. وعلى غرار [الـ rate limiters في الـ routes](/docs/{{version}}/routing#defining-rate-limiters)، تُعرَّف الـ rate limiters الخاصة بالـ jobs باستخدام الدالة `for` في الـ facade `RateLimiter`.
 
-فعلى سبيل المثال، قد ترغب في السماح للمستخدمين بالنسخ الاحتياطي لبياناتهم مرة واحدة كل ساعة دون فرض هذا الحد على العملاء المميزين. ولتحقيق ذلك، يمكنك تعريف `RateLimiter` في التابع `boot` ضمن `AppServiceProvider`:
+فعلى سبيل المثال، قد ترغب في السماح للمستخدمين بالنسخ الاحتياطي لبياناتهم مرة واحدة كل ساعة دون فرض هذا الحد على العملاء المميزين. ولتحقيق ذلك، يمكنك تعريف `RateLimiter` في الدالة `boot` ضمن `AppServiceProvider`:
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -641,13 +641,13 @@ public function boot(): void
 }
 ```
 
-في المثال أعلاه، عرّفنا حدًا للمعدل بالساعة، لكن يمكنك بسهولة تعريف حد للمعدل بالدقائق باستخدام التابع `perMinute`. وبالإضافة إلى ذلك، يمكنك تمرير أي قيمة تريدها إلى التابع `by` الخاص بحد المعدل، لكن هذه القيمة تُستخدم غالبًا لتقسيم حدود المعدل بحسب العميل:
+في المثال أعلاه، عرّفنا حدًا للمعدل بالساعة، لكن يمكنك بسهولة تعريف حد للمعدل بالدقائق باستخدام الدالة `perMinute`. وبالإضافة إلى ذلك، يمكنك تمرير أي قيمة تريدها إلى الدالة `by` الخاصة بحد المعدل، لكن هذه القيمة تُستخدم غالبًا لتقسيم حدود المعدل بحسب العميل:
 
 ```php
 return Limit::perMinute(50)->by($job->user->id);
 ```
 
-بعد تعريف حد المعدل، يمكنك ربط محدد المعدل بمهمتك باستخدام البرمجية الوسيطة `Illuminate\Queue\Middleware\RateLimited`. وفي كل مرة تتجاوز فيها المهمة حد المعدل، ستعيد هذه البرمجية الوسيطة المهمة إلى قائمة الانتظار (release) مع تأخير مناسب يستند إلى مدة حد المعدل:
+بعد تعريف حد المعدل، يمكنك ربط الـ rate limiter بالـ job لديك باستخدام الـ middleware `Illuminate\Queue\Middleware\RateLimited`. وفي كل مرة يتجاوز فيها الـ job حد المعدل، سيعيد هذا الـ middleware الـ job إلى الـ queue (release) مع تأخير مناسب يستند إلى مدة حد المعدل:
 
 ```php
 use Illuminate\Queue\Middleware\RateLimited;
@@ -663,9 +663,9 @@ public function middleware(): array
 }
 ```
 
-إعادة مهمة خاضعة لتحديد المعدل إلى قائمة الانتظار تزيد مع ذلك إجمالي عدد `attempts` (المحاولات) للمهمة. وقد ترغب في ضبط سمتَي PHP `Tries` و`MaxExceptions` في صنف مهمتك وفقًا لذلك. أو يمكنك استخدام [التابع retryUntil](#time-based-attempts) لتحديد المدة الزمنية التي لا تُعاد بعدها محاولة المهمة.
+إعادة job خاضع لـ rate limiting إلى الـ queue تزيد مع ذلك إجمالي عدد `attempts` (المحاولات) للـ job. وقد ترغب في ضبط سمتَي (attribute) PHP `Tries` و`MaxExceptions` في صنف (class) الـ job لديك وفقًا لذلك. أو يمكنك استخدام [الدالة retryUntil](#time-based-attempts) لتحديد المدة الزمنية التي لا ينبغي بعدها إعادة محاولة الـ job.
 
-وباستخدام التابع `releaseAfter`، يمكنك أيضًا تحديد عدد الثواني التي يجب أن تمر قبل محاولة تنفيذ المهمة المُعادة مرة أخرى:
+وباستخدام الدالة `releaseAfter`، يمكنك أيضًا تحديد عدد الثواني التي يجب أن تمر قبل محاولة تنفيذ الـ job المُعاد مرة أخرى:
 
 ```php
 /**
@@ -679,7 +679,7 @@ public function middleware(): array
 }
 ```
 
-وإذا كنت لا تريد إعادة محاولة المهمة عندما يُطبَّق عليها تحديد المعدل، فيمكنك استخدام التابع `dontRelease`:
+وإذا كنت لا تريد إعادة محاولة الـ job عندما يُطبَّق عليه rate limiting، فيمكنك استخدام الدالة `dontRelease`:
 
 ```php
 /**
@@ -694,9 +694,9 @@ public function middleware(): array
 ```
 
 <a name="rate-limiting-with-redis"></a>
-#### تحديد المعدل باستخدام Redis
+#### الـ rate limiting باستخدام Redis
 
-إذا كنت تستخدم Redis، فيمكنك استخدام البرمجية الوسيطة `Illuminate\Queue\Middleware\RateLimitedWithRedis`، وهي مضبوطة بدقة لـRedis وأكثر كفاءة من البرمجية الوسيطة الأساسية لتحديد المعدل:
+إذا كنت تستخدم Redis، فيمكنك استخدام الـ middleware `Illuminate\Queue\Middleware\RateLimitedWithRedis`، وهو مضبوط بدقة لـ Redis وأكثر كفاءة من الـ middleware الأساسي لـ rate limiting:
 
 ```php
 use Illuminate\Queue\Middleware\RateLimitedWithRedis;
@@ -707,18 +707,18 @@ public function middleware(): array
 }
 ```
 
-يمكن استخدام التابع `connection` لتحديد اتصال Redis الذي يجب أن تستخدمه البرمجية الوسيطة:
+يمكن استخدام الدالة `connection` لتحديد اتصال Redis الذي يجب أن يستخدمه الـ middleware:
 
 ```php
 return [(new RateLimitedWithRedis('backups'))->connection('limiter')];
 ```
 
 <a name="preventing-job-overlaps"></a>
-### منع تداخل المهام
+### منع تداخل الـ jobs
 
-يتضمن Laravel البرمجية الوسيطة `Illuminate\Queue\Middleware\WithoutOverlapping` التي تتيح لك منع تداخل المهام استنادًا إلى أي مفتاح تختاره. ويفيد ذلك عندما تعدّل مهمة موضوعة في قائمة الانتظار موردًا يجب ألا تعدّله إلا مهمة واحدة في كل مرة.
+يتضمن Laravel الـ middleware `Illuminate\Queue\Middleware\WithoutOverlapping` الذي يتيح لك منع تداخل الـ jobs استنادًا إلى أي مفتاح تختاره. ويفيد ذلك عندما يعدّل job موضوع في الـ queue موردًا يجب ألا يعدّله إلا job واحد في كل مرة.
 
-فعلى سبيل المثال، لنفترض أن لديك مهمة موضوعة في قائمة الانتظار تحدّث درجة الائتمان لدى المستخدم، وتريد منع تداخل مهام تحديث درجة الائتمان لمعرّف المستخدم نفسه. ولتحقيق ذلك، يمكنك إرجاع البرمجية الوسيطة `WithoutOverlapping` من التابع `middleware` في مهمتك:
+فعلى سبيل المثال، لنفترض أن لديك job موضوعًا في الـ queue يحدّث درجة الائتمان لدى المستخدم، وتريد منع تداخل jobs تحديث درجة الائتمان لمعرّف المستخدم نفسه. ولتحقيق ذلك، يمكنك إرجاع الـ middleware `WithoutOverlapping` من الدالة `middleware` في الـ job لديك:
 
 ```php
 use Illuminate\Queue\Middleware\WithoutOverlapping;
@@ -734,9 +734,9 @@ public function middleware(): array
 }
 ```
 
-إعادة مهمة متداخلة إلى قائمة الانتظار تزيد مع ذلك إجمالي عدد محاولات المهمة. وقد ترغب في ضبط سمتَي PHP `Tries` و`MaxExceptions` في صنف مهمتك وفقًا لذلك. فعلى سبيل المثال، إبقاء `Tries` على القيمة 1 كما هي افتراضيًا سيمنع إعادة محاولة أي مهمة متداخلة لاحقًا.
+إعادة job متداخل إلى الـ queue تزيد مع ذلك إجمالي عدد محاولات الـ job. وقد ترغب في ضبط سمتَي (attribute) PHP `Tries` و`MaxExceptions` في صنف (class) الـ job لديك وفقًا لذلك. فعلى سبيل المثال، إبقاء `Tries` على القيمة 1 كما هي افتراضيًا سيمنع إعادة محاولة أي job متداخل لاحقًا.
 
-ستُعاد أي مهام متداخلة من النوع نفسه إلى قائمة الانتظار. ويمكنك أيضًا تحديد عدد الثواني التي يجب أن تمر قبل محاولة تنفيذ المهمة المُعادة مرة أخرى:
+ستُعاد أي jobs متداخلة من النوع نفسه إلى الـ queue. ويمكنك أيضًا تحديد عدد الثواني التي يجب أن تمر قبل محاولة تنفيذ الـ job المُعاد مرة أخرى:
 
 ```php
 /**
@@ -750,7 +750,7 @@ public function middleware(): array
 }
 ```
 
-وإذا أردتَ حذف أي مهام متداخلة فورًا حتى لا تُعاد محاولتها، فيمكنك استخدام التابع `dontRelease`:
+وإذا أردتَ حذف أي jobs متداخلة فورًا حتى لا تُعاد محاولتها، فيمكنك استخدام الدالة `dontRelease`:
 
 ```php
 /**
@@ -764,7 +764,7 @@ public function middleware(): array
 }
 ```
 
-تعتمد البرمجية الوسيطة `WithoutOverlapping` على ميزة الأقفال الذرّية (atomic lock) في Laravel. وقد تفشل مهمتك أحيانًا بشكل غير متوقع أو تنتهي مهلتها بطريقة لا يُحرَّر معها القفل. لذلك يمكنك تحديد وقت انتهاء صلاحية القفل صراحةً باستخدام التابع `expireAfter`. فعلى سبيل المثال، سيوجّه المثال التالي Laravel إلى تحرير قفل `WithoutOverlapping` بعد ثلاث دقائق من بدء معالجة المهمة:
+يعتمد الـ middleware `WithoutOverlapping` على ميزة الـ atomic lock في Laravel. وقد يفشل الـ job أحيانًا بشكل غير متوقع أو ينقضي الـ timeout الخاص به بطريقة لا يُحرَّر معها القفل. لذلك يمكنك تحديد وقت انتهاء صلاحية القفل صراحةً باستخدام الدالة `expireAfter`. فعلى سبيل المثال، سيوجّه المثال التالي Laravel إلى تحرير قفل `WithoutOverlapping` بعد ثلاث دقائق من بدء معالجة الـ job:
 
 ```php
 /**
@@ -779,12 +779,12 @@ public function middleware(): array
 ```
 
 > [!WARNING]
-> تتطلب البرمجية الوسيطة `WithoutOverlapping` مشغّل تخزين مؤقت يدعم [الأقفال](/docs/{{version}}/cache#atomic-locks). حاليًا، تدعم مشغّلات التخزين المؤقت `memcached` و`redis` و`dynamodb` و`database` و`file` و`array` الأقفال الذرّية.
+> يتطلب الـ middleware `WithoutOverlapping` cache driver يدعم [الأقفال](/docs/{{version}}/cache#atomic-locks). حاليًا، تدعم الـ cache drivers `memcached` و`redis` و`dynamodb` و`database` و`file` و`array` الـ atomic locks.
 
 <a name="sharing-lock-keys"></a>
-#### مشاركة مفاتيح القفل بين أصناف المهام
+#### مشاركة مفاتيح القفل بين أصناف الـ jobs
 
-افتراضيًا، لا تمنع البرمجية الوسيطة `WithoutOverlapping` إلا تداخل المهام من الصنف نفسه. لذلك، وعلى الرغم من أن صنفين مختلفين من المهام قد يستخدمان مفتاح القفل نفسه، فلن يُمنع تداخلهما. ومع ذلك، يمكنك توجيه Laravel إلى تطبيق المفتاح عبر أصناف المهام باستخدام التابع `shared`:
+افتراضيًا، لا يمنع الـ middleware `WithoutOverlapping` إلا تداخل الـ jobs من الصنف (class) نفسه. لذلك، وعلى الرغم من أن صنفين مختلفين من الـ jobs قد يستخدمان مفتاح القفل نفسه، فلن يُمنع تداخلهما. ومع ذلك، يمكنك توجيه Laravel إلى تطبيق المفتاح عبر أصناف الـ jobs باستخدام الدالة `shared`:
 
 ```php
 use Illuminate\Queue\Middleware\WithoutOverlapping;
@@ -815,11 +815,11 @@ class ProviderIsUp
 ```
 
 <a name="throttling-exceptions"></a>
-### تقييد الاستثناءات
+### عمل throttle للاستثناءات
 
-يتضمن Laravel البرمجية الوسيطة `Illuminate\Queue\Middleware\ThrottlesExceptions` التي تتيح لك تقييد الاستثناءات (throttle). فبمجرد أن ترمي المهمة عددًا معيّنًا من الاستثناءات، تُؤجَّل جميع محاولات تنفيذها اللاحقة إلى أن تنقضي فترة زمنية محددة. وهذه البرمجية الوسيطة مفيدة بصورة خاصة للمهام التي تتعامل مع خدمات خارجية غير مستقرة.
+يتضمن Laravel الـ middleware `Illuminate\Queue\Middleware\ThrottlesExceptions` الذي يتيح لك عمل throttle للاستثناءات (exception). فبمجرد أن يرمي الـ job عددًا معيّنًا من الاستثناءات، تُؤجَّل جميع محاولات تنفيذه اللاحقة إلى أن تنقضي فترة زمنية محددة. وهذا الـ middleware مفيد بصورة خاصة للـ jobs التي تتعامل مع خدمات خارجية غير مستقرة.
 
-فعلى سبيل المثال، لنفترض أن هناك مهمة موضوعة في قائمة الانتظار تتعامل مع واجهة API لجهة خارجية بدأت ترمي استثناءات. لتقييد الاستثناءات، يمكنك إرجاع البرمجية الوسيطة `ThrottlesExceptions` من التابع `middleware` في مهمتك. وعادةً ما يجب أن تُقرن هذه البرمجية الوسيطة بمهمة تنفّذ [محاولات قائمة على الوقت](#time-based-attempts):
+فعلى سبيل المثال، لنفترض أن هناك job موضوعًا في الـ queue يتعامل مع API لجهة خارجية بدأ يرمي استثناءات. لعمل throttle للاستثناءات، يمكنك إرجاع الـ middleware `ThrottlesExceptions` من الدالة `middleware` في الـ job لديك. وعادةً ما يجب أن يُقرن هذا الـ middleware بـ job ينفّذ (implement) [محاولات قائمة على الوقت](#time-based-attempts):
 
 ```php
 use DateTime;
@@ -844,9 +844,9 @@ public function retryUntil(): DateTime
 }
 ```
 
-الوسيط الأول الذي تقبله الدالة البانية للبرمجية الوسيطة هو عدد الاستثناءات التي يمكن للمهمة أن ترميها قبل تقييدها، أما الوسيط الثاني فهو عدد الثواني التي يجب أن تنقضي قبل محاولة تنفيذ المهمة مرة أخرى بعد تقييدها. وفي مثال الشيفرة أعلاه، إذا رمت المهمة 10 استثناءات متتالية، فسننتظر 5 دقائق قبل محاولة تنفيذ المهمة مرة أخرى، وذلك ضمن الحد الزمني البالغ 30 دقيقة.
+الوسيط (argument) الأول الذي يقبل الـ constructor الخاص بالـ middleware هو عدد الاستثناءات التي يمكن للـ job أن يرميها قبل عمل throttle لها، أما الوسيط الثاني فهو عدد الثواني التي يجب أن تنقضي قبل محاولة تنفيذ الـ job مرة أخرى بعد عمل throttle له. وفي مثال الشيفرة أعلاه، إذا رمى الـ job 10 استثناءات متتالية، فسننتظر 5 دقائق قبل محاولة تنفيذ الـ job مرة أخرى، وذلك ضمن الحد الزمني البالغ 30 دقيقة.
 
-عندما ترمي مهمة استثناءً قبل بلوغ حد الاستثناءات، تُعاد محاولتها عادةً فورًا. ومع ذلك، يمكنك تحديد مدة تأجيل هذه المهمة بالدقائق باستدعاء التابع `backoff` عند ربط البرمجية الوسيطة بالمهمة:
+عندما يرمي job استثناءً قبل بلوغ حد الاستثناءات، تُعاد محاولة تنفيذه عادةً فورًا. ومع ذلك، يمكنك تحديد عدد دقائق تأجيل هذا الـ job باستدعاء الدالة `backoff` عند ربط الـ middleware بالـ job:
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
@@ -862,7 +862,7 @@ public function middleware(): array
 }
 ```
 
-ويقبل التابع `backoff` أيضًا دالة مغلقة (closure) تستقبل الاستثناء المرمي، مما يتيح تحديد مدة التأجيل ديناميكيًا:
+وتقبل الدالة `backoff` أيضًا closure يستقبل الاستثناء المرمي، مما يتيح تحديد مدة التأجيل ديناميكيًا:
 
 ```php
 use App\Exceptions\RateLimitedException;
@@ -884,7 +884,7 @@ public function middleware(): array
 }
 ```
 
-داخليًا، تستخدم هذه البرمجية الوسيطة نظام التخزين المؤقت في Laravel لتنفيذ تحديد المعدل، ويُستخدم اسم صنف المهمة بوصفه «مفتاح» التخزين المؤقت. ويمكنك تجاوز (override) هذا المفتاح باستدعاء التابع `by` عند ربط البرمجية الوسيطة بمهمتك. وقد يفيد ذلك إذا كانت لديك عدة مهام تتعامل مع الخدمة الخارجية نفسها وتريد أن تتشارك «سلّة» تقييد واحدة، لضمان احترامها حدًا مشتركًا واحدًا:
+داخليًا، يستخدم هذا الـ middleware نظام الـ cache في Laravel لتنفيذ rate limiting، ويُستخدم اسم صنف (class) الـ job بوصفه «مفتاح» الـ cache. ويمكنك تجاوز (override) هذا المفتاح باستدعاء الدالة `by` عند ربط الـ middleware بالـ job لديك. وقد يفيد ذلك إذا كانت لديك عدة jobs تتعامل مع الخدمة الخارجية نفسها وتريد أن تتشارك «سلّة» throttle واحدة، لضمان احترامها حدًا مشتركًا واحدًا:
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
@@ -900,7 +900,7 @@ public function middleware(): array
 }
 ```
 
-افتراضيًا، ستقيّد هذه البرمجية الوسيطة كل استثناء. ويمكنك تعديل هذا السلوك باستدعاء التابع `when` عند ربط البرمجية الوسيطة بمهمتك. وحينئذٍ لن يُقيَّد الاستثناء إلا إذا أرجعت الدالة المغلقة الممرَّرة إلى التابع `when` القيمة `true`:
+افتراضيًا، سيعمل هذا الـ middleware throttle لكل استثناء. ويمكنك تعديل هذا السلوك باستدعاء الدالة `when` عند ربط الـ middleware بالـ job لديك. وحينئذٍ لن يُعمل throttle للاستثناء إلا إذا أرجع الـ closure الممرَّر إلى الدالة `when` القيمة `true`:
 
 ```php
 use Illuminate\Http\Client\HttpClientException;
@@ -919,7 +919,7 @@ public function middleware(): array
 }
 ```
 
-وعلى خلاف التابع `when` الذي يعيد المهمة إلى قائمة الانتظار أو يرمي استثناءً، يتيح لك التابع `deleteWhen` حذف المهمة بالكامل عند حدوث استثناء معيّن:
+وعلى خلاف الدالة `when` التي تعيد الـ job إلى الـ queue أو ترمي استثناءً، تتيح لك الدالة `deleteWhen` حذف الـ job بالكامل عند حدوث استثناء معيّن:
 
 ```php
 use App\Exceptions\CustomerDeletedException;
@@ -936,7 +936,7 @@ public function middleware(): array
 }
 ```
 
-وإذا أردتَ إبلاغ معالج الاستثناءات في تطبيقك بالاستثناءات المقيَّدة، فيمكنك ذلك باستدعاء التابع `report` عند ربط البرمجية الوسيطة بمهمتك. ويمكنك اختياريًا تمرير دالة مغلقة إلى التابع `report`، وحينئذٍ لن يُبلَّغ عن الاستثناء إلا إذا أرجعت الدالة المعطاة القيمة `true`:
+وإذا أردتَ إبلاغ معالج الاستثناءات في تطبيقك بالاستثناءات التي عُمل لها throttle، فيمكنك ذلك باستدعاء الدالة `report` عند ربط الـ middleware بالـ job لديك. ويمكنك اختياريًا تمرير closure إلى الدالة `report`، وحينئذٍ لن يُبلَّغ عن الاستثناء إلا إذا أرجع الـ closure المعطى القيمة `true`:
 
 ```php
 use Illuminate\Http\Client\HttpClientException;
@@ -956,9 +956,9 @@ public function middleware(): array
 ```
 
 <a name="throttling-exceptions-with-redis"></a>
-#### تقييد الاستثناءات باستخدام Redis
+#### عمل throttle للاستثناءات باستخدام Redis
 
-إذا كنت تستخدم Redis، فيمكنك استخدام البرمجية الوسيطة `Illuminate\Queue\Middleware\ThrottlesExceptionsWithRedis`، وهي مضبوطة بدقة لـRedis وأكثر كفاءة من البرمجية الوسيطة الأساسية لتقييد الاستثناءات:
+إذا كنت تستخدم Redis، فيمكنك استخدام الـ middleware `Illuminate\Queue\Middleware\ThrottlesExceptionsWithRedis`، وهو مضبوط بدقة لـ Redis وأكثر كفاءة من الـ middleware الأساسي لعمل throttle للاستثناءات (exception):
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptionsWithRedis;
@@ -969,16 +969,16 @@ public function middleware(): array
 }
 ```
 
-يمكن استخدام التابع `connection` لتحديد اتصال Redis الذي يجب أن تستخدمه البرمجية الوسيطة:
+يمكن استخدام الدالة `connection` لتحديد اتصال Redis الذي يجب أن يستخدمه الـ middleware:
 
 ```php
 return [(new ThrottlesExceptionsWithRedis(10, 10 * 60))->connection('limiter')];
 ```
 
 <a name="releasing-jobs"></a>
-### إعادة المهام إلى قائمة الانتظار
+### إعادة الـ jobs إلى الـ queue
 
-تتيح لك البرمجية الوسيطة `Release` إعادة مهمة إلى قائمة الانتظار دون تنفيذها. يعيد التابع `Release::when` المهمة إذا كانت نتيجة الشرط المعطى `true`، بينما يعيدها التابع `Release::unless` إذا كانت نتيجة الشرط `false`:
+يتيح لك الـ middleware `Release` إعادة job إلى الـ queue دون تنفيذه. تعيد الدالة `Release::when` الـ job إذا كانت نتيجة الشرط المعطى `true`، بينما تعيده الدالة `Release::unless` إذا كانت نتيجة الشرط `false`:
 
 ```php
 use Illuminate\Queue\Middleware\Release;
@@ -994,9 +994,9 @@ public function middleware(): array
 }
 ```
 
-إعادة المهمة إلى قائمة الانتظار تزيد مع ذلك إجمالي عدد محاولاتها. وقد ترغب في ضبط سمتَي PHP `Tries` و`MaxExceptions` في صنف مهمتك وفقًا لذلك.
+إعادة الـ job إلى الـ queue تزيد مع ذلك إجمالي عدد محاولاته. وقد ترغب في ضبط سمتَي (attribute) PHP `Tries` و`MaxExceptions` في صنف (class) الـ job لديك وفقًا لذلك.
 
-ويمكنك أيضًا تمرير `Closure` إلى التابعين `when` و`unless` لإجراء تقييم شرطي أكثر تعقيدًا:
+ويمكنك أيضًا تمرير `Closure` إلى الدالتين `when` و`unless` لإجراء تقييم شرطي أكثر تعقيدًا:
 
 ```php
 use Illuminate\Queue\Middleware\Release;
@@ -1015,9 +1015,9 @@ public function middleware(): array
 ```
 
 <a name="skipping-jobs"></a>
-### تخطي المهام
+### تخطي الـ jobs
 
-تتيح لك البرمجية الوسيطة `Skip` تحديد أن مهمة ما يجب تخطيها / حذفها دون الحاجة إلى تعديل منطق المهمة. يحذف التابع `Skip::when` المهمة إذا كانت نتيجة الشرط المعطى `true`، بينما يحذفها التابع `Skip::unless` إذا كانت نتيجة الشرط `false`:
+يتيح لك الـ middleware `Skip` تحديد أن job ما يجب تخطيه / حذفه دون الحاجة إلى تعديل منطق الـ job. تحذف الدالة `Skip::when` الـ job إذا كانت نتيجة الشرط المعطى `true`، بينما تحذفه الدالة `Skip::unless` إذا كانت نتيجة الشرط `false`:
 
 ```php
 use Illuminate\Queue\Middleware\Skip;
@@ -1033,7 +1033,7 @@ public function middleware(): array
 }
 ```
 
-ويمكنك أيضًا تمرير `Closure` إلى التابعين `when` و`unless` لإجراء تقييم شرطي أكثر تعقيدًا:
+ويمكنك أيضًا تمرير `Closure` إلى الدالتين `when` و`unless` لإجراء تقييم شرطي أكثر تعقيدًا:
 
 ```php
 use Illuminate\Queue\Middleware\Skip;
@@ -1052,9 +1052,9 @@ public function middleware(): array
 ```
 
 <a name="dispatching-jobs"></a>
-## إرسال المهام
+## عمل dispatch للـ jobs
 
-بعد كتابة صنف مهمتك، يمكنك إرسال المهمة (dispatch) باستخدام التابع `dispatch` في المهمة نفسها. والوسائط التي تمرّرها إلى التابع `dispatch` تُعطى للدالة البانية للمهمة:
+بعد كتابة صنف (class) الـ job لديك، يمكنك عمل dispatch له باستخدام الدالة `dispatch` في الـ job نفسه. والوسائط (argument) التي تمرّرها إلى الدالة `dispatch` تُعطى للـ constructor الخاص بالـ job:
 
 ```php
 <?php
@@ -1084,7 +1084,7 @@ class PodcastController extends Controller
 }
 ```
 
-وإذا أردتَ إرسال مهمة بصورة مشروطة، فيمكنك استخدام التابعين `dispatchIf` و`dispatchUnless`:
+وإذا أردتَ عمل dispatch لـ job بصورة مشروطة، فيمكنك استخدام الدالتين `dispatchIf` و`dispatchUnless`:
 
 ```php
 ProcessPodcast::dispatchIf($accountActive, $podcast);
@@ -1092,12 +1092,12 @@ ProcessPodcast::dispatchIf($accountActive, $podcast);
 ProcessPodcast::dispatchUnless($accountSuspended, $podcast);
 ```
 
-في تطبيقات Laravel الجديدة، يُعرَّف الاتصال `database` بوصفه قائمة الانتظار الافتراضية. ويمكنك تحديد اتصال افتراضي مختلف بقائمة الانتظار بتغيير متغير البيئة `QUEUE_CONNECTION` في ملف `.env` الخاص بتطبيقك.
+في تطبيقات Laravel الجديدة، يُعرَّف الاتصال `database` بوصفه الـ queue الافتراضي. ويمكنك تحديد اتصال افتراضي مختلف بالـ queue بتغيير متغير البيئة (environment variable) `QUEUE_CONNECTION` في ملف `.env` الخاص بتطبيقك.
 
 <a name="delayed-dispatching"></a>
-### الإرسال المؤجَّل
+### الـ dispatch المؤجَّل
 
-إذا أردتَ تحديد أن المهمة يجب ألا تكون متاحة فورًا ليعالجها عامل قائمة الانتظار، فيمكنك استخدام التابع `delay` عند إرسال المهمة. فعلى سبيل المثال، لنحدّد أن المهمة يجب ألا تكون متاحة للمعالجة إلا بعد 10 دقائق من إرسالها:
+إذا أردتَ تحديد أن الـ job يجب ألا يكون متاحًا فورًا ليعالجه الـ queue worker، فيمكنك استخدام الدالة `delay` عند عمل dispatch للـ job. فعلى سبيل المثال، لنحدّد أن الـ job يجب ألا يكون متاحًا للمعالجة إلا بعد 10 دقائق من عمل dispatch له:
 
 ```php
 <?php
@@ -1128,19 +1128,19 @@ class PodcastController extends Controller
 }
 ```
 
-وفي بعض الحالات، قد تكون للمهام مدة تأجيل افتراضية مضبوطة. وإذا احتجت إلى تجاوز هذا التأجيل وإرسال مهمة لمعالجتها فورًا، فيمكنك استخدام التابع `withoutDelay`:
+وفي بعض الحالات، قد تكون للـ jobs مدة تأجيل افتراضية مضبوطة. وإذا احتجت إلى تجاوز هذا التأجيل وعمل dispatch لـ job لمعالجته فورًا، فيمكنك استخدام الدالة `withoutDelay`:
 
 ```php
 ProcessPodcast::dispatch($podcast)->withoutDelay();
 ```
 
 > [!WARNING]
-> الحد الأقصى لمدة التأجيل في خدمة قوائم الانتظار Amazon SQS هو 15 دقيقة.
+> الحد الأقصى لمدة التأجيل في خدمة Amazon SQS للـ queues هو 15 دقيقة.
 
 <a name="synchronous-dispatching"></a>
-### الإرسال المتزامن
+### الـ dispatch المتزامن
 
-إذا أردتَ إرسال مهمة وتنفيذها فورًا، أي بصورة متزامنة (synchronously)، فيمكنك استخدام التابع `dispatchSync`. عند استخدام هذا التابع، لن توضع المهمة في قائمة الانتظار، بل ستُنفَّذ فورًا ضمن العملية الحالية:
+إذا أردتَ عمل dispatch لـ job وتنفيذه فورًا، أي بصورة متزامنة (synchronous)، فيمكنك استخدام الدالة `dispatchSync`. عند استخدام هذه الدالة، لن يوضع الـ job في الـ queue، بل سيُنفَّذ فورًا ضمن العملية الحالية:
 
 ```php
 <?php
@@ -1171,26 +1171,26 @@ class PodcastController extends Controller
 ```
 
 <a name="deferred-dispatching"></a>
-#### الإرسال المتزامن المؤجَّل
+#### الـ dispatch المتزامن المؤجَّل
 
-باستخدام الإرسال المتزامن المؤجَّل، يمكنك إرسال مهمة لتُعالَج ضمن العملية الحالية، لكن بعد إرسال استجابة HTTP إلى المستخدم. يتيح لك ذلك معالجة المهام «الموضوعة في قائمة الانتظار» بصورة متزامنة دون إبطاء تجربة المستخدم مع تطبيقك. ولتأجيل تنفيذ مهمة متزامنة، أرسل المهمة إلى الاتصال `deferred`:
+باستخدام الـ dispatch المتزامن (synchronous) المؤجَّل، يمكنك عمل dispatch لـ job ليُعالَج ضمن العملية الحالية، لكن بعد إرسال استجابة (response) HTTP إلى المستخدم. يتيح لك ذلك معالجة الـ jobs «الموضوعة في الـ queue» بصورة متزامنة دون إبطاء تجربة المستخدم مع تطبيقك. ولتأجيل تنفيذ job متزامن، اعمل dispatch للـ job إلى الاتصال `deferred`:
 
 ```php
 RecordDelivery::dispatch($order)->onConnection('deferred');
 ```
 
-ويُستخدم الاتصال `deferred` أيضًا بوصفه [قائمة انتظار التبديل عند الفشل](#queue-failover) الافتراضية (failover).
+ويُستخدم الاتصال `deferred` أيضًا بوصفه [queue الـ failover](#queue-failover) الافتراضي.
 
-وبالمثل، يعالج الاتصال `background` المهام بعد إرسال استجابة HTTP إلى المستخدم، لكن المهمة تُعالَج في عملية PHP منفصلة تُنشأ لهذا الغرض، مما يتيح لعامل PHP-FPM / التطبيق أن يكون متاحًا للتعامل مع طلب HTTP وارد آخر:
+وبالمثل، يعالج الاتصال `background` الـ jobs بعد إرسال استجابة HTTP إلى المستخدم، لكن الـ job يُعالَج في عملية PHP منفصلة تُنشأ لهذا الغرض، مما يتيح لـ worker الخاص بـ PHP-FPM / التطبيق أن يكون متاحًا للتعامل مع طلب (request) HTTP وارد آخر:
 
 ```php
 RecordDelivery::dispatch($order)->onConnection('background');
 ```
 
 <a name="bulk-dispatching"></a>
-### الإرسال بالجملة
+### الـ dispatch بالجملة
 
-إذا كنت تحتاج إلى إرسال مهام مستقلة كثيرة دفعة واحدة ولا تحتاج إلى تتبّع [الدفعات](#job-batching) أو دوال رد النداء الخاصة بها، فيمكنك استخدام التابع `bulk` في الواجهة الساكنة `Bus`. سيجمّع Laravel المهام بحسب اتصال قائمة الانتظار المضبوط واسم قائمة الانتظار، ثم يدفع كل مجموعة إلى قائمة الانتظار المناسبة دفعة واحدة:
+إذا كنت تحتاج إلى عمل dispatch لعدة jobs مستقلة دفعة واحدة ولا تحتاج إلى تتبّع [الـ batches](#job-batching) أو الـ callbacks الخاصة بها، فيمكنك استخدام الدالة `bulk` في الـ facade `Bus`. سيجمّع Laravel الـ jobs بحسب اتصال الـ queue المضبوط لها واسم الـ queue، ثم يضع كل مجموعة في الـ queue المناسبة دفعة واحدة:
 
 ```php
 use App\Jobs\ProcessUser;
@@ -1202,9 +1202,9 @@ Bus::bulk(
 ```
 
 <a name="preparing-jobs-before-dispatch"></a>
-### تحضير المهام قبل الإرسال
+### تحضير الـ jobs قبل الـ dispatch
 
-إذا كانت المهمة تحتاج إلى تحضير حالتها أو فحصها قبل دفعها إلى قائمة الانتظار، فيمكن للمهمة تنفيذ الواجهة `Illuminate\Contracts\Queue\PreparesForDispatch`. وسيستدعي Laravel التابع `prepareForDispatch` في المهمة قبل إرسالها. وإذا أرجع هذا التابع القيمة `false`، فلن تُرسَل المهمة:
+إذا كان الـ job يحتاج إلى تحضير حالته (state) أو فحصها قبل وضعه في الـ queue، فيمكن للـ job تنفيذ الواجهة `Illuminate\Contracts\Queue\PreparesForDispatch`. وسيستدعي Laravel الدالة `prepareForDispatch` في الـ job قبل عمل dispatch له. وإذا أعادت هذه الدالة القيمة `false`، فلن يُعمل dispatch للـ job:
 
 ```php
 <?php
@@ -1240,11 +1240,11 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
 ```
 
 <a name="jobs-and-database-transactions"></a>
-### المهام ومعاملات قاعدة البيانات
+### الـ jobs والـ database transactions
 
-على الرغم من أنه لا بأس تمامًا بإرسال المهام داخل معاملات قاعدة البيانات (transactions)، فيجب أن تحرص بشكل خاص على التأكد من أن مهمتك ستُنفَّذ فعلًا بنجاح. فعند إرسال مهمة داخل معاملة، من الممكن أن يعالج أحد العمّال المهمة قبل أن تُعتمد المعاملة الأم (commit). وعندما يحدث ذلك، فقد لا تنعكس بعدُ في قاعدة البيانات أي تحديثات أجريتها على النماذج أو سجلات قاعدة البيانات أثناء المعاملة. وبالإضافة إلى ذلك، قد لا تكون أي نماذج أو سجلات قاعدة بيانات أُنشئت داخل المعاملة موجودة في قاعدة البيانات.
+على الرغم من أنه لا بأس تمامًا بعمل dispatch للـ jobs داخل الـ database transactions، فيجب أن تحرص بشكل خاص على التأكد من أن الـ job سيُنفَّذ فعلًا بنجاح. فعند عمل dispatch لـ job داخل transaction، من الممكن أن يعالجه أحد الـ workers قبل اعتماد (commit) الـ transaction الأم. وعندما يحدث ذلك، فقد لا تنعكس بعدُ في قاعدة البيانات أي تحديثات أجريتها على الـ models أو سجلات قاعدة البيانات أثناء الـ transaction. وبالإضافة إلى ذلك، قد لا تكون أي models أو سجلات قاعدة بيانات أُنشئت داخل الـ transaction موجودة في قاعدة البيانات.
 
-لحسن الحظ، يوفّر Laravel عدة طرق لتجنّب هذه المشكلة. أولًا، يمكنك ضبط خيار الاتصال `after_commit` في مصفوفة إعدادات اتصال قائمة الانتظار:
+لحسن الحظ، يوفّر Laravel عدة طرق لتجنّب هذه المشكلة. أولًا، يمكنك ضبط خيار الاتصال `after_commit` في مصفوفة (array) إعدادات اتصال الـ queue:
 
 ```php
 'redis' => [
@@ -1254,17 +1254,17 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
 ],
 ```
 
-عندما تكون قيمة الخيار `after_commit` هي `true`، يمكنك إرسال المهام داخل معاملات قاعدة البيانات، لكن Laravel سينتظر إلى أن تُعتمد معاملات قاعدة البيانات الأم المفتوحة قبل أن يرسل المهمة فعليًا. وبالطبع، إذا لم تكن هناك معاملات مفتوحة في قاعدة البيانات حاليًا، فستُرسَل المهمة فورًا.
+عندما تكون قيمة الخيار `after_commit` هي `true`، يمكنك عمل dispatch للـ jobs داخل الـ database transactions، لكن Laravel سينتظر إلى أن تُعتمد الـ database transactions الأم المفتوحة قبل أن يعمل dispatch للـ job فعليًا. وبالطبع، إذا لم تكن هناك database transactions مفتوحة حاليًا، فسيُعمل dispatch للـ job فورًا.
 
-وإذا جرى التراجع عن معاملة (rollback) بسبب استثناء حدث أثناءها، فستُهمَل المهام التي أُرسلت خلال تلك المعاملة.
+وإذا جرى التراجع (rollback) عن transaction بسبب استثناء (exception) حدث أثناءه، فستُهمَل الـ jobs التي جرى عمل dispatch لها خلال ذلك الـ transaction.
 
 > [!NOTE]
-> سيؤدي ضبط خيار الإعدادات `after_commit` على `true` أيضًا إلى إرسال أي مستمعي أحداث وأصناف بريد (mailables) وإشعارات وأحداث بث موضوعة في قائمة الانتظار بعد اعتماد جميع معاملات قاعدة البيانات المفتوحة.
+> سيؤدي ضبط خيار الإعدادات `after_commit` على `true` أيضًا إلى عمل dispatch لأي listeners خاصة بالأحداث (event) وmailables وإشعارات وأحداث broadcast موضوعة في الـ queue بعد اعتماد جميع الـ database transactions المفتوحة.
 
 <a name="specifying-commit-dispatch-behavior-inline"></a>
-#### تحديد سلوك الإرسال بعد اعتماد المعاملة ضمن الاستدعاء نفسه
+#### تحديد سلوك الـ dispatch بعد الـ commit ضمن الاستدعاء نفسه
 
-إذا لم تضبط خيار إعدادات اتصال قائمة الانتظار `after_commit` على `true`، فلا يزال بإمكانك الإشارة إلى أن مهمة معيّنة يجب أن تُرسَل بعد اعتماد جميع معاملات قاعدة البيانات المفتوحة. ولتحقيق ذلك، يمكنك إلحاق التابع `afterCommit` بعملية الإرسال:
+إذا لم تضبط خيار إعدادات اتصال الـ queue `after_commit` على `true`، فلا يزال بإمكانك الإشارة إلى أنه يجب عمل dispatch لـ job معيّن بعد اعتماد جميع الـ database transactions المفتوحة. ولتحقيق ذلك، يمكنك إلحاق الدالة `afterCommit` بعملية الـ dispatch:
 
 ```php
 use App\Jobs\ProcessPodcast;
@@ -1272,16 +1272,16 @@ use App\Jobs\ProcessPodcast;
 ProcessPodcast::dispatch($podcast)->afterCommit();
 ```
 
-وبالمثل، إذا كان خيار الإعدادات `after_commit` مضبوطًا على `true`، فيمكنك الإشارة إلى أن مهمة معيّنة يجب أن تُرسَل فورًا دون انتظار اعتماد أي معاملات قاعدة بيانات مفتوحة:
+وبالمثل، إذا كان خيار الإعدادات `after_commit` مضبوطًا على `true`، فيمكنك الإشارة إلى أنه يجب عمل dispatch لـ job معيّن فورًا دون انتظار اعتماد أي database transactions مفتوحة:
 
 ```php
 ProcessPodcast::dispatch($podcast)->beforeCommit();
 ```
 
 <a name="job-chaining"></a>
-### سلاسل المهام
+### ربط الـ jobs في chains
 
-تتيح لك سلاسل المهام (job chaining) تحديد قائمة من المهام الموضوعة في قائمة الانتظار يجب تشغيلها بالتتابع بعد نجاح تنفيذ المهمة الأساسية. وإذا فشلت إحدى مهام السلسلة، فلن تُشغَّل بقية المهام. ولتنفيذ سلسلة مهام موضوعة في قائمة الانتظار، يمكنك استخدام التابع `chain` الذي توفره الواجهة الساكنة `Bus`. وناقل الأوامر (command bus) في Laravel مكوّن منخفض المستوى يُبنى عليه إرسال المهام الموضوعة في قائمة الانتظار:
+يتيح لك ربط الـ jobs في chains تحديد قائمة من الـ jobs الموضوعة في الـ queue يجب تشغيلها بالتتابع بعد نجاح تنفيذ الـ job الأساسي. وإذا فشل job واحد في التسلسل، فلن تُشغَّل بقية الـ jobs. ولتنفيذ chain من الـ jobs الموضوعة في الـ queue، يمكنك استخدام الدالة `chain` التي يوفرها الـ facade `Bus`. وناقل الأوامر (command bus) في Laravel component منخفض المستوى يُبنى عليه عمل dispatch للـ jobs الموضوعة في الـ queue:
 
 ```php
 use App\Jobs\OptimizePodcast;
@@ -1296,7 +1296,7 @@ Bus::chain([
 ])->dispatch();
 ```
 
-وبالإضافة إلى نسخ أصناف المهام، يمكنك أيضًا وضع دوال مغلقة في السلسلة:
+وبالإضافة إلى ربط نسخ (instance) من أصناف (class) الـ jobs، يمكنك أيضًا ربط closures:
 
 ```php
 Bus::chain([
@@ -1309,12 +1309,12 @@ Bus::chain([
 ```
 
 > [!WARNING]
-> حذف المهام باستخدام التابع `$this->delete()` داخل المهمة لا يمنع معالجة المهام المتسلسلة. لا يتوقف تنفيذ السلسلة إلا إذا فشلت إحدى المهام في السلسلة.
+> حذف الـ jobs باستخدام الدالة `$this->delete()` داخل الـ job لا يمنع معالجة الـ jobs المرتبطة في الـ chain. لا يتوقف تنفيذ الـ chain إلا إذا فشل job في الـ chain.
 
 <a name="chain-connection-queue"></a>
-#### اتصال السلسلة وقائمة انتظارها
+#### اتصال الـ chain والـ queue الخاص به
 
-إذا أردتَ تحديد الاتصال وقائمة الانتظار اللذين يجب استخدامهما للمهام المتسلسلة، فيمكنك استخدام التابعين `onConnection` و`onQueue`. يحدد هذان التابعان اتصال قائمة الانتظار واسمها اللذين يجب استخدامهما ما لم تُسنَد إلى المهمة صراحةً قائمة انتظار أو اتصال مختلف:
+إذا أردتَ تحديد الاتصال والـ queue اللذين يجب استخدامهما للـ jobs المرتبطة في الـ chain، فيمكنك استخدام الدالتين `onConnection` و`onQueue`. تحدد هاتان الدالتان اتصال الـ queue واسم الـ queue اللذين يجب استخدامهما ما لم يُسنَد إلى الـ job الموضوع في الـ queue صراحةً اتصال أو queue مختلف:
 
 ```php
 Bus::chain([
@@ -1325,9 +1325,9 @@ Bus::chain([
 ```
 
 <a name="adding-jobs-to-the-chain"></a>
-#### إضافة مهام إلى السلسلة
+#### إضافة jobs إلى الـ chain
 
-قد تحتاج أحيانًا إلى إضافة مهمة في بداية سلسلة مهام قائمة أو في نهايتها من داخل مهمة أخرى في تلك السلسلة. يمكنك ذلك باستخدام التابعين `prependToChain` و`appendToChain`:
+قد تحتاج أحيانًا إلى إضافة job في بداية chain قائم من الـ jobs أو في نهايته من داخل job آخر في ذلك الـ chain. يمكنك ذلك باستخدام الدالتين `prependToChain` و`appendToChain`:
 
 ```php
 /**
@@ -1346,9 +1346,9 @@ public function handle(): void
 ```
 
 <a name="chain-failures"></a>
-#### فشل السلسلة
+#### فشل الـ chain
 
-عند إنشاء سلسلة مهام، يمكنك استخدام التابع `catch` لتحديد دالة مغلقة يجب استدعاؤها إذا فشلت إحدى المهام داخل السلسلة. وستستقبل دالة رد النداء المعطاة نسخة `Throwable` التي تسببت في فشل المهمة:
+عند ربط الـ jobs في chain، يمكنك استخدام الدالة `catch` لتحديد closure يجب استدعاؤه إذا فشل job داخل الـ chain. وسيستقبل الـ callback المعطى نسخة `Throwable` التي تسببت في فشل الـ job:
 
 ```php
 use Illuminate\Support\Facades\Bus;
@@ -1364,15 +1364,15 @@ Bus::chain([
 ```
 
 > [!WARNING]
-> لأن دوال رد النداء الخاصة بالسلسلة تُسلسَل وتُنفَّذ لاحقًا بواسطة قائمة الانتظار في Laravel، فيجب ألا تستخدم المتغير `$this` داخلها.
+> لأن الـ callbacks الخاصة بالـ chain يُعمل لها serialize وتُنفَّذ لاحقًا بواسطة الـ queue في Laravel، فيجب ألا تستخدم المتغير `$this` داخلها.
 
 <a name="customizing-the-queue-and-connection"></a>
-### تخصيص قائمة الانتظار والاتصال
+### تخصيص الـ queue والاتصال
 
 <a name="dispatching-to-a-particular-queue"></a>
-#### الإرسال إلى قائمة انتظار معيّنة
+#### الـ dispatch إلى queue معيّن
 
-بدفع المهام إلى قوائم انتظار مختلفة، يمكنك «تصنيف» مهامك الموضوعة في قائمة الانتظار، بل وترتيب أولوياتها من خلال عدد العمّال الذين تخصصهم لكل قائمة انتظار. وتذكّر أن هذا لا يدفع المهام إلى «اتصالات» مختلفة بقوائم الانتظار كما هي معرَّفة في ملف إعدادات قائمة الانتظار، بل إلى قوائم انتظار محددة ضمن اتصال واحد فقط. ولتحديد قائمة الانتظار، استخدم التابع `onQueue` عند إرسال المهمة:
+بوضع الـ jobs في queues مختلفة، يمكنك «تصنيف» الـ jobs الموضوعة في الـ queue، بل وترتيب أولوياتها من خلال عدد الـ workers التي تخصصها لكل queue. وتذكّر أن هذا لا يضع الـ jobs في «اتصالات» مختلفة بالـ queues كما هي معرَّفة في ملف إعدادات الـ queue، بل في queues محددة ضمن اتصال واحد فقط. ولتحديد الـ queue، استخدم الدالة `onQueue` عند عمل dispatch للـ job:
 
 ```php
 <?php
@@ -1402,7 +1402,7 @@ class PodcastController extends Controller
 }
 ```
 
-أو يمكنك تحديد قائمة انتظار المهمة باستدعاء التابع `onQueue` داخل الدالة البانية للمهمة:
+أو يمكنك تحديد الـ queue الخاص بالـ job باستدعاء الدالة `onQueue` داخل الـ constructor الخاص بالـ job:
 
 ```php
 <?php
@@ -1427,9 +1427,9 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 <a name="dispatching-to-a-particular-connection"></a>
-#### الإرسال إلى اتصال معيّن
+#### الـ dispatch إلى اتصال معيّن
 
-إذا كان تطبيقك يتعامل مع عدة اتصالات بقوائم الانتظار، فيمكنك تحديد الاتصال الذي تُدفع إليه المهمة باستخدام التابع `onConnection`:
+إذا كان تطبيقك يتعامل مع عدة اتصالات بالـ queues، فيمكنك تحديد الاتصال الذي يوضع فيه الـ job باستخدام الدالة `onConnection`:
 
 ```php
 <?php
@@ -1459,7 +1459,7 @@ class PodcastController extends Controller
 }
 ```
 
-ويمكنك استدعاء التابعين `onConnection` و`onQueue` بالتسلسل معًا لتحديد الاتصال وقائمة الانتظار للمهمة:
+ويمكنك استدعاء الدالتين `onConnection` و`onQueue` بالتسلسل معًا لتحديد الاتصال والـ queue للـ job:
 
 ```php
 ProcessPodcast::dispatch($podcast)
@@ -1467,7 +1467,7 @@ ProcessPodcast::dispatch($podcast)
     ->onQueue('processing');
 ```
 
-أو يمكنك تحديد اتصال المهمة باستدعاء التابع `onConnection` داخل الدالة البانية للمهمة:
+أو يمكنك تحديد اتصال الـ job باستدعاء الدالة `onConnection` داخل الـ constructor الخاص بالـ job:
 
 ```php
 <?php
@@ -1492,13 +1492,13 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 <a name="queue-routing"></a>
-#### توجيه قوائم الانتظار
+#### الـ routing للـ queues
 
-يمكنك استخدام التابع `route` في الواجهة الساكنة `Queue` لتعريف اتصال وقائمة انتظار افتراضيين لأصناف مهام محددة. ويفيد ذلك عندما تريد التأكد من أن مهامًا معيّنة تستخدم دائمًا قوائم انتظار محددة دون الحاجة إلى تحديد الاتصال أو قائمة الانتظار في المهمة نفسها.
+يمكنك استخدام الدالة `route` في الـ facade `Queue` لتعريف اتصال وqueue افتراضيين لأصناف (class) jobs محددة. ويفيد ذلك عندما تريد التأكد من أن jobs معيّنة تستخدم دائمًا queues محددة دون الحاجة إلى تحديد الاتصال أو الـ queue في الـ job نفسه.
 
-وبالإضافة إلى توجيه أصناف مهام محددة، يمكنك أيضًا تمرير واجهة (interface) أو سمة (trait) أو صنف أب إلى التابع `route`. وعند ذلك، ستستخدم أي مهمة تنفّذ الواجهة أو تستخدم السمة أو توسّع الصنف الأب الاتصال وقائمة الانتظار المضبوطين تلقائيًا.
+وبالإضافة إلى توجيه أصناف jobs محددة، يمكنك أيضًا تمرير واجهة (interface) أو trait أو صنف أب (parent) إلى الدالة `route`. وعند ذلك، سيستخدم أي job ينفّذ (implement) الواجهة أو يستخدم الـ trait أو يوسّع الصنف الأب الاتصال والـ queue المضبوطين تلقائيًا.
 
-وعادةً ما يجب أن تستدعي التابع `route` من التابع `boot` في أحد مزوّدي الخدمات:
+وعادةً ما يجب أن تستدعي الدالة `route` من الدالة `boot` في أحد الـ service providers:
 
 ```php
 use App\Concerns\RequiresVideo;
@@ -1518,13 +1518,13 @@ public function boot(): void
 }
 ```
 
-وعند تحديد اتصال دون قائمة انتظار، ستُرسَل المهمة إلى قائمة الانتظار الافتراضية:
+وعند تحديد اتصال دون queue، سيُرسَل الـ job إلى الـ queue الافتراضي:
 
 ```php
 Queue::route(ProcessPodcast::class, connection: 'redis');
 ```
 
-ويمكنك أيضًا توجيه عدة أصناف مهام دفعة واحدة بتمرير مصفوفة إلى التابع `route`:
+ويمكنك أيضًا توجيه عدة أصناف jobs دفعة واحدة بتمرير مصفوفة (array) إلى الدالة `route`:
 
 ```php
 Queue::route([
@@ -1534,9 +1534,9 @@ Queue::route([
 ```
 
 > [!NOTE]
-> لا يزال بإمكان كل مهمة على حدة أن تتجاوز توجيه قوائم الانتظار.
+> لا يزال بإمكان كل job على حدة أن يتجاوز الـ routing للـ queues.
 
-يمكنك استخدام التابع `forward` لتحويل المهام من قائمة انتظار إلى قائمة انتظار أخرى و/أو اتصال آخر. ويفيد ذلك عندما تحتاج إلى تغيير البنية التحتية لقوائم الانتظار دون تعديل كل مهمة أو كل موضع إرسال على حدة:
+يمكنك استخدام الدالة `forward` لتحويل الـ jobs من queue إلى queue آخر و/أو اتصال آخر. ويفيد ذلك عندما تحتاج إلى تغيير البنية التحتية للـ queues دون تعديل كل job أو كل موضع dispatch على حدة:
 
 ```php
 Queue::forward('reports', 'reports.fifo', 'sqs');
@@ -1544,7 +1544,7 @@ Queue::forward('payments', connection: 'sqs');
 Queue::forward('updates', 'notifications');
 ```
 
-ويمكنك أيضًا تحويل عدة قوائم انتظار دفعة واحدة بتمرير مصفوفة:
+ويمكنك أيضًا تحويل عدة queues دفعة واحدة بتمرير مصفوفة:
 
 ```php
 Queue::forward([
@@ -1553,44 +1553,44 @@ Queue::forward([
 ], connection: 'sqs');
 ```
 
-وللاتصال الصريح المضبوط في المهمة الأسبقية على الاتصال المحوَّل إليه.
+وللاتصال الصريح المضبوط في الـ job الأسبقية على الاتصال المحوَّل إليه.
 
 <a name="max-job-attempts-and-timeout"></a>
-### تحديد الحد الأقصى لمحاولات المهمة وقيم المهلة
+### تحديد الحد الأقصى لمحاولات الـ job وقيم الـ timeout
 
 <a name="max-attempts"></a>
 #### الحد الأقصى للمحاولات
 
-محاولات المهمة مفهوم أساسي في نظام قوائم الانتظار في Laravel، ويعتمد عليها كثير من الميزات المتقدمة. وعلى الرغم من أنها قد تبدو مربكة في البداية، فمن المهم أن تفهم كيف تعمل قبل تعديل الإعدادات الافتراضية.
+محاولات الـ job مفهوم أساسي في نظام الـ queues في Laravel، ويعتمد عليها كثير من الميزات المتقدمة. وعلى الرغم من أنها قد تبدو مربكة في البداية، فمن المهم أن تفهم كيف تعمل قبل تعديل الإعدادات الافتراضية.
 
-عند إرسال مهمة، تُدفع إلى قائمة الانتظار. ثم يلتقطها عامل ويحاول تنفيذها. وهذه هي محاولة المهمة.
+عند عمل dispatch لـ job، يوضع في الـ queue. ثم يلتقطه الـ worker ويحاول تنفيذه. وهذه هي محاولة الـ job.
 
-ومع ذلك، فإن المحاولة لا تعني بالضرورة أن التابع `handle` في المهمة قد نُفِّذ. إذ يمكن أيضًا «استهلاك» المحاولات بعدة طرق:
+ومع ذلك، فإن المحاولة لا تعني بالضرورة أن الدالة `handle` في الـ job قد نُفِّذت. إذ يمكن أيضًا «استهلاك» المحاولات بعدة طرق:
 
 <div class="content-list" markdown="1">
 
-- تواجه المهمة استثناءً غير معالَج أثناء التنفيذ.
-- تُعاد المهمة إلى قائمة الانتظار يدويًا باستخدام `$this->release()`.
-- تفشل برمجية وسيطة مثل `WithoutOverlapping` أو `RateLimited` في الحصول على قفل وتعيد المهمة إلى قائمة الانتظار.
-- انتهت مهلة المهمة.
-- يعمل التابع `handle` في المهمة ويكتمل دون أن يرمي استثناءً.
+- يواجه الـ job استثناءً (exception) غير معالَج أثناء التنفيذ.
+- يُعاد الـ job إلى الـ queue يدويًا باستخدام `$this->release()`.
+- يفشل middleware مثل `WithoutOverlapping` أو `RateLimited` في الحصول على قفل ويعيد الـ job إلى الـ queue.
+- انقضى الـ timeout الخاص بالـ job.
+- تعمل الدالة `handle` في الـ job وتكتمل دون أن ترمي استثناءً.
 
 </div>
 
-من المرجح أنك لا تريد الاستمرار في محاولة تنفيذ المهمة إلى ما لا نهاية. لذلك يوفّر Laravel طرقًا متعددة لتحديد عدد مرات محاولة تنفيذ المهمة أو المدة التي يمكن خلالها محاولة تنفيذها.
+من المرجح أنك لا تريد الاستمرار في محاولة تنفيذ job إلى ما لا نهاية. لذلك يوفّر Laravel طرقًا متعددة لتحديد عدد مرات محاولة تنفيذ الـ job أو المدة التي يمكن خلالها محاولة تنفيذه.
 
 > [!NOTE]
-> افتراضيًا، لن يحاول Laravel تنفيذ المهمة إلا مرة واحدة. وإذا كانت مهمتك تستخدم برمجيات وسيطة مثل `WithoutOverlapping` أو `RateLimited`، أو إذا كنت تعيد المهام يدويًا، فمن المرجح أنك ستحتاج إلى زيادة عدد المحاولات المسموح بها عبر الخيار `tries`.
+> افتراضيًا، لن يحاول Laravel تنفيذ الـ job إلا مرة واحدة. وإذا كان الـ job لديك يستخدم middleware مثل `WithoutOverlapping` أو `RateLimited`، أو إذا كنت تعيد الـ jobs يدويًا، فمن المرجح أنك ستحتاج إلى زيادة عدد المحاولات المسموح بها عبر الخيار `tries`.
 
-من الطرق لتحديد الحد الأقصى لعدد مرات محاولة تنفيذ المهمة استخدام الخيار `--tries` في سطر أوامر Artisan. وسيسري هذا على جميع المهام التي يعالجها العامل ما لم تحدّد المهمة التي تجري معالجتها عدد مرات محاولة تنفيذها:
+من الطرق لتحديد الحد الأقصى لعدد مرات محاولة تنفيذ الـ job استخدام الخيار `--tries` في سطر أوامر Artisan. وسيسري هذا على جميع الـ jobs التي يعالجها الـ worker ما لم يحدّد الـ job الذي يجري معالجته عدد مرات محاولة تنفيذه:
 
 ```shell
 php artisan queue:work --tries=3
 ```
 
-إذا تجاوزت المهمة الحد الأقصى لعدد محاولاتها، فستُعدّ مهمة «فاشلة». ولمزيد من المعلومات حول التعامل مع المهام الفاشلة، راجع [توثيق المهام الفاشلة](#dealing-with-failed-jobs). وإذا مُرِّر `--tries=0` إلى الأمر `queue:work`، فستُعاد محاولة المهمة إلى ما لا نهاية.
+إذا تجاوز الـ job الحد الأقصى لعدد محاولاته، فسيُعدّ الـ job «فاشلًا». ولمزيد من المعلومات حول التعامل مع الـ failed jobs، راجع [توثيق الـ failed jobs](#dealing-with-failed-jobs). وإذا مُرِّر `--tries=0` إلى الأمر `queue:work`، فستُعاد محاولة الـ job إلى ما لا نهاية.
 
-ويمكنك اتباع أسلوب أكثر دقة بتحديد الحد الأقصى لعدد مرات محاولة تنفيذ المهمة في صنف المهمة نفسه باستخدام سمة PHP `Tries`. وإذا حُدِّد الحد الأقصى للمحاولات في المهمة، فستكون له الأسبقية على قيمة `--tries` الممرَّرة في سطر الأوامر:
+ويمكنك اتباع أسلوب أكثر دقة بتحديد الحد الأقصى لعدد مرات محاولة تنفيذ الـ job في صنف (class) الـ job نفسه باستخدام سمة (attribute) PHP `Tries`. وإذا حُدِّد الحد الأقصى للمحاولات في الـ job، فستكون له الأسبقية على قيمة `--tries` الممرَّرة في سطر الأوامر:
 
 ```php
 <?php
@@ -1606,7 +1606,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-وإذا كنت تحتاج إلى تحكم ديناميكي في الحد الأقصى لمحاولات مهمة معيّنة، فيمكنك تعريف التابع `tries` في المهمة:
+وإذا كنت تحتاج إلى تحكم ديناميكي في الحد الأقصى لمحاولات job معيّن، فيمكنك تعريف الدالة `tries` في الـ job:
 
 ```php
 /**
@@ -1621,7 +1621,7 @@ public function tries(): int
 <a name="time-based-attempts"></a>
 #### المحاولات القائمة على الوقت
 
-بدلًا من تحديد عدد مرات محاولة تنفيذ المهمة قبل أن تفشل، يمكنك تحديد وقت لا تُعاد محاولة المهمة بعده. وهذا يتيح محاولة تنفيذ المهمة أي عدد من المرات ضمن إطار زمني معيّن. ولتحديد الوقت الذي لا تُعاد محاولة المهمة بعده، أضف التابع `retryUntil` إلى صنف مهمتك. ويجب أن يُرجع هذا التابع نسخة من `DateTime`:
+بدلًا من تحديد عدد مرات محاولة تنفيذ الـ job قبل أن يفشل، يمكنك تحديد وقت لا يُعاد بعده محاولة الـ job. وهذا يتيح محاولة تنفيذ الـ job أي عدد من المرات ضمن إطار زمني معيّن. ولتحديد الوقت الذي لا ينبغي بعده إعادة محاولة الـ job، أضف الدالة `retryUntil` إلى صنف (class) الـ job لديك. ويجب أن تُرجع هذه الدالة نسخة (instance) من `DateTime`:
 
 ```php
 use DateTime;
@@ -1635,9 +1635,9 @@ public function retryUntil(): DateTime
 }
 ```
 
-وإذا عُرِّف كل من `retryUntil` و`tries`، فإن Laravel يعطي الأسبقية للتابع `retryUntil`.
+وإذا عُرِّف كل من `retryUntil` و`tries`، فإن Laravel يعطي الأسبقية للدالة `retryUntil`.
 
-أو يمكنك تعريف نافذة إعادة محاولة نسبية باستخدام سمة PHP `RetryFor` في صنف مهمتك:
+أو يمكنك تعريف نافذة إعادة محاولة نسبية باستخدام سمة (attribute) PHP `RetryFor` في صنف الـ job لديك:
 
 ```php
 <?php
@@ -1655,7 +1655,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-يحدد الوسيط الأول المدة بالثواني، أو يمكنك تمرير الوسيطين المسمَّيين `minutes` و`hours`:
+يحدد الوسيط (argument) الأول المدة بالثواني، أو يمكنك تمرير الوسيطين المسمَّيين `minutes` و`hours`:
 
 ```php
 #[RetryFor(90)]
@@ -1664,15 +1664,15 @@ class ProcessPodcast implements ShouldQueue
 #[RetryFor(hours: 1, minutes: 30)]
 ```
 
-وإذا عُرِّف التابع `retryUntil` أو الخاصية `retryUntil` في صنف المهمة، فستكون له الأسبقية على سمة PHP `RetryFor`.
+وإذا عُرِّفت الدالة `retryUntil` أو الخاصية `retryUntil` في صنف الـ job، فستكون لها الأسبقية على سمة PHP `RetryFor`.
 
 > [!NOTE]
-> يمكنك أيضًا تعريف سمة PHP `Tries` أو `RetryFor` أو التابع `retryUntil` في [مستمعي الأحداث الموضوعين في قائمة الانتظار](/docs/{{version}}/events#queued-event-listeners) و[الإشعارات الموضوعة في قائمة الانتظار](/docs/{{version}}/notifications#queueing-notifications).
+> يمكنك أيضًا تعريف سمة PHP `Tries` أو `RetryFor` أو الدالة `retryUntil` في [الـ listeners الخاصة بالأحداث (event) التي تعمل في الـ queue](/docs/{{version}}/events#queued-event-listeners) و[الإشعارات الموضوعة في الـ queue](/docs/{{version}}/notifications#queueing-notifications).
 
 <a name="max-exceptions"></a>
 #### الحد الأقصى للاستثناءات
 
-قد ترغب أحيانًا في تحديد أن المهمة يمكن محاولة تنفيذها مرات كثيرة، لكنها يجب أن تفشل إذا كانت إعادات المحاولة ناتجة عن عدد معيّن من الاستثناءات غير المعالَجة (بخلاف إعادتها مباشرةً بالتابع `release`). ولتحقيق ذلك، يمكنك استخدام سمتَي PHP `Tries` و`MaxExceptions` في صنف مهمتك:
+قد ترغب أحيانًا في تحديد أنه يمكن محاولة تنفيذ الـ job مرات كثيرة، لكنه يجب أن يفشل إذا كانت إعادات المحاولة ناتجة عن عدد معيّن من الاستثناءات (exception) غير المعالَجة (بخلاف إعادته مباشرةً بالدالة `release`). ولتحقيق ذلك، يمكنك استخدام سمتَي (attribute) PHP `Tries` و`MaxExceptions` في صنف (class) الـ job لديك:
 
 ```php
 <?php
@@ -1706,9 +1706,9 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-في هذا المثال، تُعاد المهمة إلى قائمة الانتظار لمدة عشر ثوانٍ إذا لم يتمكن التطبيق من الحصول على قفل Redis، وستستمر إعادة محاولتها حتى 25 مرة. لكن المهمة ستفشل إذا رمت ثلاثة استثناءات غير معالَجة.
+في هذا المثال، يُعاد الـ job إلى الـ queue لمدة عشر ثوانٍ إذا لم يتمكن التطبيق من الحصول على قفل Redis، وستستمر إعادة محاولته حتى 25 مرة. لكن الـ job سيفشل إذا رمى ثلاثة استثناءات غير معالَجة.
 
-افتراضيًا، لا تُحتسب المحاولة التي تنتهي لأن عملية العامل تعطلت أو أُنهيت قسرًا، كما يحدث عند نفاد الذاكرة، ضمن الحد الأقصى لعدد استثناءات المهمة. وإذا أردتَ أن تُحتسب هذه المحاولات استثناءً، فيمكنك إضافة سمة PHP `CountCrashesAsExceptions` إلى صنف مهمتك:
+افتراضيًا، لا تُحتسب المحاولة التي تنتهي لأن عملية الـ worker تعطلت أو أُنهيت قسرًا، كما يحدث عند نفاد الذاكرة، ضمن الحد الأقصى لعدد استثناءات الـ job. وإذا أردتَ أن تُحتسب هذه المحاولات استثناءً، فيمكنك إضافة سمة PHP `CountCrashesAsExceptions` إلى صنف الـ job لديك:
 
 ```php
 use Illuminate\Queue\Attributes\CountCrashesAsExceptions;
@@ -1724,12 +1724,12 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-عند وجود هذه السمة، يخزّن العامل علامة في ذاكرة التخزين المؤقت لتطبيقك أثناء معالجة المهمة. وإذا كانت العلامة لا تزال موجودة عند محاولة تنفيذ المهمة في المرة التالية، فستُحتسب المحاولة السابقة استثناءً.
+عند وجود هذه السمة، يخزّن الـ worker علامة في الـ cache الخاص بتطبيقك أثناء معالجة الـ job. وإذا كانت العلامة لا تزال موجودة عند محاولة تنفيذ الـ job في المرة التالية، فستُحتسب المحاولة السابقة استثناءً.
 
 <a name="stopping-retries-by-exception"></a>
 #### إيقاف إعادة المحاولة بحسب الاستثناء
 
-قد يدل الاستثناء أحيانًا على أن المهمة الموضوعة في قائمة الانتظار يجب أن تفشل فورًا بدلًا من إعادتها لمحاولة أخرى. ويمكنك ضبط أنواع الاستثناءات التي يجب أن توقف إعادة محاولة المهام باستخدام تابع الاستثناءات `dontRetry` في ملف `bootstrap/app.php` الخاص بتطبيقك:
+قد يدل استثناء (exception) أحيانًا على أن الـ job الموضوع في الـ queue يجب أن يفشل فورًا بدلًا من إعادته لمحاولة أخرى. ويمكنك ضبط أنواع الاستثناءات التي يجب أن توقف إعادة محاولة الـ jobs باستخدام دالة الاستثناءات `dontRetry` في ملف `bootstrap/app.php` الخاص بتطبيقك:
 
 ```php
 use App\Exceptions\InvalidPodcastSourceException;
@@ -1742,7 +1742,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 })
 ```
 
-وإذا كنت تحتاج إلى مزيد من التحكم في وقت إيقاف إعادة المحاولة، فيمكنك تمرير دالة مغلقة إلى التابع `dontRetryWhen`. وعندما تُرجع الدالة `true`، ستُعلَّم المهمة بأنها فاشلة ولن تُعاد محاولتها:
+وإذا كنت تحتاج إلى مزيد من التحكم في وقت إيقاف إعادة المحاولة، فيمكنك تمرير closure إلى الدالة `dontRetryWhen`. وعندما يُرجع الـ closure القيمة `true`، سيُعلَّم الـ job بأنه فاشل ولن تُعاد محاولته:
 
 ```php
 use App\Exceptions\PodcastProcessingException;
@@ -1756,19 +1756,19 @@ use Illuminate\Foundation\Configuration\Exceptions;
 ```
 
 <a name="timeout"></a>
-#### المهلة
+#### الـ timeout
 
-غالبًا ما تعرف تقريبًا المدة التي تتوقع أن تستغرقها مهامك الموضوعة في قائمة الانتظار. ولهذا السبب، يتيح لك Laravel تحديد قيمة «مهلة» (timeout). وافتراضيًا، قيمة المهلة هي 60 ثانية. وإذا استمرت معالجة مهمة لمدة تزيد على عدد الثواني المحدد في قيمة المهلة، فسيخرج العامل الذي يعالج المهمة بخطأ. وعادةً ما يُعاد تشغيل العامل تلقائيًا بواسطة [مدير عمليات مضبوط على خادمك](#supervisor-configuration).
+غالبًا ما تعرف تقريبًا المدة التي تتوقع أن تستغرقها الـ jobs الموضوعة في الـ queue لديك. ولهذا السبب، يتيح لك Laravel تحديد قيمة الـ timeout. وافتراضيًا، قيمة الـ timeout هي 60 ثانية. وإذا استمرت معالجة job لمدة تزيد على عدد الثواني المحدد في قيمة الـ timeout، فسيخرج الـ worker الذي يعالج الـ job بخطأ. وعادةً ما يُعاد تشغيل الـ worker تلقائيًا بواسطة [مدير عمليات](#supervisor-configuration) مضبوط على خادمك (server).
 
-ويمكن تحديد الحد الأقصى لعدد الثواني التي يمكن أن تعمل فيها المهام باستخدام الخيار `--timeout` في سطر أوامر Artisan:
+ويمكن تحديد الحد الأقصى لعدد الثواني التي يمكن أن تعمل فيها الـ jobs باستخدام الخيار `--timeout` في سطر أوامر Artisan:
 
 ```shell
 php artisan queue:work --timeout=30
 ```
 
-وإذا تجاوزت المهمة الحد الأقصى لمحاولاتها بسبب انتهاء مهلتها باستمرار، فستُعلَّم بأنها فاشلة.
+وإذا تجاوز الـ job الحد الأقصى لمحاولاته بسبب انقضاء الـ timeout الخاص به باستمرار، فسيُعلَّم بأنه فاشل.
 
-ويمكنك أيضًا تحديد الحد الأقصى لعدد الثواني المسموح بها لتشغيل مهمة باستخدام سمة PHP `Timeout` في صنف المهمة. وإذا حُدِّدت المهلة في المهمة، فستكون لها الأسبقية على أي مهلة محددة في سطر الأوامر:
+ويمكنك أيضًا تحديد الحد الأقصى لعدد الثواني المسموح بها لتشغيل job باستخدام سمة (attribute) PHP `Timeout` في صنف (class) الـ job. وإذا حُدِّد الـ timeout في الـ job، فستكون له الأسبقية على أي timeout محدد في سطر الأوامر:
 
 ```php
 <?php
@@ -1784,15 +1784,15 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-وقد لا تحترم أحيانًا العمليات التي تبقى محجوبة بانتظار الإدخال والإخراج (IO)، مثل المقابس (sockets) أو اتصالات HTTP الصادرة، المهلة التي حددتَها. لذلك، عند استخدام هذه الميزات، يجب أن تحاول دائمًا تحديد مهلة باستخدام واجهاتها البرمجية أيضًا. فعلى سبيل المثال، عند استخدام [Guzzle](https://docs.guzzlephp.org)، يجب أن تحدّد دائمًا قيمة مهلة للاتصال وأخرى للطلب.
+وقد لا تحترم أحيانًا العمليات التي تبقى محجوبة بانتظار الإدخال والإخراج (IO)، مثل المقابس (sockets) أو اتصالات HTTP الصادرة، الـ timeout الذي حددتَه. لذلك، عند استخدام هذه الميزات، يجب أن تحاول دائمًا تحديد timeout باستخدام الـ APIs الخاصة بها أيضًا. فعلى سبيل المثال، عند استخدام [Guzzle](https://docs.guzzlephp.org)، يجب أن تحدّد دائمًا قيمة timeout للاتصال وأخرى للطلب (request).
 
 > [!WARNING]
-> يجب تثبيت امتداد PHP [PCNTL](https://www.php.net/manual/en/book.pcntl.php) لتتمكن من تحديد مهلات المهام. وبالإضافة إلى ذلك، يجب أن تكون قيمة «المهلة» للمهمة دائمًا أقل من قيمة [«إعادة المحاولة بعد»](#job-expiration) الخاصة بها. وإلا فقد تُعاد محاولة المهمة قبل أن تنتهي من التنفيذ فعليًا أو تنتهي مهلتها. ولا يكون للخيار `--timeout` أي تأثير عند استدعاء الأمر `queue:work` مع الخيار `--once`.
+> يجب تثبيت امتداد PHP [PCNTL](https://www.php.net/manual/en/book.pcntl.php) لتتمكن من تحديد قيم الـ timeout للـ jobs. وبالإضافة إلى ذلك، يجب أن تكون قيمة «الـ timeout» للـ job دائمًا أقل من قيمة [«إعادة المحاولة بعد»](#job-expiration) الخاصة به. وإلا فقد تُعاد محاولة الـ job قبل أن ينتهي من التنفيذ فعليًا أو ينقضي الـ timeout الخاص به. ولا يكون للخيار `--timeout` أي تأثير عند استدعاء الأمر `queue:work` مع الخيار `--once`.
 
 <a name="failing-on-timeout"></a>
-#### الفشل عند انتهاء المهلة
+#### الفشل عند انقضاء الـ timeout
 
-إذا أردتَ الإشارة إلى أن المهمة يجب أن تُعلَّم بأنها [فاشلة](#dealing-with-failed-jobs) عند انتهاء المهلة، فيمكنك استخدام سمة PHP `FailOnTimeout` في صنف المهمة:
+إذا أردتَ الإشارة إلى أن الـ job يجب أن يُعلَّم بأنه [فاشل](#dealing-with-failed-jobs) عند انقضاء الـ timeout، فيمكنك استخدام سمة (attribute) PHP `FailOnTimeout` في صنف (class) الـ job:
 
 ```php
 <?php
@@ -1809,25 +1809,25 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 > [!NOTE]
-> افتراضيًا، عندما تنتهي مهلة المهمة، فإنها تستهلك محاولة واحدة وتُعاد إلى قائمة الانتظار (إذا كانت إعادة المحاولة مسموحًا بها). لكن إذا ضبطتَ المهمة لتفشل عند انتهاء المهلة، فلن تُعاد محاولتها بغض النظر عن القيمة المحددة لعدد المحاولات.
+> افتراضيًا، عندما ينقضي timeout الـ job، فإنه يستهلك محاولة واحدة ويُعاد إلى الـ queue (إذا كانت إعادة المحاولة مسموحًا بها). لكن إذا ضبطتَ الـ job ليفشل عند انقضاء الـ timeout، فلن تُعاد محاولته بغض النظر عن القيمة المحددة لعدد المحاولات.
 
 <a name="sqs-fifo-and-fair-queues"></a>
-### قوائم SQS من نوع FIFO والقوائم العادلة
+### الـ queues من نوع FIFO في SQS والـ queues العادلة
 
-يدعم Laravel قوائم [Amazon SQS من نوع FIFO (الداخل أولًا يخرج أولًا)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html) و[القوائم العادلة](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html) (fair queues). تتيح لك قوائم FIFO معالجة المهام بالترتيب الدقيق الذي أُرسلت به، مع ضمان المعالجة مرة واحدة تمامًا عبر إزالة تكرار الرسائل (deduplication).
+يدعم Laravel الـ queues من نوع [Amazon SQS FIFO (الداخل أولًا يخرج أولًا)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html) و[الـ queues العادلة](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html) (fair queues). تتيح لك الـ queues من نوع FIFO معالجة الـ jobs بالترتيب الدقيق الذي أُرسلت به، مع ضمان المعالجة مرة واحدة تمامًا عبر إزالة تكرار الرسائل (deduplication).
 
-تتطلب قوائم FIFO معرّف مجموعة رسائل (message group ID) لتحديد المهام التي يمكن معالجتها بالتوازي. تُعالَج المهام التي لها معرّف المجموعة نفسه بالتتابع، بينما يمكن معالجة الرسائل ذات معرّفات المجموعات المختلفة بالتزامن.
+تتطلب الـ queues من نوع FIFO معرّف مجموعة رسائل (message group ID) لتحديد الـ jobs التي يمكن معالجتها بالتوازي (parallel). تُعالَج الـ jobs التي لها معرّف المجموعة نفسه بالتتابع، بينما يمكن معالجة الرسائل ذات معرّفات المجموعات المختلفة في الوقت نفسه (concurrent).
 
-يوفّر Laravel التابع السلس `onGroup` لتحديد معرّف مجموعة الرسائل عند إرسال المهام:
+يوفّر Laravel الدالة السلسة (fluent) `onGroup` لتحديد معرّف مجموعة الرسائل عند عمل dispatch للـ jobs:
 
 ```php
 ProcessOrder::dispatch($order)
     ->onGroup("customer-{$order->customer_id}");
 ```
 
-وإذا أرسلتَ مهمة إلى قائمة SQS من نوع FIFO دون تحديد مجموعة رسائل، فسيستخدم Laravel اسم قائمة الانتظار بوصفه معرّف مجموعة الرسائل.
+وإذا عملتَ dispatch لـ job إلى queue من نوع FIFO في SQS دون تحديد مجموعة رسائل، فسيستخدم Laravel اسم الـ queue بوصفه معرّف مجموعة الرسائل.
 
-تدعم قوائم SQS من نوع FIFO إزالة تكرار الرسائل لضمان المعالجة مرة واحدة تمامًا. نفّذ التابع `deduplicationId` في صنف مهمتك لتوفير معرّف مخصص لإزالة التكرار:
+تدعم الـ queues من نوع FIFO في SQS إزالة تكرار الرسائل لضمان المعالجة مرة واحدة تمامًا. نفّذ (implement) الدالة `deduplicationId` في صنف (class) الـ job لديك لتوفير معرّف مخصص لإزالة التكرار:
 
 ```php
 <?php
@@ -1854,11 +1854,11 @@ class ProcessSubscriptionRenewal implements ShouldQueue
 ```
 
 <a name="fair-queues"></a>
-#### القوائم العادلة
+#### الـ queues العادلة
 
-إذا كنت تستخدم قائمة انتظار SQS قياسية، فإن تحديد مجموعة رسائل يفعّل التوزيع العادل. وبعبارة أخرى، بمجرد إسناد المجموعات، ستستخدمها SQS للحفاظ على توزيع عادل بين المستأجرين (tenants) / أحمال العمل. ولا حاجة إلى أي إعدادات إضافية في Laravel.
+إذا كنت تستخدم queue قياسيًا في SQS، فإن تحديد مجموعة رسائل يفعّل التوزيع العادل. وبعبارة أخرى، بمجرد إسناد المجموعات، ستستخدمها SQS للحفاظ على توزيع عادل بين المستأجرين (tenants) / أحمال العمل. ولا حاجة إلى أي إعدادات إضافية في Laravel.
 
-وبدلًا من استدعاء `onGroup` وقت الإرسال، يمكنك أيضًا تعريف التابع `messageGroup` مباشرةً في المهمة:
+وبدلًا من استدعاء `onGroup` وقت الـ dispatch، يمكنك أيضًا تعريف الدالة `messageGroup` مباشرةً في الـ job:
 
 ```php
 <?php
@@ -1885,11 +1885,11 @@ class ProcessOrder implements ShouldQueue
 ```
 
 <a name="fifo-listeners-mail-and-notifications"></a>
-#### المستمعون والبريد والإشعارات مع قوائم FIFO
+#### الـ listeners والبريد والإشعارات مع الـ queues من نوع FIFO
 
-عند استخدام قوائم FIFO، ستحتاج أيضًا إلى تعريف مجموعات الرسائل في المستمعين والبريد والإشعارات. أو يمكنك إرسال ما يوضع في قائمة الانتظار من نسخ هذه الكائنات إلى قائمة ليست من نوع FIFO.
+عند استخدام الـ queues من نوع FIFO، ستحتاج أيضًا إلى تعريف مجموعات الرسائل في الـ listeners والبريد والإشعارات. أو يمكنك عمل dispatch لنسخ (instance) من هذه الكائنات (object) بوضعها في queue ليس من نوع FIFO.
 
-ولتعريف مجموعة الرسائل لـ[مستمع حدث موضوع في قائمة الانتظار](/docs/{{version}}/events#queued-event-listeners)، عرّف التابع `messageGroup` في المستمع. ويمكنك أيضًا تعريف التابع `deduplicator` اختياريًا، وهو يستقبل الحدث ويجب أن يُرجع دالة مغلقة تولّد معرّف إزالة التكرار:
+ولتعريف مجموعة الرسائل للـ [listener الذي يعمل في الـ queue](/docs/{{version}}/events#queued-event-listeners)، عرّف الدالة `messageGroup` في الـ listener. ويمكنك أيضًا تعريف الدالة `deduplicator` اختياريًا، وهي تستقبل الحدث (event) ويجب أن تُرجع closure يولّد معرّف إزالة التكرار:
 
 ```php
 <?php
@@ -1921,7 +1921,7 @@ class SendShipmentNotification
 }
 ```
 
-وعند إرسال [رسالة بريد](/docs/{{version}}/mail) ستوضع في قائمة انتظار من نوع FIFO، يجب أن تستدعي التابع `onGroup` والتابع `withDeduplicator` اختياريًا عند إرسال الرسالة:
+وعند إرسال [رسالة بريد](/docs/{{version}}/mail) ستوضع في queue من نوع FIFO، يجب أن تستدعي الدالة `onGroup` والدالة `withDeduplicator` اختياريًا عند إرسال الرسالة:
 
 ```php
 use App\Mail\InvoicePaid;
@@ -1934,7 +1934,7 @@ $invoicePaid = (new InvoicePaid($invoice))
 Mail::to($request->user())->send($invoicePaid);
 ```
 
-وعند إرسال [إشعار](/docs/{{version}}/notifications) سيوضع في قائمة انتظار من نوع FIFO، يجب أن تستدعي التابع `onGroup` والتابع `withDeduplicator` اختياريًا عند إرسال الإشعار:
+وعند إرسال [إشعار](/docs/{{version}}/notifications) سيوضع في queue من نوع FIFO، يجب أن تستدعي الدالة `onGroup` والدالة `withDeduplicator` اختياريًا عند إرسال الإشعار:
 
 ```php
 use App\Notifications\InvoicePaid;
@@ -1947,11 +1947,11 @@ $user->notify($invoicePaid);
 ```
 
 <a name="queue-failover"></a>
-### التبديل عند الفشل في قوائم الانتظار
+### الـ failover في الـ queue
 
-يوفّر مشغّل قائمة الانتظار `failover` وظيفة التبديل التلقائي عند الفشل (failover) عند دفع المهام إلى قائمة الانتظار. فإذا فشل الاتصال الأساسي بقائمة الانتظار في إعدادات `failover` لأي سبب، فسيحاول Laravel تلقائيًا دفع المهمة إلى الاتصال التالي المضبوط في القائمة. ويفيد ذلك بصورة خاصة في ضمان التوافر العالي في بيئات الإنتاج التي تكون فيها موثوقية قائمة الانتظار أمرًا حاسمًا.
+يوفّر الـ queue driver `failover` وظيفة الـ failover التلقائي عند وضع الـ jobs في الـ queue. فإذا فشل اتصال الـ queue الأساسي في إعدادات `failover` لأي سبب، فسيحاول Laravel تلقائيًا وضع الـ job في الاتصال التالي المضبوط في القائمة. ويفيد ذلك بصورة خاصة في ضمان التوافر العالي في بيئات الإنتاج التي تكون فيها موثوقية الـ queue أمرًا حاسمًا.
 
-لضبط اتصال قائمة انتظار بالتبديل عند الفشل، حدّد المشغّل `failover` ووفّر مصفوفة بأسماء الاتصالات التي يجب تجريبها بالترتيب. وافتراضيًا، يتضمن Laravel مثالًا لإعدادات التبديل عند الفشل في ملف الإعدادات `config/queue.php` الخاص بتطبيقك:
+لضبط اتصال queue بالـ failover، حدّد الـ driver `failover` ووفّر مصفوفة (array) بأسماء الاتصالات التي يجب تجريبها بالترتيب. وافتراضيًا، يتضمن Laravel مثالًا لإعدادات الـ failover في ملف الإعدادات `config/queue.php` الخاص بتطبيقك:
 
 ```php
 'failover' => [
@@ -1964,13 +1964,13 @@ $user->notify($invoicePaid);
 ],
 ```
 
-بعد ضبط اتصال يستخدم المشغّل `failover`، ستحتاج إلى تعيين اتصال التبديل عند الفشل بوصفه اتصال قائمة الانتظار الافتراضي في ملف `.env` الخاص بتطبيقك للاستفادة من وظيفة التبديل عند الفشل:
+بعد ضبط اتصال يستخدم الـ driver `failover`، ستحتاج إلى تعيين اتصال الـ failover بوصفه اتصال الـ queue الافتراضي في ملف `.env` الخاص بتطبيقك للاستفادة من وظيفة الـ failover:
 
 ```ini
 QUEUE_CONNECTION=failover
 ```
 
-بعد ذلك، شغّل عاملًا واحدًا على الأقل لكل اتصال في قائمة اتصالات التبديل عند الفشل:
+بعد ذلك، شغّل worker واحدًا على الأقل لكل اتصال في قائمة اتصالات الـ failover:
 
 ```shell
 php artisan queue:work redis
@@ -1978,22 +1978,22 @@ php artisan queue:work database
 ```
 
 > [!NOTE]
-> لا تحتاج إلى تشغيل عامل للاتصالات التي تستخدم مشغّلات قوائم الانتظار `sync` أو `background` أو `deferred`، لأن هذه المشغّلات تعالج المهام داخل عملية PHP الحالية.
+> لا تحتاج إلى تشغيل worker للاتصالات التي تستخدم الـ queue drivers `sync` أو `background` أو `deferred`، لأن هذه الـ drivers تعالج الـ jobs داخل عملية PHP الحالية.
 
-وعندما تفشل عملية على اتصال بقائمة الانتظار ويُفعَّل التبديل عند الفشل، سيطلق Laravel الحدث `Illuminate\Queue\Events\QueueFailedOver`، مما يتيح لك الإبلاغ عن فشل اتصال قائمة الانتظار أو تسجيله.
+وعندما تفشل عملية على اتصال بالـ queue ويُفعَّل الـ failover، سيعمل Laravel dispatch للحدث (event) `Illuminate\Queue\Events\QueueFailedOver`، مما يتيح لك الإبلاغ عن فشل اتصال الـ queue أو تسجيله.
 
 > [!NOTE]
-> إذا كنت تستخدم Laravel Horizon، فتذكّر أن Horizon يدير قوائم Redis فقط. وإذا كانت قائمة التبديل عند الفشل لديك تتضمن `database`، فيجب أن تشغّل عملية `php artisan queue:work database` عادية إلى جانب Horizon.
+> إذا كنت تستخدم Laravel Horizon، فتذكّر أن Horizon يدير الـ queues في Redis فقط. وإذا كانت قائمة الـ failover لديك تتضمن `database`، فيجب أن تشغّل عملية `php artisan queue:work database` عادية إلى جانب Horizon.
 
 <a name="error-handling"></a>
 ### معالجة الأخطاء
 
-إذا رُمي استثناء أثناء معالجة المهمة، فستُعاد المهمة تلقائيًا إلى قائمة الانتظار لتُعاد محاولتها. وستستمر إعادتها إلى أن تبلغ الحد الأقصى لعدد المحاولات الذي يسمح به تطبيقك. ويُحدَّد الحد الأقصى لعدد المحاولات بالخيار `--tries` المستخدم في أمر Artisan `queue:work`. أو يمكن تحديد الحد الأقصى لعدد المحاولات في صنف المهمة نفسه. ويمكن [الاطلاع أدناه](#running-the-queue-worker) على مزيد من المعلومات حول تشغيل عامل قائمة الانتظار.
+إذا رُمي استثناء (exception) أثناء معالجة الـ job، فسيُعاد الـ job تلقائيًا إلى الـ queue لتُعاد محاولة تنفيذه. وستستمر إعادته إلى أن يبلغ الحد الأقصى لعدد المحاولات الذي يسمح به تطبيقك. ويُحدَّد الحد الأقصى لعدد المحاولات بالخيار `--tries` المستخدم في أمر Artisan `queue:work`. أو يمكن تحديد الحد الأقصى لعدد المحاولات في صنف (class) الـ job نفسه. ويمكن [الاطلاع أدناه](#running-the-queue-worker) على مزيد من المعلومات حول تشغيل الـ queue worker.
 
 <a name="manually-releasing-a-job"></a>
-#### إعادة مهمة إلى قائمة الانتظار يدويًا
+#### إعادة job إلى الـ queue يدويًا
 
-قد ترغب أحيانًا في إعادة مهمة إلى قائمة الانتظار يدويًا لكي تُعاد محاولتها في وقت لاحق. يمكنك ذلك باستدعاء التابع `release`:
+قد ترغب أحيانًا في إعادة job إلى الـ queue يدويًا لكي تُعاد محاولة تنفيذه في وقت لاحق. يمكنك ذلك باستدعاء الدالة `release`:
 
 ```php
 /**
@@ -2007,7 +2007,7 @@ public function handle(): void
 }
 ```
 
-افتراضيًا، يعيد التابع `release` المهمة إلى قائمة الانتظار لمعالجتها فورًا. ومع ذلك، يمكنك توجيه قائمة الانتظار بألا تجعل المهمة متاحة للمعالجة إلا بعد انقضاء عدد معيّن من الثواني، بتمرير عدد صحيح أو نسخة تاريخ إلى التابع `release`:
+افتراضيًا، تعيد الدالة `release` الـ job إلى الـ queue لمعالجته فورًا. ومع ذلك، يمكنك توجيه الـ queue بألا يجعل الـ job متاحًا للمعالجة إلا بعد انقضاء عدد معيّن من الثواني، بتمرير عدد صحيح (integer) أو نسخة (instance) من تاريخ إلى الدالة `release`:
 
 ```php
 $this->release(10);
@@ -2015,7 +2015,7 @@ $this->release(10);
 $this->release(now()->plus(seconds: 10));
 ```
 
-إذا عرّفت مهمتك [مهلة تراجع (backoff)](#dealing-with-failed-jobs)، فيمكنك استخدام التابع `releaseUsingBackoff` لإعادة المهمة بالتأخير الذي تحدده مهلة التراجع للمحاولة الحالية. وعندما تكون مهلة التراجع مصفوفة ويزيد عدد محاولات المهمة على عدد قيم المصفوفة، تُستخدم القيمة الأخيرة. وإذا لم تعرّف المهمة مهلة تراجع، فتُعاد لتُعالَج فورًا:
+إذا عرّف الـ job لديك [backoff](#dealing-with-failed-jobs)، فيمكنك استخدام الدالة `releaseUsingBackoff` لإعادة الـ job بالتأخير الذي يحدده الـ backoff للمحاولة الحالية. وعندما يكون الـ backoff مصفوفة (array) ويزيد عدد محاولات الـ job على عدد قيم المصفوفة، تُستخدم القيمة الأخيرة. وإذا لم يعرّف الـ job backoff، فيُعاد ليُعالَج فورًا:
 
 ```php
 use Illuminate\Queue\Attributes\Backoff;
@@ -2040,9 +2040,9 @@ class CheckPaymentStatus implements ShouldQueue
 ```
 
 <a name="manually-failing-a-job"></a>
-#### إفشال مهمة يدويًا
+#### إفشال job يدويًا
 
-قد تحتاج أحيانًا إلى تعليم مهمة بأنها «فاشلة» يدويًا. ولتحقيق ذلك، يمكنك استدعاء التابع `fail`:
+قد تحتاج أحيانًا إلى تعليم job بأنه «فاشل» يدويًا. ولتحقيق ذلك، يمكنك استدعاء الدالة `fail`:
 
 ```php
 /**
@@ -2056,7 +2056,7 @@ public function handle(): void
 }
 ```
 
-وإذا أردتَ تعليم مهمتك بأنها فاشلة بسبب استثناء التقطتَه، فيمكنك تمرير الاستثناء إلى التابع `fail`. أو، للتسهيل، يمكنك تمرير رسالة خطأ نصية، وسيحوّلها Laravel إلى استثناء نيابةً عنك:
+وإذا أردتَ تعليم الـ job لديك بأنه فاشل بسبب استثناء (exception) التقطتَه، فيمكنك تمرير الاستثناء إلى الدالة `fail`. أو، للتسهيل، يمكنك تمرير رسالة خطأ نصية، وسيحوّلها Laravel إلى استثناء نيابةً عنك:
 
 ```php
 $this->fail($exception);
@@ -2065,12 +2065,12 @@ $this->fail('Something went wrong.');
 ```
 
 > [!NOTE]
-> لمزيد من المعلومات حول المهام الفاشلة، اطّلع على [التوثيق الخاص بالتعامل مع فشل المهام](#dealing-with-failed-jobs).
+> لمزيد من المعلومات حول الـ failed jobs، اطّلع على [التوثيق الخاص بالتعامل مع فشل الـ jobs](#dealing-with-failed-jobs).
 
 <a name="fail-jobs-on-exceptions"></a>
-#### إفشال المهام عند استثناءات محددة
+#### إفشال الـ jobs عند استثناءات محددة
 
-تتيح لك [البرمجية الوسيطة للمهام](#job-middleware) `FailOnException` إيقاف إعادة المحاولة مبكرًا عند رمي استثناءات محددة. وهذا يتيح إعادة المحاولة عند الاستثناءات العابرة مثل أخطاء الواجهات البرمجية الخارجية، مع إفشال المهمة نهائيًا عند الاستثناءات الدائمة، مثل سحب صلاحيات المستخدم:
+تتيح لك [الـ job middleware](#job-middleware) `FailOnException` إيقاف إعادة المحاولة مبكرًا عند رمي استثناءات (exception) محددة. وهذا يتيح إعادة المحاولة عند الاستثناءات العابرة مثل أخطاء الـ APIs الخارجية، مع إفشال الـ job نهائيًا عند الاستثناءات الدائمة، مثل سحب صلاحيات (permission) المستخدم:
 
 ```php
 <?php
@@ -2124,11 +2124,11 @@ class SyncChatHistory implements ShouldQueue
 ```
 
 <a name="job-batching"></a>
-## دفعات المهام
+## تجميع الـ jobs في batches
 
-تتيح لك ميزة دفعات المهام (job batching) في Laravel تنفيذ مجموعة من المهام بالتوازي بسهولة، ثم تنفيذ إجراء ما عند اكتمال تنفيذ دفعة المهام.
+تتيح لك ميزة تجميع الـ jobs في batches في Laravel تنفيذ مجموعة من الـ jobs بالتوازي (parallel) بسهولة، ثم تنفيذ إجراء ما عند اكتمال تنفيذ batch من الـ jobs.
 
-قبل البدء، يجب أن تنشئ تهجير قاعدة بيانات (migration) لبناء جدول يحتوي على المعلومات الوصفية عن دفعات مهامك، مثل نسبة اكتمالها. ويمكن توليد هذا التهجير باستخدام أمر Artisan `make:queue-batches-table`:
+قبل البدء، يجب أن تنشئ migration لقاعدة البيانات لبناء جدول يحتوي على الـ metadata الخاص بـ batches من الـ jobs لديك، مثل نسبة اكتمالها. ويمكن توليد هذا الـ migration باستخدام أمر Artisan `make:queue-batches-table`:
 
 ```shell
 php artisan make:queue-batches-table
@@ -2137,9 +2137,9 @@ php artisan migrate
 ```
 
 <a name="defining-batchable-jobs"></a>
-### تعريف المهام القابلة للتجميع في دفعات
+### تعريف الـ jobs القابلة للتجميع في batches
 
-لتعريف مهمة قابلة للتجميع في دفعات، يجب أن [تنشئ مهمة قابلة للوضع في قائمة الانتظار](#creating-jobs) كالمعتاد، لكن عليك إضافة السمة (trait) `Illuminate\Bus\Batchable` إلى صنف المهمة. توفّر هذه السمة وصولًا إلى التابع `batch` الذي يمكن استخدامه لجلب الدفعة الحالية التي تُنفَّذ المهمة ضمنها:
+لتعريف job قابل للتجميع في batch، يجب أن [تنشئ job قابلًا للوضع في الـ queue](#creating-jobs) كالمعتاد، لكن عليك إضافة الـ trait `Illuminate\Bus\Batchable` إلى صنف (class) الـ job. يوفّر هذا الـ trait وصولًا إلى الدالة `batch` التي يمكن استخدامها لجلب الـ batch الحالي الذي يُنفَّذ الـ job ضمنه:
 
 ```php
 <?php
@@ -2171,13 +2171,13 @@ class ImportCsv implements ShouldQueue
 ```
 
 <a name="dispatching-batches"></a>
-### إرسال الدفعات
+### عمل dispatch للـ batches
 
-لإرسال دفعة من المهام، يجب أن تستخدم التابع `batch` في الواجهة الساكنة `Bus`. وبالطبع، تكون الدفعات مفيدة أساسًا عند دمجها مع دوال رد النداء الخاصة بالاكتمال. لذلك يمكنك استخدام التوابع `then` و`catch` و`finally` لتعريف دوال رد النداء الخاصة بالاكتمال للدفعة. وتستقبل كل دالة من هذه الدوال نسخة `Illuminate\Bus\Batch` عند استدعائها.
+لعمل dispatch لـ batch من الـ jobs، يجب أن تستخدم الدالة `batch` في الـ facade `Bus`. وبالطبع، يكون التجميع في batches مفيدًا أساسًا عند دمجه مع الـ callbacks الخاصة بالاكتمال. لذلك يمكنك استخدام الدوال `then` و`catch` و`finally` لتعريف الـ callbacks الخاصة بالاكتمال للـ batch. ويستقبل كل callback من هذه الـ callbacks نسخة (instance) من `Illuminate\Bus\Batch` عند استدعائه.
 
-عند تشغيل عدة عمّال لقائمة الانتظار، ستُعالَج المهام في الدفعة بالتوازي. لذلك قد لا يكون ترتيب اكتمال المهام هو نفسه ترتيب إضافتها إلى الدفعة. راجع توثيقنا حول [سلاسل المهام ودفعاتها](#chains-and-batches) لمعرفة كيفية تشغيل سلسلة من المهام بالتتابع.
+عند تشغيل عدة queue workers، ستُعالَج الـ jobs في الـ batch بالتوازي (parallel). لذلك قد لا يكون ترتيب اكتمال الـ jobs هو نفسه ترتيب إضافتها إلى الـ batch. راجع توثيقنا حول [chains الـ jobs والـ batches](#chains-and-batches) لمعرفة كيفية تشغيل سلسلة من الـ jobs بالتتابع.
 
-في هذا المثال، سنفترض أننا نضع في قائمة الانتظار دفعة من المهام، تعالج كل منها عددًا معيّنًا من صفوف ملف CSV:
+في هذا المثال، سنفترض أننا نضع في الـ queue batch من الـ jobs، تعالج كل منها عددًا معيّنًا من صفوف ملف CSV:
 
 ```php
 use App\Jobs\ImportCsv;
@@ -2206,15 +2206,15 @@ $batch = Bus::batch([
 return $batch->id;
 ```
 
-يمكن استخدام معرّف الدفعة، الذي يمكن الوصول إليه عبر الخاصية `$batch->id`، من أجل [الاستعلام من ناقل أوامر Laravel](#inspecting-batches) عن معلومات الدفعة بعد إرسالها.
+يمكن استخدام معرّف الـ batch، الذي يمكن الوصول إليه عبر الخاصية `$batch->id`، من أجل [عمل query في ناقل أوامر Laravel](#inspecting-batches) للحصول على معلومات عن الـ batch بعد عمل dispatch له.
 
 > [!WARNING]
-> لأن دوال رد النداء الخاصة بالدفعات تُسلسَل وتُنفَّذ لاحقًا بواسطة قائمة الانتظار في Laravel، فيجب ألا تستخدم المتغير `$this` داخل دوال رد النداء. وبالإضافة إلى ذلك، ولأن المهام المجمَّعة في دفعات تُغلَّف داخل معاملات قاعدة البيانات، فيجب ألا تُنفَّذ داخل المهام عبارات قاعدة بيانات تتسبب في اعتماد ضمني (implicit commit).
+> لأن الـ callbacks الخاصة بالـ batches يُعمل لها serialize وتُنفَّذ لاحقًا بواسطة الـ queue في Laravel، فيجب ألا تستخدم المتغير `$this` داخل الـ callbacks. وبالإضافة إلى ذلك، ولأن الـ jobs المجمَّعة في batches تُغلَّف داخل الـ database transactions، فيجب ألا تُنفَّذ داخل الـ jobs عبارات قاعدة بيانات تتسبب في اعتماد ضمني (implicit commit).
 
 <a name="naming-batches"></a>
-#### تسمية الدفعات
+#### تسمية الـ batches
 
-قد توفّر بعض الأدوات مثل [Laravel Horizon](/docs/{{version}}/horizon) و[Laravel Telescope](/docs/{{version}}/telescope) معلومات تصحيح أخطاء أكثر سهولة للمستخدم عن الدفعات إذا كانت الدفعات مسمّاة. ولإسناد أي اسم تختاره إلى دفعة، يمكنك استدعاء التابع `name` أثناء تعريف الدفعة:
+قد توفّر بعض الأدوات مثل [Laravel Horizon](/docs/{{version}}/horizon) و[Laravel Telescope](/docs/{{version}}/telescope) معلومات تصحيح أخطاء أكثر سهولة للمستخدم عن الـ batches إذا كانت الـ batches مسمّاة. ولإسناد أي اسم تختاره إلى batch، يمكنك استدعاء الدالة `name` أثناء تعريف الـ batch:
 
 ```php
 $batch = Bus::batch([
@@ -2225,9 +2225,9 @@ $batch = Bus::batch([
 ```
 
 <a name="batch-connection-queue"></a>
-#### اتصال الدفعة وقائمة انتظارها
+#### اتصال الـ batch والـ queue الخاص به
 
-إذا أردتَ تحديد الاتصال وقائمة الانتظار اللذين يجب استخدامهما للمهام المجمَّعة في دفعة، فيمكنك استخدام التابعين `onConnection` و`onQueue`. ويجب أن تُنفَّذ جميع المهام المجمَّعة ضمن الاتصال وقائمة الانتظار نفسيهما:
+إذا أردتَ تحديد الاتصال والـ queue اللذين يجب استخدامهما للـ jobs المجمَّعة في batch، فيمكنك استخدام الدالتين `onConnection` و`onQueue`. ويجب أن تُنفَّذ جميع الـ jobs المجمَّعة في batches ضمن الاتصال والـ queue نفسيهما:
 
 ```php
 $batch = Bus::batch([
@@ -2238,9 +2238,9 @@ $batch = Bus::batch([
 ```
 
 <a name="chains-and-batches"></a>
-### السلاسل والدفعات
+### الـ chains والـ batches
 
-يمكنك تعريف مجموعة من [المهام المتسلسلة](#job-chaining) داخل دفعة بوضع المهام المتسلسلة داخل مصفوفة. فعلى سبيل المثال، يمكننا تنفيذ سلسلتي مهام بالتوازي وتنفيذ دالة رد نداء عند انتهاء معالجة السلسلتين:
+يمكنك تعريف مجموعة من [الـ jobs المرتبطة في chains](#job-chaining) داخل batch بوضع الـ jobs المرتبطة في chains داخل مصفوفة (array). فعلى سبيل المثال، يمكننا تنفيذ اثنين من chains الـ jobs بالتوازي (parallel) وتنفيذ callback عند انتهاء معالجة كلا الـ chains:
 
 ```php
 use App\Jobs\ReleasePodcast;
@@ -2262,7 +2262,7 @@ Bus::batch([
 })->dispatch();
 ```
 
-وعلى العكس، يمكنك تشغيل دفعات من المهام داخل [سلسلة](#job-chaining) بتعريف الدفعات داخل السلسلة. فعلى سبيل المثال، يمكنك أولًا تشغيل دفعة من المهام لإصدار عدة بودكاست، ثم دفعة من المهام لإرسال إشعارات الإصدار:
+وعلى العكس، يمكنك تشغيل batches من الـ jobs داخل [chain](#job-chaining) بتعريف الـ batches داخل الـ chain. فعلى سبيل المثال، يمكنك أولًا تشغيل batch من الـ jobs لإصدار عدة بودكاست، ثم batch من الـ jobs لإرسال إشعارات الإصدار:
 
 ```php
 use App\Jobs\FlushPodcastCache;
@@ -2284,9 +2284,9 @@ Bus::chain([
 ```
 
 <a name="adding-jobs-to-batches"></a>
-### إضافة مهام إلى الدفعات
+### إضافة jobs إلى الـ batches
 
-قد يكون من المفيد أحيانًا إضافة مهام أخرى إلى دفعة من داخل مهمة مجمَّعة في الدفعة. ويفيد هذا النمط عندما تحتاج إلى تجميع آلاف المهام في دفعة، وقد يستغرق إرسالها وقتًا طويلًا جدًا أثناء طلب ويب. لذلك يمكنك بدلًا من ذلك إرسال دفعة أولية من مهام «التحميل» تملأ الدفعة بمهام أكثر:
+قد يكون من المفيد أحيانًا إضافة jobs أخرى إلى batch من داخل job مجمَّع في الـ batch. ويفيد هذا النمط عندما تحتاج إلى تجميع آلاف الـ jobs في batch، وقد يستغرق عمل dispatch لها وقتًا طويلًا جدًا أثناء طلب ويب (request). لذلك يمكنك بدلًا من ذلك عمل dispatch لـ batch أولية من jobs «التحميل» تملأ الـ batch بمزيد من الـ jobs:
 
 ```php
 $batch = Bus::batch([
@@ -2298,7 +2298,7 @@ $batch = Bus::batch([
 })->name('Import Contacts')->dispatch();
 ```
 
-في هذا المثال، سنستخدم المهمة `LoadImportBatch` لملء الدفعة بمهام إضافية. ولتحقيق ذلك، يمكننا استخدام التابع `add` في نسخة الدفعة التي يمكن الوصول إليها عبر التابع `batch` في المهمة:
+في هذا المثال، سنستخدم الـ job `LoadImportBatch` لملء الـ batch بـ jobs إضافية. ولتحقيق ذلك، يمكننا استخدام الدالة `add` في نسخة (instance) الـ batch التي يمكن الوصول إليها عبر الدالة `batch` في الـ job:
 
 ```php
 use App\Jobs\ImportContacts;
@@ -2320,12 +2320,12 @@ public function handle(): void
 ```
 
 > [!WARNING]
-> لا يمكنك إضافة مهام إلى دفعة إلا من داخل مهمة تنتمي إلى الدفعة نفسها.
+> لا يمكنك إضافة jobs إلى batch إلا من داخل job ينتمي إلى الـ batch نفسه.
 
 <a name="inspecting-batches"></a>
-### فحص الدفعات
+### فحص الـ batches
 
-تحتوي نسخة `Illuminate\Bus\Batch` المقدَّمة إلى دوال رد النداء الخاصة باكتمال الدفعة على مجموعة متنوعة من الخصائص والتوابع التي تساعدك على التعامل مع دفعة مهام معيّنة وفحصها:
+تحتوي نسخة (instance) من `Illuminate\Bus\Batch` المقدَّمة إلى الـ callbacks الخاصة باكتمال الـ batch على مجموعة متنوعة من الخصائص (property) والدوال التي تساعدك على التعامل مع batch معيّن من الـ jobs وفحصه:
 
 ```php
 // The UUID of the batch...
@@ -2360,11 +2360,11 @@ $batch->cancelled();
 ```
 
 <a name="returning-batches-from-routes"></a>
-#### إرجاع الدفعات من المسارات
+#### إرجاع الـ batches من الـ routes
 
-جميع نسخ `Illuminate\Bus\Batch` قابلة للتسلسل إلى JSON، أي يمكنك إرجاعها مباشرةً من أحد مسارات تطبيقك للحصول على حمولة JSON تحتوي على معلومات الدفعة، بما في ذلك تقدّم اكتمالها. وهذا يجعل عرض معلومات تقدّم اكتمال الدفعة في واجهة المستخدم الخاصة بتطبيقك أمرًا مريحًا.
+جميع نسخ (instance) من `Illuminate\Bus\Batch` قابلة للـ serialization بصيغة JSON، أي يمكنك إرجاعها مباشرةً من أحد routes تطبيقك للحصول على payload من JSON يحتوي على معلومات عن الـ batch، بما في ذلك تقدّم اكتماله. وهذا يجعل عرض معلومات تقدّم اكتمال الـ batch في واجهة المستخدم الخاصة بتطبيقك أمرًا مريحًا.
 
-ولجلب دفعة بمعرّفها، يمكنك استخدام التابع `findBatch` في الواجهة الساكنة `Bus`:
+ولجلب batch بمعرّفه، يمكنك استخدام الدالة `findBatch` في الـ facade `Bus`:
 
 ```php
 use Illuminate\Support\Facades\Bus;
@@ -2376,9 +2376,9 @@ Route::get('/batch/{batchId}', function (string $batchId) {
 ```
 
 <a name="cancelling-batches"></a>
-### إلغاء الدفعات
+### إلغاء الـ batches
 
-قد تحتاج أحيانًا إلى إلغاء تنفيذ دفعة معيّنة. ويمكن تحقيق ذلك باستدعاء التابع `cancel` في نسخة `Illuminate\Bus\Batch`:
+قد تحتاج أحيانًا إلى إلغاء تنفيذ batch معيّن. ويمكن تحقيق ذلك باستدعاء الدالة `cancel` في نسخة (instance) من `Illuminate\Bus\Batch`:
 
 ```php
 /**
@@ -2398,7 +2398,7 @@ public function handle(): void
 }
 ```
 
-ربما لاحظتَ في الأمثلة السابقة أن المهام المجمَّعة في دفعات يجب عادةً أن تتحقق مما إذا كانت الدفعة المقابلة لها قد أُلغيت قبل متابعة التنفيذ. ومع ذلك، للتسهيل، يمكنك بدلًا من ذلك إسناد [البرمجية الوسيطة](#job-middleware) `SkipIfBatchCancelled` إلى المهمة. وكما يوحي اسمها، ستوجّه هذه البرمجية الوسيطة Laravel إلى عدم معالجة المهمة إذا أُلغيت الدفعة المقابلة لها:
+ربما لاحظتَ في الأمثلة السابقة أن الـ jobs المجمَّعة في batches يجب عادةً أن تتحقق مما إذا كان الـ batch المقابل لها قد أُلغي قبل متابعة التنفيذ. ومع ذلك، للتسهيل، يمكنك بدلًا من ذلك إسناد [الـ middleware](#job-middleware) `SkipIfBatchCancelled` إلى الـ job. وكما يوحي اسمه، سيوجّه هذا الـ middleware Laravel إلى عدم معالجة الـ job إذا أُلغي الـ batch المقابل له:
 
 ```php
 use Illuminate\Queue\Middleware\SkipIfBatchCancelled;
@@ -2413,14 +2413,14 @@ public function middleware(): array
 ```
 
 <a name="batch-failures"></a>
-### فشل الدفعات
+### فشل الـ batches
 
-عندما تفشل مهمة مجمَّعة في دفعة، تُستدعى دالة رد النداء `catch` (إن أُسندت). ولا تُستدعى هذه الدالة إلا لأول مهمة تفشل في الدفعة.
+عندما يفشل job مجمَّع في batch، يُستدعى الـ callback `catch` (إن أُسند). ولا يُستدعى هذا الـ callback إلا لأول job يفشل في الـ batch.
 
 <a name="allowing-failures"></a>
 #### السماح بالفشل
 
-عندما تفشل مهمة داخل دفعة، يعلّم Laravel الدفعة تلقائيًا بأنها «ملغاة». وإذا أردتَ، يمكنك تعطيل هذا السلوك بحيث لا يؤدي فشل مهمة إلى تعليم الدفعة بأنها ملغاة تلقائيًا. ويمكن تحقيق ذلك باستدعاء التابع `allowFailures` أثناء إرسال الدفعة:
+عندما يفشل job داخل batch، يعلّم Laravel الـ batch تلقائيًا بأنه «ملغًى». وإذا أردتَ، يمكنك تعطيل هذا السلوك بحيث لا يؤدي فشل job إلى تعليم الـ batch بأنه ملغًى تلقائيًا. ويمكن تحقيق ذلك باستدعاء الدالة `allowFailures` أثناء عمل dispatch للـ batch:
 
 ```php
 $batch = Bus::batch([
@@ -2430,7 +2430,7 @@ $batch = Bus::batch([
 })->allowFailures()->dispatch();
 ```
 
-ويمكنك اختياريًا تمرير دالة مغلقة إلى التابع `allowFailures`، وستُنفَّذ عند كل فشل لمهمة:
+ويمكنك اختياريًا تمرير closure إلى الدالة `allowFailures`، وسيُنفَّذ عند كل فشل لـ job:
 
 ```php
 $batch = Bus::batch([
@@ -2441,18 +2441,18 @@ $batch = Bus::batch([
 ```
 
 <a name="retrying-failed-batch-jobs"></a>
-#### إعادة محاولة مهام الدفعة الفاشلة
+#### إعادة محاولة الـ jobs الفاشلة في الـ batch
 
-للتسهيل، يوفّر Laravel أمر Artisan `queue:retry-batch` الذي يتيح لك إعادة محاولة جميع المهام الفاشلة في دفعة معيّنة بسهولة. ويقبل هذا الأمر معرّف UUID للدفعة التي يجب إعادة محاولة مهامها الفاشلة:
+للتسهيل، يوفّر Laravel أمر Artisan `queue:retry-batch` الذي يتيح لك إعادة محاولة جميع الـ jobs الفاشلة في batch معيّن بسهولة. ويقبل هذا الأمر معرّف UUID للـ batch الذي يجب إعادة محاولة الـ jobs الفاشلة فيه:
 
 ```shell
 php artisan queue:retry-batch 32dbc76c-4f82-4749-b610-a639fe0099b5
 ```
 
 <a name="pruning-batches"></a>
-### تقليم الدفعات
+### pruning الـ batches
 
-من دون التقليم (pruning)، قد تتراكم السجلات في الجدول `job_batches` بسرعة كبيرة. وللتخفيف من ذلك، يجب أن [تجدول](/docs/{{version}}/scheduling) تشغيل أمر Artisan `queue:prune-batches` يوميًا:
+من دون pruning، قد تتراكم السجلات في الجدول `job_batches` بسرعة كبيرة. وللتخفيف من ذلك، يجب أن [تجدول](/docs/{{version}}/scheduling) تشغيل أمر Artisan `queue:prune-batches` يوميًا:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2460,7 +2460,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('queue:prune-batches')->daily();
 ```
 
-افتراضيًا، ستُقلَّم جميع الدفعات المنتهية التي مضى عليها أكثر من 24 ساعة. ويمكنك استخدام الخيار `hours` عند استدعاء الأمر لتحديد المدة التي تُحفظ فيها بيانات الدفعات. فعلى سبيل المثال، سيحذف الأمر التالي جميع الدفعات التي انتهت منذ أكثر من 48 ساعة:
+افتراضيًا، سيُعمل pruning لجميع الـ batches المنتهية التي مضى عليها أكثر من 24 ساعة. ويمكنك استخدام الخيار `hours` عند استدعاء الأمر لتحديد المدة التي تُحفظ فيها بيانات الـ batches. فعلى سبيل المثال، سيحذف الأمر التالي جميع الـ batches التي انتهت منذ أكثر من 48 ساعة:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2468,7 +2468,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('queue:prune-batches --hours=48')->daily();
 ```
 
-وقد تتراكم في الجدول `job_batches` أحيانًا سجلات لدفعات لم تكتمل بنجاح قط، مثل الدفعات التي فشلت فيها مهمة ولم تنجح إعادة محاولتها أبدًا. ويمكنك توجيه الأمر `queue:prune-batches` إلى تقليم سجلات الدفعات غير المنتهية هذه باستخدام الخيار `unfinished`:
+وقد تتراكم في الجدول `job_batches` أحيانًا سجلات لـ batches لم تكتمل بنجاح قط، مثل الـ batches التي فشل فيها job ولم تنجح إعادة محاولته أبدًا. ويمكنك توجيه الأمر `queue:prune-batches` إلى عمل pruning لسجلات الـ batches غير المنتهية هذه باستخدام الخيار `unfinished`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2476,7 +2476,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('queue:prune-batches --hours=48 --unfinished=72')->daily();
 ```
 
-وبالمثل، قد تتراكم في الجدول `job_batches` سجلات للدفعات الملغاة. ويمكنك توجيه الأمر `queue:prune-batches` إلى تقليم سجلات الدفعات الملغاة هذه باستخدام الخيار `cancelled`:
+وبالمثل، قد تتراكم في الجدول `job_batches` سجلات للـ batches الملغاة. ويمكنك توجيه الأمر `queue:prune-batches` إلى عمل pruning لسجلات الـ batches الملغاة هذه باستخدام الخيار `cancelled`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2485,18 +2485,18 @@ Schedule::command('queue:prune-batches --hours=48 --cancelled=72')->daily();
 ```
 
 <a name="storing-batches-in-dynamodb"></a>
-### تخزين الدفعات في DynamoDB
+### تخزين الـ batches في DynamoDB
 
-يوفّر Laravel أيضًا دعمًا لتخزين المعلومات الوصفية عن الدفعات في [DynamoDB](https://aws.amazon.com/dynamodb) بدلًا من قاعدة بيانات علائقية. ومع ذلك، ستحتاج إلى إنشاء جدول DynamoDB يدويًا لتخزين جميع سجلات الدفعات.
+يوفّر Laravel أيضًا دعمًا لتخزين الـ metadata الخاص بالـ batches في [DynamoDB](https://aws.amazon.com/dynamodb) بدلًا من قاعدة بيانات علائقية. ومع ذلك، ستحتاج إلى إنشاء جدول DynamoDB يدويًا لتخزين جميع سجلات الـ batches.
 
 وعادةً ما يجب تسمية هذا الجدول `job_batches`، لكن عليك تسمية الجدول بحسب قيمة إعداد `queue.batching.table` في ملف إعدادات `queue` الخاص بتطبيقك.
 
 <a name="dynamodb-batch-table-configuration"></a>
-#### إعداد جدول الدفعات في DynamoDB
+#### إعداد جدول الـ batches في DynamoDB
 
-يجب أن يحتوي الجدول `job_batches` على مفتاح تقسيم أساسي (partition key) نصي باسم `application` ومفتاح فرز أساسي (sort key) نصي باسم `id`. وسيحتوي الجزء `application` من المفتاح على اسم تطبيقك كما هو معرَّف في قيمة الإعداد `name` ضمن ملف إعدادات `app` الخاص بتطبيقك. ولأن اسم التطبيق جزء من مفتاح جدول DynamoDB، يمكنك استخدام الجدول نفسه لتخزين دفعات المهام لعدة تطبيقات Laravel.
+يجب أن يحتوي الجدول `job_batches` على مفتاح تقسيم أساسي (partition key) من نوع سلسلة نصية (string) باسم `application` ومفتاح فرز أساسي (sort key) من نوع سلسلة نصية باسم `id`. وسيحتوي الجزء `application` من المفتاح على اسم تطبيقك كما هو معرَّف في قيمة الإعداد `name` ضمن ملف إعدادات `app` الخاص بتطبيقك. ولأن اسم التطبيق جزء من مفتاح جدول DynamoDB، يمكنك استخدام الجدول نفسه لتخزين batches من الـ jobs لعدة تطبيقات Laravel.
 
-وبالإضافة إلى ذلك، يمكنك تعريف السمة `ttl` لجدولك إذا أردتَ الاستفادة من [التقليم التلقائي للدفعات](#pruning-batches-in-dynamodb).
+وبالإضافة إلى ذلك، يمكنك تعريف السمة (attribute) `ttl` لجدولك إذا أردتَ الاستفادة من [الـ pruning التلقائي للـ batches](#pruning-batches-in-dynamodb).
 
 <a name="dynamodb-configuration"></a>
 #### إعدادات DynamoDB
@@ -2507,7 +2507,7 @@ Schedule::command('queue:prune-batches --hours=48 --cancelled=72')->daily();
 composer require aws/aws-sdk-php
 ```
 
-ثم اضبط قيمة خيار الإعدادات `queue.batching.driver` على `dynamodb`. وبالإضافة إلى ذلك، يجب أن تعرّف خيارات الإعدادات `key` و`secret` و`region` ضمن مصفوفة إعدادات `batching`. وستُستخدم هذه الخيارات للمصادقة مع AWS. وعند استخدام المشغّل `dynamodb`، لا حاجة إلى خيار الإعدادات `queue.batching.database`:
+ثم اضبط قيمة خيار الإعدادات `queue.batching.driver` على `dynamodb`. وبالإضافة إلى ذلك، يجب أن تعرّف خيارات الإعدادات `key` و`secret` و`region` ضمن مصفوفة (array) إعدادات `batching`. وستُستخدم هذه الخيارات للمصادقة (authentication) مع AWS. وعند استخدام الـ driver `dynamodb`، لا حاجة إلى خيار الإعدادات `queue.batching.database`:
 
 ```php
 'batching' => [
@@ -2520,11 +2520,11 @@ composer require aws/aws-sdk-php
 ```
 
 <a name="pruning-batches-in-dynamodb"></a>
-#### تقليم الدفعات في DynamoDB
+#### pruning الـ batches في DynamoDB
 
-عند استخدام [DynamoDB](https://aws.amazon.com/dynamodb) لتخزين معلومات دفعات المهام، لن تعمل أوامر التقليم المعتادة المستخدمة لتقليم الدفعات المخزَّنة في قاعدة بيانات علائقية. وبدلًا من ذلك، يمكنك الاستفادة من [وظيفة TTL الأصلية في DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) لإزالة سجلات الدفعات القديمة تلقائيًا.
+عند استخدام [DynamoDB](https://aws.amazon.com/dynamodb) لتخزين معلومات batches من الـ jobs، لن تعمل أوامر pruning المعتادة المستخدمة لعمل pruning للـ batches المخزَّنة في قاعدة بيانات علائقية. وبدلًا من ذلك، يمكنك الاستفادة من [وظيفة TTL الأصلية في DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) لإزالة سجلات الـ batches القديمة تلقائيًا.
 
-وإذا عرّفتَ جدول DynamoDB بالسمة `ttl`، فيمكنك تعريف معاملات إعدادات توجّه Laravel إلى كيفية تقليم سجلات الدفعات. تحدد قيمة الإعداد `queue.batching.ttl_attribute` اسم السمة التي تحمل TTL، بينما تحدد قيمة الإعداد `queue.batching.ttl` عدد الثواني التي يمكن بعدها إزالة سجل الدفعة من جدول DynamoDB، نسبةً إلى آخر مرة حُدِّث فيها السجل:
+وإذا عرّفتَ جدول DynamoDB بالسمة (attribute) `ttl`، فيمكنك تعريف معاملات (parameter) إعدادات توجّه Laravel إلى كيفية عمل pruning لسجلات الـ batches. تحدد قيمة الإعداد `queue.batching.ttl_attribute` اسم السمة التي تحمل TTL، بينما تحدد قيمة الإعداد `queue.batching.ttl` عدد الثواني التي يمكن بعدها إزالة سجل الـ batch من جدول DynamoDB، نسبةً إلى آخر مرة حُدِّث فيها السجل:
 
 ```php
 'batching' => [
@@ -2539,9 +2539,9 @@ composer require aws/aws-sdk-php
 ```
 
 <a name="queueing-closures"></a>
-## وضع الدوال المغلقة في قائمة الانتظار
+## وضع الـ closures في الـ queue
 
-بدلًا من إرسال صنف مهمة إلى قائمة الانتظار، يمكنك أيضًا إرسال دالة مغلقة. وهذا رائع للمهام السريعة والبسيطة التي تحتاج إلى التنفيذ خارج دورة الطلب الحالية. وعند إرسال الدوال المغلقة إلى قائمة الانتظار، يُوقَّع محتوى شيفرة الدالة المغلقة تشفيريًا حتى لا يمكن تعديله أثناء النقل:
+بدلًا من عمل dispatch لصنف (class) job إلى الـ queue، يمكنك أيضًا عمل dispatch لـ closure. وهذا رائع للمهام السريعة والبسيطة التي تحتاج إلى التنفيذ خارج دورة الطلب (request) الحالية. وعند عمل dispatch للـ closures إلى الـ queue، يُوقَّع محتوى شيفرة الـ closure تشفيريًا حتى لا يمكن تعديله أثناء النقل:
 
 ```php
 use App\Models\Podcast;
@@ -2553,7 +2553,7 @@ dispatch(function () use ($podcast) {
 });
 ```
 
-ويمكنك استخدام التابع `name` لإسناد اسم إلى الدالة المغلقة الموضوعة في قائمة الانتظار، كي تستخدمه لوحات التقارير الخاصة بقوائم الانتظار ويعرضه الأمر `queue:work`:
+ويمكنك استخدام الدالة `name` لإسناد اسم إلى الـ closure الموضوع في الـ queue، كي تستخدمه لوحات التقارير الخاصة بالـ queues ويعرضه الأمر `queue:work`:
 
 ```php
 dispatch(function () {
@@ -2561,7 +2561,7 @@ dispatch(function () {
 })->name('Publish Podcast');
 ```
 
-وباستخدام التابع `catch`، يمكنك تمرير دالة مغلقة تُنفَّذ إذا فشلت الدالة المغلقة الموضوعة في قائمة الانتظار في الاكتمال بنجاح بعد استنفاد جميع [مرات إعادة المحاولة المضبوطة](#max-job-attempts-and-timeout) لقائمة الانتظار:
+وباستخدام الدالة `catch`، يمكنك تمرير closure يُنفَّذ إذا فشل الـ closure الموضوع في الـ queue في الاكتمال بنجاح بعد استنفاد جميع [مرات إعادة المحاولة المضبوطة](#max-job-attempts-and-timeout) للـ queue لديك:
 
 ```php
 use Throwable;
@@ -2574,85 +2574,85 @@ dispatch(function () use ($podcast) {
 ```
 
 > [!WARNING]
-> لأن دوال رد النداء `catch` تُسلسَل وتُنفَّذ لاحقًا بواسطة قائمة الانتظار في Laravel، فيجب ألا تستخدم المتغير `$this` داخل دوال رد النداء `catch`.
+> لأن الـ callbacks الخاصة بـ `catch` يُعمل لها serialize وتُنفَّذ لاحقًا بواسطة الـ queue في Laravel، فيجب ألا تستخدم المتغير `$this` داخل callbacks `catch`.
 
 <a name="running-the-queue-worker"></a>
-## تشغيل عامل قائمة الانتظار
+## تشغيل الـ queue worker
 
 <a name="the-queue-work-command"></a>
 ### الأمر `queue:work`
 
-يتضمن Laravel أمر Artisan يبدأ عاملًا لقائمة الانتظار ويعالج المهام الجديدة فور دفعها إلى قائمة الانتظار. يمكنك تشغيل العامل باستخدام أمر Artisan `queue:work`. لاحظ أنه بمجرد بدء الأمر `queue:work`، سيستمر في العمل إلى أن يُوقَف يدويًا أو تغلق الطرفية:
+يتضمن Laravel أمر Artisan يبدأ queue worker ويعالج الـ jobs الجديدة فور وضعها في الـ queue. يمكنك تشغيل الـ worker باستخدام أمر Artisan `queue:work`. لاحظ أنه بمجرد بدء الأمر `queue:work`، سيستمر في العمل إلى أن يُوقَف يدويًا أو تغلق الطرفية (terminal):
 
 ```shell
 php artisan queue:work
 ```
 
 > [!NOTE]
-> للإبقاء على عملية `queue:work` تعمل بصورة دائمة في الخلفية، يجب أن تستخدم مراقب عمليات مثل [Supervisor](#supervisor-configuration) لضمان عدم توقف عامل قائمة الانتظار عن العمل.
+> للإبقاء على عملية `queue:work` تعمل بصورة دائمة في الخلفية، يجب أن تستخدم مراقب عمليات مثل [Supervisor](#supervisor-configuration) لضمان عدم توقف الـ queue worker عن العمل.
 
-يمكنك تضمين الراية (flag) `-v` عند استدعاء الأمر `queue:work` إذا أردتَ أن تُدرَج معرّفات المهام المعالَجة وأسماء الاتصالات وأسماء قوائم الانتظار في مخرجات الأمر:
+يمكنك تضمين خيار سطر الأوامر `-v` عند استدعاء الأمر `queue:work` إذا أردتَ أن تُدرَج معرّفات الـ jobs المعالَجة وأسماء الاتصالات وأسماء الـ queues في مخرجات الأمر:
 
 ```shell
 php artisan queue:work -v
 ```
 
-تذكّر أن عمّال قائمة الانتظار عمليات طويلة التشغيل (long-lived) وتخزّن حالة التطبيق بعد إقلاعه في الذاكرة. ونتيجةً لذلك، لن تلاحظ هذه العمليات التغييرات في شيفرتك بعد بدئها. لذلك، أثناء عملية النشر، احرص على [إعادة تشغيل عمّال قائمة الانتظار](#queue-workers-and-deployment). وبالإضافة إلى ذلك، تذكّر أن أي حالة ساكنة (static state) ينشئها تطبيقك أو يعدّلها لن يُعاد ضبطها تلقائيًا بين المهام.
+تذكّر أن الـ queue workers عمليات طويلة التشغيل (long-lived) وتخزّن حالة (state) التطبيق بعد إقلاعه في الذاكرة. ونتيجةً لذلك، لن تلاحظ هذه العمليات التغييرات في شيفرتك بعد بدئها. لذلك، أثناء عملية النشر، احرص على [إعادة تشغيل الـ queue workers](#queue-workers-and-deployment). وبالإضافة إلى ذلك، تذكّر أن أي حالة ثابتة (static) ينشئها تطبيقك أو يعدّلها لن يُعاد ضبطها تلقائيًا بين الـ jobs.
 
-أو يمكنك تشغيل الأمر `queue:listen`. عند استخدام الأمر `queue:listen`، لا تحتاج إلى إعادة تشغيل العامل يدويًا عندما تريد إعادة تحميل شيفرتك المحدَّثة أو إعادة ضبط حالة التطبيق، لكن هذا الأمر أقل كفاءة بكثير من الأمر `queue:work`:
+أو يمكنك تشغيل الأمر `queue:listen`. عند استخدام الأمر `queue:listen`، لا تحتاج إلى إعادة تشغيل الـ worker يدويًا عندما تريد إعادة تحميل شيفرتك المحدَّثة أو إعادة ضبط حالة التطبيق، لكن هذا الأمر أقل كفاءة بكثير من الأمر `queue:work`:
 
 ```shell
 php artisan queue:listen
 ```
 
 <a name="running-multiple-queue-workers"></a>
-#### تشغيل عدة عمّال لقائمة الانتظار
+#### تشغيل عدة queue workers
 
-لإسناد عدة عمّال إلى قائمة انتظار ومعالجة المهام بالتزامن، ما عليك سوى بدء عدة عمليات `queue:work`. ويمكن فعل ذلك محليًا عبر عدة علامات تبويب في الطرفية، أو في بيئة الإنتاج باستخدام إعدادات مدير العمليات لديك. و[عند استخدام Supervisor](#supervisor-configuration)، يمكنك استخدام قيمة الإعداد `numprocs`.
+لإسناد عدة workers إلى queue ومعالجة الـ jobs في الوقت نفسه (concurrent)، ما عليك سوى بدء عدة عمليات `queue:work`. ويمكن فعل ذلك محليًا عبر عدة علامات تبويب في الطرفية (terminal)، أو في بيئة الإنتاج باستخدام إعدادات مدير العمليات لديك. و[عند استخدام Supervisor](#supervisor-configuration)، يمكنك استخدام قيمة الإعداد `numprocs`.
 
 <a name="specifying-the-connection-queue"></a>
-#### تحديد الاتصال وقائمة الانتظار
+#### تحديد الاتصال والـ queue
 
-يمكنك أيضًا تحديد اتصال قائمة الانتظار الذي يجب أن يستخدمه العامل. ويجب أن يطابق اسم الاتصال الممرَّر إلى الأمر `work` أحد الاتصالات المعرَّفة في ملف الإعدادات `config/queue.php`:
+يمكنك أيضًا تحديد اتصال الـ queue الذي يجب أن يستخدمه الـ worker. ويجب أن يطابق اسم الاتصال الممرَّر إلى الأمر `work` أحد الاتصالات المعرَّفة في ملف الإعدادات `config/queue.php`:
 
 ```shell
 php artisan queue:work redis
 ```
 
-افتراضيًا، يعالج الأمر `queue:work` المهام الخاصة بقائمة الانتظار الافتراضية في اتصال معيّن فقط. ومع ذلك، يمكنك تخصيص عامل قائمة الانتظار أكثر بمعالجة قوائم انتظار معيّنة فقط في اتصال معيّن. فعلى سبيل المثال، إذا كانت جميع رسائل بريدك تُعالَج في قائمة انتظار باسم `emails` في اتصال قائمة الانتظار `redis`، فيمكنك تنفيذ الأمر التالي لبدء عامل يعالج تلك القائمة فقط:
+افتراضيًا، يعالج الأمر `queue:work` الـ jobs الخاصة بالـ queue الافتراضي في اتصال معيّن فقط. ومع ذلك، يمكنك تخصيص الـ queue worker أكثر بمعالجة queues معيّنة فقط في اتصال معيّن. فعلى سبيل المثال، إذا كانت جميع رسائل بريدك تُعالَج في queue باسم `emails` في اتصال الـ queue `redis`، فيمكنك تنفيذ الأمر التالي لبدء worker يعالج ذلك الـ queue فقط:
 
 ```shell
 php artisan queue:work redis --queue=emails
 ```
 
 <a name="processing-a-specified-number-of-jobs"></a>
-#### معالجة عدد محدد من المهام
+#### معالجة عدد محدد من الـ jobs
 
-يمكن استخدام الخيار `--once` لتوجيه العامل إلى معالجة مهمة واحدة فقط من قائمة الانتظار:
+يمكن استخدام الخيار `--once` لتوجيه الـ worker إلى معالجة job واحد فقط من الـ queue:
 
 ```shell
 php artisan queue:work --once
 ```
 
-ويمكن استخدام الخيار `--max-jobs` لتوجيه العامل إلى معالجة عدد معيّن من المهام ثم الخروج. وقد يفيد هذا الخيار عند دمجه مع [Supervisor](#supervisor-configuration) بحيث يُعاد تشغيل عمّالك تلقائيًا بعد معالجة عدد معيّن من المهام، فتتحرر أي ذاكرة تراكمت لديهم:
+ويمكن استخدام الخيار `--max-jobs` لتوجيه الـ worker إلى معالجة عدد معيّن من الـ jobs ثم الخروج. وقد يفيد هذا الخيار عند دمجه مع [Supervisor](#supervisor-configuration) بحيث يُعاد تشغيل الـ workers لديك تلقائيًا بعد معالجة عدد معيّن من الـ jobs، فتتحرر أي ذاكرة تراكمت لديها:
 
 ```shell
 php artisan queue:work --max-jobs=1000
 ```
 
 <a name="processing-all-queued-jobs-then-exiting"></a>
-#### معالجة جميع المهام الموضوعة في قائمة الانتظار ثم الخروج
+#### معالجة جميع الـ jobs الموضوعة في الـ queue ثم الخروج
 
-يمكن استخدام الخيار `--stop-when-empty` لتوجيه العامل إلى معالجة جميع المهام ثم الخروج بسلاسة. وقد يفيد هذا الخيار عند معالجة قوائم الانتظار في Laravel داخل حاوية Docker إذا أردتَ إيقاف الحاوية بعد أن تفرغ قائمة الانتظار:
+يمكن استخدام الخيار `--stop-when-empty` لتوجيه الـ worker إلى معالجة جميع الـ jobs ثم الخروج بسلاسة. وقد يفيد هذا الخيار عند معالجة الـ queues في Laravel داخل حاوية Docker إذا أردتَ إيقاف حاوية Docker بعد أن يفرغ الـ queue:
 
 ```shell
 php artisan queue:work --stop-when-empty
 ```
 
 <a name="processing-jobs-for-a-given-number-of-seconds"></a>
-#### معالجة المهام لعدد محدد من الثواني
+#### معالجة الـ jobs لعدد محدد من الثواني
 
-يمكن استخدام الخيار `--max-time` لتوجيه العامل إلى معالجة المهام لعدد معيّن من الثواني ثم الخروج. وقد يفيد هذا الخيار عند دمجه مع [Supervisor](#supervisor-configuration) بحيث يُعاد تشغيل عمّالك تلقائيًا بعد معالجة المهام لمدة زمنية معيّنة، فتتحرر أي ذاكرة تراكمت لديهم:
+يمكن استخدام الخيار `--max-time` لتوجيه الـ worker إلى معالجة الـ jobs لعدد معيّن من الثواني ثم الخروج. وقد يفيد هذا الخيار عند دمجه مع [Supervisor](#supervisor-configuration) بحيث يُعاد تشغيل الـ workers لديك تلقائيًا بعد معالجة الـ jobs لمدة زمنية معيّنة، فتتحرر أي ذاكرة تراكمت لديها:
 
 ```shell
 # Process jobs for one hour and then exit...
@@ -2660,20 +2660,20 @@ php artisan queue:work --max-time=3600
 ```
 
 <a name="worker-sleep-duration"></a>
-#### مدة سكون العامل
+#### مدة سكون الـ worker
 
-عندما تتوفر مهام في قائمة الانتظار، يواصل العامل معالجة المهام دون أي تأخير بينها. أما الخيار `sleep` فيحدد عدد الثواني التي «ينام» فيها العامل إذا لم تتوفر مهام. وبالطبع، لن يعالج العامل أي مهام جديدة أثناء نومه:
+عندما تتوفر jobs في الـ queue، يواصل الـ worker معالجة الـ jobs دون أي تأخير بينها. أما الخيار `sleep` فيحدد عدد الثواني التي «ينام» فيها الـ worker إذا لم تتوفر jobs. وبالطبع، لن يعالج الـ worker أي jobs جديدة أثناء نومه:
 
 ```shell
 php artisan queue:work --sleep=3
 ```
 
 <a name="maintenance-mode-queues"></a>
-#### وضع الصيانة وقوائم الانتظار
+#### وضع الصيانة والـ queues
 
-أثناء وجود تطبيقك في [وضع الصيانة](/docs/{{version}}/configuration#maintenance-mode)، لن تُعالَج أي مهام موضوعة في قائمة الانتظار. وستستمر معالجة المهام بصورة طبيعية بمجرد خروج التطبيق من وضع الصيانة.
+أثناء وجود تطبيقك في [وضع الصيانة](/docs/{{version}}/configuration#maintenance-mode)، لن تُعالَج أي jobs موضوعة في الـ queue. وستستمر معالجة الـ jobs بصورة طبيعية بمجرد خروج التطبيق من وضع الصيانة.
 
-ولإجبار عمّال قائمة الانتظار على معالجة المهام حتى لو كان وضع الصيانة مفعّلًا، يمكنك استخدام الخيار `--force`:
+ولإجبار الـ queue workers على معالجة الـ jobs حتى لو كان وضع الصيانة مفعّلًا، يمكنك استخدام الخيار `--force`:
 
 ```shell
 php artisan queue:work --force
@@ -2682,51 +2682,51 @@ php artisan queue:work --force
 <a name="resource-considerations"></a>
 #### اعتبارات الموارد
 
-يحدد الخيار `--memory` حد الذاكرة بالميغابايت الذي يجب أن يخرج العامل عند بلوغه. وافتراضيًا، هذا الحد هو 128 ميغابايت. ويمكنك أيضًا تحديد نسبة مئوية من `memory_limit` المضبوط في PHP:
+يحدد الخيار `--memory` حد الذاكرة بالميغابايت الذي يجب أن يخرج الـ worker عند بلوغه. وافتراضيًا، هذا الحد هو 128 ميغابايت. ويمكنك أيضًا تحديد نسبة مئوية من `memory_limit` المضبوط في PHP:
 
 ```shell
 php artisan queue:work --memory=60%
 ```
 
-تتطلب الحدود القائمة على النسبة المئوية قيمة محدودة لـ`memory_limit` في PHP. وإذا كان حد الذاكرة في PHP غير محدود (`-1`)، فاستخدم حدًا بالميغابايت بدلًا من ذلك. ويمكن لمراقب عمليات مثل [Supervisor](#supervisor-configuration) إعادة تشغيل العامل تلقائيًا بعد خروجه.
+تتطلب الحدود القائمة على النسبة المئوية قيمة محدودة لـ`memory_limit` في PHP. وإذا كان حد الذاكرة في PHP غير محدود (`-1`)، فاستخدم حدًا بالميغابايت بدلًا من ذلك. ويمكن لمراقب عمليات مثل [Supervisor](#supervisor-configuration) إعادة تشغيل الـ worker تلقائيًا بعد خروجه.
 
-لا «يعيد» عمّال قائمة الانتظار الدائمون (daemon) إقلاع إطار العمل قبل معالجة كل مهمة. لذلك يجب أن تحرر أي موارد ثقيلة بعد اكتمال كل مهمة. فعلى سبيل المثال، إذا كنت تجري [معالجة صور](/docs/{{version}}/images) باستخدام [مكتبة GD](https://www.php.net/manual/en/book.image.php)، فيجب أن تحرر الذاكرة باستخدام `imagedestroy` عند الانتهاء من معالجة الصورة.
+لا «يعيد» الـ queue workers من نوع daemon إقلاع إطار العمل (framework) قبل معالجة كل job. لذلك يجب أن تحرر أي موارد ثقيلة بعد اكتمال كل job. فعلى سبيل المثال، إذا كنت تجري [معالجة صور](/docs/{{version}}/images) باستخدام [مكتبة GD](https://www.php.net/manual/en/book.image.php)، فيجب أن تحرر الذاكرة باستخدام `imagedestroy` عند الانتهاء من معالجة الصورة.
 
 <a name="queue-priorities"></a>
-### أولويات قوائم الانتظار
+### أولويات الـ queues
 
-قد ترغب أحيانًا في ترتيب أولويات معالجة قوائم الانتظار. فعلى سبيل المثال، في ملف الإعدادات `config/queue.php`، يمكنك ضبط قائمة الانتظار `queue` الافتراضية للاتصال `redis` على `low`. ومع ذلك، قد ترغب أحيانًا في دفع مهمة إلى قائمة انتظار ذات أولوية عالية `high` على النحو التالي:
+قد ترغب أحيانًا في ترتيب أولويات معالجة الـ queues لديك. فعلى سبيل المثال، في ملف الإعدادات `config/queue.php`، يمكنك ضبط الـ queue الافتراضي `queue` للاتصال `redis` على `low`. ومع ذلك، قد ترغب أحيانًا في وضع job في queue ذي أولوية عالية `high` على النحو التالي:
 
 ```php
 dispatch((new Job)->onQueue('high'));
 ```
 
-ولبدء عامل يتحقق من معالجة جميع مهام قائمة الانتظار `high` قبل الانتقال إلى أي مهام في قائمة الانتظار `low`، مرّر قائمة بأسماء قوائم الانتظار مفصولة بفواصل إلى الأمر `work`:
+ولبدء worker يتحقق من معالجة جميع jobs الـ queue `high` قبل الانتقال إلى أي jobs في الـ queue `low`، مرّر قائمة بأسماء الـ queues مفصولة بفواصل إلى الأمر `work`:
 
 ```shell
 php artisan queue:work --queue=high,low
 ```
 
 <a name="queue-workers-and-deployment"></a>
-### عمّال قائمة الانتظار والنشر
+### الـ queue workers والنشر
 
-لأن عمّال قائمة الانتظار عمليات طويلة التشغيل، فلن تلاحظ هذه العمليات التغييرات في شيفرتك دون إعادة تشغيلها. لذلك فإن أبسط طريقة لنشر تطبيق يستخدم عمّال قوائم الانتظار هي إعادة تشغيل العمّال أثناء عملية النشر. ويمكنك إعادة تشغيل جميع العمّال بسلاسة بتنفيذ الأمر `queue:restart`:
+لأن الـ queue workers عمليات طويلة التشغيل، فلن تلاحظ هذه العمليات التغييرات في شيفرتك دون إعادة تشغيلها. لذلك فإن أبسط طريقة لنشر تطبيق يستخدم queue workers هي إعادة تشغيل الـ workers أثناء عملية النشر. ويمكنك إعادة تشغيل جميع الـ workers بسلاسة بتنفيذ الأمر `queue:restart`:
 
 ```shell
 php artisan queue:restart
 ```
 
-سيوجّه هذا الأمر جميع عمّال قائمة الانتظار إلى الخروج بسلاسة بعد أن ينتهوا من معالجة مهامهم الحالية حتى لا تُفقَد أي مهام قائمة. ولأن عمّال قائمة الانتظار سيخرجون عند تنفيذ الأمر `queue:restart`، فيجب أن يكون لديك مدير عمليات مثل [Supervisor](#supervisor-configuration) يعيد تشغيل عمّال قائمة الانتظار تلقائيًا.
+سيوجّه هذا الأمر جميع الـ queue workers إلى الخروج بسلاسة بعد أن ينتهي كل منها من معالجة الـ job الحالي، حتى لا تُفقَد أي jobs قائمة. ولأن الـ queue workers ستخرج عند تنفيذ الأمر `queue:restart`، فيجب أن يكون لديك مدير عمليات مثل [Supervisor](#supervisor-configuration) يعيد تشغيل الـ queue workers تلقائيًا.
 
 > [!NOTE]
-> تستخدم قائمة الانتظار [ذاكرة التخزين المؤقت](/docs/{{version}}/cache) لحفظ إشارات إعادة التشغيل، لذا يجب أن تتحقق من ضبط مشغّل تخزين مؤقت بصورة صحيحة لتطبيقك قبل استخدام هذه الميزة.
+> يستخدم الـ queue [الـ cache](/docs/{{version}}/cache) لحفظ إشارات إعادة التشغيل، لذا يجب أن تتحقق من ضبط cache driver بصورة صحيحة لتطبيقك قبل استخدام هذه الميزة.
 
 <a name="reacting-to-worker-signals"></a>
-### الاستجابة لإشارات العامل
+### الاستجابة لإشارات الـ worker
 
-عندما يتلقى عامل قائمة الانتظار إشارة إنهاء مثل `SIGQUIT` أو `SIGTERM` أو `SIGINT` أثناء معالجة مهمة، فإنه ينهي مهمته الحالية قبل الخروج. ومع ذلك، قد تحتاج مهمتك إلى الاستجابة للإشارة قبل أن يوقف خادمك أو منسّق الحاويات العملية. فعلى سبيل المثال، قد تحتاج مهمة استيراد طويلة التشغيل إلى التوقف عن جلب سجلات جديدة وحفظ تقدمها الحالي.
+عندما يتلقى queue worker إشارة إنهاء مثل `SIGQUIT` أو `SIGTERM` أو `SIGINT` أثناء معالجة job، فإنه ينهي الـ job الحالي قبل الخروج. ومع ذلك، قد يحتاج الـ job لديك إلى الاستجابة للإشارة قبل أن يوقف خادمك (server) أو منسّق الحاويات العملية. فعلى سبيل المثال، قد يحتاج job استيراد طويل التشغيل إلى التوقف عن جلب سجلات جديدة وحفظ تقدمه الحالي.
 
-للاستجابة لإشارات العامل من داخل مهمة، نفّذ الواجهة `Illuminate\Contracts\Queue\Interruptible` وعرّف التابع `interrupted` في مهمتك. وسيُمرَّر رقم الإشارة التي تلقاها العامل إلى التابع `interrupted`:
+للاستجابة لإشارات الـ worker من داخل job، نفّذ (implement) الواجهة `Illuminate\Contracts\Queue\Interruptible` وعرّف الدالة `interrupted` في الـ job لديك. وسيُمرَّر رقم الإشارة التي تلقاها الـ worker إلى الدالة `interrupted`:
 
 ```php
 <?php
@@ -2777,72 +2777,72 @@ class ImportProducts implements ShouldQueue, Interruptible
 }
 ```
 
-لا يُستدعى التابع `interrupted` إلا عندما يتلقى العامل إشارة عملية بينما المهمة قيد التشغيل. وهو ليس بديلًا عن [المهلات](#worker-timeouts) ولا عن [التابع `failed`](#cleaning-up-after-failed-jobs) في المهمة.
+لا تُستدعى الدالة `interrupted` إلا عندما يتلقى الـ worker إشارة عملية بينما الـ job قيد التشغيل. وهي ليست بديلًا عن [الـ timeouts](#worker-timeouts) ولا عن [الدالة `failed`](#cleaning-up-after-failed-jobs) في الـ job.
 
 <a name="job-expirations-and-timeouts"></a>
-### انتهاء صلاحية المهام ومهلاتها
+### انتهاء صلاحية الـ jobs والـ timeouts
 
 <a name="job-expiration"></a>
-#### انتهاء صلاحية المهمة
+#### انتهاء صلاحية الـ job
 
-في ملف الإعدادات `config/queue.php`، يعرّف كل اتصال بقائمة انتظار الخيار `retry_after`. يحدد هذا الخيار عدد الثواني التي يجب أن ينتظرها اتصال قائمة الانتظار قبل إعادة محاولة مهمة قيد المعالجة. فعلى سبيل المثال، إذا ضُبطت قيمة `retry_after` على `90`، فستُعاد المهمة إلى قائمة الانتظار إذا ظلت قيد المعالجة لمدة 90 ثانية دون أن تُعاد أو تُحذف. وعادةً ما يجب أن تضبط قيمة `retry_after` على الحد الأقصى لعدد الثواني التي يُتوقع بصورة معقولة أن تستغرقها مهامك لإكمال المعالجة.
+في ملف الإعدادات `config/queue.php`، يعرّف كل اتصال بالـ queue الخيار `retry_after`. يحدد هذا الخيار عدد الثواني التي يجب أن ينتظرها اتصال الـ queue قبل إعادة محاولة job قيد المعالجة. فعلى سبيل المثال، إذا ضُبطت قيمة `retry_after` على `90`، فسيُعاد الـ job إلى الـ queue إذا ظل قيد المعالجة لمدة 90 ثانية دون أن يُعاد أو يُحذف. وعادةً ما يجب أن تضبط قيمة `retry_after` على الحد الأقصى لعدد الثواني التي يُتوقع بصورة معقولة أن تستغرقها الـ jobs لديك لإكمال المعالجة.
 
 > [!WARNING]
-> الاتصال الوحيد بقائمة الانتظار الذي لا يحتوي على القيمة `retry_after` هو Amazon SQS. ستعيد SQS محاولة المهمة بناءً على [مهلة الرؤية الافتراضية (Default Visibility Timeout)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) التي تُدار من وحدة تحكم AWS.
+> الاتصال الوحيد بالـ queue الذي لا يحتوي على القيمة `retry_after` هو Amazon SQS. ستعيد SQS محاولة الـ job بناءً على [مهلة الرؤية الافتراضية (Default Visibility Timeout)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) التي تُدار من الـ console في AWS.
 
 <a name="worker-timeouts"></a>
-#### مهلات العامل
+#### timeouts الـ worker
 
-يوفّر أمر Artisan `queue:work` الخيار `--timeout`. وافتراضيًا، قيمة `--timeout` هي 60 ثانية. وإذا استمرت معالجة مهمة لمدة تزيد على عدد الثواني المحدد في قيمة المهلة، فسيخرج العامل الذي يعالج المهمة بخطأ. وعادةً ما يُعاد تشغيل العامل تلقائيًا بواسطة [مدير عمليات مضبوط على خادمك](#supervisor-configuration):
+يوفّر أمر Artisan `queue:work` الخيار `--timeout`. وافتراضيًا، قيمة `--timeout` هي 60 ثانية. وإذا استمرت معالجة job لمدة تزيد على عدد الثواني المحدد في قيمة الـ timeout، فسيخرج الـ worker الذي يعالج الـ job بخطأ. وعادةً ما يُعاد تشغيل الـ worker تلقائيًا بواسطة [مدير عمليات](#supervisor-configuration) مضبوط على خادمك (server):
 
 ```shell
 php artisan queue:work --timeout=60
 ```
 
-خيار الإعدادات `retry_after` وخيار سطر الأوامر `--timeout` مختلفان، لكنهما يعملان معًا لضمان عدم فقدان المهام ولضمان معالجة المهام بنجاح مرة واحدة فقط.
+خيار الإعدادات `retry_after` وخيار الـ CLI `--timeout` مختلفان، لكنهما يعملان معًا لضمان عدم فقدان الـ jobs ولضمان معالجة الـ jobs بنجاح مرة واحدة فقط.
 
 > [!WARNING]
-> يجب أن تكون قيمة `--timeout` دائمًا أقصر بعدة ثوانٍ على الأقل من قيمة الإعداد `retry_after`. سيضمن ذلك أن يُنهى دائمًا العامل الذي يعالج مهمة متجمدة قبل إعادة محاولة المهمة. وإذا كان الخيار `--timeout` أطول من قيمة الإعداد `retry_after`، فقد تُعالَج مهامك مرتين.
+> يجب أن تكون قيمة `--timeout` دائمًا أقصر بعدة ثوانٍ على الأقل من قيمة الإعداد `retry_after`. سيضمن ذلك أن يُنهى دائمًا الـ worker الذي يعالج job متجمدًا قبل إعادة محاولة الـ job. وإذا كان الخيار `--timeout` أطول من قيمة الإعداد `retry_after`، فقد تُعالَج الـ jobs لديك مرتين.
 
 <a name="pausing-and-resuming-queue-workers"></a>
-### إيقاف عمّال قائمة الانتظار مؤقتًا واستئنافهم
+### إيقاف الـ queue workers مؤقتًا واستئنافهم
 
-قد تحتاج أحيانًا إلى منع عامل قائمة الانتظار مؤقتًا من معالجة مهام جديدة دون إيقاف العامل بالكامل. فعلى سبيل المثال، قد ترغب في إيقاف معالجة المهام مؤقتًا أثناء صيانة النظام. يوفّر Laravel أمرَي Artisan `queue:pause` و`queue:continue` لإيقاف عمّال قائمة الانتظار مؤقتًا واستئنافهم.
+قد تحتاج أحيانًا إلى منع queue worker مؤقتًا من معالجة jobs جديدة دون إيقاف الـ worker بالكامل. فعلى سبيل المثال، قد ترغب في إيقاف معالجة الـ jobs مؤقتًا أثناء صيانة النظام. يوفّر Laravel أمرَي Artisan `queue:pause` و`queue:continue` لإيقاف الـ queue workers مؤقتًا واستئنافهم.
 
-ولإيقاف قائمة انتظار معيّنة مؤقتًا، حدّد اسم اتصال قائمة الانتظار واسم قائمة الانتظار:
+ولإيقاف queue معيّن مؤقتًا، حدّد اسم اتصال الـ queue واسم الـ queue:
 
 ```shell
 php artisan queue:pause database:default
 ```
 
-في هذا المثال، `database` هو اسم اتصال قائمة الانتظار و`default` هو اسم قائمة الانتظار. وبمجرد إيقاف قائمة انتظار مؤقتًا، سيواصل أي عمّال يعالجون مهامًا من تلك القائمة إنهاء مهمتهم الحالية، لكنهم لن يلتقطوا أي مهام جديدة إلى أن تُستأنف قائمة الانتظار.
+في هذا المثال، `database` هو اسم اتصال الـ queue و`default` هو اسم الـ queue. وبمجرد إيقاف queue مؤقتًا، سيواصل أي workers يعالجون jobs من ذلك الـ queue إنهاء الـ job الحالي لكل منها، لكنها لن تلتقط أي jobs جديدة إلى أن يُستأنف الـ queue.
 
-ولإيقاف معالجة المهام مؤقتًا في كل قائمة انتظار في كل اتصال، استخدم الخيار `--all`:
+ولإيقاف معالجة الـ jobs مؤقتًا في كل queue في كل اتصال، استخدم الخيار `--all`:
 
 ```shell
 php artisan queue:pause --all
 ```
 
-ولاستئناف معالجة المهام في قائمة انتظار موقوفة مؤقتًا، استخدم الأمر `queue:continue`:
+ولاستئناف معالجة الـ jobs في queue موقوف مؤقتًا، استخدم الأمر `queue:continue`:
 
 ```shell
 php artisan queue:continue database:default
 ```
 
-ولاستئناف معالجة المهام في كل قائمة انتظار في كل اتصال، استخدم الخيار `--all` مع الأمر `queue:resume`:
+ولاستئناف معالجة الـ jobs في كل queue في كل اتصال، استخدم الخيار `--all` مع الأمر `queue:resume`:
 
 ```shell
 php artisan queue:resume --all
 ```
 
-بعد استئناف قائمة انتظار، سيبدأ العمّال معالجة المهام الجديدة من تلك القائمة فورًا. ولا يؤدي استئناف جميع قوائم الانتظار إلى استئناف القوائم التي أُوقفت مؤقتًا كلٌّ على حدة. لاحظ أن إيقاف قائمة انتظار مؤقتًا لا يوقف عملية العامل نفسها، بل يمنع العامل فقط من معالجة مهام جديدة من قائمة الانتظار المحددة.
+بعد استئناف queue، سيبدأ الـ workers معالجة الـ jobs الجديدة من ذلك الـ queue فورًا. ولا يؤدي استئناف جميع الـ queues إلى استئناف الـ queues التي أُوقفت مؤقتًا كلٌّ على حدة. لاحظ أن إيقاف queue مؤقتًا لا يوقف عملية الـ worker نفسها، بل يمنع الـ worker فقط من معالجة jobs جديدة من الـ queue المحدد.
 
 <a name="worker-restart-and-pause-signals"></a>
-#### إشارات إعادة تشغيل العامل وإيقافه مؤقتًا
+#### إشارات إعادة تشغيل الـ worker وإيقافه مؤقتًا
 
-افتراضيًا، يستطلع عمّال قائمة الانتظار مشغّل التخزين المؤقت (polling) بحثًا عن إشارات إعادة التشغيل والإيقاف المؤقت في كل دورة مهمة. وعلى الرغم من أن هذا الاستطلاع ضروري للاستجابة للأمرين `queue:restart` و`queue:pause`، فإنه يضيف حملًا صغيرًا على الأداء.
+افتراضيًا، يستطلع الـ queue workers الـ cache driver (polling) بحثًا عن إشارات إعادة التشغيل والإيقاف المؤقت في كل دورة job. وعلى الرغم من أن هذا الاستطلاع ضروري للاستجابة للأمرين `queue:restart` و`queue:pause`، فإنه يضيف حملًا صغيرًا على الأداء.
 
-وإذا كنت تحتاج إلى تحسين الأداء ولا تحتاج إلى ميزات المقاطعة هذه، فيمكنك تعطيل هذا الاستطلاع على مستوى التطبيق بالكامل باستدعاء التابع `withoutInterruptionPolling` في الواجهة الساكنة `Queue`. وعادةً ما يجب فعل ذلك في التابع `boot` ضمن `AppServiceProvider`:
+وإذا كنت تحتاج إلى تحسين الأداء ولا تحتاج إلى ميزات المقاطعة هذه، فيمكنك تعطيل هذا الاستطلاع على مستوى التطبيق بالكامل باستدعاء الدالة `withoutInterruptionPolling` في الـ facade `Queue`. وعادةً ما يجب فعل ذلك في الدالة `boot` ضمن `AppServiceProvider`:
 
 ```php
 use Illuminate\Support\Facades\Queue;
@@ -2856,7 +2856,7 @@ public function boot(): void
 }
 ```
 
-أو يمكنك تعطيل استطلاع إشارات إعادة التشغيل أو الإيقاف المؤقت كلًّا على حدة بضبط الخاصية الساكنة `$restartable` أو `$pausable` في الصنف `Illuminate\Queue\Worker`:
+أو يمكنك تعطيل استطلاع إشارات إعادة التشغيل أو الإيقاف المؤقت كلًّا على حدة بضبط الخاصية الثابتة (static) `$restartable` أو `$pausable` في الصنف (class) `Illuminate\Queue\Worker`:
 
 ```php
 use Illuminate\Queue\Worker;
@@ -2872,14 +2872,14 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> عند تعطيل استطلاع إشارات المقاطعة، لن يستجيب العمّال للأمر `queue:restart` أو `queue:pause` (بحسب الميزات المعطَّلة).
+> عند تعطيل استطلاع إشارات المقاطعة، لن تستجيب الـ workers للأمر `queue:restart` أو `queue:pause` (بحسب الميزات المعطَّلة).
 
 <a name="supervisor-configuration"></a>
 ## إعدادات Supervisor
 
-في بيئة الإنتاج، تحتاج إلى طريقة لإبقاء عمليات `queue:work` تعمل. فقد تتوقف عملية `queue:work` عن العمل لأسباب متعددة، مثل تجاوز مهلة العامل أو تنفيذ الأمر `queue:restart`.
+في بيئة الإنتاج، تحتاج إلى طريقة لإبقاء عمليات `queue:work` تعمل. فقد تتوقف عملية `queue:work` عن العمل لأسباب متعددة، مثل تجاوز timeout الـ worker أو تنفيذ الأمر `queue:restart`.
 
-لهذا السبب، تحتاج إلى ضبط مراقب عمليات يستطيع اكتشاف خروج عمليات `queue:work` وإعادة تشغيلها تلقائيًا. وبالإضافة إلى ذلك، تتيح لك برامج مراقبة العمليات تحديد عدد عمليات `queue:work` التي تريد تشغيلها بالتزامن. وSupervisor مراقب عمليات يُستخدم عادةً في بيئات Linux، وسنناقش كيفية ضبطه فيما يلي.
+لهذا السبب، تحتاج إلى ضبط مراقب عمليات يستطيع اكتشاف خروج عمليات `queue:work` وإعادة تشغيلها تلقائيًا. وبالإضافة إلى ذلك، تتيح لك برامج مراقبة العمليات تحديد عدد عمليات `queue:work` التي تريد تشغيلها في الوقت نفسه (concurrent). وSupervisor مراقب عمليات يُستخدم عادةً في بيئات Linux، وسنناقش كيفية ضبطه فيما يلي.
 
 <a name="installing-supervisor"></a>
 #### تثبيت Supervisor
@@ -2891,7 +2891,7 @@ sudo apt-get install supervisor
 ```
 
 > [!NOTE]
-> إذا بدا لك ضبط Supervisor وإدارته بنفسك أمرًا مرهقًا، ففكّر في استخدام [Laravel Cloud](https://cloud.laravel.com)، الذي يوفّر منصة مُدارة بالكامل لتشغيل عمّال قوائم الانتظار في Laravel.
+> إذا بدا لك ضبط Supervisor وإدارته بنفسك أمرًا مرهقًا، ففكّر في استخدام [Laravel Cloud](https://cloud.laravel.com)، الذي يوفّر منصة مُدارة بالكامل لتشغيل queue workers في Laravel.
 
 <a name="configuring-supervisor"></a>
 #### ضبط Supervisor
@@ -2913,10 +2913,10 @@ stdout_logfile=/home/forge/app.com/worker.log
 stopwaitsecs=3600
 ```
 
-في هذا المثال، سيوجّه التوجيه `numprocs` برنامج Supervisor إلى تشغيل ثماني عمليات `queue:work` ومراقبتها جميعًا، وإعادة تشغيلها تلقائيًا إذا فشلت. ويجب أن تغيّر التوجيه `command` في الإعدادات ليعكس اتصال قائمة الانتظار وخيارات العامل التي تريدها.
+في هذا المثال، سيوجّه الـ directive `numprocs` برنامج Supervisor إلى تشغيل ثماني عمليات `queue:work` ومراقبتها جميعًا، وإعادة تشغيلها تلقائيًا إذا فشلت. ويجب أن تغيّر الـ directive `command` في الإعدادات ليعكس اتصال الـ queue وخيارات الـ worker التي تريدها.
 
 > [!WARNING]
-> يجب أن تتأكد من أن قيمة `stopwaitsecs` أكبر من عدد الثواني التي تستهلكها أطول مهمة لديك. وإلا فقد ينهي Supervisor المهمة قسرًا قبل أن تنتهي معالجتها.
+> يجب أن تتأكد من أن قيمة `stopwaitsecs` أكبر من عدد الثواني التي يستهلكها أطول job لديك. وإلا فقد ينهي Supervisor الـ job قسرًا قبل أن تنتهي معالجته.
 
 <a name="starting-supervisor"></a>
 #### تشغيل Supervisor
@@ -2934,11 +2934,11 @@ sudo supervisorctl start "laravel-worker:*"
 لمزيد من المعلومات حول Supervisor، راجع [توثيق Supervisor](http://supervisord.org/index.html).
 
 <a name="dealing-with-failed-jobs"></a>
-## التعامل مع المهام الفاشلة
+## التعامل مع الـ failed jobs
 
-ستفشل مهامك الموضوعة في قائمة الانتظار أحيانًا. لا تقلق، فالأمور لا تسير دائمًا كما هو مخطط لها! يتضمن Laravel طريقة مريحة لـ[تحديد الحد الأقصى لعدد مرات محاولة تنفيذ المهمة](#max-job-attempts-and-timeout). وبعد أن تتجاوز مهمة غير متزامنة هذا العدد من المحاولات، ستُدرَج في جدول قاعدة البيانات `failed_jobs`. أما [المهام المرسلة بصورة متزامنة](/docs/{{version}}/queues#synchronous-dispatching) التي تفشل فلا تُخزَّن في هذا الجدول، ويعالج التطبيق استثناءاتها فورًا.
+ستفشل الـ jobs الموضوعة في الـ queue لديك أحيانًا. لا تقلق، فالأمور لا تسير دائمًا كما هو مخطط لها! يتضمن Laravel طريقة مريحة لـ[تحديد الحد الأقصى لعدد مرات محاولة تنفيذ الـ job](#max-job-attempts-and-timeout). وبعد أن يتجاوز job غير متزامن (asynchronous) هذا العدد من المحاولات، سيُدرَج في جدول قاعدة البيانات `failed_jobs`. أما [الـ jobs التي يُعمل لها dispatch بصورة متزامنة (synchronous)](/docs/{{version}}/queues#synchronous-dispatching) والتي تفشل فلا تُخزَّن في هذا الجدول، ويعالج التطبيق استثناءاتها (exception) فورًا.
 
-يكون تهجير (migration) إنشاء الجدول `failed_jobs` موجودًا عادةً في تطبيقات Laravel الجديدة. ومع ذلك، إذا كان تطبيقك لا يحتوي على تهجير لهذا الجدول، فيمكنك استخدام الأمر `make:queue-failed-table` لإنشاء التهجير:
+يكون الـ migration الخاص بإنشاء الجدول `failed_jobs` موجودًا عادةً في تطبيقات Laravel الجديدة. ومع ذلك، إذا كان تطبيقك لا يحتوي على migration لهذا الجدول، فيمكنك استخدام الأمر `make:queue-failed-table` لإنشاء الـ migration:
 
 ```shell
 php artisan make:queue-failed-table
@@ -2946,19 +2946,19 @@ php artisan make:queue-failed-table
 php artisan migrate
 ```
 
-عند تشغيل عملية [عامل قائمة الانتظار](#running-the-queue-worker)، يمكنك تحديد الحد الأقصى لعدد مرات محاولة تنفيذ المهمة باستخدام الخيار `--tries` في الأمر `queue:work`. وإذا لم تحدد قيمة للخيار `--tries`، فلن تُنفَّذ المهام إلا بمحاولة واحدة أو بعدد المحاولات المحدد في سمة PHP `Tries` في صنف المهمة:
+عند تشغيل عملية [الـ queue worker](#running-the-queue-worker)، يمكنك تحديد الحد الأقصى لعدد مرات محاولة تنفيذ الـ job باستخدام الخيار `--tries` في الأمر `queue:work`. وإذا لم تحدد قيمة للخيار `--tries`، فلن تُنفَّذ الـ jobs إلا بمحاولة واحدة أو بعدد المحاولات المحدد في سمة (attribute) PHP `Tries` في صنف (class) الـ job:
 
 ```shell
 php artisan queue:work redis --tries=3
 ```
 
-وباستخدام الخيار `--backoff`، يمكنك تحديد عدد الثواني التي يجب أن ينتظرها Laravel قبل إعادة محاولة مهمة واجهت استثناءً. وافتراضيًا، تُعاد المهمة فورًا إلى قائمة الانتظار لتُعاد محاولتها:
+وباستخدام الخيار `--backoff`، يمكنك تحديد عدد الثواني التي يجب أن ينتظرها Laravel قبل إعادة محاولة job واجه استثناءً. وافتراضيًا، يُعاد الـ job فورًا إلى الـ queue لتُعاد محاولة تنفيذه:
 
 ```shell
 php artisan queue:work redis --tries=3 --backoff=3
 ```
 
-وإذا أردتَ ضبط عدد الثواني التي يجب أن ينتظرها Laravel قبل إعادة محاولة مهمة واجهت استثناءً لكل مهمة على حدة، فيمكنك استخدام سمة PHP `Backoff` في صنف مهمتك:
+وإذا أردتَ ضبط عدد الثواني التي يجب أن ينتظرها Laravel قبل إعادة محاولة job واجه استثناءً، لكل job على حدة، فيمكنك استخدام سمة PHP `Backoff` في صنف الـ job لديك:
 
 ```php
 <?php
@@ -2974,7 +2974,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-وإذا كنت تحتاج إلى منطق أكثر تعقيدًا لتحديد مدة التراجع (backoff) للمهمة، فيمكنك تعريف التابع `backoff` في صنف مهمتك:
+وإذا كنت تحتاج إلى منطق أكثر تعقيدًا لتحديد مدة الـ backoff للـ job، فيمكنك تعريف الدالة `backoff` في صنف الـ job لديك:
 
 ```php
 /**
@@ -2986,7 +2986,7 @@ public function backoff(): int
 }
 ```
 
-ويمكنك بسهولة ضبط مهل تراجع «أُسّية» (exponential) بتعريف مصفوفة بقيم التراجع. في هذا المثال، ستكون مدة التأخير 1 ثانية عند إعادة المحاولة الأولى، و5 ثوانٍ عند الثانية، و10 ثوانٍ عند الثالثة، و10 ثوانٍ عند كل إعادة محاولة لاحقة إذا بقيت محاولات أخرى:
+ويمكنك بسهولة ضبط قيم backoff «أُسّية» (exponential) بتعريف مصفوفة (array) بقيم الـ backoff. في هذا المثال، ستكون مدة التأخير 1 ثانية عند إعادة المحاولة الأولى، و5 ثوانٍ عند الثانية، و10 ثوانٍ عند الثالثة، و10 ثوانٍ عند كل إعادة محاولة لاحقة إذا بقيت محاولات أخرى:
 
 ```php
 <?php
@@ -3003,12 +3003,12 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 > [!NOTE]
-> عند استخدام Amazon SQS، يمكن أن تصل مهلة التراجع للمهمة إلى 12 ساعة.
+> عند استخدام Amazon SQS، يمكن أن يصل backoff الـ job إلى 12 ساعة.
 
 <a name="cleaning-up-after-failed-jobs"></a>
-### التنظيف بعد المهام الفاشلة
+### التنظيف بعد الـ failed jobs
 
-عندما تفشل مهمة معيّنة، قد ترغب في إرسال تنبيه إلى مستخدميك أو التراجع عن أي إجراءات أنجزتها المهمة جزئيًا. ولتحقيق ذلك، يمكنك تعريف التابع `failed` في صنف مهمتك. وستُمرَّر نسخة `Throwable` التي تسببت في فشل المهمة إلى التابع `failed`:
+عندما يفشل job معيّن، قد ترغب في إرسال تنبيه إلى مستخدميك أو التراجع عن أي إجراءات أنجزها الـ job جزئيًا. ولتحقيق ذلك، يمكنك تعريف الدالة `failed` في صنف (class) الـ job لديك. وستُمرَّر نسخة (instance) من `Throwable` التي تسببت في فشل الـ job إلى الدالة `failed`:
 
 ```php
 <?php
@@ -3051,30 +3051,30 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 > [!WARNING]
-> تُنشأ نسخة جديدة من المهمة قبل استدعاء التابع `failed`؛ لذلك ستُفقَد أي تعديلات على خصائص الصنف ربما حدثت داخل التابع `handle`.
+> تُنشأ نسخة جديدة من الـ job قبل استدعاء الدالة `failed`؛ لذلك ستُفقَد أي تعديلات على خصائص (property) الصنف ربما حدثت داخل الدالة `handle`.
 
-المهمة الفاشلة ليست بالضرورة مهمة واجهت استثناءً غير معالَج. فقد تُعدّ المهمة فاشلة أيضًا عندما تستنفد جميع المحاولات المسموح بها. ويمكن استهلاك هذه المحاولات بعدة طرق:
+الـ failed job ليس بالضرورة job واجه استثناءً (exception) غير معالَج. فقد يُعدّ الـ job فاشلًا أيضًا عندما يستنفد جميع المحاولات المسموح بها. ويمكن استهلاك هذه المحاولات بعدة طرق:
 
 <div class="content-list" markdown="1">
 
-- انتهت مهلة المهمة.
-- واجهت المهمة استثناءً غير معالَج أثناء التنفيذ.
-- أُعيدت المهمة إلى قائمة الانتظار يدويًا أو بواسطة برمجية وسيطة.
+- انقضى الـ timeout الخاص بالـ job.
+- يواجه الـ job استثناءً غير معالَج أثناء التنفيذ.
+- يُعاد الـ job إلى الـ queue إما يدويًا أو بواسطة middleware.
 
 </div>
 
-إذا فشلت المحاولة الأخيرة بسبب استثناء رُمي أثناء تنفيذ المهمة، فسيُمرَّر ذلك الاستثناء إلى التابع `failed` في المهمة. أما إذا فشلت المهمة لأنها بلغت الحد الأقصى لعدد المحاولات المسموح بها، فسيكون `$exception` نسخة من `Illuminate\Queue\MaxAttemptsExceededException`. وبالمثل، إذا فشلت المهمة بسبب تجاوز المهلة المضبوطة، فسيكون `$exception` نسخة من `Illuminate\Queue\TimeoutExceededException`.
+إذا فشلت المحاولة الأخيرة بسبب استثناء رُمي أثناء تنفيذ الـ job، فسيُمرَّر ذلك الاستثناء إلى الدالة `failed` في الـ job. أما إذا فشل الـ job لأنه بلغ الحد الأقصى لعدد المحاولات المسموح بها، فسيكون `$exception` نسخة من `Illuminate\Queue\MaxAttemptsExceededException`. وبالمثل، إذا فشل الـ job بسبب تجاوز الـ timeout المضبوط، فسيكون `$exception` نسخة من `Illuminate\Queue\TimeoutExceededException`.
 
 <a name="retrying-failed-jobs"></a>
-### إعادة محاولة المهام الفاشلة
+### إعادة محاولة الـ failed jobs
 
-لعرض جميع المهام الفاشلة التي أُدرجت في جدول قاعدة البيانات `failed_jobs`، يمكنك استخدام أمر Artisan `queue:failed`:
+لعرض جميع الـ failed jobs التي أُدرجت في جدول قاعدة البيانات `failed_jobs` لديك، يمكنك استخدام أمر Artisan `queue:failed`:
 
 ```shell
 php artisan queue:failed
 ```
 
-سيعرض الأمر `queue:failed` معرّف المهمة والاتصال وقائمة الانتظار ووقت الفشل ومعلومات أخرى عن المهمة. ويمكن استخدام معرّف المهمة لإعادة محاولة المهمة الفاشلة. فعلى سبيل المثال، لإعادة محاولة مهمة فاشلة معرّفها `ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece`، نفّذ الأمر التالي:
+سيعرض الأمر `queue:failed` معرّف الـ job والاتصال والـ queue ووقت الفشل ومعلومات أخرى عن الـ job. ويمكن استخدام معرّف الـ job لإعادة محاولة الـ failed job. فعلى سبيل المثال، لإعادة محاولة failed job معرّفه `ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece`، نفّذ الأمر التالي:
 
 ```shell
 php artisan queue:retry ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece
@@ -3086,45 +3086,45 @@ php artisan queue:retry ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece
 php artisan queue:retry ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece 91401d2c-0784-4f43-824c-34f94a33c24d
 ```
 
-ويمكنك أيضًا إعادة محاولة جميع المهام الفاشلة في قائمة انتظار معيّنة:
+ويمكنك أيضًا إعادة محاولة جميع الـ failed jobs في queue معيّن:
 
 ```shell
 php artisan queue:retry --queue=name
 ```
 
-ولإعادة محاولة جميع مهامك الفاشلة، نفّذ الأمر `queue:retry` ومرّر `all` بوصفه المعرّف:
+ولإعادة محاولة جميع الـ failed jobs لديك، نفّذ الأمر `queue:retry` ومرّر `all` بوصفه المعرّف:
 
 ```shell
 php artisan queue:retry all
 ```
 
-وإذا أردتَ حذف مهمة فاشلة، فيمكنك استخدام الأمر `queue:forget`:
+وإذا أردتَ حذف failed job، فيمكنك استخدام الأمر `queue:forget`:
 
 ```shell
 php artisan queue:forget 91401d2c-0784-4f43-824c-34f94a33c24d
 ```
 
 > [!NOTE]
-> عند استخدام [Horizon](/docs/{{version}}/horizon)، يجب أن تستخدم الأمر `horizon:forget` لحذف مهمة فاشلة بدلًا من الأمر `queue:forget`.
+> عند استخدام [Horizon](/docs/{{version}}/horizon)، يجب أن تستخدم الأمر `horizon:forget` لحذف failed job بدلًا من الأمر `queue:forget`.
 
-ولحذف جميع مهامك الفاشلة من الجدول `failed_jobs`، يمكنك استخدام الأمر `queue:flush`:
+ولحذف جميع الـ failed jobs لديك من الجدول `failed_jobs`، يمكنك استخدام الأمر `queue:flush`:
 
 ```shell
 php artisan queue:flush
 ```
 
-يزيل الأمر `queue:flush` جميع سجلات المهام الفاشلة من قائمة انتظارك، مهما كان عمر المهمة الفاشلة. ويمكنك استخدام الخيار `--hours` لحذف المهام التي فشلت منذ عدد معيّن من الساعات أو قبل ذلك فقط:
+يزيل الأمر `queue:flush` جميع سجلات الـ failed jobs من الـ queue لديك، مهما كان عمر الـ failed job. ويمكنك استخدام الخيار `--hours` لحذف الـ jobs التي فشلت منذ عدد معيّن من الساعات أو قبل ذلك فقط:
 
 ```shell
 php artisan queue:flush --hours=48
 ```
 
 <a name="ignoring-missing-models"></a>
-### تجاهل النماذج المفقودة
+### تجاهل الـ models المفقودة
 
-عند حقن نموذج Eloquent في مهمة، يُسلسَل النموذج تلقائيًا قبل وضعه في قائمة الانتظار، ويُجلب من قاعدة البيانات مرة أخرى عند معالجة المهمة. ومع ذلك، إذا حُذف النموذج بينما كانت المهمة تنتظر أن يعالجها أحد العمّال، فقد تفشل مهمتك بالاستثناء `ModelNotFoundException`.
+عند حقن Eloquent model في job، يُعمل serialize للـ model تلقائيًا قبل وضعه في الـ queue، ويُجلب من قاعدة البيانات مرة أخرى عند معالجة الـ job. ومع ذلك، إذا حُذف الـ model بينما كان الـ job ينتظر أن يعالجه أحد الـ workers، فقد يفشل الـ job لديك بالاستثناء `ModelNotFoundException`.
 
-وللتسهيل، يمكنك اختيار حذف المهام ذات النماذج المفقودة تلقائيًا باستخدام سمة PHP `DeleteWhenMissingModels` في صنف مهمتك. وعند وجود هذه السمة، سيتخلص Laravel من المهمة بهدوء دون رمي استثناء:
+وللتسهيل، يمكنك اختيار حذف الـ jobs ذات الـ models المفقودة تلقائيًا باستخدام سمة (attribute) PHP `DeleteWhenMissingModels` في صنف (class) الـ job لديك. وعند وجود هذه السمة، سيتخلص Laravel من الـ job بهدوء دون رمي استثناء (exception):
 
 ```php
 <?php
@@ -3141,26 +3141,26 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 <a name="pruning-failed-jobs"></a>
-### تقليم المهام الفاشلة
+### الـ pruning للـ failed jobs
 
-يمكنك تقليم السجلات في جدول `failed_jobs` الخاص بتطبيقك باستدعاء أمر Artisan `queue:prune-failed`:
+يمكنك عمل pruning للسجلات في جدول `failed_jobs` الخاص بتطبيقك باستدعاء أمر Artisan `queue:prune-failed`:
 
 ```shell
 php artisan queue:prune-failed
 ```
 
-افتراضيًا، ستُقلَّم جميع سجلات المهام الفاشلة التي مضى عليها أكثر من 24 ساعة. وإذا مرّرتَ الخيار `--hours` إلى الأمر، فلن يُحتفظ إلا بسجلات المهام الفاشلة التي أُدرجت خلال آخر N ساعة. فعلى سبيل المثال، سيحذف الأمر التالي جميع سجلات المهام الفاشلة التي أُدرجت منذ أكثر من 48 ساعة:
+افتراضيًا، سيُعمل pruning لجميع سجلات الـ failed jobs التي مضى عليها أكثر من 24 ساعة. وإذا مرّرتَ الخيار `--hours` إلى الأمر، فلن يُحتفظ إلا بسجلات الـ failed jobs التي أُدرجت خلال آخر N ساعة. فعلى سبيل المثال، سيحذف الأمر التالي جميع سجلات الـ failed jobs التي أُدرجت منذ أكثر من 48 ساعة:
 
 ```shell
 php artisan queue:prune-failed --hours=48
 ```
 
 <a name="storing-failed-jobs-in-dynamodb"></a>
-### تخزين المهام الفاشلة في DynamoDB
+### تخزين الـ failed jobs في DynamoDB
 
-يوفّر Laravel أيضًا دعمًا لتخزين سجلات المهام الفاشلة في [DynamoDB](https://aws.amazon.com/dynamodb) بدلًا من جدول في قاعدة بيانات علائقية. ومع ذلك، يجب أن تنشئ جدول DynamoDB يدويًا لتخزين جميع سجلات المهام الفاشلة. وعادةً ما يجب تسمية هذا الجدول `failed_jobs`، لكن عليك تسمية الجدول بحسب قيمة إعداد `queue.failed.table` في ملف إعدادات `queue` الخاص بتطبيقك.
+يوفّر Laravel أيضًا دعمًا لتخزين سجلات الـ failed jobs في [DynamoDB](https://aws.amazon.com/dynamodb) بدلًا من جدول في قاعدة بيانات علائقية. ومع ذلك، يجب أن تنشئ جدول DynamoDB يدويًا لتخزين جميع سجلات الـ failed jobs. وعادةً ما يجب تسمية هذا الجدول `failed_jobs`، لكن عليك تسمية الجدول بحسب قيمة إعداد `queue.failed.table` في ملف إعدادات `queue` الخاص بتطبيقك.
 
-يجب أن يحتوي الجدول `failed_jobs` على مفتاح تقسيم أساسي نصي باسم `application` ومفتاح فرز أساسي نصي باسم `uuid`. وسيحتوي الجزء `application` من المفتاح على اسم تطبيقك كما هو معرَّف في قيمة الإعداد `name` ضمن ملف إعدادات `app` الخاص بتطبيقك. ولأن اسم التطبيق جزء من مفتاح جدول DynamoDB، يمكنك استخدام الجدول نفسه لتخزين المهام الفاشلة لعدة تطبيقات Laravel.
+يجب أن يحتوي الجدول `failed_jobs` على مفتاح تقسيم أساسي (partition key) من نوع سلسلة نصية (string) باسم `application` ومفتاح فرز أساسي (sort key) من نوع سلسلة نصية باسم `uuid`. وسيحتوي الجزء `application` من المفتاح على اسم تطبيقك كما هو معرَّف في قيمة الإعداد `name` ضمن ملف إعدادات `app` الخاص بتطبيقك. ولأن اسم التطبيق جزء من مفتاح جدول DynamoDB، يمكنك استخدام الجدول نفسه لتخزين الـ failed jobs لعدة تطبيقات Laravel.
 
 وبالإضافة إلى ذلك، احرص على تثبيت AWS SDK ليتمكن تطبيق Laravel من التواصل مع Amazon DynamoDB:
 
@@ -3168,7 +3168,7 @@ php artisan queue:prune-failed --hours=48
 composer require aws/aws-sdk-php
 ```
 
-بعد ذلك، اضبط قيمة خيار الإعدادات `queue.failed.driver` على `dynamodb`. وبالإضافة إلى ذلك، يجب أن تعرّف خيارات الإعدادات `key` و`secret` و`region` ضمن مصفوفة إعدادات المهام الفاشلة. وستُستخدم هذه الخيارات للمصادقة مع AWS. وعند استخدام المشغّل `dynamodb`، لا حاجة إلى خيار الإعدادات `queue.failed.database`:
+بعد ذلك، اضبط قيمة خيار الإعدادات `queue.failed.driver` على `dynamodb`. وبالإضافة إلى ذلك، يجب أن تعرّف خيارات الإعدادات `key` و`secret` و`region` ضمن مصفوفة (array) إعدادات الـ failed jobs. وستُستخدم هذه الخيارات للمصادقة (authentication) مع AWS. وعند استخدام الـ driver `dynamodb`، لا حاجة إلى خيار الإعدادات `queue.failed.database`:
 
 ```php
 'failed' => [
@@ -3181,18 +3181,18 @@ composer require aws/aws-sdk-php
 ```
 
 <a name="disabling-failed-job-storage"></a>
-### تعطيل تخزين المهام الفاشلة
+### تعطيل تخزين الـ failed jobs
 
-يمكنك توجيه Laravel إلى التخلص من المهام الفاشلة دون تخزينها بضبط قيمة خيار الإعدادات `queue.failed.driver` على `null`. وعادةً ما يمكن تحقيق ذلك عبر متغير البيئة `QUEUE_FAILED_DRIVER`:
+يمكنك توجيه Laravel إلى التخلص من الـ failed jobs دون تخزينها بضبط قيمة خيار الإعدادات `queue.failed.driver` على `null`. وعادةً ما يمكن تحقيق ذلك عبر متغير البيئة (environment variable) `QUEUE_FAILED_DRIVER`:
 
 ```ini
 QUEUE_FAILED_DRIVER=null
 ```
 
 <a name="failed-job-events"></a>
-### أحداث المهام الفاشلة
+### أحداث الـ failed jobs
 
-إذا أردتَ تسجيل مستمع حدث يُستدعى عند فشل مهمة، فيمكنك استخدام التابع `failing` في الواجهة الساكنة `Queue`. فعلى سبيل المثال، يمكننا ربط دالة مغلقة بهذا الحدث من التابع `boot` في `AppServiceProvider` المضمَّن مع Laravel:
+إذا أردتَ تسجيل listener يُستدعى عند فشل job، فيمكنك استخدام الدالة `failing` في الـ facade `Queue`. فعلى سبيل المثال، يمكننا ربط closure بهذا الحدث (event) من الدالة `boot` في `AppServiceProvider` المضمَّن مع Laravel:
 
 ```php
 <?php
@@ -3228,38 +3228,38 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="clearing-jobs-from-queues"></a>
-## تفريغ المهام من قوائم الانتظار
+## تفريغ الـ jobs من الـ queues
 
 > [!NOTE]
-> عند استخدام [Horizon](/docs/{{version}}/horizon)، يجب أن تستخدم الأمر `horizon:clear` لتفريغ المهام من قائمة الانتظار بدلًا من الأمر `queue:clear`.
+> عند استخدام [Horizon](/docs/{{version}}/horizon)، يجب أن تستخدم الأمر `horizon:clear` لتفريغ الـ jobs من الـ queue بدلًا من الأمر `queue:clear`.
 
-إذا أردتَ حذف جميع المهام من قائمة الانتظار الافتراضية للاتصال الافتراضي، فيمكنك ذلك باستخدام أمر Artisan `queue:clear`:
+إذا أردتَ حذف جميع الـ jobs من الـ queue الافتراضي للاتصال الافتراضي، فيمكنك ذلك باستخدام أمر Artisan `queue:clear`:
 
 ```shell
 php artisan queue:clear
 ```
 
-ويمكنك أيضًا تمرير الوسيط `connection` والخيار `queue` لحذف المهام من اتصال وقائمة انتظار محددين:
+ويمكنك أيضًا تمرير الوسيط `connection` والخيار `queue` لحذف الـ jobs من اتصال وqueue محددين:
 
 ```shell
 php artisan queue:clear redis --queue=emails
 ```
 
 > [!WARNING]
-> تفريغ المهام من قوائم الانتظار متاح فقط لمشغّلات قوائم الانتظار SQS وRedis وقاعدة البيانات. وبالإضافة إلى ذلك، تستغرق عملية حذف رسائل SQS ما يصل إلى 60 ثانية، لذا قد تُحذف أيضًا المهام المرسلة إلى قائمة انتظار SQS خلال 60 ثانية بعد تفريغ القائمة.
+> تفريغ الـ jobs من الـ queues متاح فقط للـ queue drivers الخاصة بـ SQS وRedis وقاعدة البيانات. وبالإضافة إلى ذلك، تستغرق عملية حذف رسائل SQS ما يصل إلى 60 ثانية، لذا قد تُحذف أيضًا الـ jobs المرسلة إلى queue SQS خلال 60 ثانية بعد تفريغ الـ queue.
 
 <a name="monitoring-your-queues"></a>
-## مراقبة قوائم الانتظار
+## مراقبة الـ queues
 
-إذا تلقت قائمة انتظارك تدفقًا مفاجئًا من المهام، فقد تُرهَق، مما يؤدي إلى وقت انتظار طويل لاكتمال المهام. وإذا أردتَ، يمكن لـLaravel تنبيهك عندما يتجاوز عدد المهام في قائمة الانتظار حدًا معيّنًا.
+إذا تلقى الـ queue لديك تدفقًا مفاجئًا من الـ jobs، فقد يُرهَق، مما يؤدي إلى وقت انتظار طويل لاكتمال الـ jobs. وإذا أردتَ، يمكن لـ Laravel تنبيهك عندما يتجاوز عدد الـ jobs في الـ queue حدًا معيّنًا.
 
-للبدء، يجب أن تجدول الأمر `queue:monitor` ليعمل [كل دقيقة](/docs/{{version}}/scheduling). يقبل الأمر أسماء قوائم الانتظار التي تريد مراقبتها وحد عدد المهام الذي تريده:
+للبدء، يجب أن تجدول الأمر `queue:monitor` ليعمل [كل دقيقة](/docs/{{version}}/scheduling). يقبل الأمر أسماء الـ queues التي تريد مراقبتها وحد عدد الـ jobs الذي تريده:
 
 ```shell
 php artisan queue:monitor redis:default,redis:deployments --max=100
 ```
 
-جدولة هذا الأمر وحدها لا تكفي لإطلاق إشعار ينبّهك إلى أن قائمة الانتظار مرهَقة. فعندما يصادف الأمر قائمة انتظار يتجاوز عدد مهامها الحد الذي حددتَه، سيُطلَق الحدث `Illuminate\Queue\Events\QueueBusy`. ويمكنك الاستماع إلى هذا الحدث داخل `AppServiceProvider` في تطبيقك لإرسال إشعار إليك أو إلى فريق التطوير لديك:
+جدولة هذا الأمر وحدها لا تكفي لإطلاق إشعار ينبّهك إلى أن الـ queue مرهَق. فعندما يصادف الأمر queue يتجاوز عدد الـ jobs فيه الحد الذي حددتَه، سيُعمل dispatch للحدث `Illuminate\Queue\Events\QueueBusy`. ويمكنك الاستماع إلى هذا الحدث (event) داخل `AppServiceProvider` في تطبيقك لإرسال إشعار إليك أو إلى فريق التطوير لديك:
 
 ```php
 use App\Notifications\QueueHasLongWaitTime;
@@ -3286,9 +3286,9 @@ public function boot(): void
 <a name="testing"></a>
 ## الاختبار
 
-عند اختبار الشيفرة التي ترسل المهام، قد ترغب في توجيه Laravel إلى عدم تنفيذ المهمة نفسها فعليًا، لأن شيفرة المهمة يمكن اختبارها مباشرةً ومنفصلةً عن الشيفرة التي ترسلها. وبالطبع، لاختبار المهمة نفسها، يمكنك إنشاء نسخة من المهمة واستدعاء التابع `handle` مباشرةً في اختبارك.
+عند اختبار الشيفرة التي تعمل dispatch للـ jobs، قد ترغب في توجيه Laravel إلى عدم تنفيذ الـ job نفسه فعليًا، لأن شيفرة الـ job يمكن اختبارها مباشرةً ومنفصلةً عن الشيفرة التي تعمل dispatch له. وبالطبع، لاختبار الـ job نفسه، يمكنك إنشاء نسخة (instance) من الـ job واستدعاء الدالة `handle` مباشرةً في اختبارك.
 
-يمكنك استخدام التابع `fake` في الواجهة الساكنة `Queue` لمنع دفع المهام إلى قائمة الانتظار فعليًا. وبعد استدعاء التابع `fake` في الواجهة الساكنة `Queue`، يمكنك التأكد (assert) من أن التطبيق حاول دفع مهام إلى قائمة الانتظار:
+يمكنك استخدام الدالة `fake` في الـ facade `Queue` لمنع وضع الـ jobs في الـ queue فعليًا. وبعد استدعاء الدالة `fake` في الـ facade `Queue`، يمكنك التأكد من أن التطبيق حاول وضع jobs في الـ queue:
 
 ```php tab=Pest
 <?php
@@ -3379,7 +3379,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-يمكنك تمرير دالة مغلقة إلى التوابع `assertPushed` أو `assertNotPushed` أو `assertClosurePushed` أو `assertClosureNotPushed` للتأكد من دفع مهمة تجتاز «اختبار صحة» معيّنًا. وإذا دُفعت مهمة واحدة على الأقل تجتاز اختبار الصحة المعطى، فسينجح التأكيد:
+يمكنك تمرير closure إلى الدوال `assertPushed` أو `assertNotPushed` أو `assertClosurePushed` أو `assertClosureNotPushed` للتأكد من أن job وُضع في الـ queue يجتاز «اختبار صحة» معيّنًا. وإذا وُضع job واحد على الأقل يجتاز اختبار الصحة المعطى، فسينجح الـ assertion:
 
 ```php
 use Illuminate\Queue\CallQueuedClosure;
@@ -3393,7 +3393,7 @@ Queue::assertClosurePushed(function (CallQueuedClosure $job) {
 });
 ```
 
-أو يمكنك تمرير مصفوفة بقيم الخصائص المتوقعة بوصفها الوسيط الثاني إلى `assertPushed` أو `assertNotPushed`، أو بوصفها الوسيط الثالث إلى `assertPushedOn`:
+أو يمكنك تمرير مصفوفة (array) بقيم الخصائص (property) المتوقعة بوصفها الوسيط (argument) الثاني إلى `assertPushed` أو `assertNotPushed`، أو بوصفها الوسيط الثالث إلى `assertPushedOn`:
 
 ```php
 Queue::assertPushed(ShipOrder::class, ['order' => $order]);
@@ -3401,12 +3401,12 @@ Queue::assertPushed(ShipOrder::class, ['order' => $order]);
 Queue::assertPushedOn('shipping', ShipOrder::class, ['order' => $order]);
 ```
 
-يجب أن تتطابق جميع الخصائص المحددة. وتُقارن القيم بالمساواة الصارمة، بينما تُقارن نماذج Eloquent باستخدام التابع `is` فيها. وتقبل التوابع `assertDispatched` و`assertNotDispatched` و`assertDispatchedSync` و`assertDispatchedAfterResponse` في الواجهة الساكنة `Bus` أيضًا مصفوفة بقيم الخصائص المتوقعة بوصفها الوسيط الثاني.
+يجب أن تتطابق جميع الخصائص المحددة. وتُقارن القيم بالمساواة الصارمة، بينما تُقارن Eloquent models باستخدام الدالة `is` فيها. وتقبل الدوال `assertDispatched` و`assertNotDispatched` و`assertDispatchedSync` و`assertDispatchedAfterResponse` في الـ facade `Bus` أيضًا مصفوفة بقيم الخصائص المتوقعة بوصفها الوسيط الثاني.
 
 <a name="faking-a-subset-of-jobs"></a>
-### البدائل الوهمية لبعض المهام
+### عمل fake لبعض الـ jobs فقط
 
-إذا كنت تحتاج إلى استبدال مهام محددة فقط ببدائل وهمية (fakes) مع السماح بتنفيذ بقية المهام بصورة طبيعية، فيمكنك تمرير أسماء أصناف المهام التي يجب استبدالها إلى التابع `fake`:
+إذا كنت تحتاج فقط إلى عمل fake لـ jobs محددة مع السماح بتنفيذ بقية الـ jobs بصورة طبيعية، فيمكنك تمرير أسماء أصناف (class) الـ jobs التي ينبغي عمل fake لها إلى الدالة `fake`:
 
 ```php tab=Pest
 test('orders can be shipped', function () {
@@ -3435,7 +3435,7 @@ public function test_orders_can_be_shipped(): void
 }
 ```
 
-ويمكنك استبدال جميع المهام ببدائل وهمية باستثناء مجموعة محددة منها باستخدام التابع `except`:
+ويمكنك عمل fake لجميع الـ jobs باستثناء مجموعة محددة منها باستخدام الدالة `except`:
 
 ```php
 Queue::fake()->except([
@@ -3444,9 +3444,9 @@ Queue::fake()->except([
 ```
 
 <a name="testing-job-chains"></a>
-### اختبار سلاسل المهام
+### اختبار الـ job chains
 
-لاختبار سلاسل المهام، ستحتاج إلى الاستفادة من إمكانات البدائل الوهمية في الواجهة الساكنة `Bus`. ويمكن استخدام التابع `assertChained` في الواجهة الساكنة `Bus` للتأكد من إرسال [سلسلة مهام](/docs/{{version}}/queues#job-chaining). يقبل التابع `assertChained` مصفوفة من المهام المتسلسلة بوصفها وسيطه الأول:
+لاختبار الـ job chains، ستحتاج إلى الاستفادة من إمكانات عمل fake في الـ facade `Bus`. ويمكن استخدام الدالة `assertChained` في الـ facade `Bus` للتأكد من عمل dispatch لـ [chain من الـ jobs](/docs/{{version}}/queues#job-chaining). تقبل الدالة `assertChained` مصفوفة (array) من الـ jobs المرتبطة في chain بوصفها الوسيط (argument) الأول:
 
 ```php
 use App\Jobs\RecordShipment;
@@ -3465,7 +3465,7 @@ Bus::assertChained([
 ]);
 ```
 
-كما ترى في المثال أعلاه، يمكن أن تكون مصفوفة المهام المتسلسلة مصفوفة بأسماء أصناف المهام. ومع ذلك، يمكنك أيضًا تمرير مصفوفة من نسخ المهام الفعلية. وعند فعل ذلك، سيتأكد Laravel من أن نسخ المهام تطابق المهام المتسلسلة التي أرسلها تطبيقك في الصنف وفي قيم الخصائص:
+كما ترى في المثال أعلاه، يمكن أن تكون مصفوفة الـ jobs المرتبطة في chain مصفوفة بأسماء أصناف (class) الـ jobs. ومع ذلك، يمكنك أيضًا تمرير مصفوفة من نسخ (instance) الـ jobs الفعلية. وعند فعل ذلك، سيتأكد Laravel من أن نسخ الـ jobs من الصنف نفسه ولها قيم الخصائص (property) نفسها التي في الـ jobs المرتبطة في chain التي عمل تطبيقك dispatch لها:
 
 ```php
 Bus::assertChained([
@@ -3475,16 +3475,16 @@ Bus::assertChained([
 ]);
 ```
 
-ويمكنك استخدام التابع `assertDispatchedWithoutChain` للتأكد من أن مهمة دُفعت دون سلسلة مهام:
+ويمكنك استخدام الدالة `assertDispatchedWithoutChain` للتأكد من أن job وُضع في الـ queue دون chain من الـ jobs:
 
 ```php
 Bus::assertDispatchedWithoutChain(ShipOrder::class);
 ```
 
 <a name="testing-chain-modifications"></a>
-#### اختبار تعديلات السلسلة
+#### اختبار تعديلات الـ chain
 
-إذا كانت مهمة متسلسلة [تضيف مهامَّ إلى بداية سلسلة قائمة أو نهايتها](#adding-jobs-to-the-chain)، فيمكنك استخدام التابع `assertHasChain` في المهمة للتأكد من أن المهمة لديها بقية سلسلة المهام المتوقعة:
+إذا كان job مرتبط في chain [يضيف jobs إلى بداية chain قائم أو نهايته](#adding-jobs-to-the-chain)، فيمكنك استخدام الدالة `assertHasChain` في الـ job للتأكد من أن لدى الـ job الـ chain المتوقع من الـ jobs المتبقية:
 
 ```php
 $job = new ProcessPodcast;
@@ -3498,16 +3498,16 @@ $job->assertHasChain([
 ]);
 ```
 
-ويمكن استخدام التابع `assertDoesntHaveChain` للتأكد من أن سلسلة المهمة المتبقية فارغة:
+ويمكن استخدام الدالة `assertDoesntHaveChain` للتأكد من أن الـ chain المتبقي للـ job فارغ:
 
 ```php
 $job->assertDoesntHaveChain();
 ```
 
 <a name="testing-chained-batches"></a>
-#### اختبار الدفعات المتسلسلة
+#### اختبار الـ batches المرتبطة في chains
 
-إذا كانت سلسلة مهامك [تحتوي على دفعة من المهام](#chains-and-batches)، فيمكنك التأكد من أن الدفعة المتسلسلة تطابق توقعاتك بإدراج التعريف `Bus::chainedBatch` داخل تأكيد السلسلة:
+إذا كان الـ job chain لديك [يحتوي على batch من الـ jobs](#chains-and-batches)، فيمكنك التأكد من أن الـ batch المرتبط في الـ chain يطابق توقعاتك بإدراج التعريف `Bus::chainedBatch` داخل assertion الـ chain:
 
 ```php
 use App\Jobs\ShipOrder;
@@ -3525,9 +3525,9 @@ Bus::assertChained([
 ```
 
 <a name="testing-job-batches"></a>
-### اختبار دفعات المهام
+### اختبار الـ job batches
 
-يمكن استخدام التابع `assertBatched` في الواجهة الساكنة `Bus` للتأكد من إرسال [دفعة من المهام](/docs/{{version}}/queues#job-batching). وتستقبل الدالة المغلقة الممرَّرة إلى التابع `assertBatched` نسخة من `Illuminate\Bus\PendingBatch`، ويمكن استخدامها لفحص المهام داخل الدفعة:
+يمكن استخدام الدالة `assertBatched` في الـ facade `Bus` للتأكد من عمل dispatch لـ [batch من الـ jobs](/docs/{{version}}/queues#job-batching). ويستقبل الـ closure الممرَّر إلى الدالة `assertBatched` نسخة (instance) من `Illuminate\Bus\PendingBatch`، ويمكن استخدامها لفحص الـ jobs داخل الـ batch:
 
 ```php
 use Illuminate\Bus\PendingBatch;
@@ -3543,7 +3543,7 @@ Bus::assertBatched(function (PendingBatch $batch) {
 });
 ```
 
-ويمكن استخدام التابع `hasJobs` في الدفعة المعلّقة للتحقق من أن الدفعة تحتوي على المهام المتوقعة. ويقبل التابع مصفوفة من نسخ المهام أو أسماء الأصناف أو الدوال المغلقة:
+ويمكن استخدام الدالة `hasJobs` في الـ batch المعلَّق للتحقق من أن الـ batch يحتوي على الـ jobs المتوقعة. وتقبل الدالة مصفوفة (array) من نسخ الـ jobs أو أسماء الأصناف (class) أو closures:
 
 ```php
 Bus::assertBatched(function (PendingBatch $batch) {
@@ -3555,7 +3555,7 @@ Bus::assertBatched(function (PendingBatch $batch) {
 });
 ```
 
-وعند استخدام الدوال المغلقة، ستستقبل الدالة نسخة المهمة. وسيُستنتج نوع المهمة المتوقع من نوع الوسيط المحدَّد (type hint) في الدالة المغلقة:
+وعند استخدام closures، سيستقبل الـ closure نسخة الـ job. وسيُستنتج نوع (type) الـ job المتوقع من النوع المحدَّد (type-hint) في الـ closure:
 
 ```php
 Bus::assertBatched(function (PendingBatch $batch) {
@@ -3567,7 +3567,7 @@ Bus::assertBatched(function (PendingBatch $batch) {
 });
 ```
 
-وإذا كنت تحتاج فقط إلى التأكد من إرسال مهمة معيّنة ضمن دفعة، فيمكنك استخدام التابع `assertBatchedJob`. يبحث هذا التابع في المهام الموجودة في كل دفعة مرسلة، بما في ذلك المهام داخل السلاسل. وعلى غرار التابع `assertDispatched`، يمكنك تمرير عدد صحيح للتأكد من أن المهمة جُمِّعت في دفعات عددًا معيّنًا من المرات، أو مصفوفة بقيم الخصائص المتوقعة، أو دالة مغلقة تستقبل نسخة المهمة:
+وإذا كنت تحتاج فقط إلى التأكد من عمل dispatch لـ job معيّن ضمن batch، فيمكنك استخدام الدالة `assertBatchedJob`. تبحث هذه الدالة في الـ jobs الموجودة في كل batch عمل له dispatch، بما في ذلك الـ jobs داخل الـ chains. وعلى غرار الدالة `assertDispatched`، يمكنك تمرير عدد صحيح (integer) للتأكد من أن الـ job جُمع في batches عددًا معيّنًا من المرات، أو مصفوفة بقيم الخصائص (property) المتوقعة، أو closure يستقبل نسخة الـ job:
 
 ```php
 Bus::assertBatchedJob(ProcessCsvRow::class, 3);
@@ -3577,22 +3577,22 @@ Bus::assertBatchedJob(ProcessCsvRow::class, ['row' => 1]);
 Bus::assertBatchedJob(fn (ProcessCsvRow $job) => $job->row === 2);
 ```
 
-ويمكنك استخدام التابع `assertBatchCount` للتأكد من إرسال عدد معيّن من الدفعات:
+ويمكنك استخدام الدالة `assertBatchCount` للتأكد من عمل dispatch لعدد معيّن من الـ batches:
 
 ```php
 Bus::assertBatchCount(3);
 ```
 
-ويمكنك استخدام `assertNothingBatched` للتأكد من عدم إرسال أي دفعات:
+ويمكنك استخدام `assertNothingBatched` للتأكد من عدم عمل dispatch لأي batches:
 
 ```php
 Bus::assertNothingBatched();
 ```
 
 <a name="testing-job-batch-interaction"></a>
-#### اختبار التفاعل بين المهمة والدفعة
+#### اختبار التفاعل بين الـ job والـ batch
 
-وبالإضافة إلى ذلك، قد تحتاج أحيانًا إلى اختبار تفاعل مهمة فردية مع الدفعة التي تنتمي إليها. فعلى سبيل المثال، قد تحتاج إلى اختبار ما إذا كانت مهمة ما قد ألغت المعالجة اللاحقة لدفعتها. ولتحقيق ذلك، تحتاج إلى إسناد دفعة وهمية (fake batch) إلى المهمة عبر التابع `withFakeBatch`. يُرجع التابع `withFakeBatch` صفًّا (tuple) يحتوي على نسخة المهمة والدفعة الوهمية:
+وبالإضافة إلى ذلك، قد تحتاج أحيانًا إلى اختبار تفاعل job فردي مع الـ batch الذي ينتمي إليه. فعلى سبيل المثال، قد تحتاج إلى اختبار ما إذا كان job ما قد ألغى المعالجة اللاحقة للـ batch الخاص به. ولتحقيق ذلك، تحتاج إلى إسناد fake batch إلى الـ job عبر الدالة `withFakeBatch`. تُرجع الدالة `withFakeBatch` صفًّا (tuple) يحتوي على نسخة (instance) الـ job والـ fake batch:
 
 ```php
 [$job, $batch] = (new ShipOrder)->withFakeBatch();
@@ -3604,11 +3604,11 @@ $this->assertEmpty($batch->added);
 ```
 
 <a name="testing-job-queue-interactions"></a>
-### اختبار التفاعل بين المهمة وقائمة الانتظار
+### اختبار التفاعل بين الـ job والـ queue
 
-قد تحتاج أحيانًا إلى اختبار أن مهمة موضوعة في قائمة الانتظار [تعيد نفسها إلى قائمة الانتظار](#manually-releasing-a-job). أو قد تحتاج إلى اختبار أن المهمة حذفت نفسها. يمكنك اختبار تفاعلات قائمة الانتظار هذه بإنشاء نسخة من المهمة واستدعاء التابع `withFakeQueueInteractions`.
+قد تحتاج أحيانًا إلى اختبار أن job موضوعًا في الـ queue [يعيد نفسه إلى الـ queue](#manually-releasing-a-job). أو قد تحتاج إلى اختبار أن الـ job حذف نفسه. يمكنك اختبار تفاعلات الـ queue هذه بإنشاء نسخة (instance) من الـ job واستدعاء الدالة `withFakeQueueInteractions`.
 
-وبمجرد استبدال تفاعلات المهمة مع قائمة الانتظار ببدائل وهمية، يمكنك استدعاء التابع `handle` في المهمة. وبعد استدعاء المهمة، تتوفر عدة توابع تأكيد للتحقق من تفاعلات المهمة مع قائمة الانتظار:
+وبمجرد عمل fake لتفاعلات الـ job مع الـ queue، يمكنك استدعاء الدالة `handle` في الـ job. وبعد استدعاء الـ job، تتوفر عدة دوال assertion للتحقق من تفاعلات الـ job مع الـ queue:
 
 ```php
 use App\Exceptions\CorruptedAudioException;
@@ -3627,9 +3627,9 @@ $job->assertNotFailed();
 ```
 
 <a name="job-events"></a>
-## أحداث المهام
+## أحداث الـ jobs
 
-باستخدام التابعين `before` و`after` في [الواجهة الساكنة](/docs/{{version}}/facades) `Queue`، يمكنك تحديد دوال رد نداء تُنفَّذ قبل معالجة مهمة موضوعة في قائمة الانتظار أو بعدها. وهذه الدوال فرصة رائعة لإجراء تسجيل إضافي أو زيادة إحصاءات للوحة معلومات. وعادةً ما يجب أن تستدعي هذين التابعين من التابع `boot` في [مزوّد خدمة](/docs/{{version}}/providers). فعلى سبيل المثال، يمكننا استخدام `AppServiceProvider` المضمَّن مع Laravel:
+باستخدام الدالتين `before` و`after` في [الـ facade](/docs/{{version}}/facades) `Queue`، يمكنك تحديد callbacks تُنفَّذ قبل معالجة job موضوع في الـ queue أو بعدها. وهذه الـ callbacks فرصة رائعة لإجراء تسجيل إضافي أو زيادة إحصاءات للوحة معلومات. وعادةً ما يجب أن تستدعي هاتين الدالتين من الدالة `boot` في [الـ service provider](/docs/{{version}}/providers). فعلى سبيل المثال، يمكننا استخدام `AppServiceProvider` المضمَّن مع Laravel:
 
 ```php
 <?php
@@ -3671,7 +3671,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-وباستخدام التابع `looping` في [الواجهة الساكنة](/docs/{{version}}/facades) `Queue`، يمكنك تحديد دوال رد نداء تُنفَّذ قبل أن يحاول العامل جلب مهمة من قائمة انتظار. فعلى سبيل المثال، يمكنك تسجيل دالة مغلقة للتراجع عن أي معاملات تُركت مفتوحة بسبب مهمة فاشلة سابقة:
+وباستخدام الدالة `looping` في [الـ facade](/docs/{{version}}/facades) `Queue`، يمكنك تحديد callbacks تُنفَّذ قبل أن يحاول الـ worker جلب job من queue. فعلى سبيل المثال، يمكنك تسجيل closure للتراجع (rollback) عن أي transactions تُركت مفتوحة بسبب job فاشل سابق:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -3684,7 +3684,7 @@ Queue::looping(function () {
 });
 ```
 
-ويطلق Laravel أيضًا الحدث `Illuminate\Queue\Events\WorkerIdle` عندما يتعذر على عامل قائمة الانتظار جلب مهمة من قائمة الانتظار:
+ويعمل Laravel أيضًا dispatch للحدث (event) `Illuminate\Queue\Events\WorkerIdle` عندما يتعذر على queue worker جلب job من الـ queue:
 
 ```php
 use Illuminate\Queue\Events\WorkerIdle;

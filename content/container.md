@@ -1,29 +1,29 @@
-# حاوية الخدمات (Service Container)
+# الـ service container
 
 - [مقدمة](#introduction)
     - [الاستخراج دون إعدادات](#zero-configuration-resolution)
-    - [متى تستخدم الحاوية](#when-to-use-the-container)
-- [الربط](#binding)
-    - [أساسيات الربط](#binding-basics)
+    - [متى تستخدم الـ container](#when-to-use-the-container)
+- [الـ binding](#binding)
+    - [أساسيات الـ binding](#binding-basics)
     - [ربط الواجهات بتنفيذاتها](#binding-interfaces-to-implementations)
-    - [الربط السياقي](#contextual-binding)
+    - [الـ binding السياقي](#contextual-binding)
     - [السمات السياقية](#contextual-attributes)
     - [ربط القيم الأولية](#binding-primitives)
     - [ربط الوسائط المتغيرة العدد المحدَّدة النوع](#binding-typed-variadics)
     - [الوسم](#tagging)
-    - [توسيع الخدمات المربوطة](#extending-bindings)
+    - [توسيع الـ bindings](#extending-bindings)
 - [الاستخراج](#resolving)
-    - [التابع `make`](#the-make-method)
+    - [الدالة `make`](#the-make-method)
     - [الحقن التلقائي](#automatic-injection)
-- [استدعاء التوابع والحقن فيها](#method-invocation-and-injection)
-- [أحداث الحاوية](#container-events)
+- [استدعاء دوال الصنف والحقن فيها](#method-invocation-and-injection)
+- [أحداث الـ container](#container-events)
     - [إعادة الربط](#rebinding)
 - [PSR-11](#psr-11)
 
 <a name="introduction"></a>
 ## مقدمة
 
-حاوية الخدمات (service container) في Laravel أداة قوية لإدارة تبعيات الأصناف وتنفيذ حقن التبعيات (dependency injection). حقن التبعيات عبارة منمّقة تعني ببساطة ما يلي: تُحقن تبعيات الصنف فيه عبر الدالة البانية (constructor) أو، في بعض الحالات، عبر توابع «الضبط» (setter).
+الـ service container في Laravel أداة قوية لإدارة الـ dependencies الخاصة بالأصناف (class) وتنفيذ الـ dependency injection. الـ dependency injection عبارة منمّقة تعني ببساطة ما يلي: تُحقن الـ dependencies الخاصة بالصنف فيه عبر الـ constructor أو، في بعض الحالات، عبر دوال الصنف (method) من نوع «setter».
 
 لنلقِ نظرة على مثال بسيط:
 
@@ -56,14 +56,14 @@ class PodcastController extends Controller
 }
 ```
 
-في هذا المثال، يحتاج `PodcastController` إلى جلب البودكاست من مصدر بيانات مثل Apple Music. لذلك **سنحقن** (inject) خدمة قادرة على جلب البودكاست. ولأن الخدمة تُحقن، يسهل علينا «محاكاة» الخدمة `AppleMusic` (mock)، أي إنشاء تنفيذ وهمي لها، عند اختبار تطبيقنا.
+في هذا المثال، يحتاج `PodcastController` إلى جلب البودكاست من مصدر بيانات مثل Apple Music. لذلك **سنحقن** (inject) خدمة قادرة على جلب البودكاست. ولأن الخدمة تُحقن، يسهل علينا عمل mock للخدمة `AppleMusic`، أي إنشاء تنفيذ وهمي لها، عند اختبار تطبيقنا.
 
-الفهم العميق لحاوية الخدمات في Laravel ضروري لبناء تطبيق كبير وقوي، وكذلك للمساهمة في نواة Laravel نفسها.
+الفهم العميق للـ service container في Laravel ضروري لبناء تطبيق كبير وقوي، وكذلك للمساهمة في نواة Laravel نفسها.
 
 <a name="zero-configuration-resolution"></a>
 ### الاستخراج دون إعدادات
 
-إذا لم يكن للصنف أي تبعيات، أو كان يعتمد فقط على أصناف فعلية أخرى (وليس واجهات)، فلا تحتاج الحاوية إلى توجيه بشأن كيفية استخراج (resolve) ذلك الصنف. فعلى سبيل المثال، يمكنك وضع الشيفرة التالية في ملف `routes/web.php`:
+إذا لم يكن للصنف (class) أي dependencies، أو كان يعتمد فقط على أصناف فعلية أخرى، وليس على واجهات (interface)، فلا يحتاج الـ container إلى توجيه بشأن كيفية استخراج (resolve) ذلك الصنف. فعلى سبيل المثال، يمكنك وضع الشيفرة التالية في ملف `routes/web.php`:
 
 ```php
 <?php
@@ -78,14 +78,14 @@ Route::get('/', function (Service $service) {
 });
 ```
 
-في هذا المثال، سيؤدي الوصول إلى المسار `/` في تطبيقك إلى استخراج الصنف `Service` تلقائيًا وحقنه في دالة معالجة المسار. وهذه نقلة نوعية؛ فهي تعني أن بإمكانك تطوير تطبيقك والاستفادة من حقن التبعيات دون القلق من ملفات إعدادات متضخمة.
+في هذا المثال، سيؤدي الوصول إلى الـ route `/` في تطبيقك إلى استخراج الصنف `Service` تلقائيًا وحقنه في دالة معالجة الـ route. وهذه نقلة نوعية؛ فهي تعني أن بإمكانك تطوير تطبيقك والاستفادة من الـ dependency injection دون القلق من ملفات إعدادات متضخمة.
 
-ولحسن الحظ، فإن كثيرًا من الأصناف التي ستكتبها عند بناء تطبيق Laravel تتلقى تبعياتها تلقائيًا عبر الحاوية، ومنها [المتحكّمات (controllers)](/docs/{{version}}/controllers) و[مستمعو الأحداث](/docs/{{version}}/events) و[البرمجيات الوسيطة (middleware)](/docs/{{version}}/middleware) وغيرها. كما يمكنك تحديد نوع التبعيات (type-hint) في التابع `handle` الخاص بـ[مهام قائمة الانتظار](/docs/{{version}}/queues). وبمجرد أن تجرّب قوة حقن التبعيات التلقائي دون إعدادات، سيبدو من المستحيل التطوير بدونه.
+ولحسن الحظ، فإن كثيرًا من الأصناف التي ستكتبها عند بناء تطبيق Laravel تتلقى الـ dependencies الخاصة بها تلقائيًا عبر الـ container، ومنها [الـ controllers](/docs/{{version}}/controllers) و[الـ event listeners](/docs/{{version}}/events) و[الـ middleware](/docs/{{version}}/middleware) وغيرها. كما يمكنك تحديد نوع الـ dependencies (type-hint) في الدالة `handle` الخاصة بـ[الـ jobs في الـ queue](/docs/{{version}}/queues). وبمجرد أن تجرّب قوة الـ dependency injection التلقائي دون إعدادات، سيبدو من المستحيل التطوير بدونه.
 
 <a name="when-to-use-the-container"></a>
-### متى تستخدم الحاوية
+### متى تستخدم الـ container
 
-بفضل الاستخراج دون إعدادات، ستحدّد غالبًا نوع التبعيات في المسارات والمتحكّمات ومستمعي الأحداث وغيرها دون أن تتعامل مع الحاوية يدويًا أبدًا. فعلى سبيل المثال، يمكنك تحديد نوع الكائن `Illuminate\Http\Request` في تعريف مسارك لتصل بسهولة إلى الطلب الحالي. ورغم أننا لا نحتاج إلى التعامل مع الحاوية لكتابة هذه الشيفرة، فإنها تدير حقن هذه التبعيات خلف الكواليس:
+بفضل الاستخراج دون إعدادات، ستحدّد غالبًا نوع الـ dependencies (type-hint) في الـ routes والـ controllers والـ event listeners وغيرها دون أن تتعامل مع الـ container يدويًا أبدًا. فعلى سبيل المثال، يمكنك تحديد نوع الكائن `Illuminate\Http\Request` في تعريف الـ route لتصل بسهولة إلى الطلب (request) الحالي. ورغم أننا لا نحتاج إلى التعامل مع الـ container لكتابة هذه الشيفرة، فإنه يدير حقن هذه الـ dependencies خلف الكواليس:
 
 ```php
 use Illuminate\Http\Request;
@@ -95,22 +95,22 @@ Route::get('/', function (Request $request) {
 });
 ```
 
-وفي كثير من الحالات، وبفضل حقن التبعيات التلقائي و[الواجهات الساكنة (facades)](/docs/{{version}}/facades)، يمكنك بناء تطبيقات Laravel دون أن تضطر **أبدًا** إلى ربط أي شيء في الحاوية أو استخراجه منها يدويًا. **إذًا، متى ستتعامل مع الحاوية يدويًا؟** لنفحص حالتين.
+وفي كثير من الحالات، وبفضل الـ dependency injection التلقائي و[الـ facades](/docs/{{version}}/facades)، يمكنك بناء تطبيقات Laravel دون أن تضطر **أبدًا** إلى ربط أي شيء في الـ container أو استخراجه منه يدويًا. **إذًا، متى ستتعامل مع الـ container يدويًا؟** لنفحص حالتين.
 
-أولًا، إذا كتبت صنفًا ينفّذ واجهة (interface) وأردت تحديد نوع تلك الواجهة في مسار أو في الدالة البانية لصنف، فعليك [إخبار الحاوية بكيفية استخراج تلك الواجهة](#binding-interfaces-to-implementations). وثانيًا، إذا كنت [تكتب حزمة Laravel](/docs/{{version}}/packages) تنوي مشاركتها مع مطوّري Laravel الآخرين، فقد تحتاج إلى ربط خدمات حزمتك في الحاوية.
+أولًا، إذا كتبت صنفًا (class) ينفّذ (implement) واجهة (interface) وأردت تحديد نوع تلك الواجهة في route أو في الـ constructor لصنف، فعليك [إخبار الـ container بكيفية استخراج تلك الواجهة](#binding-interfaces-to-implementations). وثانيًا، إذا كنت [تكتب package في Laravel](/docs/{{version}}/packages) تنوي مشاركته مع مطوّري Laravel الآخرين، فقد تحتاج إلى ربط الخدمات الخاصة بالـ package في الـ container.
 
 <a name="binding"></a>
-## الربط
+## الـ binding
 
 <a name="binding-basics"></a>
-### أساسيات الربط
+### أساسيات الـ binding
 
 <a name="simple-bindings"></a>
-#### الربط البسيط
+#### الـ bindings البسيطة
 
-ستُسجَّل كل روابط حاوية الخدمات لديك تقريبًا داخل [مزوّدي الخدمات (service providers)](/docs/{{version}}/providers)، لذا ستوضّح معظم هذه الأمثلة استخدام الحاوية في ذلك السياق.
+ستُسجَّل كل الـ bindings في الـ service container لديك تقريبًا داخل [الـ service providers](/docs/{{version}}/providers)، لذا ستوضّح معظم هذه الأمثلة استخدام الـ container في ذلك السياق.
 
-داخل مزوّد الخدمة، يمكنك دائمًا الوصول إلى الحاوية عبر الخاصية `$this->app`. ويمكننا تسجيل ربط باستخدام التابع `bind`، بتمرير اسم الصنف أو الواجهة التي نريد تسجيلها مع دالة مغلقة (closure) تُرجع نسخة من الصنف:
+داخل الـ service provider، يمكنك دائمًا الوصول إلى الـ container عبر الخاصية `$this->app`. ويمكننا تسجيل binding باستخدام الدالة `bind`، بتمرير اسم الصنف (class) أو الواجهة (interface) التي نريد تسجيلها مع closure يُرجع نسخة (instance) من الصنف:
 
 ```php
 use App\Services\Transistor;
@@ -122,9 +122,9 @@ $this->app->bind(Transistor::class, function (Application $app) {
 });
 ```
 
-لاحظ أننا نتلقى الحاوية نفسها وسيطًا في دالة الاستخراج. ويمكننا حينئذٍ استخدام الحاوية لاستخراج التبعيات الفرعية للكائن الذي نبنيه.
+لاحظ أننا نتلقى الـ container نفسه وسيطًا (argument) في دالة الاستخراج. ويمكننا حينئذٍ استخدام الـ container لاستخراج الـ dependencies الفرعية للكائن (object) الذي نبنيه.
 
-وكما ذُكر، ستتعامل مع الحاوية عادةً داخل مزوّدي الخدمات؛ لكن إذا أردت التعامل معها خارج مزوّد الخدمة، يمكنك ذلك عبر [الواجهة الساكنة](/docs/{{version}}/facades) `App`:
+وكما ذُكر، ستتعامل مع الـ container عادةً داخل الـ service providers؛ لكن إذا أردت التعامل معه خارج الـ service provider، يمكنك ذلك عبر [الـ facade](/docs/{{version}}/facades) `App`:
 
 ```php
 use App\Services\Transistor;
@@ -136,7 +136,7 @@ App::bind(Transistor::class, function (Application $app) {
 });
 ```
 
-يمكنك استخدام التابع `bindIf` لتسجيل ربط في الحاوية فقط إذا لم يكن قد سُجّل ربط للنوع المعطى من قبل:
+يمكنك استخدام الدالة `bindIf` لتسجيل binding في الـ container فقط إذا لم يكن قد سُجّل binding للنوع (type) المعطى من قبل:
 
 ```php
 $this->app->bindIf(Transistor::class, function (Application $app) {
@@ -144,7 +144,7 @@ $this->app->bindIf(Transistor::class, function (Application $app) {
 });
 ```
 
-وللتسهيل، يمكنك عدم تمرير اسم الصنف أو الواجهة المراد تسجيلها وسيطًا منفصلًا، وترك Laravel يستنتج النوع من نوع الإرجاع (return type) للدالة المغلقة التي تمرّرها إلى التابع `bind`:
+وللتسهيل، يمكنك عدم تمرير اسم الصنف أو الواجهة المراد تسجيلها وسيطًا منفصلًا، وترك Laravel يستنتج النوع من نوع الإرجاع (return type) للـ closure الذي تمرّره إلى الدالة `bind`:
 
 ```php
 App::bind(function (Application $app): Transistor {
@@ -153,12 +153,12 @@ App::bind(function (Application $app): Transistor {
 ```
 
 > [!NOTE]
-> لا حاجة إلى ربط الأصناف في الحاوية إذا لم تكن تعتمد على أي واجهات. فالحاوية لا تحتاج إلى توجيه بشأن كيفية بناء هذه الكائنات، إذ يمكنها استخراجها تلقائيًا باستخدام الانعكاس (reflection).
+> لا حاجة إلى ربط الأصناف في الـ container إذا لم تكن تعتمد على أي واجهات. فالـ container لا يحتاج إلى توجيه بشأن كيفية بناء هذه الكائنات، إذ يمكنه استخراجها تلقائيًا باستخدام الانعكاس (reflection).
 
 <a name="binding-a-singleton"></a>
-#### ربط نسخة وحيدة (Singleton)
+#### ربط singleton
 
-يربط التابع `singleton` صنفًا أو واجهة في الحاوية بحيث لا يُستخرج إلا مرة واحدة. وبعد استخراج ربط النسخة الوحيدة (singleton)، تُرجَع نسخة الكائن نفسها في الاستدعاءات اللاحقة للحاوية:
+تربط الدالة `singleton` صنفًا (class) أو واجهة (interface) في الـ container بحيث لا يُستخرج إلا مرة واحدة. وبعد استخراج الـ binding من نوع singleton، تُرجَع نسخة (instance) الكائن (object) نفسها في الاستدعاءات اللاحقة للـ container:
 
 ```php
 use App\Services\Transistor;
@@ -170,7 +170,7 @@ $this->app->singleton(Transistor::class, function (Application $app) {
 });
 ```
 
-يمكنك استخدام التابع `singletonIf` لتسجيل ربط نسخة وحيدة في الحاوية فقط إذا لم يكن قد سُجّل ربط للنوع المعطى من قبل:
+يمكنك استخدام الدالة `singletonIf` لتسجيل singleton binding في الـ container فقط إذا لم يكن قد سُجّل binding للنوع (type) المعطى من قبل:
 
 ```php
 $this->app->singletonIf(Transistor::class, function (Application $app) {
@@ -181,7 +181,7 @@ $this->app->singletonIf(Transistor::class, function (Application $app) {
 <a name="singleton-attribute"></a>
 #### السمة Singleton
 
-بدلًا من ذلك، يمكنك وسم واجهة أو صنف بسمة PHP (attribute) `#[Singleton]` لإبلاغ الحاوية بأنه يجب استخراجه مرة واحدة:
+بدلًا من ذلك، يمكنك وسم واجهة (interface) أو صنف (class) بسمة PHP (attribute) `#[Singleton]` لإبلاغ الـ container بأنه يجب استخراجه مرة واحدة:
 
 ```php
 <?php
@@ -198,9 +198,9 @@ class Transistor
 ```
 
 <a name="binding-scoped"></a>
-#### ربط النسخ الوحيدة محدودة النطاق
+#### ربط الـ scoped singletons
 
-يربط التابع `scoped` صنفًا أو واجهة في الحاوية بحيث لا يُستخرج إلا مرة واحدة ضمن دورة حياة الطلب الواحد أو المهمة الواحدة في Laravel. ورغم أن هذا التابع يشبه التابع `singleton`، فإن النسخ المسجَّلة باستخدام `scoped` تُفرَّغ كلما بدأ تطبيق Laravel «دورة حياة» جديدة، كأن يعالج عامل (worker) في [Laravel Octane](/docs/{{version}}/octane) طلبًا جديدًا، أو يعالج [عامل قائمة الانتظار](/docs/{{version}}/queues) في Laravel مهمة جديدة:
+تربط الدالة `scoped` صنفًا (class) أو واجهة (interface) في الـ container بحيث لا يُستخرج إلا مرة واحدة ضمن دورة حياة (lifecycle) الطلب (request) الواحد أو الـ job الواحد في Laravel. ورغم أن هذه الدالة تشبه الدالة `singleton`، فإن النسخ (instance) المسجَّلة باستخدام `scoped` تُفرَّغ كلما بدأ تطبيق Laravel «دورة حياة» جديدة، كأن يعالج الـ worker في [Laravel Octane](/docs/{{version}}/octane) طلبًا جديدًا، أو يبدأ [الـ queue worker](/docs/{{version}}/queues) في Laravel معالجة job جديد:
 
 ```php
 use App\Services\Transistor;
@@ -212,7 +212,7 @@ $this->app->scoped(Transistor::class, function (Application $app) {
 });
 ```
 
-يمكنك استخدام التابع `scopedIf` لتسجيل ربط محدود النطاق في الحاوية فقط إذا لم يكن قد سُجّل ربط للنوع المعطى من قبل:
+يمكنك استخدام الدالة `scopedIf` لتسجيل scoped binding في الـ container فقط إذا لم يكن قد سُجّل binding للنوع (type) المعطى من قبل:
 
 ```php
 $this->app->scopedIf(Transistor::class, function (Application $app) {
@@ -223,7 +223,7 @@ $this->app->scopedIf(Transistor::class, function (Application $app) {
 <a name="scoped-attribute"></a>
 #### السمة Scoped
 
-بدلًا من ذلك، يمكنك وسم واجهة أو صنف بالسمة `#[Scoped]` لإبلاغ الحاوية بأنه يجب استخراجه مرة واحدة ضمن دورة حياة الطلب الواحد أو المهمة الواحدة في Laravel:
+بدلًا من ذلك، يمكنك وسم واجهة (interface) أو صنف (class) بالسمة `#[Scoped]` لإبلاغ الـ container بأنه يجب استخراجه مرة واحدة ضمن دورة حياة (lifecycle) الطلب (request) الواحد أو الـ job الواحد في Laravel:
 
 ```php
 <?php
@@ -242,7 +242,7 @@ class Transistor
 <a name="binding-instances"></a>
 #### ربط النسخ الجاهزة
 
-يمكنك أيضًا ربط نسخة كائن موجودة في الحاوية باستخدام التابع `instance`. وستُرجَع النسخة المعطاة دائمًا في الاستدعاءات اللاحقة للحاوية:
+يمكنك أيضًا ربط نسخة (instance) كائن (object) موجودة في الـ container باستخدام الدالة `instance`. وستُرجَع النسخة المعطاة دائمًا في الاستدعاءات اللاحقة للـ container:
 
 ```php
 use App\Services\Transistor;
@@ -256,7 +256,7 @@ $this->app->instance(Transistor::class, $service);
 <a name="binding-interfaces-to-implementations"></a>
 ### ربط الواجهات بتنفيذاتها
 
-من أقوى ميزات حاوية الخدمات قدرتها على ربط واجهة بتنفيذ (implementation) معيّن. فعلى سبيل المثال، لنفترض أن لدينا واجهة `EventPusher` وتنفيذًا لها هو `RedisEventPusher`. بعد أن نكتب التنفيذ `RedisEventPusher` لهذه الواجهة، يمكننا تسجيله في حاوية الخدمات هكذا:
+من أقوى ميزات الـ service container قدرته على ربط واجهة (interface) بتنفيذ (implementation) معيّن. فعلى سبيل المثال، لنفترض أن لدينا واجهة `EventPusher` وتنفيذًا لها هو `RedisEventPusher`. بعد أن نكتب التنفيذ `RedisEventPusher` لهذه الواجهة، يمكننا تسجيله في الـ service container هكذا:
 
 ```php
 use App\Contracts\EventPusher;
@@ -265,7 +265,7 @@ use App\Services\RedisEventPusher;
 $this->app->bind(EventPusher::class, RedisEventPusher::class);
 ```
 
-تخبر هذه العبارة الحاوية بأن تحقن `RedisEventPusher` عندما يحتاج صنف إلى تنفيذ للواجهة `EventPusher`. والآن يمكننا تحديد نوع الواجهة `EventPusher` في الدالة البانية لصنف تستخرجه الحاوية. تذكّر أن المتحكّمات ومستمعي الأحداث والبرمجيات الوسيطة وأنواعًا متعددة أخرى من الأصناف في تطبيقات Laravel تُستخرج دائمًا باستخدام الحاوية:
+تخبر هذه العبارة الـ container بأن يحقن `RedisEventPusher` عندما يحتاج صنف (class) إلى تنفيذ للواجهة `EventPusher`. والآن يمكننا تحديد نوع (type-hint) الواجهة `EventPusher` في الـ constructor لصنف يستخرجه الـ container. تذكّر أن الـ controllers والـ event listeners والـ middleware وأنواعًا متعددة أخرى من الأصناف في تطبيقات Laravel تُستخرج دائمًا باستخدام الـ container:
 
 ```php
 use App\Contracts\EventPusher;
@@ -281,7 +281,7 @@ public function __construct(
 <a name="bind-attribute"></a>
 #### السمة Bind
 
-يوفّر Laravel أيضًا السمة `Bind` لمزيد من الراحة. يمكنك تطبيق هذه السمة على أي واجهة لإخبار Laravel بالتنفيذ الذي ينبغي حقنه تلقائيًا كلما طُلبت تلك الواجهة. وعند استخدام السمة `Bind`، لا حاجة إلى أي تسجيل إضافي للخدمات في مزوّدي الخدمات في تطبيقك.
+يوفّر Laravel أيضًا السمة `Bind` لمزيد من الراحة. يمكنك تطبيق هذه السمة (attribute) على أي واجهة (interface) لإخبار Laravel بالتنفيذ الذي ينبغي حقنه تلقائيًا كلما طُلبت تلك الواجهة. وعند استخدام السمة `Bind`، لا حاجة إلى أي تسجيل إضافي للخدمات في الـ service providers في تطبيقك.
 
 بالإضافة إلى ذلك، يمكن وضع عدة سمات `Bind` على واجهة واحدة لضبط تنفيذ مختلف يُحقن لكل مجموعة من البيئات:
 
@@ -302,7 +302,7 @@ interface EventPusher
 }
 ```
 
-وعلاوة على ذلك، يمكن تطبيق السمتين [Singleton](#singleton-attribute) و[Scoped](#scoped-attribute) للإشارة إلى ما إذا كان ينبغي استخراج روابط الحاوية مرة واحدة أو مرة واحدة لكل دورة حياة طلب أو مهمة:
+وعلاوة على ذلك، يمكن تطبيق السمتين [Singleton](#singleton-attribute) و[Scoped](#scoped-attribute) للإشارة إلى ما إذا كان ينبغي استخراج الـ bindings في الـ container مرة واحدة أو مرة واحدة لكل دورة حياة (lifecycle) طلب (request) أو job:
 
 ```php
 use App\Services\RedisEventPusher;
@@ -317,7 +317,7 @@ interface EventPusher
 }
 ```
 
-وبالنسبة إلى الروابط التي تعتمد على أي شرط تحدّده، يمكنك استخدام السمة `BindWhen`. يمكن للدالة المغلقة أن تستقبل الحاوية، وينبغي أن تُرجع `true` عندما يجب تطبيق الربط. وتُقيَّم السمتان `Bind` و`BindWhen` بالترتيب الذي أُعلنتا به:
+وبالنسبة إلى الـ bindings التي تعتمد على أي شرط تحدّده، يمكنك استخدام السمة `BindWhen`. يمكن للـ closure أن يستقبل الـ container، وينبغي أن يُرجع `true` عندما يجب تطبيق الـ binding. وتُقيَّم السمتان `Bind` و`BindWhen` بالترتيب الذي صُرِّح عنهما به:
 
 ```php
 use App\Services\BetaEventPusher;
@@ -335,9 +335,9 @@ interface EventPusher
 > تتطلب السمة `BindWhen` الإصدار 8.5 من PHP أو أحدث.
 
 <a name="contextual-binding"></a>
-### الربط السياقي
+### الـ binding السياقي
 
-قد يكون لديك أحيانًا صنفان يستخدمان الواجهة نفسها، لكنك تريد حقن تنفيذ مختلف في كل منهما. فعلى سبيل المثال، قد يعتمد متحكّمان على تنفيذين مختلفين لـ[العقد (contract)](/docs/{{version}}/contracts) `Illuminate\Contracts\Filesystem\Filesystem`. يوفّر Laravel واجهة بسيطة وسلسة (fluent) لتعريف هذا السلوك:
+قد يكون لديك أحيانًا صنفان (class) يستخدمان الواجهة (interface) نفسها، لكنك تريد حقن تنفيذ مختلف في كل منهما. فعلى سبيل المثال، قد يعتمد اثنان من الـ controllers على تنفيذين مختلفين للـ [contract](/docs/{{version}}/contracts) `Illuminate\Contracts\Filesystem\Filesystem`. يوفّر Laravel واجهة بسيطة وسلسة (fluent) لتعريف هذا السلوك:
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -362,9 +362,9 @@ $this->app->when([VideoController::class, UploadController::class])
 <a name="contextual-attributes"></a>
 ### السمات السياقية
 
-بما أن الربط السياقي يُستخدم كثيرًا لحقن تنفيذات المشغّلات (drivers) أو قيم الإعدادات، يوفّر Laravel مجموعة متنوعة من سمات الربط السياقي التي تتيح حقن هذه الأنواع من القيم دون تعريف الروابط السياقية يدويًا في مزوّدي الخدمات.
+بما أن الـ binding السياقي يُستخدم كثيرًا لحقن تنفيذات الـ drivers أو قيم الإعدادات، يوفّر Laravel مجموعة متنوعة من سمات (attribute) الـ binding السياقي التي تتيح حقن هذه الأنواع من القيم دون تعريف الـ bindings السياقية يدويًا في الـ service providers.
 
-فعلى سبيل المثال، يمكن استخدام السمة `Storage` لحقن [قرص تخزين](/docs/{{version}}/filesystem) محدد:
+فعلى سبيل المثال، يمكن استخدام السمة `Storage` لحقن [storage disk](/docs/{{version}}/filesystem) محدد:
 
 ```php
 <?php
@@ -430,11 +430,11 @@ class PhotoController extends Controller
 }
 ```
 
-تستخرج السمة `RouteParameter` معامل المسار المطابق لاسم المتغير. وإذا لزم الأمر، يمكنك تحديد اسم معامل المسار صراحةً: `#[RouteParameter('photo')]`.
+تستخرج السمة `RouteParameter` الـ route parameter المطابق لاسم المتغير (variable). وإذا لزم الأمر، يمكنك تحديد اسم الـ route parameter صراحةً: `#[RouteParameter('photo')]`.
 
-وتستخرج السمة `RequestAttribute` القيمة المخزّنة تحت المفتاح المعطى في [حقيبة سمات](https://symfony.com/doc/current/components/http_foundation.html#accessing-request-data) الطلب الحالي: `#[RequestAttribute('organization')]`.
+وتستخرج السمة `RequestAttribute` القيمة المخزّنة تحت المفتاح المعطى في [attribute bag](https://symfony.com/doc/current/components/http_foundation.html#accessing-request-data) الخاص بالطلب (request) الحالي: `#[RequestAttribute('organization')]`.
 
-وبالإضافة إلى ذلك، يوفّر Laravel السمة `CurrentUser` لحقن المستخدم المصادَق عليه حاليًا في مسار أو صنف معيّن:
+وبالإضافة إلى ذلك، يوفّر Laravel السمة `CurrentUser` لحقن المستخدم المصادَق عليه حاليًا في route أو صنف (class) معيّن:
 
 ```php
 use App\Models\User;
@@ -448,7 +448,7 @@ Route::get('/user', function (#[CurrentUser] User $user) {
 <a name="defining-custom-attributes"></a>
 #### تعريف سمات مخصصة
 
-يمكنك إنشاء سماتك السياقية الخاصة بتنفيذ العقد `Illuminate\Contracts\Container\ContextualAttribute`. وستستدعي الحاوية التابع `resolve` في سمتك، والذي ينبغي أن يستخرج القيمة التي يجب حقنها في الصنف الذي يستخدم السمة. في المثال أدناه، سنعيد تنفيذ السمة `Config` المدمجة في Laravel:
+يمكنك إنشاء سماتك (attribute) السياقية الخاصة عبر تنفيذ (implement) الـ contract `Illuminate\Contracts\Container\ContextualAttribute`. وسيستدعي الـ container الدالة `resolve` في سمتك، والتي ينبغي أن تستخرج القيمة التي يجب حقنها في الصنف (class) الذي يستخدم السمة. في المثال أدناه، سنعيد تنفيذ السمة `Config` المدمجة في Laravel:
 
 ```php
 <?php
@@ -488,7 +488,7 @@ class Config implements ContextualAttribute
 <a name="binding-primitives"></a>
 ### ربط القيم الأولية
 
-قد يكون لديك أحيانًا صنف يتلقى بعض الأصناف المحقونة، لكنه يحتاج أيضًا إلى قيمة أولية (primitive) محقونة مثل عدد صحيح. يمكنك بسهولة استخدام الربط السياقي لحقن أي قيمة يحتاجها صنفك:
+قد يكون لديك أحيانًا صنف (class) يتلقى بعض الأصناف المحقونة، لكنه يحتاج أيضًا إلى قيمة أولية (primitive) محقونة مثل عدد صحيح (integer). يمكنك بسهولة استخدام الـ binding السياقي لحقن أي قيمة يحتاجها صنفك:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -498,7 +498,7 @@ $this->app->when(UserController::class)
     ->give($value);
 ```
 
-وقد يعتمد صنف أحيانًا على مصفوفة من النسخ [الموسومة](#tagging). وباستخدام التابع `giveTagged`، يمكنك بسهولة حقن جميع روابط الحاوية التي تحمل ذلك الوسم:
+وقد يعتمد صنف أحيانًا على مصفوفة (array) من النسخ (instance) [الموسومة](#tagging). وباستخدام الدالة `giveTagged`، يمكنك بسهولة حقن جميع الـ bindings في الـ container التي تحمل ذلك الوسم:
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -506,7 +506,7 @@ $this->app->when(ReportAggregator::class)
     ->giveTagged('reports');
 ```
 
-وإذا احتجت إلى حقن قيمة من أحد ملفات الإعدادات في تطبيقك، يمكنك استخدام التابع `giveConfig`:
+وإذا احتجت إلى حقن قيمة من أحد ملفات الإعدادات في تطبيقك، يمكنك استخدام الدالة `giveConfig`:
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -517,7 +517,7 @@ $this->app->when(ReportAggregator::class)
 <a name="binding-typed-variadics"></a>
 ### ربط الوسائط المتغيرة العدد المحدَّدة النوع
 
-قد يكون لديك أحيانًا صنف يتلقى مصفوفة من الكائنات المحدَّدة النوع عبر وسيط متغير العدد (variadic) في الدالة البانية:
+قد يكون لديك أحيانًا صنف (class) يتلقى مصفوفة (array) من الكائنات (object) المحدَّدة النوع عبر وسيط (argument) متغير العدد (variadic) في الـ constructor:
 
 ```php
 <?php
@@ -546,7 +546,7 @@ class Firewall
 }
 ```
 
-وباستخدام الربط السياقي، يمكنك استخراج هذه التبعية بتمرير دالة مغلقة إلى التابع `give` تُرجع مصفوفة من نسخ `Filter` المستخرجة:
+وباستخدام الـ binding السياقي، يمكنك استخراج هذا الـ dependency بتمرير closure إلى الدالة `give` يُرجع مصفوفة من نسخ (instance) `Filter` المستخرجة:
 
 ```php
 $this->app->when(Firewall::class)
@@ -560,7 +560,7 @@ $this->app->when(Firewall::class)
     });
 ```
 
-وللتسهيل، يمكنك أيضًا تمرير مصفوفة من أسماء الأصناف فقط لتستخرجها الحاوية كلما احتاج `Firewall` إلى نسخ من `Filter`:
+وللتسهيل، يمكنك أيضًا تمرير مصفوفة من أسماء الأصناف فقط ليستخرجها الـ container كلما احتاج `Firewall` إلى نسخ من `Filter`:
 
 ```php
 $this->app->when(Firewall::class)
@@ -573,9 +573,9 @@ $this->app->when(Firewall::class)
 ```
 
 <a name="variadic-tag-dependencies"></a>
-#### تبعيات الوسوم المتغيرة العدد
+#### الـ dependencies الخاصة بالوسوم المتغيرة العدد
 
-قد يكون لصنف أحيانًا تبعية متغيرة العدد محدَّد نوعها بصنف معيّن (`Report ...$reports`). وباستخدام التابعين `needs` و`giveTagged`، يمكنك بسهولة حقن جميع روابط الحاوية التي تحمل ذلك [الوسم](#tagging) لهذه التبعية:
+قد يكون لصنف (class) أحيانًا dependency متغير العدد يُحدَّد نوعه (type-hint) بصنف معيّن (`Report ...$reports`). وباستخدام الدالتين `needs` و`giveTagged`، يمكنك بسهولة حقن جميع الـ bindings في الـ container التي تحمل ذلك [الوسم](#tagging) لهذا الـ dependency:
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -586,7 +586,7 @@ $this->app->when(ReportAggregator::class)
 <a name="tagging"></a>
 ### الوسم
 
-قد تحتاج أحيانًا إلى استخراج جميع الروابط التي تنتمي إلى «فئة» معيّنة. فعلى سبيل المثال، ربما تبني محلّل تقارير يتلقى مصفوفة من تنفيذات مختلفة عديدة للواجهة `Report`. وبعد تسجيل تنفيذات `Report`، يمكنك تعيين وسم لها باستخدام التابع `tag`:
+قد تحتاج أحيانًا إلى استخراج جميع الـ bindings التي تنتمي إلى «فئة» معيّنة. فعلى سبيل المثال، ربما تبني محلّل تقارير يتلقى مصفوفة (array) من تنفيذات مختلفة عديدة للواجهة (interface) `Report`. وبعد تسجيل تنفيذات `Report`، يمكنك تعيين وسم لها باستخدام الدالة `tag`:
 
 ```php
 $this->app->bind(CpuReport::class, function () {
@@ -600,7 +600,7 @@ $this->app->bind(MemoryReport::class, function () {
 $this->app->tag([CpuReport::class, MemoryReport::class], 'reports');
 ```
 
-وبعد وسم الخدمات، يمكنك استخراجها جميعًا بسهولة عبر التابع `tagged` في الحاوية:
+وبعد وسم الخدمات، يمكنك استخراجها جميعًا بسهولة عبر الدالة `tagged` في الـ container:
 
 ```php
 $this->app->bind(ReportAnalyzer::class, function (Application $app) {
@@ -609,9 +609,9 @@ $this->app->bind(ReportAnalyzer::class, function (Application $app) {
 ```
 
 <a name="extending-bindings"></a>
-### توسيع الخدمات المربوطة
+### توسيع الـ bindings
 
-يتيح التابع `extend` تعديل الخدمات المستخرجة. فعلى سبيل المثال، عند استخراج خدمة، يمكنك تشغيل شيفرة إضافية لتزيينها (decorate) أو إعدادها. يقبل التابع `extend` وسيطين: صنف الخدمة التي توسّعها، ودالة مغلقة ينبغي أن تُرجع الخدمة المعدّلة. وتتلقى الدالة المغلقة الخدمة التي يجري استخراجها ونسخة الحاوية:
+تتيح الدالة `extend` تعديل الخدمات المستخرجة. فعلى سبيل المثال، عند استخراج خدمة، يمكنك تشغيل شيفرة إضافية لتزيينها (decorate) أو إعدادها. تقبل الدالة `extend` وسيطين (argument): صنف (class) الخدمة التي توسّعها، والـ closure الذي ينبغي أن يُرجع الخدمة المعدّلة. ويتلقى الـ closure الخدمة التي يجري استخراجها ونسخة (instance) الـ container:
 
 ```php
 $this->app->extend(Service::class, function (Service $service, Application $app) {
@@ -623,9 +623,9 @@ $this->app->extend(Service::class, function (Service $service, Application $app)
 ## الاستخراج
 
 <a name="the-make-method"></a>
-### التابع `make`
+### الدالة `make`
 
-يمكنك استخدام التابع `make` لاستخراج نسخة صنف من الحاوية. يقبل التابع `make` اسم الصنف أو الواجهة التي تريد استخراجها:
+يمكنك استخدام الدالة `make` لاستخراج نسخة (instance) صنف (class) من الـ container. تقبل الدالة `make` اسم الصنف أو الواجهة (interface) التي تريد استخراجها:
 
 ```php
 use App\Services\Transistor;
@@ -633,7 +633,7 @@ use App\Services\Transistor;
 $transistor = $this->app->make(Transistor::class);
 ```
 
-وإذا كانت بعض تبعيات صنفك غير قابلة للاستخراج عبر الحاوية، يمكنك حقنها بتمريرها كمصفوفة ترابطية إلى التابع `makeWith`. فعلى سبيل المثال، يمكننا تمرير وسيط الدالة البانية `$id` الذي تتطلبه الخدمة `Transistor` يدويًا:
+وإذا كانت بعض الـ dependencies الخاصة بصنفك غير قابلة للاستخراج عبر الـ container، يمكنك حقنها بتمريرها كمصفوفة ترابطية (associative array) إلى الدالة `makeWith`. فعلى سبيل المثال، يمكننا تمرير وسيط (argument) الـ constructor `$id` الذي تتطلبه الخدمة `Transistor` يدويًا:
 
 ```php
 use App\Services\Transistor;
@@ -641,7 +641,7 @@ use App\Services\Transistor;
 $transistor = $this->app->makeWith(Transistor::class, ['id' => 1]);
 ```
 
-ويمكن استخدام التابع `bound` لمعرفة ما إذا كان صنف أو واجهة قد رُبط صراحةً في الحاوية:
+ويمكن استخدام الدالة `bound` لمعرفة ما إذا كان صنف أو واجهة قد رُبط صراحةً في الـ container:
 
 ```php
 if ($this->app->bound(Transistor::class)) {
@@ -649,7 +649,7 @@ if ($this->app->bound(Transistor::class)) {
 }
 ```
 
-وإذا كنت خارج مزوّد الخدمة، في موضع من شيفرتك لا يتوفر فيه المتغير `$app`، فيمكنك استخدام [الواجهة الساكنة](/docs/{{version}}/facades) `App` أو [الدالة المساعدة](/docs/{{version}}/helpers#method-app) `app` لاستخراج نسخة صنف من الحاوية:
+وإذا كنت خارج الـ service provider، في موضع من شيفرتك لا يتوفر فيه المتغير (variable) `$app`، فيمكنك استخدام [الـ facade](/docs/{{version}}/facades) `App` أو [الـ helper](/docs/{{version}}/helpers#method-app) `app` لاستخراج نسخة صنف من الـ container:
 
 ```php
 use App\Services\Transistor;
@@ -660,7 +660,7 @@ $transistor = App::make(Transistor::class);
 $transistor = app(Transistor::class);
 ```
 
-وإذا أردت حقن نسخة حاوية Laravel نفسها في صنف تستخرجه الحاوية، يمكنك تحديد نوع الصنف `Illuminate\Container\Container` في الدالة البانية لصنفك:
+وإذا أردت حقن نسخة الـ container في Laravel نفسها في صنف يستخرجه الـ container، يمكنك تحديد نوع (type-hint) الصنف `Illuminate\Container\Container` في الـ constructor لصنفك:
 
 ```php
 use Illuminate\Container\Container;
@@ -676,9 +676,9 @@ public function __construct(
 <a name="automatic-injection"></a>
 ### الحقن التلقائي
 
-وبدلًا من ذلك، وهو الأهم، يمكنك تحديد نوع التبعية في الدالة البانية لصنف تستخرجه الحاوية، ويشمل ذلك [المتحكّمات](/docs/{{version}}/controllers) و[مستمعي الأحداث](/docs/{{version}}/events) و[البرمجيات الوسيطة](/docs/{{version}}/middleware) وغيرها. كما يمكنك تحديد نوع التبعيات في التابع `handle` الخاص بـ[مهام قائمة الانتظار](/docs/{{version}}/queues). وعمليًا، هذه هي الطريقة التي ينبغي أن تُستخرج بها معظم كائناتك عبر الحاوية.
+وبدلًا من ذلك، وهو الأهم، يمكنك تحديد نوع (type-hint) الـ dependency في الـ constructor لصنف (class) يستخرجه الـ container، ويشمل ذلك [الـ controllers](/docs/{{version}}/controllers) و[الـ event listeners](/docs/{{version}}/events) و[الـ middleware](/docs/{{version}}/middleware) وغيرها. كما يمكنك تحديد نوع الـ dependencies في الدالة `handle` الخاصة بـ[الـ jobs في الـ queue](/docs/{{version}}/queues). وعمليًا، هذه هي الطريقة التي ينبغي أن تُستخرج بها معظم كائناتك (object) عبر الـ container.
 
-فعلى سبيل المثال، يمكنك تحديد نوع خدمة يعرّفها تطبيقك في الدالة البانية لمتحكّم. وستُستخرج الخدمة وتُحقن في الصنف تلقائيًا:
+فعلى سبيل المثال، يمكنك تحديد نوع خدمة يعرّفها تطبيقك في الـ constructor الخاص بـ controller. وستُستخرج الخدمة وتُحقن في الصنف تلقائيًا:
 
 ```php
 <?php
@@ -707,9 +707,9 @@ class PodcastController extends Controller
 ```
 
 <a name="method-invocation-and-injection"></a>
-## استدعاء التوابع والحقن فيها
+## استدعاء دوال الصنف والحقن فيها
 
-قد ترغب أحيانًا في استدعاء تابع على نسخة كائن مع السماح للحاوية بحقن تبعيات ذلك التابع تلقائيًا. فعلى سبيل المثال، لنفترض الصنف التالي:
+قد ترغب أحيانًا في استدعاء دالة الصنف (method) على نسخة (instance) كائن (object) مع السماح للـ container بحقن الـ dependencies الخاصة بتلك الدالة تلقائيًا. فعلى سبيل المثال، لنفترض الصنف (class) التالي:
 
 ```php
 <?php
@@ -732,7 +732,7 @@ class PodcastStats
 }
 ```
 
-يمكنك استدعاء التابع `generate` عبر الحاوية هكذا:
+يمكنك استدعاء الدالة `generate` عبر الـ container هكذا:
 
 ```php
 use App\PodcastStats;
@@ -741,7 +741,7 @@ use Illuminate\Support\Facades\App;
 $stats = App::call([new PodcastStats, 'generate']);
 ```
 
-يقبل التابع `call` أي قيمة PHP قابلة للاستدعاء (callable). ويمكن حتى استخدام التابع `call` في الحاوية لاستدعاء دالة مغلقة مع حقن تبعياتها تلقائيًا:
+تقبل الدالة `call` أي قيمة PHP قابلة للاستدعاء (callable). ويمكن حتى استخدام الدالة `call` في الـ container لاستدعاء closure مع حقن الـ dependencies الخاصة به تلقائيًا:
 
 ```php
 use App\Services\AppleMusic;
@@ -753,9 +753,9 @@ $result = App::call(function (AppleMusic $apple) {
 ```
 
 <a name="container-events"></a>
-## أحداث الحاوية
+## أحداث الـ container
 
-تُطلق حاوية الخدمات حدثًا في كل مرة تستخرج فيها كائنًا. ويمكنك الاستماع إلى هذا الحدث باستخدام التابع `resolving`:
+يُطلق الـ service container حدثًا (event) في كل مرة يستخرج فيها كائنًا (object). ويمكنك الاستماع إلى هذا الحدث باستخدام الدالة `resolving`:
 
 ```php
 use App\Services\Transistor;
@@ -770,12 +770,12 @@ $this->app->resolving(function (mixed $object, Application $app) {
 });
 ```
 
-وكما ترى، يُمرَّر الكائن الذي يجري استخراجه إلى دالة رد النداء (callback)، مما يتيح لك ضبط أي خصائص إضافية عليه قبل تسليمه إلى مستهلكه.
+وكما ترى، يُمرَّر الكائن الذي يجري استخراجه إلى الـ callback، مما يتيح لك ضبط أي خصائص (property) إضافية عليه قبل تسليمه إلى مستهلكه.
 
 <a name="rebinding"></a>
 ### إعادة الربط
 
-يتيح لك التابع `rebinding` الاستماع إلى لحظة إعادة ربط خدمة في الحاوية، أي تسجيلها مرة أخرى أو تجاوزها بعد ربطها الأول. وقد يفيد ذلك عندما تحتاج إلى تحديث التبعيات أو تعديل السلوك في كل مرة يُحدَّث فيها ربط معيّن:
+تتيح لك الدالة `rebinding` الاستماع إلى لحظة إعادة ربط خدمة في الـ container، أي تسجيلها مرة أخرى أو تجاوزها (override) بعد ربطها الأول. وقد يفيد ذلك عندما تحتاج إلى تحديث الـ dependencies أو تعديل السلوك في كل مرة يُحدَّث فيها binding معيّن:
 
 ```php
 use App\Contracts\PodcastPublisher;
@@ -799,7 +799,7 @@ $this->app->bind(PodcastPublisher::class, TransistorPublisher::class);
 <a name="psr-11"></a>
 ## PSR-11
 
-تنفّذ حاوية الخدمات في Laravel الواجهة [PSR-11](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-11-container.md). لذلك يمكنك تحديد نوع واجهة حاوية PSR-11 للحصول على نسخة من حاوية Laravel:
+ينفّذ (implement) الـ service container في Laravel الواجهة (interface) [PSR-11](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-11-container.md). لذلك يمكنك تحديد نوع (type-hint) واجهة الـ container في PSR-11 للحصول على نسخة (instance) من الـ container في Laravel:
 
 ```php
 use App\Services\Transistor;
@@ -812,4 +812,4 @@ Route::get('/', function (ContainerInterface $container) {
 });
 ```
 
-يُرمى استثناء إذا تعذّر استخراج المعرّف المعطى. وسيكون الاستثناء نسخة من `Psr\Container\NotFoundExceptionInterface` إذا لم يُربط المعرّف أبدًا. وإذا كان المعرّف مربوطًا لكن تعذّر استخراجه، فسيُرمى استثناء من نوع `Psr\Container\ContainerExceptionInterface`.
+يُرمى استثناء (exception) إذا تعذّر استخراج المعرّف المعطى. وسيكون الاستثناء نسخة من `Psr\Container\NotFoundExceptionInterface` إذا لم يُربط المعرّف أبدًا. وإذا كان المعرّف مربوطًا لكن تعذّر استخراجه، فسيُرمى استثناء من نوع `Psr\Container\ContainerExceptionInterface`.

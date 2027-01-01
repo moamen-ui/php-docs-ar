@@ -1,96 +1,132 @@
 # Arabic Laravel docs: rules and terms
-Clear, simple Modern Standard Arabic for developers; sentence by sentence, not word for word; nothing left out, added or shortened. The reader is addressed as «يمكنك / استخدم» (masculine singular). Laravel is masculine: يوفّر Laravel. Write Laravel, Blade, Eloquent, Artisan and all package names in English. Western digits, Arabic punctuation (، ؛ ؟), tanween ًا (دائمًا), no invisible direction marks.
-**Keep exactly:** lines ⟦CODE n⟧ and ⟦TOC⟧ (each on its own line, same order and indentation), `<a name="…"></a>` lines, heading classes such as {.collection-method}, `> [!NOTE]` / `> [!WARNING]`, `{{version}}`, inline `code`, link targets, HTML tags and attributes (except visible text), class, method, file and command names, products and people. Same headings, lists, tables, blank lines. A heading that is only a method or class name (`after()`) stays as it is.
-The table of contents (⟦TOC⟧) is built from the translated headings: write headings that read well alone.
-A term's first use on a page has the English in parentheses where the table shows it; later Arabic only. `documentation.md` is the sidebar: its texts are the titles (# heading) of the pages; package names stay English.
+
+Simple, clear Modern Standard Arabic for developers: sentence by sentence, but not word for word. Nothing left out, nothing added. Speak to the reader as «استخدم»، «أنشئ»، «يمكنك». The rule for terms is the same on all our Arabic docs sites (first [ngrx-ar](https://github.com/moamen-ui/ngrx-ar/blob/main/TERMS.md)); the lists below are those of Laravel.
+
+## The three kinds of words
+
+**1. Technical terms stay in English**, with the Arabic article and no Arabic translation or brackets: «الـ middleware»، «كل controller»، «من الـ routes»، «للـ model».
+
+- Framework: service container, container, service provider, provider, facade, contract, binding, singleton, dependency injection, dependency, helper, macro, trait, enum, closure, callback, hook, driver, stub, starter kit, package, plugin, constructor, middleware group, SDK
+- HTTP: route, routing, router, route parameter, named route, route group, route model binding, middleware, controller, resource controller, action, redirect, session, flash data, cookie, header, payload, token, API token, signed URL, rate limiting, rate limiter, throttle, CSRF, endpoint, webhook, URL, URI, slug
+- Views: view, template, layout, component, slot, directive, partial, props, render, Blade component
+- Forms: validator, form request, error bag
+- Eloquent and database: model, migration, schema, seeder, seeding, factory, query, query builder, scope, eager loading, lazy loading, relationship names (one to one, one to many, many to many, has one through, has many through, polymorphic), pivot, transaction, deadlock, accessor, mutator, cast, casting, mass assignment, soft delete, pruning, chunk, cursor, collection, lazy collection, pagination, paginator, serialization, serializable, cache, cache store, cache tag, atomic lock, TTL
+- Events and queues: listener, subscriber, observer, dispatch, broadcast, broadcasting, channel, queue, job, worker, batch, chain, backoff, timeout, failed job, scheduler, cron
+- Security: guard, user provider, gate, policy, ability, scope (OAuth), hash, hashing
+- Mail, files, logs: mailable, notification channel, disk, stream, streaming, log channel, stack
+- Tests and tools: mock, fake, spy, stub, assertion, test suite, console, prompt, agent, embedding, bundle, bundler, bundling, hot reload, serverless, bootstrap, wrapper, boilerplate, metadata, module, promise, side effect, immutable, immutability, migration, subscribe, subscription (to a channel or stream), API, backend, frontend, IDE, CLI, DOM
+
+Plurals stay in English too: «الـ routes»، «الـ models»، «عدة jobs». Verbs around them are Arabic: «يسجّل» (register)، «يعرّف» (define)، «يحقن» (inject)، «يستخرج من الـ container» (resolve)، «يربط» (bind)، «يحوّل» (cast)، «يعيد المحاولة» (retry).
+
+`dispatch`: «يعمل dispatch للـ job»، «عند عمل dispatch لحدث (event)»، «بعد الـ dispatch»; never «يرسل»، «يطلق» for it. «يرسل» is right for mail, notifications, a request, a response. `broadcast`: «يعمل broadcast للحدث (event)». `render`: «يعمل render للـ view»; when it only says what appears, «يعرض». `subscribe`: «يعمل subscribe في الـ channel»; the subscription a customer pays for (Cashier, Paddle) is an ordinary word: «اشتراك». `immutable`: «كائن immutable»; `migration`: «الـ migration»، «شغّل الـ migrations» (the verb "migrate" to another version is «ينتقل إلى»); `dependency`: «الـ dependency»، «الـ dependencies».
+
+`model`: Eloquent and AI; a price or business model is «نموذج». `view`: the Blade file; "view an example" is «اطّلع على». `action`: a method of a controller; an ordinary action of a user is «إجراء». `scope`: of a query, a package or a token; "scope" of a variable is «نطاق (scope)». `collection`: the class of Laravel; an ordinary group is «مجموعة». `query`: «الـ query»; `table`, `column`, `row` and the like are Arabic (list 2). `notification`, `mail`: ordinary words «إشعار»، «بريد».
+
+The Arabic equivalents of these words stand only on the page «المصطلحات» (`glossary`).
+
+**2. General programming words are Arabic, with the English in brackets at the first use in each section** (a section is the text under one heading); after that Arabic alone in the same section. Every heading starts a new section, also `###` and `####`. Directly before a name in code («الدالة `route`»، «الصنف `Request`») the brackets may be left out; they then go on the next use without a name. No brackets in headings, table cells that repeat a word, or a word the page explains in the same sentence.
 
 | English | Arabic |
 |---|---|
-| framework, application, package | إطار العمل، تطبيق، حزمة |
-| service container, container | حاوية الخدمات (service container)، الحاوية |
-| service provider | مزوّد الخدمة (service provider)، مزوّدو الخدمات |
-| facade | واجهة ساكنة (facade)، واجهات ساكنة (facades) |
-| contract, interface | عقد (contract)، عقود؛ واجهة (interface) |
-| binding, bind, singleton, resolve (container) | ربط، يربط، نسخة وحيدة (singleton)، يستخرج من الحاوية (resolve) |
-| dependency injection, dependency, inject, type-hint | حقن التبعيات، تبعية، يحقن، يحدّد النوع (type-hint) |
-| helper (function) | دالة مساعدة، دوال مساعدة |
-| class, object, instance, method, property, trait, enum, closure | صنف، كائن، نسخة، تابع، خاصية، سمة (trait)، تعداد (enum)، دالة مغلقة (closure) |
-| function, callback, argument, parameter, return, throw | دالة، دالة رد نداء (callback)، وسيط، معامل، يُرجع، يرمي |
-| attribute (PHP / HTML / model) | سمة PHP (attribute) / سمة / سمة، سمات النموذج |
-| array, string, boolean, integer, null | مصفوفة، سلسلة نصية، قيمة منطقية، عدد صحيح، `null` |
-| exception, error | استثناء، خطأ |
-| override, extend, implement, invoke, define, register | يتجاوز (override)، يوسّع، ينفّذ (implement)، يستدعي، يعرّف، يسجّل |
-| fluent, method chaining | سلس (fluent)، تسلسل الاستدعاءات |
-| macro | ماكرو (macro) |
-| dot notation, wildcard, regular expression | صيغة النقاط (dot notation)، محرف بديل (wildcard)، تعبير نمطي |
-| routing, route, route parameter, named route, route group, prefix | التوجيه، مسار (route)، معامل المسار، مسار مسمّى، مجموعة مسارات، بادئة |
-| route model binding | ربط النماذج بالمسارات (route model binding) |
-| middleware | البرمجية الوسيطة (middleware)، البرمجيات الوسيطة |
-| controller, resource controller, action | متحكّم (controller)، متحكّم موارد، إجراء |
-| request, response, header, cookie, payload, body | الطلب، الاستجابة، ترويسة، ملف تعريف الارتباط (cookie)، الحمولة (payload)، المتن |
-| redirect, flash data, session, old input | إعادة التوجيه، بيانات الومضة (flash)، الجلسة، المدخلات السابقة |
-| view, template, layout, component, slot, directive, partial | عرض (view)، عروض؛ قالب؛ تخطيط؛ مكوّن؛ فتحة (slot)؛ توجيه (directive)؛ عرض جزئي |
-| render, compile, escape | يصيّر، يصرّف (compile)، يهرّب المحارف (escape) |
-| validation, rule, validator, form request, error bag, error message | التحقق من الصحة، قاعدة، المدقّق (validator)، طلب النموذج (form request)، حقيبة الأخطاء (error bag)، رسالة الخطأ |
-| form, field, input | نموذج HTML (form)، حقل، مدخلات |
-| model (Eloquent, AI) | نموذج، نماذج |
-| migration, schema, seeder, seeding, factory, factory state | تهجير (migration)، تهجيرات؛ مخطط؛ باذر (seeder)؛ بذر البيانات (seeding)؛ مصنع (factory)؛ حالة المصنع |
-| query, query builder, raw expression, scope, eager loading, lazy loading, N+1 | استعلام، منشئ الاستعلامات (query builder)، تعبير خام، نطاق (scope)، التحميل المبكر (eager loading)، التحميل الكسول (lazy loading)، N+1 |
-| relationship: one to one, one to many, many to many, has one through, has many through, polymorphic, pivot table | علاقة: واحد إلى واحد، واحد إلى متعدد، متعدد إلى متعدد، واحد عبر وسيط، متعدد عبر وسيط، متعددة الأشكال (polymorphic)، الجدول الوسيط (pivot) |
-| table, column, row, record, primary key, foreign key, index, constraint | جدول، عمود، صف، سجل، مفتاح أساسي، مفتاح أجنبي، فهرس، قيد |
-| database transaction, deadlock, lock, connection, read/write connection | معاملة (transaction)، الجمود (deadlock)، قفل، اتصال، اتصال القراءة/الكتابة |
-| accessor, mutator, cast, casting, serialization | تابع الوصول (accessor)، تابع التعديل (mutator)، تحويل النوع (cast)، التسلسل (serialization) |
-| mass assignment, soft delete, prune, touch, chunk, cursor | الإسناد الجماعي (mass assignment)، الحذف الناعم (soft delete)، التقليم (pruning)، تحديث الطابع الزمني (touch)، دفعة (chunk)، مؤشر (cursor) |
-| collection, lazy collection, paginate, pagination | مجموعة (collection)، مجموعات؛ مجموعة كسولة؛ يقسّم إلى صفحات، التقسيم إلى صفحات |
-| event, listener, subscriber, observer, dispatch, broadcast, channel | حدث، مستمع، مشترك (subscriber)، مراقب (observer)، يطلق (الحدث) / يرسل (المهمة)، بث (broadcasting)، قناة |
-| queue, job, worker, batch, chain, retry, backoff, failed job, timeout | قائمة الانتظار (queue)، قوائم الانتظار؛ مهمة (job)، مهام؛ عامل (worker)، عمّال؛ دفعة مهام (batch)؛ سلسلة مهام (chain)؛ إعادة المحاولة؛ مهلة التراجع (backoff)؛ مهمة فاشلة؛ المهلة (timeout) |
-| task scheduling, schedule, cron | جدولة المهام، جدول، cron |
-| cache, cache store, cache tag, hit / miss, key, TTL, atomic lock | ذاكرة التخزين المؤقت، التخزين المؤقت؛ مخزن؛ وسم؛ عثور / عدم عثور؛ مفتاح؛ مدة البقاء (TTL)؛ قفل ذرّي (atomic lock) |
-| driver, disk, filesystem, storage, upload, stream | مشغّل (driver)، قرص (disk)، نظام الملفات، التخزين، رفع، دفق (stream) |
-| authentication, guard, user provider, authorization, gate, policy, permission, ability | المصادقة، حارس (guard)، مزوّد المستخدمين، التفويض، بوابة (gate)، سياسة (policy)، صلاحية، قدرة (ability) |
-| encryption, hashing, token, API token, scope (OAuth), signed URL, rate limiting, throttle | التشفير، التجزئة (hashing)، رمز (token)، رمز API، نطاق (scope)، رابط موقّع (signed URL)، تحديد المعدل (rate limiting)، تقييد |
-| notification, mail, mailable, markdown mail, attachment | إشعار، بريد، صنف البريد (mailable)، بريد Markdown، مرفق |
-| localization, locale, translation string, pluralization | التعريب والترجمة (localization)، اللغة المحلية (locale)، نص الترجمة، صيغ الجمع |
-| logging, log channel, stack, context | التسجيل (logging)، قناة السجل، مكدّس (stack)، السياق (context) |
-| testing, unit / feature test, assertion, mock, fake, spy, test suite, browser test | الاختبار، اختبار وحدة / اختبار ميزة، تأكيد (assertion)، محاكاة (mock)، بديل وهمي (fake)، جاسوس (spy)، مجموعة الاختبارات، اختبار المتصفح |
-| command, console, option, argument, flag, prompt (console), prompt (AI) | أمر، سطر الأوامر، خيار، وسيط، راية (flag)، سؤال تفاعلي (prompt)، موجّه نصي (prompt) |
-| agent, tool, embedding, structured output, streaming | وكيل (agent)، أداة، تضمين (embedding)، مخرجات منظّمة، البثّ التدفّقي (streaming) |
-| environment, environment variable, configuration, config file | البيئة، متغير البيئة، الإعدادات، ملف الإعدادات |
-| production, local, deploy, server, serverless, maintenance mode, zero downtime | بيئة الإنتاج، محلي، النشر، خادم، بلا خادم (serverless)، وضع الصيانة، دون توقف |
-| starter kit, scaffold, stub, install, publish (vendor:publish) | حزمة البداية (starter kit)، يهيّئ، ملف نموذجي (stub)، يثبّت، ينشر |
-| subscription, trial, invoice, checkout, plan, price, webhook | اشتراك، فترة تجريبية، فاتورة، الدفع (checkout)، خطة، سعر، webhook |
-| asset, bundling, build, hot reload | أصل، أصول؛ التحزيم؛ البناء؛ التحديث الفوري |
-| by default, optional, required, deprecated, under the hood, out of the box | افتراضيًا، اختياري، مطلوب، مهمل، خلف الكواليس، دون إعداد مسبق |
-| syntax, code, snippet, boilerplate, wrapper | الصياغة، الشيفرة، مقتطف، شيفرة متكررة، غلاف |
-| timestamp, UUID, slug, URL, URI | الطابع الزمني، UUID، الاسم المختصر (slug)، رابط URL، URI |
-| concurrency, process, race condition, long-running | التزامن، عملية، حالة تسابق (race condition)، طويل التشغيل |
+| state | الحالة (state) |
+| function; helper function | دالة، دوال (function)؛ دالة مساعدة، دوال مساعدة |
+| class; interface; type; namespace | صنف، أصناف (class)؛ واجهة، واجهات (interface)؛ نوع، أنواع (type)؛ مساحة الأسماء (namespace) |
+| method | دالة الصنف، دوال الصنف (method): only where the sentence needs the word. It is heavy, and it comes in nearly every paragraph here, so name the method in code: «استدعِ `middleware`»، «يُرجع `get`…»، «الدالة `validate`» (allowed directly before a name in code), or rephrase. In headings: «الدوال المتاحة» (Available Methods)، «قائمة الدوال» (Method Listing). Never «تابع»، «توابع». "HTTP method / verb" is «طريقة HTTP (HTTP method)» |
+| argument; parameter | وسيط، وسائط (argument)؛ معامل، معاملات (parameter) |
+| object; instance; property; attribute; array | كائن (object)؛ نسخة (instance)؛ خاصية، خصائص (property)؛ سمة، سمات (attribute)؛ مصفوفة (array)، مصفوفة ترابطية (associative array) |
+| variable; environment variable; constant; string; boolean; integer; value | متغير (variable)؛ متغير البيئة (environment variable)؛ ثابت (constant)؛ سلسلة نصية (string)؛ قيمة منطقية (boolean)؛ عدد صحيح (integer)؛ قيمة |
+| event | حدث، أحداث (event) |
+| exception | استثناء، استثناءات (exception) |
+| request; response; server; client | طلب (request)؛ استجابة (response)؛ الخادم (server)؛ العميل (client) |
+| table; column; row; record; primary key; foreign key; index; constraint | جدول؛ عمود؛ صف؛ سجل؛ مفتاح أساسي (primary key)؛ مفتاح أجنبي (foreign key)؛ فهرس (index)؛ قيد (constraint) |
+| relationship | علاقة، علاقات (relationship) |
+| validation; validation rule | التحقق (validation)؛ قاعدة تحقق (validation rule) |
+| authentication; authorization; permission; encryption | المصادقة (authentication)؛ التفويض (authorization)؛ صلاحية (permission)؛ التشفير (encryption) |
+| localization; locale | التوطين (localization)؛ اللغة المحلية (locale) |
+| lifecycle; runtime; compile | دورة الحياة (lifecycle)؛ وقت التشغيل (runtime)؛ يصرّف (compile) |
+| asynchronous; synchronous; concurrent; parallel | غير متزامن (asynchronous)؛ متزامن (synchronous)؛ في الوقت نفسه (concurrent)؛ بالتوازي (parallel) |
+| breaking change; deprecated | تغيير كاسر (breaking change)؛ مهمل (deprecated) |
+| framework; syntax; expression; regular expression; wildcard | إطار العمل (framework)؛ الصياغة (syntax)؛ تعبير (expression)؛ تعبير نمطي (regular expression)؛ محرف بديل (wildcard) |
+| nested; fluent; race condition | متداخل (nested)؛ سلس (fluent)؛ حالة تسابق (race condition) |
+| type-hint; override; implement; escape | يحدّد النوع (type-hint)؛ يتجاوز (override)؛ ينفّذ (implement)؛ يهرّب المحارف (escape) |
+| commit, rollback (transaction) | اعتماد (commit)، تراجع (rollback) |
+| unit test; feature test; browser test | اختبار الوحدة (unit test)؛ اختبار الميزة (feature test)؛ اختبار المتصفح (browser test) |
+| command; option; flag | أمر؛ خيار؛ خيار سطر الأوامر (flag), or خيار for a flag that is not on the command line |
 
-Fixed headings: Introduction = مقدمة; Installation = التثبيت; Configuration = الإعدادات; Usage = الاستخدام; Basic Usage = الاستخدام الأساسي; Testing = الاختبار; Events = الأحداث; Available Methods = التوابع المتاحة; Method Listing = قائمة التوابع; Overview = نظرة عامة; Prerequisites = المتطلبات المسبقة; Upgrading = الترقية; Deployment = النشر; Customization = التخصيص; Quickstart = بداية سريعة. Labels in upgrade.md: Likelihood Of Impact = احتمال التأثير: High / Medium / Low / Very Low = مرتفع / متوسط / منخفض / منخفض جدًا; High Impact Changes = تغييرات عالية التأثير.
+**3. Ordinary words are Arabic without brackets:** application تطبيق، user interface واجهة المستخدم، library مكتبة، example مثال، file ملف، folder, directory مجلد، code الشيفرة، page صفحة، link رابط، button زر، form نموذج، field حقل، input المدخلات، browser متصفح، database قاعدة بيانات، connection اتصال، error خطأ، error message رسالة الخطأ، log سجل، default الافتراضي، configuration الإعدادات، performance الأداء، feature ميزة، return يُرجع، throw يرمي، register يسجّل، define يعرّف، custom مخصص، production بيئة الإنتاج، local بيئة محلية، deployment النشر، environment البيئة، documentation التوثيق، maintenance mode وضع الصيانة، password كلمة المرور، user مستخدم، email بريد إلكتروني، attachment مرفق، invoice فاتورة، price سعر، plan خطة، trial فترة تجريبية. When the page has another right word for one of these, it stays.
 
-Settled after the review (these win over earlier choices; the last pass brings all pages to them):
+A word in none of the lists: if developers normally say it in English, leave it in English; a rare word keeps the Arabic the page has, with its English in brackets at the first use in a section.
+
+Package and product names stay English without «الـ»: Laravel, Blade, Eloquent, Artisan, Composer, PHP, Livewire, Inertia, Vite, Horizon, Sanctum, Passport and the rest. Laravel is masculine: «يوفّر Laravel…».
+
+## Fixed texts
 
 | English | Arabic |
 |---|---|
-| quotation marks in prose | «…» (never "…" or “…” around Arabic prose; not inside code or attributes) |
-| the documentation | التوثيق |
-| namespace; alias; plural of property | مساحة الأسماء (namespace)؛ اسم مستعار؛ خصائص |
-| constructor / builder | الدالة البانية (constructor) / منشئ (builder) |
-| operator / worker | معامل المقارنة أو العملية (operator) / عامل (worker) |
-| HTTP verb, HTTP method | فعل HTTP، أفعال HTTP |
-| URL; URI; path | رابط URL؛ URI؛ المسار (path) مع الإنجليزية حيث يلتبس بـ route |
-| commit / rollback (transaction) | اعتماد المعاملة (commit) / التراجع عن المعاملة (rollback) |
-| concurrent / parallel / synchronous / asynchronous | متزامن مع غيره: «بالتزامن (concurrently)» / بالتوازي / متزامن (synchronous) / غير متزامن (asynchronous) |
-| fake (verb), Faking … (heading) / mock / stub (testing) | استخدام بديل وهمي (fake)، «البدائل الوهمية لـ…» / محاكاة (mock) / بديل تجريبي (stub) |
-| trait / attribute / theme / argument / media | سمة (trait) والإنجليزية معها دائمًا / سمة / مظهر (theme) / وسيط، وسائط / ملفات الوسائط (media) |
-| assert that; assertion | التأكد من أن؛ تأكيد (assertion) |
-| associative array; plural of singleton | مصفوفة ترابطية؛ نسخ وحيدة |
-| localizing (notifications, mail) | ترجمة الإشعارات، ترجمة الرسائل |
-| job chaining / serialization | سلاسل المهام / التسلسل (serialization) |
-| billable model; refund; proration; metered; billing cycle anchor | النموذج القابل للفوترة؛ ردّ المبلغ؛ التوزيع النسبي (proration)؛ حسب الاستهلاك (metered)؛ بداية دورة الفوترة |
-| turn, thread (AI conversation) | دور (turn)، محادثة (thread) |
-| authenticated; grant type; authorization code | مصادَق عليه؛ نوع المنح (grant)؛ رمز التفويض |
-| failover; polling; purge; bootstrap | التبديل عند الفشل (failover)؛ الاستطلاع (polling)؛ إزالة؛ تهيئة التطبيق (bootstrap) |
-| as (its second argument) | «وسيطًا ثانيًا» rather than «كوسيط ثانٍ» |
-| prefix + English word | attached without a space: «بـJavaScript»، «لـVue» |
-| validation rule names in lists | English |
-| page titles | the English in parentheses only where the first table lists the term with English; the same text in documentation.md |
+| Introduction; Installation; Configuration; Usage; Basic Usage | مقدمة؛ التثبيت؛ الإعدادات؛ الاستخدام؛ الاستخدام الأساسي |
+| Testing; Events; Overview; Prerequisites; Upgrading; Deployment; Customization; Quickstart | الاختبار؛ الأحداث؛ نظرة عامة؛ المتطلبات المسبقة؛ الترقية؛ النشر؛ التخصيص؛ بداية سريعة |
+| Available Methods; Method Listing | الدوال المتاحة؛ قائمة الدوال |
+| Likelihood Of Impact: High / Medium / Low / Very Low | احتمال التأثير: مرتفع / متوسط / منخفض / منخفض جدًا |
+| High / Medium / Low Impact Changes | تغييرات عالية / متوسطة / منخفضة التأثير |
+
+`documentation.md` is the menu: its texts are the titles (# heading) of the pages.
+
+## One wording on all pages
+
+| English | Always |
+|---|---|
+| the DOM | «الـ DOM»؛ after a noun without the article: «عقدة DOM»، «عنصر DOM» |
+| two components, both components | «اثنان من الـ components»، «كلا الـ components» (no Arabic dual on an English word) |
+| initial state; initial value | الحالة الابتدائية؛ القيمة الأولية |
+| console; feature flag; waterfall; call stack; stack trace | «الـ console», always: of Artisan («أوامر الـ console»)، of the browser («الـ console في المتصفح»)، the console kernel («الـ console kernel»)؛ English؛ English؛ «الـ call stack»؛ «الـ stack trace» |
+| terminal | الطرفية (terminal) |
+| declare; define; trigger (verb); render (verb) | يصرّح عن؛ يعرّف؛ يُطلق; «يعمل render للـ view»; «يعرض» for what appears |
+| option; command | خيار؛ أمر, without brackets |
+| arrow function; click handler | دالة سهمية (arrow function)؛ معالج النقر (click handler) |
+| resolve out of the container | «يستخرج … من الـ service container» |
+| parent / child model, view | «الـ model الأب (parent)»، «الـ view الابن (child)» |
+| helper `route`, `config` | «الـ helper `route`»; helper function «الدالة المساعدة `route`» |
+| facade `Cache` | «الـ facade `Cache`» |
+| lazy, eager | «بأسلوب lazy»: «يُحمَّل بأسلوب lazy» |
+| syntax | الصياغة (syntax), not الصيغة |
+| subscribe | «يعمل subscribe في …», not «لـ» |
+| metadata; API; a term in the singular | masculine: «الـ metadata الذي»، «هذا الـ API» |
+| CLI, API alone | with the article: «ينشئه الـ CLI»؛ «أمر CLI»، «Laravel CLI» without |
+| middleware | one: masculine («هذا الـ middleware يفحص»)؛ several: feminine singular («تُنفَّذ الـ middleware») |
+| middleware stack, call stack | «الـ stack» |
+| alias; authenticated user | اسم مستعار (alias)؛ «مستخدم مصادَق عليه», without brackets; the noun has them: المصادقة (authentication) |
+| redirect | «يعمل redirect للمستخدم إلى»؛ «الـ redirect» |
+| static page, static method | ثابت (static) |
+| queue a job, queue a mail | «يضع … في الـ queue» |
+| cached data | «البيانات المحفوظة في الـ cache»؛ «يحفظ … في الـ cache» |
+| hydrate, eager load | «يعمل hydrate للـ model»؛ «يحمّل العلاقات بأسلوب eager» |
+| retrieve a model, save a model | «يجلب الـ model»، «يحفظ الـ model» |
+| Blade template, Blade view, Blade directive | «الـ Blade templates»، «الـ Blade view»، «الـ Blade directives» |
+| provider of AI, sign-in; coding agent, AI agent | «الـ provider»؛ «الـ coding agents»، «الـ AI agents» |
+| anonymous component, scoped slot, dynamic component | «الـ component المجهول (anonymous)»، «الـ scoped slot»، «الـ component الديناميكي» |
+| session of Stripe (Checkout, billing portal) | «الـ Checkout session»; «خارج الجلسة (off-session)» |
+| lock; atomic lock; failover; memoized | قفل؛ «الـ atomic lock»؛ «الـ failover»؛ «الـ memoized cache» |
+| hash a password; rehash | «يعمل hash لكلمة المرور»؛ «إعادة عمل hash» |
+| concurrency | التزامن (concurrency) |
+| Stripe, Paddle, AWS and other companies as a subject | feminine or masculine as the page has it |
+| Artisan command | «أمر Artisan»؛ «أمر `make:model` في Artisan» |
+| queued listener, queued job | «الـ listener الذي يعمل في الـ queue»؛ «الـ job في الـ queue» |
+| implementation (noun); dot notation | تنفيذ (implementation)؛ «صيغة النقاط (dot notation)»: «باستخدام صيغة النقاط (dot notation)» |
+| you may, you should | «يمكنك»، «ينبغي» |
+
+## Writing
+
+- Western digits. Arabic punctuation (، ؛ ؟). Prose quotes «…». Tanween before the alif: «تلقائيًا».
+- «الـ» and the English word have a space between them: «الـ route»، «بالـ middleware»، «للـ model»، «والـ jobs». Without an article: «لـ Laravel»، «بـ Artisan».
+- English terms are masculine (الـ route يستجيب، الـ job يعمل); their plurals take the feminine singular (الـ routes تستجيب، هذه الـ jobs). «دالة»، «علاقة» and other Arabic words keep their own gender.
+- "your application's routes": «الـ routes في تطبيقك». No Arabic ending on an English word.
+- The English in brackets is the plain singular word, also after an Arabic plural: «الأصناف (class)». It stands directly after its Arabic word, also inside a phrase: «دالة (function) الـ callback»، «صنف (class) الـ model»؛ after a pair only when the pair is one word of the table: «معالج الحدث (event handler)».
+- `API`: «الـ API»، «الـ APIs», never واجهة. «واجهة المستخدم» is the user interface only.
+- A sentence or heading should not begin with inline code or an English word when an Arabic word can come first: «يوفّر Laravel…»، «الدالة `route`…».
+- No direction marks, no «تم + مصدر» chains (write the verb), no English comma after an Arabic word.
+
+## Marks
+
+- Exactly as in English: code blocks, `<a name="…"></a>` lines, heading classes such as `{.collection-method}`, `> [!NOTE]`, `{{version}}`, inline `code`, link targets, HTML tags and attributes, table shape, number of list items and paragraphs. A heading that is only a method or class name stays as it is.
+- The table of contents of a page is built from its headings: write headings that read well alone.
+- Translated: link texts, headings, table texts, `title` and `alt`.

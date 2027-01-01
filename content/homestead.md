@@ -26,20 +26,20 @@
     - [مشاركة بيئتك](#sharing-your-environment)
 - [تصحيح الأخطاء وقياس الأداء](#debugging-and-profiling)
     - [تصحيح أخطاء طلبات الويب باستخدام Xdebug](#debugging-web-requests)
-    - [تصحيح أخطاء تطبيقات سطر الأوامر](#debugging-cli-applications)
+    - [تصحيح أخطاء تطبيقات CLI](#debugging-cli-applications)
     - [قياس أداء التطبيقات باستخدام Blackfire](#profiling-applications-with-blackfire)
 - [واجهات الشبكة](#network-interfaces)
 - [توسيع Homestead](#extending-homestead)
-- [إعدادات خاصة بالمزوّد](#provider-specific-settings)
+- [إعدادات خاصة بالـ provider](#provider-specific-settings)
     - [VirtualBox](#provider-specific-virtualbox)
 
 <a name="introduction"></a>
 ## مقدمة
 
 > [!WARNING]
-> Laravel Homestead حزمة قديمة لم تعد تُصان بشكل نشط. يمكن استخدام [Laravel Sail](/docs/{{version}}/sail) بديلًا حديثًا.
+> Laravel Homestead هو package قديم لم يعد يُصان بشكل نشط. يمكن استخدام [Laravel Sail](/docs/{{version}}/sail) بديلًا حديثًا.
 
-يسعى Laravel إلى جعل تجربة التطوير بلغة PHP ممتعة بالكامل، بما في ذلك بيئة التطوير المحلية لديك. [Laravel Homestead](https://github.com/laravel/homestead) صندوق Vagrant رسمي مُعدّ مسبقًا يوفّر لك بيئة تطوير رائعة دون الحاجة إلى تثبيت PHP أو خادم ويب أو أي برنامج خادم آخر على جهازك المحلي.
+يسعى Laravel إلى جعل تجربة التطوير بلغة PHP ممتعة بالكامل، بما في ذلك بيئة التطوير المحلية لديك. [Laravel Homestead](https://github.com/laravel/homestead) صندوق Vagrant رسمي مُعدّ مسبقًا يوفّر لك بيئة تطوير رائعة دون الحاجة إلى تثبيت PHP أو خادم (server) ويب أو أي برنامج خادم آخر على جهازك المحلي.
 
 يوفّر [Vagrant](https://www.vagrantup.com) طريقة بسيطة وأنيقة لإدارة الأجهزة الافتراضية وتجهيزها (provisioning). وصناديق Vagrant قابلة للتخلص منها بالكامل. فإذا حدث خطأ ما، يمكنك تدمير الصندوق وإعادة إنشائه في دقائق!
 
@@ -146,19 +146,19 @@
 <a name="first-steps"></a>
 ### الخطوات الأولى
 
-قبل تشغيل بيئة Homestead، يجب أن تثبّت [Vagrant](https://developer.hashicorp.com/vagrant/downloads) بالإضافة إلى أحد المزوّدين (providers) المدعومين التاليين:
+قبل تشغيل بيئة Homestead، يجب أن تثبّت [Vagrant](https://developer.hashicorp.com/vagrant/downloads) بالإضافة إلى أحد الـ providers المدعومة التالية:
 
 - [VirtualBox 6.1.x](https://www.virtualbox.org/wiki/Download_Old_Builds_6_1)
 - [Parallels](https://www.parallels.com/products/desktop/)
 
 توفّر جميع هذه البرامج مثبّتات رسومية سهلة الاستخدام لجميع أنظمة التشغيل الشائعة.
 
-لاستخدام مزوّد Parallels، ستحتاج إلى تثبيت [إضافة Parallels لـVagrant](https://github.com/Parallels/vagrant-parallels). وهي مجانية.
+لاستخدام الـ provider Parallels، ستحتاج إلى تثبيت [الـ plugin الخاص بـ Parallels في Vagrant](https://github.com/Parallels/vagrant-parallels). وهي مجانية.
 
 <a name="installing-homestead"></a>
 #### تثبيت Homestead
 
-يمكنك تثبيت Homestead باستنساخ مستودع Homestead على جهازك المضيف. يُفضَّل استنساخ المستودع داخل مجلد `Homestead` في مجلدك «الرئيسي» (home)، لأن الجهاز الافتراضي لـHomestead سيعمل مضيفًا لجميع تطبيقات Laravel لديك. وسنشير إلى هذا المجلد في هذا التوثيق باسم «مجلد Homestead»:
+يمكنك تثبيت Homestead باستنساخ مستودع Homestead على جهازك المضيف. يُفضَّل استنساخ المستودع داخل مجلد `Homestead` في مجلدك «الرئيسي» (home)، لأن الجهاز الافتراضي لـ Homestead سيعمل مضيفًا لجميع تطبيقات Laravel لديك. وسنشير إلى هذا المجلد في هذا التوثيق باسم «مجلد Homestead»:
 
 ```shell
 git clone https://github.com/laravel/homestead.git ~/Homestead
@@ -186,14 +186,14 @@ init.bat
 ### إعداد Homestead
 
 <a name="setting-your-provider"></a>
-#### تحديد المزوّد
+#### تحديد الـ provider
 
-يحدد المفتاح `provider` في ملف `Homestead.yaml` مزوّد Vagrant الذي ينبغي استخدامه: `virtualbox` أو `parallels`:
+يحدد المفتاح `provider` في ملف `Homestead.yaml` الـ Vagrant provider الذي ينبغي استخدامه: `virtualbox` أو `parallels`:
 
     provider: virtualbox
 
 > [!WARNING]
-> إذا كنت تستخدم Apple Silicon فإن مزوّد Parallels مطلوب.
+> إذا كنت تستخدم Apple Silicon فإن الـ provider Parallels مطلوب.
 
 <a name="configuring-shared-folders"></a>
 #### إعداد المجلدات المشتركة
@@ -207,7 +207,7 @@ folders:
 ```
 
 > [!WARNING]
-> ينبغي ألا يستخدم مستخدمو Windows صيغة المسار `~/`، وعليهم بدلًا من ذلك استخدام المسار الكامل لمشروعهم، مثل `C:\Users\user\Code\project1`.
+> ينبغي ألا يستخدم مستخدمو Windows صياغة (syntax) المسار `~/`، وعليهم بدلًا من ذلك استخدام المسار الكامل لمشروعهم، مثل `C:\Users\user\Code\project1`.
 
 ينبغي دائمًا ربط كل تطبيق بمجلده الخاص بدلًا من ربط مجلد كبير واحد يحتوي على جميع تطبيقاتك. فعند ربط مجلد، يجب على الجهاز الافتراضي تتبّع جميع عمليات إدخال/إخراج القرص (disk IO) لـ*كل* ملف في المجلد. وقد يتراجع الأداء لديك إذا كان في المجلد عدد كبير من الملفات:
 
@@ -232,7 +232,7 @@ folders:
 ```
 
 > [!WARNING]
-> عند استخدام NFS على Windows، يُفضَّل أن تثبّت الإضافة [vagrant-winnfsd](https://github.com/winnfsd/vagrant-winnfsd). تحافظ هذه الإضافة على صلاحيات المستخدم / المجموعة الصحيحة للملفات والمجلدات داخل الجهاز الافتراضي لـHomestead.
+> عند استخدام NFS على Windows، يُفضَّل أن تثبّت الـ plugin [vagrant-winnfsd](https://github.com/winnfsd/vagrant-winnfsd). يحافظ هذا الـ plugin على صلاحيات (permission) المستخدم / المجموعة الصحيحة للملفات والمجلدات داخل الجهاز الافتراضي لـ Homestead.
 
 ويمكنك أيضًا تمرير أي خيارات تدعمها [المجلدات المتزامنة (Synced Folders)](https://developer.hashicorp.com/vagrant/docs/synced-folders/basic_usage) في Vagrant بسردها تحت المفتاح `options`:
 
@@ -249,7 +249,7 @@ folders:
 <a name="configuring-nginx-sites"></a>
 ### إعداد مواقع Nginx
 
-لست على دراية بـNginx؟ لا مشكلة. تتيح لك الخاصية `sites` في ملف `Homestead.yaml` ربط «نطاق» (domain) بمجلد في بيئة Homestead بسهولة. وقد أُدرج مثال لإعداد موقع في ملف `Homestead.yaml`. ومرة أخرى، يمكنك إضافة ما تحتاجه من المواقع إلى بيئة Homestead. ويمكن أن يكون Homestead بيئة افتراضية مريحة لكل تطبيق Laravel تعمل عليه:
+لست على دراية بـ Nginx؟ لا مشكلة. تتيح لك الخاصية `sites` في ملف `Homestead.yaml` ربط «نطاق» (domain) بمجلد في بيئة Homestead بسهولة. وقد أُدرج مثال لإعداد موقع في ملف `Homestead.yaml`. ومرة أخرى، يمكنك إضافة ما تحتاجه من المواقع إلى بيئة Homestead. ويمكن أن يكون Homestead بيئة افتراضية مريحة لكل تطبيق Laravel تعمل عليه:
 
 ```yaml
 sites:
@@ -257,7 +257,7 @@ sites:
       to: /home/vagrant/project1/public
 ```
 
-إذا غيّرت الخاصية `sites` بعد تجهيز الجهاز الافتراضي لـHomestead، فعليك تنفيذ الأمر `vagrant reload --provision` في الطرفية لتحديث إعدادات Nginx على الجهاز الافتراضي.
+إذا غيّرت الخاصية `sites` بعد تجهيز الجهاز الافتراضي لـ Homestead، فعليك تنفيذ الأمر `vagrant reload --provision` في الطرفية (terminal) لتحديث إعدادات Nginx على الجهاز الافتراضي.
 
 > [!WARNING]
 > سكربتات Homestead مبنية لتكون متماثلة التنفيذ (idempotent) قدر الإمكان. ومع ذلك، إذا واجهت مشكلات أثناء التجهيز فعليك تدمير الجهاز وإعادة بنائه بتنفيذ الأمر `vagrant destroy && vagrant up`.
@@ -267,7 +267,7 @@ sites:
 
 ينشر Homestead أسماء المضيفين باستخدام `mDNS` لحلّها تلقائيًا. فإذا ضبطت `hostname: homestead` في ملف `Homestead.yaml`، فسيكون المضيف متاحًا على `homestead.local`. تتضمن أنظمة macOS وiOS وتوزيعات Linux المكتبية دعم `mDNS` افتراضيًا. وإذا كنت تستخدم Windows، فيجب أن تثبّت [Bonjour Print Services for Windows](https://support.apple.com/kb/DL999?viewlocale=en_US&locale=en_US).
 
-يكون استخدام أسماء المضيفين التلقائية أنسب مع [التثبيت لكل مشروع](#per-project-installation) لـHomestead. وإذا كنت تستضيف عدة مواقع على نسخة Homestead واحدة، فيمكنك إضافة «نطاقات» مواقعك إلى ملف `hosts` على جهازك. سيعيد ملف `hosts` توجيه الطلبات الموجَّهة إلى مواقع Homestead إلى الجهاز الافتراضي لـHomestead. وفي macOS وLinux يوجد هذا الملف في `/etc/hosts`. وفي Windows يوجد في `C:\Windows\System32\drivers\etc\hosts`. وستبدو الأسطر التي تضيفها إلى هذا الملف كما يلي:
+يكون استخدام أسماء المضيفين التلقائية أنسب مع [التثبيت لكل مشروع](#per-project-installation) لـ Homestead. وإذا كنت تستضيف عدة مواقع على نسخة (instance) Homestead واحدة، فيمكنك إضافة «نطاقات» مواقعك إلى ملف `hosts` على جهازك. سيعيد ملف `hosts` توجيه الطلبات (request) الموجَّهة إلى مواقع Homestead إلى الجهاز الافتراضي لـ Homestead. وفي macOS وLinux يوجد هذا الملف في `/etc/hosts`. وفي Windows يوجد في `C:\Windows\System32\drivers\etc\hosts`. وستبدو الأسطر التي تضيفها إلى هذا الملف كما يلي:
 
 ```text
 192.168.56.56  homestead.test
@@ -304,9 +304,9 @@ services:
 <a name="per-project-installation"></a>
 ### التثبيت لكل مشروع
 
-بدلًا من تثبيت Homestead على مستوى النظام ومشاركة الجهاز الافتراضي نفسه بين جميع مشاريعك، يمكنك إعداد نسخة Homestead لكل مشروع تديره. قد يكون تثبيت Homestead لكل مشروع مفيدًا إذا أردت إرفاق ملف `Vagrantfile` بمشروعك، مما يتيح للآخرين العاملين على المشروع تنفيذ `vagrant up` فور استنساخ مستودعه.
+بدلًا من تثبيت Homestead على مستوى النظام ومشاركة الجهاز الافتراضي نفسه بين جميع مشاريعك، يمكنك إعداد نسخة (instance) Homestead لكل مشروع تديره. قد يكون تثبيت Homestead لكل مشروع مفيدًا إذا أردت إرفاق ملف `Vagrantfile` بمشروعك، مما يتيح للآخرين العاملين على المشروع تنفيذ `vagrant up` فور استنساخ مستودعه.
 
-يمكنك تثبيت Homestead في مشروعك باستخدام مدير الحزم Composer:
+يمكنك تثبيت Homestead في مشروعك باستخدام مدير الـ packages Composer:
 
 ```shell
 composer require laravel/homestead --dev
@@ -322,12 +322,12 @@ php vendor/bin/homestead make
 vendor\\bin\\homestead make
 ```
 
-بعد ذلك، نفّذ الأمر `vagrant up` في الطرفية وافتح مشروعك على `http://homestead.test` في متصفحك. تذكّر أنك ستظل بحاجة إلى إضافة مدخل في ملف `/etc/hosts` للنطاق `homestead.test` أو لأي نطاق تختاره إذا كنت لا تستخدم [حل أسماء المضيفين](#hostname-resolution) التلقائي.
+بعد ذلك، نفّذ الأمر `vagrant up` في الطرفية (terminal) وافتح مشروعك على `http://homestead.test` في متصفحك. تذكّر أنك ستظل بحاجة إلى إضافة مدخل في ملف `/etc/hosts` للنطاق `homestead.test` أو لأي نطاق تختاره إذا كنت لا تستخدم [حل أسماء المضيفين](#hostname-resolution) التلقائي.
 
 <a name="installing-optional-features"></a>
 ### تثبيت الميزات الاختيارية
 
-تُثبَّت البرامج الاختيارية باستخدام الخيار `features` في ملف `Homestead.yaml`. يمكن تفعيل معظم الميزات أو تعطيلها بقيمة منطقية، بينما تتيح بعض الميزات عدة خيارات إعداد:
+تُثبَّت البرامج الاختيارية باستخدام الخيار `features` في ملف `Homestead.yaml`. يمكن تفعيل معظم الميزات أو تعطيلها بقيمة منطقية (boolean)، بينما تتيح بعض الميزات عدة خيارات إعداد:
 
 ```yaml
 features:
@@ -373,7 +373,7 @@ features:
 <a name="elasticsearch"></a>
 #### Elasticsearch
 
-يمكنك تحديد إصدار مدعوم من Elasticsearch، ويجب أن يكون رقم إصدار دقيقًا (major.minor.patch). سيُنشئ التثبيت الافتراضي عنقودًا (cluster) باسم «homestead». ينبغي ألا تمنح Elasticsearch أكثر من نصف ذاكرة نظام التشغيل، لذا تأكد من أن الجهاز الافتراضي لـHomestead لديك يملك ضعف ما خُصّص لـElasticsearch على الأقل.
+يمكنك تحديد إصدار مدعوم من Elasticsearch، ويجب أن يكون رقم إصدار دقيقًا (major.minor.patch). سيُنشئ التثبيت الافتراضي عنقودًا (cluster) باسم «homestead». ينبغي ألا تمنح Elasticsearch أكثر من نصف ذاكرة نظام التشغيل، لذا تأكد من أن الجهاز الافتراضي لـ Homestead لديك يملك ضعف ما خُصّص لـ Elasticsearch على الأقل.
 
 > [!NOTE]
 > اطّلع على [توثيق Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current) لتتعلم كيفية تخصيص إعداداتك.
@@ -381,29 +381,29 @@ features:
 <a name="mariadb"></a>
 #### MariaDB
 
-يؤدي تفعيل MariaDB إلى إزالة MySQL وتثبيت MariaDB. ينبغي أن يستخدم تطبيقك مشغّل (driver) قاعدة البيانات `mariadb` بدلًا من `mysql`: كلاهما سيتصل، لكن المشغّل `mariadb` وحده يولّد عبارات SQL الخاصة بـMariaDB، مثل استعلامات المسافة المتجهية (vector distance).
+يؤدي تفعيل MariaDB إلى إزالة MySQL وتثبيت MariaDB. ينبغي أن يستخدم تطبيقك الـ driver `mariadb` لقاعدة البيانات بدلًا من `mysql`: كلاهما سيتصل، لكن الـ driver `mariadb` وحده يولّد عبارات SQL الخاصة بـ MariaDB، مثل الـ queries الخاصة بالمسافة المتجهية (vector distance).
 
 <a name="mongodb"></a>
 #### MongoDB
 
-سيضبط التثبيت الافتراضي لـMongoDB اسم مستخدم قاعدة البيانات على `homestead` وكلمة المرور المقابلة على `secret`.
+سيضبط التثبيت الافتراضي لـ MongoDB اسم مستخدم قاعدة البيانات على `homestead` وكلمة المرور المقابلة على `secret`.
 
 <a name="neo4j"></a>
 #### Neo4j
 
-سيضبط التثبيت الافتراضي لـNeo4j اسم مستخدم قاعدة البيانات على `homestead` وكلمة المرور المقابلة على `secret`. للوصول إلى متصفح Neo4j، افتح `http://homestead.test:7474` في متصفحك. والمنافذ `7687` (Bolt) و`7474` (HTTP) و`7473` (HTTPS) جاهزة لخدمة الطلبات من عميل Neo4j.
+سيضبط التثبيت الافتراضي لـ Neo4j اسم مستخدم قاعدة البيانات على `homestead` وكلمة المرور المقابلة على `secret`. للوصول إلى متصفح Neo4j، افتح `http://homestead.test:7474` في متصفحك. والمنافذ `7687` (Bolt) و`7474` (HTTP) و`7473` (HTTPS) جاهزة لخدمة الطلبات (request) من عميل (client) Neo4j.
 
 <a name="aliases"></a>
 ### الأسماء المستعارة
 
-يمكنك إضافة أسماء مستعارة (aliases) لـBash إلى الجهاز الافتراضي لـHomestead بتعديل ملف `aliases` في مجلد Homestead:
+يمكنك إضافة أسماء مستعارة (alias) لـ Bash إلى الجهاز الافتراضي لـ Homestead بتعديل ملف `aliases` في مجلد Homestead:
 
 ```shell
 alias c='clear'
 alias ..='cd ..'
 ```
 
-بعد تحديث ملف `aliases`، ينبغي أن تعيد تجهيز الجهاز الافتراضي لـHomestead بالأمر `vagrant reload --provision`. وهذا يضمن توفر أسمائك المستعارة الجديدة على الجهاز.
+بعد تحديث ملف `aliases`، ينبغي أن تعيد تجهيز الجهاز الافتراضي لـ Homestead بالأمر `vagrant reload --provision`. وهذا يضمن توفر أسمائك المستعارة الجديدة على الجهاز.
 
 <a name="updating-homestead"></a>
 ## تحديث Homestead
@@ -422,9 +422,9 @@ git fetch
 git pull origin release
 ```
 
-تسحب هذه الأوامر أحدث شيفرة Homestead من مستودع GitHub، وتجلب أحدث الوسوم (tags)، ثم تنتقل إلى أحدث إصدار موسوم. يمكنك العثور على رقم أحدث إصدار مستقر في [صفحة إصدارات Homestead على GitHub](https://github.com/laravel/homestead/releases).
+تسحب هذه الأوامر أحدث شيفرة Homestead من مستودع GitHub، وتجلب أحدث الوسوم (tag)، ثم تنتقل إلى أحدث إصدار موسوم. يمكنك العثور على رقم أحدث إصدار مستقر في [صفحة إصدارات Homestead على GitHub](https://github.com/laravel/homestead/releases).
 
-وإذا ثبّت Homestead عبر ملف `composer.json` الخاص بمشروعك، فتأكد من أن ملف `composer.json` يحتوي على `"laravel/homestead": "^12"` ثم حدّث تبعياتك:
+وإذا ثبّت Homestead عبر ملف `composer.json` الخاص بمشروعك، فتأكد من أن ملف `composer.json` يحتوي على `"laravel/homestead": "^12"` ثم حدّث الـ dependencies:
 
 ```shell
 composer update
@@ -446,7 +446,7 @@ bash init.sh
 init.bat
 ```
 
-وأخيرًا، ستحتاج إلى إعادة توليد الجهاز الافتراضي لـHomestead للاستفادة من أحدث تثبيت لـVagrant:
+وأخيرًا، ستحتاج إلى إعادة توليد الجهاز الافتراضي لـ Homestead للاستفادة من أحدث تثبيت لـ Vagrant:
 
 ```shell
 vagrant up
@@ -488,7 +488,7 @@ sites:
 <a name="site-types"></a>
 #### أنواع المواقع
 
-يدعم Homestead عدة «أنواع» من المواقع تتيح لك تشغيل مشاريع غير مبنية على Laravel بسهولة. فعلى سبيل المثال، يمكننا إضافة تطبيق Statamic إلى Homestead بسهولة باستخدام نوع الموقع `statamic`:
+يدعم Homestead عدة «أنواع» (type) من المواقع تتيح لك تشغيل مشاريع غير مبنية على Laravel بسهولة. فعلى سبيل المثال، يمكننا إضافة تطبيق Statamic إلى Homestead بسهولة باستخدام نوع الموقع `statamic`:
 
 ```yaml
 sites:
@@ -497,7 +497,7 @@ sites:
       type: "statamic"
 ```
 
-أنواع المواقع المتاحة هي: `apache` و`apache-proxy` و`apigility` و`expressive` و`laravel` (الافتراضي) و`proxy` (لـnginx) و`silverstripe` و`statamic` و`symfony2` و`symfony4` و`zf`.
+أنواع المواقع المتاحة هي: `apache` و`apache-proxy` و`apigility` و`expressive` و`laravel` (الافتراضي) و`proxy` (لـ nginx) و`silverstripe` و`statamic` و`symfony2` و`symfony4` و`zf`.
 
 <a name="site-parameters"></a>
 #### معاملات الموقع
@@ -516,7 +516,7 @@ sites:
 <a name="environment-variables"></a>
 ### متغيرات البيئة
 
-يمكنك تعريف متغيرات بيئة عامة بإضافتها إلى ملف `Homestead.yaml`:
+يمكنك تعريف متغيرات بيئة (environment variable) عامة بإضافتها إلى ملف `Homestead.yaml`:
 
 ```yaml
 variables:
@@ -580,7 +580,7 @@ sites:
       php: "7.1"
 ```
 
-[داخل الجهاز الافتراضي لـHomestead](#connecting-via-ssh)، يمكنك استخدام أي من إصدارات PHP المدعومة عبر سطر الأوامر (CLI):
+[داخل الجهاز الافتراضي لـ Homestead](#connecting-via-ssh)، يمكنك استخدام أي من إصدارات PHP المدعومة عبر الـ CLI:
 
 ```shell
 php5.6 artisan list
@@ -595,7 +595,7 @@ php8.2 artisan list
 php8.3 artisan list
 ```
 
-ويمكنك تغيير إصدار PHP الافتراضي المستخدم في سطر الأوامر بتنفيذ الأوامر التالية من داخل الجهاز الافتراضي لـHomestead:
+ويمكنك تغيير إصدار PHP الافتراضي الذي يستخدمه الـ CLI بتنفيذ الأوامر التالية من داخل الجهاز الافتراضي لـ Homestead:
 
 ```shell
 php56
@@ -613,7 +613,7 @@ php83
 <a name="connecting-to-databases"></a>
 ### الاتصال بقواعد البيانات
 
-تُعدّ قاعدة بيانات `homestead` جاهزة لكل من MySQL وPostgreSQL دون إعداد مسبق. وللاتصال بقاعدة بيانات MySQL أو PostgreSQL من عميل قواعد البيانات على جهازك المضيف، اتصل بالعنوان `127.0.0.1` على المنفذ `33060` (MySQL) أو `54320` (PostgreSQL). واسم المستخدم وكلمة المرور لكلتا القاعدتين هما `homestead` / `secret`.
+تُعدّ قاعدة بيانات `homestead` جاهزة لكل من MySQL وPostgreSQL دون إعداد مسبق. وللاتصال بقاعدة بيانات MySQL أو PostgreSQL من عميل (client) قواعد البيانات على جهازك المضيف، اتصل بالعنوان `127.0.0.1` على المنفذ `33060` (MySQL) أو `54320` (PostgreSQL). واسم المستخدم وكلمة المرور لكلتا القاعدتين هما `homestead` / `secret`.
 
 > [!WARNING]
 > ينبغي ألا تستخدم هذه المنافذ غير القياسية إلا عند الاتصال بقواعد البيانات من جهازك المضيف. أما في ملف إعدادات `database` في تطبيق Laravel فستستخدم المنفذين الافتراضيين 3306 و5432 لأن Laravel يعمل _داخل_ الجهاز الافتراضي.
@@ -621,7 +621,7 @@ php83
 <a name="database-backups"></a>
 ### النسخ الاحتياطي لقواعد البيانات
 
-يمكن لـHomestead نسخ قواعد بياناتك احتياطيًا تلقائيًا عند تدمير الجهاز الافتراضي لـHomestead. ولاستخدام هذه الميزة، يجب أن تستخدم Vagrant بالإصدار 2.1.0 أو أحدث. أما إذا كنت تستخدم إصدارًا أقدم من Vagrant، فيجب أن تثبّت الإضافة `vagrant-triggers`. ولتفعيل النسخ الاحتياطي التلقائي لقواعد البيانات، أضف السطر التالي إلى ملف `Homestead.yaml`:
+يمكن لـ Homestead نسخ قواعد بياناتك احتياطيًا تلقائيًا عند تدمير الجهاز الافتراضي لـ Homestead. ولاستخدام هذه الميزة، يجب أن تستخدم Vagrant بالإصدار 2.1.0 أو أحدث. أما إذا كنت تستخدم إصدارًا أقدم من Vagrant، فيجب أن تثبّت الـ plugin `vagrant-triggers`. ولتفعيل النسخ الاحتياطي التلقائي لقواعد البيانات، أضف السطر التالي إلى ملف `Homestead.yaml`:
 
 ```yaml
 backup: true
@@ -632,7 +632,7 @@ backup: true
 <a name="configuring-cron-schedules"></a>
 ### إعداد جداول Cron
 
-يوفّر Laravel طريقة مريحة [لجدولة مهام cron](/docs/{{version}}/scheduling) بجدولة أمر Artisan واحد هو `schedule:run` يعمل كل دقيقة. سيفحص الأمر `schedule:run` جدول المهام المعرَّف في ملف `routes/console.php` ليحدد المهام المجدولة التي ينبغي تشغيلها.
+يوفّر Laravel طريقة مريحة [لجدولة الـ cron jobs](/docs/{{version}}/scheduling) بجدولة أمر Artisan واحد هو `schedule:run` يعمل كل دقيقة. سيفحص الأمر `schedule:run` جدول الـ jobs المعرَّف في ملف `routes/console.php` ليحدد المهام المجدولة التي ينبغي تشغيلها.
 
 وإذا أردت تشغيل الأمر `schedule:run` لموقع في Homestead، فيمكنك ضبط الخيار `schedule` على `true` عند تعريف الموقع:
 
@@ -643,7 +643,7 @@ sites:
       schedule: true
 ```
 
-ستُعرَّف مهمة cron الخاصة بالموقع في المجلد `/etc/cron.d` داخل الجهاز الافتراضي لـHomestead.
+سيُعرَّف الـ cron job الخاص بالموقع في المجلد `/etc/cron.d` داخل الجهاز الافتراضي لـ Homestead.
 
 <a name="configuring-mailpit"></a>
 ### إعداد Mailpit
@@ -664,7 +664,7 @@ MAIL_ENCRYPTION=null
 <a name="configuring-minio"></a>
 ### إعداد Minio
 
-[Minio](https://github.com/minio/minio) خادم تخزين كائنات مفتوح المصدر بواجهة API متوافقة مع Amazon S3. لتثبيت Minio، حدّث ملف `Homestead.yaml` بخيار الإعداد التالي في قسم [features](#installing-optional-features):
+[Minio](https://github.com/minio/minio) خادم (server) تخزين كائنات (object) مفتوح المصدر يوفّر API متوافقًا مع Amazon S3. لتثبيت Minio، حدّث ملف `Homestead.yaml` بخيار الإعداد التالي في قسم [features](#installing-optional-features):
 
     minio: true
 
@@ -680,7 +680,7 @@ AWS_SECRET_ACCESS_KEY=secretkey
 AWS_DEFAULT_REGION=us-east-1
 ```
 
-ولتجهيز دلاء (buckets) «S3» تعمل بواسطة Minio، أضف التوجيه `buckets` إلى ملف `Homestead.yaml`. وبعد تعريف الدلاء، ينبغي أن تنفّذ الأمر `vagrant reload --provision` في الطرفية:
+ولتجهيز دلاء (bucket) «S3» تعمل بواسطة Minio، أضف التوجيه `buckets` إلى ملف `Homestead.yaml`. وبعد تعريف الدلاء، ينبغي أن تنفّذ الأمر `vagrant reload --provision` في الطرفية (terminal):
 
 ```yaml
 buckets:
@@ -702,14 +702,14 @@ features:
     - webdriver: true
 ```
 
-بعد تفعيل الميزة `webdriver`، ينبغي أن تنفّذ الأمر `vagrant reload --provision` في الطرفية.
+بعد تفعيل الميزة `webdriver`، ينبغي أن تنفّذ الأمر `vagrant reload --provision` في الطرفية (terminal).
 
 <a name="sharing-your-environment"></a>
 ### مشاركة بيئتك
 
 قد ترغب أحيانًا في مشاركة ما تعمل عليه حاليًا مع زملائك أو مع عميل. يدعم Vagrant ذلك بشكل مدمج عبر الأمر `vagrant share`؛ لكنه لن يعمل إذا كانت لديك عدة مواقع مُعدّة في ملف `Homestead.yaml`.
 
-ولحل هذه المشكلة، يتضمن Homestead أمر `share` خاصًا به. للبدء، [اتصل بالجهاز الافتراضي لـHomestead عبر SSH](#connecting-via-ssh) بتنفيذ `vagrant ssh` ثم نفّذ الأمر `share homestead.test`. سيشارك هذا الأمر الموقع `homestead.test` من ملف إعدادات `Homestead.yaml`. ويمكنك استبدال `homestead.test` بأي من مواقعك الأخرى المُعدّة:
+ولحل هذه المشكلة، يتضمن Homestead أمر `share` خاصًا به. للبدء، [اتصل بالجهاز الافتراضي لـ Homestead عبر SSH](#connecting-via-ssh) بتنفيذ `vagrant ssh` ثم نفّذ الأمر `share homestead.test`. سيشارك هذا الأمر الموقع `homestead.test` من ملف إعدادات `Homestead.yaml`. ويمكنك استبدال `homestead.test` بأي من مواقعك الأخرى المُعدّة:
 
 ```shell
 share homestead.test
@@ -732,17 +732,17 @@ share homestead.test -region=eu -subdomain=laravel
 <a name="debugging-web-requests"></a>
 ### تصحيح أخطاء طلبات الويب باستخدام Xdebug
 
-يتضمن Homestead دعمًا للتصحيح خطوة بخطوة باستخدام [Xdebug](https://xdebug.org). فعلى سبيل المثال، يمكنك فتح صفحة في متصفحك فتتصل PHP ببيئة التطوير المتكاملة (IDE) لديك لتتيح لك فحص الشيفرة قيد التشغيل وتعديلها.
+يتضمن Homestead دعمًا للتصحيح خطوة بخطوة باستخدام [Xdebug](https://xdebug.org). فعلى سبيل المثال، يمكنك فتح صفحة في متصفحك فتتصل PHP بالـ IDE لديك لتتيح لك فحص الشيفرة قيد التشغيل وتعديلها.
 
-افتراضيًا، يكون Xdebug قيد التشغيل وجاهزًا لقبول الاتصالات. وإذا احتجت إلى تفعيل Xdebug في سطر الأوامر، فنفّذ الأمر `sudo phpenmod xdebug` داخل الجهاز الافتراضي لـHomestead. بعد ذلك، اتبع تعليمات بيئة التطوير المتكاملة (IDE) لديك لتفعيل التصحيح. وأخيرًا، اضبط متصفحك لتشغيل Xdebug باستخدام إضافة للمتصفح أو [إشارة مرجعية برمجية (bookmarklet)](https://www.jetbrains.com/phpstorm/marklets/).
+افتراضيًا، يكون Xdebug قيد التشغيل وجاهزًا لقبول الاتصالات. وإذا احتجت إلى تفعيل Xdebug على الـ CLI، فنفّذ الأمر `sudo phpenmod xdebug` داخل الجهاز الافتراضي لـ Homestead. بعد ذلك، اتبع تعليمات الـ IDE لديك لتفعيل التصحيح. وأخيرًا، اضبط متصفحك لتشغيل Xdebug باستخدام إضافة للمتصفح أو [إشارة مرجعية برمجية (bookmarklet)](https://www.jetbrains.com/phpstorm/marklets/).
 
 > [!WARNING]
-> يتسبب Xdebug في بطء تشغيل PHP بشكل ملحوظ. ولتعطيل Xdebug، نفّذ `sudo phpdismod xdebug` داخل الجهاز الافتراضي لـHomestead ثم أعد تشغيل خدمة FPM.
+> يتسبب Xdebug في بطء تشغيل PHP بشكل ملحوظ. ولتعطيل Xdebug، نفّذ `sudo phpdismod xdebug` داخل الجهاز الافتراضي لـ Homestead ثم أعد تشغيل خدمة FPM.
 
 <a name="autostarting-xdebug"></a>
 #### تشغيل Xdebug تلقائيًا
 
-عند تصحيح أخطاء اختبارات وظيفية ترسل طلبات إلى خادم الويب، يكون من الأسهل تشغيل التصحيح تلقائيًا بدلًا من تعديل الاختبارات لتمرير ترويسة أو ملف تعريف ارتباط (cookie) مخصص يُشغّل التصحيح. ولإجبار Xdebug على البدء تلقائيًا، عدّل الملف `/etc/php/7.x/fpm/conf.d/20-xdebug.ini` داخل الجهاز الافتراضي لـHomestead وأضف الإعدادات التالية:
+عند تصحيح أخطاء اختبارات وظيفية ترسل طلبات (request) إلى خادم (server) الويب، يكون من الأسهل تشغيل التصحيح تلقائيًا بدلًا من تعديل الاختبارات لتمرير header أو cookie مخصص يُشغّل التصحيح. ولإجبار Xdebug على البدء تلقائيًا، عدّل الملف `/etc/php/7.x/fpm/conf.d/20-xdebug.ini` داخل الجهاز الافتراضي لـ Homestead وأضف الإعدادات التالية:
 
 ```ini
 ; If Homestead.yaml contains a different subnet for the IP address, this address may be different...
@@ -752,9 +752,9 @@ xdebug.start_with_request = yes
 ```
 
 <a name="debugging-cli-applications"></a>
-### تصحيح أخطاء تطبيقات سطر الأوامر
+### تصحيح أخطاء تطبيقات CLI
 
-لتصحيح أخطاء تطبيق PHP يعمل في سطر الأوامر، استخدم الاسم المستعار `xphp` في shell داخل الجهاز الافتراضي لـHomestead:
+لتصحيح أخطاء تطبيق CLI بلغة PHP، استخدم الاسم المستعار `xphp` في shell داخل الجهاز الافتراضي لـ Homestead:
 
 ```shell
 xphp /path/to/script
@@ -763,7 +763,7 @@ xphp /path/to/script
 <a name="profiling-applications-with-blackfire"></a>
 ### قياس أداء التطبيقات باستخدام Blackfire
 
-[Blackfire](https://blackfire.io/docs/introduction) خدمة لقياس أداء (profiling) طلبات الويب وتطبيقات سطر الأوامر. وتوفّر واجهة مستخدم تفاعلية تعرض بيانات القياس في مخططات استدعاءات (call-graphs) وخطوط زمنية. وهي مبنية للاستخدام في بيئات التطوير والتجهيز (staging) والإنتاج، دون أي عبء على المستخدمين النهائيين. بالإضافة إلى ذلك، يوفّر Blackfire فحوصات للأداء والجودة والأمان على الشيفرة وإعدادات `php.ini`.
+[Blackfire](https://blackfire.io/docs/introduction) خدمة لقياس أداء (profiling) طلبات (request) الويب وتطبيقات CLI. وتوفّر واجهة مستخدم تفاعلية تعرض بيانات القياس في مخططات استدعاءات (call-graphs) وخطوط زمنية. وهي مبنية للاستخدام في بيئات التطوير والتجهيز (staging) والإنتاج، دون أي عبء على المستخدمين النهائيين. بالإضافة إلى ذلك، يوفّر Blackfire فحوصات للأداء والجودة والأمان على الشيفرة وإعدادات `php.ini`.
 
 [Blackfire Player](https://blackfire.io/docs/player/index) تطبيق مفتوح المصدر للزحف على الويب واختباره واستخلاص البيانات منه، ويمكنه العمل مع Blackfire لكتابة سيناريوهات قياس الأداء برمجيًا.
 
@@ -778,12 +778,12 @@ features:
         client_token: "client_value"
 ```
 
-تتطلب بيانات اعتماد خادم Blackfire وبيانات اعتماد العميل [حساب Blackfire](https://blackfire.io/signup). ويوفّر Blackfire خيارات متعددة لقياس أداء تطبيق، منها أداة سطر أوامر وإضافة للمتصفح. يُرجى [مراجعة توثيق Blackfire لمزيد من التفاصيل](https://blackfire.io/docs/php/integrations/laravel/index).
+تتطلب بيانات اعتماد خادم (server) Blackfire وبيانات اعتماد العميل (client) [حساب Blackfire](https://blackfire.io/signup). ويوفّر Blackfire خيارات متعددة لقياس أداء تطبيق، منها أداة CLI وإضافة للمتصفح. يُرجى [مراجعة توثيق Blackfire لمزيد من التفاصيل](https://blackfire.io/docs/php/integrations/laravel/index).
 
 <a name="network-interfaces"></a>
 ## واجهات الشبكة
 
-تُعدّ الخاصية `networks` في ملف `Homestead.yaml` واجهات الشبكة للجهاز الافتراضي لـHomestead. ويمكنك إعداد ما تحتاجه من الواجهات:
+تُعدّ الخاصية `networks` في ملف `Homestead.yaml` واجهات الشبكة للجهاز الافتراضي لـ Homestead. ويمكنك إعداد ما تحتاجه من الواجهات:
 
 ```yaml
 networks:
@@ -791,7 +791,7 @@ networks:
       ip: "192.168.10.20"
 ```
 
-ولتفعيل واجهة [جسرية (bridged)](https://developer.hashicorp.com/vagrant/docs/networking/public_network)، اضبط الإعداد `bridge` للشبكة وغيّر نوع الشبكة إلى `public_network`:
+ولتفعيل واجهة [جسرية (bridged)](https://developer.hashicorp.com/vagrant/docs/networking/public_network)، اضبط الإعداد `bridge` للشبكة وغيّر نوع (type) الشبكة إلى `public_network`:
 
 ```yaml
 networks:
@@ -823,7 +823,7 @@ networks:
 
 يمكنك توسيع Homestead باستخدام السكربت `after.sh` في جذر مجلد Homestead. ويمكنك أن تضيف داخل هذا الملف أي أوامر shell لازمة لإعداد جهازك الافتراضي وتخصيصه بالشكل الصحيح.
 
-عند تخصيص Homestead، قد يسألك Ubuntu عما إذا كنت تريد الإبقاء على الإعدادات الأصلية لحزمة ما أو استبدالها بملف إعدادات جديد. ولتجنب ذلك، ينبغي أن تستخدم الأمر التالي عند تثبيت الحزم لتفادي الكتابة فوق أي إعدادات كتبها Homestead سابقًا:
+عند تخصيص Homestead، قد يسألك Ubuntu عما إذا كنت تريد الإبقاء على الإعدادات الأصلية لـ package ما أو استبدالها بملف إعدادات جديد. ولتجنب ذلك، ينبغي أن تستخدم الأمر التالي عند تثبيت الـ packages لتفادي الكتابة فوق أي إعدادات كتبها Homestead سابقًا:
 
 ```shell
 sudo apt-get -y \
@@ -838,7 +838,7 @@ sudo apt-get -y \
 عند استخدام Homestead مع فريقك، قد ترغب في تعديله ليناسب أسلوبك الشخصي في التطوير. ولتحقيق ذلك، يمكنك إنشاء ملف `user-customizations.sh` في جذر مجلد Homestead (المجلد نفسه الذي يحتوي على ملف `Homestead.yaml`). ويمكنك داخل هذا الملف إجراء أي تخصيصات تريدها؛ لكن ينبغي ألا يخضع الملف `user-customizations.sh` لإدارة الإصدارات.
 
 <a name="provider-specific-settings"></a>
-## إعدادات خاصة بالمزوّد
+## إعدادات خاصة بالـ provider
 
 <a name="provider-specific-virtualbox"></a>
 ### VirtualBox
@@ -846,7 +846,7 @@ sudo apt-get -y \
 <a name="natdnshostresolver"></a>
 #### `natdnshostresolver`
 
-افتراضيًا، يضبط Homestead الإعداد `natdnshostresolver` على `on`. يتيح ذلك لـHomestead استخدام إعدادات DNS في نظام التشغيل المضيف. وإذا أردت تجاوز هذا السلوك، فأضف خيارات الإعداد التالية إلى ملف `Homestead.yaml`:
+افتراضيًا، يضبط Homestead الإعداد `natdnshostresolver` على `on`. يتيح ذلك لـ Homestead استخدام إعدادات DNS في نظام التشغيل المضيف. وإذا أردت تجاوز هذا السلوك، فأضف خيارات الإعداد التالية إلى ملف `Homestead.yaml`:
 
 ```yaml
 provider: virtualbox

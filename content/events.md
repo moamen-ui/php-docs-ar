@@ -1,44 +1,44 @@
 # الأحداث
 
 - [مقدمة](#introduction)
-- [توليد الأحداث والمستمعات](#generating-events-and-listeners)
-- [تسجيل الأحداث والمستمعات](#registering-events-and-listeners)
+- [توليد الأحداث والـ listeners](#generating-events-and-listeners)
+- [تسجيل الأحداث والـ listeners](#registering-events-and-listeners)
     - [اكتشاف الأحداث](#event-discovery)
     - [تسجيل الأحداث يدويًا](#manually-registering-events)
-    - [مستمعات الدوال المغلقة](#closure-listeners)
+    - [الـ closure listeners](#closure-listeners)
 - [تعريف الأحداث](#defining-events)
-- [تعريف المستمعات](#defining-listeners)
-- [مستمعات الأحداث في قائمة الانتظار](#queued-event-listeners)
-    - [التعامل مع قائمة الانتظار يدويًا](#manually-interacting-with-the-queue)
-    - [مستمعات الأحداث في قائمة الانتظار ومعاملات قاعدة البيانات](#queued-event-listeners-and-database-transactions)
-    - [البرمجيات الوسيطة للمستمعات في قائمة الانتظار](#queued-listener-middleware)
-    - [المستمعات المشفّرة في قائمة الانتظار](#encrypted-queued-listeners)
-    - [مستمعات الأحداث الفريدة](#unique-event-listeners)
-        - [إبقاء المستمعات فريدة حتى تبدأ المعالجة](#keeping-listeners-unique-until-processing-begins)
-        - [أقفال المستمعات الفريدة](#unique-listener-locks)
-    - [مستمعات الأحداث المؤجَّلة بالتجميع](#debounced-event-listeners)
-    - [معالجة المهام الفاشلة](#handling-failed-jobs)
-- [إطلاق الأحداث](#dispatching-events)
-    - [إطلاق الأحداث بعد معاملات قاعدة البيانات](#dispatching-events-after-database-transactions)
+- [تعريف الـ listeners](#defining-listeners)
+- [الـ listeners الخاصة بالأحداث في الـ queue](#queued-event-listeners)
+    - [التعامل مع الـ queue يدويًا](#manually-interacting-with-the-queue)
+    - [الـ listeners الخاصة بالأحداث في الـ queue والـ database transactions](#queued-event-listeners-and-database-transactions)
+    - [الـ middleware الخاصة بالـ listeners في الـ queue](#queued-listener-middleware)
+    - [الـ listeners المشفّرة التي تعمل في الـ queue](#encrypted-queued-listeners)
+    - [الـ listeners الفريدة للأحداث](#unique-event-listeners)
+        - [إبقاء الـ listeners فريدة حتى تبدأ المعالجة](#keeping-listeners-unique-until-processing-begins)
+        - [أقفال الـ listeners الفريدة](#unique-listener-locks)
+    - [الـ listeners المؤجَّلة بالتجميع للأحداث](#debounced-event-listeners)
+    - [معالجة الـ jobs الفاشلة](#handling-failed-jobs)
+- [عمل dispatch للأحداث](#dispatching-events)
+    - [عمل dispatch للأحداث بعد الـ database transactions](#dispatching-events-after-database-transactions)
     - [تأجيل الأحداث](#deferring-events)
-- [مشتركو الأحداث](#event-subscribers)
-    - [كتابة مشتركي الأحداث](#writing-event-subscribers)
-    - [تسجيل مشتركي الأحداث](#registering-event-subscribers)
+- [الـ subscribers الخاصة بالأحداث](#event-subscribers)
+    - [كتابة الـ subscribers الخاصة بالأحداث](#writing-event-subscribers)
+    - [تسجيل الـ subscribers الخاصة بالأحداث](#registering-event-subscribers)
 - [الاختبار](#testing)
-    - [البدائل الوهمية لبعض الأحداث فقط](#faking-a-subset-of-events)
-    - [البدائل الوهمية المحدودة النطاق للأحداث](#scoped-event-fakes)
+    - [الـ fakes لبعض الأحداث فقط](#faking-a-subset-of-events)
+    - [الـ fakes المحدودة النطاق للأحداث](#scoped-event-fakes)
 
 <a name="introduction"></a>
 ## مقدمة
 
-توفّر الأحداث (events) في Laravel تنفيذًا بسيطًا لنمط المراقب (observer pattern)، وتتيح لك الاشتراك في الأحداث المختلفة التي تقع داخل تطبيقك والاستماع إليها. تُخزَّن أصناف الأحداث عادةً في المجلد `app/Events`، بينما تُخزَّن مستمعاتها (listeners) في `app/Listeners`. لا تقلق إن لم تجد هذين المجلدين في تطبيقك، فسيُنشآن لك تلقائيًا عند توليد الأحداث والمستمعات باستخدام أوامر Artisan.
+توفّر الأحداث (event) في Laravel تنفيذًا بسيطًا لنمط الـ observer، وتتيح لك عمل subscribe في الأحداث المختلفة التي تقع داخل تطبيقك والاستماع إليها. تُخزَّن أصناف (class) الأحداث عادةً في المجلد `app/Events`، بينما تُخزَّن الـ listeners الخاصة بها في `app/Listeners`. لا تقلق إن لم تجد هذين المجلدين في تطبيقك، فسيُنشآن لك تلقائيًا عند توليد الأحداث والـ listeners باستخدام أوامر الـ console في Artisan.
 
-تُعدّ الأحداث وسيلة ممتازة لفصل جوانب التطبيق المختلفة بعضها عن بعض، إذ يمكن أن يكون للحدث الواحد عدة مستمعات لا يعتمد بعضها على بعض. فعلى سبيل المثال، قد ترغب في إرسال إشعار Slack إلى المستخدم كلما شُحن طلبه. وبدلًا من ربط شيفرة معالجة الطلبات بشيفرة إشعارات Slack، يمكنك إطلاق الحدث `App\Events\OrderShipped` ليستقبله مستمع ويستخدمه لإرسال إشعار Slack.
+تُعدّ الأحداث وسيلة ممتازة لفصل جوانب التطبيق المختلفة بعضها عن بعض، إذ يمكن أن يكون للحدث الواحد عدة listeners لا يعتمد بعضها على بعض. فعلى سبيل المثال، قد ترغب في إرسال إشعار Slack إلى المستخدم كلما شُحن طلبه. وبدلًا من ربط شيفرة معالجة الطلبات بشيفرة إشعارات Slack، يمكنك إطلاق الحدث `App\Events\OrderShipped` ليستقبله listener ويستخدمه لإرسال إشعار Slack.
 
 <a name="generating-events-and-listeners"></a>
-## توليد الأحداث والمستمعات
+## توليد الأحداث والـ listeners
 
-لتوليد الأحداث والمستمعات بسرعة، يمكنك استخدام أمرَي Artisan `make:event` و`make:listener`:
+لتوليد الأحداث والـ listeners بسرعة، يمكنك استخدام أمرَي Artisan `make:event` و`make:listener`:
 
 ```shell
 php artisan make:event PodcastProcessed
@@ -46,7 +46,7 @@ php artisan make:event PodcastProcessed
 php artisan make:listener SendPodcastNotification --event=PodcastProcessed
 ```
 
-ولمزيد من الراحة، يمكنك أيضًا استدعاء الأمرين `make:event` و`make:listener` دون وسائط إضافية. وعندئذٍ سيسألك Laravel تلقائيًا عن اسم الصنف، وإذا كنت تنشئ مستمعًا فسيسألك أيضًا عن الحدث الذي ينبغي أن يستمع إليه:
+ولمزيد من الراحة، يمكنك أيضًا استدعاء الأمرين `make:event` و`make:listener` دون وسائط (argument) إضافية. وعندئذٍ سيسألك Laravel تلقائيًا عن اسم الصنف (class)، وإذا كنت تنشئ listener فسيسألك أيضًا عن الحدث (event) الذي ينبغي أن يستمع إليه:
 
 ```shell
 php artisan make:event
@@ -55,12 +55,12 @@ php artisan make:listener
 ```
 
 <a name="registering-events-and-listeners"></a>
-## تسجيل الأحداث والمستمعات
+## تسجيل الأحداث والـ listeners
 
 <a name="event-discovery"></a>
 ### اكتشاف الأحداث
 
-افتراضيًا، يعثر Laravel على مستمعات الأحداث ويسجّلها تلقائيًا بفحص المجلد `Listeners` في تطبيقك. وعندما يجد Laravel أي تابع في صنف مستمع يبدأ اسمه بـ`handle` أو `__invoke`، فإنه يسجّل هذا التابع مستمعًا للحدث الذي حُدّد نوعه (type-hint) في توقيع التابع:
+افتراضيًا، يعثر Laravel على الـ listeners الخاصة بالأحداث (event) ويسجّلها تلقائيًا بفحص المجلد `Listeners` في تطبيقك. وعندما يجد Laravel أي دالة من دوال الصنف (method) في صنف (class) listener يبدأ اسمها بـ`handle` أو `__invoke`، فإنه يسجّل هذه الدالة بوصفها listener للحدث الذي حُدّد نوعه (type-hint) في توقيع الدالة:
 
 ```php
 use App\Events\PodcastProcessed;
@@ -89,7 +89,7 @@ public function handle(PodcastProcessed|PodcastPublished $event): void
 }
 ```
 
-إذا كنت تنوي تخزين مستمعاتك في مجلد مختلف أو في عدة مجلدات، فيمكنك توجيه Laravel إلى فحص تلك المجلدات باستخدام التابع `withEvents` في الملف `bootstrap/app.php` في تطبيقك:
+إذا كنت تنوي تخزين الـ listeners في مجلد مختلف أو في عدة مجلدات، فيمكنك توجيه Laravel إلى فحص تلك المجلدات باستخدام الدالة `withEvents` في الملف `bootstrap/app.php` في تطبيقك:
 
 ```php
 ->withEvents(discover: [
@@ -97,7 +97,7 @@ public function handle(PodcastProcessed|PodcastPublished $event): void
 ])
 ```
 
-ويمكنك فحص عدة مجلدات متشابهة بحثًا عن المستمعات باستخدام المحرف `*` محرفًا بديلًا (wildcard):
+ويمكنك فحص عدة مجلدات متشابهة بحثًا عن الـ listeners باستخدام المحرف `*` محرفًا بديلًا (wildcard):
 
 ```php
 ->withEvents(discover: [
@@ -105,7 +105,7 @@ public function handle(PodcastProcessed|PodcastPublished $event): void
 ])
 ```
 
-يمكن استخدام الأمر `event:list` لعرض جميع المستمعات المسجّلة في تطبيقك:
+يمكن استخدام الأمر `event:list` لعرض جميع الـ listeners المسجّلة في تطبيقك:
 
 ```shell
 php artisan event:list
@@ -114,12 +114,12 @@ php artisan event:list
 <a name="event-discovery-in-production"></a>
 #### اكتشاف الأحداث في بيئة الإنتاج
 
-لتسريع تطبيقك، ينبغي أن تخزّن مؤقتًا قائمة (manifest) بجميع مستمعات تطبيقك باستخدام الأمر `optimize` أو `event:cache` من أوامر Artisan. وعادةً ينبغي تشغيل هذا الأمر ضمن [عملية نشر](/docs/{{version}}/deployment#optimization) تطبيقك. وسيستخدم إطار العمل (framework) هذه القائمة لتسريع عملية تسجيل الأحداث. ويمكن استخدام الأمر `event:clear` لحذف ذاكرة التخزين المؤقت للأحداث.
+لتسريع تطبيقك، ينبغي أن تحفظ قائمة (manifest) بجميع الـ listeners في تطبيقك في الـ cache باستخدام الأمر `optimize` أو `event:cache` من أوامر Artisan. وعادةً ينبغي تشغيل هذا الأمر ضمن [عملية نشر](/docs/{{version}}/deployment#optimization) تطبيقك. وسيستخدم إطار العمل (framework) هذه القائمة لتسريع عملية تسجيل الأحداث (event). ويمكن استخدام الأمر `event:clear` لحذف الـ cache الخاص بالأحداث.
 
 <a name="dynamic-event-discovery"></a>
 #### الاكتشاف الديناميكي للأحداث
 
-للتحكم ديناميكيًا في اكتشاف مستمع معيّن من عدمه، يمكنك تنفيذ الواجهة (interface) `ShouldBeDiscovered` في صنف المستمع وتعريف تابع `shouldBeDiscovered` يُرجع قيمة منطقية. وإذا أرجع التابع `false`، فلن يُسجَّل المستمع أثناء اكتشاف الأحداث:
+للتحكم ديناميكيًا في اكتشاف listener معيّن من عدمه، يمكنك تنفيذ (implement) الواجهة `ShouldBeDiscovered` في صنف (class) الـ listener وتعريف دالة `shouldBeDiscovered` تُرجع قيمة منطقية (boolean). وإذا أرجعت الدالة `false`، فلن يُسجَّل الـ listener أثناء اكتشاف الأحداث (event):
 
 ```php
 use Illuminate\Contracts\Events\ShouldBeDiscovered;
@@ -147,7 +147,7 @@ class SendPodcastNotification implements ShouldBeDiscovered
 <a name="manually-registering-events"></a>
 ### تسجيل الأحداث يدويًا
 
-باستخدام الواجهة الساكنة (facade) `Event`، يمكنك تسجيل الأحداث ومستمعاتها المقابلة يدويًا داخل التابع `boot` في `AppServiceProvider` الخاص بتطبيقك:
+باستخدام الـ facade `Event`، يمكنك تسجيل الأحداث (event) والـ listeners المقابلة لها يدويًا داخل الدالة `boot` في `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use App\Domain\Orders\Events\PodcastProcessed;
@@ -166,16 +166,16 @@ public function boot(): void
 }
 ```
 
-يمكن استخدام الأمر `event:list` لعرض جميع المستمعات المسجّلة في تطبيقك:
+يمكن استخدام الأمر `event:list` لعرض جميع الـ listeners المسجّلة في تطبيقك:
 
 ```shell
 php artisan event:list
 ```
 
 <a name="closure-listeners"></a>
-### مستمعات الدوال المغلقة
+### الـ closure listeners
 
-عادةً تُعرَّف المستمعات أصنافًا، ومع ذلك يمكنك أيضًا تسجيل مستمعات قائمة على الدوال المغلقة (closures) يدويًا في التابع `boot` في `AppServiceProvider` الخاص بتطبيقك:
+عادةً تُعرَّف الـ listeners أصنافًا (class)، ومع ذلك يمكنك أيضًا تسجيل listeners قائمة على الـ closures يدويًا في الدالة `boot` في `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use App\Events\PodcastProcessed;
@@ -193,9 +193,9 @@ public function boot(): void
 ```
 
 <a name="queueable-anonymous-event-listeners"></a>
-#### مستمعات الأحداث المجهولة القابلة للإضافة إلى قائمة الانتظار
+#### الـ listeners المجهولة للأحداث القابلة للإضافة إلى الـ queue
 
-عند تسجيل مستمعات قائمة على الدوال المغلقة، يمكنك تغليف الدالة المغلقة للمستمع بالدالة `Illuminate\Events\queueable` لتوجيه Laravel إلى تنفيذ المستمع باستخدام [قائمة الانتظار](/docs/{{version}}/queues) (queue):
+عند تسجيل الـ listeners القائمة على الـ closures، يمكنك تغليف الـ closure الخاص بالـ listener بالدالة `Illuminate\Events\queueable` لتوجيه Laravel إلى تنفيذ الـ listener باستخدام [الـ queue](/docs/{{version}}/queues):
 
 ```php
 use App\Events\PodcastProcessed;
@@ -213,7 +213,7 @@ public function boot(): void
 }
 ```
 
-وكما في المهام (jobs) المُضافة إلى قائمة الانتظار، يمكنك استخدام التوابع `onConnection` و`onQueue` و`delay` لتخصيص تنفيذ المستمع المُضاف إلى قائمة الانتظار:
+وكما في الـ jobs في الـ queue، يمكنك استخدام الدوال `onConnection` و`onQueue` و`delay` لتخصيص تنفيذ الـ listener الذي يعمل في الـ queue:
 
 ```php
 Event::listen(queueable(function (PodcastProcessed $event) {
@@ -221,7 +221,7 @@ Event::listen(queueable(function (PodcastProcessed $event) {
 })->onConnection('redis')->onQueue('podcasts')->delay(now()->plus(seconds: 10)));
 ```
 
-إذا أردت معالجة إخفاقات المستمعات المجهولة المُضافة إلى قائمة الانتظار، فيمكنك تمرير دالة مغلقة إلى التابع `catch` أثناء تعريف المستمع `queueable`. وستستقبل هذه الدالة نسخة الحدث ونسخة `Throwable` التي تسبّبت في إخفاق المستمع:
+إذا أردت معالجة إخفاقات الـ listeners المجهولة التي تعمل في الـ queue، فيمكنك تمرير closure إلى الدالة `catch` أثناء تعريف الـ listener `queueable`. وسيستقبل هذا الـ closure نسخة (instance) الحدث (event) ونسخة `Throwable` التي تسبّبت في إخفاق الـ listener:
 
 ```php
 use App\Events\PodcastProcessed;
@@ -237,9 +237,9 @@ Event::listen(queueable(function (PodcastProcessed $event) {
 ```
 
 <a name="wildcard-event-listeners"></a>
-#### مستمعات الأحداث ذات المحرف البديل
+#### الـ listeners ذات المحرف البديل للأحداث
 
-يمكنك أيضًا تسجيل المستمعات باستخدام المحرف `*` معاملًا بديلًا (wildcard)، مما يتيح لك التقاط عدة أحداث في المستمع نفسه. وتستقبل المستمعات ذات المحرف البديل اسم الحدث وسيطًا أول، ومصفوفة بيانات الحدث كاملةً وسيطًا ثانيًا:
+يمكنك أيضًا تسجيل الـ listeners باستخدام المحرف `*` معاملًا (parameter) بديلًا (wildcard)، مما يتيح لك التقاط عدة أحداث (event) في الـ listener نفسه. وتستقبل الـ listeners ذات المحرف البديل اسم الحدث وسيطًا (argument) أول، ومصفوفة (array) بيانات الحدث كاملةً وسيطًا ثانيًا:
 
 ```php
 Event::listen('event.*', function (string $eventName, array $data) {
@@ -250,7 +250,7 @@ Event::listen('event.*', function (string $eventName, array $data) {
 <a name="defining-events"></a>
 ## تعريف الأحداث
 
-صنف الحدث هو في جوهره حاوية بيانات تحمل المعلومات المتعلقة بالحدث. فعلى سبيل المثال، لنفترض أن الحدث `App\Events\OrderShipped` يستقبل كائن [Eloquent ORM](/docs/{{version}}/eloquent):
+صنف (class) الحدث (event) هو في جوهره حاوية بيانات تحمل المعلومات المتعلقة بالحدث. فعلى سبيل المثال، لنفترض أن الحدث `App\Events\OrderShipped` يستقبل كائن (object) [Eloquent ORM](/docs/{{version}}/eloquent):
 
 ```php
 <?php
@@ -275,12 +275,12 @@ class OrderShipped
 }
 ```
 
-كما ترى، لا يحتوي صنف الحدث هذا على أي منطق. فهو حاوية لنسخة `App\Models\Order` التي جرى شراؤها. وتُسلسل (serialize) السمة (trait) `SerializesModels` المستخدمة في الحدث أي نماذج Eloquent بسلاسة إذا سُلسل كائن الحدث باستخدام الدالة `serialize` في PHP، كما يحدث عند استخدام [المستمعات المُضافة إلى قائمة الانتظار](#queued-event-listeners).
+كما ترى، لا يحتوي صنف الحدث هذا على أي منطق. فهو حاوية لنسخة `App\Models\Order` التي جرى شراؤها. ويعمل الـ trait `SerializesModels` المستخدم في الحدث serialize لأي Eloquent models بسلاسة إذا جرى serialize لكائن الحدث باستخدام الدالة `serialize` في PHP، كما يحدث عند استخدام [الـ listeners التي تعمل في الـ queue](#queued-event-listeners).
 
 <a name="defining-listeners"></a>
-## تعريف المستمعات
+## تعريف الـ listeners
 
-لننتقل الآن إلى المستمع الخاص بحدث المثال. تستقبل المستمعات نسخ الأحداث في التابع `handle`. وعند استدعاء الأمر `make:listener` مع الخيار `--event`، فإنه يستورد صنف الحدث المناسب تلقائيًا ويحدّد نوع الحدث (type-hint) في التابع `handle`. وداخل التابع `handle` يمكنك تنفيذ أي إجراءات لازمة للاستجابة للحدث:
+لننتقل الآن إلى الـ listener الخاص بحدث (event) المثال. تستقبل الـ listeners نسخ (instance) الأحداث في الدالة `handle`. وعند استدعاء الأمر `make:listener` مع الخيار `--event`، فإنه يستورد صنف (class) الحدث المناسب تلقائيًا ويحدّد نوع الحدث (type-hint) في الدالة `handle`. وداخل الدالة `handle` يمكنك تنفيذ أي إجراءات لازمة للاستجابة للحدث:
 
 ```php
 <?php
@@ -307,19 +307,19 @@ class SendShipmentNotification
 ```
 
 > [!NOTE]
-> يمكن لمستمعات الأحداث أيضًا أن تحدّد نوع أي تبعيات (dependencies) تحتاجها في دوالها البانية (constructors). وتُستخرج جميع مستمعات الأحداث عبر [حاوية الخدمات](/docs/{{version}}/container) (service container) في Laravel، لذا تُحقن التبعيات تلقائيًا.
+> يمكن للـ listeners الخاصة بالأحداث أيضًا أن تحدّد نوع أي dependencies تحتاجها في الـ constructors الخاصة بها. وتُستخرج جميع الـ listeners من الـ [service container](/docs/{{version}}/container) في Laravel، لذا تُحقن الـ dependencies تلقائيًا.
 
 <a name="stopping-the-propagation-of-an-event"></a>
 #### إيقاف انتشار الحدث
 
-قد ترغب أحيانًا في إيقاف انتشار الحدث إلى بقية المستمعات. ويمكنك ذلك بإرجاع `false` من التابع `handle` في المستمع.
+قد ترغب أحيانًا في إيقاف انتشار الحدث (event) إلى بقية الـ listeners. ويمكنك ذلك بإرجاع `false` من الدالة `handle` في الـ listener.
 
 <a name="queued-event-listeners"></a>
-## مستمعات الأحداث في قائمة الانتظار
+## الـ listeners الخاصة بالأحداث في الـ queue
 
-قد يكون وضع المستمعات في قائمة الانتظار مفيدًا إذا كان المستمع سينفّذ مهمة بطيئة، كإرسال بريد إلكتروني أو إجراء طلب HTTP. وقبل استخدام المستمعات في قائمة الانتظار، تأكد من [إعداد قائمة الانتظار](/docs/{{version}}/queues) وتشغيل عامل (worker) لقائمة الانتظار على خادمك أو في بيئة التطوير المحلية.
+قد يكون وضع الـ listeners في الـ queue مفيدًا إذا كان الـ listener سينفّذ مهمة بطيئة، كإرسال بريد إلكتروني أو إجراء طلب (request) HTTP. وقبل استخدام الـ listeners التي تعمل في الـ queue، تأكد من [إعداد الـ queue](/docs/{{version}}/queues) وتشغيل الـ queue worker على خادمك (server) أو في بيئة التطوير المحلية.
 
-لتحديد أن المستمع يجب أن يُضاف إلى قائمة الانتظار، أضف الواجهة `ShouldQueue` إلى صنف المستمع. وتكون هذه الواجهة مستوردة أصلًا في مساحة الأسماء (namespace) الحالية في المستمعات التي يولّدها أمر Artisan `make:listener`، فيمكنك استخدامها فورًا:
+لتحديد أن الـ listener يجب أن يُضاف إلى الـ queue، أضف الواجهة `ShouldQueue` إلى صنف (class) الـ listener. وتكون هذه الواجهة (interface) مستوردة أصلًا في مساحة الأسماء (namespace) الحالية في الـ listeners التي يولّدها أمر Artisan `make:listener`، فيمكنك استخدامها فورًا:
 
 ```php
 <?php
@@ -335,12 +335,12 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-هذا كل شيء! الآن، عندما يُطلَق حدث يعالجه هذا المستمع، سيضيف مُطلِق الأحداث (event dispatcher) المستمع إلى قائمة الانتظار تلقائيًا باستخدام [نظام قوائم الانتظار](/docs/{{version}}/queues) في Laravel. وإذا لم تُرمَ أي استثناءات عند تنفيذ المستمع بواسطة قائمة الانتظار، فستُحذف المهمة تلقائيًا من القائمة بعد انتهاء معالجتها.
+هذا كل شيء! الآن، عند عمل dispatch لحدث (event) يعالجه هذا الـ listener، سيضيف الـ event dispatcher الـ listener إلى الـ queue تلقائيًا باستخدام [نظام الـ queues](/docs/{{version}}/queues) في Laravel. وإذا لم تُرمَ أي استثناءات (exception) عند تنفيذ الـ listener بواسطة الـ queue، فسيُحذف الـ job في الـ queue تلقائيًا بعد انتهاء معالجته.
 
 <a name="customizing-the-queue-connection-queue-name"></a>
-#### تخصيص اتصال قائمة الانتظار واسمها والتأخير
+#### تخصيص اتصال الـ queue واسمه والتأخير
 
-إذا أردت تخصيص اتصال قائمة الانتظار أو اسمها أو مدة تأخير المستمع، فيمكنك استخدام سمات PHP (attributes) `Connection` و`Queue` و`Delay` في صنف المستمع:
+إذا أردت تخصيص اتصال الـ queue أو اسمه أو مدة تأخير الـ listener، فيمكنك استخدام سمات PHP (attribute) `Connection` و`Queue` و`Delay` في صنف (class) الـ listener:
 
 ```php
 <?php
@@ -361,7 +361,7 @@ class SendShipmentNotification implements ShouldQueue
     // ...
 }
 ```
-وإذا أردت تعريف اتصال قائمة الانتظار للمستمع أو اسمها أو تأخيره وقت التشغيل، فيمكنك تعريف التوابع `viaConnection` أو `viaQueue` أو `withDelay` في المستمع:
+وإذا أردت تعريف اتصال الـ queue للـ listener أو اسمه أو تأخيره وقت التشغيل (runtime)، فيمكنك تعريف الدوال `viaConnection` أو `viaQueue` أو `withDelay` في الـ listener:
 
 ```php
 /**
@@ -389,12 +389,12 @@ public function withDelay(OrderShipped $event): int
 }
 ```
 
-وإذا أردت أن تستخدم جميع مستمعاتك المُضافة إلى قائمة الانتظار القائمة نفسها دون تخصيص كل صنف مستمع، فيمكنك بدلًا من ذلك [توجيه العقد `ShouldQueue` إلى قائمة انتظار](/docs/{{version}}/queues#queue-routing).
+وإذا أردت أن تعمل جميع الـ listeners في الـ queue نفسها دون تخصيص كل صنف listener، فيمكنك بدلًا من ذلك [توجيه الـ contract `ShouldQueue` إلى queue](/docs/{{version}}/queues#queue-routing).
 
 <a name="conditionally-queueing-listeners"></a>
-#### إضافة المستمعات إلى قائمة الانتظار بشروط
+#### إضافة الـ listeners إلى الـ queue بشروط
 
-قد تحتاج أحيانًا إلى تحديد ما إذا كان ينبغي إضافة المستمع إلى قائمة الانتظار بناءً على بيانات لا تتوفر إلا وقت التشغيل. ولتحقيق ذلك، يمكن إضافة التابع `shouldQueue` إلى المستمع لتحديد ما إذا كان ينبغي إضافته إلى قائمة الانتظار. وإذا أرجع التابع `shouldQueue` القيمة `false`، فلن يُضاف المستمع إلى قائمة الانتظار:
+قد تحتاج أحيانًا إلى تحديد ما إذا كان ينبغي إضافة الـ listener إلى الـ queue بناءً على بيانات لا تتوفر إلا وقت التشغيل (runtime). ولتحقيق ذلك، يمكن إضافة الدالة `shouldQueue` إلى الـ listener لتحديد ما إذا كان ينبغي إضافته إلى الـ queue. وإذا أرجعت الدالة `shouldQueue` القيمة `false`، فلن يُضاف الـ listener إلى الـ queue:
 
 ```php
 <?php
@@ -425,9 +425,9 @@ class RewardGiftCard implements ShouldQueue
 ```
 
 <a name="manually-interacting-with-the-queue"></a>
-### التعامل مع قائمة الانتظار يدويًا
+### التعامل مع الـ queue يدويًا
 
-إذا احتجت إلى الوصول يدويًا إلى التابعين `delete` و`release` في مهمة قائمة الانتظار التي يقوم عليها المستمع، فيمكنك ذلك باستخدام السمة (trait) `Illuminate\Queue\InteractsWithQueue`. وتكون هذه السمة (trait) مستوردة افتراضيًا في المستمعات المولَّدة، وتتيح الوصول إلى هذين التابعين:
+إذا احتجت إلى الوصول يدويًا إلى الدالتين `delete` و`release` في الـ queue job الذي يقوم عليه الـ listener، فيمكنك ذلك باستخدام الـ trait `Illuminate\Queue\InteractsWithQueue`. وهذا الـ trait مستورد افتراضيًا في الـ listeners المولَّدة، ويتيح الوصول إلى هاتين الدالتين:
 
 ```php
 <?php
@@ -455,11 +455,11 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="queued-event-listeners-and-database-transactions"></a>
-### مستمعات الأحداث في قائمة الانتظار ومعاملات قاعدة البيانات
+### الـ listeners الخاصة بالأحداث في الـ queue والـ database transactions
 
-عندما تُرسَل المستمعات إلى قائمة الانتظار داخل معاملات (transactions) قاعدة البيانات، فقد تعالجها قائمة الانتظار قبل أن تُعتمد المعاملة (commit). وعندئذٍ قد لا تنعكس في قاعدة البيانات بعدُ أي تحديثات أجريتها على النماذج أو السجلات أثناء المعاملة. وإضافة إلى ذلك، قد لا تكون النماذج أو السجلات التي أُنشئت داخل المعاملة موجودة في قاعدة البيانات. وإذا كان المستمع يعتمد على هذه النماذج، فقد تحدث أخطاء غير متوقعة عند معالجة المهمة التي ترسل المستمع إلى قائمة الانتظار.
+عند عمل dispatch للـ listeners التي تعمل في الـ queue داخل الـ database transactions، فقد يعالجها الـ queue قبل اعتماد (commit) الـ database transaction. وعندئذٍ قد لا تنعكس في قاعدة البيانات بعدُ أي تحديثات أجريتها على الـ models أو السجلات أثناء الـ database transaction. وإضافة إلى ذلك، قد لا تكون الـ models أو السجلات التي أُنشئت داخل الـ transaction موجودة في قاعدة البيانات. وإذا كان الـ listener يعتمد على هذه الـ models، فقد تحدث أخطاء غير متوقعة عند معالجة الـ job الذي يعمل dispatch للـ listener الذي يعمل في الـ queue.
 
-إذا كان خيار الإعدادات `after_commit` في اتصال قائمة الانتظار لديك مضبوطًا على `false`، فلا يزال بإمكانك تحديد أن مستمعًا معيّنًا في قائمة الانتظار يجب إرساله بعد اعتماد جميع معاملات قاعدة البيانات المفتوحة، وذلك بتنفيذ الواجهة `ShouldQueueAfterCommit` في صنف المستمع:
+إذا كان خيار الإعدادات `after_commit` في اتصال الـ queue لديك مضبوطًا على `false`، فلا يزال بإمكانك تحديد أن listener معيّنًا في الـ queue يجب عمل dispatch له بعد اعتماد جميع الـ database transactions المفتوحة، وذلك بتنفيذ (implement) الواجهة `ShouldQueueAfterCommit` في صنف (class) الـ listener:
 
 ```php
 <?php
@@ -476,12 +476,12 @@ class SendShipmentNotification implements ShouldQueueAfterCommit
 ```
 
 > [!NOTE]
-> لمعرفة المزيد عن طرق التعامل مع هذه المشكلات، يرجى مراجعة التوثيق المتعلق بـ[المهام في قائمة الانتظار ومعاملات قاعدة البيانات](/docs/{{version}}/queues#jobs-and-database-transactions).
+> لمعرفة المزيد عن طرق التعامل مع هذه المشكلات، يرجى مراجعة التوثيق المتعلق بـ[الـ jobs في الـ queue والـ database transactions](/docs/{{version}}/queues#jobs-and-database-transactions).
 
 <a name="queued-listener-middleware"></a>
-### البرمجيات الوسيطة للمستمعات في قائمة الانتظار
+### الـ middleware الخاصة بالـ listeners في الـ queue
 
-يمكن للمستمعات في قائمة الانتظار أيضًا استخدام [البرمجيات الوسيطة للمهام](/docs/{{version}}/queues#job-middleware) (job middleware). وتتيح لك البرمجيات الوسيطة للمهام إحاطة تنفيذ المستمعات في قائمة الانتظار بمنطق مخصص، مما يقلّل الشيفرة المتكررة في المستمعات نفسها. وبعد إنشاء البرمجية الوسيطة للمهام، يمكن إرفاقها بالمستمع بإرجاعها من التابع `middleware` في المستمع:
+يمكن للـ listeners التي تعمل في الـ queue أيضًا استخدام الـ [middleware الخاصة بالـ jobs](/docs/{{version}}/queues#job-middleware). وتتيح لك الـ job middleware إحاطة تنفيذ الـ listeners التي تعمل في الـ queue بمنطق مخصص، مما يقلّل الـ boilerplate في الـ listeners نفسها. وبعد إنشاء الـ job middleware، يمكن إرفاقها بالـ listener بإرجاعها من الدالة `middleware` في الـ listener:
 
 ```php
 <?php
@@ -515,9 +515,9 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="encrypted-queued-listeners"></a>
-#### المستمعات المشفّرة في قائمة الانتظار
+#### الـ listeners المشفّرة التي تعمل في الـ queue
 
-يتيح لك Laravel ضمان خصوصية بيانات المستمع في قائمة الانتظار وسلامتها عبر [التشفير](/docs/{{version}}/encryption). وللبدء، أضف الواجهة `ShouldBeEncrypted` إلى صنف المستمع. وبعد إضافة هذه الواجهة إلى الصنف، سيشفّر Laravel المستمع تلقائيًا قبل دفعه إلى قائمة الانتظار:
+يتيح لك Laravel ضمان خصوصية بيانات الـ listener الذي يعمل في الـ queue وسلامتها عبر [التشفير](/docs/{{version}}/encryption) (encryption). وللبدء، أضف الواجهة `ShouldBeEncrypted` إلى صنف (class) الـ listener. وبعد إضافة هذه الواجهة (interface) إلى الصنف، سيشفّر Laravel الـ listener تلقائيًا قبل دفعه إلى الـ queue:
 
 ```php
 <?php
@@ -535,12 +535,12 @@ class SendShipmentNotification implements ShouldQueue, ShouldBeEncrypted
 ```
 
 <a name="unique-event-listeners"></a>
-### مستمعات الأحداث الفريدة
+### الـ listeners الفريدة للأحداث
 
 > [!WARNING]
-> تتطلب المستمعات الفريدة مشغّل (driver) ذاكرة تخزين مؤقت يدعم [الأقفال](/docs/{{version}}/cache#atomic-locks). وحاليًا تدعم مشغّلات ذاكرة التخزين المؤقت `memcached` و`redis` و`dynamodb` و`database` و`file` و`array` الأقفال الذرّية (atomic locks).
+> تتطلب الـ listeners الفريدة cache driver يدعم [الأقفال](/docs/{{version}}/cache#atomic-locks). وحاليًا تدعم الـ cache drivers `memcached` و`redis` و`dynamodb` و`database` و`file` و`array` الـ atomic locks.
 
-قد ترغب أحيانًا في ضمان وجود نسخة واحدة فقط من مستمع معيّن في قائمة الانتظار في أي وقت. ويمكنك ذلك بتنفيذ الواجهة `ShouldBeUnique` في صنف المستمع:
+قد ترغب أحيانًا في ضمان وجود نسخة (instance) واحدة فقط من listener معيّن في الـ queue في أي وقت. ويمكنك ذلك بتنفيذ (implement) الواجهة `ShouldBeUnique` في صنف (class) الـ listener:
 
 ```php
 <?php
@@ -560,9 +560,9 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 }
 ```
 
-في المثال أعلاه، المستمع `AcquireProductKey` فريد. لذلك لن يُضاف المستمع إلى قائمة الانتظار إذا كانت هناك نسخة أخرى منه في القائمة لم تنتهِ معالجتها بعد. وهذا يضمن الحصول على مفتاح منتج واحد فقط لكل ترخيص، حتى لو حُفظ الترخيص عدة مرات في تتابع سريع.
+في المثال أعلاه، الـ listener `AcquireProductKey` فريد. لذلك لن يُضاف الـ listener إلى الـ queue إذا كانت هناك نسخة أخرى منه في الـ queue لم تنتهِ معالجتها بعد. وهذا يضمن الحصول على مفتاح منتج واحد فقط لكل ترخيص، حتى لو حُفظ الترخيص عدة مرات في تتابع سريع.
 
-وفي بعض الحالات، قد ترغب في تحديد «مفتاح» معيّن يجعل المستمع فريدًا، أو في تحديد مهلة (timeout) لا يبقى المستمع بعدها فريدًا. ولتحقيق ذلك، يمكنك تعريف الخاصيتين أو التابعين `uniqueId` و`uniqueFor` في صنف المستمع. وتستقبل هذه التوابع نسخة الحدث، مما يتيح لك استخدام بيانات الحدث لبناء القيمة المُرجعة:
+وفي بعض الحالات، قد ترغب في تحديد «مفتاح» معيّن يجعل الـ listener فريدًا، أو في تحديد timeout لا يبقى الـ listener بعده فريدًا. ولتحقيق ذلك، يمكنك تعريف الخاصيتين (property) أو الدالتين `uniqueId` و`uniqueFor` في صنف الـ listener. وتستقبل هذه الدوال نسخة الحدث (event)، مما يتيح لك استخدام بيانات الحدث لبناء القيمة المُرجعة:
 
 ```php
 <?php
@@ -597,15 +597,15 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 }
 ```
 
-في المثال أعلاه، المستمع `AcquireProductKey` فريد بحسب معرّف الترخيص. لذلك ستُتجاهل أي عمليات إرسال جديدة لهذا المستمع تخص الترخيص نفسه إلى أن تنتهي معالجة المستمع الحالي. وهذا يمنع الحصول على مفاتيح منتج مكررة للترخيص نفسه. وإضافة إلى ذلك، إذا لم يُعالَج المستمع الحالي خلال ساعة واحدة، فسيُحرَّر القفل الفريد ويمكن إضافة مستمع آخر بالمفتاح الفريد نفسه إلى قائمة الانتظار.
+في المثال أعلاه، الـ listener `AcquireProductKey` فريد بحسب معرّف الترخيص. لذلك ستُتجاهل أي عمليات dispatch جديدة لهذا الـ listener تخص الترخيص نفسه إلى أن تنتهي معالجة الـ listener الحالي. وهذا يمنع الحصول على مفاتيح منتج مكررة للترخيص نفسه. وإضافة إلى ذلك، إذا لم يُعالَج الـ listener الحالي خلال ساعة واحدة، فسيُحرَّر القفل الفريد ويمكن إضافة listener آخر بالمفتاح الفريد نفسه إلى الـ queue.
 
 > [!WARNING]
-> إذا كان تطبيقك يطلق الأحداث من عدة خوادم ويب أو حاويات (containers)، فعليك التأكد من أن جميع خوادمك تتصل بخادم ذاكرة التخزين المؤقت المركزي نفسه، حتى يتمكن Laravel من أن يحدّد بدقة ما إذا كان المستمع فريدًا.
+> إذا كان تطبيقك يعمل dispatch للأحداث من عدة خوادم (server) ويب أو containers، فعليك التأكد من أن جميع خوادمك تتصل بخادم الـ cache المركزي نفسه، حتى يتمكن Laravel من أن يحدّد بدقة ما إذا كان الـ listener فريدًا.
 
 <a name="keeping-listeners-unique-until-processing-begins"></a>
-#### إبقاء المستمعات فريدة حتى تبدأ المعالجة
+#### إبقاء الـ listeners فريدة حتى تبدأ المعالجة
 
-افتراضيًا، يُفتح قفل المستمعات الفريدة بعد أن تنتهي معالجة المستمع أو بعد أن تفشل جميع محاولات إعادة تنفيذه. ومع ذلك، قد تكون هناك حالات ترغب فيها في أن يُفتح قفل المستمع مباشرةً قبل معالجته. ولتحقيق ذلك، ينبغي أن ينفّذ المستمع العقد `ShouldBeUniqueUntilProcessing` بدلًا من العقد `ShouldBeUnique`:
+افتراضيًا، يُفتح قفل الـ listeners الفريدة بعد أن تنتهي معالجة الـ listener أو بعد أن تفشل جميع محاولات إعادة تنفيذه. ومع ذلك، قد تكون هناك حالات ترغب فيها في أن يُفتح قفل الـ listener مباشرةً قبل معالجته. ولتحقيق ذلك، ينبغي أن ينفّذ (implement) الـ listener الـ contract `ShouldBeUniqueUntilProcessing` بدلًا من الـ contract `ShouldBeUnique`:
 
 ```php
 <?php
@@ -623,9 +623,9 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUniqueUntilProcessing
 ```
 
 <a name="unique-listener-locks"></a>
-#### أقفال المستمعات الفريدة
+#### أقفال الـ listeners الفريدة
 
-خلف الكواليس، عندما يُرسَل مستمع ينفّذ `ShouldBeUnique`، يحاول Laravel الحصول على [قفل](/docs/{{version}}/cache#atomic-locks) بالمفتاح `uniqueId`. وإذا كان القفل محجوزًا أصلًا، فلا يُرسَل المستمع. ويُحرَّر هذا القفل عندما تنتهي معالجة المستمع أو تفشل جميع محاولات إعادة تنفيذه. وافتراضيًا، يستخدم Laravel مشغّل ذاكرة التخزين المؤقت الافتراضي للحصول على هذا القفل. ومع ذلك، إذا أردت استخدام مشغّل آخر للحصول على القفل، فيمكنك تعريف التابع `uniqueVia` الذي يُرجع مشغّل ذاكرة التخزين المؤقت الذي ينبغي استخدامه:
+خلف الكواليس، عندما يعمل Laravel dispatch لـ listener ينفّذ `ShouldBeUnique`، يحاول Laravel الحصول على [قفل](/docs/{{version}}/cache#atomic-locks) بالمفتاح `uniqueId`. وإذا كان القفل محجوزًا أصلًا، فلا يعمل Laravel dispatch للـ listener. ويُحرَّر هذا القفل عندما تنتهي معالجة الـ listener أو تفشل جميع محاولات إعادة تنفيذه. وافتراضيًا، يستخدم Laravel الـ cache driver الافتراضي للحصول على هذا القفل. ومع ذلك، إذا أردت استخدام driver آخر للحصول على القفل، فيمكنك تعريف الدالة `uniqueVia` التي تُرجع الـ cache driver الذي ينبغي استخدامه:
 
 ```php
 <?php
@@ -651,12 +651,12 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 ```
 
 > [!NOTE]
-> إذا كنت تحتاج فقط إلى تقييد معالجة المستمع بالتزامن (concurrently)، فاستخدم بدلًا من ذلك البرمجية الوسيطة للمهام [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps).
+> إذا كنت تحتاج فقط إلى تقييد معالجة الـ listener في الوقت نفسه (concurrent)، فاستخدم بدلًا من ذلك الـ job middleware [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps).
 
 <a name="debounced-event-listeners"></a>
-### مستمعات الأحداث المؤجَّلة بالتجميع
+### الـ listeners المؤجَّلة بالتجميع للأحداث
 
-قد ترغب أحيانًا في معالجة أحدث نسخة فقط من حدث يُطلَق مرارًا خلال فترة قصيرة. ويمكنك ذلك بإضافة سمة PHP `DebounceFor` إلى مستمع في قائمة الانتظار:
+قد ترغب أحيانًا في معالجة أحدث نسخة (instance) فقط من حدث (event) يتكرر عمل dispatch له خلال فترة قصيرة. ويمكنك ذلك بإضافة سمة PHP (attribute) `DebounceFor` إلى listener يعمل في الـ queue:
 
 ```php
 <?php
@@ -688,9 +688,9 @@ class UpdateProductSearchIndex implements ShouldQueue
 }
 ```
 
-في المثال أعلاه، يؤدي إطلاق أحداث `ProductUpdated` مرارًا للمنتج نفسه خلال `30` ثانية إلى تأجيل المستمع بالتجميع (debounce)، بحيث يُعالَج أحدث حدث فقط. وتُعالَج معرّفات التجميع المختلفة كلٌّ منها على حدة.
+في المثال أعلاه، يؤدي تكرار عمل dispatch لأحداث `ProductUpdated` للمنتج نفسه خلال `30` ثانية إلى تأجيل الـ listener بالتجميع (debounce)، بحيث يُعالَج أحدث حدث فقط. وتُعالَج معرّفات التجميع المختلفة كلٌّ منها على حدة.
 
-وإذا أردت وضع حد أقصى للمدة التي يمكن أن يؤجّل فيها حدثٌ متكرر الإطلاق تنفيذَ المستمع، فيمكنك تمرير الوسيط `maxWait` إلى سمة PHP `DebounceFor`:
+وإذا أردت وضع حد أقصى للمدة التي يمكن أن يؤجّل فيها حدثٌ متكرر الـ dispatch تنفيذَ الـ listener، فيمكنك تمرير الوسيط `maxWait` إلى سمة PHP `DebounceFor`:
 
 ```php
 #[DebounceFor(30, maxWait: 120)]
@@ -700,7 +700,7 @@ class UpdateProductSearchIndex implements ShouldQueue
 }
 ```
 
-ويمكنك تخصيص مخزن (store) ذاكرة التخزين المؤقت المستخدم لتتبّع التجميع بتعريف التابع `debounceVia` في المستمع. ويستقبل التابع نسخة الحدث، وينبغي أن يُرجع مستودع تخزين مؤقت (cache repository):
+ويمكنك تخصيص الـ cache store المستخدم لتتبّع التجميع بتعريف الدالة `debounceVia` في الـ listener. وتستقبل هذه الدالة نسخة الحدث، وينبغي أن تُرجع الـ cache repository:
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -712,15 +712,15 @@ public function debounceVia(ProductUpdated $event): Repository
 }
 ```
 
-لا يمكن الجمع بين المستمعات المؤجَّلة بالتجميع والمستمعات الفريدة. فلا ينبغي أن ينفّذ المستمع الذي يستخدم سمة PHP `DebounceFor` الواجهة `ShouldBeUnique`.
+لا يمكن الجمع بين الـ listeners المؤجَّلة بالتجميع والـ listeners الفريدة. فلا ينبغي أن ينفّذ (implement) الـ listener الذي يستخدم سمة PHP `DebounceFor` الواجهة `ShouldBeUnique`.
 
 > [!WARNING]
-> إذا كان تطبيقك يطلق الأحداث من عدة خوادم ويب أو حاويات، فعليك التأكد من أن جميع خوادمك تتصل بخادم ذاكرة التخزين المؤقت المركزي نفسه.
+> إذا كان تطبيقك يعمل dispatch للأحداث من عدة خوادم (server) ويب أو containers، فعليك التأكد من أن جميع خوادمك تتصل بخادم الـ cache المركزي نفسه.
 
 <a name="handling-failed-jobs"></a>
-### معالجة المهام الفاشلة
+### معالجة الـ jobs الفاشلة
 
-قد تفشل أحيانًا مستمعات الأحداث في قائمة الانتظار. فإذا تجاوز المستمع العدد الأقصى للمحاولات الذي يحدده عامل قائمة الانتظار، فسيُستدعى التابع `failed` في المستمع. ويستقبل التابع `failed` نسخة الحدث و`Throwable` الذي تسبّب في الفشل:
+قد تفشل أحيانًا الـ listeners الخاصة بالأحداث (event) التي تعمل في الـ queue. فإذا تجاوز الـ listener العدد الأقصى للمحاولات الذي يحدده الـ queue worker، فستُستدعى الدالة `failed` في الـ listener. وتستقبل الدالة `failed` نسخة (instance) الحدث و`Throwable` الذي تسبّب في الفشل:
 
 ```php
 <?php
@@ -755,11 +755,11 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="specifying-queued-listener-maximum-attempts"></a>
-#### تحديد العدد الأقصى لمحاولات المستمع في قائمة الانتظار
+#### تحديد العدد الأقصى لمحاولات الـ listener الذي يعمل في الـ queue
 
-إذا كان أحد مستمعاتك في قائمة الانتظار يواجه خطأً، فلعلك لا تريد أن يظل يعيد المحاولة إلى ما لا نهاية. لذلك يوفّر Laravel عدة طرق لتحديد عدد مرات المحاولة أو المدة التي يمكن خلالها محاولة تنفيذ المستمع.
+إذا كان أحد الـ listeners التي تعمل في الـ queue يواجه خطأً، فلعلك لا تريد أن يظل يعيد المحاولة إلى ما لا نهاية. لذلك يوفّر Laravel عدة طرق لتحديد عدد مرات المحاولة أو المدة التي يمكن خلالها محاولة تنفيذ الـ listener.
 
-يمكنك استخدام سمة PHP `Tries` في صنف المستمع لتحديد عدد المرات التي يمكن فيها محاولة تنفيذ المستمع قبل اعتباره فاشلًا:
+يمكنك استخدام سمة PHP (attribute) `Tries` في صنف (class) الـ listener لتحديد عدد المرات التي يمكن فيها محاولة تنفيذ الـ listener قبل اعتباره فاشلًا:
 
 ```php
 <?php
@@ -780,7 +780,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-وبدلًا من تحديد عدد مرات محاولة تنفيذ المستمع قبل أن يفشل، يمكنك تحديد وقت لا تُجرى بعده أي محاولة أخرى. وهذا يتيح محاولة تنفيذ المستمع أي عدد من المرات ضمن إطار زمني معيّن. ولتحديد الوقت الذي لا ينبغي بعده محاولة تنفيذ المستمع، أضف التابع `retryUntil` إلى صنف المستمع. وينبغي أن يُرجع هذا التابع نسخة من `DateTimeInterface`:
+وبدلًا من تحديد عدد مرات محاولة تنفيذ الـ listener قبل أن يفشل، يمكنك تحديد وقت لا تُجرى بعده أي محاولة أخرى. وهذا يتيح محاولة تنفيذ الـ listener أي عدد من المرات ضمن إطار زمني معيّن. ولتحديد الوقت الذي لا ينبغي بعده محاولة تنفيذ الـ listener، أضف الدالة `retryUntil` إلى صنف الـ listener. وينبغي أن تُرجع هذه الدالة نسخة (instance) من `DateTimeInterface`:
 
 ```php
 use DateTimeInterface;
@@ -794,9 +794,9 @@ public function retryUntil(): DateTimeInterface
 }
 ```
 
-وإذا عُرّف كل من `retryUntil` و`tries`، فإن Laravel يعطي الأولوية للتابع `retryUntil`.
+وإذا عُرّف كل من `retryUntil` و`tries`، فإن Laravel يعطي الأولوية للدالة `retryUntil`.
 
-وبدلًا من ذلك، يمكنك تحديد مدة نسبية لإعادة المحاولة باستخدام سمة PHP `RetryFor` في صنف المستمع:
+وبدلًا من ذلك، يمكنك تحديد مدة نسبية لإعادة المحاولة باستخدام سمة PHP `RetryFor` في صنف الـ listener:
 
 ```php
 use Illuminate\Queue\Attributes\RetryFor;
@@ -809,9 +809,9 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="specifying-queued-listener-backoff"></a>
-#### تحديد مهلة التراجع (backoff) للمستمع في قائمة الانتظار
+#### تحديد الـ backoff للـ listener الذي يعمل في الـ queue
 
-إذا أردت ضبط عدد الثواني التي ينتظرها Laravel قبل إعادة محاولة تنفيذ مستمع واجه استثناءً، فيمكنك استخدام سمة PHP `Backoff` في صنف المستمع:
+إذا أردت ضبط عدد الثواني التي ينتظرها Laravel قبل إعادة محاولة تنفيذ listener واجه استثناءً (exception)، فيمكنك استخدام سمة PHP (attribute) `Backoff` في صنف (class) الـ listener:
 
 ```php
 <?php
@@ -828,7 +828,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-وإذا كنت تحتاج إلى منطق أكثر تعقيدًا لتحديد مدة التراجع للمستمع، فيمكنك تعريف التابع `backoff` في صنف المستمع:
+وإذا كنت تحتاج إلى منطق أكثر تعقيدًا لتحديد مدة الـ backoff للـ listener، فيمكنك تعريف الدالة `backoff` في صنف الـ listener:
 
 ```php
 /**
@@ -840,7 +840,7 @@ public function backoff(OrderShipped $event): int
 }
 ```
 
-ويمكنك بسهولة ضبط مهل تراجع «متصاعدة أُسّيًا» بإرجاع مصفوفة من قيم التراجع من التابع `backoff`. في هذا المثال، ستكون مدة التأخير ثانية واحدة في إعادة المحاولة الأولى، و5 ثوانٍ في الثانية، و10 ثوانٍ في الثالثة، و10 ثوانٍ في كل إعادة محاولة لاحقة إذا بقيت محاولات أخرى:
+ويمكنك بسهولة ضبط الـ backoffs «المتصاعدة أُسّيًا» بإرجاع مصفوفة (array) من قيم الـ backoff من الدالة `backoff`. في هذا المثال، ستكون مدة التأخير ثانية واحدة في إعادة المحاولة الأولى، و5 ثوانٍ في الثانية، و10 ثوانٍ في الثالثة، و10 ثوانٍ في كل إعادة محاولة لاحقة إذا بقيت محاولات أخرى:
 
 ```php
 /**
@@ -855,9 +855,9 @@ public function backoff(OrderShipped $event): array
 ```
 
 <a name="specifying-queued-listener-max-exceptions"></a>
-#### تحديد العدد الأقصى للاستثناءات للمستمع في قائمة الانتظار
+#### تحديد العدد الأقصى للاستثناءات للـ listener الذي يعمل في الـ queue
 
-قد ترغب أحيانًا في تحديد أن المستمع في قائمة الانتظار يمكن محاولة تنفيذه مرات كثيرة، لكن ينبغي أن يفشل إذا تسبّب في إعادة المحاولات عددٌ معيّن من الاستثناءات غير المعالجة (بخلاف إعادته مباشرةً إلى قائمة الانتظار بالتابع `release`). ولتحقيق ذلك، يمكنك استخدام سمتَي PHP `Tries` و`MaxExceptions` في صنف المستمع:
+قد ترغب أحيانًا في تحديد أن الـ listener الذي يعمل في الـ queue يمكن محاولة تنفيذه مرات كثيرة، لكن ينبغي أن يفشل إذا تسبّب في إعادة المحاولات عددٌ معيّن من الاستثناءات (exception) غير المعالجة (بخلاف إعادته مباشرةً إلى الـ queue بالدالة `release`). ولتحقيق ذلك، يمكنك استخدام سمتَي (attribute) PHP `Tries` و`MaxExceptions` في صنف (class) الـ listener:
 
 ```php
 <?php
@@ -886,12 +886,12 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-في هذا المثال، ستُعاد محاولة تنفيذ المستمع حتى 25 مرة. ومع ذلك، سيفشل المستمع إذا رمى ثلاثة استثناءات غير معالجة.
+في هذا المثال، ستُعاد محاولة تنفيذ الـ listener حتى 25 مرة. ومع ذلك، سيفشل الـ listener إذا رمى ثلاثة استثناءات غير معالجة.
 
 <a name="specifying-queued-listener-timeout"></a>
-#### تحديد مهلة المستمع في قائمة الانتظار
+#### تحديد الـ timeout للـ listener الذي يعمل في الـ queue
 
-غالبًا ما تعرف تقريبًا المدة التي تتوقعها لمستمعاتك في قائمة الانتظار. ولهذا يتيح لك Laravel تحديد قيمة «مهلة» (timeout). فإذا استغرقت معالجة المستمع وقتًا أطول من عدد الثواني المحدد في المهلة، فسيخرج العامل الذي يعالج المستمع بخطأ. ويمكنك تعريف العدد الأقصى للثواني المسموح بها لتشغيل المستمع باستخدام سمة PHP `Timeout` في صنف المستمع:
+غالبًا ما تعرف تقريبًا المدة التي تتوقعها للـ listeners التي تعمل في الـ queue. ولهذا يتيح لك Laravel تحديد قيمة الـ timeout. فإذا استغرقت معالجة الـ listener وقتًا أطول من عدد الثواني المحدد في قيمة الـ timeout، فسيخرج الـ worker الذي يعالج الـ listener بخطأ. ويمكنك تعريف العدد الأقصى للثواني المسموح بها لتشغيل الـ listener باستخدام سمة PHP (attribute) `Timeout` في صنف (class) الـ listener:
 
 ```php
 <?php
@@ -909,7 +909,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-وإذا أردت الإشارة إلى أن المستمع ينبغي أن يُعلَّم فاشلًا عند انتهاء المهلة، فيمكنك استخدام سمة PHP `FailOnTimeout` في صنف المستمع:
+وإذا أردت الإشارة إلى أن الـ listener ينبغي أن يُعلَّم فاشلًا عند حدوث timeout، فيمكنك استخدام سمة PHP `FailOnTimeout` في صنف الـ listener:
 
 ```php
 <?php
@@ -928,9 +928,9 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="dispatching-events"></a>
-## إطلاق الأحداث
+## عمل dispatch للأحداث
 
-لإطلاق حدث، يمكنك استدعاء التابع الساكن `dispatch` في الحدث. ويصبح هذا التابع متاحًا في الحدث بفضل السمة (trait) `Illuminate\Foundation\Events\Dispatchable`. وأي وسائط تُمرَّر إلى التابع `dispatch` تُمرَّر إلى الدالة البانية (constructor) للحدث:
+لعمل dispatch لحدث (event)، يمكنك استدعاء الدالة `dispatch` الثابتة (static) في الحدث. وتصبح هذه الدالة متاحة في الحدث بفضل الـ trait `Illuminate\Foundation\Events\Dispatchable`. وأي وسائط (argument) تُمرَّر إلى الدالة `dispatch` تُمرَّر إلى الـ constructor الخاص بالحدث:
 
 ```php
 <?php
@@ -960,7 +960,7 @@ class OrderShipmentController extends Controller
 }
 ```
 
-وإذا أردت إطلاق حدث بشرط، فيمكنك استخدام التابعين `dispatchIf` و`dispatchUnless`:
+وإذا أردت عمل dispatch لحدث بشرط، فيمكنك استخدام الدالتين `dispatchIf` و`dispatchUnless`:
 
 ```php
 OrderShipped::dispatchIf($condition, $order);
@@ -969,14 +969,14 @@ OrderShipped::dispatchUnless($condition, $order);
 ```
 
 > [!NOTE]
-> عند الاختبار، قد يكون من المفيد التأكد من أن أحداثًا معيّنة أُطلقت دون تشغيل مستمعاتها فعليًا. وتجعل [دوال الاختبار المساعدة المدمجة](#testing) في Laravel ذلك أمرًا في غاية السهولة.
+> عند الاختبار، قد يكون من المفيد التأكد من عمل dispatch لأحداث معيّنة دون تشغيل الـ listeners الخاصة بها فعليًا. وتجعل [الـ helpers المدمجة للاختبار](#testing) في Laravel ذلك أمرًا في غاية السهولة.
 
 <a name="dispatching-events-after-database-transactions"></a>
-### إطلاق الأحداث بعد معاملات قاعدة البيانات
+### عمل dispatch للأحداث بعد الـ database transactions
 
-قد ترغب أحيانًا في توجيه Laravel إلى عدم إطلاق الحدث إلا بعد اعتماد معاملة قاعدة البيانات النشطة. ولتحقيق ذلك، يمكنك تنفيذ الواجهة `ShouldDispatchAfterCommit` في صنف الحدث.
+قد ترغب أحيانًا في توجيه Laravel إلى عدم عمل dispatch للحدث (event) إلا بعد اعتماد (commit) الـ database transaction النشطة. ولتحقيق ذلك، يمكنك تنفيذ (implement) الواجهة `ShouldDispatchAfterCommit` في صنف (class) الحدث.
 
-وتوجّه هذه الواجهة Laravel إلى عدم إطلاق الحدث حتى تُعتمد معاملة قاعدة البيانات الحالية. وإذا فشلت المعاملة، فسيُتجاهل الحدث. وإذا لم تكن هناك معاملة قاعدة بيانات جارية عند إطلاق الحدث، فسيُطلَق الحدث فورًا:
+وتوجّه هذه الواجهة (interface) Laravel إلى عدم عمل dispatch للحدث حتى تُعتمد الـ database transaction الحالية. وإذا فشلت الـ transaction، فسيُتجاهل الحدث. وإذا لم تكن هناك database transaction جارية عند عمل dispatch للحدث، فسيعمل Laravel dispatch للحدث فورًا:
 
 ```php
 <?php
@@ -1005,9 +1005,9 @@ class OrderShipped implements ShouldDispatchAfterCommit
 <a name="deferring-events"></a>
 ### تأجيل الأحداث
 
-تتيح لك الأحداث المؤجلة تأخير إطلاق أحداث النماذج وتنفيذ مستمعات الأحداث إلى ما بعد اكتمال كتلة شيفرة معيّنة. وهذا مفيد بصفة خاصة عندما تحتاج إلى التأكد من إنشاء جميع السجلات ذات الصلة قبل تشغيل مستمعات الأحداث.
+تتيح لك الأحداث (event) المؤجلة تأخير عمل dispatch لأحداث الـ models وتنفيذ الـ listeners الخاصة بالأحداث إلى ما بعد اكتمال كتلة شيفرة معيّنة. وهذا مفيد بصفة خاصة عندما تحتاج إلى التأكد من إنشاء جميع السجلات ذات الصلة قبل تشغيل الـ listeners الخاصة بالأحداث.
 
-ولتأجيل الأحداث، مرّر دالة مغلقة إلى التابع `Event::defer()`:
+ولتأجيل الأحداث، مرّر closure إلى الدالة `Event::defer()`:
 
 ```php
 use App\Models\User;
@@ -1020,9 +1020,9 @@ Event::defer(function () {
 });
 ```
 
-وستُطلَق جميع الأحداث التي تقع داخل الدالة المغلقة بعد تنفيذها. وهذا يضمن أن مستمعات الأحداث تستطيع الوصول إلى جميع السجلات ذات الصلة التي أُنشئت أثناء التنفيذ المؤجل. وإذا وقع استثناء داخل الدالة المغلقة، فلن تُطلَق الأحداث المؤجلة.
+وسيعمل Laravel dispatch لجميع الأحداث التي تقع داخل الـ closure بعد تنفيذه. وهذا يضمن أن الـ listeners الخاصة بالأحداث تستطيع الوصول إلى جميع السجلات ذات الصلة التي أُنشئت أثناء التنفيذ المؤجل. وإذا وقع استثناء (exception) داخل الـ closure، فلن يعمل Laravel dispatch للأحداث المؤجلة.
 
-ولتأجيل أحداث محددة فقط، مرّر مصفوفة من الأحداث وسيطًا ثانيًا إلى التابع `defer`:
+ولتأجيل أحداث محددة فقط، مرّر مصفوفة (array) من الأحداث وسيطًا (argument) ثانيًا إلى الدالة `defer`:
 
 ```php
 use App\Models\User;
@@ -1036,12 +1036,12 @@ Event::defer(function () {
 ```
 
 <a name="event-subscribers"></a>
-## مشتركو الأحداث
+## الـ subscribers الخاصة بالأحداث
 
 <a name="writing-event-subscribers"></a>
-### كتابة مشتركي الأحداث
+### كتابة الـ subscribers الخاصة بالأحداث
 
-المشتركون في الأحداث (event subscribers) أصناف يمكنها الاشتراك في عدة أحداث من داخل صنف المشترك نفسه، مما يتيح لك تعريف عدة معالجات للأحداث في صنف واحد. وينبغي أن يعرّف المشتركون التابع `subscribe`، الذي يستقبل نسخة من مُطلِق الأحداث. ويمكنك استدعاء التابع `listen` في المُطلِق الممرَّر لتسجيل مستمعات الأحداث:
+الـ subscribers الخاصة بالأحداث هي أصناف (class) يمكنها عمل subscribe في عدة أحداث (event) من داخل صنف الـ subscriber نفسه، مما يتيح لك تعريف عدة معالجات للأحداث (event handler) في صنف واحد. وينبغي أن تعرّف الـ subscribers الدالة `subscribe`، التي تستقبل نسخة (instance) من الـ event dispatcher. ويمكنك استدعاء الدالة `listen` في الـ dispatcher الممرَّر لتسجيل الـ listeners الخاصة بالأحداث:
 
 ```php
 <?php
@@ -1082,7 +1082,7 @@ class UserEventSubscriber
 }
 ```
 
-وإذا كانت توابع مستمعات الأحداث معرّفة داخل المشترك نفسه، فقد تجد أنه من الأنسب إرجاع مصفوفة من الأحداث وأسماء التوابع من التابع `subscribe` في المشترك. وسيحدد Laravel اسم صنف المشترك تلقائيًا عند تسجيل مستمعات الأحداث:
+وإذا كانت دوال الـ listeners الخاصة بالأحداث معرّفة داخل الـ subscriber نفسه، فقد تجد أنه من الأنسب إرجاع مصفوفة (array) من الأحداث وأسماء الدوال من الدالة `subscribe` في الـ subscriber. وسيحدد Laravel اسم صنف الـ subscriber تلقائيًا عند تسجيل الـ listeners الخاصة بالأحداث:
 
 ```php
 <?php
@@ -1121,9 +1121,9 @@ class UserEventSubscriber
 ```
 
 <a name="registering-event-subscribers"></a>
-### تسجيل مشتركي الأحداث
+### تسجيل الـ subscribers الخاصة بالأحداث
 
-بعد كتابة المشترك، سيسجّل Laravel تلقائيًا توابع المعالجة داخل المشترك إذا اتبعت [اصطلاحات اكتشاف الأحداث](#event-discovery) في Laravel. وبخلاف ذلك، يمكنك تسجيل المشترك يدويًا باستخدام التابع `subscribe` في الواجهة الساكنة `Event`. وعادةً ينبغي فعل ذلك داخل التابع `boot` في `AppServiceProvider` الخاص بتطبيقك:
+بعد كتابة الـ subscriber، سيسجّل Laravel تلقائيًا دوال المعالجة داخل الـ subscriber إذا اتبعت [اصطلاحات اكتشاف الأحداث](#event-discovery) (event) في Laravel. وبخلاف ذلك، يمكنك تسجيل الـ subscriber يدويًا باستخدام الدالة `subscribe` في الـ facade `Event`. وعادةً ينبغي فعل ذلك داخل الدالة `boot` في `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 <?php
@@ -1149,9 +1149,9 @@ class AppServiceProvider extends ServiceProvider
 <a name="testing"></a>
 ## الاختبار
 
-عند اختبار الشيفرة التي تطلق الأحداث، قد ترغب في توجيه Laravel إلى عدم تنفيذ مستمعات الحدث فعليًا، لأن شيفرة المستمع يمكن اختبارها مباشرةً وبمعزل عن الشيفرة التي تطلق الحدث المقابل. وبالطبع، لاختبار المستمع نفسه، يمكنك إنشاء نسخة من المستمع واستدعاء التابع `handle` مباشرةً في اختبارك.
+عند اختبار الشيفرة التي تعمل dispatch للأحداث (event)، قد ترغب في توجيه Laravel إلى عدم تنفيذ الـ listeners الخاصة بالحدث فعليًا، لأن شيفرة الـ listener يمكن اختبارها مباشرةً وبمعزل عن الشيفرة التي تعمل dispatch للحدث المقابل. وبالطبع، لاختبار الـ listener نفسه، يمكنك إنشاء نسخة (instance) من الـ listener واستدعاء الدالة `handle` مباشرةً في اختبارك.
 
-وباستخدام التابع `fake` في الواجهة الساكنة `Event`، يمكنك منع المستمعات من التنفيذ، ثم تشغيل الشيفرة قيد الاختبار، ثم التأكد من الأحداث التي أطلقها تطبيقك باستخدام التوابع `assertDispatched` و`assertNotDispatched` و`assertNothingDispatched`:
+وباستخدام الدالة `fake` في الـ facade `Event`، يمكنك منع الـ listeners من التنفيذ، ثم تشغيل الشيفرة قيد الاختبار، ثم التأكد من الأحداث التي عمل تطبيقك dispatch لها باستخدام الدوال `assertDispatched` و`assertNotDispatched` و`assertNothingDispatched`:
 
 ```php tab=Pest
 <?php
@@ -1221,7 +1221,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-يمكنك تمرير دالة مغلقة إلى التابع `assertDispatched` أو `assertNotDispatched` للتأكد من إطلاق حدث يجتاز «اختبار صحة» (truth test) معيّنًا. وإذا أُطلق حدث واحد على الأقل يجتاز اختبار الصحة المحدد، فسينجح التأكيد (assertion):
+يمكنك تمرير closure إلى الدالة `assertDispatched` أو `assertNotDispatched` للتأكد من عمل dispatch لحدث يجتاز «اختبار صحة» (truth test) معيّنًا. وإذا عمل التطبيق dispatch لحدث واحد على الأقل يجتاز اختبار الصحة المحدد، فسينجح الـ assertion:
 
 ```php
 Event::assertDispatched(function (OrderShipped $event) use ($order) {
@@ -1229,15 +1229,15 @@ Event::assertDispatched(function (OrderShipped $event) use ($order) {
 });
 ```
 
-وبدلًا من ذلك، يمكنك تمرير مصفوفة من قيم الخصائص المتوقعة وسيطًا ثانيًا إلى `assertDispatched` أو `assertNotDispatched`:
+وبدلًا من ذلك، يمكنك تمرير مصفوفة (array) من قيم الخصائص (property) المتوقعة وسيطًا (argument) ثانيًا إلى `assertDispatched` أو `assertNotDispatched`:
 
 ```php
 Event::assertDispatched(OrderShipped::class, ['order' => $order]);
 ```
 
-يجب أن تتطابق جميع الخصائص المحددة. وتُقارَن القيم بالمساواة الصارمة، بينما تُقارَن نماذج Eloquent باستخدام التابع `is` فيها.
+يجب أن تتطابق جميع الخصائص المحددة. وتُقارَن القيم بالمساواة الصارمة، بينما تُقارَن الـ Eloquent models باستخدام الدالة `is` فيها.
 
-وإذا أردت ببساطة التأكد من أن مستمع حدث يستمع إلى حدث معيّن، فيمكنك استخدام التابع `assertListening`:
+وإذا أردت ببساطة التأكد من أن listener يستمع إلى حدث معيّن، فيمكنك استخدام الدالة `assertListening`:
 
 ```php
 Event::assertListening(
@@ -1247,12 +1247,12 @@ Event::assertListening(
 ```
 
 > [!WARNING]
-> بعد استدعاء `Event::fake()`، لن يُنفَّذ أي من مستمعات الأحداث. لذا، إذا كانت اختباراتك تستخدم مصانع النماذج (model factories) التي تعتمد على الأحداث، كإنشاء UUID أثناء الحدث `creating` للنموذج، فعليك استدعاء `Event::fake()` **بعد** استخدام مصانعك.
+> بعد استدعاء `Event::fake()`، لن يُنفَّذ أي listener خاص بالأحداث. لذا، إذا كانت اختباراتك تستخدم الـ model factories التي تعتمد على الأحداث، كإنشاء UUID أثناء الحدث `creating` للـ model، فعليك استدعاء `Event::fake()` **بعد** استخدام الـ factories.
 
 <a name="faking-a-subset-of-events"></a>
-### البدائل الوهمية لبعض الأحداث فقط
+### الـ fakes لبعض الأحداث فقط
 
-إذا أردت استخدام بديل وهمي (fake) لمستمعات مجموعة محددة من الأحداث فقط، فيمكنك تمريرها إلى التابع `fake` أو `fakeFor`:
+إذا أردت عمل fake للـ listeners الخاصة بمجموعة محددة من الأحداث (event) فقط، فيمكنك تمريرها إلى الدالة `fake` أو `fakeFor`:
 
 ```php tab=Pest
 test('orders can be processed', function () {
@@ -1292,7 +1292,7 @@ public function test_orders_can_be_processed(): void
 }
 ```
 
-ويمكنك استخدام بدائل وهمية لجميع الأحداث باستثناء مجموعة محددة منها باستخدام التابع `except`:
+ويمكنك عمل fake لجميع الأحداث باستثناء مجموعة محددة منها باستخدام الدالة `except`:
 
 ```php
 Event::fake()->except([
@@ -1301,9 +1301,9 @@ Event::fake()->except([
 ```
 
 <a name="scoped-event-fakes"></a>
-### البدائل الوهمية المحدودة النطاق للأحداث
+### الـ fakes المحدودة النطاق للأحداث
 
-إذا أردت استخدام بديل وهمي لمستمعات الأحداث في جزء من اختبارك فقط، فيمكنك استخدام التابع `fakeFor`:
+إذا أردت عمل fake للـ listeners الخاصة بالأحداث (event) في جزء من اختبارك فقط، فيمكنك استخدام الدالة `fakeFor`:
 
 ```php tab=Pest
 <?php

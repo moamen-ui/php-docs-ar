@@ -1,26 +1,26 @@
 # استجابات HTTP
 
 - [إنشاء الاستجابات](#creating-responses)
-    - [إرفاق الترويسات بالاستجابات](#attaching-headers-to-responses)
-    - [إرفاق ملفات تعريف الارتباط بالاستجابات](#attaching-cookies-to-responses)
-    - [ملفات تعريف الارتباط والتشفير](#cookies-and-encryption)
-- [إعادة التوجيه](#redirects)
-    - [إعادة التوجيه إلى المسارات المسمّاة](#redirecting-named-routes)
-    - [إعادة التوجيه إلى إجراءات المتحكّم](#redirecting-controller-actions)
-    - [إعادة التوجيه إلى نطاقات خارجية](#redirecting-external-domains)
-    - [إعادة التوجيه مع بيانات الومضة في الجلسة](#redirecting-with-flashed-session-data)
+    - [إرفاق الـ headers بالاستجابات](#attaching-headers-to-responses)
+    - [إرفاق الـ cookies بالاستجابات](#attaching-cookies-to-responses)
+    - [الـ cookies والتشفير](#cookies-and-encryption)
+- [الـ redirects](#redirects)
+    - [عمل redirect إلى الـ named routes](#redirecting-named-routes)
+    - [عمل redirect إلى controller actions](#redirecting-controller-actions)
+    - [عمل redirect إلى نطاقات خارجية](#redirecting-external-domains)
+    - [عمل redirect مع بيانات flash في الـ session](#redirecting-with-flashed-session-data)
 - [أنواع أخرى من الاستجابات](#other-response-types)
-    - [استجابات العروض](#view-responses)
+    - [استجابات الـ views](#view-responses)
     - [استجابات JSON](#json-responses)
     - [استجابات Markdown](#markdown-responses)
     - [تنزيل الملفات](#file-downloads)
     - [استجابات الملفات](#file-responses)
-- [الاستجابات المتدفقة](#streamed-responses)
-    - [استهلاك الاستجابات المتدفقة](#consuming-streamed-responses)
-    - [استجابات JSON المتدفقة](#streamed-json-responses)
-    - [تدفقات الأحداث (SSE)](#event-streams)
-    - [التنزيلات المتدفقة](#streamed-downloads)
-- [ماكرو الاستجابة](#response-macros)
+- [استجابات بـ streaming](#streamed-responses)
+    - [استهلاك الاستجابات بـ streaming](#consuming-streamed-responses)
+    - [استجابات JSON بـ streaming](#streamed-json-responses)
+    - [الـ event streams (SSE)](#event-streams)
+    - [التنزيلات بـ streaming](#streamed-downloads)
+- [الـ macros الخاصة بالاستجابة](#response-macros)
 
 <a name="creating-responses"></a>
 ## إنشاء الاستجابات
@@ -28,7 +28,7 @@
 <a name="strings-arrays"></a>
 #### السلاسل النصية والمصفوفات
 
-يجب أن يُرجع كل مسار (route) ومتحكّم (controller) استجابة تُرسل إلى متصفح المستخدم. يوفّر Laravel عدة طرق مختلفة لإرجاع الاستجابات. وأبسط استجابة هي إرجاع سلسلة نصية من مسار أو متحكّم. سيحوّل إطار العمل السلسلة النصية تلقائيًا إلى استجابة HTTP كاملة:
+يجب أن تُرجع جميع الـ routes والـ controllers استجابة (response) تُرسل إلى متصفح المستخدم. يوفّر Laravel عدة طرق مختلفة لإرجاع الاستجابات. وأبسط استجابة هي إرجاع سلسلة نصية (string) من route أو controller. سيحوّل إطار العمل (framework) السلسلة النصية تلقائيًا إلى استجابة HTTP كاملة:
 
 ```php
 Route::get('/', function () {
@@ -36,7 +36,7 @@ Route::get('/', function () {
 });
 ```
 
-إضافةً إلى إرجاع السلاسل النصية من مساراتك ومتحكّماتك، يمكنك أيضًا إرجاع مصفوفات. سيحوّل إطار العمل المصفوفة تلقائيًا إلى استجابة JSON:
+إضافةً إلى إرجاع السلاسل النصية من الـ routes والـ controllers في تطبيقك، يمكنك أيضًا إرجاع مصفوفات (array). سيحوّل إطار العمل المصفوفة تلقائيًا إلى استجابة JSON:
 
 ```php
 Route::get('/', function () {
@@ -45,14 +45,14 @@ Route::get('/', function () {
 ```
 
 > [!NOTE]
-> هل تعلم أنه يمكنك أيضًا إرجاع [مجموعات Eloquent](/docs/{{version}}/eloquent-collections) من مساراتك أو متحكّماتك؟ ستُحوَّل تلقائيًا إلى JSON. جرّب ذلك!
+> هل تعلم أنه يمكنك أيضًا إرجاع [الـ Eloquent collections](/docs/{{version}}/eloquent-collections) من الـ routes أو الـ controllers في تطبيقك؟ ستُحوَّل تلقائيًا إلى JSON. جرّب ذلك!
 
 <a name="response-objects"></a>
 #### كائنات الاستجابة
 
-عادةً لن تكتفي بإرجاع سلاسل نصية أو مصفوفات بسيطة من إجراءات المسارات. بل ستُرجع نسخًا كاملة من `Illuminate\Http\Response` أو [عروضًا (views)](/docs/{{version}}/views).
+عادةً لن تكتفي بإرجاع سلاسل نصية (string) أو مصفوفات (array) بسيطة من الـ route actions. بل ستُرجع نسخًا (instance) كاملة من `Illuminate\Http\Response` أو [views](/docs/{{version}}/views).
 
-يتيح لك إرجاع نسخة `Response` كاملة تخصيص رمز حالة HTTP والترويسات (headers) الخاصة بالاستجابة. ترث نسخة `Response` من الصنف `Symfony\Component\HttpFoundation\Response`، الذي يوفّر مجموعة متنوعة من التوابع لبناء استجابات HTTP:
+يتيح لك إرجاع نسخة `Response` كاملة تخصيص رمز حالة HTTP والـ headers الخاصة بالاستجابة (response). ترث نسخة `Response` من الصنف `Symfony\Component\HttpFoundation\Response`، الذي يوفّر مجموعة متنوعة من الدوال لبناء استجابات HTTP:
 
 ```php
 Route::get('/home', function () {
@@ -62,9 +62,9 @@ Route::get('/home', function () {
 ```
 
 <a name="eloquent-models-and-collections"></a>
-#### نماذج Eloquent ومجموعاتها
+#### الـ Eloquent models والـ collections
 
-يمكنك أيضًا إرجاع نماذج [Eloquent ORM](/docs/{{version}}/eloquent) ومجموعاتها مباشرةً من مساراتك ومتحكّماتك. عندها سيحوّل Laravel النماذج والمجموعات تلقائيًا إلى استجابات JSON مع احترام [السمات المخفية](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) في النموذج:
+يمكنك أيضًا إرجاع الـ models والـ collections الخاصة بـ [Eloquent ORM](/docs/{{version}}/eloquent) مباشرةً من الـ routes أو الـ controllers في تطبيقك. عندها سيحوّل Laravel الـ models والـ collections تلقائيًا إلى استجابات (response) JSON مع احترام [السمات (attribute) المخفية](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) في الـ model:
 
 ```php
 use App\Models\User;
@@ -75,9 +75,9 @@ Route::get('/user/{user}', function (User $user) {
 ```
 
 <a name="attaching-headers-to-responses"></a>
-### إرفاق الترويسات بالاستجابات
+### إرفاق الـ headers بالاستجابات
 
-تذكّر أن معظم توابع الاستجابة تدعم تسلسل الاستدعاءات، مما يتيح بناء نسخ الاستجابة بأسلوب سلس (fluent). فعلى سبيل المثال، يمكنك استخدام التابع `header` لإضافة سلسلة من الترويسات إلى الاستجابة قبل إرسالها إلى المستخدم:
+تذكّر أن معظم دوال الاستجابة تدعم تسلسل الاستدعاءات، مما يتيح بناء نسخ (instance) الاستجابة بأسلوب سلس (fluent). فعلى سبيل المثال، يمكنك استخدام الدالة `header` لإضافة سلسلة من الـ headers إلى الاستجابة (response) قبل إرسالها إلى المستخدم:
 
 ```php
 return response($content)
@@ -86,7 +86,7 @@ return response($content)
     ->header('X-Header-Two', 'Header Value');
 ```
 
-أو يمكنك استخدام التابع `withHeaders` لتحديد مصفوفة من الترويسات تُضاف إلى الاستجابة:
+أو يمكنك استخدام الدالة `withHeaders` لتحديد مصفوفة (array) من الـ headers تُضاف إلى الاستجابة:
 
 ```php
 return response($content)
@@ -97,7 +97,7 @@ return response($content)
     ]);
 ```
 
-ويمكنك إزالة ترويسات محددة من استجابة صادرة باستخدام التابع `withoutHeader`:
+ويمكنك إزالة headers معيّنة من استجابة صادرة باستخدام الدالة `withoutHeader`:
 
 ```php
 return response($content)->withoutHeader('X-Debug');
@@ -106,9 +106,9 @@ return response($content)->withoutHeader(['X-Debug', 'X-Powered-By']);
 ```
 
 <a name="cache-control-middleware"></a>
-#### البرمجية الوسيطة للتحكم في التخزين المؤقت
+#### الـ middleware للتحكم في الـ cache
 
-يتضمن Laravel برمجية وسيطة (middleware) باسم `cache.headers`، يمكن استخدامها لضبط ترويسة `Cache-Control` بسرعة لمجموعة من المسارات. يجب تقديم التوجيهات (directives) بصيغة «snake case» المكافئة لتوجيه cache-control المقابل، وأن يُفصل بينها بفاصلة منقوطة. وإذا حُدّد `etag` في قائمة التوجيهات، فستُضبط تلقائيًا تجزئة xxh128 لمحتوى الاستجابة بوصفها معرّف ETag:
+يتضمن Laravel middleware باسم `cache.headers`، ويمكن استخدامه لضبط الـ header `Cache-Control` بسرعة لمجموعة من الـ routes. يجب تقديم الـ directives بصيغة «snake case» المكافئة للـ directive المقابل في cache-control، وأن يُفصل بينها بفاصلة منقوطة. وإذا حُدّد `etag` في قائمة الـ directives، فسيُضبط تلقائيًا hash xxh128 لمحتوى الاستجابة (response) بوصفه معرّف ETag:
 
 ```php
 Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_revalidate=600;etag')->group(function () {
@@ -123,9 +123,9 @@ Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_reva
 ```
 
 <a name="attaching-cookies-to-responses"></a>
-### إرفاق ملفات تعريف الارتباط بالاستجابات
+### إرفاق الـ cookies بالاستجابات
 
-يمكنك إرفاق ملف تعريف ارتباط (cookie) بنسخة `Illuminate\Http\Response` صادرة باستخدام التابع `cookie`. يجب أن تمرّر إلى هذا التابع الاسم والقيمة وعدد الدقائق التي يُعدّ ملف تعريف الارتباط صالحًا خلالها:
+يمكنك إرفاق cookie بنسخة `Illuminate\Http\Response` صادرة باستخدام الدالة `cookie`. يجب أن تمرّر إلى هذه الدالة الاسم والقيمة وعدد الدقائق التي يُعدّ فيها الـ cookie صالحًا:
 
 ```php
 return response('Hello World')->cookie(
@@ -133,7 +133,7 @@ return response('Hello World')->cookie(
 );
 ```
 
-يقبل التابع `cookie` أيضًا بعض الوسائط الإضافية الأقل استخدامًا. وعمومًا، لهذه الوسائط الغرض والمعنى نفسهما اللذان للوسائط التي تُمرَّر إلى التابع الأصلي [setcookie](https://secure.php.net/manual/en/function.setcookie.php) في PHP:
+تقبل الدالة `cookie` أيضًا بعض الوسائط (argument) الإضافية الأقل استخدامًا. وعمومًا، لهذه الوسائط الغرض والمعنى نفسهما اللذان للوسائط التي تُمرَّر إلى الدالة الأصلية [setcookie](https://secure.php.net/manual/en/function.setcookie.php) في PHP:
 
 ```php
 return response('Hello World')->cookie(
@@ -141,7 +141,7 @@ return response('Hello World')->cookie(
 );
 ```
 
-إذا أردت التأكد من إرسال ملف تعريف ارتباط مع الاستجابة الصادرة ولم تكن لديك نسخة من تلك الاستجابة بعد، فيمكنك استخدام الواجهة الساكنة (facade) المسماة `Cookie` لوضع ملفات تعريف الارتباط في «قائمة انتظار» لتُرفق بالاستجابة عند إرسالها. يقبل التابع `queue` الوسائط اللازمة لإنشاء نسخة ملف تعريف ارتباط. وستُرفق ملفات تعريف الارتباط هذه بالاستجابة الصادرة قبل إرسالها إلى المتصفح:
+إذا أردت التأكد من إرسال cookie مع الاستجابة (response) الصادرة ولم تكن لديك نسخة (instance) من تلك الاستجابة بعد، فيمكنك استخدام الـ facade `Cookie` لوضع الـ cookies في الـ queue كي تُرفق بالاستجابة عند إرسالها. تقبل الدالة `queue` الوسائط اللازمة لإنشاء نسخة cookie. وستُرفق هذه الـ cookies بالاستجابة الصادرة قبل إرسالها إلى المتصفح:
 
 ```php
 use Illuminate\Support\Facades\Cookie;
@@ -150,9 +150,9 @@ Cookie::queue('name', 'value', $minutes);
 ```
 
 <a name="generating-cookie-instances"></a>
-#### إنشاء نسخ ملفات تعريف الارتباط
+#### إنشاء نسخ الـ cookies
 
-إذا أردت إنشاء نسخة `Symfony\Component\HttpFoundation\Cookie` يمكن إرفاقها بنسخة استجابة في وقت لاحق، فيمكنك استخدام الدالة المساعدة العامة `cookie`. لن يُرسل ملف تعريف الارتباط هذا إلى العميل ما لم يُرفق بنسخة استجابة:
+إذا أردت إنشاء نسخة `Symfony\Component\HttpFoundation\Cookie` يمكن إرفاقها بنسخة (instance) من استجابة (response) في وقت لاحق، فيمكنك استخدام الـ helper العام `cookie`. لن يُرسل الـ cookie هذا إلى العميل (client) ما لم يُرفق بنسخة استجابة:
 
 ```php
 $cookie = cookie('name', 'value', $minutes);
@@ -161,9 +161,9 @@ return response('Hello World')->cookie($cookie);
 ```
 
 <a name="expiring-cookies-early"></a>
-#### إنهاء صلاحية ملفات تعريف الارتباط مبكرًا
+#### إنهاء صلاحية الـ cookies مبكرًا
 
-يمكنك إزالة ملف تعريف ارتباط بإنهاء صلاحيته عبر التابع `withoutCookie` أو `withoutCookies` في الاستجابة الصادرة:
+يمكنك إزالة cookie بإنهاء صلاحيته عبر الدالة `withoutCookie` أو `withoutCookies` في الاستجابة (response) الصادرة:
 
 ```php
 return response('Hello World')->withoutCookie('name');
@@ -175,16 +175,16 @@ return response('Hello World')->withoutCookies([
 ]);
 ```
 
-وإذا لم تكن لديك نسخة من الاستجابة الصادرة بعد، فيمكنك استخدام التابع `expire` في الواجهة الساكنة `Cookie` لإنهاء صلاحية ملف تعريف ارتباط:
+وإذا لم تكن لديك نسخة (instance) من الاستجابة الصادرة بعد، فيمكنك استخدام الدالة `expire` في الـ facade `Cookie` لإنهاء صلاحية cookie:
 
 ```php
 Cookie::expire('name');
 ```
 
 <a name="cookies-and-encryption"></a>
-### ملفات تعريف الارتباط والتشفير
+### الـ cookies والتشفير
 
-افتراضيًا، وبفضل البرمجية الوسيطة `Illuminate\Cookie\Middleware\EncryptCookies`، تُشفَّر جميع ملفات تعريف الارتباط التي يولّدها Laravel وتُوقَّع حتى لا يتمكن العميل من تعديلها أو قراءتها. وإذا أردت تعطيل التشفير لمجموعة فرعية من ملفات تعريف الارتباط التي يولّدها تطبيقك، فيمكنك استخدام التابع `encryptCookies` في ملف `bootstrap/app.php` الخاص بتطبيقك:
+افتراضيًا، وبفضل الـ middleware `Illuminate\Cookie\Middleware\EncryptCookies`، تُشفَّر جميع الـ cookies التي يولّدها Laravel وتُوقَّع حتى لا يتمكن العميل (client) من تعديلها أو قراءتها. وإذا أردت تعطيل التشفير (encryption) لمجموعة فرعية من الـ cookies التي يولّدها تطبيقك، فيمكنك استخدام الدالة `encryptCookies` في ملف `bootstrap/app.php` الخاص بتطبيقك:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -195,12 +195,12 @@ Cookie::expire('name');
 ```
 
 > [!NOTE]
-> عمومًا، يجب ألا يُعطَّل تشفير ملفات تعريف الارتباط أبدًا، لأن ذلك يعرّض ملفات تعريف الارتباط لخطر انكشاف البيانات والتلاعب بها من جهة العميل.
+> عمومًا، يجب ألا يُعطَّل تشفير الـ cookies أبدًا، لأن ذلك يعرّض الـ cookies لخطر انكشاف البيانات والتلاعب بها من جهة العميل.
 
 <a name="redirects"></a>
-## إعادة التوجيه
+## الـ redirects
 
-استجابات إعادة التوجيه هي نسخ من الصنف `Illuminate\Http\RedirectResponse`، وتحتوي على الترويسات اللازمة لإعادة توجيه المستخدم إلى رابط URL آخر. توجد عدة طرق لإنشاء نسخة `RedirectResponse`. وأبسطها استخدام الدالة المساعدة العامة `redirect`:
+استجابات (response) الـ redirect هي نسخ (instance) من الصنف `Illuminate\Http\RedirectResponse`، وتحتوي على الـ headers اللازمة لعمل redirect للمستخدم إلى رابط URL آخر. توجد عدة طرق لإنشاء نسخة `RedirectResponse`. وأبسطها استخدام الـ helper العام `redirect`:
 
 ```php
 Route::get('/dashboard', function () {
@@ -208,7 +208,7 @@ Route::get('/dashboard', function () {
 });
 ```
 
-قد ترغب أحيانًا في إعادة المستخدم إلى موقعه السابق، كما يحدث عندما يكون نموذج HTML (form) المُرسَل غير صالح. يمكنك فعل ذلك باستخدام الدالة المساعدة العامة `back`. وبما أن هذه الميزة تستخدم [الجلسة](/docs/{{version}}/session)، فتأكد من أن المسار الذي يستدعي الدالة `back` يستخدم مجموعة البرمجيات الوسيطة `web`:
+قد ترغب أحيانًا في عمل redirect للمستخدم إلى موقعه السابق، كما يحدث عندما يكون نموذج HTML المُرسَل غير صالح. يمكنك فعل ذلك باستخدام الدالة المساعدة العامة `back`. وبما أن هذه الميزة تستخدم [الـ session](/docs/{{version}}/session)، فتأكد من أن الـ route الذي يستدعي الدالة `back` يستخدم الـ middleware group `web`:
 
 ```php
 Route::post('/user/profile', function () {
@@ -219,15 +219,15 @@ Route::post('/user/profile', function () {
 ```
 
 <a name="redirecting-named-routes"></a>
-### إعادة التوجيه إلى المسارات المسمّاة
+### عمل redirect إلى الـ named routes
 
-عندما تستدعي الدالة المساعدة `redirect` دون أي معاملات، تُرجع نسخة من `Illuminate\Routing\Redirector`، مما يتيح لك استدعاء أي تابع في نسخة `Redirector`. فعلى سبيل المثال، لإنشاء `RedirectResponse` إلى مسار مسمّى، يمكنك استخدام التابع `route`:
+عندما تستدعي الـ helper `redirect` دون أي معاملات (parameter)، تُرجع نسخة (instance) من `Illuminate\Routing\Redirector`، مما يتيح لك استدعاء أي دالة في نسخة `Redirector`. فعلى سبيل المثال، لإنشاء `RedirectResponse` إلى named route، يمكنك استخدام الدالة `route`:
 
 ```php
 return redirect()->route('login');
 ```
 
-وإذا كان لمسارك معاملات، فيمكنك تمريرها وسيطًا ثانيًا إلى التابع `route`:
+وإذا كان للـ route في تطبيقك معاملات، فيمكنك تمريرها وسيطًا (argument) ثانيًا إلى الدالة `route`:
 
 ```php
 // For a route with the following URI: /profile/{id}
@@ -236,9 +236,9 @@ return redirect()->route('profile', ['id' => 1]);
 ```
 
 <a name="populating-parameters-via-eloquent-models"></a>
-#### تعبئة المعاملات عبر نماذج Eloquent
+#### تعبئة المعاملات عبر Eloquent models
 
-إذا كنت تعيد التوجيه إلى مسار فيه معامل «ID» يُعبَّأ من نموذج Eloquent، فيمكنك تمرير النموذج نفسه، وسيُستخرج المعرّف تلقائيًا:
+إذا كنت تعمل redirect إلى route فيه معامل (parameter) «ID» يُعبَّأ من model في Eloquent، فيمكنك تمرير الـ model نفسه، وسيُستخرج المعرّف تلقائيًا:
 
 ```php
 // For a route with the following URI: /profile/{id}
@@ -246,7 +246,7 @@ return redirect()->route('profile', ['id' => 1]);
 return redirect()->route('profile', [$user]);
 ```
 
-وإذا أردت تخصيص القيمة الموضوعة في معامل المسار، فيمكنك تحديد العمود في تعريف معامل المسار (`/profile/{id:slug}`)، أو يمكنك تجاوز (override) التابع `getRouteKey` في نموذج Eloquent:
+وإذا أردت تخصيص القيمة الموضوعة في الـ route parameter، فيمكنك تحديد العمود في تعريف الـ route parameter (`/profile/{id:slug}`)، أو يمكنك تجاوز (override) الدالة `getRouteKey` في الـ model في Eloquent:
 
 ```php
 /**
@@ -259,9 +259,9 @@ public function getRouteKey(): mixed
 ```
 
 <a name="redirecting-controller-actions"></a>
-### إعادة التوجيه إلى إجراءات المتحكّم
+### عمل redirect إلى controller actions
 
-يمكنك أيضًا إنشاء عمليات إعادة توجيه إلى [إجراءات المتحكّم](/docs/{{version}}/controllers). ولفعل ذلك، مرّر اسم المتحكّم والإجراء إلى التابع `action`:
+يمكنك أيضًا إنشاء redirects إلى [الـ controller actions](/docs/{{version}}/controllers). ولفعل ذلك، مرّر اسم الـ controller والـ action إلى الدالة `action`:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -269,7 +269,7 @@ use App\Http\Controllers\UserController;
 return redirect()->action([UserController::class, 'index']);
 ```
 
-وإذا كان مسار المتحكّم يتطلب معاملات، فيمكنك تمريرها وسيطًا ثانيًا إلى التابع `action`:
+وإذا كان route الـ controller يتطلب معاملات (parameter)، فيمكنك تمريرها وسيطًا (argument) ثانيًا إلى الدالة `action`:
 
 ```php
 return redirect()->action(
@@ -278,18 +278,18 @@ return redirect()->action(
 ```
 
 <a name="redirecting-external-domains"></a>
-### إعادة التوجيه إلى نطاقات خارجية
+### عمل redirect إلى نطاقات خارجية
 
-قد تحتاج أحيانًا إلى إعادة التوجيه إلى نطاق خارج تطبيقك. يمكنك ذلك باستدعاء التابع `away`، الذي ينشئ `RedirectResponse` دون أي ترميز إضافي لرابط URL ودون تحقق من الصحة أو فحص:
+قد تحتاج أحيانًا إلى عمل redirect إلى نطاق خارج تطبيقك. يمكنك ذلك باستدعاء الدالة `away`، التي تنشئ `RedirectResponse` دون أي ترميز إضافي لرابط URL ودون تحقق (validation) من الصحة أو فحص:
 
 ```php
 return redirect()->away('https://www.google.com');
 ```
 
 <a name="redirecting-with-flashed-session-data"></a>
-### إعادة التوجيه مع بيانات الومضة في الجلسة
+### عمل redirect مع بيانات flash في الـ session
 
-غالبًا ما تتم إعادة التوجيه إلى رابط URL جديد و[حفظ بيانات الومضة (flash) في الجلسة](/docs/{{version}}/session#flash-data) في وقت واحد. وعادةً يحدث ذلك بعد تنفيذ إجراء بنجاح، حين تحفظ رسالة نجاح في الجلسة. وللتسهيل، يمكنك إنشاء نسخة `RedirectResponse` وحفظ البيانات في الجلسة في تسلسل استدعاءات سلس واحد:
+غالبًا ما يتم عمل redirect إلى رابط URL جديد و[عمل flash للبيانات في الـ session](/docs/{{version}}/session#flash-data) في وقت واحد. وعادةً يحدث ذلك بعد تنفيذ إجراء بنجاح، حين تعمل flash لرسالة نجاح في الـ session. وللتسهيل، يمكنك إنشاء نسخة `RedirectResponse` وعمل flash للبيانات في الـ session في تسلسل استدعاءات سلس (fluent) واحد:
 
 ```php
 Route::post('/user/profile', function () {
@@ -299,7 +299,7 @@ Route::post('/user/profile', function () {
 });
 ```
 
-بعد إعادة توجيه المستخدم، يمكنك عرض الرسالة المحفوظة من [الجلسة](/docs/{{version}}/session). فعلى سبيل المثال، باستخدام [صياغة Blade](/docs/{{version}}/blade):
+بعد عمل redirect للمستخدم، يمكنك عرض الرسالة المحفوظة بوصفها flash data من [الـ session](/docs/{{version}}/session). فعلى سبيل المثال، باستخدام [صياغة (syntax) Blade](/docs/{{version}}/blade):
 
 ```blade
 @if (session('status'))
@@ -310,9 +310,9 @@ Route::post('/user/profile', function () {
 ```
 
 <a name="redirecting-with-input"></a>
-#### إعادة التوجيه مع المدخلات
+#### عمل redirect مع المدخلات
 
-يمكنك استخدام التابع `withInput` المتوفر في نسخة `RedirectResponse` لحفظ بيانات مدخلات الطلب الحالي في الجلسة قبل إعادة توجيه المستخدم إلى موقع جديد. وعادةً يتم ذلك إذا واجه المستخدم خطأ في التحقق من الصحة. وبعد حفظ المدخلات في الجلسة، يمكنك بسهولة [استرجاعها](/docs/{{version}}/requests#retrieving-old-input) في الطلب التالي لإعادة تعبئة النموذج:
+يمكنك استخدام الدالة `withInput` المتوفرة في نسخة `RedirectResponse` لعمل flash لبيانات مدخلات الطلب (request) الحالي في الـ session قبل عمل redirect للمستخدم إلى موقع جديد. وعادةً يتم ذلك إذا واجه المستخدم خطأ في التحقق (validation). وبعد عمل flash للمدخلات في الـ session، يمكنك بسهولة [استرجاعها](/docs/{{version}}/requests#retrieving-old-input) في الطلب التالي لإعادة تعبئة النموذج:
 
 ```php
 return back()->withInput();
@@ -321,12 +321,12 @@ return back()->withInput();
 <a name="other-response-types"></a>
 ## أنواع أخرى من الاستجابات
 
-يمكن استخدام الدالة المساعدة `response` لإنشاء أنواع أخرى من نسخ الاستجابة. وعند استدعاء الدالة `response` دون وسائط، تُرجع تنفيذًا (implementation) للـ[عقد (contract)](/docs/{{version}}/contracts) المسمى `Illuminate\Contracts\Routing\ResponseFactory`. يوفّر هذا العقد عدة توابع مفيدة لإنشاء الاستجابات.
+يمكن استخدام الـ helper `response` لإنشاء أنواع أخرى من نسخ (instance) الاستجابة (response). وعند استدعاء الدالة `response` دون وسائط (argument)، تُرجع تنفيذًا (implementation) للـ[contract](/docs/{{version}}/contracts) المسمى `Illuminate\Contracts\Routing\ResponseFactory`. يوفّر هذا الـ contract عدة دوال مفيدة لإنشاء الاستجابات.
 
 <a name="view-responses"></a>
-### استجابات العروض
+### استجابات الـ views
 
-إذا احتجت إلى التحكم في حالة الاستجابة وترويساتها، مع الحاجة أيضًا إلى إرجاع [عرض (view)](/docs/{{version}}/views) بوصفه محتوى الاستجابة، فيجب أن تستخدم التابع `view`:
+إذا احتجت إلى التحكم في حالة الاستجابة (response) والـ headers الخاصة بها، مع الحاجة أيضًا إلى إرجاع [view](/docs/{{version}}/views) بوصفه محتوى الاستجابة، فيجب أن تستخدم الدالة `view`:
 
 ```php
 return response()
@@ -334,12 +334,12 @@ return response()
     ->header('Content-Type', $type);
 ```
 
-وبالطبع، إذا لم تكن بحاجة إلى تمرير رمز حالة HTTP مخصص أو ترويسات مخصصة، فيمكنك استخدام الدالة المساعدة العامة `view`.
+وبالطبع، إذا لم تكن بحاجة إلى تمرير رمز حالة HTTP مخصص أو headers مخصصة، فيمكنك استخدام الدالة المساعدة العامة `view`.
 
 <a name="json-responses"></a>
 ### استجابات JSON
 
-يضبط التابع `json` ترويسة `Content-Type` تلقائيًا على `application/json`، ويحوّل المصفوفة المعطاة إلى JSON باستخدام الدالة `json_encode` في PHP:
+تضبط الدالة `json` الـ header `Content-Type` تلقائيًا على `application/json`، وتحوّل المصفوفة (array) المعطاة إلى JSON باستخدام الدالة `json_encode` في PHP:
 
 ```php
 return response()->json([
@@ -348,7 +348,7 @@ return response()->json([
 ]);
 ```
 
-وإذا أردت إنشاء استجابة JSONP، فيمكنك استخدام التابع `json` مع التابع `withCallback`:
+وإذا أردت إنشاء استجابة (response) JSONP، فيمكنك استخدام الدالة `json` مع الدالة `withCallback`:
 
 ```php
 return response()
@@ -359,13 +359,13 @@ return response()
 <a name="markdown-responses"></a>
 ### استجابات Markdown
 
-يمكن استخدام التابع `markdown` لإرجاع محتوى Markdown مع ضبط ترويسة `Content-Type` على `text/markdown`:
+يمكن استخدام الدالة `markdown` لإرجاع محتوى Markdown مع ضبط الـ header `Content-Type` على `text/markdown`:
 
 ```php
 return response()->markdown("# Hello\n\nWorld");
 ```
 
-ويمكنك تمرير رمز حالة HTTP مخصص ومصفوفة من الترويسات الإضافية وسيطين ثانيًا وثالثًا:
+ويمكنك تمرير رمز حالة HTTP مخصص ومصفوفة (array) من الـ headers الإضافية وسيطين (argument) ثانيًا وثالثًا:
 
 ```php
 return response()->markdown('# Not Found', 404, ['X-Custom-Header' => 'Value']);
@@ -374,7 +374,7 @@ return response()->markdown('# Not Found', 404, ['X-Custom-Header' => 'Value']);
 <a name="file-downloads"></a>
 ### تنزيل الملفات
 
-يمكن استخدام التابع `download` لإنشاء استجابة تُجبر متصفح المستخدم على تنزيل الملف الموجود في المسار المعطى. يقبل التابع `download` اسم ملف وسيطًا ثانيًا، وهو الذي يحدد اسم الملف الذي يراه المستخدم الذي ينزّله. وأخيرًا، يمكنك تمرير مصفوفة من ترويسات HTTP وسيطًا ثالثًا إلى التابع:
+يمكن استخدام الدالة `download` لإنشاء استجابة (response) تُجبر متصفح المستخدم على تنزيل الملف الموجود في المسار المعطى. تقبل الدالة `download` اسم ملف وسيطًا (argument) ثانيًا، وهو الذي يحدد اسم الملف الذي يراه المستخدم الذي ينزّله. وأخيرًا، يمكنك تمرير مصفوفة (array) من الـ HTTP headers وسيطًا ثالثًا إلى الدالة:
 
 ```php
 return response()->download($pathToFile);
@@ -388,7 +388,7 @@ return response()->download($pathToFile, $name, $headers);
 <a name="file-responses"></a>
 ### استجابات الملفات
 
-يمكن استخدام التابع `file` لعرض ملف، مثل صورة أو ملف PDF، مباشرةً في متصفح المستخدم بدلًا من بدء التنزيل. يقبل هذا التابع المسار المطلق للملف وسيطًا أول، ومصفوفة من الترويسات وسيطًا ثانيًا:
+يمكن استخدام الدالة `file` لعرض ملف، مثل صورة أو ملف PDF، مباشرةً في متصفح المستخدم بدلًا من بدء التنزيل. تقبل هذه الدالة المسار المطلق للملف وسيطًا (argument) أول، ومصفوفة (array) من الـ headers وسيطًا ثانيًا:
 
 ```php
 return response()->file($pathToFile);
@@ -397,9 +397,9 @@ return response()->file($pathToFile, $headers);
 ```
 
 <a name="streamed-responses"></a>
-## الاستجابات المتدفقة
+## استجابات بـ streaming
 
-بإرسال البيانات إلى العميل فور توليدها (streaming)، يمكنك تقليل استهلاك الذاكرة بدرجة كبيرة وتحسين الأداء، خصوصًا في الاستجابات الكبيرة جدًا. تتيح الاستجابات المتدفقة للعميل أن يبدأ معالجة البيانات قبل أن ينتهي الخادم من إرسالها:
+بعمل streaming للبيانات إلى العميل (client) فور توليدها، يمكنك تقليل استهلاك الذاكرة بدرجة كبيرة وتحسين الأداء، خصوصًا في الاستجابات (response) الكبيرة جدًا. تتيح استجابات بـ streaming للعميل أن يبدأ معالجة البيانات قبل أن ينتهي الخادم (server) من إرسالها:
 
 ```php
 Route::get('/stream', function () {
@@ -414,7 +414,7 @@ Route::get('/stream', function () {
 });
 ```
 
-وللتسهيل، إذا أرجعت الدالة المغلقة (closure) التي تمررها إلى التابع `stream` كائن [مولّد (Generator)](https://www.php.net/manual/en/language.generators.overview.php)، فسيفرّغ Laravel مخزن الإخراج المؤقت تلقائيًا بين السلاسل النصية التي يُرجعها المولّد، كما سيعطّل التخزين المؤقت للإخراج في Nginx:
+وللتسهيل، إذا أرجعت الـ closure الذي تمرّره إلى الدالة `stream` كائنًا (object) من [Generator](https://www.php.net/manual/en/language.generators.overview.php)، فسيفرّغ Laravel مخزن الإخراج المؤقت تلقائيًا بين السلاسل النصية (string) التي يُرجعها الـ generator، كما سيعطّل تخزين المخرجات في مخزن مؤقت في Nginx:
 
 ```php
 Route::post('/chat', function () {
@@ -429,9 +429,9 @@ Route::post('/chat', function () {
 ```
 
 <a name="consuming-streamed-responses"></a>
-### استهلاك الاستجابات المتدفقة
+### استهلاك الاستجابات بـ streaming
 
-يمكن استهلاك الاستجابات المتدفقة باستخدام حزمة npm المسماة `stream` من Laravel، وهي توفّر واجهة برمجية مريحة للتعامل مع استجابات Laravel وتدفقات الأحداث. للبدء، ثبّت الحزمة `@laravel/stream-react` أو `@laravel/stream-vue` أو `@laravel/stream-svelte`:
+يمكن استهلاك الاستجابات بـ streaming باستخدام package npm المسمّى `stream` من Laravel، وهو يوفّر API مريحًا للتعامل مع استجابات (response) Laravel والـ event streams. للبدء، ثبّت الـ package `@laravel/stream-react` أو `@laravel/stream-vue` أو `@laravel/stream-svelte`:
 
 ```shell tab=React
 npm install @laravel/stream-react
@@ -445,7 +445,7 @@ npm install @laravel/stream-vue
 npm install @laravel/stream-svelte
 ```
 
-بعد ذلك، يمكن استخدام `useStream` لاستهلاك تدفق الأحداث. بعد تقديم رابط URL الخاص بالتدفق، ستحدّث الدالة (hook) المتغير `data` تلقائيًا بالاستجابة المجمّعة كلما أُرجع محتوى من تطبيق Laravel الخاص بك:
+بعد ذلك، يمكن استخدام `useStream` لاستهلاك الـ event stream. بعد تقديم رابط URL الخاص بالـ stream، سيحدّث الـ hook المتغير `data` تلقائيًا بالاستجابة المجمّعة كلما أُرجع محتوى من تطبيق Laravel الخاص بك:
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -518,12 +518,12 @@ const sendMessage = () => {
 </div>
 ```
 
-عند إرسال بيانات إلى التدفق عبر `send`، يُلغى الاتصال النشط بالتدفق قبل إرسال البيانات الجديدة. وتُرسل جميع الطلبات بوصفها طلبات `POST` بصيغة JSON.
+عند إرسال بيانات إلى الـ stream عبر `send`، يُلغى الاتصال النشط بالـ stream قبل إرسال البيانات الجديدة. وتُرسل جميع الطلبات (request) بوصفها طلبات `POST` بصيغة JSON.
 
 > [!WARNING]
-> بما أن الدالة `useStream` ترسل طلب `POST` إلى تطبيقك، فيجب توفير رمز CSRF صالح. وأسهل طريقة لتوفير رمز CSRF هي [تضمينه عبر وسم meta في قسم head من تخطيط تطبيقك](/docs/{{version}}/csrf#csrf-x-csrf-token).
+> بما أن الـ hook `useStream` يرسل طلب `POST` إلى تطبيقك، فيجب توفير CSRF token صالح. وأسهل طريقة لتوفير الـ CSRF token هي [تضمينه عبر وسم meta في قسم head من الـ layout الخاص بتطبيقك](/docs/{{version}}/csrf#csrf-x-csrf-token).
 
-الوسيط الثاني الذي يُمرَّر إلى `useStream` هو كائن خيارات يمكنك استخدامه لتخصيص سلوك استهلاك التدفق. وفيما يلي القيم الافتراضية لهذا الكائن:
+الوسيط (argument) الثاني الذي يُمرَّر إلى `useStream` هو كائن (object) خيارات يمكنك استخدامه لتخصيص سلوك استهلاك الـ stream. وفيما يلي القيم الافتراضية لهذا الكائن:
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -587,9 +587,9 @@ const stream = useStream("chat", {
 <div>{$stream.data}</div>
 ```
 
-يُستدعى `onResponse` بعد وصول استجابة أولية ناجحة من التدفق، ويُمرَّر إلى دالة رد النداء (callback) كائن [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) الخام. ويُستدعى `onData` عند استلام كل جزء من البيانات، ويُمرَّر إليه الجزء الحالي. ويُستدعى `onFinish` عند انتهاء التدفق وعند رمي خطأ أثناء دورة الجلب / القراءة.
+يُستدعى `onResponse` بعد وصول استجابة أولية ناجحة من الـ stream، ويُمرَّر إلى الـ callback كائن [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) الخام. ويُستدعى `onData` عند استلام كل chunk من البيانات، ويُمرَّر إليه الـ chunk الحالي. ويُستدعى `onFinish` عند انتهاء الـ stream وعند رمي خطأ أثناء دورة الجلب / القراءة.
 
-افتراضيًا، لا يُرسل طلب إلى التدفق عند التهيئة. ويمكنك تمرير حمولة (payload) أولية إلى التدفق باستخدام الخيار `initialInput`:
+افتراضيًا، لا يُرسل طلب إلى الـ stream عند التهيئة. ويمكنك تمرير payload أولي إلى الـ stream باستخدام الخيار `initialInput`:
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -635,7 +635,7 @@ const stream = useStream("chat", {
 <div>{$stream.data}</div>
 ```
 
-لإلغاء تدفق يدويًا، يمكنك استخدام الدالة `cancel` التي تُرجعها الدالة (hook):
+لإلغاء stream يدويًا، يمكنك استخدام الدالة `cancel` التي يُرجعها الـ hook:
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -680,7 +680,7 @@ const stream = useStream("chat");
 </div>
 ```
 
-في كل مرة تُستخدم فيها الدالة `useStream`، يُولَّد `id` عشوائي لتعريف التدفق. ويُرسل هذا المعرّف إلى الخادم مع كل طلب في الترويسة `X-STREAM-ID`. وعند استهلاك التدفق نفسه من عدة مكوّنات، يمكنك القراءة من التدفق والكتابة إليه بتقديم `id` خاص بك:
+في كل مرة يُستخدم فيها الـ hook `useStream`، يُولَّد `id` عشوائي لتعريف الـ stream. ويُرسل هذا المعرّف إلى الخادم (server) مع كل طلب في الـ header `X-STREAM-ID`. وعند استهلاك الـ stream نفسه من عدة components، يمكنك القراءة من الـ stream والكتابة إليه بتقديم `id` خاص بك:
 
 ```tsx tab=React
 // App.tsx
@@ -781,9 +781,9 @@ const stream = useStream("chat", { id });
 ```
 
 <a name="streamed-json-responses"></a>
-### استجابات JSON المتدفقة
+### استجابات JSON بـ streaming
 
-إذا احتجت إلى دفق بيانات JSON تدريجيًا، فيمكنك استخدام التابع `streamJson`. هذا التابع مفيد خصوصًا لمجموعات البيانات الكبيرة التي يجب إرسالها إلى المتصفح تدريجيًا بصيغة يسهل على JavaScript تحليلها:
+إذا احتجت إلى عمل streaming لبيانات JSON تدريجيًا، فيمكنك استخدام الدالة `streamJson`. هذه الدالة مفيدة خصوصًا لمجموعات البيانات الكبيرة التي يجب إرسالها إلى المتصفح تدريجيًا بصيغة يسهل على JavaScript تحليلها:
 
 ```php
 use App\Models\User;
@@ -795,7 +795,7 @@ Route::get('/users.json', function () {
 });
 ```
 
-الدالة `useJsonStream` مطابقة لـ[الدالة useStream](#consuming-streamed-responses) إلا أنها تحاول تحليل البيانات بوصفها JSON بعد انتهاء التدفق:
+الـ hook `useJsonStream` مطابق للـ [hook useStream](#consuming-streamed-responses) إلا أنه يحاول تحليل البيانات بوصفها JSON بعد انتهاء الـ streaming:
 
 ```tsx tab=React
 import { useJsonStream } from "@laravel/stream-react";
@@ -887,9 +887,9 @@ const loadUsers = () => {
 ```
 
 <a name="event-streams"></a>
-### تدفقات الأحداث (SSE)
+### الـ event streams (SSE)
 
-يمكن استخدام التابع `eventStream` لإرجاع استجابة متدفقة من نوع الأحداث المرسلة من الخادم (server-sent events، أو SSE) باستخدام نوع المحتوى `text/event-stream`. يقبل التابع `eventStream` دالة مغلقة يجب أن [تُنتج (yield)](https://www.php.net/manual/en/language.generators.overview.php) الاستجابات إلى التدفق كلما أصبحت متاحة:
+يمكن استخدام الدالة `eventStream` لإرجاع استجابة (response) تُرسل بـ streaming من نوع الأحداث المرسلة من الخادم (server-sent events، أو SSE) باستخدام نوع المحتوى `text/event-stream`. تقبل الدالة `eventStream` closure يجب أن [يُنتج (yield)](https://www.php.net/manual/en/language.generators.overview.php) الاستجابات إلى الـ stream كلما أصبحت متاحة:
 
 ```php
 Route::get('/chat', function () {
@@ -903,7 +903,7 @@ Route::get('/chat', function () {
 });
 ```
 
-وإذا أردت تخصيص اسم الحدث، فيمكنك إنتاج (yield) نسخة من الصنف `StreamedEvent`:
+وإذا أردت تخصيص اسم الحدث (event)، فيمكنك إنتاج نسخة (instance) من الصنف `StreamedEvent`:
 
 ```php
 use Illuminate\Http\StreamedEvent;
@@ -915,9 +915,9 @@ yield new StreamedEvent(
 ```
 
 <a name="consuming-event-streams"></a>
-#### استهلاك تدفقات الأحداث
+#### استهلاك الـ event streams
 
-يمكن استهلاك تدفقات الأحداث باستخدام حزمة npm المسماة `stream` من Laravel، وهي توفّر واجهة برمجية مريحة للتعامل مع تدفقات الأحداث في Laravel. للبدء، ثبّت الحزمة `@laravel/stream-react` أو `@laravel/stream-vue` أو `@laravel/stream-svelte`:
+يمكن استهلاك الـ event streams باستخدام package npm المسمّى `stream` من Laravel، وهو يوفّر API مريحًا للتعامل مع الـ event streams في Laravel. للبدء، ثبّت الـ package `@laravel/stream-react` أو `@laravel/stream-vue` أو `@laravel/stream-svelte`:
 
 ```shell tab=React
 npm install @laravel/stream-react
@@ -931,7 +931,7 @@ npm install @laravel/stream-vue
 npm install @laravel/stream-svelte
 ```
 
-بعد ذلك، يمكن استخدام `useEventStream` لاستهلاك تدفق الأحداث. بعد تقديم رابط URL الخاص بالتدفق، ستحدّث الدالة (hook) المتغير `message` تلقائيًا بالاستجابة المجمّعة كلما أُرجعت الرسائل من تطبيق Laravel الخاص بك:
+بعد ذلك، يمكن استخدام `useEventStream` لاستهلاك الـ event stream. بعد تقديم رابط URL الخاص بالـ stream، سيحدّث الـ hook المتغير `message` تلقائيًا بالاستجابة (response) المجمّعة كلما أُرجعت الرسائل من تطبيق Laravel الخاص بك:
 
 ```jsx tab=React
 import { useEventStream } from "@laravel/stream-react";
@@ -965,7 +965,7 @@ const eventStream = useEventStream("/chat");
 <div>{$eventStream.message}</div>
 ```
 
-الوسيط الثاني الذي يُمرَّر إلى `useEventStream` هو كائن خيارات يمكنك استخدامه لتخصيص سلوك استهلاك التدفق. وفيما يلي القيم الافتراضية لهذا الكائن:
+الوسيط (argument) الثاني الذي يُمرَّر إلى `useEventStream` هو كائن (object) خيارات يمكنك استخدامه لتخصيص سلوك استهلاك الـ stream. وفيما يلي القيم الافتراضية لهذا الكائن:
 
 ```jsx tab=React
 import { useEventStream } from "@laravel/stream-react";
@@ -1033,7 +1033,7 @@ const eventStream = useEventStream("/chat", {
 </script>
 ```
 
-يمكن أيضًا استهلاك تدفقات الأحداث يدويًا عبر كائن [EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) في الواجهة الأمامية لتطبيقك. سيرسل التابع `eventStream` تلقائيًا تحديثًا بالقيمة `</stream>` إلى تدفق الأحداث عند اكتمال التدفق:
+يمكن أيضًا استهلاك الـ event streams يدويًا عبر كائن [EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) في الـ frontend الخاص بتطبيقك. سترسل الدالة `eventStream` تلقائيًا تحديثًا بالقيمة `</stream>` إلى الـ event stream عند اكتمال الـ stream:
 
 ```js
 const source = new EventSource('/chat');
@@ -1049,7 +1049,7 @@ source.addEventListener('update', (event) => {
 });
 ```
 
-ولتخصيص الحدث الأخير الذي يُرسل إلى تدفق الأحداث، يمكنك تمرير نسخة `StreamedEvent` إلى الوسيط `endStreamWith` في التابع `eventStream`:
+ولتخصيص الحدث (event) الأخير الذي يُرسل إلى الـ event stream، يمكنك تمرير نسخة `StreamedEvent` إلى الوسيط `endStreamWith` في الدالة `eventStream`:
 
 ```php
 return response()->eventStream(function () {
@@ -1058,9 +1058,9 @@ return response()->eventStream(function () {
 ```
 
 <a name="streamed-downloads"></a>
-### التنزيلات المتدفقة
+### التنزيلات بـ streaming
 
-قد ترغب أحيانًا في تحويل الاستجابة النصية لعملية معيّنة إلى استجابة قابلة للتنزيل دون الحاجة إلى كتابة محتوى العملية على القرص. يمكنك استخدام التابع `streamDownload` في هذه الحالة. يقبل هذا التابع دالة رد نداء (callback) واسم ملف ومصفوفة اختيارية من الترويسات وسائط له:
+قد ترغب أحيانًا في تحويل الاستجابة (response) النصية لعملية معيّنة إلى استجابة قابلة للتنزيل دون الحاجة إلى كتابة محتوى العملية على القرص. يمكنك استخدام الدالة `streamDownload` في هذه الحالة. تقبل هذه الدالة callback واسم ملف ومصفوفة (array) اختيارية من الـ headers وسائط (argument) لها:
 
 ```php
 use App\Services\GitHub;
@@ -1073,9 +1073,9 @@ return response()->streamDownload(function () {
 ```
 
 <a name="response-macros"></a>
-## ماكرو الاستجابة
+## الـ macros الخاصة بالاستجابة
 
-إذا أردت تعريف استجابة مخصصة يمكنك إعادة استخدامها في مجموعة متنوعة من مساراتك ومتحكّماتك، فيمكنك استخدام التابع `macro` في الواجهة الساكنة `Response`. وعادةً يجب استدعاء هذا التابع من التابع `boot` في أحد [مزوّدي الخدمات (service providers)](/docs/{{version}}/providers) في تطبيقك، مثل مزوّد الخدمة `App\Providers\AppServiceProvider`:
+إذا أردت تعريف استجابة (response) مخصصة يمكنك إعادة استخدامها في مجموعة متنوعة من الـ routes والـ controllers في تطبيقك، فيمكنك استخدام الدالة `macro` في الـ facade `Response`. وعادةً يجب استدعاء هذه الدالة من الدالة `boot` في أحد [الـ service providers](/docs/{{version}}/providers) في تطبيقك، مثل الـ service provider `App\Providers\AppServiceProvider`:
 
 ```php
 <?php
@@ -1099,7 +1099,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-تقبل الدالة `macro` اسمًا وسيطًا أول ودالة مغلقة وسيطًا ثانيًا. ستُنفَّذ الدالة المغلقة الخاصة بالماكرو (macro) عند استدعاء اسم الماكرو من تنفيذ لـ`ResponseFactory` أو من الدالة المساعدة `response`:
+تقبل الدالة `macro` اسمًا وسيطًا (argument) أول، وclosure وسيطًا ثانيًا. سيُنفَّذ الـ closure الخاص بالـ macro عند استدعاء اسم الـ macro من تنفيذ (implementation) لـ`ResponseFactory` أو من الـ helper `response`:
 
 ```php
 return response()->caps('foo');

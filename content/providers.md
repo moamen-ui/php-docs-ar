@@ -1,43 +1,43 @@
-# مزوّدو الخدمات
+# الـ service providers
 
 - [مقدمة](#introduction)
-- [كتابة مزوّدي الخدمات](#writing-service-providers)
-    - [التابع Register](#the-register-method)
-    - [التابع Boot](#the-boot-method)
-- [تسجيل المزوّدين](#registering-providers)
-- [المزوّدون المؤجَّلون](#deferred-providers)
+- [كتابة الـ service providers](#writing-service-providers)
+    - [الدالة Register](#the-register-method)
+    - [الدالة Boot](#the-boot-method)
+- [تسجيل الـ providers](#registering-providers)
+- [الـ providers المؤجَّلة](#deferred-providers)
 
 <a name="introduction"></a>
 ## مقدمة
 
-مزوّدو الخدمات (service providers) هم المكان المركزي لتهيئة تطبيق Laravel بجميع أجزائه (bootstrap). يُهيَّأ تطبيقك، وكذلك جميع الخدمات الأساسية في Laravel، عبر مزوّدي الخدمات.
+الـ service providers هي المكان المركزي لعمل bootstrap لتطبيق Laravel بجميع أجزائه. يُعمل bootstrap لتطبيقك، وكذلك لجميع الخدمات الأساسية في Laravel، عبر الـ service providers.
 
-لكن ماذا نعني بعبارة «تهيئة التطبيق»؟ نعني بها عمومًا **تسجيل** الأشياء، ومنها تسجيل عمليات الربط في حاوية الخدمات (service container)، ومستمعي الأحداث، والبرمجيات الوسيطة (middleware)، وحتى المسارات. مزوّدو الخدمات هم المكان المركزي لإعداد تطبيقك.
+لكن ماذا نعني بعبارة «عمل bootstrap»؟ نعني بها عمومًا **تسجيل** الأشياء، ومنها تسجيل الـ bindings في الـ service container، وتسجيل الـ event listeners، والـ middleware، وحتى الـ routes. الـ service providers هي المكان المركزي لإعداد تطبيقك.
 
-يستخدم Laravel عشرات من مزوّدي الخدمات داخليًا لتهيئة خدماته الأساسية، مثل خدمة البريد وقائمة الانتظار والتخزين المؤقت وغيرها. كثير من هؤلاء المزوّدين «مؤجَّلون» (deferred)، أي إنهم لا يُحمَّلون مع كل طلب، بل فقط عند الحاجة الفعلية إلى الخدمات التي يوفّرونها.
+يستخدم Laravel عشرات من الـ service providers داخليًا لعمل bootstrap لخدماته الأساسية، مثل خدمة البريد والـ queue والـ cache وغيرها. كثير من هذه الـ providers «مؤجَّلة» (deferred)، أي أنها لا تُحمَّل مع كل طلب (request)، بل فقط عند الحاجة الفعلية إلى الخدمات التي توفرها.
 
-يُسجَّل جميع مزوّدي الخدمات الذين يعرّفهم المستخدم في الملف `bootstrap/providers.php`. ستتعلم في التوثيق التالي كيف تكتب مزوّدي الخدمات الخاصين بك وكيف تسجّلهم في تطبيق Laravel.
+يُسجَّل جميع الـ service providers التي يعرّفها المستخدم في الملف `bootstrap/providers.php`. ستتعلم في التوثيق التالي كيف تكتب الـ service providers الخاصة بك وكيف تسجّلها في تطبيق Laravel.
 
 > [!NOTE]
 > إذا أردت معرفة المزيد عن كيفية معالجة Laravel للطلبات وعن عمله الداخلي، فاطّلع على توثيقنا حول [دورة حياة الطلب](/docs/{{version}}/lifecycle) في Laravel.
 
 <a name="writing-service-providers"></a>
-## كتابة مزوّدي الخدمات
+## كتابة الـ service providers
 
-يوسّع جميع مزوّدي الخدمات الصنف `Illuminate\Support\ServiceProvider`. يحتوي معظم مزوّدي الخدمات على التابعين `register` و`boot`. داخل التابع `register` يجب أن **تربط الأشياء في [حاوية الخدمات](/docs/{{version}}/container) فقط**. لا تحاول أبدًا تسجيل أي مستمعي أحداث أو مسارات أو أي وظيفة أخرى داخل التابع `register`.
+يوسّع جميع الـ service providers الصنف `Illuminate\Support\ServiceProvider`. يحتوي معظم الـ service providers على الدالتين `register` و`boot`. داخل الدالة `register` يجب أن **تربط الأشياء في [الـ service container](/docs/{{version}}/container) فقط**. لا تحاول أبدًا تسجيل أي من الـ event listeners أو الـ routes أو أي وظيفة أخرى داخل الدالة `register`.
 
-يمكن لواجهة Artisan في سطر الأوامر توليد مزوّد جديد عبر الأمر `make:provider`. سيسجّل Laravel مزوّدك الجديد تلقائيًا في ملف `bootstrap/providers.php` الخاص بتطبيقك:
+يمكن لـ Artisan CLI توليد provider جديد عبر الأمر `make:provider`. سيسجّل Laravel الـ provider الجديد تلقائيًا في ملف `bootstrap/providers.php` الخاص بتطبيقك:
 
 ```shell
 php artisan make:provider RiakServiceProvider
 ```
 
 <a name="the-register-method"></a>
-### التابع Register
+### الدالة Register
 
-كما ذُكر سابقًا، يجب ألا تفعل داخل التابع `register` سوى ربط الأشياء في [حاوية الخدمات](/docs/{{version}}/container). لا تحاول أبدًا تسجيل أي مستمعي أحداث أو مسارات أو أي وظيفة أخرى داخل التابع `register`. وإلا فقد تستخدم عن غير قصد خدمة يوفّرها مزوّد خدمة لم يُحمَّل بعد.
+كما ذُكر سابقًا، يجب ألا تفعل داخل الدالة `register` سوى ربط الأشياء في [الـ service container](/docs/{{version}}/container). لا تحاول أبدًا تسجيل أي من الـ event listeners أو الـ routes أو أي وظيفة أخرى داخل الدالة `register`. وإلا فقد تستخدم عن غير قصد خدمة يوفّرها service provider لم يُحمَّل بعد.
 
-لنلقِ نظرة على مزوّد خدمة بسيط. داخل أي تابع من توابع مزوّد الخدمة، يمكنك دائمًا الوصول إلى الخاصية `$app` التي تتيح الوصول إلى حاوية الخدمات:
+لنلقِ نظرة على service provider بسيط. داخل أي دالة من دوال الـ service provider، يمكنك دائمًا الوصول إلى الخاصية `$app` التي تتيح الوصول إلى الـ service container:
 
 ```php
 <?php
@@ -62,12 +62,12 @@ class RiakServiceProvider extends ServiceProvider
 }
 ```
 
-يعرّف مزوّد الخدمة هذا التابع `register` فقط، ويستخدمه لتعريف تنفيذ للصنف `App\Services\Riak\Connection` في حاوية الخدمات. إذا لم تكن مطّلعًا بعد على حاوية الخدمات في Laravel، فراجع [توثيقها](/docs/{{version}}/container).
+يعرّف الـ service provider هذا الدالة `register` فقط، ويستخدمها لتعريف تنفيذ للصنف `App\Services\Riak\Connection` في الـ service container. إذا لم تكن مطّلعًا بعد على الـ service container في Laravel، فراجع [توثيقه](/docs/{{version}}/container).
 
 <a name="the-bindings-and-singletons-properties"></a>
 #### الخاصيتان `bindings` و`singletons`
 
-إذا كان مزوّد الخدمة يسجّل كثيرًا من عمليات الربط البسيطة، فقد تفضّل استخدام الخاصيتين `bindings` و`singletons` بدلًا من تسجيل كل ربط في الحاوية يدويًا. عندما يحمّل إطار العمل مزوّد الخدمة، يتحقق تلقائيًا من وجود هاتين الخاصيتين ويسجّل ما فيهما من عمليات ربط:
+إذا كان الـ service provider يسجّل كثيرًا من الـ bindings البسيطة، فقد تفضّل استخدام الخاصيتين `bindings` و`singletons` بدلًا من تسجيل كل binding في الـ container يدويًا. عندما يحمّل إطار العمل (framework) الـ service provider، يتحقق تلقائيًا من وجود هاتين الخاصيتين (property) ويسجّل ما فيهما من bindings:
 
 ```php
 <?php
@@ -105,9 +105,9 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="the-boot-method"></a>
-### التابع Boot
+### الدالة Boot
 
-ماذا لو احتجنا إلى تسجيل [مركّب عرض (view composer)](/docs/{{version}}/views#view-composers) داخل مزوّد الخدمة؟ يجب أن يتم ذلك داخل التابع `boot`. **يُستدعى هذا التابع بعد تسجيل جميع مزوّدي الخدمات الآخرين**، أي إنه يمكنك الوصول إلى جميع الخدمات الأخرى التي سجّلها إطار العمل:
+ماذا لو احتجنا إلى تسجيل [الـ view composer](/docs/{{version}}/views#view-composers) داخل الـ service provider؟ يجب أن يتم ذلك داخل الدالة `boot`. **تُستدعى هذه الدالة بعد تسجيل جميع الـ service providers الأخرى**، أي إنه يمكنك الوصول إلى جميع الخدمات الأخرى التي سجّلها إطار العمل (framework):
 
 ```php
 <?php
@@ -132,9 +132,9 @@ class ComposerServiceProvider extends ServiceProvider
 ```
 
 <a name="boot-method-dependency-injection"></a>
-#### حقن التبعيات في التابع Boot
+#### الـ dependency injection في الدالة Boot
 
-يمكنك تحديد نوع (type-hint) التبعيات في التابع `boot` الخاص بمزوّد الخدمة. ستحقن [حاوية الخدمات](/docs/{{version}}/container) تلقائيًا أي تبعيات تحتاج إليها:
+يمكنك تحديد نوع (type-hint) الـ dependencies في الدالة `boot` الخاص بالـ service provider. سيحقن [الـ service container](/docs/{{version}}/container) تلقائيًا أي dependencies تحتاج إليها:
 
 ```php
 use Illuminate\Contracts\Routing\ResponseFactory;
@@ -151,9 +151,9 @@ public function boot(ResponseFactory $response): void
 ```
 
 <a name="registering-providers"></a>
-## تسجيل المزوّدين
+## تسجيل الـ providers
 
-يُسجَّل جميع مزوّدي الخدمات في ملف الإعدادات `bootstrap/providers.php`. يُرجع هذا الملف مصفوفة تحتوي على أسماء أصناف مزوّدي الخدمات في تطبيقك:
+يُسجَّل جميع الـ service providers في ملف الإعدادات `bootstrap/providers.php`. يُرجع هذا الملف مصفوفة (array) تحتوي على أسماء أصناف (class) الـ service providers في تطبيقك:
 
 ```php
 <?php
@@ -163,7 +163,7 @@ return [
 ];
 ```
 
-عندما تستدعي الأمر `make:provider` في Artisan، يضيف Laravel المزوّد المولَّد تلقائيًا إلى الملف `bootstrap/providers.php`. أما إذا أنشأت صنف المزوّد يدويًا، فعليك إضافته إلى المصفوفة يدويًا:
+عندما تستدعي الأمر `make:provider` في Artisan، يضيف Laravel الـ provider المولَّد تلقائيًا إلى الملف `bootstrap/providers.php`. أما إذا أنشأت صنف الـ provider يدويًا، فعليك إضافته إلى المصفوفة يدويًا:
 
 ```php
 <?php
@@ -175,13 +175,13 @@ return [
 ```
 
 <a name="deferred-providers"></a>
-## المزوّدون المؤجَّلون
+## الـ providers المؤجَّلة
 
-إذا كان مزوّدك **يسجّل فقط** عمليات ربط في [حاوية الخدمات](/docs/{{version}}/container)، فيمكنك تأجيل تسجيله إلى أن تدعو الحاجة فعلًا إلى إحدى عمليات الربط المسجّلة. يحسّن تأجيل تحميل مزوّد كهذا أداء تطبيقك، لأنه لا يُحمَّل من نظام الملفات مع كل طلب.
+إذا كان الـ provider **يسجّل فقط** bindings في [الـ service container](/docs/{{version}}/container)، فيمكنك تأجيل تسجيله إلى أن تدعو الحاجة فعلًا إلى أحد الـ bindings المسجّلة. يحسّن تأجيل تحميل provider كهذا أداء تطبيقك، لأنه لا يُحمَّل من نظام الملفات مع كل طلب (request).
 
-يجمّع Laravel قائمة بجميع الخدمات التي يوفّرها مزوّدو الخدمات المؤجَّلون ويخزّنها، مع اسم صنف مزوّد الخدمة الخاص بكل منها. ثم لا يحمّل Laravel مزوّد الخدمة إلا عندما تحاول استخراج إحدى هذه الخدمات من الحاوية.
+يجمّع Laravel قائمة بجميع الخدمات التي توفرها الـ service providers المؤجَّلة ويخزّنها، مع اسم صنف (class) الـ service provider الخاص بكل منها. ثم لا يحمّل Laravel الـ service provider إلا عندما تحاول استخراج إحدى هذه الخدمات من الـ container.
 
-لتأجيل تحميل مزوّد، نفّذ (implement) الواجهة `\Illuminate\Contracts\Support\DeferrableProvider` وعرّف التابع `provides`. يجب أن يُرجع التابع `provides` عمليات ربط حاوية الخدمات التي يسجّلها المزوّد:
+لتأجيل تحميل provider، نفّذ (implement) الواجهة `\Illuminate\Contracts\Support\DeferrableProvider` وعرّف الدالة `provides`. يجب أن تُرجع الدالة `provides` الـ bindings التي يسجّلها الـ provider في الـ service container:
 
 ```php
 <?php

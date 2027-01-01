@@ -1,20 +1,20 @@
-# المجموعات
+# الـ collections
 
 - [مقدمة](#introduction)
-    - [إنشاء المجموعات](#creating-collections)
-    - [توسيع المجموعات](#extending-collections)
-- [التوابع المتاحة](#available-methods)
+    - [إنشاء الـ collections](#creating-collections)
+    - [توسيع الـ collections](#extending-collections)
+- [الدوال المتاحة](#available-methods)
 - [الرسائل عالية الرتبة](#higher-order-messages)
-- [المجموعات الكسولة](#lazy-collections)
+- [الـ lazy collections](#lazy-collections)
     - [مقدمة](#lazy-collection-introduction)
-    - [إنشاء المجموعات الكسولة](#creating-lazy-collections)
-    - [العقد Enumerable](#the-enumerable-contract)
-    - [توابع المجموعات الكسولة](#lazy-collection-methods)
+    - [إنشاء الـ lazy collections](#creating-lazy-collections)
+    - [الـ contract Enumerable](#the-enumerable-contract)
+    - [دوال الـ lazy collections](#lazy-collection-methods)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يوفّر الصنف `Illuminate\Support\Collection` غلافًا سلسًا (fluent) وسهل الاستخدام للتعامل مع مصفوفات البيانات. انظر مثلًا إلى الشيفرة التالية. سنستخدم الدالة المساعدة `collect` لإنشاء نسخة جديدة من المجموعة (collection) انطلاقًا من المصفوفة، ثم نطبّق الدالة `strtoupper` على كل عنصر، ثم نزيل جميع العناصر الفارغة:
+يوفّر الصنف `Illuminate\Support\Collection` غلافًا سلسًا (fluent) وسهل الاستخدام للتعامل مع مصفوفات (array) البيانات. انظر مثلًا إلى الشيفرة التالية. سنستخدم الـ helper `collect` لإنشاء نسخة (instance) جديدة من الـ collection انطلاقًا من المصفوفة، ثم نطبّق الدالة `strtoupper` على كل عنصر، ثم نزيل جميع العناصر الفارغة:
 
 ```php
 $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name) {
@@ -24,26 +24,26 @@ $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name)
 });
 ```
 
-كما ترى، يتيح لك الصنف `Collection` ربط توابعه في تسلسل استدعاءات لتنفيذ عمليات التحويل والاختزال على المصفوفة الأساسية بأسلوب سلس. وعمومًا، المجموعات غير قابلة للتعديل (immutable)، أي أن كل تابع من توابع `Collection` يُرجع نسخة جديدة تمامًا من `Collection`.
+كما ترى، يتيح لك الصنف `Collection` ربط دوالّه (method) في تسلسل استدعاءات لتنفيذ عمليات التحويل والاختزال على المصفوفة الأساسية بأسلوب سلس. وعمومًا، الـ collections كائنات immutable، أي أن كل دالة من دوال `Collection` تُرجع نسخة جديدة تمامًا من `Collection`.
 
 <a name="creating-collections"></a>
-### إنشاء المجموعات
+### إنشاء الـ collections
 
-كما ذُكر أعلاه، تُرجع الدالة المساعدة `collect` نسخة جديدة من `Illuminate\Support\Collection` للمصفوفة المعطاة. لذا فإن إنشاء مجموعة بسيط للغاية:
+كما ذُكر أعلاه، يُرجع الـ helper `collect` نسخة (instance) جديدة من `Illuminate\Support\Collection` للمصفوفة (array) المعطاة. لذا فإن إنشاء collection بسيط للغاية:
 
 ```php
 $collection = collect([1, 2, 3]);
 ```
 
-يمكنك أيضًا إنشاء مجموعة باستخدام التابعين [make](#method-make) و[fromJson](#method-fromjson).
+يمكنك أيضًا إنشاء collection باستخدام الدالتين [make](#method-make) و[fromJson](#method-fromjson).
 
 > [!NOTE]
-> نتائج استعلامات [Eloquent](/docs/{{version}}/eloquent) تُرجع دائمًا على هيئة نسخ من `Collection`.
+> نتائج الـ queries في [Eloquent](/docs/{{version}}/eloquent) تُرجع دائمًا على هيئة نسخ من `Collection`.
 
 <a name="extending-collections"></a>
-### توسيع المجموعات
+### توسيع الـ collections
 
-المجموعات «قابلة للتوسيع بالماكرو» (macroable)، مما يتيح لك إضافة توابع جديدة إلى الصنف `Collection` أثناء التشغيل. يقبل التابع `macro` في الصنف `Illuminate\Support\Collection` دالة مغلقة (closure) تُنفَّذ عند استدعاء الماكرو (macro). ويمكن للدالة المغلقة الخاصة بالماكرو الوصول إلى التوابع الأخرى في المجموعة عبر `$this`، تمامًا كما لو كانت تابعًا حقيقيًا في صنف المجموعة. على سبيل المثال، تضيف الشيفرة التالية التابع `toUpper` إلى الصنف `Collection`:
+الـ collections «macroable»، مما يتيح لك إضافة دوال (method) جديدة إلى الصنف `Collection` أثناء التشغيل. تقبل الدالة `macro` في الصنف `Illuminate\Support\Collection` closure يُنفَّذ عند استدعاء الـ macro. ويمكن للـ closure الخاص بالـ macro الوصول إلى دوال الـ collection الأخرى عبر `$this`، تمامًا كما لو كان دالة حقيقية في صنف (class) الـ collection. على سبيل المثال، تضيف الشيفرة التالية الدالة `toUpper` إلى الصنف `Collection`:
 
 ```php
 use Illuminate\Support\Collection;
@@ -62,12 +62,12 @@ $upper = $collection->toUpper();
 // ['FIRST', 'SECOND']
 ```
 
-ينبغي عادةً أن تعرّف ماكرو المجموعات داخل التابع `boot` في [مزوّد الخدمة (service provider)](/docs/{{version}}/providers).
+ينبغي عادةً أن تصرّح عن الـ macros الخاصة بالـ collections داخل الدالة `boot` في [الـ service provider](/docs/{{version}}/providers).
 
 <a name="macro-arguments"></a>
-#### وسائط الماكرو
+#### وسائط الـ macro
 
-عند الحاجة، يمكنك تعريف ماكرو يقبل وسائط إضافية:
+عند الحاجة، يمكنك تعريف macros تقبل وسائط (argument) إضافية:
 
 ```php
 use Illuminate\Support\Collection;
@@ -87,9 +87,9 @@ $translated = $collection->toLocale('es');
 ```
 
 <a name="available-methods"></a>
-## التوابع المتاحة
+## الدوال المتاحة
 
-في معظم ما تبقّى من توثيق المجموعات، سنناقش كل تابع متاح في الصنف `Collection`. تذكّر أنه يمكن ربط جميع هذه التوابع في تسلسل استدعاءات للتعامل مع المصفوفة الأساسية بأسلوب سلس. وعلاوة على ذلك، يُرجع كل تابع تقريبًا نسخة جديدة من `Collection`، مما يتيح لك الاحتفاظ بالنسخة الأصلية من المجموعة عند الحاجة:
+في معظم ما تبقّى من توثيق الـ collections، سنناقش كل دالة (method) متاحة في الصنف `Collection`. تذكّر أنه يمكن ربط جميع هذه الدوال في تسلسل استدعاءات للتعامل مع المصفوفة (array) الأساسية بأسلوب سلس. وعلاوة على ذلك، تُرجع كل دالة تقريبًا نسخة (instance) جديدة من `Collection`، مما يتيح لك الاحتفاظ بالنسخة الأصلية من الـ collection عند الحاجة:
 
 <style>
     .collection-method-list > p {
@@ -267,7 +267,7 @@ $translated = $collection->toLocale('es');
 </div>
 
 <a name="method-listing"></a>
-## قائمة التوابع
+## قائمة الدوال
 
 <style>
     .collection-method code {
@@ -282,7 +282,7 @@ $translated = $collection->toLocale('es');
 <a name="method-after"></a>
 #### `after()` {.collection-method .first-collection-method}
 
-يُرجع التابع `after` العنصر الذي يلي العنصر المعطى. وتُرجَع القيمة `null` إذا لم يُعثر على العنصر المعطى أو كان هو العنصر الأخير:
+تُرجع الدالة `after` العنصر الذي يلي العنصر المعطى. وتُرجَع القيمة `null` إذا لم يُعثر على العنصر المعطى أو كان هو العنصر الأخير:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -296,7 +296,7 @@ $collection->after(5);
 // null
 ```
 
-يبحث هذا التابع عن العنصر المعطى باستخدام المقارنة «المرنة» (loose)، أي أن سلسلة نصية تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح ذي القيمة نفسها. ولاستخدام المقارنة «الصارمة» (strict)، يمكنك تمرير الوسيط `strict` إلى التابع:
+يجري البحث عن العنصر المعطى باستخدام المقارنة «المرنة» (loose)، أي أن سلسلة نصية (string) تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح (integer) ذي القيمة نفسها. ولاستخدام المقارنة «الصارمة» (strict)، يمكنك تمرير الوسيط `strict` إليها:
 
 ```php
 collect([2, 4, 6, 8])->after('4', strict: true);
@@ -304,7 +304,7 @@ collect([2, 4, 6, 8])->after('4', strict: true);
 // null
 ```
 
-وبدلًا من ذلك، يمكنك تمرير دالة مغلقة خاصة بك للبحث عن أول عنصر يجتاز اختبار صحة معيّنًا:
+وبدلًا من ذلك، يمكنك تمرير closure خاص بك للبحث عن أول عنصر يجتاز اختبار صحة معيّنًا:
 
 ```php
 collect([2, 4, 6, 8])->after(function (int $item, int $key) {
@@ -317,7 +317,7 @@ collect([2, 4, 6, 8])->after(function (int $item, int $key) {
 <a name="method-all"></a>
 #### `all()` {.collection-method}
 
-يُرجع التابع `all` المصفوفة الأساسية التي تمثّلها المجموعة:
+تُرجع الدالة `all` المصفوفة (array) الأساسية التي يمثّلها الـ collection:
 
 ```php
 collect([1, 2, 3])->all();
@@ -328,12 +328,12 @@ collect([1, 2, 3])->all();
 <a name="method-average"></a>
 #### `average()` {.collection-method}
 
-اسم مستعار للتابع [avg](#method-avg).
+اسم مستعار (alias) للدالة [avg](#method-avg).
 
 <a name="method-avg"></a>
 #### `avg()` {.collection-method}
 
-يُرجع التابع `avg` [القيمة المتوسطة](https://en.wikipedia.org/wiki/Average) لمفتاح معيّن:
+تُرجع الدالة `avg` [القيمة المتوسطة](https://en.wikipedia.org/wiki/Average) لمفتاح معيّن:
 
 ```php
 $average = collect([
@@ -353,7 +353,7 @@ $average = collect([1, 1, 2, 4])->avg();
 <a name="method-before"></a>
 #### `before()` {.collection-method}
 
-التابع `before` هو عكس التابع [after](#method-after). فهو يُرجع العنصر الذي يسبق العنصر المعطى. وتُرجَع القيمة `null` إذا لم يُعثر على العنصر المعطى أو كان هو العنصر الأول:
+الدالة `before` هي عكس الدالة [after](#method-after). فهي تُرجع العنصر الذي يسبق العنصر المعطى. وتُرجَع القيمة `null` إذا لم يُعثر على العنصر المعطى أو كان هو العنصر الأول:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -380,7 +380,7 @@ collect([2, 4, 6, 8])->before(function (int $item, int $key) {
 <a name="method-chunk"></a>
 #### `chunk()` {.collection-method}
 
-يقسّم التابع `chunk` المجموعة إلى عدة مجموعات أصغر بحجم معيّن:
+تقسّم الدالة `chunk` الـ collection إلى عدة collections أصغر بحجم معيّن:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7]);
@@ -392,7 +392,7 @@ $chunks->all();
 // [[1, 2, 3, 4], [5, 6, 7]]
 ```
 
-هذا التابع مفيد بوجه خاص في [العروض (views)](/docs/{{version}}/views) عند العمل مع نظام شبكة مثل [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/). فعلى سبيل المثال، تخيّل أن لديك مجموعة من نماذج [Eloquent](/docs/{{version}}/eloquent) تريد عرضها في شبكة:
+وهي مفيدة بوجه خاص في [الـ views](/docs/{{version}}/views) عند العمل مع نظام شبكة مثل [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/). فعلى سبيل المثال، تخيّل أن لديك collection من الـ models في [Eloquent](/docs/{{version}}/eloquent) تريد عرضها في شبكة:
 
 ```blade
 @foreach ($products->chunk(3) as $chunk)
@@ -407,13 +407,13 @@ $chunks->all();
 <a name="method-chunkby"></a>
 #### `chunkBy()` {.collection-method}
 
-يقسّم التابع `chunkBy` المجموعة إلى عدة مجموعات أصغر عن طريق تجميع العناصر المتجاورة التي تحمل القيمة نفسها لمفتاح معيّن أو لنتيجة دالة رد نداء (callback). فعلى سبيل المثال، يمكنك تجميع المنتجات المتجاورة التي تشترك في الأصل نفسه:
+تقسّم الدالة `chunkBy` الـ collection إلى عدة collections أصغر عن طريق تجميع العناصر المتجاورة التي تحمل القيمة نفسها لمفتاح معيّن أو لنتيجة callback. فعلى سبيل المثال، يمكنك تجميع المنتجات المتجاورة التي تشترك في الأصل نفسه:
 
 ```php
 $chunks = $products->chunkBy('parent');
 ```
 
-وعلى خلاف التابع `groupBy`، توضع العناصر التي لها القيمة نفسها ولكنها غير متجاورة في دفعات (chunks) منفصلة:
+وعلى خلاف الدالة `groupBy`، توضع العناصر التي لها القيمة نفسها ولكنها غير متجاورة في chunks منفصلة:
 
 ```php
 $collection = collect([1, 1, 2, 2, 1]);
@@ -428,7 +428,7 @@ $chunks->all();
 <a name="method-chunkwhile"></a>
 #### `chunkWhile()` {.collection-method}
 
-يقسّم التابع `chunkWhile` المجموعة إلى عدة مجموعات أصغر بناءً على نتيجة تقييم دالة رد النداء المعطاة. ويمكن استخدام المتغير `$chunk` الممرَّر إلى الدالة المغلقة لفحص العنصر السابق:
+تقسّم الدالة `chunkWhile` الـ collection إلى عدة collections أصغر بناءً على نتيجة تقييم الـ callback المعطى. ويمكن استخدام المتغير `$chunk` الممرَّر إلى الـ closure لفحص العنصر السابق:
 
 ```php
 $collection = collect(str_split('AABBCCCD'));
@@ -445,7 +445,7 @@ $chunks->all();
 <a name="method-collapse"></a>
 #### `collapse()` {.collection-method}
 
-يدمج التابع `collapse` مجموعة من المصفوفات أو المجموعات في مجموعة واحدة مسطّحة:
+تدمج الدالة `collapse` collection من المصفوفات (array) أو الـ collections في collection واحد مسطّح:
 
 ```php
 $collection = collect([
@@ -464,7 +464,7 @@ $collapsed->all();
 <a name="method-collapsewithkeys"></a>
 #### `collapseWithKeys()` {.collection-method}
 
-يسطّح التابع `collapseWithKeys` مجموعة من المصفوفات أو المجموعات في مجموعة واحدة مع الإبقاء على المفاتيح الأصلية كما هي. وإذا كانت المجموعة مسطّحة أصلًا، فسيُرجع مجموعة فارغة:
+تسطّح الدالة `collapseWithKeys` collection من المصفوفات (array) أو الـ collections في collection واحد مع الإبقاء على المفاتيح الأصلية كما هي. وإذا كان الـ collection مسطّحًا أصلًا، فستُرجع collection فارغًا:
 
 ```php
 $collection = collect([
@@ -487,7 +487,7 @@ $collapsed->all();
 <a name="method-collect"></a>
 #### `collect()` {.collection-method}
 
-يُرجع التابع `collect` نسخة جديدة من `Collection` تحتوي على العناصر الموجودة حاليًا في المجموعة:
+تُرجع الدالة `collect` نسخة (instance) جديدة من `Collection` تحتوي على العناصر الموجودة حاليًا في الـ collection:
 
 ```php
 $collectionA = collect([1, 2, 3]);
@@ -499,7 +499,7 @@ $collectionB->all();
 // [1, 2, 3]
 ```
 
-يفيد التابع `collect` أساسًا في تحويل [المجموعات الكسولة](#lazy-collections) إلى نسخ عادية من `Collection`:
+تفيد الدالة `collect` أساسًا في تحويل [الـ lazy collections](#lazy-collections) إلى نسخ عادية من `Collection`:
 
 ```php
 $lazyCollection = LazyCollection::make(function () {
@@ -520,12 +520,12 @@ $collection->all();
 ```
 
 > [!NOTE]
-> يفيد التابع `collect` بوجه خاص عندما تكون لديك نسخة من `Enumerable` وتحتاج إلى نسخة مجموعة غير كسولة. وبما أن `collect()` جزء من العقد (contract) `Enumerable`، يمكنك استخدامه بأمان للحصول على نسخة من `Collection`.
+> تفيد الدالة `collect` بوجه خاص عندما تكون لديك نسخة من `Enumerable` وتحتاج إلى نسخة من collection غير lazy. وبما أن `collect()` جزء من الـ contract `Enumerable`، يمكنك استخدامه بأمان للحصول على نسخة من `Collection`.
 
 <a name="method-combine"></a>
 #### `combine()` {.collection-method}
 
-يدمج التابع `combine` قيم المجموعة، بوصفها مفاتيح، مع قيم مصفوفة أخرى أو مجموعة أخرى:
+تدمج الدالة `combine` قيم الـ collection، بوصفها مفاتيح، مع قيم مصفوفة (array) أخرى أو collection آخر:
 
 ```php
 $collection = collect(['name', 'age']);
@@ -540,7 +540,7 @@ $combined->all();
 <a name="method-concat"></a>
 #### `concat()` {.collection-method}
 
-يُلحق التابع `concat` قيم المصفوفة أو المجموعة المعطاة بنهاية مجموعة أخرى:
+تُلحق الدالة `concat` قيم المصفوفة (array) أو الـ collection المعطى بنهاية collection آخر:
 
 ```php
 $collection = collect(['John Doe']);
@@ -552,12 +552,12 @@ $concatenated->all();
 // ['John Doe', 'Jane Doe', 'Johnny Doe']
 ```
 
-يعيد التابع `concat` ترقيم المفاتيح عدديًا للعناصر المضافة إلى المجموعة الأصلية. وللحفاظ على المفاتيح في المجموعات الترابطية، راجع التابع [merge](#method-merge).
+تعيد الدالة `concat` ترقيم المفاتيح عدديًا للعناصر المضافة إلى الـ collection الأصلي. وللحفاظ على المفاتيح في الـ collections الترابطية، راجع الدالة [merge](#method-merge).
 
 <a name="method-contains"></a>
 #### `contains()` {.collection-method}
 
-يحدّد التابع `contains` ما إذا كانت المجموعة تحتوي على عنصر معيّن. ويمكنك تمرير دالة مغلقة إلى التابع `contains` لمعرفة ما إذا كان في المجموعة عنصر يطابق اختبار صحة معيّنًا:
+تحدّد الدالة `contains` ما إذا كان الـ collection يحتوي على عنصر معيّن. ويمكنك تمرير closure إلى الدالة `contains` لمعرفة ما إذا كان في الـ collection عنصر يطابق اختبار صحة معيّنًا:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -569,7 +569,7 @@ $collection->contains(function (int $value, int $key) {
 // false
 ```
 
-وبدلًا من ذلك، يمكنك تمرير سلسلة نصية إلى التابع `contains` لمعرفة ما إذا كانت المجموعة تحتوي على قيمة عنصر معيّنة:
+وبدلًا من ذلك، يمكنك تمرير سلسلة نصية (string) إلى الدالة `contains` لمعرفة ما إذا كان الـ collection يحتوي على قيمة عنصر معيّنة:
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 100]);
@@ -583,7 +583,7 @@ $collection->contains('New York');
 // false
 ```
 
-ويمكنك أيضًا تمرير زوج مفتاح / قيمة إلى التابع `contains`، فيحدّد ما إذا كان الزوج المعطى موجودًا في المجموعة:
+ويمكنك أيضًا تمرير زوج مفتاح / قيمة إلى الدالة `contains`، فتحدّد ما إذا كان الزوج المعطى موجودًا في الـ collection:
 
 ```php
 $collection = collect([
@@ -596,22 +596,22 @@ $collection->contains('product', 'Bookcase');
 // false
 ```
 
-يستخدم التابع `contains` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح ذي القيمة نفسها. استخدم التابع [containsStrict](#method-containsstrict) للتصفية بالمقارنة «الصارمة».
+تستخدم الدالة `contains` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح (integer) ذي القيمة نفسها. استخدم الدالة [containsStrict](#method-containsstrict) للتصفية بالمقارنة «الصارمة».
 
-ولمعرفة عكس `contains`، راجع التابع [doesntContain](#method-doesntcontain).
+ولمعرفة عكس `contains`، راجع الدالة [doesntContain](#method-doesntcontain).
 
 <a name="method-containsstrict"></a>
 #### `containsStrict()` {.collection-method}
 
-لهذا التابع التوقيع نفسه الخاص بالتابع [contains](#method-contains)، غير أن جميع القيم تُقارَن فيه بالمقارنة «الصارمة».
+توقيعها هو نفسه توقيع الدالة [contains](#method-contains)، غير أن جميع القيم تُقارَن فيها بالمقارنة «الصارمة».
 
 > [!NOTE]
-> يتغيّر سلوك هذا التابع عند استخدام [مجموعات Eloquent](/docs/{{version}}/eloquent-collections#method-contains).
+> يتغيّر سلوكها عند استخدام [الـ collections في Eloquent](/docs/{{version}}/eloquent-collections#method-contains).
 
 <a name="method-count"></a>
 #### `count()` {.collection-method}
 
-يُرجع التابع `count` العدد الإجمالي للعناصر في المجموعة:
+تُرجع الدالة `count` العدد الإجمالي للعناصر في الـ collection:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -624,7 +624,7 @@ $collection->count();
 <a name="method-countBy"></a>
 #### `countBy()` {.collection-method}
 
-يحسب التابع `countBy` عدد مرات ظهور القيم في المجموعة. وافتراضيًا يحسب التابع عدد مرات ظهور كل عنصر، مما يتيح لك عدّ «أنواع» معيّنة من العناصر في المجموعة:
+تحسب الدالة `countBy` عدد مرات ظهور القيم في الـ collection. وافتراضيًا تحسب الدالة عدد مرات ظهور كل عنصر، مما يتيح لك عدّ «أنواع» معيّنة من العناصر في الـ collection:
 
 ```php
 $collection = collect([1, 2, 2, 2, 3]);
@@ -636,7 +636,7 @@ $counted->all();
 // [1 => 1, 2 => 3, 3 => 1]
 ```
 
-ويمكنك تمرير دالة مغلقة إلى التابع `countBy` لعدّ جميع العناصر حسب قيمة مخصّصة:
+ويمكنك تمرير closure إلى الدالة `countBy` لعدّ جميع العناصر حسب قيمة مخصّصة:
 
 ```php
 $collection = collect(['alice@gmail.com', 'bob@yahoo.com', 'carlos@gmail.com']);
@@ -653,7 +653,7 @@ $counted->all();
 <a name="method-crossjoin"></a>
 #### `crossJoin()` {.collection-method}
 
-يجري التابع `crossJoin` ضمًّا متقاطعًا (cross join) لقيم المجموعة مع المصفوفات أو المجموعات المعطاة، فيُرجع الجداء الديكارتي مع جميع التراكيب الممكنة:
+تجري الدالة `crossJoin` ضمًّا متقاطعًا (cross join) لقيم الـ collection مع المصفوفات (array) أو الـ collections المعطاة، فتُرجع الجداء الديكارتي مع جميع التراكيب الممكنة:
 
 ```php
 $collection = collect([1, 2]);
@@ -694,7 +694,7 @@ $matrix->all();
 <a name="method-dd"></a>
 #### `dd()` {.collection-method}
 
-يعرض التابع `dd` عناصر المجموعة وينهي تنفيذ السكربت:
+تعرض الدالة `dd` عناصر الـ collection وتنهي تنفيذ السكربت:
 
 ```php
 $collection = collect(['John Doe', 'Jane Doe']);
@@ -709,12 +709,12 @@ $collection->dd();
 */
 ```
 
-إذا كنت لا تريد إيقاف تنفيذ السكربت، فاستخدم التابع [dump](#method-dump) بدلًا من ذلك.
+إذا كنت لا تريد إيقاف تنفيذ السكربت، فاستخدم الدالة [dump](#method-dump) بدلًا من ذلك.
 
 <a name="method-diff"></a>
 #### `diff()` {.collection-method}
 
-يقارن التابع `diff` المجموعة بمجموعة أخرى أو بمصفوفة `array` عادية في PHP بناءً على القيم. ويُرجع هذا التابع القيم الموجودة في المجموعة الأصلية وغير الموجودة في المجموعة المعطاة:
+تقارن الدالة `diff` الـ collection بـ collection آخر أو بمصفوفة `array` عادية في PHP بناءً على القيم. وتُرجع القيم الموجودة في الـ collection الأصلي وغير الموجودة في الـ collection المعطى:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -727,12 +727,12 @@ $diff->all();
 ```
 
 > [!NOTE]
-> يتغيّر سلوك هذا التابع عند استخدام [مجموعات Eloquent](/docs/{{version}}/eloquent-collections#method-diff).
+> يتغيّر سلوكها عند استخدام [الـ collections في Eloquent](/docs/{{version}}/eloquent-collections#method-diff).
 
 <a name="method-diffassoc"></a>
 #### `diffAssoc()` {.collection-method}
 
-يقارن التابع `diffAssoc` المجموعة بمجموعة أخرى أو بمصفوفة `array` عادية في PHP بناءً على المفاتيح والقيم معًا. ويُرجع هذا التابع أزواج المفتاح / القيمة الموجودة في المجموعة الأصلية وغير الموجودة في المجموعة المعطاة:
+تقارن الدالة `diffAssoc` الـ collection بـ collection آخر أو بمصفوفة `array` عادية في PHP بناءً على المفاتيح والقيم معًا. وتُرجع أزواج المفتاح / القيمة الموجودة في الـ collection الأصلي وغير الموجودة في الـ collection المعطى:
 
 ```php
 $collection = collect([
@@ -756,7 +756,7 @@ $diff->all();
 <a name="method-diffassocusing"></a>
 #### `diffAssocUsing()` {.collection-method}
 
-على خلاف `diffAssoc`، يقبل `diffAssocUsing` دالة رد نداء يوفّرها المستخدم لمقارنة الفهارس:
+على خلاف `diffAssoc`، تقبل `diffAssocUsing` callback يوفّره المستخدم لمقارنة الفهارس (index):
 
 ```php
 $collection = collect([
@@ -776,12 +776,12 @@ $diff->all();
 // ['color' => 'orange', 'remain' => 6]
 ```
 
-يجب أن تكون دالة رد النداء دالة مقارنة تُرجع عددًا صحيحًا أصغر من الصفر أو يساويه أو أكبر منه. لمزيد من المعلومات، راجع توثيق PHP الخاص بالدالة [array_diff_uassoc](https://www.php.net/array_diff_uassoc#refsect1-function.array-diff-uassoc-parameters)، وهي دالة PHP التي يستخدمها التابع `diffAssocUsing` داخليًا.
+يجب أن يكون الـ callback دالة (function) مقارنة تُرجع عددًا صحيحًا (integer) أصغر من الصفر أو يساويه أو أكبر منه. لمزيد من المعلومات، راجع توثيق PHP الخاص بالدالة [array_diff_uassoc](https://www.php.net/array_diff_uassoc#refsect1-function.array-diff-uassoc-parameters)، وهي دالة PHP التي تستخدمها الدالة `diffAssocUsing` داخليًا.
 
 <a name="method-diffkeys"></a>
 #### `diffKeys()` {.collection-method}
 
-يقارن التابع `diffKeys` المجموعة بمجموعة أخرى أو بمصفوفة `array` عادية في PHP بناءً على المفاتيح. ويُرجع هذا التابع أزواج المفتاح / القيمة الموجودة في المجموعة الأصلية وغير الموجودة في المجموعة المعطاة:
+تقارن الدالة `diffKeys` الـ collection بـ collection آخر أو بمصفوفة `array` عادية في PHP بناءً على المفاتيح. وتُرجع أزواج المفتاح / القيمة الموجودة في الـ collection الأصلي وغير الموجودة في الـ collection المعطى:
 
 ```php
 $collection = collect([
@@ -807,7 +807,7 @@ $diff->all();
 <a name="method-doesntcontain"></a>
 #### `doesntContain()` {.collection-method}
 
-يحدّد التابع `doesntContain` ما إذا كانت المجموعة لا تحتوي على عنصر معيّن. ويمكنك تمرير دالة مغلقة إلى التابع `doesntContain` لمعرفة ما إذا كان لا يوجد في المجموعة عنصر يطابق اختبار صحة معيّنًا:
+تحدّد الدالة `doesntContain` ما إذا كان الـ collection لا يحتوي على عنصر معيّن. ويمكنك تمرير closure إلى الدالة `doesntContain` لمعرفة ما إذا كان لا يوجد في الـ collection عنصر يطابق اختبار صحة معيّنًا:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -819,7 +819,7 @@ $collection->doesntContain(function (int $value, int $key) {
 // false
 ```
 
-وبدلًا من ذلك، يمكنك تمرير سلسلة نصية إلى التابع `doesntContain` لمعرفة ما إذا كانت المجموعة لا تحتوي على قيمة عنصر معيّنة:
+وبدلًا من ذلك، يمكنك تمرير سلسلة نصية (string) إلى الدالة `doesntContain` لمعرفة ما إذا كان الـ collection لا يحتوي على قيمة عنصر معيّنة:
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 100]);
@@ -833,7 +833,7 @@ $collection->doesntContain('Desk');
 // false
 ```
 
-ويمكنك أيضًا تمرير زوج مفتاح / قيمة إلى التابع `doesntContain`، فيحدّد ما إذا كان الزوج المعطى غير موجود في المجموعة:
+ويمكنك أيضًا تمرير زوج مفتاح / قيمة إلى الدالة `doesntContain`، فتحدّد ما إذا كان الزوج المعطى غير موجود في الـ collection:
 
 ```php
 $collection = collect([
@@ -846,17 +846,17 @@ $collection->doesntContain('product', 'Bookcase');
 // true
 ```
 
-يستخدم التابع `doesntContain` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح ذي القيمة نفسها.
+تستخدم الدالة `doesntContain` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح (integer) ذي القيمة نفسها.
 
 <a name="method-doesntcontainstrict"></a>
 #### `doesntContainStrict()` {.collection-method}
 
-لهذا التابع التوقيع نفسه الخاص بالتابع [doesntContain](#method-doesntcontain)، غير أن جميع القيم تُقارَن فيه بالمقارنة «الصارمة».
+توقيعها هو نفسه توقيع الدالة [doesntContain](#method-doesntcontain)، غير أن جميع القيم تُقارَن فيها بالمقارنة «الصارمة».
 
 <a name="method-dot"></a>
 #### `dot()` {.collection-method}
 
-يسطّح التابع `dot` مجموعة متعددة الأبعاد في مجموعة أحادية المستوى تستخدم صيغة «النقاط» (dot notation) للدلالة على العمق:
+تسطّح الدالة `dot` collection متعدد الأبعاد في collection أحادي المستوى يستخدم صيغة «النقاط» (dot notation) للدلالة على العمق:
 
 ```php
 $collection = collect(['products' => ['desk' => ['price' => 100]]]);
@@ -871,7 +871,7 @@ $flattened->all();
 <a name="method-dump"></a>
 #### `dump()` {.collection-method}
 
-يعرض التابع `dump` عناصر المجموعة:
+تعرض الدالة `dump` عناصر الـ collection:
 
 ```php
 $collection = collect(['John Doe', 'Jane Doe']);
@@ -886,12 +886,12 @@ $collection->dump();
 */
 ```
 
-إذا أردت إيقاف تنفيذ السكربت بعد عرض المجموعة، فاستخدم التابع [dd](#method-dd) بدلًا من ذلك.
+إذا أردت إيقاف تنفيذ السكربت بعد عرض الـ collection، فاستخدم الدالة [dd](#method-dd) بدلًا من ذلك.
 
 <a name="method-duplicates"></a>
 #### `duplicates()` {.collection-method}
 
-يجلب التابع `duplicates` القيم المكرَّرة من المجموعة ويُرجعها:
+تجلب الدالة `duplicates` القيم المكرَّرة من الـ collection وتُرجعها:
 
 ```php
 $collection = collect(['a', 'b', 'a', 'c', 'b']);
@@ -901,7 +901,7 @@ $collection->duplicates();
 // [2 => 'a', 4 => 'b']
 ```
 
-إذا كانت المجموعة تحتوي على مصفوفات أو كائنات، فيمكنك تمرير مفتاح السمات التي تريد فحص تكرار قيمها:
+إذا كان الـ collection يحتوي على مصفوفات (array) أو كائنات (object)، فيمكنك تمرير مفتاح السمات (attribute) التي تريد فحص تكرار قيمها:
 
 ```php
 $employees = collect([
@@ -918,12 +918,12 @@ $employees->duplicates('position');
 <a name="method-duplicatesstrict"></a>
 #### `duplicatesStrict()` {.collection-method}
 
-لهذا التابع التوقيع نفسه الخاص بالتابع [duplicates](#method-duplicates)، غير أن جميع القيم تُقارَن فيه بالمقارنة «الصارمة».
+توقيعها هو نفسه توقيع الدالة [duplicates](#method-duplicates)، غير أن جميع القيم تُقارَن فيها بالمقارنة «الصارمة».
 
 <a name="method-each"></a>
 #### `each()` {.collection-method}
 
-يمرّ التابع `each` على عناصر المجموعة ويمرّر كل عنصر إلى دالة مغلقة:
+تمرّ الدالة `each` على عناصر الـ collection وتمرّر كل عنصر إلى closure:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -933,7 +933,7 @@ $collection->each(function (int $item, int $key) {
 });
 ```
 
-إذا أردت التوقف عن المرور على العناصر، فيمكنك إرجاع `false` من الدالة المغلقة:
+إذا أردت التوقف عن المرور على العناصر، فيمكنك إرجاع `false` من الـ closure:
 
 ```php
 $collection->each(function (int $item, int $key) {
@@ -946,7 +946,7 @@ $collection->each(function (int $item, int $key) {
 <a name="method-eachspread"></a>
 #### `eachSpread()` {.collection-method}
 
-يمرّ التابع `eachSpread` على عناصر المجموعة، ويمرّر قيمة كل عنصر متداخل إلى دالة رد النداء المعطاة:
+تمرّ الدالة `eachSpread` على عناصر الـ collection، وتمرّر قيمة كل عنصر متداخل (nested) إلى الـ callback المعطى:
 
 ```php
 $collection = collect([['John Doe', 35], ['Jane Doe', 33]]);
@@ -956,7 +956,7 @@ $collection->eachSpread(function (string $name, int $age) {
 });
 ```
 
-يمكنك التوقف عن المرور على العناصر بإرجاع `false` من دالة رد النداء:
+يمكنك التوقف عن المرور على العناصر بإرجاع `false` من الـ callback:
 
 ```php
 $collection->eachSpread(function (string $name, int $age) {
@@ -967,7 +967,7 @@ $collection->eachSpread(function (string $name, int $age) {
 <a name="method-ensure"></a>
 #### `ensure()` {.collection-method}
 
-يمكن استخدام التابع `ensure` للتحقق من أن جميع عناصر المجموعة من نوع معيّن أو من قائمة أنواع. وإلا سيُرمى الاستثناء `UnexpectedValueException`:
+يمكن استخدام الدالة `ensure` للتحقق من أن جميع عناصر الـ collection من نوع (type) معيّن أو من قائمة أنواع. وإلا سيُرمى الاستثناء `UnexpectedValueException`:
 
 ```php
 return $collection->ensure(User::class);
@@ -982,12 +982,12 @@ return $collection->ensure('int');
 ```
 
 > [!WARNING]
-> لا يضمن التابع `ensure` ألا تُضاف إلى المجموعة عناصر من أنواع مختلفة في وقت لاحق.
+> لا تضمن الدالة `ensure` ألا تُضاف إلى الـ collection عناصر من أنواع مختلفة في وقت لاحق.
 
 <a name="method-every"></a>
 #### `every()` {.collection-method}
 
-يمكن استخدام التابع `every` للتحقق من أن جميع عناصر المجموعة تجتاز اختبار صحة معيّنًا:
+يمكن استخدام الدالة `every` للتحقق من أن جميع عناصر الـ collection تجتاز اختبار صحة معيّنًا:
 
 ```php
 collect([1, 2, 3, 4])->every(function (int $value, int $key) {
@@ -997,7 +997,7 @@ collect([1, 2, 3, 4])->every(function (int $value, int $key) {
 // false
 ```
 
-إذا كانت المجموعة فارغة، فسيُرجع التابع `every` القيمة true:
+إذا كان الـ collection فارغًا، فستُرجع الدالة `every` القيمة true:
 
 ```php
 $collection = collect([]);
@@ -1012,7 +1012,7 @@ $collection->every(function (int $value, int $key) {
 <a name="method-except"></a>
 #### `except()` {.collection-method}
 
-يُرجع التابع `except` جميع عناصر المجموعة باستثناء العناصر ذات المفاتيح المحدّدة:
+تُرجع الدالة `except` جميع عناصر الـ collection باستثناء العناصر ذات المفاتيح المحدّدة:
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100, 'discount' => false]);
@@ -1024,15 +1024,15 @@ $filtered->all();
 // ['product_id' => 1]
 ```
 
-ولمعرفة عكس `except`، راجع التابع [only](#method-only).
+ولمعرفة عكس `except`، راجع الدالة [only](#method-only).
 
 > [!NOTE]
-> يتغيّر سلوك هذا التابع عند استخدام [مجموعات Eloquent](/docs/{{version}}/eloquent-collections#method-except).
+> يتغيّر سلوكها عند استخدام [الـ collections في Eloquent](/docs/{{version}}/eloquent-collections#method-except).
 
 <a name="method-filter"></a>
 #### `filter()` {.collection-method}
 
-يصفّي التابع `filter` المجموعة باستخدام دالة رد النداء المعطاة، ويُبقي فقط على العناصر التي تجتاز اختبار صحة معيّنًا:
+تصفّي الدالة `filter` الـ collection باستخدام الـ callback المعطى، وتُبقي فقط على العناصر التي تجتاز اختبار صحة معيّنًا:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -1046,7 +1046,7 @@ $filtered->all();
 // [3, 4]
 ```
 
-وإذا لم تُمرَّر دالة رد نداء، فستُزال جميع مداخل المجموعة التي تكافئ `false`:
+وإذا لم يُمرَّر callback، فستُزال جميع مداخل الـ collection التي تكافئ `false`:
 
 ```php
 $collection = collect([1, 2, 3, null, false, '', 0, []]);
@@ -1056,12 +1056,12 @@ $collection->filter()->all();
 // [1, 2, 3]
 ```
 
-ولمعرفة عكس `filter`، راجع التابع [reject](#method-reject).
+ولمعرفة عكس `filter`، راجع الدالة [reject](#method-reject).
 
 <a name="method-first"></a>
 #### `first()` {.collection-method}
 
-يُرجع التابع `first` أول عنصر في المجموعة يجتاز اختبار صحة معيّنًا:
+تُرجع الدالة `first` أول عنصر في الـ collection يجتاز اختبار صحة معيّنًا:
 
 ```php
 collect([1, 2, 3, 4])->first(function (int $value, int $key) {
@@ -1071,7 +1071,7 @@ collect([1, 2, 3, 4])->first(function (int $value, int $key) {
 // 3
 ```
 
-ويمكنك أيضًا استدعاء التابع `first` دون أي وسائط للحصول على أول عنصر في المجموعة. وإذا كانت المجموعة فارغة، تُرجَع القيمة `null`:
+ويمكنك أيضًا استدعاء الدالة `first` دون أي وسائط (argument) للحصول على أول عنصر في الـ collection. وإذا كان الـ collection فارغًا، تُرجَع القيمة `null`:
 
 ```php
 collect([1, 2, 3, 4])->first();
@@ -1082,7 +1082,7 @@ collect([1, 2, 3, 4])->first();
 <a name="method-first-or-fail"></a>
 #### `firstOrFail()` {.collection-method}
 
-التابع `firstOrFail` مطابق للتابع `first`، غير أنه إذا لم يُعثر على أي نتيجة، فسيُرمى الاستثناء `Illuminate\Support\ItemNotFoundException`:
+الدالة `firstOrFail` مطابقة للدالة `first`، غير أنه إذا لم يُعثر على أي نتيجة، فسيُرمى الاستثناء `Illuminate\Support\ItemNotFoundException`:
 
 ```php
 collect([1, 2, 3, 4])->firstOrFail(function (int $value, int $key) {
@@ -1092,7 +1092,7 @@ collect([1, 2, 3, 4])->firstOrFail(function (int $value, int $key) {
 // Throws ItemNotFoundException...
 ```
 
-ويمكنك أيضًا استدعاء التابع `firstOrFail` دون أي وسائط للحصول على أول عنصر في المجموعة. وإذا كانت المجموعة فارغة، فسيُرمى الاستثناء `Illuminate\Support\ItemNotFoundException`:
+ويمكنك أيضًا استدعاء الدالة `firstOrFail` دون أي وسائط (argument) للحصول على أول عنصر في الـ collection. وإذا كان الـ collection فارغًا، فسيُرمى الاستثناء `Illuminate\Support\ItemNotFoundException`:
 
 ```php
 collect([])->firstOrFail();
@@ -1103,7 +1103,7 @@ collect([])->firstOrFail();
 <a name="method-first-where"></a>
 #### `firstWhere()` {.collection-method}
 
-يُرجع التابع `firstWhere` أول عنصر في المجموعة يحمل زوج المفتاح / القيمة المعطى:
+تُرجع الدالة `firstWhere` أول عنصر في الـ collection يحمل زوج المفتاح / القيمة المعطى:
 
 ```php
 $collection = collect([
@@ -1118,7 +1118,7 @@ $collection->firstWhere('name', 'Linda');
 // ['name' => 'Linda', 'age' => 14]
 ```
 
-ويمكنك أيضًا استدعاء التابع `firstWhere` مع معامل مقارنة (operator):
+ويمكنك أيضًا استدعاء الدالة `firstWhere` مع معامل مقارنة (operator):
 
 ```php
 $collection->firstWhere('age', '>=', 18);
@@ -1126,7 +1126,7 @@ $collection->firstWhere('age', '>=', 18);
 // ['name' => 'Diego', 'age' => 23]
 ```
 
-وكما في التابع [where](#method-where)، يمكنك تمرير وسيط واحد إلى التابع `firstWhere`. في هذه الحالة، سيُرجع التابع `firstWhere` أول عنصر تكون قيمة مفتاحه المعطى «صحيحة» (truthy):
+وكما في الدالة [where](#method-where)، يمكنك تمرير وسيط (argument) واحد إلى الدالة `firstWhere`. في هذه الحالة، ستُرجع الدالة `firstWhere` أول عنصر تكون قيمة مفتاحه المعطى «صحيحة» (truthy):
 
 ```php
 $collection->firstWhere('age');
@@ -1137,7 +1137,7 @@ $collection->firstWhere('age');
 <a name="method-flatmap"></a>
 #### `flatMap()` {.collection-method}
 
-يمرّ التابع `flatMap` على المجموعة ويمرّر كل قيمة إلى الدالة المغلقة المعطاة. وللدالة المغلقة حرية تعديل العنصر وإرجاعه، فتتكوّن بذلك مجموعة جديدة من العناصر المعدَّلة. ثم تُسطَّح المصفوفة بمستوى واحد:
+تمرّ الدالة `flatMap` على الـ collection وتمرّر كل قيمة إلى الـ closure المعطى. وللـ closure حرية تعديل العنصر وإرجاعه، فيتكوّن بذلك collection جديد من العناصر المعدَّلة. ثم تُسطَّح المصفوفة (array) بمستوى واحد:
 
 ```php
 $collection = collect([
@@ -1158,7 +1158,7 @@ $flattened->all();
 <a name="method-flatten"></a>
 #### `flatten()` {.collection-method}
 
-يسطّح التابع `flatten` مجموعة متعددة الأبعاد في بُعد واحد:
+تسطّح الدالة `flatten` collection متعدد الأبعاد في بُعد واحد:
 
 ```php
 $collection = collect([
@@ -1175,7 +1175,7 @@ $flattened->all();
 // ['Taylor', 'PHP', 'JavaScript'];
 ```
 
-وعند الحاجة، يمكنك تمرير وسيط «العمق» (depth) إلى التابع `flatten`:
+وعند الحاجة، يمكنك تمرير وسيط (argument) «العمق» (depth) إلى الدالة `flatten`:
 
 ```php
 $collection = collect([
@@ -1205,12 +1205,12 @@ $products->values()->all();
 */
 ```
 
-في هذا المثال، كان استدعاء `flatten` دون تحديد العمق سيسطّح المصفوفات المتداخلة أيضًا، فتكون النتيجة `['iPhone 6S', 'Apple', 'Galaxy S7', 'Samsung']`. أما تحديد العمق فيتيح لك تحديد عدد المستويات التي ستُسطَّح فيها المصفوفات المتداخلة.
+في هذا المثال، كان استدعاء `flatten` دون تحديد العمق سيسطّح المصفوفات (array) المتداخلة (nested) أيضًا، فتكون النتيجة `['iPhone 6S', 'Apple', 'Galaxy S7', 'Samsung']`. أما تحديد العمق فيتيح لك تحديد عدد المستويات التي ستُسطَّح فيها المصفوفات المتداخلة.
 
 <a name="method-flip"></a>
 #### `flip()` {.collection-method}
 
-يبدّل التابع `flip` بين مفاتيح المجموعة وقيمها المقابلة:
+تبدّل الدالة `flip` بين مفاتيح الـ collection وقيمها المقابلة:
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1225,7 +1225,7 @@ $flipped->all();
 <a name="method-forget"></a>
 #### `forget()` {.collection-method}
 
-يزيل التابع `forget` عنصرًا من المجموعة بحسب مفتاحه:
+تزيل الدالة `forget` عنصرًا من الـ collection بحسب مفتاحه:
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1242,12 +1242,12 @@ $collection->forget(['name', 'framework']);
 ```
 
 > [!WARNING]
-> على خلاف معظم توابع المجموعات الأخرى، لا يُرجع التابع `forget` مجموعة جديدة معدَّلة؛ بل يعدّل المجموعة التي استُدعي عليها ويُرجعها.
+> على خلاف معظم دوال (method) الـ collections الأخرى، لا تُرجع الدالة `forget` collection جديدًا معدَّلًا؛ بل تعدّل الـ collection الذي استُدعيت عليه وتُرجعه.
 
 <a name="method-forpage"></a>
 #### `forPage()` {.collection-method}
 
-يُرجع التابع `forPage` مجموعة جديدة تحتوي على العناصر التي ستظهر في رقم صفحة معيّن. يقبل التابع رقم الصفحة وسيطًا أول، وعدد العناصر المعروضة في كل صفحة وسيطًا ثانيًا:
+تُرجع الدالة `forPage` collection جديدًا يحتوي على العناصر التي ستظهر في رقم صفحة معيّن. وهي تقبل رقم الصفحة وسيطًا (argument) أول، وعدد العناصر المعروضة في كل صفحة وسيطًا ثانيًا:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -1262,7 +1262,7 @@ $chunk->all();
 <a name="method-fromjson"></a>
 #### `fromJson()` {.collection-method}
 
-ينشئ التابع الساكن `fromJson` نسخة جديدة من المجموعة بفك ترميز سلسلة JSON نصية معطاة باستخدام الدالة `json_decode` في PHP:
+تنشئ الدالة `fromJson` الثابتة (static) نسخة (instance) جديدة من الـ collection بفك ترميز سلسلة JSON نصية (string) معطاة باستخدام الدالة `json_decode` في PHP:
 
 ```php
 use Illuminate\Support\Collection;
@@ -1279,7 +1279,7 @@ $collection = Collection::fromJson($json);
 <a name="method-get"></a>
 #### `get()` {.collection-method}
 
-يُرجع التابع `get` العنصر الموجود عند مفتاح معيّن. وإذا لم يكن المفتاح موجودًا، تُرجَع القيمة `null`:
+تُرجع الدالة `get` العنصر الموجود عند مفتاح معيّن. وإذا لم يكن المفتاح موجودًا، تُرجَع القيمة `null`:
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1289,7 +1289,7 @@ $value = $collection->get('name');
 // Taylor
 ```
 
-ويمكنك اختياريًا تمرير قيمة افتراضية وسيطًا ثانيًا:
+ويمكنك اختياريًا تمرير قيمة افتراضية وسيطًا (argument) ثانيًا:
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1299,7 +1299,7 @@ $value = $collection->get('age', 34);
 // 34
 ```
 
-بل يمكنك تمرير دالة رد نداء بوصفها القيمة الافتراضية للتابع. وستُرجَع نتيجة دالة رد النداء إذا لم يكن المفتاح المحدّد موجودًا:
+بل يمكنك تمرير callback بوصفه قيمتها الافتراضية. وستُرجَع نتيجة الـ callback إذا لم يكن المفتاح المحدّد موجودًا:
 
 ```php
 $collection->get('email', function () {
@@ -1312,7 +1312,7 @@ $collection->get('email', function () {
 <a name="method-groupby"></a>
 #### `groupBy()` {.collection-method}
 
-يجمّع التابع `groupBy` عناصر المجموعة بحسب مفتاح معيّن:
+تجمّع الدالة `groupBy` عناصر الـ collection بحسب مفتاح معيّن:
 
 ```php
 $collection = collect([
@@ -1338,7 +1338,7 @@ $grouped->all();
 */
 ```
 
-وبدلًا من تمرير `key` نصيًا، يمكنك تمرير دالة رد نداء. ويجب أن تُرجع دالة رد النداء القيمة التي تريد تجميع العناصر بحسبها:
+وبدلًا من تمرير `key` نصيًا، يمكنك تمرير callback. ويجب أن يُرجع الـ callback القيمة التي تريد تجميع العناصر بحسبها:
 
 ```php
 $grouped = $collection->groupBy(function (array $item, int $key) {
@@ -1360,7 +1360,7 @@ $grouped->all();
 */
 ```
 
-ويمكن تمرير عدة معايير للتجميع في مصفوفة. وسيُطبَّق كل عنصر من المصفوفة على المستوى المقابل له داخل المصفوفة متعددة الأبعاد:
+ويمكن تمرير عدة معايير للتجميع في مصفوفة (array). وسيُطبَّق كل عنصر من المصفوفة على المستوى المقابل له داخل المصفوفة متعددة الأبعاد:
 
 ```php
 $data = new Collection([
@@ -1403,7 +1403,7 @@ $result = $data->groupBy(['skill', function (array $item) {
 <a name="method-has"></a>
 #### `has()` {.collection-method}
 
-يحدّد التابع `has` ما إذا كان مفتاح معيّن موجودًا في المجموعة:
+تحدّد الدالة `has` ما إذا كان مفتاح معيّن موجودًا في الـ collection:
 
 ```php
 $collection = collect(['account_id' => 1, 'product' => 'Desk', 'amount' => 5]);
@@ -1424,7 +1424,7 @@ $collection->has(['amount', 'price']);
 <a name="method-hasany"></a>
 #### `hasAny()` {.collection-method}
 
-يحدّد التابع `hasAny` ما إذا كان أي من المفاتيح المعطاة موجودًا في المجموعة:
+تحدّد الدالة `hasAny` ما إذا كان أي من المفاتيح المعطاة موجودًا في الـ collection:
 
 ```php
 $collection = collect(['account_id' => 1, 'product' => 'Desk', 'amount' => 5]);
@@ -1441,7 +1441,7 @@ $collection->hasAny(['name', 'price']);
 <a name="method-hasmany"></a>
 #### `hasMany()` {.collection-method}
 
-يحدّد التابع `hasMany` ما إذا كانت المجموعة تحتوي على عدة عناصر:
+تحدّد الدالة `hasMany` ما إذا كان الـ collection يحتوي على عدة عناصر:
 
 ```php
 collect([])->hasMany();
@@ -1467,7 +1467,7 @@ collect([
 <a name="method-hassole"></a>
 #### `hasSole()` {.collection-method}
 
-يحدّد التابع `hasSole` ما إذا كانت المجموعة تحتوي على عنصر واحد فقط، مع إمكانية مطابقة معايير معيّنة:
+تحدّد الدالة `hasSole` ما إذا كان الـ collection يحتوي على عنصر واحد فقط، مع إمكانية مطابقة معايير معيّنة:
 
 ```php
 collect([])->hasSole();
@@ -1486,7 +1486,7 @@ collect([1, 2, 3])->hasSole(fn (int $item) => $item === 2);
 <a name="method-implode"></a>
 #### `implode()` {.collection-method}
 
-يدمج التابع `implode` عناصر المجموعة في سلسلة نصية. وتعتمد وسائطه على نوع العناصر في المجموعة. فإذا كانت المجموعة تحتوي على مصفوفات أو كائنات، فعليك تمرير مفتاح السمات التي تريد دمجها، والسلسلة «الرابطة» (glue) التي تريد وضعها بين القيم:
+تدمج الدالة `implode` عناصر الـ collection في سلسلة نصية (string). وتعتمد وسائطها (argument) على نوع (type) العناصر في الـ collection. فإذا كان الـ collection يحتوي على مصفوفات (array) أو كائنات (object)، فعليك تمرير مفتاح السمات (attribute) التي تريد دمجها، والسلسلة «الرابطة» (glue) التي تريد وضعها بين القيم:
 
 ```php
 $collection = collect([
@@ -1499,7 +1499,7 @@ $collection->implode('product', ', ');
 // 'Desk, Chair'
 ```
 
-وإذا كانت المجموعة تحتوي على سلاسل نصية بسيطة أو قيم عددية، فعليك تمرير السلسلة «الرابطة» وسيطًا وحيدًا إلى التابع:
+وإذا كان الـ collection يحتوي على سلاسل نصية بسيطة أو قيم عددية، فعليك تمرير السلسلة «الرابطة» وسيطًا وحيدًا إليها:
 
 ```php
 collect([1, 2, 3, 4, 5])->implode('-');
@@ -1507,7 +1507,7 @@ collect([1, 2, 3, 4, 5])->implode('-');
 // '1-2-3-4-5'
 ```
 
-ويمكنك تمرير دالة مغلقة إلى التابع `implode` إذا أردت تنسيق القيم التي يجري دمجها:
+ويمكنك تمرير closure إلى الدالة `implode` إذا أردت تنسيق القيم التي يجري دمجها:
 
 ```php
 $collection->implode(function (array $item, int $key) {
@@ -1520,7 +1520,7 @@ $collection->implode(function (array $item, int $key) {
 <a name="method-intersect"></a>
 #### `intersect()` {.collection-method}
 
-يزيل التابع `intersect` من المجموعة الأصلية أي قيم غير موجودة في المصفوفة أو المجموعة المعطاة. وتحافظ المجموعة الناتجة على مفاتيح المجموعة الأصلية:
+تزيل الدالة `intersect` من الـ collection الأصلي أي قيم غير موجودة في المصفوفة (array) أو الـ collection المعطى. ويحافظ الـ collection الناتج على مفاتيح الـ collection الأصلي:
 
 ```php
 $collection = collect(['Desk', 'Sofa', 'Chair']);
@@ -1533,12 +1533,12 @@ $intersect->all();
 ```
 
 > [!NOTE]
-> يتغيّر سلوك هذا التابع عند استخدام [مجموعات Eloquent](/docs/{{version}}/eloquent-collections#method-intersect).
+> يتغيّر سلوكها عند استخدام [الـ collections في Eloquent](/docs/{{version}}/eloquent-collections#method-intersect).
 
 <a name="method-intersectusing"></a>
 #### `intersectUsing()` {.collection-method}
 
-يزيل التابع `intersectUsing` من المجموعة الأصلية أي قيم غير موجودة في المصفوفة أو المجموعة المعطاة، مستخدمًا دالة رد نداء مخصّصة لمقارنة القيم. وتحافظ المجموعة الناتجة على مفاتيح المجموعة الأصلية:
+تزيل الدالة `intersectUsing` من الـ collection الأصلي أي قيم غير موجودة في المصفوفة (array) أو الـ collection المعطى، مستخدمةً callback مخصّصًا لمقارنة القيم. ويحافظ الـ collection الناتج على مفاتيح الـ collection الأصلي:
 
 ```php
 $collection = collect(['Desk', 'Sofa', 'Chair']);
@@ -1555,7 +1555,7 @@ $intersect->all();
 <a name="method-intersectAssoc"></a>
 #### `intersectAssoc()` {.collection-method}
 
-يقارن التابع `intersectAssoc` المجموعة الأصلية بمجموعة أخرى أو بمصفوفة، فيُرجع أزواج المفتاح / القيمة الموجودة في جميع المجموعات المعطاة:
+تقارن الدالة `intersectAssoc` الـ collection الأصلي بـ collection آخر أو بمصفوفة (array)، فتُرجع أزواج المفتاح / القيمة الموجودة في جميع الـ collections المعطاة:
 
 ```php
 $collection = collect([
@@ -1578,7 +1578,7 @@ $intersect->all();
 <a name="method-intersectassocusing"></a>
 #### `intersectAssocUsing()` {.collection-method}
 
-يقارن التابع `intersectAssocUsing` المجموعة الأصلية بمجموعة أخرى أو بمصفوفة، فيُرجع أزواج المفتاح / القيمة الموجودة في كليهما، مستخدمًا دالة مقارنة مخصّصة لمقارنة المفاتيح:
+تقارن الدالة `intersectAssocUsing` الـ collection الأصلي بـ collection آخر أو بمصفوفة (array)، فتُرجع أزواج المفتاح / القيمة الموجودة في كليهما، مستخدمةً callback مخصّصًا لمقارنة المفاتيح:
 
 ```php
 $collection = collect([
@@ -1603,7 +1603,7 @@ $intersect->all();
 <a name="method-intersectbykeys"></a>
 #### `intersectByKeys()` {.collection-method}
 
-يزيل التابع `intersectByKeys` من المجموعة الأصلية أي مفاتيح، مع قيمها المقابلة، غير موجودة في المصفوفة أو المجموعة المعطاة:
+تزيل الدالة `intersectByKeys` من الـ collection الأصلي أي مفاتيح، مع قيمها المقابلة، غير موجودة في المصفوفة (array) أو الـ collection المعطى:
 
 ```php
 $collection = collect([
@@ -1622,7 +1622,7 @@ $intersect->all();
 <a name="method-isempty"></a>
 #### `isEmpty()` {.collection-method}
 
-يُرجع التابع `isEmpty` القيمة `true` إذا كانت المجموعة فارغة؛ وإلا تُرجَع القيمة `false`:
+تُرجع الدالة `isEmpty` القيمة `true` إذا كان الـ collection فارغًا؛ وإلا تُرجَع القيمة `false`:
 
 ```php
 collect([])->isEmpty();
@@ -1633,7 +1633,7 @@ collect([])->isEmpty();
 <a name="method-isnotempty"></a>
 #### `isNotEmpty()` {.collection-method}
 
-يُرجع التابع `isNotEmpty` القيمة `true` إذا كانت المجموعة غير فارغة؛ وإلا تُرجَع القيمة `false`:
+تُرجع الدالة `isNotEmpty` القيمة `true` إذا كان الـ collection غير فارغ؛ وإلا تُرجَع القيمة `false`:
 
 ```php
 collect([])->isNotEmpty();
@@ -1644,7 +1644,7 @@ collect([])->isNotEmpty();
 <a name="method-join"></a>
 #### `join()` {.collection-method}
 
-يدمج التابع `join` قيم المجموعة في سلسلة نصية. ومن خلال الوسيط الثاني لهذا التابع، يمكنك أيضًا تحديد كيفية إلحاق العنصر الأخير بالسلسلة النصية:
+تدمج الدالة `join` قيم الـ collection في سلسلة نصية (string). ومن خلال وسيطها (argument) الثاني، يمكنك أيضًا تحديد كيفية إلحاق العنصر الأخير بالسلسلة النصية:
 
 ```php
 collect(['a', 'b', 'c'])->join(', '); // 'a, b, c'
@@ -1657,7 +1657,7 @@ collect([])->join(', ', ' and '); // ''
 <a name="method-keyby"></a>
 #### `keyBy()` {.collection-method}
 
-يجعل التابع `keyBy` المفتاح المعطى مفتاحًا للمجموعة. وإذا كان لعدة عناصر المفتاح نفسه، فلن يظهر في المجموعة الجديدة سوى العنصر الأخير:
+تجعل الدالة `keyBy` المفتاح المعطى مفتاحًا للـ collection. وإذا كان لعدة عناصر المفتاح نفسه، فلن يظهر في الـ collection الجديد سوى العنصر الأخير:
 
 ```php
 $collection = collect([
@@ -1677,7 +1677,7 @@ $keyed->all();
 */
 ```
 
-ويمكنك أيضًا تمرير دالة رد نداء إلى التابع. ويجب أن تُرجع دالة رد النداء القيمة التي ستُستخدم مفتاحًا للمجموعة:
+ويمكنك أيضًا تمرير callback إليها. ويجب أن يُرجع الـ callback القيمة التي ستُستخدم مفتاحًا للـ collection:
 
 ```php
 $keyed = $collection->keyBy(function (array $item, int $key) {
@@ -1697,7 +1697,7 @@ $keyed->all();
 <a name="method-keys"></a>
 #### `keys()` {.collection-method}
 
-يُرجع التابع `keys` جميع مفاتيح المجموعة:
+تُرجع الدالة `keys` جميع مفاتيح الـ collection:
 
 ```php
 $collection = collect([
@@ -1715,7 +1715,7 @@ $keys->all();
 <a name="method-last"></a>
 #### `last()` {.collection-method}
 
-يُرجع التابع `last` آخر عنصر في المجموعة يجتاز اختبار صحة معيّنًا:
+تُرجع الدالة `last` آخر عنصر في الـ collection يجتاز اختبار صحة معيّنًا:
 
 ```php
 collect([1, 2, 3, 4])->last(function (int $value, int $key) {
@@ -1725,7 +1725,7 @@ collect([1, 2, 3, 4])->last(function (int $value, int $key) {
 // 2
 ```
 
-ويمكنك أيضًا استدعاء التابع `last` دون أي وسائط للحصول على آخر عنصر في المجموعة. وإذا كانت المجموعة فارغة، تُرجَع القيمة `null`:
+ويمكنك أيضًا استدعاء الدالة `last` دون أي وسائط (argument) للحصول على آخر عنصر في الـ collection. وإذا كان الـ collection فارغًا، تُرجَع القيمة `null`:
 
 ```php
 collect([1, 2, 3, 4])->last();
@@ -1736,7 +1736,7 @@ collect([1, 2, 3, 4])->last();
 <a name="method-lazy"></a>
 #### `lazy()` {.collection-method}
 
-يُرجع التابع `lazy` نسخة جديدة من [LazyCollection](#lazy-collections) انطلاقًا من مصفوفة العناصر الأساسية:
+تُرجع الدالة `lazy` نسخة (instance) جديدة من [LazyCollection](#lazy-collections) انطلاقًا من مصفوفة (array) العناصر الأساسية:
 
 ```php
 $lazyCollection = collect([1, 2, 3, 4])->lazy();
@@ -1750,7 +1750,7 @@ $lazyCollection->all();
 // [1, 2, 3, 4]
 ```
 
-وهذا مفيد بوجه خاص عندما تحتاج إلى إجراء عمليات تحويل على `Collection` ضخمة تحتوي على عناصر كثيرة:
+وهذا مفيد بوجه خاص عندما تحتاج إلى إجراء عمليات تحويل على `Collection` ضخم يحتوي على عناصر كثيرة:
 
 ```php
 $count = $hugeCollection
@@ -1760,17 +1760,17 @@ $count = $hugeCollection
     ->count();
 ```
 
-بتحويل المجموعة إلى `LazyCollection`، نتجنّب الحاجة إلى حجز قدر هائل من الذاكرة الإضافية. ورغم أن المجموعة الأصلية ما زالت تحتفظ بقيمها _هي_ في الذاكرة، فإن عمليات التصفية اللاحقة لن تفعل ذلك. ولذلك لن تُحجز عمليًا أي ذاكرة إضافية عند تصفية نتائج المجموعة.
+بتحويل الـ collection إلى `LazyCollection`، نتجنّب الحاجة إلى حجز قدر هائل من الذاكرة الإضافية. ورغم أن الـ collection الأصلي ما زال يحتفظ بقيمه _هو_ في الذاكرة، فإن عمليات التصفية اللاحقة لن تفعل ذلك. ولذلك لن تُحجز عمليًا أي ذاكرة إضافية عند تصفية نتائج الـ collection.
 
 <a name="method-macro"></a>
 #### `macro()` {.collection-method}
 
-يتيح لك التابع الساكن `macro` إضافة توابع إلى الصنف `Collection` أثناء التشغيل. راجع التوثيق الخاص بـ[توسيع المجموعات](#extending-collections) لمزيد من المعلومات.
+تتيح لك الدالة `macro` الثابتة (static) إضافة دوال (method) إلى الصنف `Collection` أثناء التشغيل. راجع التوثيق الخاص بـ[توسيع الـ collections](#extending-collections) لمزيد من المعلومات.
 
 <a name="method-make"></a>
 #### `make()` {.collection-method}
 
-ينشئ التابع الساكن `make` نسخة جديدة من المجموعة. راجع قسم [إنشاء المجموعات](#creating-collections).
+تنشئ الدالة `make` الثابتة (static) نسخة (instance) جديدة من الـ collection. راجع قسم [إنشاء الـ collections](#creating-collections).
 
 ```php
 use Illuminate\Support\Collection;
@@ -1781,7 +1781,7 @@ $collection = Collection::make([1, 2, 3]);
 <a name="method-map"></a>
 #### `map()` {.collection-method}
 
-يمرّ التابع `map` على المجموعة ويمرّر كل قيمة إلى دالة رد النداء المعطاة. ولدالة رد النداء حرية تعديل العنصر وإرجاعه، فتتكوّن بذلك مجموعة جديدة من العناصر المعدَّلة:
+تمرّ الدالة `map` على الـ collection وتمرّر كل قيمة إلى الـ callback المعطى. وللـ callback حرية تعديل العنصر وإرجاعه، فيتكوّن بذلك collection جديد من العناصر المعدَّلة:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -1796,12 +1796,12 @@ $multiplied->all();
 ```
 
 > [!NOTE]
-> كما في معظم توابع المجموعات الأخرى، يُرجع `map` نسخة جديدة من المجموعة؛ ولا يعدّل المجموعة التي استُدعي عليها. وإذا أردت تحويل المجموعة الأصلية، فاستخدم التابع [transform](#method-transform).
+> كما في معظم دوال (method) الـ collections الأخرى، تُرجع `map` نسخة (instance) جديدة من الـ collection؛ ولا تعدّل الـ collection الذي استُدعيت عليه. وإذا أردت تحويل الـ collection الأصلي، فاستخدم الدالة [transform](#method-transform).
 
 <a name="method-mapinto"></a>
 #### `mapInto()` {.collection-method}
 
-يمرّ التابع `mapInto()` على المجموعة، وينشئ نسخة جديدة من الصنف المعطى بتمرير القيمة إلى الدالة البانية (constructor):
+تمرّ الدالة `mapInto()` على الـ collection، وتنشئ نسخة (instance) جديدة من الصنف (class) المعطى بتمرير القيمة إلى الـ constructor:
 
 ```php
 class Currency
@@ -1826,7 +1826,7 @@ $currencies->all();
 <a name="method-mapspread"></a>
 #### `mapSpread()` {.collection-method}
 
-يمرّ التابع `mapSpread` على عناصر المجموعة، ويمرّر قيمة كل عنصر متداخل إلى الدالة المغلقة المعطاة. ولهذه الدالة حرية تعديل العنصر وإرجاعه، فتتكوّن بذلك مجموعة جديدة من العناصر المعدَّلة:
+تمرّ الدالة `mapSpread` على عناصر الـ collection، وتمرّر قيمة كل عنصر متداخل (nested) إلى الـ closure المعطى. وللـ closure حرية تعديل العنصر وإرجاعه، فيتكوّن بذلك collection جديد من العناصر المعدَّلة:
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -1845,7 +1845,7 @@ $sequence->all();
 <a name="method-maptogroups"></a>
 #### `mapToGroups()` {.collection-method}
 
-يجمّع التابع `mapToGroups` عناصر المجموعة بحسب الدالة المغلقة المعطاة. ويجب أن تُرجع الدالة المغلقة مصفوفة ترابطية تحتوي على زوج مفتاح / قيمة واحد، فتتكوّن بذلك مجموعة جديدة من القيم المجمّعة:
+تجمّع الدالة `mapToGroups` عناصر الـ collection بحسب الـ closure المعطى. ويجب أن يُرجع الـ closure مصفوفة ترابطية (associative array) تحتوي على زوج مفتاح / قيمة واحد، فيتكوّن بذلك collection جديد من القيم المجمّعة:
 
 ```php
 $collection = collect([
@@ -1884,7 +1884,7 @@ $grouped->get('Sales')->all();
 <a name="method-mapwithkeys"></a>
 #### `mapWithKeys()` {.collection-method}
 
-يمرّ التابع `mapWithKeys` على المجموعة ويمرّر كل قيمة إلى دالة رد النداء المعطاة. ويجب أن تُرجع دالة رد النداء مصفوفة ترابطية تحتوي على زوج مفتاح / قيمة واحد:
+تمرّ الدالة `mapWithKeys` على الـ collection وتمرّر كل قيمة إلى الـ callback المعطى. ويجب أن يُرجع الـ callback مصفوفة ترابطية (associative array) تحتوي على زوج مفتاح / قيمة واحد:
 
 ```php
 $collection = collect([
@@ -1917,7 +1917,7 @@ $keyed->all();
 <a name="method-max"></a>
 #### `max()` {.collection-method}
 
-يُرجع التابع `max` القيمة العظمى لمفتاح معيّن:
+تُرجع الدالة `max` القيمة العظمى لمفتاح معيّن:
 
 ```php
 $max = collect([
@@ -1935,7 +1935,7 @@ $max = collect([1, 2, 3, 4, 5])->max();
 <a name="method-median"></a>
 #### `median()` {.collection-method}
 
-يُرجع التابع `median` [القيمة الوسيطة](https://en.wikipedia.org/wiki/Median) لمفتاح معيّن:
+تُرجع الدالة `median` [القيمة الوسيطة](https://en.wikipedia.org/wiki/Median) لمفتاح معيّن:
 
 ```php
 $median = collect([
@@ -1955,7 +1955,7 @@ $median = collect([1, 1, 2, 4])->median();
 <a name="method-merge"></a>
 #### `merge()` {.collection-method}
 
-يدمج التابع `merge` المصفوفة أو المجموعة المعطاة مع المجموعة الأصلية. وإذا طابق مفتاح نصي في العناصر المعطاة مفتاحًا نصيًا في المجموعة الأصلية، فستحلّ قيمة العنصر المعطى محل القيمة في المجموعة الأصلية:
+تدمج الدالة `merge` المصفوفة (array) أو الـ collection المعطى مع الـ collection الأصلي. وإذا طابق مفتاح نصي في العناصر المعطاة مفتاحًا نصيًا في الـ collection الأصلي، فستحلّ قيمة العنصر المعطى محل القيمة في الـ collection الأصلي:
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100]);
@@ -1967,7 +1967,7 @@ $merged->all();
 // ['product_id' => 1, 'price' => 200, 'discount' => false]
 ```
 
-وإذا كانت مفاتيح العنصر المعطى عددية، فستُلحق القيم بنهاية المجموعة:
+وإذا كانت مفاتيح العنصر المعطى عددية، فستُلحق القيم بنهاية الـ collection:
 
 ```php
 $collection = collect(['Desk', 'Chair']);
@@ -1982,7 +1982,7 @@ $merged->all();
 <a name="method-mergerecursive"></a>
 #### `mergeRecursive()` {.collection-method}
 
-يدمج التابع `mergeRecursive` المصفوفة أو المجموعة المعطاة مع المجموعة الأصلية بصورة تعاودية (recursive). وإذا طابق مفتاح نصي في العناصر المعطاة مفتاحًا نصيًا في المجموعة الأصلية، فتُدمج قيم هذين المفتاحين معًا في مصفوفة، ويجري ذلك بصورة تعاودية:
+تدمج الدالة `mergeRecursive` المصفوفة (array) أو الـ collection المعطى مع الـ collection الأصلي بصورة تعاودية (recursive). وإذا طابق مفتاح نصي في العناصر المعطاة مفتاحًا نصيًا في الـ collection الأصلي، فتُدمج قيم هذين المفتاحين معًا في مصفوفة، ويجري ذلك بصورة تعاودية:
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100]);
@@ -2001,7 +2001,7 @@ $merged->all();
 <a name="method-min"></a>
 #### `min()` {.collection-method}
 
-يُرجع التابع `min` القيمة الصغرى لمفتاح معيّن:
+تُرجع الدالة `min` القيمة الصغرى لمفتاح معيّن:
 
 ```php
 $min = collect([
@@ -2019,7 +2019,7 @@ $min = collect([1, 2, 3, 4, 5])->min();
 <a name="method-mode"></a>
 #### `mode()` {.collection-method}
 
-يُرجع التابع `mode` [المنوال](https://en.wikipedia.org/wiki/Mode_(statistics)) لمفتاح معيّن:
+تُرجع الدالة `mode` [المنوال](https://en.wikipedia.org/wiki/Mode_(statistics)) لمفتاح معيّن:
 
 ```php
 $mode = collect([
@@ -2043,7 +2043,7 @@ $mode = collect([1, 1, 2, 2])->mode();
 <a name="method-multiply"></a>
 #### `multiply()` {.collection-method}
 
-ينشئ التابع `multiply` العدد المحدّد من النسخ لجميع عناصر المجموعة:
+تنشئ الدالة `multiply` العدد المحدّد من النسخ لجميع عناصر الـ collection:
 
 ```php
 $users = collect([
@@ -2066,7 +2066,7 @@ $users = collect([
 <a name="method-nth"></a>
 #### `nth()` {.collection-method}
 
-ينشئ التابع `nth` مجموعة جديدة تتكوّن من عنصر واحد من كل n عناصر:
+تنشئ الدالة `nth` collection جديدًا يتكوّن من عنصر واحد من كل n عناصر:
 
 ```php
 $collection = collect(['a', 'b', 'c', 'd', 'e', 'f']);
@@ -2076,7 +2076,7 @@ $collection->nth(4);
 // ['a', 'e']
 ```
 
-ويمكنك اختياريًا تمرير إزاحة بداية وسيطًا ثانيًا:
+ويمكنك اختياريًا تمرير إزاحة بداية وسيطًا (argument) ثانيًا:
 
 ```php
 $collection->nth(4, 1);
@@ -2087,7 +2087,7 @@ $collection->nth(4, 1);
 <a name="method-only"></a>
 #### `only()` {.collection-method}
 
-يُرجع التابع `only` عناصر المجموعة ذات المفاتيح المحدّدة:
+تُرجع الدالة `only` عناصر الـ collection ذات المفاتيح المحدّدة:
 
 ```php
 $collection = collect([
@@ -2104,15 +2104,15 @@ $filtered->all();
 // ['product_id' => 1, 'name' => 'Desk']
 ```
 
-ولمعرفة عكس `only`، راجع التابع [except](#method-except).
+ولمعرفة عكس `only`، راجع الدالة [except](#method-except).
 
 > [!NOTE]
-> يتغيّر سلوك هذا التابع عند استخدام [مجموعات Eloquent](/docs/{{version}}/eloquent-collections#method-only).
+> يتغيّر سلوكها عند استخدام [الـ collections في Eloquent](/docs/{{version}}/eloquent-collections#method-only).
 
 <a name="method-pad"></a>
 #### `pad()` {.collection-method}
 
-يملأ التابع `pad` المصفوفة بالقيمة المعطاة إلى أن تبلغ المصفوفة الحجم المحدّد. ويعمل هذا التابع مثل الدالة [array_pad](https://secure.php.net/manual/en/function.array-pad.php) في PHP.
+تملأ الدالة `pad` المصفوفة (array) بالقيمة المعطاة إلى أن تبلغ المصفوفة الحجم المحدّد. وتعمل مثل الدالة [array_pad](https://secure.php.net/manual/en/function.array-pad.php) في PHP.
 
 وللحشو من اليسار، عليك تحديد حجم سالب. ولا يحدث أي حشو إذا كانت القيمة المطلقة للحجم المعطى أقل من طول المصفوفة أو تساويه:
 
@@ -2135,7 +2135,7 @@ $filtered->all();
 <a name="method-partition"></a>
 #### `partition()` {.collection-method}
 
-يمكن الجمع بين التابع `partition` وتفكيك المصفوفات (destructuring) في PHP لفصل العناصر التي تجتاز اختبار صحة معيّنًا عن التي لا تجتازه:
+يمكن الجمع بين الدالة `partition` وتفكيك المصفوفات (array destructuring) في PHP لفصل العناصر التي تجتاز اختبار صحة معيّنًا عن التي لا تجتازه:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6]);
@@ -2154,12 +2154,12 @@ $equalOrAboveThree->all();
 ```
 
 > [!NOTE]
-> يتغيّر سلوك هذا التابع عند التعامل مع [مجموعات Eloquent](/docs/{{version}}/eloquent-collections#method-partition).
+> يتغيّر سلوكها عند التعامل مع [الـ collections في Eloquent](/docs/{{version}}/eloquent-collections#method-partition).
 
 <a name="method-percentage"></a>
 #### `percentage()` {.collection-method}
 
-يمكن استخدام التابع `percentage` لكي تعرف بسرعة النسبة المئوية لعناصر المجموعة التي تجتاز اختبار صحة معيّنًا:
+يمكن استخدام الدالة `percentage` لكي تعرف بسرعة النسبة المئوية لعناصر الـ collection التي تجتاز اختبار صحة معيّنًا:
 
 ```php
 $collection = collect([1, 1, 2, 2, 2, 3]);
@@ -2169,7 +2169,7 @@ $percentage = $collection->percentage(fn (int $value) => $value === 1);
 // 33.33
 ```
 
-افتراضيًا، تُقرَّب النسبة المئوية إلى منزلتين عشريتين. ولكن يمكنك تخصيص هذا السلوك بتمرير وسيط ثانٍ إلى التابع:
+افتراضيًا، تُقرَّب النسبة المئوية إلى منزلتين عشريتين. ولكن يمكنك تخصيص هذا السلوك بتمرير وسيط (argument) ثانٍ إليها:
 
 ```php
 $percentage = $collection->percentage(fn (int $value) => $value === 1, precision: 3);
@@ -2180,7 +2180,7 @@ $percentage = $collection->percentage(fn (int $value) => $value === 1, precision
 <a name="method-pipe"></a>
 #### `pipe()` {.collection-method}
 
-يمرّر التابع `pipe` المجموعة إلى الدالة المغلقة المعطاة ويُرجع نتيجة تنفيذ تلك الدالة:
+تمرّر الدالة `pipe` الـ collection إلى الـ closure المعطى وتُرجع نتيجة تنفيذ ذلك الـ closure:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -2195,7 +2195,7 @@ $piped = $collection->pipe(function (Collection $collection) {
 <a name="method-pipeinto"></a>
 #### `pipeInto()` {.collection-method}
 
-ينشئ التابع `pipeInto` نسخة جديدة من الصنف المعطى ويمرّر المجموعة إلى الدالة البانية:
+تنشئ الدالة `pipeInto` نسخة (instance) جديدة من الصنف (class) المعطى وتمرّر الـ collection إلى الـ constructor:
 
 ```php
 class ResourceCollection
@@ -2220,7 +2220,7 @@ $resource->collection->all();
 <a name="method-pipethrough"></a>
 #### `pipeThrough()` {.collection-method}
 
-يمرّر التابع `pipeThrough` المجموعة إلى مصفوفة الدوال المغلقة المعطاة ويُرجع نتيجة تنفيذ تلك الدوال:
+تمرّر الدالة `pipeThrough` الـ collection إلى مصفوفة (array) من الـ closures المعطاة وتُرجع نتيجة تنفيذ تلك الـ closures:
 
 ```php
 use Illuminate\Support\Collection;
@@ -2242,7 +2242,7 @@ $result = $collection->pipeThrough([
 <a name="method-pluck"></a>
 #### `pluck()` {.collection-method}
 
-يجلب التابع `pluck` جميع القيم المرتبطة بمفتاح معيّن:
+تجلب الدالة `pluck` جميع القيم المرتبطة بمفتاح معيّن:
 
 ```php
 $collection = collect([
@@ -2257,7 +2257,7 @@ $plucked->all();
 // ['Desk', 'Chair']
 ```
 
-ويمكنك أيضًا تحديد المفتاح الذي تريد أن تُفهرَس به المجموعة الناتجة:
+ويمكنك أيضًا تحديد المفتاح الذي تريد أن يُفهرَس به الـ collection الناتج:
 
 ```php
 $plucked = $collection->pluck('name', 'product_id');
@@ -2267,7 +2267,7 @@ $plucked->all();
 // ['prod-100' => 'Desk', 'prod-200' => 'Chair']
 ```
 
-ويدعم التابع `pluck` أيضًا جلب القيم المتداخلة باستخدام صيغة «النقاط»:
+وتدعم الدالة `pluck` أيضًا جلب القيم المتداخلة (nested) باستخدام صيغة «النقاط»:
 
 ```php
 $collection = collect([
@@ -2292,7 +2292,7 @@ $plucked->all();
 // [['Rosa', 'Judith'], ['Abigail', 'Joey']]
 ```
 
-وإذا وُجدت مفاتيح مكرَّرة، فسيُدرج آخر عنصر مطابق في المجموعة الناتجة:
+وإذا وُجدت مفاتيح مكرَّرة، فسيُدرج آخر عنصر مطابق في الـ collection الناتج:
 
 ```php
 $collection = collect([
@@ -2312,7 +2312,7 @@ $plucked->all();
 <a name="method-pop"></a>
 #### `pop()` {.collection-method}
 
-يزيل التابع `pop` آخر عنصر من المجموعة ويُرجعه. وإذا كانت المجموعة فارغة، فستُرجَع القيمة `null`:
+تزيل الدالة `pop` آخر عنصر من الـ collection وتُرجعه. وإذا كان الـ collection فارغًا، فستُرجَع القيمة `null`:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2326,7 +2326,7 @@ $collection->all();
 // [1, 2, 3, 4]
 ```
 
-ويمكنك تمرير عدد صحيح إلى التابع `pop` لإزالة عدة عناصر من نهاية المجموعة وإرجاعها:
+ويمكنك تمرير عدد صحيح (integer) إلى الدالة `pop` لإزالة عدة عناصر من نهاية الـ collection وإرجاعها:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2343,7 +2343,7 @@ $collection->all();
 <a name="method-prepend"></a>
 #### `prepend()` {.collection-method}
 
-يضيف التابع `prepend` عنصرًا إلى بداية المجموعة:
+تضيف الدالة `prepend` عنصرًا إلى بداية الـ collection:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2355,7 +2355,7 @@ $collection->all();
 // [0, 1, 2, 3, 4, 5]
 ```
 
-ويمكنك أيضًا تمرير وسيط ثانٍ لتحديد مفتاح العنصر المضاف:
+ويمكنك أيضًا تمرير وسيط (argument) ثانٍ لتحديد مفتاح العنصر المضاف:
 
 ```php
 $collection = collect(['one' => 1, 'two' => 2]);
@@ -2370,7 +2370,7 @@ $collection->all();
 <a name="method-pull"></a>
 #### `pull()` {.collection-method}
 
-يزيل التابع `pull` عنصرًا من المجموعة بحسب مفتاحه ويُرجعه:
+تزيل الدالة `pull` عنصرًا من الـ collection بحسب مفتاحه وتُرجعه:
 
 ```php
 $collection = collect(['product_id' => 'prod-100', 'name' => 'Desk']);
@@ -2387,7 +2387,7 @@ $collection->all();
 <a name="method-push"></a>
 #### `push()` {.collection-method}
 
-يُلحق التابع `push` عنصرًا بنهاية المجموعة:
+تُلحق الدالة `push` عنصرًا بنهاية الـ collection:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2399,7 +2399,7 @@ $collection->all();
 // [1, 2, 3, 4, 5]
 ```
 
-ويمكنك أيضًا تمرير عدة عناصر لإلحاقها بنهاية المجموعة:
+ويمكنك أيضًا تمرير عدة عناصر لإلحاقها بنهاية الـ collection:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2414,7 +2414,7 @@ $collection->all();
 <a name="method-put"></a>
 #### `put()` {.collection-method}
 
-يضبط التابع `put` المفتاح والقيمة المعطيين في المجموعة:
+تضبط الدالة `put` المفتاح والقيمة المعطيين في الـ collection:
 
 ```php
 $collection = collect(['product_id' => 1, 'name' => 'Desk']);
@@ -2429,7 +2429,7 @@ $collection->all();
 <a name="method-random"></a>
 #### `random()` {.collection-method}
 
-يُرجع التابع `random` عنصرًا عشوائيًا من المجموعة:
+تُرجع الدالة `random` عنصرًا عشوائيًا من الـ collection:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2439,7 +2439,7 @@ $collection->random();
 // 4 - (retrieved randomly)
 ```
 
-ويمكنك تمرير عدد صحيح إلى `random` لتحديد عدد العناصر التي تريد جلبها عشوائيًا. وتُرجَع دائمًا مجموعة من العناصر عندما تمرّر صراحةً عدد العناصر التي تريد الحصول عليها:
+ويمكنك تمرير عدد صحيح (integer) إلى `random` لتحديد عدد العناصر التي تريد جلبها عشوائيًا. وتُرجَع دائمًا collection من العناصر عندما تمرّر صراحةً عدد العناصر التي تريد الحصول عليها:
 
 ```php
 $random = $collection->random(3);
@@ -2449,9 +2449,9 @@ $random->all();
 // [2, 4, 5] - (retrieved randomly)
 ```
 
-وإذا كان في نسخة المجموعة عناصر أقل مما هو مطلوب، فسيرمي التابع `random` الاستثناء `InvalidArgumentException`.
+وإذا كان في نسخة (instance) الـ collection عناصر أقل مما هو مطلوب، فسترمي الدالة `random` الاستثناء `InvalidArgumentException`.
 
-ويقبل التابع `random` أيضًا دالة مغلقة، تتلقى نسخة المجموعة الحالية:
+وتقبل الدالة `random` أيضًا closure، يتلقى نسخة الـ collection الحالية:
 
 ```php
 use Illuminate\Support\Collection;
@@ -2466,7 +2466,7 @@ $random->all();
 <a name="method-range"></a>
 #### `range()` {.collection-method}
 
-يُرجع التابع `range` مجموعة تحتوي على الأعداد الصحيحة الواقعة ضمن النطاق المحدّد:
+تُرجع الدالة `range` collection يحتوي على الأعداد الصحيحة (integer) الواقعة ضمن النطاق المحدّد:
 
 ```php
 $collection = collect()->range(3, 6);
@@ -2479,7 +2479,7 @@ $collection->all();
 <a name="method-reduce"></a>
 #### `reduce()` {.collection-method}
 
-يختزل التابع `reduce` المجموعة إلى قيمة واحدة، مع تمرير نتيجة كل تكرار إلى التكرار الذي يليه:
+تختزل الدالة `reduce` الـ collection إلى قيمة واحدة، مع تمرير نتيجة كل تكرار إلى التكرار الذي يليه:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -2491,7 +2491,7 @@ $total = $collection->reduce(function (?int $carry, int $item) {
 // 6
 ```
 
-قيمة `$carry` في التكرار الأول هي `null`؛ ولكن يمكنك تحديد قيمتها الأولية بتمرير وسيط ثانٍ إلى `reduce`:
+قيمة `$carry` في التكرار الأول هي `null`؛ ولكن يمكنك تحديد قيمتها الأولية بتمرير وسيط (argument) ثانٍ إلى `reduce`:
 
 ```php
 $collection->reduce(function (int $carry, int $item) {
@@ -2501,7 +2501,7 @@ $collection->reduce(function (int $carry, int $item) {
 // 10
 ```
 
-ويمرّر التابع `reduce` أيضًا مفاتيح المصفوفة إلى دالة رد النداء المعطاة:
+وتمرّر الدالة `reduce` أيضًا مفاتيح المصفوفة (array) إلى الـ callback المعطى:
 
 ```php
 $collection = collect([
@@ -2526,7 +2526,7 @@ $collection->reduce(function (int $carry, int $value, string $key) use ($ratio) 
 <a name="method-reduce-into"></a>
 #### `reduceInto()` {.collection-method}
 
-يختزل التابع `reduceInto` المجموعة إلى قيمة واحدة عن طريق تعديل القيمة الأولية المعطاة مباشرةً. وعلى خلاف التابع `reduce`، لا تحتاج دالة رد النداء المعطاة إلى إرجاع القيمة المتراكمة:
+تختزل الدالة `reduceInto` الـ collection إلى قيمة واحدة عن طريق تعديل القيمة الأولية المعطاة مباشرةً. وعلى خلاف الدالة `reduce`، لا يحتاج الـ callback المعطى إلى إرجاع القيمة المتراكمة:
 
 ```php
 class OrderStats
@@ -2552,7 +2552,7 @@ $stats->total;
 // 400
 ```
 
-وعند الاختزال إلى قيمة قياسية (scalar) أو إلى مصفوفة، عليك استقبالها بالمرجع (by reference) في دالة رد النداء كي تُطبَّق تعديلاتك على القيمة الأصلية:
+وعند الاختزال إلى قيمة قياسية (scalar) أو إلى مصفوفة (array)، عليك استقبالها بالمرجع (by reference) في الـ callback كي تُطبَّق تعديلاتك على القيمة الأصلية:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2569,7 +2569,7 @@ $even = $collection->reduceInto([], function (array &$result, int $value) {
 <a name="method-reduce-spread"></a>
 #### `reduceSpread()` {.collection-method}
 
-يختزل التابع `reduceSpread` المجموعة إلى مصفوفة من القيم، مع تمرير نتائج كل تكرار إلى التكرار الذي يليه. وهذا التابع يشبه التابع `reduce`؛ غير أنه يقبل عدة قيم أولية:
+تختزل الدالة `reduceSpread` الـ collection إلى مصفوفة (array) من القيم، مع تمرير نتائج كل تكرار إلى التكرار الذي يليه. وهي تشبه الدالة `reduce`؛ غير أنها تقبل عدة قيم أولية:
 
 ```php
 [$creditsRemaining, $batch] = Image::where('status', 'unprocessed')
@@ -2588,7 +2588,7 @@ $even = $collection->reduceInto([], function (array &$result, int $value) {
 <a name="method-reject"></a>
 #### `reject()` {.collection-method}
 
-يصفّي التابع `reject` المجموعة باستخدام الدالة المغلقة المعطاة. ويجب أن تُرجع الدالة المغلقة القيمة `true` إذا كان العنصر سيُزال من المجموعة الناتجة:
+تصفّي الدالة `reject` الـ collection باستخدام الـ closure المعطى. ويجب أن يُرجع الـ closure القيمة `true` إذا كان العنصر سيُزال من الـ collection الناتج:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2602,12 +2602,12 @@ $filtered->all();
 // [1, 2]
 ```
 
-ولمعرفة عكس التابع `reject`، راجع التابع [filter](#method-filter).
+ولمعرفة عكس الدالة `reject`، راجع الدالة [filter](#method-filter).
 
 <a name="method-replace"></a>
 #### `replace()` {.collection-method}
 
-يعمل التابع `replace` بصورة مشابهة للتابع `merge`؛ غير أنه، إضافةً إلى استبدال العناصر المطابقة ذات المفاتيح النصية، يستبدل أيضًا العناصر في المجموعة التي لها مفاتيح عددية مطابقة:
+تعمل الدالة `replace` بصورة مشابهة للدالة `merge`؛ غير أنها، إضافةً إلى استبدال العناصر المطابقة ذات المفاتيح النصية، تستبدل أيضًا العناصر في الـ collection التي لها مفاتيح عددية مطابقة:
 
 ```php
 $collection = collect(['Taylor', 'Abigail', 'James']);
@@ -2622,7 +2622,7 @@ $replaced->all();
 <a name="method-replacerecursive"></a>
 #### `replaceRecursive()` {.collection-method}
 
-يعمل التابع `replaceRecursive` بصورة مشابهة للتابع `replace`، لكنه يتعمّق في المصفوفات ويطبّق عملية الاستبدال نفسها على القيم الداخلية:
+تعمل الدالة `replaceRecursive` بصورة مشابهة للدالة `replace`، لكنها تتعمّق في المصفوفات (array) وتطبّق عملية الاستبدال نفسها على القيم الداخلية:
 
 ```php
 $collection = collect([
@@ -2648,7 +2648,7 @@ $replaced->all();
 <a name="method-reverse"></a>
 #### `reverse()` {.collection-method}
 
-يعكس التابع `reverse` ترتيب عناصر المجموعة مع الحفاظ على المفاتيح الأصلية:
+تعكس الدالة `reverse` ترتيب عناصر الـ collection مع الحفاظ على المفاتيح الأصلية:
 
 ```php
 $collection = collect(['a', 'b', 'c', 'd', 'e']);
@@ -2671,7 +2671,7 @@ $reversed->all();
 <a name="method-search"></a>
 #### `search()` {.collection-method}
 
-يبحث التابع `search` في المجموعة عن القيمة المعطاة ويُرجع مفتاحها إذا وجدها. وإذا لم يُعثر على العنصر، تُرجَع القيمة `false`:
+تبحث الدالة `search` في الـ collection عن القيمة المعطاة وتُرجع مفتاحها إذا وجدتها. وإذا لم يُعثر على العنصر، تُرجَع القيمة `false`:
 
 ```php
 $collection = collect([2, 4, 6, 8]);
@@ -2681,7 +2681,7 @@ $collection->search(4);
 // 1
 ```
 
-يجري البحث باستخدام المقارنة «المرنة»، أي أن سلسلة نصية تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح ذي القيمة نفسها. ولاستخدام المقارنة «الصارمة»، مرّر `true` وسيطًا ثانيًا إلى التابع:
+يجري البحث باستخدام المقارنة «المرنة»، أي أن سلسلة نصية (string) تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح (integer) ذي القيمة نفسها. ولاستخدام المقارنة «الصارمة»، مرّر `true` وسيطًا ثانيًا (argument) إليها:
 
 ```php
 collect([2, 4, 6, 8])->search('4', strict: true);
@@ -2689,7 +2689,7 @@ collect([2, 4, 6, 8])->search('4', strict: true);
 // false
 ```
 
-وبدلًا من ذلك، يمكنك تمرير دالة مغلقة خاصة بك للبحث عن أول عنصر يجتاز اختبار صحة معيّنًا:
+وبدلًا من ذلك، يمكنك تمرير closure خاص بك للبحث عن أول عنصر يجتاز اختبار صحة معيّنًا:
 
 ```php
 collect([2, 4, 6, 8])->search(function (int $item, int $key) {
@@ -2702,7 +2702,7 @@ collect([2, 4, 6, 8])->search(function (int $item, int $key) {
 <a name="method-select"></a>
 #### `select()` {.collection-method}
 
-يختار التابع `select` المفاتيح المعطاة من المجموعة، على نحو مشابه لعبارة `SELECT` في SQL:
+تختار الدالة `select` المفاتيح المعطاة من الـ collection، على نحو مشابه لعبارة `SELECT` في SQL:
 
 ```php
 $users = collect([
@@ -2723,7 +2723,7 @@ $users->select(['name', 'role']);
 <a name="method-shift"></a>
 #### `shift()` {.collection-method}
 
-يزيل التابع `shift` أول عنصر من المجموعة ويُرجعه:
+تزيل الدالة `shift` أول عنصر من الـ collection وتُرجعه:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2737,7 +2737,7 @@ $collection->all();
 // [2, 3, 4, 5]
 ```
 
-ويمكنك تمرير عدد صحيح إلى التابع `shift` لإزالة عدة عناصر من بداية المجموعة وإرجاعها:
+ويمكنك تمرير عدد صحيح (integer) إلى الدالة `shift` لإزالة عدة عناصر من بداية الـ collection وإرجاعها:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2754,7 +2754,7 @@ $collection->all();
 <a name="method-shuffle"></a>
 #### `shuffle()` {.collection-method}
 
-يخلط التابع `shuffle` عناصر المجموعة عشوائيًا:
+تخلط الدالة `shuffle` عناصر الـ collection عشوائيًا:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2769,7 +2769,7 @@ $shuffled->all();
 <a name="method-skip"></a>
 #### `skip()` {.collection-method}
 
-يُرجع التابع `skip` مجموعة جديدة بعد إزالة العدد المعطى من العناصر من بداية المجموعة:
+تُرجع الدالة `skip` collection جديدًا بعد إزالة العدد المعطى من العناصر من بداية الـ collection:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -2784,7 +2784,7 @@ $collection->all();
 <a name="method-skipuntil"></a>
 #### `skipUntil()` {.collection-method}
 
-يتخطى التابع `skipUntil` عناصر المجموعة ما دامت دالة رد النداء المعطاة تُرجع `false`. وما إن تُرجع دالة رد النداء `true` حتى تُرجَع جميع العناصر المتبقية في المجموعة بوصفها مجموعة جديدة:
+تتخطى الدالة `skipUntil` عناصر الـ collection ما دام الـ callback المعطى يُرجع `false`. وما إن يُرجع الـ callback `true` حتى تُرجَع جميع العناصر المتبقية في الـ collection بوصفها collection جديدًا:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2798,7 +2798,7 @@ $subset->all();
 // [3, 4]
 ```
 
-ويمكنك أيضًا تمرير قيمة بسيطة إلى التابع `skipUntil` لتخطي جميع العناصر إلى أن يُعثر على القيمة المعطاة:
+ويمكنك أيضًا تمرير قيمة بسيطة إلى الدالة `skipUntil` لتخطي جميع العناصر إلى أن يُعثر على القيمة المعطاة:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2811,12 +2811,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> إذا لم يُعثر على القيمة المعطاة أو لم تُرجع دالة رد النداء القيمة `true` أبدًا، فسيُرجع التابع `skipUntil` مجموعة فارغة.
+> إذا لم يُعثر على القيمة المعطاة أو لم يُرجع الـ callback القيمة `true` أبدًا، فستُرجع الدالة `skipUntil` collection فارغًا.
 
 <a name="method-skipwhile"></a>
 #### `skipWhile()` {.collection-method}
 
-يتخطى التابع `skipWhile` عناصر المجموعة ما دامت دالة رد النداء المعطاة تُرجع `true`. وما إن تُرجع دالة رد النداء `false` حتى تُرجَع جميع العناصر المتبقية في المجموعة بوصفها مجموعة جديدة:
+تتخطى الدالة `skipWhile` عناصر الـ collection ما دام الـ callback المعطى يُرجع `true`. وما إن يُرجع الـ callback `false` حتى تُرجَع جميع العناصر المتبقية في الـ collection بوصفها collection جديدًا:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2831,12 +2831,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> إذا لم تُرجع دالة رد النداء القيمة `false` أبدًا، فسيُرجع التابع `skipWhile` مجموعة فارغة.
+> إذا لم يُرجع الـ callback القيمة `false` أبدًا، فستُرجع الدالة `skipWhile` collection فارغًا.
 
 <a name="method-slice"></a>
 #### `slice()` {.collection-method}
 
-يُرجع التابع `slice` جزءًا من المجموعة ابتداءً من الفهرس المعطى:
+تُرجع الدالة `slice` جزءًا من الـ collection ابتداءً من الفهرس (index) المعطى:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -2848,7 +2848,7 @@ $slice->all();
 // [5, 6, 7, 8, 9, 10]
 ```
 
-وإذا أردت تحديد حجم الجزء المُرجَع، فمرّر الحجم المطلوب وسيطًا ثانيًا إلى التابع:
+وإذا أردت تحديد حجم الجزء المُرجَع، فمرّر الحجم المطلوب وسيطًا (argument) ثانيًا إليها:
 
 ```php
 $slice = $collection->slice(4, 2);
@@ -2858,12 +2858,12 @@ $slice->all();
 // [5, 6]
 ```
 
-يحافظ الجزء المُرجَع على المفاتيح افتراضيًا. وإذا كنت لا تريد الحفاظ على المفاتيح الأصلية، فيمكنك استخدام التابع [values](#method-values) لإعادة فهرستها.
+يحافظ الجزء المُرجَع على المفاتيح افتراضيًا. وإذا كنت لا تريد الحفاظ على المفاتيح الأصلية، فيمكنك استخدام الدالة [values](#method-values) لإعادة فهرستها.
 
 <a name="method-sliding"></a>
 #### `sliding()` {.collection-method}
 
-يُرجع التابع `sliding` مجموعة جديدة من الدفعات تمثّل عرض «نافذة منزلقة» (sliding window) لعناصر المجموعة:
+تُرجع الدالة `sliding` collection جديدًا من الـ chunks يمثّل عرض «نافذة منزلقة» (sliding window) لعناصر الـ collection:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2875,7 +2875,7 @@ $chunks->toArray();
 // [[1, 2], [2, 3], [3, 4], [4, 5]]
 ```
 
-وهذا مفيد بوجه خاص عند استخدامه مع التابع [eachSpread](#method-eachspread):
+وهذا مفيد بوجه خاص عند استخدامه مع الدالة [eachSpread](#method-eachspread):
 
 ```php
 $transactions->sliding(2)->eachSpread(function ($previous, $current) {
@@ -2883,7 +2883,7 @@ $transactions->sliding(2)->eachSpread(function ($previous, $current) {
 });
 ```
 
-ويمكنك اختياريًا تمرير قيمة «خطوة» (step) ثانية، تحدّد المسافة بين العنصر الأول في كل دفعة:
+ويمكنك اختياريًا تمرير قيمة «خطوة» (step) ثانية، تحدّد المسافة بين العنصر الأول في كل chunk:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2898,7 +2898,7 @@ $chunks->toArray();
 <a name="method-sole"></a>
 #### `sole()` {.collection-method}
 
-يُرجع التابع `sole` أول عنصر في المجموعة يجتاز اختبار صحة معيّنًا، ولكن فقط إذا طابق الاختبار عنصرًا واحدًا بالضبط:
+تُرجع الدالة `sole` أول عنصر في الـ collection يجتاز اختبار صحة معيّنًا، ولكن فقط إذا طابق الاختبار عنصرًا واحدًا بالضبط:
 
 ```php
 collect([1, 2, 3, 4])->sole(function (int $value, int $key) {
@@ -2908,7 +2908,7 @@ collect([1, 2, 3, 4])->sole(function (int $value, int $key) {
 // 2
 ```
 
-ويمكنك أيضًا تمرير زوج مفتاح / قيمة إلى التابع `sole`، فيُرجع أول عنصر في المجموعة يطابق الزوج المعطى، ولكن فقط إذا طابقه عنصر واحد بالضبط:
+ويمكنك أيضًا تمرير زوج مفتاح / قيمة إلى الدالة `sole`، فتُرجع أول عنصر في الـ collection يطابق الزوج المعطى، ولكن فقط إذا طابقه عنصر واحد بالضبط:
 
 ```php
 $collection = collect([
@@ -2921,7 +2921,7 @@ $collection->sole('product', 'Chair');
 // ['product' => 'Chair', 'price' => 100]
 ```
 
-وبدلًا من ذلك، يمكنك أيضًا استدعاء التابع `sole` دون أي وسيط للحصول على أول عنصر في المجموعة إذا لم يكن فيها سوى عنصر واحد:
+وبدلًا من ذلك، يمكنك أيضًا استدعاء الدالة `sole` دون أي وسيط (argument) للحصول على أول عنصر في الـ collection إذا لم يكن فيه سوى عنصر واحد:
 
 ```php
 $collection = collect([
@@ -2933,17 +2933,17 @@ $collection->sole();
 // ['product' => 'Desk', 'price' => 200]
 ```
 
-وإذا لم يكن في المجموعة أي عنصر يجب أن يُرجعه التابع `sole`، فسيُرمى الاستثناء `\Illuminate\Support\ItemNotFoundException`. وإذا كان هناك أكثر من عنصر يجب إرجاعه، فسيُرمى الاستثناء `\Illuminate\Support\MultipleItemsFoundException`.
+وإذا لم يكن في الـ collection أي عنصر يجب أن تُرجعه الدالة `sole`، فسيُرمى الاستثناء `\Illuminate\Support\ItemNotFoundException`. وإذا كان هناك أكثر من عنصر يجب إرجاعه، فسيُرمى الاستثناء `\Illuminate\Support\MultipleItemsFoundException`.
 
 <a name="method-some"></a>
 #### `some()` {.collection-method}
 
-اسم مستعار للتابع [contains](#method-contains).
+اسم مستعار (alias) للدالة [contains](#method-contains).
 
 <a name="method-sort"></a>
 #### `sort()` {.collection-method}
 
-يرتّب التابع `sort` المجموعة. وتحتفظ المجموعة المرتّبة بمفاتيح المصفوفة الأصلية، لذلك سنستخدم في المثال التالي التابع [values](#method-values) لإعادة ضبط المفاتيح إلى فهارس مرقّمة تسلسليًا:
+ترتّب الدالة `sort` الـ collection. ويحتفظ الـ collection المرتّب بمفاتيح المصفوفة (array) الأصلية، لذلك سنستخدم في المثال التالي الدالة [values](#method-values) لإعادة ضبط المفاتيح إلى فهارس (index) مرقّمة تسلسليًا:
 
 ```php
 $collection = collect([5, 3, 1, 2, 4]);
@@ -2955,15 +2955,15 @@ $sorted->values()->all();
 // [1, 2, 3, 4, 5]
 ```
 
-وإذا كانت احتياجات الترتيب لديك أكثر تقدمًا، فيمكنك تمرير دالة رد نداء إلى `sort` تحتوي على خوارزميتك الخاصة. راجع توثيق PHP الخاص بالدالة [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters)، وهي ما يستدعيه التابع `sort` في المجموعة داخليًا.
+وإذا كانت احتياجات الترتيب لديك أكثر تقدمًا، فيمكنك تمرير callback إلى `sort` يحتوي على خوارزميتك الخاصة. راجع توثيق PHP الخاص بالدالة [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters)، وهي ما تستدعيه الدالة `sort` في الـ collection داخليًا.
 
 > [!NOTE]
-> إذا كنت بحاجة إلى ترتيب مجموعة من المصفوفات أو الكائنات المتداخلة، فراجع التابعين [sortBy](#method-sortby) و[sortByDesc](#method-sortbydesc).
+> إذا كنت بحاجة إلى ترتيب collection من مصفوفات أو كائنات (object) متداخلة (nested)، فراجع الدالتين [sortBy](#method-sortby) و[sortByDesc](#method-sortbydesc).
 
 <a name="method-sortby"></a>
 #### `sortBy()` {.collection-method}
 
-يرتّب التابع `sortBy` المجموعة بحسب المفتاح المعطى. وتحتفظ المجموعة المرتّبة بمفاتيح المصفوفة الأصلية، لذلك سنستخدم في المثال التالي التابع [values](#method-values) لإعادة ضبط المفاتيح إلى فهارس مرقّمة تسلسليًا:
+ترتّب الدالة `sortBy` الـ collection بحسب المفتاح المعطى. ويحتفظ الـ collection المرتّب بمفاتيح المصفوفة (array) الأصلية، لذلك سنستخدم في المثال التالي الدالة [values](#method-values) لإعادة ضبط المفاتيح إلى فهارس (index) مرقّمة تسلسليًا:
 
 ```php
 $collection = collect([
@@ -2985,7 +2985,7 @@ $sorted->values()->all();
 */
 ```
 
-ويقبل التابع `sortBy` [رايات الترتيب](https://www.php.net/manual/en/function.sort.php) (sort flags) وسيطًا ثانيًا:
+وتقبل الدالة `sortBy` [خيارات الترتيب](https://www.php.net/manual/en/function.sort.php) (sort flag) وسيطًا (argument) ثانيًا:
 
 ```php
 $collection = collect([
@@ -3007,7 +3007,7 @@ $sorted->values()->all();
 */
 ```
 
-وبدلًا من ذلك، يمكنك تمرير دالة مغلقة خاصة بك لتحديد كيفية ترتيب قيم المجموعة:
+وبدلًا من ذلك، يمكنك تمرير closure خاص بك لتحديد كيفية ترتيب قيم الـ collection:
 
 ```php
 $collection = collect([
@@ -3031,7 +3031,7 @@ $sorted->values()->all();
 */
 ```
 
-وإذا أردت ترتيب المجموعة بحسب عدة سمات، فيمكنك تمرير مصفوفة من عمليات الترتيب إلى التابع `sortBy`. ويجب أن تكون كل عملية ترتيب مصفوفة تتكوّن من السمة التي تريد الترتيب بحسبها واتجاه الترتيب المطلوب:
+وإذا أردت ترتيب الـ collection بحسب عدة سمات (attribute)، فيمكنك تمرير مصفوفة من عمليات الترتيب إلى الدالة `sortBy`. ويجب أن تكون كل عملية ترتيب مصفوفة تتكوّن من السمة التي تريد الترتيب بحسبها واتجاه الترتيب المطلوب:
 
 ```php
 $collection = collect([
@@ -3058,7 +3058,7 @@ $sorted->values()->all();
 */
 ```
 
-وعند ترتيب مجموعة بحسب عدة سمات، يمكنك أيضًا تمرير دوال مغلقة تعرّف كل عملية ترتيب:
+وعند ترتيب collection بحسب عدة سمات، يمكنك أيضًا تمرير closures تعرّف كل عملية ترتيب:
 
 ```php
 $collection = collect([
@@ -3088,12 +3088,12 @@ $sorted->values()->all();
 <a name="method-sortbydesc"></a>
 #### `sortByDesc()` {.collection-method}
 
-لهذا التابع التوقيع نفسه الخاص بالتابع [sortBy](#method-sortby)، لكنه يرتّب المجموعة بالترتيب المعاكس.
+توقيعها هو نفسه توقيع الدالة [sortBy](#method-sortby)، لكنها ترتّب الـ collection بالترتيب المعاكس.
 
 <a name="method-sortdesc"></a>
 #### `sortDesc()` {.collection-method}
 
-يرتّب هذا التابع المجموعة بالترتيب المعاكس للتابع [sort](#method-sort):
+يُرتَّب الـ collection بترتيب معاكس لترتيب الدالة [sort](#method-sort):
 
 ```php
 $collection = collect([5, 3, 1, 2, 4]);
@@ -3105,12 +3105,12 @@ $sorted->values()->all();
 // [5, 4, 3, 2, 1]
 ```
 
-وعلى خلاف `sort`، لا يمكنك تمرير دالة مغلقة إلى `sortDesc`. وبدلًا من ذلك، عليك استخدام التابع [sort](#method-sort) وعكس المقارنة.
+وعلى خلاف `sort`، لا يمكنك تمرير closure إلى `sortDesc`. وبدلًا من ذلك، عليك استخدام الدالة [sort](#method-sort) وعكس المقارنة.
 
 <a name="method-sortkeys"></a>
 #### `sortKeys()` {.collection-method}
 
-يرتّب التابع `sortKeys` المجموعة بحسب مفاتيح المصفوفة الترابطية الأساسية:
+ترتّب الدالة `sortKeys` الـ collection بحسب مفاتيح المصفوفة الترابطية (associative array) الأساسية:
 
 ```php
 $collection = collect([
@@ -3135,12 +3135,12 @@ $sorted->all();
 <a name="method-sortkeysdesc"></a>
 #### `sortKeysDesc()` {.collection-method}
 
-لهذا التابع التوقيع نفسه الخاص بالتابع [sortKeys](#method-sortkeys)، لكنه يرتّب المجموعة بالترتيب المعاكس.
+توقيعها هو نفسه توقيع الدالة [sortKeys](#method-sortkeys)، لكنها ترتّب الـ collection بالترتيب المعاكس.
 
 <a name="method-sortkeysusing"></a>
 #### `sortKeysUsing()` {.collection-method}
 
-يرتّب التابع `sortKeysUsing` المجموعة بحسب مفاتيح المصفوفة الترابطية الأساسية باستخدام دالة رد نداء:
+ترتّب الدالة `sortKeysUsing` الـ collection بحسب مفاتيح المصفوفة الترابطية (associative array) الأساسية باستخدام callback:
 
 ```php
 $collection = collect([
@@ -3162,12 +3162,12 @@ $sorted->all();
 */
 ```
 
-يجب أن تكون دالة رد النداء دالة مقارنة تُرجع عددًا صحيحًا أصغر من الصفر أو يساويه أو أكبر منه. لمزيد من المعلومات، راجع توثيق PHP الخاص بالدالة [uksort](https://www.php.net/manual/en/function.uksort.php#refsect1-function.uksort-parameters)، وهي دالة PHP التي يستخدمها التابع `sortKeysUsing` داخليًا.
+يجب أن يكون الـ callback دالة (function) مقارنة تُرجع عددًا صحيحًا (integer) أصغر من الصفر أو يساويه أو أكبر منه. لمزيد من المعلومات، راجع توثيق PHP الخاص بالدالة [uksort](https://www.php.net/manual/en/function.uksort.php#refsect1-function.uksort-parameters)، وهي دالة PHP التي تستخدمها الدالة `sortKeysUsing` داخليًا.
 
 <a name="method-splice"></a>
 #### `splice()` {.collection-method}
 
-يزيل التابع `splice` جزءًا من العناصر ابتداءً من الفهرس المحدّد ويُرجعه:
+تزيل الدالة `splice` جزءًا من العناصر ابتداءً من الفهرس (index) المحدّد وتُرجعه:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3183,7 +3183,7 @@ $collection->all();
 // [1, 2]
 ```
 
-ويمكنك تمرير وسيط ثانٍ لتحديد حجم المجموعة الناتجة:
+ويمكنك تمرير وسيط (argument) ثانٍ لتحديد حجم الـ collection الناتج:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3199,7 +3199,7 @@ $collection->all();
 // [1, 2, 4, 5]
 ```
 
-وبالإضافة إلى ذلك، يمكنك تمرير وسيط ثالث يحتوي على العناصر الجديدة التي ستحلّ محل العناصر المزالة من المجموعة:
+وبالإضافة إلى ذلك، يمكنك تمرير وسيط ثالث يحتوي على العناصر الجديدة التي ستحلّ محل العناصر المزالة من الـ collection:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3218,7 +3218,7 @@ $collection->all();
 <a name="method-split"></a>
 #### `split()` {.collection-method}
 
-يقسّم التابع `split` المجموعة إلى العدد المعطى من المجموعات:
+تقسّم الدالة `split` الـ collection إلى العدد المعطى من المجموعات:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3233,7 +3233,7 @@ $groups->all();
 <a name="method-splitin"></a>
 #### `splitIn()` {.collection-method}
 
-يقسّم التابع `splitIn` المجموعة إلى العدد المعطى من المجموعات، فيملأ المجموعات غير الأخيرة بالكامل قبل أن يخصّص الباقي للمجموعة الأخيرة:
+تقسّم الدالة `splitIn` الـ collection إلى العدد المعطى من المجموعات، فتملأ المجموعات غير الأخيرة بالكامل قبل أن تخصّص الباقي للمجموعة الأخيرة:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -3248,7 +3248,7 @@ $groups->all();
 <a name="method-sum"></a>
 #### `sum()` {.collection-method}
 
-يُرجع التابع `sum` مجموع جميع عناصر المجموعة:
+تُرجع الدالة `sum` مجموع جميع عناصر الـ collection:
 
 ```php
 collect([1, 2, 3, 4, 5])->sum();
@@ -3256,7 +3256,7 @@ collect([1, 2, 3, 4, 5])->sum();
 // 15
 ```
 
-وإذا كانت المجموعة تحتوي على مصفوفات أو كائنات متداخلة، فعليك تمرير مفتاح يُستخدم لتحديد القيم التي ستُجمع:
+وإذا كان الـ collection يحتوي على مصفوفات (array) أو كائنات (object) متداخلة (nested)، فعليك تمرير مفتاح يُستخدم لتحديد القيم التي ستُجمع:
 
 ```php
 $collection = collect([
@@ -3269,7 +3269,7 @@ $collection->sum('pages');
 // 1272
 ```
 
-وبالإضافة إلى ذلك، يمكنك تمرير دالة مغلقة خاصة بك لتحديد قيم المجموعة التي ستُجمع:
+وبالإضافة إلى ذلك، يمكنك تمرير closure خاص بك لتحديد قيم الـ collection التي ستُجمع:
 
 ```php
 $collection = collect([
@@ -3288,7 +3288,7 @@ $collection->sum(function (array $product) {
 <a name="method-take"></a>
 #### `take()` {.collection-method}
 
-يُرجع التابع `take` مجموعة جديدة تحتوي على العدد المحدّد من العناصر:
+تُرجع الدالة `take` collection جديدًا يحتوي على العدد المحدّد من العناصر:
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5]);
@@ -3300,7 +3300,7 @@ $chunk->all();
 // [0, 1, 2]
 ```
 
-ويمكنك أيضًا تمرير عدد صحيح سالب لأخذ العدد المحدّد من العناصر من نهاية المجموعة:
+ويمكنك أيضًا تمرير عدد صحيح (integer) سالب لأخذ العدد المحدّد من العناصر من نهاية الـ collection:
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5]);
@@ -3315,7 +3315,7 @@ $chunk->all();
 <a name="method-takeuntil"></a>
 #### `takeUntil()` {.collection-method}
 
-يُرجع التابع `takeUntil` عناصر المجموعة إلى أن تُرجع دالة رد النداء المعطاة القيمة `true`:
+تُرجع الدالة `takeUntil` عناصر الـ collection إلى أن يُرجع الـ callback المعطى القيمة `true`:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3329,7 +3329,7 @@ $subset->all();
 // [1, 2]
 ```
 
-ويمكنك أيضًا تمرير قيمة بسيطة إلى التابع `takeUntil` للحصول على العناصر إلى أن يُعثر على القيمة المعطاة:
+ويمكنك أيضًا تمرير قيمة بسيطة إلى الدالة `takeUntil` للحصول على العناصر إلى أن يُعثر على القيمة المعطاة:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3342,12 +3342,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> إذا لم يُعثر على القيمة المعطاة أو لم تُرجع دالة رد النداء القيمة `true` أبدًا، فسيُرجع التابع `takeUntil` جميع عناصر المجموعة.
+> إذا لم يُعثر على القيمة المعطاة أو لم يُرجع الـ callback القيمة `true` أبدًا، فستُرجع الدالة `takeUntil` جميع عناصر الـ collection.
 
 <a name="method-takewhile"></a>
 #### `takeWhile()` {.collection-method}
 
-يُرجع التابع `takeWhile` عناصر المجموعة إلى أن تُرجع دالة رد النداء المعطاة القيمة `false`:
+تُرجع الدالة `takeWhile` عناصر الـ collection إلى أن يُرجع الـ callback المعطى القيمة `false`:
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3362,12 +3362,12 @@ $subset->all();
 ```
 
 > [!WARNING]
-> إذا لم تُرجع دالة رد النداء القيمة `false` أبدًا، فسيُرجع التابع `takeWhile` جميع عناصر المجموعة.
+> إذا لم يُرجع الـ callback القيمة `false` أبدًا، فستُرجع الدالة `takeWhile` جميع عناصر الـ collection.
 
 <a name="method-tap"></a>
 #### `tap()` {.collection-method}
 
-يمرّر التابع `tap` المجموعة إلى دالة رد النداء المعطاة، مما يتيح لك «التدخّل» في المجموعة عند نقطة معيّنة وتنفيذ عمل ما على العناصر دون التأثير في المجموعة نفسها. ثم يُرجع التابع `tap` المجموعة:
+تمرّر الدالة `tap` الـ collection إلى الـ callback المعطى، مما يتيح لك «التدخّل» في الـ collection عند نقطة معيّنة وتنفيذ عمل ما على العناصر دون التأثير في الـ collection نفسه. ثم تُرجع الدالة `tap` الـ collection:
 
 ```php
 collect([2, 4, 3, 1, 5])
@@ -3383,7 +3383,7 @@ collect([2, 4, 3, 1, 5])
 <a name="method-times"></a>
 #### `times()` {.collection-method}
 
-ينشئ التابع الساكن `times` مجموعة جديدة باستدعاء الدالة المغلقة المعطاة عددًا محدّدًا من المرات:
+تنشئ الدالة `times` الثابتة (static) collection جديدًا باستدعاء الـ closure المعطى عددًا محدّدًا من المرات:
 
 ```php
 $collection = Collection::times(10, function (int $number) {
@@ -3398,7 +3398,7 @@ $collection->all();
 <a name="method-toarray"></a>
 #### `toArray()` {.collection-method}
 
-يحوّل التابع `toArray` المجموعة إلى مصفوفة `array` عادية في PHP. وإذا كانت قيم المجموعة نماذج [Eloquent](/docs/{{version}}/eloquent)، فستُحوَّل النماذج أيضًا إلى مصفوفات:
+تحوّل الدالة `toArray` الـ collection إلى مصفوفة `array` عادية في PHP. وإذا كانت قيم الـ collection هي الـ models في [Eloquent](/docs/{{version}}/eloquent)، فستُحوَّل الـ models أيضًا إلى مصفوفات (array):
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 200]);
@@ -3409,12 +3409,12 @@ $collection->toArray();
 ```
 
 > [!WARNING]
-> يحوّل `toArray` أيضًا جميع الكائنات المتداخلة في المجموعة التي هي نسخ من `Arrayable` إلى مصفوفة. وإذا أردت الحصول على المصفوفة الخام الأساسية للمجموعة، فاستخدم التابع [all](#method-all) بدلًا من ذلك.
+> تحوّل `toArray` أيضًا جميع الكائنات (object) المتداخلة (nested) في الـ collection التي هي نسخ (instance) من `Arrayable` إلى مصفوفة. وإذا أردت الحصول على المصفوفة الخام الأساسية للـ collection، فاستخدم الدالة [all](#method-all) بدلًا من ذلك.
 
 <a name="method-tojson"></a>
 #### `toJson()` {.collection-method}
 
-يحوّل التابع `toJson` المجموعة إلى سلسلة JSON نصية مسلسَلة (serialized):
+تحوّل الدالة `toJson` الـ collection إلى سلسلة JSON نصية (string) مسلسَلة (serialized):
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 200]);
@@ -3427,7 +3427,7 @@ $collection->toJson();
 <a name="method-to-pretty-json"></a>
 #### `toPrettyJson()` {.collection-method}
 
-يحوّل التابع `toPrettyJson` المجموعة إلى سلسلة JSON نصية منسّقة باستخدام الخيار `JSON_PRETTY_PRINT`:
+تحوّل الدالة `toPrettyJson` الـ collection إلى سلسلة JSON نصية (string) منسّقة باستخدام الخيار `JSON_PRETTY_PRINT`:
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 200]);
@@ -3438,7 +3438,7 @@ $collection->toPrettyJson();
 <a name="method-transform"></a>
 #### `transform()` {.collection-method}
 
-يمرّ التابع `transform` على المجموعة ويستدعي دالة رد النداء المعطاة مع كل عنصر فيها. وتُستبدل عناصر المجموعة بالقيم التي تُرجعها دالة رد النداء:
+تمرّ الدالة `transform` على الـ collection وتستدعي الـ callback المعطى مع كل عنصر فيه. وتُستبدل عناصر الـ collection بالقيم التي يُرجعها الـ callback:
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3453,12 +3453,12 @@ $collection->all();
 ```
 
 > [!WARNING]
-> على خلاف معظم توابع المجموعات الأخرى، يعدّل `transform` المجموعة نفسها. وإذا أردت إنشاء مجموعة جديدة بدلًا من ذلك، فاستخدم التابع [map](#method-map).
+> على خلاف معظم دوال (method) الـ collections الأخرى، تعدّل `transform` الـ collection نفسه. وإذا أردت إنشاء collection جديد بدلًا من ذلك، فاستخدم الدالة [map](#method-map).
 
 <a name="method-undot"></a>
 #### `undot()` {.collection-method}
 
-يوسّع التابع `undot` مجموعة أحادية البعد تستخدم صيغة «النقاط» إلى مجموعة متعددة الأبعاد:
+توسّع الدالة `undot` collection أحادي البعد يستخدم صيغة «النقاط» إلى collection متعدد الأبعاد:
 
 ```php
 $person = collect([
@@ -3495,7 +3495,7 @@ $person->toArray();
 <a name="method-union"></a>
 #### `union()` {.collection-method}
 
-يضيف التابع `union` المصفوفة المعطاة إلى المجموعة. وإذا كانت المصفوفة المعطاة تحتوي على مفاتيح موجودة أصلًا في المجموعة الأصلية، فستُفضَّل قيم المجموعة الأصلية:
+تضيف الدالة `union` المصفوفة (array) المعطاة إلى الـ collection. وإذا كانت المصفوفة المعطاة تحتوي على مفاتيح موجودة أصلًا في الـ collection الأصلي، فستُفضَّل قيم الـ collection الأصلي:
 
 ```php
 $collection = collect([1 => ['a'], 2 => ['b']]);
@@ -3510,7 +3510,7 @@ $union->all();
 <a name="method-unique"></a>
 #### `unique()` {.collection-method}
 
-يُرجع التابع `unique` جميع العناصر الفريدة في المجموعة. وتحتفظ المجموعة المُرجَعة بمفاتيح المصفوفة الأصلية، لذلك سنستخدم في المثال التالي التابع [values](#method-values) لإعادة ضبط المفاتيح إلى فهارس مرقّمة تسلسليًا:
+تُرجع الدالة `unique` جميع العناصر الفريدة في الـ collection. ويحتفظ الـ collection المُرجَع بمفاتيح المصفوفة (array) الأصلية، لذلك سنستخدم في المثال التالي الدالة [values](#method-values) لإعادة ضبط المفاتيح إلى فهارس (index) مرقّمة تسلسليًا:
 
 ```php
 $collection = collect([1, 1, 2, 2, 3, 4, 2]);
@@ -3522,7 +3522,7 @@ $unique->values()->all();
 // [1, 2, 3, 4]
 ```
 
-وعند التعامل مع مصفوفات أو كائنات متداخلة، يمكنك تحديد المفتاح المستخدم لتحديد التفرّد:
+وعند التعامل مع مصفوفات أو كائنات (object) متداخلة (nested)، يمكنك تحديد المفتاح المستخدم لتحديد التفرّد:
 
 ```php
 $collection = collect([
@@ -3545,7 +3545,7 @@ $unique->values()->all();
 */
 ```
 
-وأخيرًا، يمكنك أيضًا تمرير دالة مغلقة خاصة بك إلى التابع `unique` لتحديد القيمة التي تحدّد تفرّد العنصر:
+وأخيرًا، يمكنك أيضًا تمرير closure خاص بك إلى الدالة `unique` لتحديد القيمة التي تحدّد تفرّد العنصر:
 
 ```php
 $unique = $collection->unique(function (array $item) {
@@ -3564,20 +3564,20 @@ $unique->values()->all();
 */
 ```
 
-يستخدم التابع `unique` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح ذي القيمة نفسها. استخدم التابع [uniqueStrict](#method-uniquestrict) للتصفية بالمقارنة «الصارمة».
+تستخدم الدالة `unique` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية (string) تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح (integer) ذي القيمة نفسها. استخدم الدالة [uniqueStrict](#method-uniquestrict) للتصفية بالمقارنة «الصارمة».
 
 > [!NOTE]
-> يتغيّر سلوك هذا التابع عند استخدام [مجموعات Eloquent](/docs/{{version}}/eloquent-collections#method-unique).
+> يتغيّر سلوكها عند استخدام [الـ collections في Eloquent](/docs/{{version}}/eloquent-collections#method-unique).
 
 <a name="method-uniquestrict"></a>
 #### `uniqueStrict()` {.collection-method}
 
-لهذا التابع التوقيع نفسه الخاص بالتابع [unique](#method-unique)، غير أن جميع القيم تُقارَن فيه بالمقارنة «الصارمة».
+توقيعها هو نفسه توقيع الدالة [unique](#method-unique)، غير أن جميع القيم تُقارَن فيها بالمقارنة «الصارمة».
 
 <a name="method-unless"></a>
 #### `unless()` {.collection-method}
 
-ينفّذ التابع `unless` دالة رد النداء المعطاة ما لم تكن نتيجة تقييم الوسيط الأول المعطى للتابع هي `true`. وستُمرَّر إلى الدالة المغلقة نسخة المجموعة والوسيط الأول المعطى للتابع `unless`:
+تنفّذ الدالة `unless` الـ callback المعطى ما لم تكن نتيجة تقييم الوسيط (argument) الأول المعطى إليها هي `true`. وستُمرَّر إلى الـ closure نسخة (instance) الـ collection والوسيط الأول المعطى للدالة `unless`:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3595,7 +3595,7 @@ $collection->all();
 // [1, 2, 3, 5]
 ```
 
-ويمكن تمرير دالة رد نداء ثانية إلى التابع `unless`. وستُنفَّذ دالة رد النداء الثانية عندما تكون نتيجة تقييم الوسيط الأول المعطى للتابع `unless` هي `true`:
+ويمكن تمرير callback ثانٍ إلى الدالة `unless`. وسيُنفَّذ الـ callback الثاني عندما تكون نتيجة تقييم الوسيط الأول المعطى للدالة `unless` هي `true`:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3611,22 +3611,22 @@ $collection->all();
 // [1, 2, 3, 5]
 ```
 
-ولمعرفة عكس `unless`، راجع التابع [when](#method-when).
+ولمعرفة عكس `unless`، راجع الدالة [when](#method-when).
 
 <a name="method-unlessempty"></a>
 #### `unlessEmpty()` {.collection-method}
 
-اسم مستعار للتابع [whenNotEmpty](#method-whennotempty).
+اسم مستعار (alias) للدالة [whenNotEmpty](#method-whennotempty).
 
 <a name="method-unlessnotempty"></a>
 #### `unlessNotEmpty()` {.collection-method}
 
-اسم مستعار للتابع [whenEmpty](#method-whenempty).
+اسم مستعار (alias) للدالة [whenEmpty](#method-whenempty).
 
 <a name="method-unwrap"></a>
 #### `unwrap()` {.collection-method}
 
-يُرجع التابع الساكن `unwrap` العناصر الأساسية للمجموعة من القيمة المعطاة عندما يكون ذلك ممكنًا:
+تُرجع الدالة `unwrap` الثابتة (static) العناصر الأساسية للـ collection من القيمة المعطاة عندما يكون ذلك ممكنًا:
 
 ```php
 Collection::unwrap(collect('John Doe'));
@@ -3645,7 +3645,7 @@ Collection::unwrap('John Doe');
 <a name="method-value"></a>
 #### `value()` {.collection-method}
 
-يجلب التابع `value` قيمة معيّنة من أول عنصر في المجموعة:
+تجلب الدالة `value` قيمة معيّنة من أول عنصر في الـ collection:
 
 ```php
 $collection = collect([
@@ -3661,7 +3661,7 @@ $value = $collection->value('price');
 <a name="method-values"></a>
 #### `values()` {.collection-method}
 
-يُرجع التابع `values` مجموعة جديدة أُعيد ضبط مفاتيحها إلى أعداد صحيحة متتالية:
+تُرجع الدالة `values` collection جديدًا أُعيد ضبط مفاتيحه إلى أعداد صحيحة (integer) متتالية:
 
 ```php
 $collection = collect([
@@ -3684,7 +3684,7 @@ $values->all();
 <a name="method-when"></a>
 #### `when()` {.collection-method}
 
-ينفّذ التابع `when` دالة رد النداء المعطاة عندما تكون نتيجة تقييم الوسيط الأول المعطى للتابع هي `true`. وستُمرَّر إلى الدالة المغلقة نسخة المجموعة والوسيط الأول المعطى للتابع `when`:
+تنفّذ الدالة `when` الـ callback المعطى عندما تكون نتيجة تقييم الوسيط (argument) الأول المعطى إليها هي `true`. وستُمرَّر إلى الـ closure نسخة (instance) الـ collection والوسيط الأول المعطى للدالة `when`:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3702,7 +3702,7 @@ $collection->all();
 // [1, 2, 3, 4]
 ```
 
-ويمكن تمرير دالة رد نداء ثانية إلى التابع `when`. وستُنفَّذ دالة رد النداء الثانية عندما تكون نتيجة تقييم الوسيط الأول المعطى للتابع `when` هي `false`:
+ويمكن تمرير callback ثانٍ إلى الدالة `when`. وسيُنفَّذ الـ callback الثاني عندما تكون نتيجة تقييم الوسيط الأول المعطى للدالة `when` هي `false`:
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -3718,12 +3718,12 @@ $collection->all();
 // [1, 2, 3, 5]
 ```
 
-ولمعرفة عكس `when`، راجع التابع [unless](#method-unless).
+ولمعرفة عكس `when`، راجع الدالة [unless](#method-unless).
 
 <a name="method-whenempty"></a>
 #### `whenEmpty()` {.collection-method}
 
-ينفّذ التابع `whenEmpty` دالة رد النداء المعطاة عندما تكون المجموعة فارغة:
+تنفّذ الدالة `whenEmpty` الـ callback المعطى عندما يكون الـ collection فارغًا:
 
 ```php
 $collection = collect(['Michael', 'Tom']);
@@ -3747,7 +3747,7 @@ $collection->all();
 // ['Adam']
 ```
 
-ويمكن تمرير دالة مغلقة ثانية إلى التابع `whenEmpty` تُنفَّذ عندما لا تكون المجموعة فارغة:
+ويمكن تمرير closure ثانٍ إلى الدالة `whenEmpty` يُنفَّذ عندما لا يكون الـ collection فارغًا:
 
 ```php
 $collection = collect(['Michael', 'Tom']);
@@ -3763,12 +3763,12 @@ $collection->all();
 // ['Michael', 'Tom', 'Taylor']
 ```
 
-ولمعرفة عكس `whenEmpty`، راجع التابع [whenNotEmpty](#method-whennotempty).
+ولمعرفة عكس `whenEmpty`، راجع الدالة [whenNotEmpty](#method-whennotempty).
 
 <a name="method-whennotempty"></a>
 #### `whenNotEmpty()` {.collection-method}
 
-ينفّذ التابع `whenNotEmpty` دالة رد النداء المعطاة عندما لا تكون المجموعة فارغة:
+تنفّذ الدالة `whenNotEmpty` الـ callback المعطى عندما لا يكون الـ collection فارغًا:
 
 ```php
 $collection = collect(['Michael', 'Tom']);
@@ -3792,7 +3792,7 @@ $collection->all();
 // []
 ```
 
-ويمكن تمرير دالة مغلقة ثانية إلى التابع `whenNotEmpty` تُنفَّذ عندما تكون المجموعة فارغة:
+ويمكن تمرير closure ثانٍ إلى الدالة `whenNotEmpty` يُنفَّذ عندما يكون الـ collection فارغًا:
 
 ```php
 $collection = collect();
@@ -3808,12 +3808,12 @@ $collection->all();
 // ['Taylor']
 ```
 
-ولمعرفة عكس `whenNotEmpty`، راجع التابع [whenEmpty](#method-whenempty).
+ولمعرفة عكس `whenNotEmpty`، راجع الدالة [whenEmpty](#method-whenempty).
 
 <a name="method-where"></a>
 #### `where()` {.collection-method}
 
-يصفّي التابع `where` المجموعة بحسب زوج مفتاح / قيمة معيّن:
+تصفّي الدالة `where` الـ collection بحسب زوج مفتاح / قيمة معيّن:
 
 ```php
 $collection = collect([
@@ -3835,9 +3835,9 @@ $filtered->all();
 */
 ```
 
-يستخدم التابع `where` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح ذي القيمة نفسها. استخدم التابع [whereStrict](#method-wherestrict) للتصفية بالمقارنة «الصارمة»، أو التابعين [whereNull](#method-wherenull) و[whereNotNull](#method-wherenotnull) للتصفية بحسب القيم `null`.
+تستخدم الدالة `where` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية (string) تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح (integer) ذي القيمة نفسها. استخدم الدالة [whereStrict](#method-wherestrict) للتصفية بالمقارنة «الصارمة»، أو الدالتين [whereNull](#method-wherenull) و[whereNotNull](#method-wherenotnull) للتصفية بحسب القيم `null`.
 
-ويمكنك اختياريًا تمرير معامل مقارنة معاملًا ثانيًا. ومعاملات المقارنة المدعومة هي: '===' و'!==' و'!=' و'==' و'=' و'<>' و'>' و'<' و'>=' و'<=':
+ويمكنك اختياريًا تمرير معامل مقارنة (operator) معاملًا (parameter) ثانيًا. ومعاملات المقارنة المدعومة هي: '===' و'!==' و'!=' و'==' و'=' و'<>' و'>' و'<' و'>=' و'<=':
 
 ```php
 $collection = collect([
@@ -3861,12 +3861,12 @@ $filtered->all();
 <a name="method-wherestrict"></a>
 #### `whereStrict()` {.collection-method}
 
-لهذا التابع التوقيع نفسه الخاص بالتابع [where](#method-where)، غير أن جميع القيم تُقارَن فيه بالمقارنة «الصارمة».
+توقيعها هو نفسه توقيع الدالة [where](#method-where)، غير أن جميع القيم تُقارَن فيها بالمقارنة «الصارمة».
 
 <a name="method-wherebetween"></a>
 #### `whereBetween()` {.collection-method}
 
-يصفّي التابع `whereBetween` المجموعة بتحديد ما إذا كانت قيمة عنصر معيّن تقع ضمن نطاق معطى:
+تصفّي الدالة `whereBetween` الـ collection بتحديد ما إذا كانت قيمة عنصر معيّن تقع ضمن نطاق معطى:
 
 ```php
 $collection = collect([
@@ -3893,7 +3893,7 @@ $filtered->all();
 <a name="method-wherein"></a>
 #### `whereIn()` {.collection-method}
 
-يزيل التابع `whereIn` من المجموعة العناصر التي لا تحمل قيمة عنصر محدّدة موجودة ضمن المصفوفة المعطاة:
+تزيل الدالة `whereIn` من الـ collection العناصر التي لا تحمل قيمة عنصر محدّدة موجودة ضمن المصفوفة (array) المعطاة:
 
 ```php
 $collection = collect([
@@ -3915,17 +3915,17 @@ $filtered->all();
 */
 ```
 
-يستخدم التابع `whereIn` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح ذي القيمة نفسها. استخدم التابع [whereInStrict](#method-whereinstrict) للتصفية بالمقارنة «الصارمة».
+تستخدم الدالة `whereIn` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية (string) تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح (integer) ذي القيمة نفسها. استخدم الدالة [whereInStrict](#method-whereinstrict) للتصفية بالمقارنة «الصارمة».
 
 <a name="method-whereinstrict"></a>
 #### `whereInStrict()` {.collection-method}
 
-لهذا التابع التوقيع نفسه الخاص بالتابع [whereIn](#method-wherein)، غير أن جميع القيم تُقارَن فيه بالمقارنة «الصارمة».
+توقيعها هو نفسه توقيع الدالة [whereIn](#method-wherein)، غير أن جميع القيم تُقارَن فيها بالمقارنة «الصارمة».
 
 <a name="method-whereinstanceof"></a>
 #### `whereInstanceOf()` {.collection-method}
 
-يصفّي التابع `whereInstanceOf` المجموعة بحسب نوع صنف معيّن:
+تصفّي الدالة `whereInstanceOf` الـ collection بحسب نوع (type) صنف (class) معيّن:
 
 ```php
 use App\Models\User;
@@ -3947,7 +3947,7 @@ $filtered->all();
 <a name="method-wherenotbetween"></a>
 #### `whereNotBetween()` {.collection-method}
 
-يصفّي التابع `whereNotBetween` المجموعة بتحديد ما إذا كانت قيمة عنصر معيّن تقع خارج نطاق معطى:
+تصفّي الدالة `whereNotBetween` الـ collection بتحديد ما إذا كانت قيمة عنصر معيّن تقع خارج نطاق معطى:
 
 ```php
 $collection = collect([
@@ -3973,7 +3973,7 @@ $filtered->all();
 <a name="method-wherenotin"></a>
 #### `whereNotIn()` {.collection-method}
 
-يزيل التابع `whereNotIn` من المجموعة العناصر التي تحمل قيمة عنصر محدّدة موجودة ضمن المصفوفة المعطاة:
+تزيل الدالة `whereNotIn` من الـ collection العناصر التي تحمل قيمة عنصر محدّدة موجودة ضمن المصفوفة (array) المعطاة:
 
 ```php
 $collection = collect([
@@ -3995,17 +3995,17 @@ $filtered->all();
 */
 ```
 
-يستخدم التابع `whereNotIn` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح ذي القيمة نفسها. استخدم التابع [whereNotInStrict](#method-wherenotinstrict) للتصفية بالمقارنة «الصارمة».
+تستخدم الدالة `whereNotIn` المقارنة «المرنة» عند فحص قيم العناصر، أي أن سلسلة نصية (string) تحتوي على قيمة عددية صحيحة تُعدّ مساوية للعدد الصحيح (integer) ذي القيمة نفسها. استخدم الدالة [whereNotInStrict](#method-wherenotinstrict) للتصفية بالمقارنة «الصارمة».
 
 <a name="method-wherenotinstrict"></a>
 #### `whereNotInStrict()` {.collection-method}
 
-لهذا التابع التوقيع نفسه الخاص بالتابع [whereNotIn](#method-wherenotin)، غير أن جميع القيم تُقارَن فيه بالمقارنة «الصارمة».
+توقيعها هو نفسه توقيع الدالة [whereNotIn](#method-wherenotin)، غير أن جميع القيم تُقارَن فيها بالمقارنة «الصارمة».
 
 <a name="method-wherenotnull"></a>
 #### `whereNotNull()` {.collection-method}
 
-يُرجع التابع `whereNotNull` عناصر المجموعة التي لا يكون المفتاح المعطى فيها `null`:
+تُرجع الدالة `whereNotNull` عناصر الـ collection التي لا يكون المفتاح المعطى فيها `null`:
 
 ```php
 $collection = collect([
@@ -4033,7 +4033,7 @@ $filtered->all();
 <a name="method-wherenull"></a>
 #### `whereNull()` {.collection-method}
 
-يُرجع التابع `whereNull` عناصر المجموعة التي يكون المفتاح المعطى فيها `null`:
+تُرجع الدالة `whereNull` عناصر الـ collection التي يكون المفتاح المعطى فيها `null`:
 
 ```php
 $collection = collect([
@@ -4058,7 +4058,7 @@ $filtered->all();
 <a name="method-wrap"></a>
 #### `wrap()` {.collection-method}
 
-يغلّف التابع الساكن `wrap` القيمة المعطاة في مجموعة عندما يكون ذلك ممكنًا:
+تغلّف الدالة `wrap` الثابتة (static) القيمة المعطاة في collection عندما يكون ذلك ممكنًا:
 
 ```php
 use Illuminate\Support\Collection;
@@ -4085,7 +4085,7 @@ $collection->all();
 <a name="method-zip"></a>
 #### `zip()` {.collection-method}
 
-يدمج التابع `zip` قيم المصفوفة المعطاة مع قيم المجموعة الأصلية عند الفهرس المقابل لكل منها:
+تدمج الدالة `zip` قيم المصفوفة (array) المعطاة مع قيم الـ collection الأصلي عند الفهرس (index) المقابل لكل منها:
 
 ```php
 $collection = collect(['Chair', 'Desk']);
@@ -4100,9 +4100,9 @@ $zipped->all();
 <a name="higher-order-messages"></a>
 ## الرسائل عالية الرتبة
 
-توفّر المجموعات أيضًا دعمًا لـ«الرسائل عالية الرتبة» (higher order messages)، وهي اختصارات لتنفيذ إجراءات شائعة على المجموعات. والتوابع التي توفّر رسائل عالية الرتبة هي: [average](#method-average) و[avg](#method-avg) و[contains](#method-contains) و[each](#method-each) و[every](#method-every) و[filter](#method-filter) و[first](#method-first) و[flatMap](#method-flatmap) و[groupBy](#method-groupby) و[keyBy](#method-keyby) و[map](#method-map) و[max](#method-max) و[min](#method-min) و[partition](#method-partition) و[reject](#method-reject) و[skipUntil](#method-skipuntil) و[skipWhile](#method-skipwhile) و[some](#method-some) و[sortBy](#method-sortby) و[sortByDesc](#method-sortbydesc) و[sum](#method-sum) و[takeUntil](#method-takeuntil) و[takeWhile](#method-takewhile) و[unique](#method-unique).
+توفّر الـ collections أيضًا دعمًا لـ«الرسائل عالية الرتبة» (higher order messages)، وهي اختصارات لتنفيذ إجراءات شائعة على الـ collections. ودوال (method) الـ collections التي توفّر رسائل عالية الرتبة هي: [average](#method-average) و[avg](#method-avg) و[contains](#method-contains) و[each](#method-each) و[every](#method-every) و[filter](#method-filter) و[first](#method-first) و[flatMap](#method-flatmap) و[groupBy](#method-groupby) و[keyBy](#method-keyby) و[map](#method-map) و[max](#method-max) و[min](#method-min) و[partition](#method-partition) و[reject](#method-reject) و[skipUntil](#method-skipuntil) و[skipWhile](#method-skipwhile) و[some](#method-some) و[sortBy](#method-sortby) و[sortByDesc](#method-sortbydesc) و[sum](#method-sum) و[takeUntil](#method-takeuntil) و[takeWhile](#method-takewhile) و[unique](#method-unique).
 
-يمكن الوصول إلى كل رسالة عالية الرتبة بوصفها خاصية ديناميكية في نسخة المجموعة. فعلى سبيل المثال، لنستخدم الرسالة عالية الرتبة `each` لاستدعاء تابع على كل كائن داخل مجموعة:
+يمكن الوصول إلى كل رسالة عالية الرتبة بوصفها خاصية (property) ديناميكية في نسخة (instance) الـ collection. فعلى سبيل المثال، لنستخدم الرسالة عالية الرتبة `each` لاستدعاء دالة على كل كائن (object) داخل collection:
 
 ```php
 use App\Models\User;
@@ -4112,7 +4112,7 @@ $users = User::where('votes', '>', 500)->get();
 $users->each->markAsVip();
 ```
 
-وبالمثل، يمكننا استخدام الرسالة عالية الرتبة `sum` لجمع العدد الإجمالي لـ«الأصوات» (votes) في مجموعة من المستخدمين:
+وبالمثل، يمكننا استخدام الرسالة عالية الرتبة `sum` لجمع العدد الإجمالي لـ«الأصوات» (votes) في collection من المستخدمين:
 
 ```php
 $users = User::where('group', 'Development')->get();
@@ -4121,17 +4121,17 @@ return $users->sum->votes;
 ```
 
 <a name="lazy-collections"></a>
-## المجموعات الكسولة
+## الـ lazy collections
 
 <a name="lazy-collection-introduction"></a>
 ### مقدمة
 
 > [!NOTE]
-> قبل التعمّق في المجموعات الكسولة (lazy collections) في Laravel، خصّص بعض الوقت للتعرّف على [مولّدات PHP (generators)](https://www.php.net/manual/en/language.generators.overview.php).
+> قبل التعمّق في الـ lazy collections في Laravel، خصّص بعض الوقت للتعرّف على [مولّدات PHP (generators)](https://www.php.net/manual/en/language.generators.overview.php).
 
 استكمالًا لما يقدّمه الصنف `Collection` القوي أصلًا، يستفيد الصنف `LazyCollection` من [المولّدات](https://www.php.net/manual/en/language.generators.overview.php) في PHP ليتيح لك العمل مع مجموعات بيانات ضخمة جدًا مع إبقاء استهلاك الذاكرة منخفضًا.
 
-فعلى سبيل المثال، تخيّل أن تطبيقك يحتاج إلى معالجة ملف سجل حجمه عدة غيغابايت مع الاستفادة من توابع المجموعات في Laravel لتحليل السجلات. فبدلًا من قراءة الملف بأكمله في الذاكرة دفعة واحدة، يمكن استخدام المجموعات الكسولة للإبقاء على جزء صغير فقط من الملف في الذاكرة في أي لحظة:
+فعلى سبيل المثال، تخيّل أن تطبيقك يحتاج إلى معالجة ملف سجل حجمه عدة غيغابايت مع الاستفادة من دوال (method) الـ collections في Laravel لتحليل السجلات. فبدلًا من قراءة الملف بأكمله في الذاكرة دفعة واحدة، يمكن استخدام الـ lazy collections للإبقاء على جزء صغير فقط من الملف في الذاكرة في أي لحظة:
 
 ```php
 use App\Models\LogEntry;
@@ -4152,7 +4152,7 @@ LazyCollection::make(function () {
 });
 ```
 
-أو تخيّل أنك تحتاج إلى المرور على 10,000 نموذج Eloquent. فعند استخدام مجموعات Laravel التقليدية، يجب تحميل جميع نماذج Eloquent البالغ عددها 10,000 في الذاكرة في الوقت نفسه:
+أو تخيّل أنك تحتاج إلى المرور على 10,000 model من Eloquent. فعند استخدام الـ collections التقليدية في Laravel، يجب تحميل جميع الـ models في Eloquent، وعددها 10,000، في الذاكرة في الوقت نفسه:
 
 ```php
 use App\Models\User;
@@ -4162,7 +4162,7 @@ $users = User::all()->filter(function (User $user) {
 });
 ```
 
-لكن التابع `cursor` في منشئ الاستعلامات (query builder) يُرجع نسخة من `LazyCollection`. وهذا يتيح لك أن تنفّذ استعلامًا واحدًا فقط على قاعدة البيانات، مع الإبقاء على نموذج Eloquent واحد فقط محمّلًا في الذاكرة في كل مرة. وفي هذا المثال، لا تُنفَّذ دالة رد النداء `filter` إلا عندما نمرّ فعليًا على كل مستخدم على حدة، مما يخفّض استهلاك الذاكرة بدرجة كبيرة:
+لكن الدالة `cursor` في الـ query builder تُرجع نسخة (instance) من `LazyCollection`. وهذا يتيح لك أن تنفّذ query واحدًا فقط على قاعدة البيانات، مع الإبقاء على model واحد فقط من Eloquent محمّلًا في الذاكرة في كل مرة. وفي هذا المثال، لا يُنفَّذ الـ callback `filter` إلا عندما نمرّ فعليًا على كل مستخدم على حدة، مما يخفّض استهلاك الذاكرة بدرجة كبيرة:
 
 ```php
 use App\Models\User;
@@ -4177,9 +4177,9 @@ foreach ($users as $user) {
 ```
 
 <a name="creating-lazy-collections"></a>
-### إنشاء المجموعات الكسولة
+### إنشاء الـ lazy collections
 
-لإنشاء نسخة من مجموعة كسولة، عليك تمرير دالة مولّد (generator) في PHP إلى التابع `make` الخاص بالمجموعة:
+لإنشاء نسخة (instance) من lazy collection، عليك تمرير دالة (function) مولّد (generator) في PHP إلى الدالة `make` في الـ collection:
 
 ```php
 use Illuminate\Support\LazyCollection;
@@ -4196,9 +4196,9 @@ LazyCollection::make(function () {
 ```
 
 <a name="the-enumerable-contract"></a>
-### العقد Enumerable
+### الـ contract Enumerable
 
-تتوفر تقريبًا جميع التوابع المتاحة في الصنف `Collection` في الصنف `LazyCollection` أيضًا. وكلا الصنفين ينفّذ (implement) العقد `Illuminate\Support\Enumerable`، الذي يعرّف التوابع التالية:
+تتوفر تقريبًا جميع دوال (method) الصنف `Collection` في الصنف `LazyCollection` أيضًا. وكلا الصنفين (class) ينفّذ (implement) الـ contract `Illuminate\Support\Enumerable`، الذي يعرّف الدوال التالية:
 
 <style>
     .collection-method-list > p {
@@ -4357,17 +4357,17 @@ LazyCollection::make(function () {
 </div>
 
 > [!WARNING]
-> التوابع التي تعدّل المجموعة (مثل `shift` و`pop` و`prepend` وغيرها) **غير** متاحة في الصنف `LazyCollection`.
+> الدوال التي تعدّل الـ collection (مثل `shift` و`pop` و`prepend` وغيرها) **غير** متاحة في الصنف `LazyCollection`.
 
 <a name="lazy-collection-methods"></a>
-### توابع المجموعات الكسولة
+### دوال الـ lazy collections
 
-بالإضافة إلى التوابع المعرَّفة في العقد `Enumerable`، يحتوي الصنف `LazyCollection` على التوابع التالية:
+بالإضافة إلى الدوال (method) المعرَّفة في الـ contract `Enumerable`، يحتوي الصنف `LazyCollection` على الدوال التالية:
 
 <a name="method-takeUntilTimeout"></a>
 #### `takeUntilTimeout()` {.collection-method}
 
-يُرجع التابع `takeUntilTimeout` مجموعة كسولة جديدة تعدّد القيم حتى الوقت المحدّد. وبعد ذلك الوقت، تتوقف المجموعة عن التعداد:
+تُرجع الدالة `takeUntilTimeout` lazy collection جديدًا يعدّد القيم حتى الوقت المحدّد. وبعد ذلك الوقت، يتوقف الـ collection عن التعداد:
 
 ```php
 $lazyCollection = LazyCollection::times(INF)
@@ -4386,7 +4386,7 @@ $lazyCollection->each(function (int $number) {
 // 59
 ```
 
-ولتوضيح استخدام هذا التابع، تخيّل تطبيقًا يرسل الفواتير من قاعدة البيانات باستخدام مؤشر (cursor). يمكنك تعريف [مهمة مجدولة](/docs/{{version}}/scheduling) تعمل كل 15 دقيقة ولا تعالج الفواتير إلا لمدة أقصاها 14 دقيقة:
+ولتوضيح استخدامها، تخيّل تطبيقًا يرسل الفواتير من قاعدة البيانات باستخدام cursor. يمكنك تعريف [مهمة مجدولة](/docs/{{version}}/scheduling) تعمل كل 15 دقيقة ولا تعالج الفواتير إلا لمدة أقصاها 14 دقيقة:
 
 ```php
 use App\Models\Invoice;
@@ -4402,7 +4402,7 @@ Invoice::pending()->cursor()
 <a name="method-tapEach"></a>
 #### `tapEach()` {.collection-method}
 
-بينما يستدعي التابع `each` دالة رد النداء المعطاة لكل عنصر في المجموعة فورًا، فإن التابع `tapEach` لا يستدعي دالة رد النداء المعطاة إلا عند سحب العناصر من القائمة واحدًا تلو الآخر:
+بينما تستدعي الدالة `each` الـ callback المعطى لكل عنصر في الـ collection فورًا، فإن الدالة `tapEach` لا تستدعي الـ callback المعطى إلا عند سحب العناصر من القائمة واحدًا تلو الآخر:
 
 ```php
 // Nothing has been dumped so far...
@@ -4421,7 +4421,7 @@ $array = $lazyCollection->take(3)->all();
 <a name="method-throttle"></a>
 #### `throttle()` {.collection-method}
 
-يقيّد التابع `throttle` المجموعة الكسولة بحيث تُرجَع كل قيمة بعد انقضاء عدد الثواني المحدّد. وهذا التابع مفيد بوجه خاص في الحالات التي تتعامل فيها مع واجهات API خارجية تحدّد معدل الطلبات الواردة (rate limit):
+تعمل الدالة `throttle` throttle للـ lazy collection بحيث تُرجَع كل قيمة بعد انقضاء عدد الثواني المحدّد. وهذا مفيد بوجه خاص في الحالات التي تتعامل فيها مع الـ APIs الخارجية التي تطبّق rate limiting على الطلبات (request) الواردة:
 
 ```php
 use App\Models\User;
@@ -4437,7 +4437,7 @@ User::where('vip', true)
 <a name="method-remember"></a>
 #### `remember()` {.collection-method}
 
-يُرجع التابع `remember` مجموعة كسولة جديدة تتذكّر أي قيم سبق تعدادها ولا تجلبها مرة أخرى عند عمليات التعداد اللاحقة للمجموعة:
+تُرجع الدالة `remember` lazy collection جديدًا يتذكّر أي قيم سبق تعدادها ولا يجلبها مرة أخرى عند عمليات التعداد اللاحقة للـ collection:
 
 ```php
 // No query has been executed yet...
@@ -4455,7 +4455,7 @@ $users->take(20)->all();
 <a name="method-with-heartbeat"></a>
 #### `withHeartbeat()` {.collection-method}
 
-يتيح لك التابع `withHeartbeat` تنفيذ دالة رد نداء على فترات زمنية منتظمة أثناء تعداد مجموعة كسولة. وهذا مفيد بوجه خاص للعمليات طويلة التشغيل التي تتطلب مهام صيانة دورية، مثل تمديد الأقفال أو إرسال تحديثات التقدم:
+تتيح لك الدالة `withHeartbeat` تنفيذ callback على فترات زمنية منتظمة أثناء تعداد lazy collection. وهذا مفيد بوجه خاص للعمليات طويلة التشغيل التي تتطلب مهام صيانة دورية، مثل تمديد الأقفال أو إرسال تحديثات التقدم:
 
 ```php
 use Carbon\CarbonInterval;

@@ -1,11 +1,11 @@
-# قاعدة البيانات: التهجيرات
+# قاعدة البيانات: الـ migrations
 
 - [مقدمة](#introduction)
-- [إنشاء التهجيرات](#generating-migrations)
-    - [دمج التهجيرات](#squashing-migrations)
-- [بنية التهجير](#migration-structure)
-- [تنفيذ التهجيرات](#running-migrations)
-    - [التراجع عن التهجيرات](#rolling-back-migrations)
+- [إنشاء الـ migrations](#generating-migrations)
+    - [دمج الـ migrations](#squashing-migrations)
+- [بنية الـ migration](#migration-structure)
+- [تنفيذ الـ migrations](#running-migrations)
+    - [التراجع عن الـ migrations](#rolling-back-migrations)
 - [الجداول](#tables)
     - [إنشاء الجداول](#creating-tables)
     - [تحديث الجداول](#updating-tables)
@@ -27,30 +27,30 @@
 <a name="introduction"></a>
 ## مقدمة
 
-التهجيرات (migrations) أشبه بنظام التحكم في الإصدارات لقاعدة بياناتك، فهي تتيح لفريقك تعريف مخطط (schema) قاعدة بيانات التطبيق ومشاركته. إذا اضطررت يومًا إلى أن تطلب من زميل أن يضيف عمودًا يدويًا إلى مخطط قاعدة بياناته المحلية بعد سحب تغييراتك من نظام التحكم في المصدر، فقد واجهت المشكلة التي تحلّها تهجيرات قاعدة البيانات.
+الـ migrations أشبه بنظام التحكم في الإصدارات لقاعدة بياناتك، فهي تتيح لفريقك تعريف الـ schema لقاعدة بيانات التطبيق ومشاركته. إذا اضطررت يومًا إلى أن تطلب من زميل أن يضيف عمودًا يدويًا إلى الـ schema لقاعدة بياناته المحلية بعد سحب تغييراتك من نظام التحكم في المصدر، فقد واجهت المشكلة التي تحلّها الـ migrations لقواعد البيانات.
 
-توفّر [الواجهة الساكنة (facade)](/docs/{{version}}/facades) المسماة `Schema` في Laravel دعمًا لإنشاء الجداول والتعامل معها بصورة مستقلة عن نوع قاعدة البيانات، وذلك في جميع أنظمة قواعد البيانات التي يدعمها Laravel. وعادةً تستخدم التهجيرات هذه الواجهة الساكنة لإنشاء جداول قاعدة البيانات وأعمدتها وتعديلها.
+يوفّر [الـ facade](/docs/{{version}}/facades) المسمى `Schema` في Laravel دعمًا لإنشاء الجداول والتعامل معها بصورة مستقلة عن نوع قاعدة البيانات، وذلك في جميع أنظمة قواعد البيانات التي يدعمها Laravel. وعادةً تستخدم الـ migrations هذا الـ facade لإنشاء جداول قاعدة البيانات وأعمدتها وتعديلها.
 
 <a name="generating-migrations"></a>
-## إنشاء التهجيرات
+## إنشاء الـ migrations
 
-يمكنك استخدام [أمر Artisan](/docs/{{version}}/artisan) المسمى `make:migration` لإنشاء تهجير لقاعدة البيانات. سيوضع التهجير الجديد في المجلد `database/migrations`. ويحتوي اسم كل ملف تهجير على طابع زمني يتيح لـLaravel تحديد ترتيب التهجيرات:
+يمكنك استخدام [أمر Artisan](/docs/{{version}}/artisan) المسمى `make:migration` لإنشاء migration لقاعدة البيانات. سيوضع الـ migration الجديد في المجلد `database/migrations`. ويحتوي اسم كل ملف migration على طابع زمني يتيح لـ Laravel تحديد ترتيب الـ migrations:
 
 ```shell
 php artisan make:migration create_flights_table
 ```
 
-سيستخدم Laravel اسم التهجير لمحاولة تخمين اسم الجدول، وتخمين ما إذا كان التهجير سينشئ جدولًا جديدًا. فإن استطاع Laravel استنتاج اسم الجدول من اسم التهجير، فسيضع هذا الجدول مسبقًا في ملف التهجير المُنشأ. وإلا فيمكنك ببساطة تحديد الجدول يدويًا في ملف التهجير.
+سيستخدم Laravel اسم الـ migration لمحاولة تخمين اسم الجدول، وتخمين ما إذا كان الـ migration سينشئ جدولًا جديدًا. فإن استطاع Laravel استنتاج اسم الجدول من اسم الـ migration، فسيضع هذا الجدول مسبقًا في ملف الـ migration المُنشأ. وإلا فيمكنك ببساطة تحديد الجدول يدويًا في ملف الـ migration.
 
-إذا أردت تحديد مسار مخصص للتهجير المُنشأ، فيمكنك استخدام الخيار `--path` عند تنفيذ الأمر `make:migration`. ويجب أن يكون المسار المعطى نسبيًا إلى المسار الأساسي لتطبيقك.
+إذا أردت تحديد مسار مخصص للـ migration المُنشأ، فيمكنك استخدام الخيار `--path` عند تنفيذ الأمر `make:migration`. ويجب أن يكون المسار المعطى نسبيًا إلى المسار الأساسي لتطبيقك.
 
 > [!NOTE]
-> يمكن تخصيص الملفات النموذجية (stubs) الخاصة بالتهجيرات باستخدام [نشر الملفات النموذجية](/docs/{{version}}/artisan#stub-customization).
+> يمكن تخصيص الـ migration stubs باستخدام [نشر الـ stubs](/docs/{{version}}/artisan#stub-customization).
 
 <a name="squashing-migrations"></a>
-### دمج التهجيرات
+### دمج الـ migrations
 
-أثناء تطوير تطبيقك، قد تتراكم لديك تهجيرات أكثر فأكثر مع الوقت. وقد يؤدي ذلك إلى تضخم المجلد `database/migrations` بمئات التهجيرات. وإذا شئت، يمكنك «دمج» (squash) تهجيراتك في ملف SQL واحد. للبدء، نفّذ الأمر `schema:dump`:
+أثناء تطوير تطبيقك، قد تتراكم لديك migrations أكثر فأكثر مع الوقت. وقد يؤدي ذلك إلى تضخم المجلد `database/migrations` بمئات الـ migrations. وإذا شئت، يمكنك «دمج» (squash) الـ migrations في ملف SQL واحد. للبدء، نفّذ الأمر `schema:dump`:
 
 ```shell
 php artisan schema:dump
@@ -59,26 +59,26 @@ php artisan schema:dump
 php artisan schema:dump --prune
 ```
 
-عند تنفيذ هذا الأمر سيكتب Laravel ملف «مخطط» (schema) في المجلد `database/schema` داخل تطبيقك. ويطابق اسم ملف المخطط اسم اتصال قاعدة البيانات. وعندئذ، حين تحاول تهجير قاعدة بياناتك ولم يكن قد نُفّذ أي تهجير آخر، سينفّذ Laravel أولًا عبارات SQL الموجودة في ملف المخطط الخاص باتصال قاعدة البيانات الذي تستخدمه. وبعد تنفيذ عبارات SQL في ملف المخطط، سينفّذ Laravel ما تبقّى من التهجيرات التي لم تكن جزءًا من تفريغ المخطط.
+عند تنفيذ هذا الأمر سيكتب Laravel ملف «schema» في المجلد `database/schema` داخل تطبيقك. ويطابق اسم ملف الـ schema اسم اتصال قاعدة البيانات. وعندئذ، حين تحاول تشغيل الـ migrations على قاعدة بياناتك ولم يكن قد نُفّذ أي migration آخر، سينفّذ Laravel أولًا عبارات SQL الموجودة في ملف الـ schema الخاص باتصال قاعدة البيانات الذي تستخدمه. وبعد تنفيذ عبارات SQL في ملف الـ schema، سينفّذ Laravel ما تبقّى من الـ migrations التي لم تكن جزءًا من تفريغ الـ schema.
 
-إذا كانت اختبارات تطبيقك تستخدم اتصال قاعدة بيانات مختلفًا عن الذي تستخدمه عادةً أثناء التطوير المحلي، فتأكد من أنك فرّغت ملف مخطط باستخدام ذلك الاتصال حتى تتمكن اختباراتك من بناء قاعدة بياناتك. وقد يناسبك فعل ذلك بعد تفريغ اتصال قاعدة البيانات الذي تستخدمه عادةً أثناء التطوير المحلي:
+إذا كانت اختبارات تطبيقك تستخدم اتصال قاعدة بيانات مختلفًا عن الذي تستخدمه عادةً أثناء التطوير المحلي، فتأكد من أنك فرّغت ملف schema باستخدام ذلك الاتصال حتى تتمكن اختباراتك من بناء قاعدة بياناتك. وقد يناسبك فعل ذلك بعد تفريغ اتصال قاعدة البيانات الذي تستخدمه عادةً أثناء التطوير المحلي:
 
 ```shell
 php artisan schema:dump
 php artisan schema:dump --database=testing --prune
 ```
 
-يجب أن تُودع ملف مخطط قاعدة بياناتك في نظام التحكم في المصدر، حتى يتمكن المطورون الجدد في فريقك من إنشاء البنية الأولية لقاعدة بيانات تطبيقك بسرعة.
+يجب أن تُودع ملف الـ schema لقاعدة بياناتك في نظام التحكم في المصدر، حتى يتمكن المطورون الجدد في فريقك من إنشاء البنية الأولية لقاعدة بيانات تطبيقك بسرعة.
 
 > [!WARNING]
-> دمج التهجيرات متاح فقط لقواعد بيانات MariaDB وMySQL وPostgreSQL وSQLite، ويستخدم عميل سطر الأوامر الخاص بقاعدة البيانات.
+> دمج الـ migrations متاح فقط لقواعد بيانات MariaDB وMySQL وPostgreSQL وSQLite، ويستخدم عميل (client) سطر الأوامر الخاص بقاعدة البيانات.
 
 <a name="migration-structure"></a>
-## بنية التهجير
+## بنية الـ migration
 
-يحتوي صنف التهجير على تابعين: `up` و`down`. يُستخدم التابع `up` لإضافة جداول أو أعمدة أو فهارس جديدة إلى قاعدة بياناتك، بينما يجب أن يعكس التابع `down` العمليات التي نفّذها التابع `up`.
+يحتوي صنف (class) الـ migration على دالتين (method): `up` و`down`. تُستخدم الدالة `up` لإضافة جداول أو أعمدة أو فهارس (index) جديدة إلى قاعدة بياناتك، بينما يجب أن تعكس الدالة `down` العمليات التي نفّذتها الدالة `up`.
 
-وداخل كلا التابعين يمكنك استخدام منشئ المخططات (schema builder) في Laravel لإنشاء الجداول وتعديلها بصياغة معبّرة. ولمعرفة جميع التوابع المتاحة في منشئ `Schema`، [اطّلع على توثيقه](#creating-tables). فعلى سبيل المثال، ينشئ التهجير التالي جدولًا اسمه `flights`:
+وداخل كلتا الدالتين يمكنك استخدام الـ schema builder في Laravel لإنشاء الجداول وتعديلها بصياغة معبّرة. ولمعرفة جميع الدوال المتاحة في الـ builder `Schema`، [اطّلع على توثيقه](#creating-tables). فعلى سبيل المثال، ينشئ الـ migration التالي جدولًا اسمه `flights`:
 
 ```php
 <?php
@@ -113,9 +113,9 @@ return new class extends Migration
 ```
 
 <a name="setting-the-migration-connection"></a>
-#### تحديد اتصال التهجير
+#### تحديد اتصال الـ migration
 
-إذا كان تهجيرك سيتعامل مع اتصال قاعدة بيانات غير اتصال قاعدة البيانات الافتراضي في تطبيقك، فيجب أن تضبط الخاصية `$connection` في التهجير:
+إذا كان الـ migration سيتعامل مع اتصال قاعدة بيانات غير اتصال قاعدة البيانات الافتراضي في تطبيقك، فيجب أن تضبط الخاصية `$connection` في الـ migration:
 
 ```php
 /**
@@ -135,9 +135,9 @@ public function up(): void
 ```
 
 <a name="skipping-migrations"></a>
-#### تخطي التهجيرات
+#### تخطي الـ migrations
 
-أحيانًا يكون التهجير مخصصًا لدعم ميزة لم تُفعَّل بعد، ولا تريد تنفيذه الآن. في هذه الحالة يمكنك تعريف التابع `shouldRun` في التهجير. فإذا أرجع التابع `shouldRun` القيمة `false`، فسيُتخطّى التهجير:
+أحيانًا يكون الـ migration مخصصًا لدعم ميزة لم تُفعَّل بعد، ولا تريد تنفيذه الآن. في هذه الحالة يمكنك تعريف الدالة `shouldRun` في الـ migration. فإذا أرجعت الدالة `shouldRun` القيمة `false`، فسيُتخطّى الـ migration:
 
 ```php
 use App\Models\Flight;
@@ -153,92 +153,92 @@ public function shouldRun(): bool
 ```
 
 <a name="running-migrations"></a>
-## تنفيذ التهجيرات
+## تنفيذ الـ migrations
 
-لتنفيذ جميع التهجيرات المعلّقة لديك، نفّذ أمر Artisan المسمى `migrate`:
+لتنفيذ جميع الـ migrations المعلّقة لديك، نفّذ أمر Artisan المسمى `migrate`:
 
 ```shell
 php artisan migrate
 ```
 
-إذا أردت معرفة التهجيرات التي نُفّذت بالفعل والتي ما زالت معلّقة، فيمكنك استخدام أمر Artisan المسمى `migrate:status`:
+إذا أردت معرفة الـ migrations التي نُفّذت بالفعل والتي ما زالت معلّقة، فيمكنك استخدام أمر Artisan المسمى `migrate:status`:
 
 ```shell
 php artisan migrate:status
 ```
 
-إذا مرّرت الخيار `--step` إلى الأمر `migrate`، فسينفّذ الأمر كل تهجير في دفعة (batch) مستقلة، مما يتيح لك لاحقًا التراجع عن تهجيرات فردية باستخدام الأمر `migrate:rollback`:
+إذا مرّرت الخيار `--step` إلى الأمر `migrate`، فسينفّذ الأمر كل migration في batch مستقل، مما يتيح لك لاحقًا التراجع عن migrations فردية باستخدام الأمر `migrate:rollback`:
 
 ```shell
 php artisan migrate --step
 ```
 
-إذا أردت الاطلاع على عبارات SQL التي ستنفّذها التهجيرات دون تنفيذها فعليًا، فيمكنك تمرير الراية `--pretend` إلى الأمر `migrate`:
+إذا أردت الاطلاع على عبارات SQL التي ستنفّذها الـ migrations دون تنفيذها فعليًا، فيمكنك تمرير خيار سطر الأوامر (flag) `--pretend` إلى الأمر `migrate`:
 
 ```shell
 php artisan migrate --pretend
 ```
 
 <a name="isolating-migration-execution"></a>
-#### عزل تنفيذ التهجيرات
+#### عزل تنفيذ الـ migrations
 
-إذا كنت تنشر تطبيقك على عدة خوادم وتنفّذ التهجيرات ضمن عملية النشر، فمن المرجح أنك لا تريد أن يحاول خادمان تهجير قاعدة البيانات في الوقت نفسه. ولتجنب ذلك، يمكنك استخدام الخيار `isolated` عند استدعاء الأمر `migrate`.
+إذا كنت تنشر تطبيقك على عدة خوادم (server) وتنفّذ الـ migrations ضمن عملية النشر، فمن المرجح أنك لا تريد أن يحاول خادمان تشغيل الـ migrations على قاعدة البيانات في الوقت نفسه. ولتجنب ذلك، يمكنك استخدام الخيار `isolated` عند استدعاء الأمر `migrate`.
 
-عند تمرير الخيار `isolated`، سيحصل Laravel على قفل ذرّي (atomic lock) باستخدام مشغّل (driver) ذاكرة التخزين المؤقت في تطبيقك قبل محاولة تنفيذ التهجيرات. وأي محاولات أخرى لتنفيذ الأمر `migrate` أثناء بقاء هذا القفل لن تُنفَّذ، لكن الأمر سينتهي مع ذلك برمز خروج يدل على النجاح:
+عند تمرير الخيار `isolated`، سيحصل Laravel على atomic lock باستخدام الـ cache driver في تطبيقك قبل محاولة تنفيذ الـ migrations. وأي محاولات أخرى لتنفيذ الأمر `migrate` أثناء بقاء هذا القفل لن تُنفَّذ، لكن الأمر سينتهي مع ذلك برمز خروج يدل على النجاح:
 
 ```shell
 php artisan migrate --isolated
 ```
 
 > [!WARNING]
-> لاستخدام هذه الميزة، يجب أن يكون مشغّل ذاكرة التخزين المؤقت الافتراضي في تطبيقك `memcached` أو `redis` أو `dynamodb` أو `database` أو `file` أو `array`. إضافةً إلى ذلك، يجب أن تتصل جميع الخوادم بخادم ذاكرة التخزين المؤقت المركزي نفسه.
+> لاستخدام هذه الميزة، يجب أن يكون الـ cache driver الافتراضي في تطبيقك `memcached` أو `redis` أو `dynamodb` أو `database` أو `file` أو `array`. إضافةً إلى ذلك، يجب أن تتصل جميع الخوادم بخادم الـ cache المركزي نفسه.
 
 <a name="forcing-migrations-to-run-in-production"></a>
-#### فرض تنفيذ التهجيرات في بيئة الإنتاج
+#### فرض تنفيذ الـ migrations في بيئة الإنتاج
 
-بعض عمليات التهجير مدمّرة، أي إنها قد تتسبب في فقدان البيانات. وحمايةً لك من تنفيذ هذه الأوامر على قاعدة بيانات بيئة الإنتاج، سيُطلب منك تأكيد التنفيذ قبل تشغيلها. ولفرض تنفيذ الأوامر دون هذا السؤال، استخدم الراية `--force`:
+بعض عمليات الـ migration مدمّرة، أي إنها قد تتسبب في فقدان البيانات. وحمايةً لك من تنفيذ هذه الأوامر على قاعدة بيانات بيئة الإنتاج، سيُطلب منك تأكيد التنفيذ قبل تشغيلها. ولفرض تنفيذ الأوامر دون هذا السؤال، استخدم خيار سطر الأوامر (flag) `--force`:
 
 ```shell
 php artisan migrate --force
 ```
 
 <a name="rolling-back-migrations"></a>
-### التراجع عن التهجيرات
+### التراجع عن الـ migrations
 
-للتراجع عن آخر عملية تهجير، يمكنك استخدام أمر Artisan المسمى `rollback`. يتراجع هذا الأمر عن آخر «دفعة» (batch) من التهجيرات، وقد تضم عدة ملفات تهجير:
+للتراجع عن آخر عملية migration، يمكنك استخدام أمر Artisan المسمى `rollback`. يتراجع هذا الأمر عن آخر «batch» من الـ migrations، وقد تضم عدة ملفات migration:
 
 ```shell
 php artisan migrate:rollback
 ```
 
-يمكنك التراجع عن عدد محدود من التهجيرات بتمرير الخيار `step` إلى الأمر `rollback`. فعلى سبيل المثال، سيتراجع الأمر التالي عن آخر خمسة تهجيرات:
+يمكنك التراجع عن عدد محدود من الـ migrations بتمرير الخيار `step` إلى الأمر `rollback`. فعلى سبيل المثال، سيتراجع الأمر التالي عن آخر 5 migrations:
 
 ```shell
 php artisan migrate:rollback --step=5
 ```
 
-ويمكنك التراجع عن «دفعة» معينة من التهجيرات بتمرير الخيار `batch` إلى الأمر `rollback`، حيث يقابل الخيار `batch` قيمة دفعة في جدول `migrations` بقاعدة بيانات تطبيقك. فعلى سبيل المثال، سيتراجع الأمر التالي عن جميع تهجيرات الدفعة الثالثة:
+ويمكنك التراجع عن «batch» معين من الـ migrations بتمرير الخيار `batch` إلى الأمر `rollback`، حيث يقابل الخيار `batch` قيمة batch في جدول `migrations` بقاعدة بيانات تطبيقك. فعلى سبيل المثال، سيتراجع الأمر التالي عن جميع الـ migrations في الـ batch الثالث:
 
 ```shell
 php artisan migrate:rollback --batch=3
 ```
 
-إذا أردت الاطلاع على عبارات SQL التي ستنفّذها التهجيرات دون تنفيذها فعليًا، فيمكنك تمرير الراية `--pretend` إلى الأمر `migrate:rollback`:
+إذا أردت الاطلاع على عبارات SQL التي ستنفّذها الـ migrations دون تنفيذها فعليًا، فيمكنك تمرير خيار سطر الأوامر (flag) `--pretend` إلى الأمر `migrate:rollback`:
 
 ```shell
 php artisan migrate:rollback --pretend
 ```
 
-يتراجع الأمر `migrate:reset` عن جميع تهجيرات تطبيقك:
+يتراجع الأمر `migrate:reset` عن جميع الـ migrations في تطبيقك:
 
 ```shell
 php artisan migrate:reset
 ```
 
 <a name="roll-back-migrate-using-a-single-command"></a>
-#### التراجع وإعادة التهجير بأمر واحد
+#### التراجع وإعادة تشغيل الـ migrations بأمر واحد
 
-يتراجع الأمر `migrate:refresh` عن جميع تهجيراتك ثم ينفّذ الأمر `migrate`. وهذا الأمر يعيد عمليًا إنشاء قاعدة بياناتك بالكامل:
+يتراجع الأمر `migrate:refresh` عن جميع الـ migrations لديك ثم ينفّذ الأمر `migrate`. وهذا الأمر يعيد عمليًا إنشاء قاعدة بياناتك بالكامل:
 
 ```shell
 php artisan migrate:refresh
@@ -247,14 +247,14 @@ php artisan migrate:refresh
 php artisan migrate:refresh --seed
 ```
 
-يمكنك التراجع عن عدد محدود من التهجيرات وإعادة تنفيذها بتمرير الخيار `step` إلى الأمر `refresh`. فعلى سبيل المثال، سيتراجع الأمر التالي عن آخر خمسة تهجيرات ثم يعيد تنفيذها:
+يمكنك التراجع عن عدد محدود من الـ migrations وإعادة تنفيذها بتمرير الخيار `step` إلى الأمر `refresh`. فعلى سبيل المثال، سيتراجع الأمر التالي عن آخر 5 migrations ثم يعيد تنفيذها:
 
 ```shell
 php artisan migrate:refresh --step=5
 ```
 
 <a name="drop-all-tables-migrate"></a>
-#### حذف جميع الجداول ثم التهجير
+#### حذف جميع الجداول ثم تشغيل الـ migrations
 
 يحذف الأمر `migrate:fresh` جميع الجداول من قاعدة البيانات ثم ينفّذ الأمر `migrate`:
 
@@ -264,7 +264,7 @@ php artisan migrate:fresh
 php artisan migrate:fresh --seed
 ```
 
-افتراضيًا لا يحذف الأمر `migrate:fresh` إلا جداول اتصال قاعدة البيانات الافتراضي. ومع ذلك يمكنك استخدام الخيار `--database` لتحديد اتصال قاعدة البيانات الذي يجب تهجيره. ويجب أن يطابق اسم الاتصال اتصالًا معرّفًا في [ملف إعدادات](/docs/{{version}}/configuration) قاعدة البيانات `database` في تطبيقك:
+افتراضيًا لا يحذف الأمر `migrate:fresh` إلا جداول اتصال قاعدة البيانات الافتراضي. ومع ذلك يمكنك استخدام الخيار `--database` لتحديد اتصال قاعدة البيانات الذي يجب تشغيل الـ migrations عليه. ويجب أن يطابق اسم الاتصال اتصالًا معرّفًا في [ملف إعدادات](/docs/{{version}}/configuration) قاعدة البيانات `database` في تطبيقك:
 
 ```shell
 php artisan migrate:fresh --database=admin
@@ -279,7 +279,7 @@ php artisan migrate:fresh --database=admin
 <a name="creating-tables"></a>
 ### إنشاء الجداول
 
-لإنشاء جدول جديد في قاعدة البيانات، استخدم التابع `create` في الواجهة الساكنة `Schema`. يقبل التابع `create` وسيطين: الأول اسم الجدول، والثاني دالة مغلقة (closure) تستقبل كائن `Blueprint` يمكن استخدامه لتعريف الجدول الجديد:
+لإنشاء جدول جديد في قاعدة البيانات، استخدم الدالة `create` في الـ facade `Schema`. تقبل الدالة `create` وسيطين (argument): الأول اسم الجدول، والثاني closure يستقبل كائن `Blueprint` يمكن استخدامه لتعريف الجدول الجديد:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -293,12 +293,12 @@ Schema::create('users', function (Blueprint $table) {
 });
 ```
 
-عند إنشاء الجدول، يمكنك استخدام أي من [توابع الأعمدة](#creating-columns) في منشئ المخططات لتعريف أعمدة الجدول.
+عند إنشاء الجدول، يمكنك استخدام أي من [دوال (method) الأعمدة](#creating-columns) في الـ schema builder لتعريف أعمدة الجدول.
 
 <a name="determining-table-column-existence"></a>
 #### التحقق من وجود جدول أو عمود
 
-يمكنك التحقق من وجود جدول أو عمود أو فهرس باستخدام التوابع `hasTable` و`hasColumn` و`hasIndex`:
+يمكنك التحقق من وجود جدول أو عمود أو فهرس (index) باستخدام الدوال `hasTable` و`hasColumn` و`hasIndex`:
 
 ```php
 if (Schema::hasTable('users')) {
@@ -317,7 +317,7 @@ if (Schema::hasIndex('users', ['email'], 'unique')) {
 <a name="database-connection-table-options"></a>
 #### اتصال قاعدة البيانات وخيارات الجدول
 
-إذا أردت تنفيذ عملية على المخطط عبر اتصال قاعدة بيانات غير الاتصال الافتراضي في تطبيقك، فاستخدم التابع `connection`:
+إذا أردت تنفيذ عملية على الـ schema عبر اتصال قاعدة بيانات غير الاتصال الافتراضي في تطبيقك، فاستخدم الدالة `connection`:
 
 ```php
 Schema::connection('sqlite')->create('users', function (Blueprint $table) {
@@ -325,7 +325,7 @@ Schema::connection('sqlite')->create('users', function (Blueprint $table) {
 });
 ```
 
-إضافةً إلى ذلك، يمكن استخدام عدد من الخصائص والتوابع الأخرى لتحديد جوانب أخرى من إنشاء الجدول. فيمكن استخدام الخاصية `engine` لتحديد محرك التخزين للجدول عند استخدام MariaDB أو MySQL:
+إضافةً إلى ذلك، يمكن استخدام عدد من الخصائص (property) ودوال الصنف (method) الأخرى لتحديد جوانب أخرى من إنشاء الجدول. فيمكن استخدام الخاصية `engine` لتحديد محرك التخزين للجدول عند استخدام MariaDB أو MySQL:
 
 ```php
 Schema::create('users', function (Blueprint $table) {
@@ -346,7 +346,7 @@ Schema::create('users', function (Blueprint $table) {
 });
 ```
 
-ويمكن استخدام التابع `temporary` للإشارة إلى أن الجدول يجب أن يكون «مؤقتًا». والجداول المؤقتة لا تظهر إلا لجلسة قاعدة البيانات الخاصة بالاتصال الحالي، وتُحذف تلقائيًا عند إغلاق الاتصال:
+ويمكن استخدام الدالة `temporary` للإشارة إلى أن الجدول يجب أن يكون «مؤقتًا». والجداول المؤقتة لا تظهر إلا لجلسة قاعدة البيانات الخاصة بالاتصال الحالي، وتُحذف تلقائيًا عند إغلاق الاتصال:
 
 ```php
 Schema::create('calculations', function (Blueprint $table) {
@@ -356,7 +356,7 @@ Schema::create('calculations', function (Blueprint $table) {
 });
 ```
 
-إذا أردت إضافة «تعليق» إلى جدول في قاعدة البيانات، فيمكنك استدعاء التابع `comment` على نسخة الجدول. وتعليقات الجداول مدعومة حاليًا في MariaDB وMySQL وPostgreSQL فقط:
+إذا أردت إضافة «تعليق» إلى جدول في قاعدة البيانات، فيمكنك استدعاء الدالة `comment` على نسخة (instance) الجدول. وتعليقات الجداول مدعومة حاليًا في MariaDB وMySQL وPostgreSQL فقط:
 
 ```php
 Schema::create('calculations', function (Blueprint $table) {
@@ -369,7 +369,7 @@ Schema::create('calculations', function (Blueprint $table) {
 <a name="updating-tables"></a>
 ### تحديث الجداول
 
-يمكن استخدام التابع `table` في الواجهة الساكنة `Schema` لتحديث الجداول الموجودة. وكالتابع `create`، يقبل التابع `table` وسيطين: اسم الجدول، ودالة مغلقة تستقبل نسخة من `Blueprint` يمكنك استخدامها لإضافة أعمدة أو فهارس إلى الجدول:
+يمكن استخدام الدالة `table` في الـ facade `Schema` لتحديث الجداول الموجودة. وكالدالة `create`، تقبل الدالة `table` وسيطين (argument): اسم الجدول، والـ closure الذي يستقبل نسخة (instance) من `Blueprint` يمكنك استخدامها لإضافة أعمدة أو فهارس (index) إلى الجدول:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -383,7 +383,7 @@ Schema::table('users', function (Blueprint $table) {
 <a name="renaming-and-dropping-tables"></a>
 ### إعادة تسمية الجداول وحذفها
 
-لإعادة تسمية جدول موجود في قاعدة البيانات، استخدم التابع `rename`:
+لإعادة تسمية جدول موجود في قاعدة البيانات، استخدم الدالة `rename`:
 
 ```php
 use Illuminate\Support\Facades\Schema;
@@ -391,7 +391,7 @@ use Illuminate\Support\Facades\Schema;
 Schema::rename($from, $to);
 ```
 
-ولحذف جدول موجود، يمكنك استخدام التابع `drop` أو `dropIfExists`:
+ولحذف جدول موجود، يمكنك استخدام الدالة `drop` أو `dropIfExists`:
 
 ```php
 Schema::drop('users');
@@ -402,7 +402,7 @@ Schema::dropIfExists('users');
 <a name="renaming-tables-with-foreign-keys"></a>
 #### إعادة تسمية الجداول التي تحتوي على مفاتيح أجنبية
 
-قبل إعادة تسمية جدول، تأكد من أن أي قيود مفاتيح أجنبية في الجدول لها اسم صريح في ملفات التهجير، بدلًا من ترك Laravel يعيّن اسمًا مبنيًا على الاصطلاح. وإلا فسيشير اسم قيد المفتاح الأجنبي إلى اسم الجدول القديم.
+قبل إعادة تسمية جدول، تأكد من أن أي قيود (constraint) مفاتيح أجنبية (foreign key) في الجدول لها اسم صريح في ملفات الـ migration، بدلًا من ترك Laravel يعيّن اسمًا مبنيًا على الاصطلاح. وإلا فسيشير اسم قيد المفتاح الأجنبي إلى اسم الجدول القديم.
 
 <a name="columns"></a>
 ## الأعمدة
@@ -410,7 +410,7 @@ Schema::dropIfExists('users');
 <a name="creating-columns"></a>
 ### إنشاء الأعمدة
 
-يمكن استخدام التابع `table` في الواجهة الساكنة `Schema` لتحديث الجداول الموجودة. وكالتابع `create`، يقبل التابع `table` وسيطين: اسم الجدول، ودالة مغلقة تستقبل نسخة من `Illuminate\Database\Schema\Blueprint` يمكنك استخدامها لإضافة أعمدة إلى الجدول:
+يمكن استخدام الدالة `table` في الـ facade `Schema` لتحديث الجداول الموجودة. وكالدالة `create`، تقبل الدالة `table` وسيطين (argument): اسم الجدول، والـ closure الذي يستقبل نسخة (instance) من `Illuminate\Database\Schema\Blueprint` يمكنك استخدامها لإضافة أعمدة إلى الجدول:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -424,7 +424,7 @@ Schema::table('users', function (Blueprint $table) {
 <a name="available-column-types"></a>
 ### أنواع الأعمدة المتاحة
 
-يوفّر مخطط الجدول (blueprint) في منشئ المخططات توابع متنوعة تقابل أنواع الأعمدة المختلفة التي يمكنك إضافتها إلى جداول قاعدة بياناتك. وجميع التوابع المتاحة مدرجة في الجدول أدناه:
+يوفّر مخطط الجدول (blueprint) في الـ schema builder دوال صنف (method) متنوعة تقابل أنواع (type) الأعمدة المختلفة التي يمكنك إضافتها إلى جداول قاعدة بياناتك. وجميع الدوال المتاحة مدرجة في الجدول أدناه:
 
 <style>
     .collection-method-list > p {
@@ -591,7 +591,7 @@ Schema::table('users', function (Blueprint $table) {
 <a name="column-method-bigIncrements"></a>
 #### `bigIncrements()` {.collection-method .first-collection-method}
 
-ينشئ التابع `bigIncrements` عمودًا مكافئًا لـ`UNSIGNED BIGINT` (مفتاح أساسي) ذا ترقيم تلقائي:
+تنشئ الدالة `bigIncrements` عمودًا مكافئًا لـ`UNSIGNED BIGINT` ذا ترقيم تلقائي، وهو مفتاح أساسي (primary key):
 
 ```php
 $table->bigIncrements('id');
@@ -600,7 +600,7 @@ $table->bigIncrements('id');
 <a name="column-method-bigInteger"></a>
 #### `bigInteger()` {.collection-method}
 
-ينشئ التابع `bigInteger` عمودًا مكافئًا لـ`BIGINT`:
+تنشئ الدالة `bigInteger` عمودًا مكافئًا لـ`BIGINT`:
 
 ```php
 $table->bigInteger('votes');
@@ -609,7 +609,7 @@ $table->bigInteger('votes');
 <a name="column-method-binary"></a>
 #### `binary()` {.collection-method}
 
-ينشئ التابع `binary` عمودًا مكافئًا لـ`BLOB`:
+تنشئ الدالة `binary` عمودًا مكافئًا لـ`BLOB`:
 
 ```php
 $table->binary('photo');
@@ -626,7 +626,7 @@ $table->binary('data', length: 16, fixed: true); // BINARY(16)
 <a name="column-method-boolean"></a>
 #### `boolean()` {.collection-method}
 
-ينشئ التابع `boolean` عمودًا مكافئًا لـ`BOOLEAN`:
+تنشئ الدالة `boolean` عمودًا مكافئًا لـ`BOOLEAN`:
 
 ```php
 $table->boolean('confirmed');
@@ -635,7 +635,7 @@ $table->boolean('confirmed');
 <a name="column-method-char"></a>
 #### `char()` {.collection-method}
 
-ينشئ التابع `char` عمودًا مكافئًا لـ`CHAR` بطول معيّن:
+تنشئ الدالة `char` عمودًا مكافئًا لـ`CHAR` بطول معيّن:
 
 ```php
 $table->char('name', length: 100);
@@ -644,7 +644,7 @@ $table->char('name', length: 100);
 <a name="column-method-dateTimeTz"></a>
 #### `dateTimeTz()` {.collection-method}
 
-ينشئ التابع `dateTimeTz` عمودًا مكافئًا لـ`DATETIME` (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:
+تنشئ الدالة `dateTimeTz` عمودًا مكافئًا لـ`DATETIME` (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:
 
 ```php
 $table->dateTimeTz('created_at', precision: 0);
@@ -653,7 +653,7 @@ $table->dateTimeTz('created_at', precision: 0);
 <a name="column-method-dateTime"></a>
 #### `dateTime()` {.collection-method}
 
-ينشئ التابع `dateTime` عمودًا مكافئًا لـ`DATETIME` بدقة اختيارية لأجزاء الثانية:
+تنشئ الدالة `dateTime` عمودًا مكافئًا لـ`DATETIME` بدقة اختيارية لأجزاء الثانية:
 
 ```php
 $table->dateTime('created_at', precision: 0);
@@ -662,7 +662,7 @@ $table->dateTime('created_at', precision: 0);
 <a name="column-method-date"></a>
 #### `date()` {.collection-method}
 
-ينشئ التابع `date` عمودًا مكافئًا لـ`DATE`:
+تنشئ الدالة `date` عمودًا مكافئًا لـ`DATE`:
 
 ```php
 $table->date('created_at');
@@ -671,7 +671,7 @@ $table->date('created_at');
 <a name="column-method-decimal"></a>
 #### `decimal()` {.collection-method}
 
-ينشئ التابع `decimal` عمودًا مكافئًا لـ`DECIMAL` بالدقة (إجمالي الأرقام) والمقياس (المنازل العشرية) المعطيين:
+تنشئ الدالة `decimal` عمودًا مكافئًا لـ`DECIMAL` بالدقة (إجمالي الأرقام) والمقياس (المنازل العشرية) المعطيين:
 
 ```php
 $table->decimal('amount', total: 8, places: 2);
@@ -680,7 +680,7 @@ $table->decimal('amount', total: 8, places: 2);
 <a name="column-method-double"></a>
 #### `double()` {.collection-method}
 
-ينشئ التابع `double` عمودًا مكافئًا لـ`DOUBLE`:
+تنشئ الدالة `double` عمودًا مكافئًا لـ`DOUBLE`:
 
 ```php
 $table->double('amount');
@@ -689,13 +689,13 @@ $table->double('amount');
 <a name="column-method-enum"></a>
 #### `enum()` {.collection-method}
 
-ينشئ التابع `enum` عمودًا مكافئًا لـ`ENUM` بالقيم الصالحة المعطاة:
+تنشئ الدالة `enum` عمودًا مكافئًا لـ`ENUM` بالقيم الصالحة المعطاة:
 
 ```php
 $table->enum('difficulty', ['easy', 'hard']);
 ```
 
-وبالطبع يمكنك استخدام التابع `Enum::cases()` بدلًا من تعريف مصفوفة القيم المسموح بها يدويًا:
+وبالطبع يمكنك استخدام الدالة `Enum::cases()` بدلًا من تعريف مصفوفة (array) القيم المسموح بها يدويًا:
 
 ```php
 use App\Enums\Difficulty;
@@ -706,7 +706,7 @@ $table->enum('difficulty', Difficulty::cases());
 <a name="column-method-float"></a>
 #### `float()` {.collection-method}
 
-ينشئ التابع `float` عمودًا مكافئًا لـ`FLOAT` بالدقة المعطاة:
+تنشئ الدالة `float` عمودًا مكافئًا لـ`FLOAT` بالدقة المعطاة:
 
 ```php
 $table->float('amount', precision: 53);
@@ -715,7 +715,7 @@ $table->float('amount', precision: 53);
 <a name="column-method-foreignId"></a>
 #### `foreignId()` {.collection-method}
 
-ينشئ التابع `foreignId` عمودًا مكافئًا لـ`UNSIGNED BIGINT`:
+تنشئ الدالة `foreignId` عمودًا مكافئًا لـ`UNSIGNED BIGINT`:
 
 ```php
 $table->foreignId('user_id');
@@ -724,7 +724,7 @@ $table->foreignId('user_id');
 <a name="column-method-foreignIdFor"></a>
 #### `foreignIdFor()` {.collection-method}
 
-يضيف التابع `foreignIdFor` عمودًا مكافئًا باسم `{column}_id` لصنف نموذج معيّن. ويكون نوع العمود `UNSIGNED BIGINT` أو `CHAR(36)` أو `CHAR(26)` بحسب نوع مفتاح النموذج:
+تضيف الدالة `foreignIdFor` عمودًا مكافئًا باسم `{column}_id` لصنف (class) الـ model المعيّن. ويكون نوع (type) العمود `UNSIGNED BIGINT` أو `CHAR(36)` أو `CHAR(26)` بحسب نوع مفتاح الـ model:
 
 ```php
 $table->foreignIdFor(User::class);
@@ -733,7 +733,7 @@ $table->foreignIdFor(User::class);
 <a name="column-method-foreignUlid"></a>
 #### `foreignUlid()` {.collection-method}
 
-ينشئ التابع `foreignUlid` عمودًا مكافئًا لـ`ULID`:
+تنشئ الدالة `foreignUlid` عمودًا مكافئًا لـ`ULID`:
 
 ```php
 $table->foreignUlid('user_id');
@@ -742,7 +742,7 @@ $table->foreignUlid('user_id');
 <a name="column-method-foreignUuid"></a>
 #### `foreignUuid()` {.collection-method}
 
-ينشئ التابع `foreignUuid` عمودًا مكافئًا لـ`UUID`:
+تنشئ الدالة `foreignUuid` عمودًا مكافئًا لـ`UUID`:
 
 ```php
 $table->foreignUuid('user_id');
@@ -751,7 +751,7 @@ $table->foreignUuid('user_id');
 <a name="column-method-foreignUuidFor"></a>
 #### `foreignUuidFor()` {.collection-method}
 
-يضيف التابع `foreignUuidFor` عمودًا مكافئًا لـUUID باسم `{column}_id` لصنف نموذج معيّن:
+تضيف الدالة `foreignUuidFor` عمودًا مكافئًا لـ UUID باسم `{column}_id` لصنف (class) الـ model المعيّن:
 
 ```php
 $table->foreignUuidFor(User::class);
@@ -760,31 +760,31 @@ $table->foreignUuidFor(User::class);
 <a name="column-method-geography"></a>
 #### `geography()` {.collection-method}
 
-ينشئ التابع `geography` عمودًا مكافئًا لـ`GEOGRAPHY` بالنوع المكاني ومعرّف SRID (معرّف النظام المرجعي المكاني) المعطيين:
+تنشئ الدالة `geography` عمودًا مكافئًا لـ`GEOGRAPHY` بالنوع (type) المكاني ومعرّف SRID (معرّف النظام المرجعي المكاني) المعطيين:
 
 ```php
 $table->geography('coordinates', subtype: 'point', srid: 4326);
 ```
 
 > [!NOTE]
-> يعتمد دعم الأنواع المكانية على مشغّل (driver) قاعدة بياناتك. يُرجى مراجعة توثيق قاعدة بياناتك. وإذا كان تطبيقك يستخدم قاعدة بيانات PostgreSQL، فيجب تثبيت الامتداد [PostGIS](https://postgis.net) قبل أن تتمكن من استخدام التابع `geography`.
+> يعتمد دعم الأنواع المكانية على الـ driver الخاص بقاعدة بياناتك. يُرجى مراجعة توثيق قاعدة بياناتك. وإذا كان تطبيقك يستخدم قاعدة بيانات PostgreSQL، فيجب تثبيت الامتداد [PostGIS](https://postgis.net) قبل أن تتمكن من استخدام الدالة `geography`.
 
 <a name="column-method-geometry"></a>
 #### `geometry()` {.collection-method}
 
-ينشئ التابع `geometry` عمودًا مكافئًا لـ`GEOMETRY` بالنوع المكاني ومعرّف SRID (معرّف النظام المرجعي المكاني) المعطيين:
+تنشئ الدالة `geometry` عمودًا مكافئًا لـ`GEOMETRY` بالنوع (type) المكاني ومعرّف SRID (معرّف النظام المرجعي المكاني) المعطيين:
 
 ```php
 $table->geometry('positions', subtype: 'point', srid: 0);
 ```
 
 > [!NOTE]
-> يعتمد دعم الأنواع المكانية على مشغّل قاعدة بياناتك. يُرجى مراجعة توثيق قاعدة بياناتك. وإذا كان تطبيقك يستخدم قاعدة بيانات PostgreSQL، فيجب تثبيت الامتداد [PostGIS](https://postgis.net) قبل أن تتمكن من استخدام التابع `geometry`.
+> يعتمد دعم الأنواع المكانية على الـ driver الخاص بقاعدة بياناتك. يُرجى مراجعة توثيق قاعدة بياناتك. وإذا كان تطبيقك يستخدم قاعدة بيانات PostgreSQL، فيجب تثبيت الامتداد [PostGIS](https://postgis.net) قبل أن تتمكن من استخدام الدالة `geometry`.
 
 <a name="column-method-id"></a>
 #### `id()` {.collection-method}
 
-التابع `id` اسم مستعار (alias) للتابع `bigIncrements`. وافتراضيًا سينشئ التابع عمودًا باسم `id`، لكن يمكنك تمرير اسم عمود إذا أردت إعطاء العمود اسمًا مختلفًا:
+الدالة `id` اسم مستعار (alias) للدالة `bigIncrements`. وافتراضيًا ستنشئ عمودًا باسم `id`، لكن يمكنك تمرير اسم عمود إذا أردت إعطاء العمود اسمًا مختلفًا:
 
 ```php
 $table->id();
@@ -793,7 +793,7 @@ $table->id();
 <a name="column-method-increments"></a>
 #### `increments()` {.collection-method}
 
-ينشئ التابع `increments` عمودًا مكافئًا لـ`UNSIGNED INTEGER` ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا:
+تنشئ الدالة `increments` عمودًا مكافئًا لـ`UNSIGNED INTEGER` ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا (primary key):
 
 ```php
 $table->increments('id');
@@ -802,7 +802,7 @@ $table->increments('id');
 <a name="column-method-integer"></a>
 #### `integer()` {.collection-method}
 
-ينشئ التابع `integer` عمودًا مكافئًا لـ`INTEGER`:
+تنشئ الدالة `integer` عمودًا مكافئًا لـ`INTEGER`:
 
 ```php
 $table->integer('votes');
@@ -811,7 +811,7 @@ $table->integer('votes');
 <a name="column-method-ipAddress"></a>
 #### `ipAddress()` {.collection-method}
 
-ينشئ التابع `ipAddress` عمودًا مكافئًا لـ`VARCHAR`:
+تنشئ الدالة `ipAddress` عمودًا مكافئًا لـ`VARCHAR`:
 
 ```php
 $table->ipAddress('visitor');
@@ -822,7 +822,7 @@ $table->ipAddress('visitor');
 <a name="column-method-json"></a>
 #### `json()` {.collection-method}
 
-ينشئ التابع `json` عمودًا مكافئًا لـ`JSON`:
+تنشئ الدالة `json` عمودًا مكافئًا لـ`JSON`:
 
 ```php
 $table->json('options');
@@ -833,7 +833,7 @@ $table->json('options');
 <a name="column-method-jsonb"></a>
 #### `jsonb()` {.collection-method}
 
-ينشئ التابع `jsonb` عمودًا مكافئًا لـ`JSONB`:
+تنشئ الدالة `jsonb` عمودًا مكافئًا لـ`JSONB`:
 
 ```php
 $table->jsonb('options');
@@ -844,7 +844,7 @@ $table->jsonb('options');
 <a name="column-method-longText"></a>
 #### `longText()` {.collection-method}
 
-ينشئ التابع `longText` عمودًا مكافئًا لـ`LONGTEXT`:
+تنشئ الدالة `longText` عمودًا مكافئًا لـ`LONGTEXT`:
 
 ```php
 $table->longText('description');
@@ -859,7 +859,7 @@ $table->longText('data')->charset('binary'); // LONGBLOB
 <a name="column-method-macAddress"></a>
 #### `macAddress()` {.collection-method}
 
-ينشئ التابع `macAddress` عمودًا مخصصًا لتخزين عنوان MAC. وفي بعض أنظمة قواعد البيانات، مثل PostgreSQL، يوجد نوع عمود مخصص لهذا النوع من البيانات، بينما تستخدم أنظمة أخرى عمودًا مكافئًا للسلسلة النصية:
+تنشئ الدالة `macAddress` عمودًا مخصصًا لتخزين عنوان MAC. وفي بعض أنظمة قواعد البيانات، مثل PostgreSQL، يوجد نوع (type) عمود مخصص لهذا النوع من البيانات، بينما تستخدم أنظمة أخرى عمودًا مكافئًا للسلسلة النصية (string):
 
 ```php
 $table->macAddress('device');
@@ -868,7 +868,7 @@ $table->macAddress('device');
 <a name="column-method-mediumIncrements"></a>
 #### `mediumIncrements()` {.collection-method}
 
-ينشئ التابع `mediumIncrements` عمودًا مكافئًا لـ`UNSIGNED MEDIUMINT` ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا:
+تنشئ الدالة `mediumIncrements` عمودًا مكافئًا لـ`UNSIGNED MEDIUMINT` ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا (primary key):
 
 ```php
 $table->mediumIncrements('id');
@@ -877,7 +877,7 @@ $table->mediumIncrements('id');
 <a name="column-method-mediumInteger"></a>
 #### `mediumInteger()` {.collection-method}
 
-ينشئ التابع `mediumInteger` عمودًا مكافئًا لـ`MEDIUMINT`:
+تنشئ الدالة `mediumInteger` عمودًا مكافئًا لـ`MEDIUMINT`:
 
 ```php
 $table->mediumInteger('votes');
@@ -886,7 +886,7 @@ $table->mediumInteger('votes');
 <a name="column-method-mediumText"></a>
 #### `mediumText()` {.collection-method}
 
-ينشئ التابع `mediumText` عمودًا مكافئًا لـ`MEDIUMTEXT`:
+تنشئ الدالة `mediumText` عمودًا مكافئًا لـ`MEDIUMTEXT`:
 
 ```php
 $table->mediumText('description');
@@ -901,9 +901,9 @@ $table->mediumText('data')->charset('binary'); // MEDIUMBLOB
 <a name="column-method-morphs"></a>
 #### `morphs()` {.collection-method}
 
-التابع `morphs` تابع مساعد يضيف عمودًا مكافئًا لـ`VARCHAR` باسم `{column}_type` وعمودًا مكافئًا باسم `{column}_id`. ويكون نوع العمود `{column}_id` هو `UNSIGNED BIGINT` أو `CHAR(36)` أو `CHAR(26)` بحسب نوع مفتاح النموذج.
+الدالة `morphs` دالة مساعدة تضيف عمودًا مكافئًا لـ`VARCHAR` باسم `{column}_type` وعمودًا مكافئًا باسم `{column}_id`. ويكون نوع (type) العمود `{column}_id` هو `UNSIGNED BIGINT` أو `CHAR(36)` أو `CHAR(26)` بحسب نوع مفتاح الـ model.
 
-هذا التابع مخصص لتعريف الأعمدة اللازمة لـ[علاقة Eloquent](/docs/{{version}}/eloquent-relationships) متعددة الأشكال (polymorphic). في المثال التالي سيُنشأ العمودان `taggable_type` و`taggable_id`:
+هذه الدالة مخصصة لتعريف الأعمدة اللازمة لـ[علاقة (relationship) Eloquent](/docs/{{version}}/eloquent-relationships) polymorphic. في المثال التالي سيُنشأ العمودان `taggable_type` و`taggable_id`:
 
 ```php
 $table->morphs('taggable');
@@ -912,7 +912,7 @@ $table->morphs('taggable');
 <a name="column-method-nullableMorphs"></a>
 #### `nullableMorphs()` {.collection-method}
 
-هذا التابع مشابه للتابع [morphs](#column-method-morphs)، لكن الأعمدة التي ينشئها تقبل القيمة `null`:
+هذه الدالة مشابهة للدالة [morphs](#column-method-morphs)، لكن الأعمدة التي تنشئها تقبل القيمة `null`:
 
 ```php
 $table->nullableMorphs('taggable');
@@ -921,7 +921,7 @@ $table->nullableMorphs('taggable');
 <a name="column-method-nullableUlidMorphs"></a>
 #### `nullableUlidMorphs()` {.collection-method}
 
-هذا التابع مشابه للتابع [ulidMorphs](#column-method-ulidMorphs)، لكن الأعمدة التي ينشئها تقبل القيمة `null`:
+هذه الدالة مشابهة للدالة [ulidMorphs](#column-method-ulidMorphs)، لكن الأعمدة التي تنشئها تقبل القيمة `null`:
 
 ```php
 $table->nullableUlidMorphs('taggable');
@@ -930,7 +930,7 @@ $table->nullableUlidMorphs('taggable');
 <a name="column-method-nullableUuidMorphs"></a>
 #### `nullableUuidMorphs()` {.collection-method}
 
-هذا التابع مشابه للتابع [uuidMorphs](#column-method-uuidMorphs)، لكن الأعمدة التي ينشئها تقبل القيمة `null`:
+هذه الدالة مشابهة للدالة [uuidMorphs](#column-method-uuidMorphs)، لكن الأعمدة التي تنشئها تقبل القيمة `null`:
 
 ```php
 $table->nullableUuidMorphs('taggable');
@@ -939,7 +939,7 @@ $table->nullableUuidMorphs('taggable');
 <a name="column-method-rememberToken"></a>
 #### `rememberToken()` {.collection-method}
 
-ينشئ التابع `rememberToken` عمودًا يقبل `null` ومكافئًا لـ`VARCHAR(100)`، مخصصًا لتخزين [رمز المصادقة](/docs/{{version}}/authentication#remembering-users) الحالي الخاص بميزة «تذكّرني»:
+تنشئ الدالة `rememberToken` عمودًا يقبل `null` ومكافئًا لـ`VARCHAR(100)`، مخصصًا لتخزين [الـ token الخاص بالمصادقة (authentication)](/docs/{{version}}/authentication#remembering-users) الحالي لميزة «تذكّرني»:
 
 ```php
 $table->rememberToken();
@@ -948,7 +948,7 @@ $table->rememberToken();
 <a name="column-method-set"></a>
 #### `set()` {.collection-method}
 
-ينشئ التابع `set` عمودًا مكافئًا لـ`SET` بقائمة القيم الصالحة المعطاة:
+تنشئ الدالة `set` عمودًا مكافئًا لـ`SET` بقائمة القيم الصالحة المعطاة:
 
 ```php
 $table->set('flavors', ['strawberry', 'vanilla']);
@@ -957,7 +957,7 @@ $table->set('flavors', ['strawberry', 'vanilla']);
 <a name="column-method-smallIncrements"></a>
 #### `smallIncrements()` {.collection-method}
 
-ينشئ التابع `smallIncrements` عمودًا مكافئًا لـ`UNSIGNED SMALLINT` ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا:
+تنشئ الدالة `smallIncrements` عمودًا مكافئًا لـ`UNSIGNED SMALLINT` ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا (primary key):
 
 ```php
 $table->smallIncrements('id');
@@ -966,7 +966,7 @@ $table->smallIncrements('id');
 <a name="column-method-smallInteger"></a>
 #### `smallInteger()` {.collection-method}
 
-ينشئ التابع `smallInteger` عمودًا مكافئًا لـ`SMALLINT`:
+تنشئ الدالة `smallInteger` عمودًا مكافئًا لـ`SMALLINT`:
 
 ```php
 $table->smallInteger('votes');
@@ -975,7 +975,7 @@ $table->smallInteger('votes');
 <a name="column-method-softDeletesTz"></a>
 #### `softDeletesTz()` {.collection-method}
 
-يضيف التابع `softDeletesTz` عمودًا باسم `deleted_at` يقبل `null` ومكافئًا لـ`TIMESTAMP` (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية. وهذا العمود مخصص لتخزين الطابع الزمني `deleted_at` اللازم لوظيفة «الحذف الناعم» (soft delete) في Eloquent:
+تضيف الدالة `softDeletesTz` عمودًا باسم `deleted_at` يقبل `null` ومكافئًا لـ`TIMESTAMP` (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية. وهذا العمود مخصص لتخزين الطابع الزمني `deleted_at` اللازم لوظيفة «soft delete» في Eloquent:
 
 ```php
 $table->softDeletesTz('deleted_at', precision: 0);
@@ -984,7 +984,7 @@ $table->softDeletesTz('deleted_at', precision: 0);
 <a name="column-method-softDeletes"></a>
 #### `softDeletes()` {.collection-method}
 
-يضيف التابع `softDeletes` عمودًا باسم `deleted_at` يقبل `null` ومكافئًا لـ`TIMESTAMP` بدقة اختيارية لأجزاء الثانية. وهذا العمود مخصص لتخزين الطابع الزمني `deleted_at` اللازم لوظيفة «الحذف الناعم» في Eloquent:
+تضيف الدالة `softDeletes` عمودًا باسم `deleted_at` يقبل `null` ومكافئًا لـ`TIMESTAMP` بدقة اختيارية لأجزاء الثانية. وهذا العمود مخصص لتخزين الطابع الزمني `deleted_at` اللازم لوظيفة «soft delete» في Eloquent:
 
 ```php
 $table->softDeletes('deleted_at', precision: 0);
@@ -993,7 +993,7 @@ $table->softDeletes('deleted_at', precision: 0);
 <a name="column-method-string"></a>
 #### `string()` {.collection-method}
 
-ينشئ التابع `string` عمودًا مكافئًا لـ`VARCHAR` بالطول المعطى:
+تنشئ الدالة `string` عمودًا مكافئًا لـ`VARCHAR` بالطول المعطى:
 
 ```php
 $table->string('name', length: 100);
@@ -1002,7 +1002,7 @@ $table->string('name', length: 100);
 <a name="column-method-text"></a>
 #### `text()` {.collection-method}
 
-ينشئ التابع `text` عمودًا مكافئًا لـ`TEXT`:
+تنشئ الدالة `text` عمودًا مكافئًا لـ`TEXT`:
 
 ```php
 $table->text('description');
@@ -1017,7 +1017,7 @@ $table->text('data')->charset('binary'); // BLOB
 <a name="column-method-timeTz"></a>
 #### `timeTz()` {.collection-method}
 
-ينشئ التابع `timeTz` عمودًا مكافئًا لـ`TIME` (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:
+تنشئ الدالة `timeTz` عمودًا مكافئًا لـ`TIME` (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:
 
 ```php
 $table->timeTz('sunrise', precision: 0);
@@ -1026,7 +1026,7 @@ $table->timeTz('sunrise', precision: 0);
 <a name="column-method-time"></a>
 #### `time()` {.collection-method}
 
-ينشئ التابع `time` عمودًا مكافئًا لـ`TIME` بدقة اختيارية لأجزاء الثانية:
+تنشئ الدالة `time` عمودًا مكافئًا لـ`TIME` بدقة اختيارية لأجزاء الثانية:
 
 ```php
 $table->time('sunrise', precision: 0);
@@ -1035,7 +1035,7 @@ $table->time('sunrise', precision: 0);
 <a name="column-method-timestampTz"></a>
 #### `timestampTz()` {.collection-method}
 
-ينشئ التابع `timestampTz` عمودًا مكافئًا لـ`TIMESTAMP` (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:
+تنشئ الدالة `timestampTz` عمودًا مكافئًا لـ`TIMESTAMP` (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:
 
 ```php
 $table->timestampTz('added_at', precision: 0);
@@ -1044,7 +1044,7 @@ $table->timestampTz('added_at', precision: 0);
 <a name="column-method-timestamp"></a>
 #### `timestamp()` {.collection-method}
 
-ينشئ التابع `timestamp` عمودًا مكافئًا لـ`TIMESTAMP` بدقة اختيارية لأجزاء الثانية:
+تنشئ الدالة `timestamp` عمودًا مكافئًا لـ`TIMESTAMP` بدقة اختيارية لأجزاء الثانية:
 
 ```php
 $table->timestamp('added_at', precision: 0);
@@ -1053,7 +1053,7 @@ $table->timestamp('added_at', precision: 0);
 <a name="column-method-timestampsTz"></a>
 #### `timestampsTz()` {.collection-method}
 
-ينشئ التابع `timestampsTz` العمودين `created_at` و`updated_at` المكافئين لـ`TIMESTAMP` (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:
+تنشئ الدالة `timestampsTz` العمودين `created_at` و`updated_at` المكافئين لـ`TIMESTAMP` (مع المنطقة الزمنية) بدقة اختيارية لأجزاء الثانية:
 
 ```php
 $table->timestampsTz(precision: 0);
@@ -1062,7 +1062,7 @@ $table->timestampsTz(precision: 0);
 <a name="column-method-timestamps"></a>
 #### `timestamps()` {.collection-method}
 
-ينشئ التابع `timestamps` العمودين `created_at` و`updated_at` المكافئين لـ`TIMESTAMP` بدقة اختيارية لأجزاء الثانية:
+تنشئ الدالة `timestamps` العمودين `created_at` و`updated_at` المكافئين لـ`TIMESTAMP` بدقة اختيارية لأجزاء الثانية:
 
 ```php
 $table->timestamps(precision: 0);
@@ -1071,7 +1071,7 @@ $table->timestamps(precision: 0);
 <a name="column-method-tinyIncrements"></a>
 #### `tinyIncrements()` {.collection-method}
 
-ينشئ التابع `tinyIncrements` عمودًا مكافئًا لـ`UNSIGNED TINYINT` ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا:
+تنشئ الدالة `tinyIncrements` عمودًا مكافئًا لـ`UNSIGNED TINYINT` ذا ترقيم تلقائي بوصفه مفتاحًا أساسيًا (primary key):
 
 ```php
 $table->tinyIncrements('id');
@@ -1080,7 +1080,7 @@ $table->tinyIncrements('id');
 <a name="column-method-tinyInteger"></a>
 #### `tinyInteger()` {.collection-method}
 
-ينشئ التابع `tinyInteger` عمودًا مكافئًا لـ`TINYINT`:
+تنشئ الدالة `tinyInteger` عمودًا مكافئًا لـ`TINYINT`:
 
 ```php
 $table->tinyInteger('votes');
@@ -1089,7 +1089,7 @@ $table->tinyInteger('votes');
 <a name="column-method-tinyText"></a>
 #### `tinyText()` {.collection-method}
 
-ينشئ التابع `tinyText` عمودًا مكافئًا لـ`TINYTEXT`:
+تنشئ الدالة `tinyText` عمودًا مكافئًا لـ`TINYTEXT`:
 
 ```php
 $table->tinyText('notes');
@@ -1104,7 +1104,7 @@ $table->tinyText('data')->charset('binary'); // TINYBLOB
 <a name="column-method-unsignedBigInteger"></a>
 #### `unsignedBigInteger()` {.collection-method}
 
-ينشئ التابع `unsignedBigInteger` عمودًا مكافئًا لـ`UNSIGNED BIGINT`:
+تنشئ الدالة `unsignedBigInteger` عمودًا مكافئًا لـ`UNSIGNED BIGINT`:
 
 ```php
 $table->unsignedBigInteger('votes');
@@ -1113,7 +1113,7 @@ $table->unsignedBigInteger('votes');
 <a name="column-method-unsignedInteger"></a>
 #### `unsignedInteger()` {.collection-method}
 
-ينشئ التابع `unsignedInteger` عمودًا مكافئًا لـ`UNSIGNED INTEGER`:
+تنشئ الدالة `unsignedInteger` عمودًا مكافئًا لـ`UNSIGNED INTEGER`:
 
 ```php
 $table->unsignedInteger('votes');
@@ -1122,7 +1122,7 @@ $table->unsignedInteger('votes');
 <a name="column-method-unsignedMediumInteger"></a>
 #### `unsignedMediumInteger()` {.collection-method}
 
-ينشئ التابع `unsignedMediumInteger` عمودًا مكافئًا لـ`UNSIGNED MEDIUMINT`:
+تنشئ الدالة `unsignedMediumInteger` عمودًا مكافئًا لـ`UNSIGNED MEDIUMINT`:
 
 ```php
 $table->unsignedMediumInteger('votes');
@@ -1131,7 +1131,7 @@ $table->unsignedMediumInteger('votes');
 <a name="column-method-unsignedSmallInteger"></a>
 #### `unsignedSmallInteger()` {.collection-method}
 
-ينشئ التابع `unsignedSmallInteger` عمودًا مكافئًا لـ`UNSIGNED SMALLINT`:
+تنشئ الدالة `unsignedSmallInteger` عمودًا مكافئًا لـ`UNSIGNED SMALLINT`:
 
 ```php
 $table->unsignedSmallInteger('votes');
@@ -1140,7 +1140,7 @@ $table->unsignedSmallInteger('votes');
 <a name="column-method-unsignedTinyInteger"></a>
 #### `unsignedTinyInteger()` {.collection-method}
 
-ينشئ التابع `unsignedTinyInteger` عمودًا مكافئًا لـ`UNSIGNED TINYINT`:
+تنشئ الدالة `unsignedTinyInteger` عمودًا مكافئًا لـ`UNSIGNED TINYINT`:
 
 ```php
 $table->unsignedTinyInteger('votes');
@@ -1149,9 +1149,9 @@ $table->unsignedTinyInteger('votes');
 <a name="column-method-ulidMorphs"></a>
 #### `ulidMorphs()` {.collection-method}
 
-التابع `ulidMorphs` تابع مساعد يضيف عمودًا مكافئًا لـ`VARCHAR` باسم `{column}_type` وعمودًا مكافئًا لـ`CHAR(26)` باسم `{column}_id`.
+الدالة `ulidMorphs` دالة مساعدة تضيف عمودًا مكافئًا لـ`VARCHAR` باسم `{column}_type` وعمودًا مكافئًا لـ`CHAR(26)` باسم `{column}_id`.
 
-هذا التابع مخصص لتعريف الأعمدة اللازمة لـ[علاقة Eloquent](/docs/{{version}}/eloquent-relationships) متعددة الأشكال (polymorphic) تستخدم معرّفات ULID. في المثال التالي سيُنشأ العمودان `taggable_type` و`taggable_id`:
+هذه الدالة مخصصة لتعريف الأعمدة اللازمة لـ[علاقة (relationship) Eloquent](/docs/{{version}}/eloquent-relationships) polymorphic تستخدم معرّفات ULID. في المثال التالي سيُنشأ العمودان `taggable_type` و`taggable_id`:
 
 ```php
 $table->ulidMorphs('taggable');
@@ -1160,9 +1160,9 @@ $table->ulidMorphs('taggable');
 <a name="column-method-uuidMorphs"></a>
 #### `uuidMorphs()` {.collection-method}
 
-التابع `uuidMorphs` تابع مساعد يضيف عمودًا مكافئًا لـ`VARCHAR` باسم `{column}_type` وعمودًا مكافئًا لـ`CHAR(36)` باسم `{column}_id`.
+الدالة `uuidMorphs` دالة مساعدة تضيف عمودًا مكافئًا لـ`VARCHAR` باسم `{column}_type` وعمودًا مكافئًا لـ`CHAR(36)` باسم `{column}_id`.
 
-هذا التابع مخصص لتعريف الأعمدة اللازمة لـ[علاقة Eloquent متعددة الأشكال](/docs/{{version}}/eloquent-relationships#polymorphic-relationships) تستخدم معرّفات UUID. في المثال التالي سيُنشأ العمودان `taggable_type` و`taggable_id`:
+هذه الدالة مخصصة لتعريف الأعمدة اللازمة لـ[علاقة (relationship) Eloquent polymorphic](/docs/{{version}}/eloquent-relationships#polymorphic-relationships) تستخدم معرّفات UUID. في المثال التالي سيُنشأ العمودان `taggable_type` و`taggable_id`:
 
 ```php
 $table->uuidMorphs('taggable');
@@ -1171,7 +1171,7 @@ $table->uuidMorphs('taggable');
 <a name="column-method-ulid"></a>
 #### `ulid()` {.collection-method}
 
-ينشئ التابع `ulid` عمودًا مكافئًا لـ`ULID`:
+تنشئ الدالة `ulid` عمودًا مكافئًا لـ`ULID`:
 
 ```php
 $table->ulid('id');
@@ -1180,7 +1180,7 @@ $table->ulid('id');
 <a name="column-method-uuid"></a>
 #### `uuid()` {.collection-method}
 
-ينشئ التابع `uuid` عمودًا مكافئًا لـ`UUID`:
+تنشئ الدالة `uuid` عمودًا مكافئًا لـ`UUID`:
 
 ```php
 $table->uuid('id');
@@ -1189,7 +1189,7 @@ $table->uuid('id');
 <a name="column-method-vector"></a>
 #### `vector()` {.collection-method}
 
-ينشئ التابع `vector` عمودًا مكافئًا لـ`vector`:
+تنشئ الدالة `vector` عمودًا مكافئًا لـ`vector`:
 
 ```php
 $table->vector('embedding', dimensions: 1536);
@@ -1201,7 +1201,7 @@ $table->vector('embedding', dimensions: 1536);
 Schema::ensureVectorExtensionExists();
 ```
 
-ولتسريع [استعلامات تشابه المتجهات](/docs/{{version}}/queries#vector-similarity-clauses)، يمكنك إضافة فهرس متجهات إلى العمود. فاستدعاء التابع `index` على عمود `vector` ينشئ فهرس متجهات يستخدم مسافة جيب التمام (cosine distance):
+ولتسريع [الـ queries الخاصة بتشابه المتجهات](/docs/{{version}}/queries#vector-similarity-clauses)، يمكنك إضافة فهرس (index) متجهات إلى العمود. فاستدعاء الدالة `index` على عمود `vector` ينشئ فهرس متجهات يستخدم مسافة جيب التمام (cosine distance):
 
 ```php
 $table->vector('embedding', dimensions: 1536)->index();
@@ -1210,7 +1210,7 @@ $table->vector('embedding', dimensions: 1536)->index();
 <a name="column-method-year"></a>
 #### `year()` {.collection-method}
 
-ينشئ التابع `year` عمودًا مكافئًا لـ`YEAR`:
+تنشئ الدالة `year` عمودًا مكافئًا لـ`YEAR`:
 
 ```php
 $table->year('birth_year');
@@ -1219,7 +1219,7 @@ $table->year('birth_year');
 <a name="column-modifiers"></a>
 ### معدّلات الأعمدة
 
-إضافةً إلى أنواع الأعمدة المذكورة أعلاه، توجد عدة «معدّلات» (modifiers) للأعمدة يمكنك استخدامها عند إضافة عمود إلى جدول في قاعدة البيانات. فعلى سبيل المثال، لجعل العمود «يقبل `null`» يمكنك استخدام التابع `nullable`:
+إضافةً إلى أنواع (type) الأعمدة المذكورة أعلاه، توجد عدة «معدّلات» (modifiers) للأعمدة يمكنك استخدامها عند إضافة عمود إلى جدول في قاعدة البيانات. فعلى سبيل المثال، لجعل العمود «يقبل `null`» يمكنك استخدام الدالة `nullable`:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1230,39 +1230,39 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-يحتوي الجدول التالي على جميع معدّلات الأعمدة المتاحة. ولا تشمل هذه القائمة [معدّلات الفهارس](#creating-indexes):
+يحتوي الجدول التالي على جميع معدّلات الأعمدة المتاحة. ولا تشمل هذه القائمة [معدّلات الفهارس (index)](#creating-indexes):
 
 <div class="overflow-auto">
 
 | المعدّل                             | الوصف                                                                                          |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `->after('column')`                 | يضع العمود «بعد» عمود آخر (MariaDB / MySQL).                                                   |
+| `->after('column')`                 | يضع العمود «بعد» عمود آخر في MariaDB / MySQL.                                                   |
 | `->autoIncrement()`                 | يجعل أعمدة `INTEGER` ذات ترقيم تلقائي (مفتاح أساسي).                                           |
-| `->charset('utf8mb4')`              | يحدّد مجموعة محارف للعمود (MariaDB / MySQL).                                                   |
+| `->charset('utf8mb4')`              | يحدّد مجموعة محارف للعمود في MariaDB / MySQL.                                                   |
 | `->collation('utf8mb4_unicode_ci')` | يحدّد ترتيب مقارنة (collation) للعمود.                                                         |
-| `->comment('my comment')`           | يضيف تعليقًا إلى عمود (MariaDB / MySQL / PostgreSQL).                                          |
+| `->comment('my comment')`           | يضيف تعليقًا إلى عمود في MariaDB / MySQL / PostgreSQL.                                          |
 | `->default($value)`                 | يحدّد قيمة «افتراضية» للعمود.                                                                  |
-| `->first()`                         | يضع العمود «أولًا» في الجدول (MariaDB / MySQL).                                                |
-| `->from($integer)`                  | يحدّد القيمة الابتدائية لحقل الترقيم التلقائي (MariaDB / MySQL / PostgreSQL).                   |
-| `->instant()`                       | يضيف العمود أو يعدّله بعملية فورية (MySQL).                                                    |
-| `->invisible()`                     | يجعل العمود «غير مرئي» لاستعلامات `SELECT *` (MariaDB / MySQL).                                |
-| `->lock($mode)`                     | يحدّد وضع القفل لعملية العمود (MySQL).                                                         |
+| `->first()`                         | يضع العمود «أولًا» في الجدول في MariaDB / MySQL.                                                |
+| `->from($integer)`                  | يحدّد القيمة الابتدائية لحقل الترقيم التلقائي في MariaDB / MySQL / PostgreSQL.                   |
+| `->instant()`                       | يضيف العمود أو يعدّله بعملية فورية في MySQL.                                                    |
+| `->invisible()`                     | يجعل العمود «غير مرئي» للـ queries `SELECT *` في MariaDB / MySQL.                                |
+| `->lock($mode)`                     | يحدّد وضع القفل لعملية العمود في MySQL.                                                         |
 | `->nullable($value = true)`         | يسمح بإدراج قيم `NULL` في العمود.                                                              |
-| `->storedAs($expression)`           | ينشئ عمودًا مولّدًا مخزَّنًا (MariaDB / MySQL / PostgreSQL / SQLite).                          |
-| `->unsigned()`                      | يجعل أعمدة `INTEGER` من النوع `UNSIGNED` (MariaDB / MySQL).                                    |
-| `->using($expression)`              | يحدّد تعبير تحويل نوع عند تغيير نوع العمود (PostgreSQL).                                       |
+| `->storedAs($expression)`           | ينشئ عمودًا مولّدًا مخزَّنًا في MariaDB / MySQL / PostgreSQL / SQLite.                          |
+| `->unsigned()`                      | يجعل أعمدة `INTEGER` من النوع `UNSIGNED` في MariaDB / MySQL.                                    |
+| `->using($expression)`              | يحدّد تعبير (expression) casting عند تغيير نوع العمود في PostgreSQL.                                       |
 | `->useCurrent()`                    | يجعل أعمدة `TIMESTAMP` تستخدم `CURRENT_TIMESTAMP` قيمةً افتراضية.                              |
-| `->useCurrentOnUpdate()`            | يجعل أعمدة `TIMESTAMP` تستخدم `CURRENT_TIMESTAMP` عند تحديث السجل (MariaDB / MySQL).           |
-| `->virtualAs($expression)`          | ينشئ عمودًا مولّدًا افتراضيًا (virtual) (MariaDB / MySQL / SQLite).                            |
-| `->generatedAs($expression)`        | ينشئ عمود هوية (identity) بخيارات تسلسل محددة (PostgreSQL).                                    |
-| `->always()`                        | يحدّد أسبقية قيم التسلسل على المدخلات في عمود الهوية (PostgreSQL).                             |
+| `->useCurrentOnUpdate()`            | يجعل أعمدة `TIMESTAMP` تستخدم `CURRENT_TIMESTAMP` عند تحديث السجل في MariaDB / MySQL.           |
+| `->virtualAs($expression)`          | ينشئ عمودًا مولّدًا افتراضيًا (virtual) في MariaDB / MySQL / SQLite.                            |
+| `->generatedAs($expression)`        | ينشئ عمود هوية (identity) بخيارات تسلسل محددة في PostgreSQL.                                    |
+| `->always()`                        | يحدّد أسبقية قيم التسلسل على المدخلات في عمود الهوية في PostgreSQL.                             |
 
 </div>
 
 <a name="default-expressions"></a>
 #### التعبيرات الافتراضية
 
-يقبل المعدّل `default` قيمة أو نسخة من `Illuminate\Database\Query\Expression`. واستخدام نسخة `Expression` يمنع Laravel من وضع القيمة بين علامتي اقتباس، ويتيح لك استخدام دوال خاصة بقاعدة البيانات. ومن الحالات التي يفيد فيها ذلك بوجه خاص حين تحتاج إلى تعيين قيم افتراضية لأعمدة JSON:
+يقبل المعدّل `default` قيمة أو نسخة (instance) من `Illuminate\Database\Query\Expression`. واستخدام نسخة `Expression` يمنع Laravel من وضع القيمة بين علامتي اقتباس، ويتيح لك استخدام دوال (function) خاصة بقاعدة البيانات. ومن الحالات التي يفيد فيها ذلك بوجه خاص حين تحتاج إلى تعيين قيم افتراضية لأعمدة JSON:
 
 ```php
 <?php
@@ -1289,12 +1289,12 @@ return new class extends Migration
 ```
 
 > [!NOTE]
-> يعتمد دعم التعبيرات الافتراضية على مشغّل قاعدة بياناتك وإصدارها ونوع الحقل. يُرجى مراجعة توثيق قاعدة بياناتك.
+> يعتمد دعم التعبيرات (expression) الافتراضية على الـ driver الخاص بقاعدة بياناتك وإصدارها ونوع (type) الحقل. يُرجى مراجعة توثيق قاعدة بياناتك.
 
 <a name="column-order"></a>
 #### ترتيب الأعمدة
 
-عند استخدام قاعدة بيانات MariaDB أو MySQL، يمكن استخدام التابع `after` لإضافة أعمدة بعد عمود موجود في المخطط:
+عند استخدام قاعدة بيانات MariaDB أو MySQL، يمكن استخدام الدالة `after` لإضافة أعمدة بعد عمود موجود في الـ schema:
 
 ```php
 $table->after('password', function (Blueprint $table) {
@@ -1307,20 +1307,20 @@ $table->after('password', function (Blueprint $table) {
 <a name="instant-column-operations"></a>
 #### عمليات الأعمدة الفورية
 
-عند استخدام MySQL، يمكنك ربط المعدّل `instant` بتعريف العمود للإشارة إلى أن العمود يجب أن يُضاف أو يُعدَّل باستخدام خوارزمية «instant» في MySQL. تتيح هذه الخوارزمية تنفيذ بعض تغييرات المخطط دون إعادة بناء الجدول بالكامل، فتصبح شبه فورية مهما كان حجم الجدول:
+عند استخدام MySQL، يمكنك ربط المعدّل `instant` بتعريف العمود للإشارة إلى أن العمود يجب أن يُضاف أو يُعدَّل باستخدام خوارزمية «instant» في MySQL. تتيح هذه الخوارزمية تنفيذ بعض تغييرات الـ schema دون إعادة بناء الجدول بالكامل، فتصبح شبه فورية مهما كان حجم الجدول:
 
 ```php
 $table->string('name')->nullable()->instant();
 ```
 
-لا تستطيع الإضافة الفورية للأعمدة إلا إلحاق الأعمدة بنهاية الجدول، لذلك لا يمكن دمج المعدّل `instant` مع المعدّل `after` أو `first`. إضافةً إلى ذلك، لا تدعم هذه الخوارزمية جميع أنواع الأعمدة أو العمليات. فإذا كانت العملية المطلوبة غير متوافقة، فسيرمي MySQL خطأً.
+لا تستطيع الإضافة الفورية للأعمدة إلا إلحاق الأعمدة بنهاية الجدول، لذلك لا يمكن دمج المعدّل `instant` مع المعدّل `after` أو `first`. إضافةً إلى ذلك، لا تدعم هذه الخوارزمية جميع أنواع (type) الأعمدة أو العمليات. فإذا كانت العملية المطلوبة غير متوافقة، فسيرمي MySQL خطأً.
 
 يُرجى مراجعة [توثيق MySQL](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html) لمعرفة العمليات المتوافقة مع تعديلات الأعمدة الفورية.
 
 <a name="ddl-locking"></a>
 #### قفل DDL
 
-عند استخدام MySQL، يمكنك ربط المعدّل `lock` بتعريفات الأعمدة أو الفهارس أو المفاتيح الأجنبية للتحكم في قفل الجدول أثناء عمليات المخطط. يدعم MySQL عدة أوضاع للقفل: يسمح `none` بالقراءة والكتابة بالتزامن (concurrently)، ويسمح `shared` بالقراءة بالتزامن ويمنع الكتابة، ويمنع `exclusive` كل وصول بالتزامن، ويترك `default` لـMySQL اختيار الوضع الأنسب:
+عند استخدام MySQL، يمكنك ربط المعدّل `lock` بتعريفات الأعمدة أو الفهارس (index) أو المفاتيح الأجنبية (foreign key) للتحكم في قفل الجدول أثناء عمليات الـ schema. يدعم MySQL عدة أوضاع للقفل: يسمح `none` بالقراءة والكتابة بالتزامن (concurrently)، ويسمح `shared` بالقراءة بالتزامن ويمنع الكتابة، ويمنع `exclusive` كل وصول بالتزامن، ويترك `default` لـ MySQL اختيار الوضع الأنسب:
 
 ```php
 $table->string('name')->lock('none');
@@ -1328,7 +1328,7 @@ $table->string('name')->lock('none');
 $table->index('email')->lock('shared');
 ```
 
-إذا كان وضع القفل المطلوب غير متوافق مع العملية، فسيرمي MySQL خطأً. ويمكن دمج المعدّل `lock` مع المعدّل `instant` لتحسين تغييرات المخطط أكثر:
+إذا كان وضع القفل المطلوب غير متوافق مع العملية، فسيرمي MySQL خطأً. ويمكن دمج المعدّل `lock` مع المعدّل `instant` لتحسين تغييرات الـ schema أكثر:
 
 ```php
 $table->string('name')->instant()->lock('none');
@@ -1337,7 +1337,7 @@ $table->string('name')->instant()->lock('none');
 <a name="modifying-columns"></a>
 ### تعديل الأعمدة
 
-يتيح لك التابع `change` تعديل نوع الأعمدة الموجودة وخصائصها. فمثلًا، قد ترغب في زيادة حجم عمود `string`. ولنرَ التابع `change` عمليًا، سنزيد حجم العمود `name` من 25 إلى 50. وللقيام بذلك، نعرّف الحالة الجديدة للعمود ثم نستدعي التابع `change`:
+تتيح لك الدالة `change` تعديل نوع (type) الأعمدة الموجودة وسماتها (attribute). فمثلًا، قد ترغب في زيادة حجم عمود `string`. ولنرَ الدالة `change` عمليًا، سنزيد حجم العمود `name` من 25 إلى 50. وللقيام بذلك، نعرّف الحالة (state) الجديدة للعمود ثم نستدعي الدالة `change`:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1345,7 +1345,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-عند تعديل عمود، يجب أن تضمّن في تعريف العمود صراحةً جميع المعدّلات التي تريد الإبقاء عليها، فأي خاصية لا تذكرها ستُحذف. فعلى سبيل المثال، للإبقاء على الخصائص `unsigned` و`default` و`comment`، يجب استدعاء كل معدّل صراحةً عند تغيير العمود:
+عند تعديل عمود، يجب أن تضمّن في تعريف العمود صراحةً جميع المعدّلات التي تريد الإبقاء عليها، فأي سمة لا تذكرها ستُحذف. فعلى سبيل المثال، للإبقاء على السمات `unsigned` و`default` و`comment`، يجب استدعاء كل معدّل صراحةً عند تغيير العمود:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1353,7 +1353,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-لا يغيّر التابع `change` فهارس العمود. لذلك يمكنك استخدام معدّلات الفهارس لإضافة فهرس أو حذفه صراحةً عند تعديل العمود:
+لا تغيّر الدالة `change` فهارس (index) العمود. لذلك يمكنك استخدام معدّلات الفهارس لإضافة فهرس أو حذفه صراحةً عند تعديل العمود:
 
 ```php
 // Add an index...
@@ -1366,7 +1366,7 @@ $table->char('postal_code', 10)->unique(false)->change();
 <a name="postgresql-column-modifications"></a>
 #### تعديلات الأعمدة في PostgreSQL
 
-عند تغيير نوع عمود في PostgreSQL، يمكنك استخدام المعدّل `using` لتحديد التعبير المستخدم في تحويل القيم الموجودة:
+عند تغيير نوع (type) عمود في PostgreSQL، يمكنك استخدام المعدّل `using` لتحديد التعبير (expression) المستخدم في تحويل القيم الموجودة:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1377,7 +1377,7 @@ Schema::table('users', function (Blueprint $table) {
 <a name="renaming-columns"></a>
 ### إعادة تسمية الأعمدة
 
-لإعادة تسمية عمود، يمكنك استخدام التابع `renameColumn` الذي يوفّره منشئ المخططات:
+لإعادة تسمية عمود، يمكنك استخدام الدالة `renameColumn` التي يوفّرها الـ schema builder:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1388,7 +1388,7 @@ Schema::table('users', function (Blueprint $table) {
 <a name="dropping-columns"></a>
 ### حذف الأعمدة
 
-لحذف عمود، يمكنك استخدام التابع `dropColumn` في منشئ المخططات:
+لحذف عمود، يمكنك استخدام الدالة `dropColumn` في الـ schema builder:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1396,7 +1396,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-ويمكنك حذف عدة أعمدة من جدول بتمرير مصفوفة بأسماء الأعمدة إلى التابع `dropColumn`:
+ويمكنك حذف عدة أعمدة من جدول بتمرير مصفوفة (array) بأسماء الأعمدة إلى الدالة `dropColumn`:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1407,7 +1407,7 @@ Schema::table('users', function (Blueprint $table) {
 <a name="available-command-aliases"></a>
 #### الأسماء المستعارة المتاحة للأوامر
 
-يوفّر Laravel عدة توابع مريحة تتعلق بحذف الأنواع الشائعة من الأعمدة. ويرد وصف كل من هذه التوابع في الجدول التالي:
+يوفّر Laravel عدة دوال صنف (method) مريحة تتعلق بحذف الأنواع (type) الشائعة من الأعمدة. ويرد وصف كل من هذه الدوال في الجدول التالي:
 
 <div class="overflow-auto">
 
@@ -1416,9 +1416,9 @@ Schema::table('users', function (Blueprint $table) {
 | `$table->dropMorphs('morphable');`  | يحذف العمودين `morphable_type` و`morphable_id`.       |
 | `$table->dropRememberToken();`      | يحذف العمود `remember_token`.                         |
 | `$table->dropSoftDeletes();`        | يحذف العمود `deleted_at`.                             |
-| `$table->dropSoftDeletesTz();`      | اسم مستعار للتابع `dropSoftDeletes()`.                 |
+| `$table->dropSoftDeletesTz();`      | اسم مستعار (alias) للدالة `dropSoftDeletes()`.                 |
 | `$table->dropTimestamps();`         | يحذف العمودين `created_at` و`updated_at`.             |
-| `$table->dropTimestampsTz();`       | اسم مستعار للتابع `dropTimestamps()`.                 |
+| `$table->dropTimestampsTz();`       | اسم مستعار للدالة `dropTimestamps()`.                 |
 
 </div>
 
@@ -1428,7 +1428,7 @@ Schema::table('users', function (Blueprint $table) {
 <a name="creating-indexes"></a>
 ### إنشاء الفهارس
 
-يدعم منشئ المخططات في Laravel عدة أنواع من الفهارس. ينشئ المثال التالي عمودًا جديدًا باسم `email` ويحدّد أن قيمه يجب أن تكون فريدة. ولإنشاء الفهرس، يمكننا ربط التابع `unique` بتعريف العمود:
+يدعم الـ schema builder في Laravel عدة أنواع (type) من الفهارس (index). ينشئ المثال التالي عمودًا جديدًا باسم `email` ويحدّد أن قيمه يجب أن تكون فريدة. ولإنشاء الفهرس، يمكننا ربط الدالة `unique` بتعريف العمود:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1439,19 +1439,19 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-وبدلًا من ذلك، يمكنك إنشاء الفهرس بعد تعريف العمود. وللقيام بذلك، استدعِ التابع `unique` على مخطط الجدول (blueprint) في منشئ المخططات. يقبل هذا التابع اسم العمود الذي يجب أن يحصل على فهرس فريد:
+وبدلًا من ذلك، يمكنك إنشاء الفهرس بعد تعريف العمود. وللقيام بذلك، استدعِ الدالة `unique` على مخطط الجدول (blueprint) في الـ schema builder. تقبل هذه الدالة اسم العمود الذي يجب أن يحصل على فهرس فريد:
 
 ```php
 $table->unique('email');
 ```
 
-بل يمكنك تمرير مصفوفة من الأعمدة إلى تابع الفهرس لإنشاء فهرس مركّب (compound أو composite):
+بل يمكنك تمرير مصفوفة (array) من الأعمدة إلى دالة الصنف (method) الخاصة بالفهرس لإنشاء فهرس مركّب (compound أو composite):
 
 ```php
 $table->index(['account_id', 'created_at']);
 ```
 
-عند إنشاء فهرس، سيولّد Laravel تلقائيًا اسمًا له بناءً على الجدول وأسماء الأعمدة ونوع الفهرس، لكن يمكنك تمرير وسيط ثانٍ إلى التابع لتحديد اسم الفهرس بنفسك:
+عند إنشاء فهرس، سيولّد Laravel تلقائيًا اسمًا له بناءً على الجدول وأسماء الأعمدة ونوع الفهرس، لكن يمكنك تمرير وسيط (argument) ثانٍ إلى الدالة لتحديد اسم الفهرس بنفسك:
 
 ```php
 $table->unique('email', 'unique_email');
@@ -1460,13 +1460,13 @@ $table->unique('email', 'unique_email');
 <a name="available-index-types"></a>
 #### أنواع الفهارس المتاحة
 
-يوفّر صنف مخطط الجدول (blueprint) في منشئ المخططات توابع لإنشاء كل نوع من الفهارس التي يدعمها Laravel. ويقبل كل تابع فهرس وسيطًا ثانيًا اختياريًا لتحديد اسم الفهرس. فإذا حُذف، فسيُشتق الاسم من اسم الجدول وأسماء العمود أو الأعمدة المستخدمة في الفهرس ومن نوع الفهرس. ويرد وصف كل توابع الفهارس المتاحة في الجدول التالي:
+يوفّر صنف (class) مخطط الجدول (blueprint) في الـ schema builder دوال صنف (method) لإنشاء كل نوع (type) من الفهارس (index) التي يدعمها Laravel. وتقبل كل دالة فهرس وسيطًا (argument) ثانيًا اختياريًا لتحديد اسم الفهرس. فإذا حُذف، فسيُشتق الاسم من اسم الجدول وأسماء العمود أو الأعمدة المستخدمة في الفهرس ومن نوع الفهرس. ويرد وصف كل دوال الفهارس المتاحة في الجدول التالي:
 
 <div class="overflow-auto">
 
 | الأمر                                            | الوصف                                                          |
 | ------------------------------------------------ | -------------------------------------------------------------- |
-| `$table->primary('id');`                         | يضيف مفتاحًا أساسيًا.                                          |
+| `$table->primary('id');`                         | يضيف مفتاحًا أساسيًا (primary key).                                       |
 | `$table->primary(['id', 'parent_id']);`          | يضيف مفاتيح مركّبة.                                            |
 | `$table->unique('email');`                       | يضيف فهرسًا فريدًا.                                            |
 | `$table->index('state');`                        | يضيف فهرسًا.                                                   |
@@ -1480,7 +1480,7 @@ $table->unique('email', 'unique_email');
 <a name="online-index-creation"></a>
 #### إنشاء الفهارس أثناء عمل الجدول
 
-افتراضيًا، قد يؤدي إنشاء فهرس على جدول كبير إلى قفل الجدول ومنع القراءة أو الكتابة أثناء بناء الفهرس. وعند استخدام PostgreSQL أو SQL Server، يمكنك ربط التابع `online` بتعريف الفهرس لإنشائه دون قفل الجدول، فيستمر تطبيقك في قراءة البيانات وكتابتها أثناء إنشاء الفهرس:
+افتراضيًا، قد يؤدي إنشاء فهرس (index) على جدول كبير إلى قفل الجدول ومنع القراءة أو الكتابة أثناء بناء الفهرس. وعند استخدام PostgreSQL أو SQL Server، يمكنك ربط الدالة `online` بتعريف الفهرس لإنشائه دون قفل الجدول، فيستمر تطبيقك في قراءة البيانات وكتابتها أثناء إنشاء الفهرس:
 
 ```php
 $table->unique('email')->online();
@@ -1488,7 +1488,7 @@ $table->unique('email')->online();
 
 عند استخدام PostgreSQL يضيف ذلك الخيار `CONCURRENTLY` إلى عبارة إنشاء الفهرس. وعند استخدام SQL Server يضيف الخيار `WITH (online = on)`.
 
-وعند استخدام MySQL، يمكنك ربط المعدّل `inplace` بتعريف فهرس أو مفتاح أجنبي لتحديد أن العملية يجب أن تستخدم الخوارزمية `INPLACE`:
+وعند استخدام MySQL، يمكنك ربط المعدّل `inplace` بتعريف فهرس أو مفتاح أجنبي (foreign key) لتحديد أن العملية يجب أن تستخدم الخوارزمية `INPLACE`:
 
 ```php
 $table->index('email')->inplace();
@@ -1509,7 +1509,7 @@ $table->index('email')->inplace()->lock('none');
 <a name="renaming-indexes"></a>
 ### إعادة تسمية الفهارس
 
-لإعادة تسمية فهرس، يمكنك استخدام التابع `renameIndex` الذي يوفّره مخطط الجدول (blueprint) في منشئ المخططات. يقبل هذا التابع اسم الفهرس الحالي وسيطًا أول، والاسم المطلوب وسيطًا ثانيًا:
+لإعادة تسمية فهرس (index)، يمكنك استخدام الدالة `renameIndex` التي يوفّرها مخطط الجدول (blueprint) في الـ schema builder. تقبل هذه الدالة اسم الفهرس الحالي وسيطًا (argument) أول، والاسم المطلوب وسيطًا ثانيًا:
 
 ```php
 $table->renameIndex('from', 'to');
@@ -1518,13 +1518,13 @@ $table->renameIndex('from', 'to');
 <a name="dropping-indexes"></a>
 ### حذف الفهارس
 
-لحذف فهرس، يجب أن تحدد اسمه. وافتراضيًا يعيّن Laravel تلقائيًا اسمًا للفهرس بناءً على اسم الجدول واسم العمود المفهرس ونوع الفهرس. وفيما يلي بعض الأمثلة:
+لحذف فهرس (index)، يجب أن تحدد اسمه. وافتراضيًا يعيّن Laravel تلقائيًا اسمًا للفهرس بناءً على اسم الجدول واسم العمود المفهرس ونوع (type) الفهرس. وفيما يلي بعض الأمثلة:
 
 <div class="overflow-auto">
 
 | الأمر                                                         | الوصف                                                       |
 | ------------------------------------------------------------- | ----------------------------------------------------------- |
-| `$table->dropPrimary('users_id_primary');`                    | يحذف مفتاحًا أساسيًا من الجدول «users».                     |
+| `$table->dropPrimary('users_id_primary');`                    | يحذف مفتاحًا أساسيًا (primary key) من الجدول «users».                     |
 | `$table->dropUnique('users_email_unique');`                   | يحذف فهرسًا فريدًا من الجدول «users».                       |
 | `$table->dropIndex('geo_state_index');`                       | يحذف فهرسًا أساسيًا (basic) من الجدول «geo».                |
 | `$table->dropFullText('posts_body_fulltext');`                | يحذف فهرس بحث نصي كامل من الجدول «posts».                   |
@@ -1533,7 +1533,7 @@ $table->renameIndex('from', 'to');
 
 </div>
 
-إذا مرّرت مصفوفة من الأعمدة إلى تابع يحذف الفهارس، فسيُولَّد اسم الفهرس وفق الاصطلاح بناءً على اسم الجدول والأعمدة ونوع الفهرس:
+إذا مرّرت مصفوفة (array) من الأعمدة إلى دالة صنف (method) تحذف الفهارس، فسيُولَّد اسم الفهرس وفق الاصطلاح بناءً على اسم الجدول والأعمدة ونوع الفهرس:
 
 ```php
 Schema::table('geo', function (Blueprint $table) {
@@ -1544,7 +1544,7 @@ Schema::table('geo', function (Blueprint $table) {
 <a name="foreign-key-constraints"></a>
 ### قيود المفاتيح الأجنبية
 
-يدعم Laravel أيضًا إنشاء قيود المفاتيح الأجنبية، وهي تُستخدم لفرض سلامة المراجع (referential integrity) على مستوى قاعدة البيانات. فعلى سبيل المثال، لنعرّف عمودًا باسم `user_id` في الجدول `posts` يشير إلى العمود `id` في الجدول `users`:
+يدعم Laravel أيضًا إنشاء قيود (constraint) المفاتيح الأجنبية (foreign key)، وهي تُستخدم لفرض سلامة المراجع (referential integrity) على مستوى قاعدة البيانات. فعلى سبيل المثال، لنعرّف عمودًا باسم `user_id` في الجدول `posts` يشير إلى العمود `id` في الجدول `users`:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1557,7 +1557,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-وبما أن هذه الصياغة مطوّلة نوعًا ما، يوفّر Laravel توابع إضافية أكثر اختصارًا تعتمد على الاصطلاحات لتوفير تجربة أفضل للمطور. فعند استخدام التابع `foreignId` لإنشاء العمود، يمكن إعادة كتابة المثال أعلاه هكذا:
+وبما أن هذه الصياغة (syntax) مطوّلة نوعًا ما، يوفّر Laravel دوال صنف (method) إضافية أكثر اختصارًا تعتمد على الاصطلاحات لتوفير تجربة أفضل للمطور. فعند استخدام الدالة `foreignId` لإنشاء العمود، يمكن إعادة كتابة المثال أعلاه هكذا:
 
 ```php
 Schema::table('posts', function (Blueprint $table) {
@@ -1565,7 +1565,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-ينشئ التابع `foreignId` عمودًا مكافئًا لـ`UNSIGNED BIGINT`، بينما يستخدم التابع `constrained` الاصطلاحات لتحديد الجدول والعمود المشار إليهما. وإذا كان اسم جدولك لا يطابق اصطلاحات Laravel، فيمكنك تمريره يدويًا إلى التابع `constrained`. وإضافةً إلى ذلك، يمكنك تحديد الاسم الذي يجب إسناده إلى الفهرس المُولَّد:
+تنشئ الدالة `foreignId` عمودًا مكافئًا لـ`UNSIGNED BIGINT`، بينما تستخدم الدالة `constrained` الاصطلاحات لتحديد الجدول والعمود المشار إليهما. وإذا كان اسم جدولك لا يطابق اصطلاحات Laravel، فيمكنك تمريره يدويًا إلى الدالة `constrained`. وإضافةً إلى ذلك، يمكنك تحديد الاسم الذي يجب إسناده إلى الفهرس (index) المُولَّد:
 
 ```php
 Schema::table('posts', function (Blueprint $table) {
@@ -1575,7 +1575,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-ويمكنك أيضًا تحديد الإجراء المطلوب للخاصيتين «on delete» و«on update» في القيد:
+ويمكنك أيضًا تحديد الإجراء المطلوب للخاصيتين (property) «on delete» و«on update» في القيد:
 
 ```php
 $table->foreignId('user_id')
@@ -1588,20 +1588,20 @@ $table->foreignId('user_id')
 
 <div class="overflow-auto">
 
-| التابع                        | الوصف                                             |
+| الدالة                        | الوصف                                             |
 | ----------------------------- | ------------------------------------------------- |
 | `$table->cascadeOnUpdate();`  | تنتقل التحديثات تتابعيًا (cascade).               |
 | `$table->restrictOnUpdate();` | تُقيَّد التحديثات.                                |
 | `$table->nullOnUpdate();`     | تضبط التحديثات قيمة المفتاح الأجنبي على null.     |
 | `$table->noActionOnUpdate();` | لا إجراء عند التحديثات.                           |
-| `$table->cascadeOnDelete();`  | تنتقل عمليات الحذف تتابعيًا (cascade).            |
+| `$table->cascadeOnDelete();`  | تنتقل عمليات الحذف تتابعيًا.            |
 | `$table->restrictOnDelete();` | تُقيَّد عمليات الحذف.                             |
 | `$table->nullOnDelete();`     | تضبط عمليات الحذف قيمة المفتاح الأجنبي على null.  |
 | `$table->noActionOnDelete();` | يمنع الحذف إذا وُجدت سجلات تابعة.                 |
 
 </div>
 
-يجب استدعاء أي [معدّلات أعمدة](#column-modifiers) إضافية قبل التابع `constrained`:
+يجب استدعاء أي [معدّلات أعمدة](#column-modifiers) إضافية قبل الدالة `constrained`:
 
 ```php
 $table->foreignId('user_id')
@@ -1612,13 +1612,13 @@ $table->foreignId('user_id')
 <a name="dropping-foreign-keys"></a>
 #### حذف المفاتيح الأجنبية
 
-لحذف مفتاح أجنبي، يمكنك استخدام التابع `dropForeign` مع تمرير اسم قيد المفتاح الأجنبي المراد حذفه وسيطًا. تستخدم قيود المفاتيح الأجنبية اصطلاح التسمية نفسه المستخدم في الفهارس. أي أن اسم قيد المفتاح الأجنبي يعتمد على اسم الجدول وأعمدة القيد، متبوعًا باللاحقة «\_foreign»:
+لحذف مفتاح أجنبي (foreign key)، يمكنك استخدام الدالة `dropForeign` مع تمرير اسم قيد (constraint) المفتاح الأجنبي المراد حذفه وسيطًا (argument). تستخدم قيود المفاتيح الأجنبية اصطلاح التسمية نفسه المستخدم في الفهارس (index). أي أن اسم قيد المفتاح الأجنبي يعتمد على اسم الجدول وأعمدة القيد، متبوعًا باللاحقة «\_foreign»:
 
 ```php
 $table->dropForeign('posts_user_id_foreign');
 ```
 
-وبدلًا من ذلك، يمكنك تمرير مصفوفة تحتوي على اسم العمود الذي يحمل المفتاح الأجنبي إلى التابع `dropForeign`. وستُحوَّل المصفوفة إلى اسم قيد مفتاح أجنبي وفق اصطلاحات تسمية القيود في Laravel:
+وبدلًا من ذلك، يمكنك تمرير مصفوفة (array) تحتوي على اسم العمود الذي يحمل المفتاح الأجنبي إلى الدالة `dropForeign`. وستُحوَّل المصفوفة إلى اسم قيد مفتاح أجنبي وفق اصطلاحات تسمية القيود في Laravel:
 
 ```php
 $table->dropForeign(['user_id']);
@@ -1627,7 +1627,7 @@ $table->dropForeign(['user_id']);
 <a name="toggling-foreign-key-constraints"></a>
 #### تفعيل قيود المفاتيح الأجنبية وتعطيلها
 
-يمكنك تفعيل قيود المفاتيح الأجنبية أو تعطيلها داخل تهجيراتك باستخدام التوابع التالية:
+يمكنك تفعيل قيود (constraint) المفاتيح الأجنبية (foreign key) أو تعطيلها داخل الـ migrations باستخدام دوال الصنف (method) التالية:
 
 ```php
 Schema::enableForeignKeyConstraints();
@@ -1640,25 +1640,25 @@ Schema::withoutForeignKeyConstraints(function () {
 ```
 
 > [!WARNING]
-> يعطّل SQLite قيود المفاتيح الأجنبية افتراضيًا. وعند استخدام SQLite، تأكد من [تفعيل دعم المفاتيح الأجنبية](/docs/{{version}}/database#configuration) في إعدادات قاعدة بياناتك قبل محاولة إنشائها في تهجيراتك.
+> يعطّل SQLite قيود المفاتيح الأجنبية افتراضيًا. وعند استخدام SQLite، تأكد من [تفعيل دعم المفاتيح الأجنبية](/docs/{{version}}/database#configuration) في إعدادات قاعدة بياناتك قبل محاولة إنشائها في الـ migrations.
 
 <a name="events"></a>
 ## الأحداث
 
-للتيسير، تطلق كل عملية تهجير [حدثًا](/docs/{{version}}/events). وباستثناء `SchemaDumped` و`SchemaLoaded`، تنفّذ (implement) جميع الأحداث التالية الواجهة (interface) المسماة `Illuminate\Contracts\Database\Events\MigrationEvent`:
+للتيسير، تعمل كل عملية migration dispatch لـ[حدث (event)](/docs/{{version}}/events). وباستثناء `SchemaDumped` و`SchemaLoaded`، تنفّذ (implement) جميع الأحداث التالية الواجهة (interface) المسماة `Illuminate\Contracts\Database\Events\MigrationEvent`:
 
 <div class="overflow-auto">
 
 | الصنف                                            | الوصف                                            |
 | ------------------------------------------------ | ------------------------------------------------ |
 | `Illuminate\Database\Events\DatabaseRefreshed`   | انتهى تنفيذ الأمر `migrate:fresh` أو `migrate:refresh`. |
-| `Illuminate\Database\Events\MigrationsStarted`   | دفعة من التهجيرات على وشك التنفيذ.                 |
-| `Illuminate\Database\Events\MigrationsEnded`     | انتهت دفعة من التهجيرات.                         |
-| `Illuminate\Database\Events\MigrationStarted`    | تهجير واحد على وشك التنفيذ.                        |
-| `Illuminate\Database\Events\MigrationEnded`      | انتهى تهجير واحد.                                |
-| `Illuminate\Database\Events\MigrationFailed`     | فشل تهجير واحد.                                  |
-| `Illuminate\Database\Events\NoPendingMigrations` | لم يجد أمر التهجير أي تهجيرات معلّقة.            |
-| `Illuminate\Database\Events\SchemaDumped`        | انتهى تفريغ مخطط قاعدة البيانات.                 |
-| `Illuminate\Database\Events\SchemaLoaded`        | حُمِّل تفريغ موجود لمخطط قاعدة البيانات.         |
+| `Illuminate\Database\Events\MigrationsStarted`   | على وشك تنفيذ batch من الـ migrations.                 |
+| `Illuminate\Database\Events\MigrationsEnded`     | انتهى batch من الـ migrations.                         |
+| `Illuminate\Database\Events\MigrationStarted`    | على وشك تنفيذ migration واحد.                        |
+| `Illuminate\Database\Events\MigrationEnded`      | انتهى migration واحد.                                |
+| `Illuminate\Database\Events\MigrationFailed`     | فشل migration واحد.                                  |
+| `Illuminate\Database\Events\NoPendingMigrations` | لم يجد أمر الـ migration أي migrations معلّقة.            |
+| `Illuminate\Database\Events\SchemaDumped`        | انتهى تفريغ الـ schema لقاعدة البيانات.                 |
+| `Illuminate\Database\Events\SchemaLoaded`        | حُمِّل تفريغ موجود للـ schema لقاعدة البيانات.         |
 
 </div>

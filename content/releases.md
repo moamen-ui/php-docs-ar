@@ -7,14 +7,14 @@
 <a name="versioning-scheme"></a>
 ## نظام الإصدارات
 
-يتبع Laravel وحزمه الرسمية الأخرى نظام [الإصدارات الدلالية (Semantic Versioning)](https://semver.org). تصدر الإصدارات الرئيسية من إطار العمل كل عام (في الربع الأول تقريبًا)، بينما قد تصدر الإصدارات الفرعية وإصدارات الإصلاح بمعدل قد يصل إلى مرة كل أسبوع. ولا ينبغي **أبدًا** أن تتضمن الإصدارات الفرعية وإصدارات الإصلاح تغييرات كاسرة (breaking changes).
+يتبع Laravel والـ packages الرسمية الأخرى التابعة له نظام [الإصدارات الدلالية (Semantic Versioning)](https://semver.org). تصدر الإصدارات الرئيسية من إطار العمل (framework) كل عام (في الربع الأول تقريبًا)، بينما قد تصدر الإصدارات الفرعية وإصدارات الإصلاح بمعدل قد يصل إلى مرة كل أسبوع. ولا ينبغي **أبدًا** أن تتضمن الإصدارات الفرعية وإصدارات الإصلاح تغييرات كاسرة (breaking change).
 
-عند الإشارة إلى إطار عمل Laravel أو أحد مكوّناته من تطبيقك أو من حزمتك، استخدم دائمًا قيد إصدار مثل `^13.0`، لأن الإصدارات الرئيسية من Laravel تتضمن فعلًا تغييرات كاسرة. ومع ذلك، نحرص دائمًا على أن تتمكن من الانتقال إلى إصدار رئيسي جديد في يوم واحد أو أقل.
+عند الإشارة إلى إطار عمل Laravel أو الـ components الخاصة به من تطبيقك أو من الـ package، استخدم دائمًا قيدًا (constraint) للإصدار مثل `^13.0`، لأن الإصدارات الرئيسية من Laravel تتضمن فعلًا تغييرات كاسرة. ومع ذلك، نحرص دائمًا على أن تتمكن من الانتقال إلى إصدار رئيسي جديد في يوم واحد أو أقل.
 
 <a name="named-arguments"></a>
 #### الوسائط المسمّاة
 
-[الوسائط المسمّاة (Named arguments)](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments) غير مشمولة بإرشادات التوافق مع الإصدارات السابقة في Laravel. فقد نختار إعادة تسمية معاملات الدوال عند الحاجة لتحسين شيفرة Laravel. لذلك ينبغي استخدام الوسائط المسمّاة عند استدعاء توابع Laravel بحذر، مع إدراك أن أسماء المعاملات قد تتغير في المستقبل.
+[الوسائط (argument) المسمّاة](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments) غير مشمولة بإرشادات التوافق مع الإصدارات السابقة في Laravel. فقد نختار إعادة تسمية وسائط الدوال (function) عند الحاجة لتحسين شيفرة Laravel. لذلك ينبغي استخدام الوسائط المسمّاة عند استدعاء دوال Laravel بحذر، مع إدراك أن أسماء المعاملات (parameter) قد تتغير في المستقبل.
 
 <a name="support-policy"></a>
 ## سياسة الدعم
@@ -48,12 +48,12 @@
 <a name="laravel-13"></a>
 ## Laravel 13
 
-يواصل Laravel 13 وتيرة الإصدار السنوية لـLaravel، مع التركيز على سير العمل المعتمد على الذكاء الاصطناعي، وقيم افتراضية أقوى، وواجهات برمجية للمطورين أكثر تعبيرًا. ويتضمن هذا الإصدار مكوّنات أساسية رسمية للذكاء الاصطناعي، وموارد JSON:API، وإمكانات البحث الدلالي / المتجهي، إضافةً إلى تحسينات تدريجية في قوائم الانتظار (queues) والتخزين المؤقت والأمان.
+يواصل Laravel 13 وتيرة الإصدار السنوية لـ Laravel، مع التركيز على سير العمل المعتمد على الذكاء الاصطناعي، وقيم افتراضية أقوى، وAPIs أكثر تعبيرًا للمطورين. ويتضمن هذا الإصدار عناصر أساسية رسمية للذكاء الاصطناعي، والـ JSON:API resources، وإمكانات البحث الدلالي / المتجهي، إضافةً إلى تحسينات تدريجية في الـ queues والـ cache والأمان.
 
 <a name="minimal-breaking-changes"></a>
 ### الحد الأدنى من التغييرات الكاسرة
 
-ركّزنا كثيرًا خلال دورة هذا الإصدار على تقليل التغييرات الكاسرة. وبدلًا من ذلك، كرّسنا جهدنا لتقديم تحسينات مستمرة في جودة الاستخدام على مدار العام، لا تكسر التطبيقات القائمة.
+ركّزنا كثيرًا خلال دورة هذا الإصدار على تقليل التغييرات الكاسرة (breaking change). وبدلًا من ذلك، كرّسنا جهدنا لتقديم تحسينات مستمرة في جودة الاستخدام على مدار العام، لا تكسر التطبيقات القائمة.
 
 لذلك يُعدّ الانتقال إلى Laravel 13 ترقية صغيرة نسبيًا من حيث الجهد، مع تقديمه إمكانات جديدة كبيرة. وعليه، يمكن لمعظم تطبيقات Laravel الانتقال إلى Laravel 13 دون تغيير الكثير من شيفرة التطبيق.
 
@@ -65,11 +65,11 @@
 <a name="ai-sdk"></a>
 ### Laravel AI SDK
 
-يقدّم Laravel 13 حزمة [Laravel AI SDK](https://laravel.com/ai) الرسمية، التي توفّر واجهة برمجية موحّدة لتوليد النصوص، والوكلاء (agents) الذين يستدعون الأدوات، والتضمينات (embeddings)، والصوت، والصور، والتكامل مع مخازن المتجهات.
+يقدّم Laravel 13 الـ SDK الرسمي [Laravel AI SDK](https://laravel.com/ai)، الذي يوفّر API موحّدًا لتوليد النصوص، وagents تستدعي الأدوات، وembeddings، والصوت، والصور، والتكامل مع مخازن المتجهات.
 
-بفضل AI SDK يمكنك بناء ميزات ذكاء اصطناعي مستقلة عن المزوّد، مع الحفاظ على تجربة مطوّر متّسقة وأصيلة في Laravel.
+بفضل AI SDK يمكنك بناء ميزات ذكاء اصطناعي مستقلة عن الـ provider، مع الحفاظ على تجربة مطوّر متّسقة وأصيلة في Laravel.
 
-على سبيل المثال، يمكن إرسال موجّه نصي (prompt) إلى وكيل أساسي باستدعاء واحد:
+على سبيل المثال، يمكن إرسال prompt نصي إلى agent أساسي باستدعاء واحد:
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -79,9 +79,9 @@ $response = SalesCoach::make()->prompt('Analyze this sales transcript...');
 return (string) $response;
 ```
 
-كما يمكن لـLaravel AI SDK توليد الصور والصوت والتضمينات:
+كما يمكن لـ Laravel AI SDK توليد الصور والصوت وembeddings:
 
-في حالات استخدام التوليد البصري، توفّر الحزمة واجهة برمجية نظيفة لإنشاء الصور من موجّهات نصية مكتوبة بلغة عادية:
+في حالات استخدام التوليد البصري، يوفّر الـ SDK API نظيفًا لإنشاء الصور من prompts نصية مكتوبة بلغة عادية:
 
 ```php
 use Laravel\Ai\Image;
@@ -101,7 +101,7 @@ $audio = Audio::of('I love coding with Laravel.')->generate();
 $rawContent = (string) $audio;
 ```
 
-وفي سير عمل البحث الدلالي واسترجاع المعلومات، يمكنك توليد التضمينات مباشرةً من السلاسل النصية:
+وفي سير عمل البحث الدلالي واسترجاع المعلومات، يمكنك توليد embeddings مباشرةً من سلاسل نصية (string):
 
 ```php
 use Illuminate\Support\Str;
@@ -110,21 +110,21 @@ $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings();
 ```
 
 <a name="json-api"></a>
-### موارد JSON:API
+### الـ JSON:API resources
 
-يتضمن Laravel الآن [موارد JSON:API](/docs/{{version}}/eloquent-resources#jsonapi-resources) الرسمية، مما يجعل إرجاع استجابات متوافقة مع مواصفة JSON:API أمرًا سهلًا.
+يتضمن Laravel الآن [الـ JSON:API resources](/docs/{{version}}/eloquent-resources#jsonapi-resources) الرسمية، مما يجعل إرجاع استجابات (response) متوافقة مع مواصفة JSON:API أمرًا سهلًا.
 
-تتولى موارد JSON:API تسلسل كائنات الموارد، وتضمين العلاقات، والحقول الجزئية (sparse fieldsets)، والروابط، وترويسات الاستجابة المتوافقة مع JSON:API.
+تتولى الـ JSON:API resources عمل serialization لكائنات (object) الـ resources، وتضمين العلاقات (relationship)، والحقول الجزئية (sparse fieldsets)، والروابط، وheaders الاستجابة المتوافقة مع JSON:API.
 
 <a name="request-forgery-protection"></a>
 ### الحماية من تزوير الطلبات
 
-لأغراض الأمان، جرى تحسين البرمجية الوسيطة (middleware) الخاصة [بالحماية من تزوير الطلبات](/docs/{{version}}/csrf#preventing-csrf-requests) في Laravel واعتمادها رسميًا باسم `PreventRequestForgery`، وهي تضيف تحققًا من الطلبات يراعي المصدر (origin)، مع الحفاظ على التوافق مع الحماية من CSRF المعتمدة على الرموز.
+لأغراض الأمان، جرى تحسين الـ middleware الخاص [بالحماية من تزوير الطلبات (request)](/docs/{{version}}/csrf#preventing-csrf-requests) في Laravel واعتماده رسميًا باسم `PreventRequestForgery`، وهو يضيف تحققًا من الطلبات يراعي المصدر (origin)، مع الحفاظ على التوافق مع الحماية من CSRF المعتمدة على الـ tokens.
 
 <a name="queue-routing"></a>
-### توجيه قوائم الانتظار
+### الـ routing الخاص بالـ queues
 
-يضيف Laravel 13 [توجيه قوائم الانتظار حسب الصنف](/docs/{{version}}/queues#queue-routing) عبر `Queue::route(...)`، مما يتيح لك تعريف قواعد توجيه افتراضية لقائمة الانتظار / الاتصال لمهام محددة في مكان مركزي واحد:
+يضيف Laravel 13 [routing الـ queues حسب الصنف (class)](/docs/{{version}}/queues#queue-routing) عبر `Queue::route(...)`، مما يتيح لك تعريف قواعد routing افتراضية للـ queue / الاتصال تخص jobs محددة في مكان مركزي واحد:
 
 ```php
 Queue::route(ProcessPodcast::class, connection: 'redis', queue: 'podcasts');
@@ -133,11 +133,11 @@ Queue::route(ProcessPodcast::class, connection: 'redis', queue: 'podcasts');
 <a name="php-attributes"></a>
 ### توسيع سمات PHP
 
-يواصل Laravel 13 توسيع دعم سمات PHP (attributes) الرسمية في مختلف أجزاء إطار العمل، مما يجعل الإعدادات الشائعة والسلوكيات المتعلقة بها أكثر تصريحية وأقرب إلى الأصناف والتوابع التي تخصها.
+يواصل Laravel 13 توسيع دعم سمات (attribute) PHP الرسمية في مختلف أجزاء إطار العمل (framework)، مما يجعل الإعدادات الشائعة والسلوكيات المتعلقة بها أكثر تصريحية وأقرب إلى الأصناف (class) والدوال التي تخصها.
 
-ومن الإضافات البارزة سمات المتحكّمات (controllers) والتفويض مثل [`#[Middleware]`](/docs/{{version}}/controllers#controller-middleware) و[`#[Authorize]`](/docs/{{version}}/controllers#authorization-attributes)، إضافةً إلى سمات التحكم في المهام الموجّهة لقوائم الانتظار مثل [`#[Tries]`](/docs/{{version}}/queues#max-job-attempts-and-timeout) و[`#[Backoff]`](/docs/{{version}}/queues#dealing-with-failed-jobs) و[`#[Timeout]`](/docs/{{version}}/queues#max-job-attempts-and-timeout) و[`#[FailOnTimeout]`](/docs/{{version}}/queues#failing-on-timeout).
+ومن الإضافات البارزة سمات الـ controller والتفويض (authorization) مثل [`#[Middleware]`](/docs/{{version}}/controllers#controller-middleware) و[`#[Authorize]`](/docs/{{version}}/controllers#authorization-attributes)، إضافةً إلى سمات التحكم في الـ jobs المرتبطة بالـ queues مثل [`#[Tries]`](/docs/{{version}}/queues#max-job-attempts-and-timeout) و[`#[Backoff]`](/docs/{{version}}/queues#dealing-with-failed-jobs) و[`#[Timeout]`](/docs/{{version}}/queues#max-job-attempts-and-timeout) و[`#[FailOnTimeout]`](/docs/{{version}}/queues#failing-on-timeout).
 
-على سبيل المثال، يمكن الآن تعريف البرمجيات الوسيطة للمتحكّم وفحوصات السياسات (policies) مباشرةً على الأصناف والتوابع:
+على سبيل المثال، يمكن الآن تعريف الـ middleware الخاص بالـ controller وفحوصات الـ policies مباشرةً على الأصناف والدوال:
 
 ```php
 <?php
@@ -161,21 +161,21 @@ class CommentController
 }
 ```
 
-وقد أُضيفت سمات أخرى أيضًا في واجهات Eloquent والأحداث والإشعارات والتحقق من الصحة والاختبار وتسلسل الموارد، لتمنحك خيارًا متّسقًا يعتمد على السمات أولًا في مزيد من مجالات إطار العمل.
+وقد أُضيفت سمات أخرى أيضًا في APIs كل من Eloquent والأحداث (event) والإشعارات والتحقق (validation) من الصحة والاختبار وserialization الـ resources، لتمنحك خيارًا متّسقًا يعتمد على السمات أولًا في مزيد من مجالات إطار العمل.
 
 <a name="cache-touch"></a>
-### تمديد مدة بقاء التخزين المؤقت
+### تمديد مدة بقاء الـ cache
 
-يتضمن Laravel الآن التابع [`Cache::touch(...)`](/docs/{{version}}/cache)، الذي يتيح لك تمديد مدة البقاء (TTL) لعنصر موجود في ذاكرة التخزين المؤقت دون استرجاع قيمته وإعادة تخزينها.
+يتضمن Laravel الآن الدالة [`Cache::touch(...)`](/docs/{{version}}/cache)، التي تتيح لك تمديد الـ TTL لعنصر موجود في الـ cache دون استرجاع قيمته وإعادة تخزينها.
 
 <a name="semantic-search"></a>
 ### البحث الدلالي / المتجهي
 
-يعمّق Laravel 13 إمكانات البحث الدلالي بدعم أصيل لاستعلامات المتجهات، وسير عمل التضمينات، وما يتصل بها من واجهات برمجية موثّقة في [البحث](/docs/{{version}}/search#semantic-vector-search) و[الاستعلامات](/docs/{{version}}/queries#vector-similarity-clauses) و[AI SDK](/docs/{{version}}/ai-sdk#embeddings).
+يعمّق Laravel 13 إمكانات البحث الدلالي بدعم أصيل للـ queries المتجهة، وسير عمل الـ embeddings، وما يتصل بها من APIs موثّقة في [البحث](/docs/{{version}}/search#semantic-vector-search) و[الـ queries](/docs/{{version}}/queries#vector-similarity-clauses) و[AI SDK](/docs/{{version}}/ai-sdk#embeddings).
 
-تسهّل هذه الميزات بناء تجارب بحث مدعومة بالذكاء الاصطناعي باستخدام PostgreSQL مع `pgvector`، بما في ذلك البحث بالتشابه مقابل تضمينات مولَّدة مباشرةً من السلاسل النصية.
+تسهّل هذه الميزات بناء تجارب بحث مدعومة بالذكاء الاصطناعي باستخدام PostgreSQL مع `pgvector`، بما في ذلك البحث بالتشابه مقابل embeddings مولَّدة مباشرةً من سلاسل نصية (string).
 
-على سبيل المثال، يمكنك تنفيذ عمليات بحث دلالي بالتشابه مباشرةً من منشئ الاستعلامات (query builder):
+على سبيل المثال، يمكنك تنفيذ عمليات بحث دلالي بالتشابه مباشرةً من الـ query builder:
 
 ```php
 $documents = DB::table('documents')

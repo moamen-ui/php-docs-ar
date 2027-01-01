@@ -4,23 +4,23 @@
 - [التثبيت](#installation)
 - [بداية سريعة](#quickstart)
 - [ترتيب الأولوية](#resolution-precedence)
-- [تعريف البيانات الوصفية](#defining-metadata)
+- [تعريف الـ metadata](#defining-metadata)
     - [القيم الافتراضية](#defaults)
-    - [البيانات الوصفية للمسارات](#route-metadata)
-    - [البيانات الوصفية وقت التنفيذ](#runtime-metadata)
+    - [الـ metadata الخاص بالـ route](#route-metadata)
+    - [الـ metadata وقت التشغيل](#runtime-metadata)
     - [صفحات الأخطاء](#error-pages)
 - [Open Graph](#open-graph)
     - [بطاقات X / Twitter](#twitter-cards)
 - [ألوان المظهر](#theme-colors)
-- [بيانات التطبيق الوصفية والأيقونات](#app-metadata-and-icons)
+- [الـ metadata الخاص بالتطبيق والأيقونات](#app-metadata-and-icons)
 - [تطبيقات الويب التقدمية](#progressive-web-apps)
 - [الأداء والاكتشاف](#performance-and-discovery)
 - [الوسوم المخصصة](#custom-tags)
-- [المخططات](#schemas)
-    - [مسارات التنقل (Breadcrumbs)](#breadcrumbs)
+- [الـ schemas](#schemas)
+    - [مسارات التنقل](#breadcrumbs)
     - [الأسئلة الشائعة](#faqs)
-    - [المخططات المخصصة](#custom-schemas)
-- [التصيير](#rendering)
+    - [الـ schemas المخصصة](#custom-schemas)
+- [الـ rendering](#rendering)
     - [Blade](#blade)
     - [Livewire](#livewire)
     - [Inertia](#inertia)
@@ -28,12 +28,12 @@
 <a name="introduction"></a>
 ## مقدمة
 
-توفّر حزمة [Laravel Head](https://github.com/laravel/head) واجهة برمجية سلسة (fluent) لإدارة عنصر `<head>` في مستند تطبيقك، بما في ذلك العنوان ووسوم `meta`، وبيانات Open Graph الوصفية، وروابط canonical، وتوجيهات الروبوتات (robots)، وتلميحات الأداء، والبيانات المنظَّمة. وهي تعمل مع Blade وLivewire وInertia.
+يوفّر الـ package [Laravel Head](https://github.com/laravel/head) API سلسًا (fluent) لإدارة عنصر `<head>` في مستند تطبيقك، بما في ذلك العنوان ووسوم `meta`، والـ metadata الخاص بـ Open Graph، وروابط canonical، والـ directives الخاصة بالروبوتات (robots)، وتلميحات الأداء، والبيانات المنظَّمة. وهو يعمل مع Blade وLivewire وInertia.
 
 <a name="installation"></a>
 ## التثبيت
 
-يمكنك تثبيت Laravel Head باستخدام مدير الحزم Composer:
+يمكنك تثبيت Laravel Head باستخدام الـ package manager Composer:
 
 ```shell
 composer require laravel/head
@@ -42,7 +42,7 @@ composer require laravel/head
 <a name="quickstart"></a>
 ## بداية سريعة
 
-سجّل القيم الافتراضية العامة للموقع في مزوّد خدمة (service provider):
+سجّل القيم الافتراضية العامة للموقع في الـ service provider:
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -53,14 +53,14 @@ Head::defaults(fn (HeadBuilder $head) => $head
     ->description('Build something great.'));
 ```
 
-اضبط البيانات الوصفية الخاصة بالصفحة وقت التنفيذ:
+اضبط الـ metadata الخاص بالصفحة وقت التشغيل (runtime):
 
 ```php
 Head::title($post->title)
     ->description($post->description);
 ```
 
-ثم صيّر الوسوم النهائية في تخطيط (layout) تطبيقك:
+ثم اعمل render للوسوم النهائية في الـ layout الخاص بتطبيقك:
 
 ```blade
 <head>
@@ -71,25 +71,25 @@ Head::title($post->title)
 <a name="resolution-precedence"></a>
 ## ترتيب الأولوية
 
-تُحدَّد البيانات الوصفية للصفحة من خمس طبقات، مرتبة من الأدنى أولوية إلى الأعلى:
+يُحدَّد الـ metadata الخاص بالصفحة من خمس طبقات، مرتبة من الأدنى أولوية إلى الأعلى:
 
 1. القيم الافتراضية للصفحة
-2. البيانات الوصفية لمجموعة المسارات (routes)
-3. البيانات الوصفية للمسار
-4. البيانات الوصفية وقت التنفيذ
-5. البيانات الوصفية للأخطاء
+2. الـ metadata الخاص بالـ route group
+3. الـ metadata الخاص بالـ route
+4. الـ metadata وقت التشغيل
+5. الـ metadata الخاص بالأخطاء
 
-تحلّ الطبقات الأعلى محل الطبقات الأدنى حقلًا بحقل. فعلى سبيل المثال، يحلّ عنوان محدَّد وقت التنفيذ محل عنوان المسار دون أن يحلّ محل وصف المسار. وتشرح الأقسام التالية كيفية ضبط البيانات الوصفية في كل طبقة. وللاطّلاع على كيفية تصيير البيانات الوصفية النهائية في Blade وLivewire وInertia، راجع [التصيير](#rendering).
+تحلّ الطبقات الأعلى محل الطبقات الأدنى حقلًا بحقل. فعلى سبيل المثال، يحلّ عنوان محدَّد وقت التشغيل (runtime) محل عنوان الـ route دون أن يحلّ محل وصف الـ route. وتشرح الأقسام التالية كيفية ضبط الـ metadata في كل طبقة. وللاطّلاع على كيفية عمل render للـ metadata النهائي في Blade وLivewire وInertia، راجع [الـ rendering](#rendering).
 
 <a name="defining-metadata"></a>
-## تعريف البيانات الوصفية
+## تعريف الـ metadata
 
-يتيح لك Laravel Head تعريف البيانات الوصفية باستخدام القيم الافتراضية العامة للموقع، والبيانات الوصفية للمسارات، والاستدعاءات وقت التنفيذ، وتعريفات صفحات الأخطاء.
+يتيح لك Laravel Head تعريف الـ metadata باستخدام القيم الافتراضية العامة للموقع، والـ metadata الخاص بالـ routes، والاستدعاءات التي تتم وقت التشغيل (runtime)، وتعريفات صفحات الأخطاء.
 
 <a name="defaults"></a>
 ### القيم الافتراضية
 
-سجّل القيم الافتراضية للصفحات في مزوّد خدمة:
+سجّل القيم الافتراضية للصفحات في الـ service provider:
 
 ```php
 use Laravel\Head\Enums\OgType;
@@ -107,21 +107,21 @@ Head::defaults(function (HeadBuilder $head) {
 });
 ```
 
-القيم الافتراضية هي الطبقة الأدنى أولوية بين طبقات البيانات الوصفية للصفحة. فإذا لم يضبط أي مسار أو استدعاء وقت التنفيذ أو بيانات وصفية للأخطاء عنوانًا، فسيُصيَّر `Laravel` كما هو. وعندما تضبط طبقة أعلى عنوان الصفحة، تُطبَّق اللاحقة الموروثة، فيُصيَّر `Head::title('About')` على هيئة `About - Laravel`. مرّر `exact: true` للعناوين التي ينبغي أن تتجاهل البادئة أو اللاحقة الموروثة.
+القيم الافتراضية هي الطبقة الأدنى أولوية بين طبقات الـ metadata الخاص بالصفحة. فإذا لم يضبط أي route أو استدعاء وقت التشغيل (runtime) أو الـ metadata الخاص بالأخطاء عنوانًا، فسيُعرض `Laravel` كما هو. وعندما تضبط طبقة أعلى عنوان الصفحة، تُطبَّق اللاحقة الموروثة، فيُعرض `Head::title('About')` على هيئة `About - Laravel`. مرّر `exact: true` للعناوين التي ينبغي أن تتجاهل البادئة أو اللاحقة الموروثة.
 
-يصيّر استدعاء `Head::canonical()` رابط canonical باستخدام رابط الطلب الحالي. ولتحديد رابط صريح، مرّر سلسلة نصية مثل `Head::canonical('/about')`. تُحوَّل روابط canonical افتراضيًا إلى صيغة `https` الموحّدة؛ مرّر `forceHttps: false` للحفاظ على بروتوكول الطلب (scheme).
+يعرض استدعاء `Head::canonical()` رابط canonical باستخدام رابط الطلب (request) الحالي. ولتحديد رابط صريح، مرّر سلسلة نصية (string) مثل `Head::canonical('/about')`. تُحوَّل روابط canonical افتراضيًا إلى صيغة `https` الموحّدة؛ مرّر `forceHttps: false` للحفاظ على بروتوكول الطلب (scheme).
 
-يمكن تمرير توجيهات الروبوتات على هيئة سلسلة نصية خام، أو حالات من التعداد (enum) `RobotsRule`، أو قائمة تجمع بين الصيغتين. تُصيَّر القوائم توجيهات مفصولة بفواصل، فيُنتج `Head::robots([RobotsRule::NoIndex, RobotsRule::NoFollow])` القيمة `noindex, nofollow`.
+يمكن تمرير الـ directives الخاصة بالروبوتات على هيئة سلسلة نصية خام، أو حالات من الـ enum `RobotsRule`، أو قائمة تجمع بين الصيغتين. تُعرض القوائم على هيئة directives مفصولة بفواصل، فيُنتج `Head::robots([RobotsRule::NoIndex, RobotsRule::NoFollow])` القيمة `noindex, nofollow`.
 
-وللتسهيل، يصيّر التابع `searchableByRobots` القيمة `all`، بينما يصيّر التابع `hiddenFromRobots` القيمة `none`.
+وللتسهيل، تعرض الدالة `searchableByRobots` القيمة `all`، بينما تعرض الدالة `hiddenFromRobots` القيمة `none`.
 
 <a name="route-metadata"></a>
-### البيانات الوصفية للمسارات
+### الـ metadata الخاص بالـ route
 
-يمكنك تعريف البيانات الوصفية مباشرةً على المسارات، وهذا مفيد بصورة خاصة للصفحات شبه الثابتة التي تُعرف بياناتها الوصفية مسبقًا.
+يمكنك تعريف الـ metadata مباشرةً على الـ routes، وهذا مفيد بصورة خاصة للصفحات شبه الثابتة التي يُعرف الـ metadata الخاص بها مسبقًا.
 
 <a name="routes-and-groups"></a>
-#### المسارات والمجموعات
+#### الـ routes والـ route groups
 
 ```php
 Route::view('/contact', 'contact')
@@ -132,7 +132,7 @@ Route::view('/contact', 'contact')
     );
 ```
 
-يمكن تطبيق بيانات وصفية مشتركة للمسارات على مجموعة في أي موضع من سلسلة الاستدعاءات:
+يمكن تطبيق الـ metadata المشترك للـ routes على الـ route group في أي موضع من سلسلة الاستدعاءات:
 
 ```php
 Route::withHead(robots: 'noindex, nofollow')
@@ -145,7 +145,7 @@ Route::withHead(robots: 'noindex, nofollow')
     });
 ```
 
-ويمكنك أيضًا تعريف البيانات الوصفية لمسارات الموارد والمسارات المفردة (singleton):
+ويمكنك أيضًا تعريف الـ metadata للـ resource routes والـ singleton routes:
 
 ```php
 Route::resource('posts', PostController::class)->withHead(
@@ -157,9 +157,9 @@ Route::singleton('profile', ProfileController::class)->withHead(
 );
 ```
 
-يخزّن التابع `withHead` مصفوفات عادية عبر واجهة Laravel البرمجية الأصلية للبيانات الوصفية للمسارات. وهو مكافئ لاستدعاء التابع `metadata` مع تضمين السمات تحت المفتاح `head`، ولذلك تبقى البيانات الوصفية متوافقة مع المسارات المخزَّنة مؤقتًا.
+تخزّن الدالة `withHead` مصفوفات (array) عادية عبر الـ API الأصلي للـ metadata الخاص بالـ routes في Laravel. وهي مكافئة لاستدعاء الدالة `metadata` مع تضمين السمات (attribute) تحت المفتاح `head`، ولذلك يبقى الـ metadata متوافقًا مع الـ routes المحفوظة في الـ cache.
 
-الوسائط المسمّاة محصورة عمدًا في خصائص المسارات المضمَّنة في Laravel Head، حتى تتمكن المحررات وأدوات التحليل الساكن من اكتشاف الأسماء المكتوبة خطأً. أما سمات المسارات التي تسجّلها منشئات الوسوم المخصصة فيمكن تمريرها عبر `extensions`:
+الوسائط (argument) المسمّاة محصورة عمدًا في خصائص (property) الـ routes المضمَّنة في Laravel Head، حتى تتمكن المحررات وأدوات التحليل الساكن من اكتشاف الأسماء المكتوبة خطأً. أما سمات الـ routes التي تسجّلها منشئات الوسوم المخصصة فيمكن تمريرها عبر `extensions`:
 
 ```php
 Route::get('/article', ArticleController::class)->withHead(
@@ -171,26 +171,26 @@ Route::get('/article', ArticleController::class)->withHead(
 <a name="supported-properties"></a>
 #### الخصائص المدعومة
 
-تتطابق خصائص المسارات المدعومة مع أسماء توابع المنشئ السلس (fluent builder):
+تتطابق خصائص (property) الـ routes المدعومة مع أسماء دوال الصنف (method) في المنشئ السلس (fluent):
 
 | الفئة | الخصائص |
 | --- | --- |
 | المستند | `title`, `description`, `canonical`, `robots` |
-| بيانات التطبيق الوصفية | `themeColor`, `applicationName`, `colorScheme`, `referrer`, `viewport`, `appleWebAppTitle`, `webAppCapable`, `appleWebAppStatusBarStyle` |
+| الـ metadata الخاص بالتطبيق | `themeColor`, `applicationName`, `colorScheme`, `referrer`, `viewport`, `appleWebAppTitle`, `webAppCapable`, `appleWebAppStatusBarStyle` |
 | التواصل الاجتماعي | `og`, `ogImage`, `ogVideo`, `ogAudio`, `twitter`, `twitterImage` |
 | الأداء | `preload`, `prefetch`, `preconnect`, `dnsPrefetch` |
 | الاكتشاف | `alternates`, `feed`, `icon`, `favicon`, `appleTouchIcon`, `appleTouchStartupImage`, `maskIcon`, `manifest` |
 | البيانات المنظَّمة | `schema` |
 | الوسوم المخصصة | `meta`, `link` |
 
-تستخدم أسماء الخيارات المتداخلة نمط `camelCase` نفسه المستخدم في الواجهة السلسة، مثل `forceHttps` و`siteName` و`secureUrl`.
+تستخدم أسماء الخيارات المتداخلة (nested) نمط `camelCase` نفسه المستخدم في الـ API السلس، مثل `forceHttps` و`siteName` و`secureUrl`.
 
 تقبل الخصائص القابلة للتكرار، مثل `ogImage` و`preload` و`feed` و`schema` و`icon` و`appleTouchStartupImage`، قيمة واحدة أو قائمة.
 
 <a name="runtime-metadata"></a>
-### البيانات الوصفية وقت التنفيذ
+### الـ metadata وقت التشغيل
 
-عندما لا تكون القيمة معروفة حتى يصل الطلب، مثل عنوان مقال يجري عرضه، يمكنك ضبطها وقت التنفيذ:
+عندما لا تكون القيمة معروفة حتى يصل الطلب (request)، مثل عنوان مقال يجري عرضه، يمكنك ضبطها وقت التشغيل (runtime):
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -203,7 +203,7 @@ public function __invoke(Post $post): Response
 }
 ```
 
-تتجاوز الاستدعاءات وقت التنفيذ عبر الواجهة الساكنة (facade) `Head` البيانات الوصفية للمسار عندما تعتمد البيانات على الطلب. وأكثر الأماكن شيوعًا لهذه الاستدعاءات هي المتحكّمات (controllers) والإجراءات:
+تتجاوز (override) استدعاءات وقت التشغيل التي تتم عبر الـ facade `Head` الـ metadata الخاص بالـ route في البيانات التي تعتمد على الطلب. وأكثر الأماكن شيوعًا لهذه الاستدعاءات هي الـ controllers والـ actions:
 
 ```php
 use App\Models\Post;
@@ -218,7 +218,7 @@ public function show(Post $post)
 }
 ```
 
-تُدمج الاستدعاءات المتعددة وقت التنفيذ بحسب ترتيب تنفيذها. وفي الحقول ذات القيمة الواحدة مثل العنوان والوصف ورابط canonical وتوجيهات الروبوتات، يكون للاستدعاء اللاحق الأسبقية. أما الحقول القابلة للتكرار فتحتفظ بعدة مدخلات، لكن إضافة المفتاح نفسه مرة أخرى تحدّث المدخل السابق. وفي التابع `ogImage` يكون الرابط هو المفتاح:
+تُدمج استدعاءات وقت التشغيل المتعددة بحسب ترتيب تنفيذها. وفي الحقول ذات القيمة الواحدة مثل العنوان والوصف ورابط canonical والـ directives الخاصة بالروبوتات، يكون للاستدعاء اللاحق الأسبقية. أما الحقول القابلة للتكرار فتحتفظ بعدة مدخلات، لكن إضافة المفتاح نفسه مرة أخرى تحدّث المدخل السابق. وفي الدالة `ogImage` يكون الرابط هو المفتاح:
 
 ```php
 Head::ogImage('/images/cover.jpg', alt: 'Draft cover')
@@ -235,9 +235,9 @@ Head::ogImage('/images/cover.jpg', alt: 'Draft cover')
 <meta property="og:image:alt" content="Gallery image">
 ```
 
-تعمل ملفات وسائط Open Graph (media) الموروثة من قيمك الافتراضية بوصفها قيمة احتياطية. وعندما تعرّف بيانات المسار الوصفية أو بيانات وقت التنفيذ أو بيانات الأخطاء ملفات وسائطها الخاصة من النوع نفسه، تُستبدل ملفات الوسائط الافتراضية بدلًا من دمجها، فتكون لـ`og:image` الخاصة بالصفحة الأسبقية على الصورة الافتراضية العامة للموقع.
+تعمل ملفات وسائط Open Graph (media) الموروثة من قيمك الافتراضية بوصفها قيمة احتياطية. وعندما يعرّف الـ metadata الخاص بالـ route أو الـ metadata وقت التشغيل أو الـ metadata الخاص بالأخطاء ملفات وسائط خاصة به من النوع (type) نفسه، تُستبدل ملفات الوسائط الافتراضية بدلًا من دمجها، فتكون لـ `og:image` الخاصة بالصفحة الأسبقية على الصورة الافتراضية العامة للموقع.
 
-يمكنك تعريف بيانات وصفية شرطية بأسلوب سلس باستخدام التابعين `when` و`unless`:
+يمكنك تعريف الـ metadata الشرطي بأسلوب سلس (fluent) باستخدام الدالتين `when` و`unless`:
 
 ```php
 Head::title($post->title)
@@ -247,7 +247,7 @@ Head::title($post->title)
 <a name="error-pages"></a>
 ### صفحات الأخطاء
 
-عادةً ما ينبغي أن تسجّل البيانات الوصفية للأخطاء داخل التابع `boot` في الصنف `AppServiceProvider` الخاص بتطبيقك:
+عادةً ما ينبغي أن تسجّل الـ metadata الخاص بالأخطاء داخل الدالة `boot` في الصنف `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Laravel\Head\ErrorPages;
@@ -270,7 +270,7 @@ public function boot(): void
 }
 ```
 
-يقبل التابعان `defaults` و`status` أيضًا دالة رد النداء (callback) نفسها الخاصة بالمنشئ السلس المستخدمة في `Head::defaults()`:
+تقبل الدالتان `defaults` و`status` أيضًا الـ callback نفسه الخاص بالمنشئ السلس (fluent) المستخدم في `Head::defaults()`:
 
 ```php
 use Laravel\Head\ErrorPages;
@@ -284,14 +284,14 @@ Head::errors(function (ErrorPages $errors) {
 });
 ```
 
-عندما تُصيَّر استجابة لحالة خطأ مسجَّلة، تكون لتلك البيانات الوصفية الأسبقية على كل الطبقات الأخرى.
+عندما تُعرض استجابة (response) لحالة خطأ مسجَّلة، تكون لذلك الـ metadata الأسبقية على كل الطبقات الأخرى.
 
-يكتشف Laravel حالة الاستجابة تلقائيًا عند تصيير عرض (view) الخطأ أو عند تنفيذ خطّاف (hook) في مرحلة الاستجابة مثل التابع `handleExceptionsUsing()` في Inertia. وإذا صيّرت استجابة خطأ داخل دالة رد النداء `$exceptions->render()`، فاستدعِ `Head::status(404)` قبل التصيير حتى تُطبَّق البيانات الوصفية للأخطاء.
+يكتشف Laravel حالة الاستجابة تلقائيًا عند عمل render للـ view الخاص بالخطأ أو عند تنفيذ الـ hook الخاص بمرحلة الاستجابة مثل الدالة `handleExceptionsUsing()` في Inertia. وإذا عملت render لاستجابة خطأ داخل الـ callback `$exceptions->render()`، فاستدعِ `Head::status(404)` قبل الـ render حتى يُطبَّق الـ metadata الخاص بالأخطاء.
 
 <a name="open-graph"></a>
 ## Open Graph
 
-يمكنك ضبط خصائص Open Graph باستخدام التابع `og`. ويمكن إضافة ملفات وسائط Open Graph (media) القابلة للتكرار عبر التوابع ذات المستوى الأعلى، وهي تقبل الوسائط المسمّاة (named arguments) مباشرةً:
+يمكنك ضبط خصائص (property) Open Graph باستخدام الدالة `og`. ويمكن إضافة ملفات وسائط Open Graph (media) القابلة للتكرار عبر الدوال ذات المستوى الأعلى، وهي تقبل الوسائط (argument) المسمّاة مباشرةً:
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -308,11 +308,11 @@ Head::og(type: OgType::Article, title: $post->title)
     );
 ```
 
-تقبل التوابع `ogImage` و`ogVideo` و`ogAudio` رابط URL وسيطًا أول، إضافةً إلى وسائط مسمّاة اختيارية مثل `alt` و`width` و`height` و`type` و`secureUrl` حيثما تدعمها مواصفة Open Graph.
+تقبل الدوال `ogImage` و`ogVideo` و`ogAudio` رابط URL وسيطًا أول، إضافةً إلى وسائط مسمّاة اختيارية مثل `alt` و`width` و`height` و`type` و`secureUrl` حيثما تدعمها مواصفة Open Graph.
 
-يمكنك تمرير أنواع MIME للصور على هيئة حالات التعداد `ImageType` في أي موضع تقبل فيه الواجهة البرمجية نوع صورة `type`، مثل `ImageType::Svg` و`ImageType::Png` و`ImageType::Jpeg` و`ImageType::Webp`.
+يمكنك تمرير أنواع (type) MIME للصور على هيئة حالات الـ enum `ImageType` في أي موضع يقبل فيه الـ API نوع صورة `type`، مثل `ImageType::Svg` و`ImageType::Png` و`ImageType::Jpeg` و`ImageType::Webp`.
 
-وللحصول على صورة Open Graph واحدة دون سمات أخرى، يمكنك تمرير الوسيط المسمّى `image` إلى التابع `og`:
+وللحصول على صورة Open Graph واحدة دون سمات (attribute) أخرى، يمكنك تمرير الوسيط المسمّى `image` إلى الدالة `og`:
 
 ```php
 Head::og(
@@ -323,12 +323,12 @@ Head::og(
 );
 ```
 
-يكتب الاستدعاءان `og(image: ...)` و`ogImage(...)` في قائمة الصور الداخلية نفسها، فاستخدم ما هو أوضح تعبيرًا في موضع الاستدعاء. ويمكنك استخدام التابع [`meta`](#custom-tags) لإضافات Open Graph المخصصة مثل خصائص المنتج أو المقال.
+يكتب الاستدعاءان `og(image: ...)` و`ogImage(...)` في قائمة الصور الداخلية نفسها، فاستخدم ما هو أوضح تعبيرًا في موضع الاستدعاء. ويمكنك استخدام الدالة [`meta`](#custom-tags) لإضافات Open Graph المخصصة مثل خصائص المنتج أو المقال.
 
 > [!NOTE]
 > يملأ `title` و`description` الخاصان بالمستند تلقائيًا قيمتي `og:title` و`og:description` إذا كانتا غير موجودتين.
 
-عندما تصيّر صفحة وسوم Open Graph دون `url`، يستخدم Laravel Head [رابط canonical](#defaults) الخاص بالصفحة قيمةً لـ`og:url`. ولأن رابط canonical يُحدَّد لكل طلب، يمكنك تسجيل الاثنين معًا في قيمك الافتراضية:
+عندما تعرض صفحة وسوم Open Graph دون `url`، يستخدم Laravel Head [رابط canonical](#defaults) الخاص بالصفحة قيمةً لـ `og:url`. ولأن رابط canonical يُحدَّد لكل طلب (request)، يمكنك تسجيل الاثنين معًا في قيمك الافتراضية:
 
 ```php
 use Laravel\Head\Enums\OgType;
@@ -349,12 +349,12 @@ Head::defaults(fn (HeadBuilder $head) => $head
 <meta property="og:url" content="https://example.com/pricing">
 ```
 
-إذا لم يُضبط رابط canonical، يُحذف `og:url`. وتكون للقيمة `url` الصريحة الممرَّرة إلى التابع `og` الأسبقية دائمًا على رابط canonical.
+إذا لم يُضبط رابط canonical، يُحذف `og:url`. وتكون للقيمة `url` الصريحة الممرَّرة إلى الدالة `og` الأسبقية دائمًا على رابط canonical.
 
 <a name="twitter-cards"></a>
 ### بطاقات X / Twitter
 
-لتصيير بطاقات X / Twitter من العنوان والوصف والصورة نفسها المستخدمة في Open Graph، سجّل `twitter()` في قيمك الافتراضية:
+لعرض بطاقات X / Twitter من العنوان والوصف والصورة نفسها المستخدمة في Open Graph، سجّل `twitter()` في قيمك الافتراضية:
 
 ```php
 use Laravel\Head\Enums\TwitterCard;
@@ -366,7 +366,7 @@ Head::defaults(fn (HeadBuilder $head) => $head->twitter(
 ));
 ```
 
-ثم اضبط البيانات الوصفية على مستوى الصفحة:
+ثم اضبط الـ metadata على مستوى الصفحة:
 
 ```php
 Head::title('Introducing Laravel Head')
@@ -374,7 +374,7 @@ Head::title('Introducing Laravel Head')
     ->ogImage('https://example.com/social.jpg', alt: 'Introducing Laravel Head');
 ```
 
-يصيّر هذا وسوم Twitter المطابقة:
+يعرض هذا وسوم Twitter المطابقة:
 
 ```html
 <meta name="twitter:card" content="summary_large_image">
@@ -391,18 +391,18 @@ Head::twitter(title: $post->social_title)
     ->twitterImage($post->social_image_url, alt: $post->title);
 ```
 
-تقبل البيانات الوصفية للمسار `twitter` و`twitterImage`.
+يقبل الـ metadata الخاص بالـ route `twitter` و`twitterImage`.
 
 <a name="theme-colors"></a>
 ## ألوان المظهر
 
-يمكنك ضبط ألوان المظهر (theme colors) على المستوى العام، أو لكل مسار، أو وقت التنفيذ:
+يمكنك ضبط ألوان المظهر (theme colors) على المستوى العام، أو لكل route، أو وقت التشغيل (runtime):
 
 ```php
 Head::themeColor('#0f172a');
 ```
 
-يصيّر هذا وسم `<meta name="theme-color">`. ولألوان المظهر الخاصة بوسائط عرض معينة (media)، يمكنك استخدام التعداد `Media`:
+يعرض هذا وسم `<meta name="theme-color">`. ولألوان المظهر الخاصة بوسائط عرض معينة (media)، يمكنك استخدام الـ enum `Media`:
 
 ```php
 use Laravel\Head\Enums\Media;
@@ -411,9 +411,9 @@ Head::themeColor('#ffffff', media: Media::Light)
     ->themeColor('#111827', media: Media::Dark);
 ```
 
-يتضمن التعداد `Media` أيضًا `Portrait` و`Landscape`. ويقبل الوسيط `media` كذلك سلسلة استعلام وسائط (media query) مخصصة.
+يتضمن الـ enum `Media` أيضًا `Portrait` و`Landscape`. ويقبل الوسيط (argument) `media` كذلك سلسلة نصية (string) مخصصة من نوع media query.
 
-تدعم البيانات الوصفية للمسار لون مظهر واحدًا عبر المفتاح `camelCase` نفسه:
+يدعم الـ metadata الخاص بالـ route لون مظهر واحدًا عبر المفتاح `camelCase` نفسه:
 
 ```php
 Route::view('/dashboard', 'dashboard')->withHead(
@@ -422,9 +422,9 @@ Route::view('/dashboard', 'dashboard')->withHead(
 ```
 
 <a name="app-metadata-and-icons"></a>
-## بيانات التطبيق الوصفية والأيقونات
+## الـ metadata الخاص بالتطبيق والأيقونات
 
-يتضمن Laravel Head توابع للبيانات الوصفية الشائعة للمتصفح والتطبيق:
+يتضمن Laravel Head دوال للـ metadata الشائع الخاص بالمتصفح والتطبيق:
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -445,9 +445,9 @@ Head::applicationName('Laravel')
     ->manifest('/site.webmanifest');
 ```
 
-التابع `favicon` اسم مستعار للتابع `icon`، ويقبل وسائط `type` و`sizes` و`media` نفسها.
+الدالة `favicon` اسم مستعار (alias) للدالة `icon`، وتقبل الوسائط (argument) `type` و`sizes` و`media` نفسها.
 
-تستخدم البيانات الوصفية للمسار الأسماء نفسها:
+يستخدم الـ metadata الخاص بالـ route الأسماء نفسها:
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -472,7 +472,7 @@ Route::view('/dashboard', 'dashboard')->withHead(
 <a name="progressive-web-apps"></a>
 ## تطبيقات الويب التقدمية
 
-يضبط التابع `pwa` وسوم `<head>` الشائعة في المستند اللازمة لتطبيق ويب قابل للتثبيت:
+تضبط الدالة `pwa` وسوم `<head>` الشائعة في المستند اللازمة لتطبيق ويب قابل للتثبيت:
 
 ```php
 Head::pwa(
@@ -484,14 +484,14 @@ Head::pwa(
 );
 ```
 
-يصيّر هذا اسم التطبيق، ورابط بيان تطبيق الويب (web application manifest)، والبيانات الوصفية الخاصة بوضع التشغيل المستقل في iOS. ويُصيَّر أيضًا لون المظهر، ونمط شريط الحالة في Apple، وأيقونة اللمس في Apple، إذا وُفّرت. أما إنشاء بيان تطبيق الويب وتسجيل service worker فيبقيان من مسؤولية تطبيقك.
+يعرض هذا اسم التطبيق، ورابط بيان تطبيق الويب (web application manifest)، والـ metadata الخاص بوضع التشغيل المستقل في iOS. ويُعرض أيضًا لون المظهر، ونمط شريط الحالة في Apple، وأيقونة اللمس في Apple، إذا وُفّرت. أما إنشاء بيان تطبيق الويب وتسجيل service worker فيبقيان من مسؤولية تطبيقك.
 
-يمكنك استخدام التابع `pwa` في القيم الافتراضية أو في البيانات الوصفية وقت التنفيذ. وتدعم البيانات الوصفية للمسار الخصائص المفردة الموضحة أعلاه.
+يمكنك استخدام الدالة `pwa` في القيم الافتراضية أو في الـ metadata وقت التشغيل (runtime). ويدعم الـ metadata الخاص بالـ route الخصائص (property) المفردة الموضحة أعلاه.
 
 <a name="performance-and-discovery"></a>
 ## الأداء والاكتشاف
 
-يصيّر Laravel Head تلميحات الأداء، وروابط التقسيم إلى صفحات، وبدائل اللغات المحلية (locale alternates)، وروابط اكتشاف الخلاصات (feeds):
+يعرض Laravel Head تلميحات الأداء، وروابط الـ pagination، وبدائل اللغات المحلية (locale)، وروابط اكتشاف الخلاصات (feeds):
 
 ```php
 Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
@@ -508,7 +508,7 @@ Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
     ->feed('/feed.atom', type: 'atom', title: 'Laravel Atom');
 ```
 
-في الأصول المحلية، يحدّد التابعان `preloadAsset()` و`prefetchAsset()` الرابط عبر الدالة المساعدة `asset()`، ويكتشفان السمة `as` من امتداد الملف. وتتضمن عمليات التحميل المسبق للخطوط السمة `crossorigin` تلقائيًا، وهي مطلوبة بموجب مواصفة التحميل المسبق حتى للخطوط من المصدر نفسه:
+في الأصول المحلية، تحدّد الدالتان `preloadAsset()` و`prefetchAsset()` الرابط عبر الـ helper `asset()`، وتكتشفان السمة `as` من امتداد الملف. وتتضمن عمليات التحميل المسبق للخطوط السمة `crossorigin` تلقائيًا، وهي مطلوبة بموجب مواصفة التحميل المسبق حتى للخطوط من المصدر نفسه:
 
 ```php
 Head::preloadAsset('fonts/inter.woff2')
@@ -520,12 +520,12 @@ Head::preloadAsset('fonts/inter.woff2')
 <link rel="prefetch" href="https://example.com/images/next.webp" as="image">
 ```
 
-يمكنك تمرير `as` صراحةً لتجاوز الاكتشاف. وسيرمي التابع `preloadAsset` استثناءً عندما يتعذر اكتشاف السمة `as` من الامتداد، لأن المتصفحات تتجاهل التحميل المسبق الذي لا يحمل هذه السمة؛ أما التابع `prefetchAsset` فيكتفي بعدم إدراجها.
+يمكنك تمرير `as` صراحةً لتجاوز (override) الاكتشاف. وسترمي الدالة `preloadAsset` استثناءً (exception) عندما يتعذر اكتشاف السمة `as` من الامتداد، لأن المتصفحات تتجاهل التحميل المسبق الذي لا يحمل هذه السمة (attribute)؛ أما الدالة `prefetchAsset` فتكتفي بعدم إدراجها.
 
 <a name="custom-tags"></a>
 ## الوسوم المخصصة
 
-للوسوم التي لا يوجد لها تابع مخصص، استخدم `meta()` و`link()`:
+للوسوم التي لا توجد لها دالة مخصصة، استخدم `meta()` و`link()`:
 
 ```php
 Head::meta('format-detection', 'telephone=no')
@@ -537,7 +537,7 @@ Head::meta('format-detection', 'telephone=no')
     ->link('me', 'https://social.example.com/@laravel');
 ```
 
-يمكنك إضافة استعلام وسائط إلى وسم meta عندما ينبغي أن يطبّق المتصفح الوسم فقط عند تحقق شروط معينة:
+يمكنك إضافة media query إلى وسم meta عندما ينبغي أن يطبّق المتصفح الوسم فقط عند تحقق شروط معينة:
 
 ```php
 use Laravel\Head\Enums\Media;
@@ -546,7 +546,7 @@ Head::meta('theme-color', '#ffffff', media: Media::Light)
     ->meta('theme-color', '#111827', media: Media::Dark);
 ```
 
-يستخدم التابع `meta` السمة `name` لوسوم meta العادية. أما مع المفاتيح التي تستخدم عادةً السمة `property`، مثل Open Graph (`og:`) أو بيانات المقال الوصفية (`article:`)، فينتقل التابع إلى هذه السمة تلقائيًا:
+تستخدم الدالة `meta` السمة `name` لوسوم meta العادية. أما مع المفاتيح التي تستخدم عادةً السمة `property`، مثل Open Graph (`og:`) أو الـ metadata الخاص بالمقال (`article:`)، فتنتقل الدالة إلى هذه السمة (attribute) تلقائيًا:
 
 ```php
 Head::meta('description', 'About Laravel')
@@ -561,9 +561,9 @@ Head::meta('description', 'About Laravel')
 يمكنك تمرير `property: true` أو `property: false` لاختيار إحدى السمتين صراحةً.
 
 <a name="schemas"></a>
-## المخططات
+## الـ schemas
 
-تغطي منشئات المخططات (schemas) المضمَّنة أنواع JSON-LD الشائعة:
+تغطي منشئات الـ schemas المضمَّنة أنواع (type) JSON-LD الشائعة:
 
 ```php
 use Laravel\Head\Enums\OfferAvailability;
@@ -581,14 +581,14 @@ Head::schema(
 );
 ```
 
-توابع المصنع المضمَّنة هي `article` و`blogPosting` و`product` و`offer` و`brand` و`breadcrumbs` و`faq` و`organization` و`person` و`webPage` و`webSite`. وأي تابع مصنع غير معروف ينشئ كائن مخطط عامًا، فيمكنك مع ذلك التعبير عن أنواع schema.org المخصصة.
+دوال الـ factory المضمَّنة هي `article` و`blogPosting` و`product` و`offer` و`brand` و`breadcrumbs` و`faq` و`organization` و`person` و`webPage` و`webSite`. وأي دالة factory غير معروفة تنشئ كائن (object) schema عامًا، فيمكنك مع ذلك التعبير عن أنواع schema.org المخصصة.
 
-عندما تكون بيانات مخطط JSON-LD غير صالحة، يرمي Laravel Head استثناءً في البيئات غير الإنتاجية، ويسجّل تحذيرًا في بيئة الإنتاج.
+عندما تكون بيانات الـ schema الخاص بـ JSON-LD غير صالحة، يرمي Laravel Head استثناءً (exception) في البيئات غير الإنتاجية، ويسجّل تحذيرًا في بيئة الإنتاج.
 
 <a name="breadcrumbs"></a>
-### مسارات التنقل (Breadcrumbs)
+### مسارات التنقل
 
-يمكن إضافة عناصر مسار التنقل واحدًا واحدًا أو دفعة واحدة. وتُسند المواضع تلقائيًا بحسب ترتيب إضافة العناصر:
+يمكن إضافة عناصر مسار التنقل (breadcrumb) واحدًا واحدًا أو دفعة واحدة. وتُسند المواضع تلقائيًا بحسب ترتيب إضافة العناصر:
 
 ```php
 Head::schema(
@@ -600,7 +600,7 @@ Head::schema(
 );
 ```
 
-يمكنك استخدام التابع `item` لإلحاق عنصر واحد من مسار التنقل:
+يمكنك استخدام الدالة `item` لإلحاق عنصر واحد من مسار التنقل:
 
 ```php
 Schema::breadcrumbs()
@@ -611,7 +611,7 @@ Schema::breadcrumbs()
 <a name="faqs"></a>
 ### الأسئلة الشائعة
 
-تتبع مدخلات الأسئلة الشائعة النمط نفسه. يمكنك إضافتها واحدة تلو الأخرى باستخدام التابع `question`، أو دفعة واحدة باستخدام التابع `questions`:
+تتبع مدخلات الأسئلة الشائعة النمط نفسه. يمكنك إضافتها واحدة تلو الأخرى باستخدام الدالة `question`، أو دفعة واحدة باستخدام الدالة `questions`:
 
 ```php
 Head::schema(
@@ -623,9 +623,9 @@ Head::schema(
 ```
 
 <a name="custom-schemas"></a>
-### المخططات المخصصة
+### الـ schemas المخصصة
 
-يمكنك تسجيل أنواع مخططات مخصصة صراحةً:
+يمكنك تسجيل أنواع (type) schema مخصصة صراحةً:
 
 ```php
 use DateTimeInterface;
@@ -657,16 +657,16 @@ Head::schema(
 ```
 
 <a name="rendering"></a>
-## التصيير
+## الـ rendering
 
-يحوّل Laravel Head البيانات الوصفية للصفحة إلى وسوم للاستجابة الحالية. وتعتمد طريقة تصيير هذه الوسوم على حزمة التقنيات التي يستخدمها تطبيقك.
+يحوّل Laravel Head الـ metadata الخاص بالصفحة إلى وسوم للاستجابة (response) الحالية. وتعتمد طريقة عرض هذه الوسوم على حزمة التقنيات التي يستخدمها تطبيقك.
 
-يعتمد التوجيه (directive) `@head` والعناصر المصيَّرة التي يشاركها Laravel Head مع Inertia عبر الخاصية `head` على مصيّر HTML. أما `Head::toArray()` فيعتمد على مصيّر المصفوفات، وهو مخصص للتطبيقات التي تحتاج إلى البيانات الوصفية النهائية في صورة بيانات منظَّمة.
+يشغّل الـ renderer الخاص بـ HTML الـ directive `@head` والعناصر المعروضة التي يشاركها Laravel Head مع Inertia عبر الـ prop `head`. ويشغّل الـ renderer الخاص بالمصفوفات (array) الدالة `Head::toArray()` للتطبيقات التي تحتاج إلى الـ metadata النهائي في صورة بيانات منظَّمة.
 
 <a name="blade"></a>
 ### Blade
 
-صيّر الوسوم المتراكمة داخل `<head>` في تخطيطك باستخدام التوجيه `@head`:
+اعمل render للوسوم المتراكمة داخل `<head>` في الـ layout باستخدام الـ directive `@head`:
 
 ```blade
 <head>
@@ -675,12 +675,12 @@ Head::schema(
 </head>
 ```
 
-يصيّر التوجيه `@head` بصورة متزامنة (synchronous)، لذلك ينبغي أن تعرّف البيانات الوصفية للصفحة قبل تصيير التخطيط.
+يعرض الـ directive `@head` الوسوم بصورة متزامنة (synchronous)، لذلك ينبغي أن تعرّف الـ metadata الخاص بالصفحة قبل عمل render للـ layout.
 
 <a name="livewire"></a>
 ### Livewire
 
-تستخدم تطبيقات Livewire التوجيه `@head` نفسه في تخطيط المستند:
+تستخدم تطبيقات Livewire الـ directive `@head` نفسه في الـ layout الخاص بالمستند:
 
 ```blade
 <head>
@@ -694,12 +694,12 @@ Head::schema(
 </body>
 ```
 
-لا يلزم أي إعداد خاص بـLivewire. تُحدَّد البيانات الوصفية في Laravel Head لكل طلب، ويقتصر نطاق الكائن الذي يحدّدها (resolver) على الطلب الواحد. ولذلك يجلب كل انتقال عبر `wire:navigate` مستندًا جديدًا يعكس ناتج `@head` فيه البيانات الوصفية لمسار الوجهة. وتتلقى الصفحات التي يُنتقل إليها باستخدام `wire:navigate` البيانات الوصفية المناسبة للمسار ووقت التنفيذ والأخطاء دون الحاجة إلى شيفرة head على مستوى المكوّن.
+لا يلزم أي إعداد خاص بـ Livewire. يُحدَّد الـ metadata في Laravel Head لكل طلب (request)، ويقتصر الـ scope الخاص بالكائن (object) الذي يحدّده (resolver) على الطلب الواحد. ولذلك يجلب كل انتقال عبر `wire:navigate` مستندًا جديدًا يعكس ناتج `@head` فيه الـ metadata الخاص بالـ route الوجهة. وتتلقى الصفحات التي يُنتقل إليها باستخدام `wire:navigate` الـ metadata المناسب للـ route ولوقت التشغيل (runtime) وللأخطاء دون الحاجة إلى شيفرة head على مستوى الـ component.
 
 <a name="inertia"></a>
 ### Inertia
 
-استخدم التوجيه `@head` نفسه في القالب الجذري لتطبيق Inertia، إلى جانب مكوّنات Inertia نفسه:
+استخدم الـ directive `@head` نفسه في الـ root template لتطبيق Inertia، إلى جانب الـ components الخاصة بـ Inertia نفسه:
 
 ```blade
 <html>
@@ -717,7 +717,7 @@ Head::schema(
 </html>
 ```
 
-عندما يكون Inertia مثبّتًا، يشارك Laravel Head تلقائيًا قسم head الذي تديره الصفحة على هيئة مصفوفة من سلاسل نصية لعناصر مصيَّرة، تحت الخاصية `head` في كل كائن صفحة:
+عندما يكون Inertia مثبّتًا، يشارك Laravel Head تلقائيًا قسم head الذي تديره الصفحة على هيئة مصفوفة (array) من سلاسل نصية (string) لعناصر معروضة، تحت الـ prop `head` في كل كائن (object) صفحة:
 
 ```json
 {
@@ -739,14 +739,14 @@ createInertiaApp({
 });
 ```
 
-لكل عنصر تديره الصفحة مفتاح `data-inertia` ثابت. يصيّر التوجيه `@head` المستند الأولي، ثم يتبنّى Inertia هذه العناصر ويُبقيها متزامنة أثناء الزيارات العادية، و[الزيارات الفورية](https://inertiajs.com/docs/v3/the-basics/instant-visits)، والتنقل للخلف وللأمام. وتكون العناصر موجودة في استجابة HTML الأولية، فيمكن لزواحف محركات البحث وروبوتات معاينة الروابط قراءتها دون تنفيذ JavaScript. ولا حاجة إلى مكوّن `<Head>` من جهة العميل.
+لكل عنصر تديره الصفحة مفتاح `data-inertia` ثابت. يعرض الـ directive `@head` المستند الأولي، ثم يتبنّى Inertia هذه العناصر ويُبقيها متزامنة أثناء الزيارات العادية، و[الزيارات الفورية](https://inertiajs.com/docs/v3/the-basics/instant-visits)، والتنقل للخلف وللأمام. وتكون العناصر موجودة في استجابة (response) HTML الأولية، فيمكن لزواحف محركات البحث وروبوتات معاينة الروابط قراءتها دون تنفيذ JavaScript. ولا حاجة إلى الـ component `<Head>` من جهة العميل (client).
 
-يعمل هذا مع [التصيير من جهة الخادم (SSR)](https://inertiajs.com/docs/v3/advanced/server-side-rendering) أو بدونه. وإذا كان لتطبيقك نقطة دخول SSR منفصلة، ففعّل `serverHead` هناك أيضًا. ويزيل Laravel Head تلقائيًا تكرار العناصر التي تديرها الصفحة بين `@head` و`<x-inertia::head />`، بغض النظر عن ترتيبها، مع الحفاظ على عناصر head الأخرى التي ينتجها SSR في JavaScript.
+يعمل هذا مع [الـ server-side rendering (SSR)](https://inertiajs.com/docs/v3/advanced/server-side-rendering) أو بدونه. وإذا كان لتطبيقك نقطة دخول SSR منفصلة، ففعّل `serverHead` هناك أيضًا. ويزيل Laravel Head تلقائيًا تكرار العناصر التي تديرها الصفحة بين `@head` و`<x-inertia::head />`، بغض النظر عن ترتيبها، مع الحفاظ على عناصر head الأخرى التي ينتجها SSR في JavaScript.
 
 > [!NOTE]
-> عند إضافة Laravel Head إلى تطبيق Inertia قائم، أزل أي دوال رد نداء (callbacks) خاصة بالعنوان من `resources/js/app.tsx` و`resources/js/ssr.tsx` حتى يتمكن Laravel Head من إدارة عنوان المستند النهائي، وانقل الوسوم التي يديرها [مكوّن `<Head>`](https://inertiajs.com/docs/v3/the-basics/title-and-meta) في Inertia إلى Laravel Head كي لا يعرّف الاثنان العنصر نفسه.
+> عند إضافة Laravel Head إلى تطبيق Inertia قائم، أزل أي callbacks خاصة بالعنوان من `resources/js/app.tsx` و`resources/js/ssr.tsx` حتى يتمكن Laravel Head من إدارة عنوان المستند النهائي، وانقل الوسوم التي يديرها [الـ component `<Head>`](https://inertiajs.com/docs/v3/the-basics/title-and-meta) في Inertia إلى Laravel Head كي لا يعرّف الاثنان العنصر نفسه.
 
-تُحذف الخاصية `head` من استجابات إعادة التحميل الجزئي، فيحتفظ Inertia بقسم head لآخر صفحة كاملة. وبالمثل تحتفظ الزيارات الفورية بقسم head الحالي حتى تصل الاستجابة المطلوبة في الخلفية. وإذا كان تطبيقك يستخدم الخاصية `head` بالفعل، فغيّر اسمها في مزوّد خدمة:
+يُحذف الـ prop `head` من استجابات إعادة التحميل الجزئي، فيحتفظ Inertia بقسم head لآخر صفحة كاملة. وبالمثل تحتفظ الزيارات الفورية بقسم head الحالي حتى تصل الاستجابة المطلوبة في الخلفية. وإذا كان تطبيقك يستخدم الـ prop `head` بالفعل، فغيّر اسمه في الـ service provider:
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -757,14 +757,14 @@ public function boot(): void
 }
 ```
 
-ثم وجّه Inertia إلى الخاصية نفسها باستخدام `serverHead: '_head'`.
+ثم وجّه Inertia إلى الـ prop نفسه باستخدام `serverHead: '_head'`.
 
 <a name="static-inertia-tags"></a>
 #### وسوم Inertia الثابتة
 
-ينبغي أن تُعرَّف معظم الوسوم في القيم الافتراضية أو البيانات الوصفية للمسار أو البيانات الوصفية وقت التنفيذ، حتى يتمكن Laravel Head من تحديد القيمة الصحيحة لكل صفحة. استخدم الوسوم العامة لـInertia (Inertia globals) فقط لوسوم المستند التي تُصيَّر في استجابة HTML الأولى ولا يغيّرها Inertia بقية الجلسة.
+ينبغي أن تُعرَّف معظم الوسوم في القيم الافتراضية أو الـ metadata الخاص بالـ route أو الـ metadata وقت التشغيل (runtime)، حتى يتمكن Laravel Head من تحديد القيمة الصحيحة لكل صفحة. استخدم الوسوم العامة الخاصة بـ Inertia (Inertia globals) فقط لوسوم المستند التي تُعرض في استجابة (response) HTML الأولى ولا يغيّرها Inertia بقية الـ session.
 
-سجّلها في مزوّد خدمة باستخدام `Head::inertiaGlobals()`:
+سجّلها في الـ service provider باستخدام `Head::inertiaGlobals()`:
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -780,6 +780,6 @@ Head::inertiaGlobals(function (HeadBuilder $head) {
 });
 ```
 
-تُستبعد الوسوم العامة لـInertia من الخاصية `head`، وتُصيَّر دون سمات الملكية `data-inertia`، ولا تُحدَّث أبدًا بعد الاستجابة الأولى. وهي مناسبة لتلميحات المتصفح الثابتة مثل viewport ونمط الألوان والأيقونات المصغّرة (favicons) وأيقونات اللمس وملفات البيان (manifests). أما إذا كان الوسم خاصًا بصفحة معينة، أو مهمًا لتحسين محركات البحث، أو قد يُتجاوز لاحقًا، فضعه في `defaults` أو البيانات الوصفية للمسار أو البيانات الوصفية وقت التنفيذ بدلًا من ذلك.
+تُستبعد الوسوم العامة الخاصة بـ Inertia من الـ prop `head`، وتُعرض دون سمات (attribute) الملكية `data-inertia`، ولا تُحدَّث أبدًا بعد الاستجابة الأولى. وهي مناسبة لتلميحات المتصفح الثابتة مثل viewport ونمط الألوان والأيقونات المصغّرة (favicons) وأيقونات اللمس وملفات البيان (manifests). أما إذا كان الوسم خاصًا بصفحة معينة، أو مهمًا لتحسين محركات البحث، أو قد يُتجاوز (override) لاحقًا، فضعه في `defaults` أو الـ metadata الخاص بالـ route أو الـ metadata وقت التشغيل بدلًا من ذلك.
 
-يمكن للتطبيقات التي تحتاج إلى البيانات الوصفية النهائية في صورة بيانات منظَّمة بدلًا من الوسوم المصيَّرة استدعاء `Head::toArray()`. وتتضمن البيانات المُرجَعة العناوين، وقيم Open Graph، ومخططات JSON-LD، وغيرها من البيانات الوصفية النهائية.
+يمكن للتطبيقات التي تحتاج إلى الـ metadata النهائي في صورة بيانات منظَّمة بدلًا من الوسوم المعروضة استدعاء `Head::toArray()`. وتتضمن البيانات المُرجَعة العناوين، وقيم Open Graph، والـ JSON-LD schemas، وغيرها من الـ metadata النهائي.

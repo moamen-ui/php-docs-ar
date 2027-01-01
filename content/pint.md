@@ -20,7 +20,7 @@
 <a name="installation"></a>
 ## التثبيت
 
-يأتي Pint ضمن الإصدارات الحديثة من إطار العمل Laravel، لذلك لا يلزم عادةً تثبيته. أما في التطبيقات الأقدم فيمكنك تثبيت Laravel Pint عبر Composer:
+يأتي Pint ضمن الإصدارات الحديثة من إطار العمل (framework) Laravel، لذلك لا يلزم عادةً تثبيته. أما في التطبيقات الأقدم فيمكنك تثبيت Laravel Pint عبر Composer:
 
 ```shell
 composer require laravel/pint --dev
@@ -35,7 +35,7 @@ composer require laravel/pint --dev
 ./vendor/bin/pint
 ```
 
-إذا أردت تشغيل Pint في الوضع المتوازي (تجريبي) لتحسين الأداء، فاستخدم الخيار `--parallel`:
+إذا أردت تشغيل Pint في الوضع التجريبي المتوازي (parallel) لتحسين الأداء، فاستخدم الخيار `--parallel`:
 
 ```shell
 ./vendor/bin/pint --parallel
@@ -55,7 +55,7 @@ composer require laravel/pint --dev
 ./vendor/bin/pint app/Models/User.php
 ```
 
-افتراضيًا لا ينسّق Pint قوالب Blade. وإذا أردت تنسيق ملفات `.blade.php` أيضًا، فاستخدم الخيار `--blade`، وهو يفعّل القاعدة [`Pint/laravel_blade`](#laravel-blade) في التشغيل الحالي دون تعديل ملف `pint.json`:
+افتراضيًا لا ينسّق Pint الـ Blade templates. وإذا أردت تنسيق ملفات `.blade.php` أيضًا، فاستخدم الخيار `--blade`، وهو يفعّل القاعدة [`Pint/laravel_blade`](#laravel-blade) في التشغيل الحالي دون تعديل ملف `pint.json`:
 
 ```shell
 ./vendor/bin/pint --blade
@@ -130,7 +130,7 @@ composer require laravel/pint --dev
 <a name="rules"></a>
 ### القواعد
 
-القواعد إرشادات أسلوبية يستخدمها Pint لإصلاح مشكلات أسلوب الشيفرة. وكما ذُكر أعلاه، الإعدادات المسبقة مجموعات قواعد جاهزة تناسب معظم مشاريع PHP، لذلك لن تحتاج عادةً إلى الاهتمام بالقواعد الفردية التي تحتويها.
+القواعد إرشادات أسلوبية يستخدمها Pint لإصلاح مشكلات أسلوب الشيفرة. وكما ذُكر أعلاه، الإعدادات المسبقة (presets) مجموعات قواعد جاهزة تناسب معظم مشاريع PHP، لذلك لن تحتاج عادةً إلى الاهتمام بالقواعد الفردية التي تحتويها.
 
 ومع ذلك، يمكنك إن شئت تفعيل قواعد محددة أو تعطيلها في ملف `pint.json`، أو استخدام الإعداد المسبق `empty` وتعريف القواعد من الصفر:
 
@@ -158,7 +158,7 @@ composer require laravel/pint --dev
 <a name="laravel-blade"></a>
 ##### `Pint/laravel_blade`
 
-تنسّق هذه القاعدة قوالب Blade لديك، فتطبّق تنسيقًا متّسقًا للمسافات البادئة والمسافات الفاصلة وسمات HTML في ملفات `.blade.php`. افتراضيًا لا ينسّق Pint ملفات Blade، لذلك عليك تفعيل هذه القاعدة في ملف `pint.json` إذا أردت تنسيقها:
+تنسّق هذه القاعدة الـ Blade templates لديك، فتطبّق تنسيقًا متّسقًا للمسافات البادئة والمسافات الفاصلة وسمات (attribute) HTML في ملفات `.blade.php`. افتراضيًا لا ينسّق Pint ملفات Blade، لذلك عليك تفعيل هذه القاعدة في ملف `pint.json` إذا أردت تنسيقها:
 
 ```json
 {
@@ -169,7 +169,7 @@ composer require laravel/pint --dev
 }
 ```
 
-بعد التفعيل سينسّق Pint قوالب Blade إضافةً إلى ملفات PHP في كل مرة يعمل فيها:
+بعد التفعيل سينسّق Pint الـ Blade templates إضافةً إلى ملفات PHP في كل مرة يعمل فيها:
 
 ```shell
 ./vendor/bin/pint
@@ -181,10 +181,10 @@ composer require laravel/pint --dev
 ./vendor/bin/pint --blade
 ```
 
-خلف الكواليس تستخدم هذه القاعدة [Prettier](https://prettier.io) مع الإضافتين `prettier-plugin-blade` و`prettier-plugin-tailwindcss`، لذلك يجب تثبيت [Node.js](https://nodejs.org) على جهازك. وعند تشغيل Pint لأول مرة مع تفعيل هذه القاعدة، سيكتشف Pint أي تبعيات ناقصة لـPrettier ويطلب منك تثبيتها.
+خلف الكواليس تستخدم هذه القاعدة [Prettier](https://prettier.io) مع الـ plugins `prettier-plugin-blade` و`prettier-plugin-tailwindcss`، لذلك يجب تثبيت [Node.js](https://nodejs.org) على جهازك. وعند تشغيل Pint لأول مرة مع تفعيل هذه القاعدة، سيكتشف Pint أي dependencies ناقصة لـ Prettier ويطلب منك تثبيتها.
 
 > [!NOTE]
-> تتخطى هذه القاعدة تلقائيًا الملفات التي تعتمد عادةً على تنسيقها الخاص، مثل إرشادات [Laravel Boost](https://github.com/laravel/boost) وعروض البريد الإلكتروني الموجودة في المجلدين `resources/views/emails` و`resources/views/mail`.
+> تتخطى هذه القاعدة تلقائيًا الملفات التي تعتمد عادةً على تنسيقها الخاص، مثل إرشادات [Laravel Boost](https://github.com/laravel/boost) والـ views الخاصة بالبريد الإلكتروني الموجودة في المجلدين `resources/views/emails` و`resources/views/mail`.
 
 <a name="phpdoc-type-annotations-only"></a>
 ##### `Pint/phpdoc_type_annotations_only`

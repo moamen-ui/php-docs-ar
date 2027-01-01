@@ -1,42 +1,42 @@
-# العقود (Contracts)
+# الـ contracts
 
 - [مقدمة](#introduction)
-    - [العقود مقابل الواجهات الساكنة](#contracts-vs-facades)
-- [متى تستخدم العقود](#when-to-use-contracts)
-- [كيف تستخدم العقود](#how-to-use-contracts)
-- [مرجع العقود](#contract-reference)
+    - [الـ contracts مقابل الـ facades](#contracts-vs-facades)
+- [متى تستخدم الـ contracts](#when-to-use-contracts)
+- [كيف تستخدم الـ contracts](#how-to-use-contracts)
+- [مرجع الـ contracts](#contract-reference)
 
 <a name="introduction"></a>
 ## مقدمة
 
-«العقود» (contracts) في Laravel هي مجموعة من الواجهات (interfaces) التي تعرّف الخدمات الأساسية التي يوفّرها إطار العمل. فعلى سبيل المثال، يعرّف العقد `Illuminate\Contracts\Queue\Queue` التوابع اللازمة لوضع المهام في قائمة الانتظار، بينما يعرّف العقد `Illuminate\Contracts\Mail\Mailer` التوابع اللازمة لإرسال البريد الإلكتروني.
+«الـ contracts» في Laravel هي مجموعة من الواجهات (interface) التي تعرّف الخدمات الأساسية التي يوفّرها إطار العمل (framework). فعلى سبيل المثال، يعرّف الـ contract `Illuminate\Contracts\Queue\Queue` دوال الصنف (method) اللازمة لوضع الـ jobs في الـ queue، بينما يعرّف الـ contract `Illuminate\Contracts\Mail\Mailer` دوال الصنف اللازمة لإرسال البريد الإلكتروني.
 
-لكل عقد تنفيذ (implementation) مقابل يوفّره إطار العمل. فمثلًا يوفّر Laravel تنفيذًا لقائمة الانتظار يدعم مجموعة متنوعة من المشغّلات (drivers)، وتنفيذًا لإرسال البريد يعتمد على [Symfony Mailer](https://symfony.com/doc/current/mailer.html).
+لكل contract تنفيذ (implementation) مقابل يوفّره إطار العمل. فمثلًا يوفّر Laravel تنفيذًا للـ queue يدعم مجموعة متنوعة من الـ drivers، وتنفيذًا لإرسال البريد يعتمد على [Symfony Mailer](https://symfony.com/doc/current/mailer.html).
 
-توجد جميع عقود Laravel في [مستودع GitHub خاص بها](https://github.com/illuminate/contracts). وهذا يوفّر مرجعًا سريعًا لجميع العقود المتاحة، كما يوفّر حزمة واحدة مستقلة يمكن استخدامها عند بناء حزم تتعامل مع خدمات Laravel.
+توجد جميع الـ contracts في Laravel في [مستودع GitHub خاص بها](https://github.com/illuminate/contracts). وهذا يوفّر مرجعًا سريعًا لجميع الـ contracts المتاحة، كما يوفّر package واحدًا مستقلًا يمكن استخدامه عند بناء packages تتعامل مع خدمات Laravel.
 
 <a name="contracts-vs-facades"></a>
-### العقود مقابل الواجهات الساكنة
+### الـ contracts مقابل الـ facades
 
-توفّر [الواجهات الساكنة (facades)](/docs/{{version}}/facades) والدوال المساعدة في Laravel طريقة بسيطة لاستخدام خدمات Laravel دون الحاجة إلى تحديد نوع العقود (type-hint) واستخراجها من حاوية الخدمات (service container). وفي معظم الحالات يوجد لكل واجهة ساكنة عقد مكافئ.
+توفّر [الـ facades](/docs/{{version}}/facades) والدوال المساعدة في Laravel طريقة بسيطة لاستخدام خدمات Laravel دون الحاجة إلى تحديد النوع (type-hint) للـ contracts واستخراجها من الـ service container. وفي معظم الحالات يوجد لكل facade الـ contract المكافئ له.
 
-على خلاف الواجهات الساكنة التي لا تحتاج إلى طلبها في الدالة البانية (constructor) للصنف، تتيح لك العقود تعريف تبعيات صريحة لأصنافك. يفضّل بعض المطورين تعريف تبعياتهم صراحةً بهذه الطريقة، ولذلك يفضّلون استخدام العقود، بينما يفضّل آخرون سهولة الواجهات الساكنة. **وبوجه عام، يمكن لمعظم التطبيقات استخدام الواجهات الساكنة دون مشكلة أثناء التطوير.**
+على خلاف الـ facades التي لا تحتاج إلى طلبها في الـ constructor للصنف (class)، تتيح لك الـ contracts تعريف dependencies صريحة لأصنافك. يفضّل بعض المطورين تعريف الـ dependencies لديهم صراحةً بهذه الطريقة، ولذلك يفضّلون استخدام الـ contracts، بينما يفضّل آخرون سهولة الـ facades. **وبوجه عام، يمكن لمعظم التطبيقات استخدام الـ facades دون مشكلة أثناء التطوير.**
 
 <a name="when-to-use-contracts"></a>
-## متى تستخدم العقود
+## متى تستخدم الـ contracts
 
-يعود قرار استخدام العقود أو الواجهات الساكنة إلى الذوق الشخصي وذوق فريق التطوير لديك. فكلاهما يصلح لبناء تطبيقات Laravel قوية ومختبَرة جيدًا. والعقود والواجهات الساكنة ليست متنافية؛ فقد تستخدم بعض أجزاء تطبيقك الواجهات الساكنة بينما تعتمد أجزاء أخرى على العقود. وما دمت تُبقي مسؤوليات أصنافك محدّدة ومركّزة، فلن تلاحظ إلا فروقًا عملية قليلة جدًا بين استخدام العقود واستخدام الواجهات الساكنة.
+يعود قرار استخدام الـ contracts أو الـ facades إلى الذوق الشخصي وذوق فريق التطوير لديك. فكلاهما يصلح لبناء تطبيقات Laravel قوية ومختبَرة جيدًا. والـ contracts والـ facades ليست متنافية؛ فقد تستخدم بعض أجزاء تطبيقك الـ facades بينما تعتمد أجزاء أخرى على الـ contracts. وما دمت تُبقي مسؤوليات أصنافك (class) محدّدة ومركّزة، فلن تلاحظ إلا فروقًا عملية قليلة جدًا بين استخدام الـ contracts واستخدام الـ facades.
 
-وبوجه عام، يمكن لمعظم التطبيقات استخدام الواجهات الساكنة دون مشكلة أثناء التطوير. أما إذا كنت تبني حزمة تتكامل مع عدة أطر عمل PHP، فقد ترغب في استخدام الحزمة `illuminate/contracts` لتعريف تكاملك مع خدمات Laravel دون الحاجة إلى اشتراط التنفيذات الفعلية لـLaravel في ملف `composer.json` الخاص بحزمتك.
+وبوجه عام، يمكن لمعظم التطبيقات استخدام الـ facades دون مشكلة أثناء التطوير. أما إذا كنت تبني package يتكامل مع عدة أطر عمل (framework) PHP، فقد ترغب في استخدام الـ package `illuminate/contracts` لتعريف تكاملك مع خدمات Laravel دون الحاجة إلى اشتراط التنفيذات (implementation) الفعلية لـ Laravel في ملف `composer.json` الخاص بالـ package.
 
 <a name="how-to-use-contracts"></a>
-## كيف تستخدم العقود
+## كيف تستخدم الـ contracts
 
-إذن، كيف تحصل على تنفيذ لعقد ما؟ الأمر في الواقع بسيط جدًا.
+إذن، كيف تحصل على تنفيذ (implementation) لـ contract ما؟ الأمر في الواقع بسيط جدًا.
 
-تُستخرج أنواع كثيرة من الأصناف في Laravel عبر [حاوية الخدمات](/docs/{{version}}/container)، ومنها المتحكّمات (controllers) ومستمعو الأحداث والبرمجيات الوسيطة (middleware) والمهام الموضوعة في قائمة الانتظار وحتى الدوال المغلقة (closures) الخاصة بالمسارات. لذلك، للحصول على تنفيذ لعقد ما، يكفي أن «تحدّد نوع» الواجهة (type-hint) في الدالة البانية للصنف الذي يجري استخراجه.
+يُستخرج الكثير من أنواع الأصناف (class) في Laravel عبر [الـ service container](/docs/{{version}}/container)، ومنها الـ controllers والـ listeners الخاصة بالأحداث (event) والـ middleware والـ jobs الموضوعة في الـ queue وحتى الـ closures الخاصة بالـ routes. لذلك، للحصول على تنفيذ لـ contract ما، يكفي أن «تحدّد نوع» (type-hint) الواجهة (interface) في الـ constructor للصنف الذي يجري استخراجه.
 
-فعلى سبيل المثال، انظر إلى مستمع الحدث هذا:
+فعلى سبيل المثال، انظر إلى هذا الـ listener الخاص بالحدث:
 
 ```php
 <?php
@@ -66,16 +66,16 @@ class CacheOrderInformation
 }
 ```
 
-عند استخراج مستمع الحدث، تقرأ حاوية الخدمات الأنواع المحددة في الدالة البانية للصنف، وتحقن القيمة المناسبة. ولمعرفة المزيد عن تسجيل الأشياء في حاوية الخدمات، راجع [توثيقها](/docs/{{version}}/container).
+عند استخراج الـ listener، يقرأ الـ service container الأنواع المحددة في الـ constructor للصنف، ويحقن القيمة المناسبة. ولمعرفة المزيد عن تسجيل الأشياء في الـ service container، راجع [توثيقه](/docs/{{version}}/container).
 
 <a name="contract-reference"></a>
-## مرجع العقود
+## مرجع الـ contracts
 
-يوفّر هذا الجدول مرجعًا سريعًا لجميع عقود Laravel والواجهات الساكنة المكافئة لها:
+يوفّر هذا الجدول مرجعًا سريعًا لجميع الـ contracts في Laravel والـ facades المكافئة لها:
 
 <div class="overflow-auto">
 
-| العقد | الواجهة الساكنة المقابلة |
+| الـ Contract | الـ Facade المقابل |
 | --- | --- |
 | [Illuminate\Contracts\Auth\Access\Authorizable](https://github.com/illuminate/contracts/blob/{{version}}/Auth/Access/Authorizable.php) | &nbsp; |
 | [Illuminate\Contracts\Auth\Access\Gate](https://github.com/illuminate/contracts/blob/{{version}}/Auth/Access/Gate.php) | `Gate` |

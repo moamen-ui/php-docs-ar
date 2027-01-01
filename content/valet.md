@@ -12,9 +12,9 @@
 - [مشاركة المواقع](#sharing-sites)
     - [مشاركة المواقع على شبكتك المحلية](#sharing-sites-on-your-local-network)
 - [متغيرات البيئة الخاصة بالموقع](#site-specific-environment-variables)
-- [تمرير الطلبات إلى الخدمات (Proxying)](#proxying-services)
-- [مشغّلات Valet المخصصة](#custom-valet-drivers)
-    - [المشغّلات المحلية](#local-drivers)
+- [تمرير الطلبات إلى الخدمات](#proxying-services)
+- [الـ drivers المخصصة لـ Valet](#custom-valet-drivers)
+    - [الـ drivers المحلية](#local-drivers)
 - [أوامر Valet الأخرى](#other-valet-commands)
 - [مجلدات Valet وملفاته](#valet-directories-and-files)
     - [الوصول إلى القرص](#disk-access)
@@ -25,9 +25,9 @@
 > [!NOTE]
 > هل تبحث عن طريقة أسهل لتطوير تطبيقات Laravel على macOS أو Windows؟ جرّب [Laravel Herd](https://herd.laravel.com). يضم Herd كل ما تحتاجه للبدء في التطوير باستخدام Laravel، بما في ذلك Valet وPHP وComposer.
 
-[Laravel Valet](https://github.com/laravel/valet) بيئة تطوير مخصصة لمحبي البساطة على macOS. يهيّئ Laravel Valet جهاز Mac ليشغّل [Nginx](https://www.nginx.com/) في الخلفية دائمًا عند بدء تشغيل الجهاز. ثم يوجّه Valet، باستخدام [DnsMasq](https://en.wikipedia.org/wiki/Dnsmasq)، جميع الطلبات الموجهة إلى النطاق `*.test` إلى المواقع المثبّتة على جهازك المحلي.
+[Laravel Valet](https://github.com/laravel/valet) بيئة تطوير مخصصة لمحبي البساطة على macOS. يهيّئ Laravel Valet جهاز Mac ليشغّل [Nginx](https://www.nginx.com/) في الخلفية دائمًا عند بدء تشغيل الجهاز. ثم يوجّه Valet، باستخدام [DnsMasq](https://en.wikipedia.org/wiki/Dnsmasq)، جميع الطلبات (request) الموجهة إلى النطاق `*.test` إلى المواقع المثبّتة على جهازك المحلي.
 
-بعبارة أخرى، Valet بيئة تطوير سريعة جدًا لـLaravel لا تستهلك سوى نحو 7 ميغابايت من الذاكرة (RAM). لا يُعدّ Valet بديلًا كاملًا عن [Sail](/docs/{{version}}/sail) أو [Homestead](/docs/{{version}}/homestead)، لكنه بديل ممتاز إذا كنت تريد أساسيات مرنة، أو تفضّل السرعة القصوى، أو تعمل على جهاز ذاكرته محدودة.
+بعبارة أخرى، Valet بيئة تطوير سريعة جدًا لـ Laravel لا تستهلك سوى نحو 7 ميغابايت من الذاكرة (RAM). لا يُعدّ Valet بديلًا كاملًا عن [Sail](/docs/{{version}}/sail) أو [Homestead](/docs/{{version}}/homestead)، لكنه بديل ممتاز إذا كنت تريد أساسيات مرنة، أو تفضّل السرعة القصوى، أو تعمل على جهاز ذاكرته محدودة.
 
 يدعم Valet دون إعداد مسبق أنواعًا كثيرة من المشاريع، منها على سبيل المثال لا الحصر:
 
@@ -64,7 +64,7 @@
 
 </div>
 
-ومع ذلك، يمكنك توسيع Valet بإضافة [مشغّلات مخصصة](#custom-valet-drivers) (drivers) خاصة بك.
+ومع ذلك، يمكنك توسيع Valet بإضافة [الـ drivers المخصصة](#custom-valet-drivers) الخاصة بك.
 
 <a name="installation"></a>
 ## التثبيت
@@ -84,19 +84,19 @@ brew update
 brew install php
 ```
 
-بعد تثبيت PHP، تصبح جاهزًا لتثبيت [مدير الحزم Composer](https://getcomposer.org). كذلك تأكد من وجود المجلد `$HOME/.composer/vendor/bin` ضمن متغير «PATH» في نظامك. بعد تثبيت Composer، يمكنك تثبيت Laravel Valet بوصفه حزمة Composer عامة (global):
+بعد تثبيت PHP، تصبح جاهزًا لتثبيت [مدير الـ packages Composer](https://getcomposer.org). كذلك تأكد من وجود المجلد `$HOME/.composer/vendor/bin` ضمن متغير «PATH» في نظامك. بعد تثبيت Composer، يمكنك تثبيت Laravel Valet بوصفه package عامًا (global) من Composer:
 
 ```shell
 composer global require laravel/valet
 ```
 
-وأخيرًا، يمكنك تنفيذ الأمر `install` الخاص بـValet. سيهيّئ هذا الأمر Valet وDnsMasq ويثبّتهما. كما ستُهيَّأ الخدمات الخلفية (daemons) التي يعتمد عليها Valet لتعمل عند بدء تشغيل نظامك:
+وأخيرًا، يمكنك تنفيذ الأمر `install` الخاص بـ Valet. سيهيّئ هذا الأمر Valet وDnsMasq ويثبّتهما. كما ستُهيَّأ الخدمات الخلفية (daemon) التي يعتمد عليها Valet لتعمل عند بدء تشغيل نظامك:
 
 ```shell
 valet install
 ```
 
-بعد تثبيت Valet، جرّب تنفيذ الأمر `ping` على أي نطاق `*.test` في الطرفية، مثل `ping foobar.test`. إذا ثُبّت Valet بشكل صحيح، فسترى هذا النطاق يستجيب على العنوان `127.0.0.1`.
+بعد تثبيت Valet، جرّب تنفيذ الأمر `ping` على أي نطاق `*.test` في الطرفية (terminal)، مثل `ping foobar.test`. إذا ثُبّت Valet بشكل صحيح، فسترى هذا النطاق يستجيب على العنوان `127.0.0.1`.
 
 سيشغّل Valet الخدمات التي يحتاجها تلقائيًا في كل مرة يُقلع فيها جهازك.
 
@@ -128,17 +128,17 @@ php=php@8.2
 <a name="database"></a>
 #### قاعدة البيانات
 
-إذا كان تطبيقك يحتاج إلى قاعدة بيانات، فجرّب [DBngin](https://dbngin.com)، وهي أداة مجانية متكاملة لإدارة قواعد البيانات تضم MySQL وPostgreSQL وRedis. بعد تثبيت DBngin، يمكنك الاتصال بقاعدة بياناتك على العنوان `127.0.0.1` باستخدام اسم المستخدم `root` وسلسلة نصية فارغة ككلمة مرور.
+إذا كان تطبيقك يحتاج إلى قاعدة بيانات، فجرّب [DBngin](https://dbngin.com)، وهي أداة مجانية متكاملة لإدارة قواعد البيانات تضم MySQL وPostgreSQL وRedis. بعد تثبيت DBngin، يمكنك الاتصال بقاعدة بياناتك على العنوان `127.0.0.1` باستخدام اسم المستخدم `root` وسلسلة نصية (string) فارغة ككلمة مرور.
 
 <a name="resetting-your-installation"></a>
 #### إعادة ضبط التثبيت
 
-إذا واجهت مشكلة في تشغيل Valet بشكل صحيح، فإن تنفيذ الأمر `composer global require laravel/valet` متبوعًا بالأمر `valet install` سيعيد ضبط التثبيت وقد يحل مجموعة متنوعة من المشكلات. وفي حالات نادرة قد يلزم إجراء «إعادة ضبط كاملة» (hard reset) لـValet بتنفيذ الأمر `valet uninstall --force` متبوعًا بالأمر `valet install`.
+إذا واجهت مشكلة في تشغيل Valet بشكل صحيح، فإن تنفيذ الأمر `composer global require laravel/valet` متبوعًا بالأمر `valet install` سيعيد ضبط التثبيت وقد يحل مجموعة متنوعة من المشكلات. وفي حالات نادرة قد يلزم إجراء «إعادة ضبط كاملة» (hard reset) لـ Valet بتنفيذ الأمر `valet uninstall --force` متبوعًا بالأمر `valet install`.
 
 <a name="upgrading-valet"></a>
 ### ترقية Valet
 
-يمكنك تحديث تثبيت Valet بتنفيذ الأمر `composer global require laravel/valet` في الطرفية. وبعد الترقية، من الجيد تشغيل الأمر `valet install` ليتمكن Valet من إجراء ترقيات إضافية على ملفات الإعدادات إذا لزم الأمر.
+يمكنك تحديث تثبيت Valet بتنفيذ الأمر `composer global require laravel/valet` في الطرفية (terminal). وبعد الترقية، من الجيد تشغيل الأمر `valet install` ليتمكن Valet من إجراء ترقيات إضافية على ملفات الإعدادات إذا لزم الأمر.
 
 <a name="upgrading-to-valet-4"></a>
 #### الترقية إلى Valet 4
@@ -148,7 +148,7 @@ php=php@8.2
 <div class="content-list" markdown="1">
 
 - إذا أضفت ملفات `.valetphprc` لتخصيص إصدار PHP لموقعك، فأعد تسمية كل ملف `.valetphprc` إلى `.valetrc`. ثم أضف `php=` في بداية المحتوى الحالي لملف `.valetrc`.
-- حدّث أي مشغّلات مخصصة لتطابق مساحة الأسماء (namespace) والصنف الموسَّع (extension) وتحديدات النوع (type-hints) وتحديدات نوع القيمة المُرجَعة في نظام المشغّلات الجديد. يمكنك الرجوع إلى [SampleValetDriver](https://github.com/laravel/valet/blob/d7787c025e60abc24a5195dc7d4c5c6f2d984339/cli/stubs/SampleValetDriver.php) الخاص بـValet مثالًا على ذلك.
+- حدّث أي drivers مخصصة لتطابق مساحة الأسماء (namespace) والصنف الموسَّع (extension) وتحديدات النوع (type-hint) وتحديدات نوع القيمة المُرجَعة في نظام الـ drivers الجديد. يمكنك الرجوع إلى [SampleValetDriver](https://github.com/laravel/valet/blob/d7787c025e60abc24a5195dc7d4c5c6f2d984339/cli/stubs/SampleValetDriver.php) الخاص بـ Valet مثالًا على ذلك.
 - إذا كنت تستخدم PHP 7.1 - 7.4 لتشغيل مواقعك، فاحرص مع ذلك على استخدام Homebrew لتثبيت إصدار PHP 8.0 أو أحدث، لأن Valet سيستخدم هذا الإصدار لتشغيل بعض سكربتاته، حتى لو لم يكن هو الإصدار المرتبط الأساسي لديك.
 
 </div>
@@ -182,7 +182,7 @@ cd ~/Sites/laravel
 valet link
 ```
 
-بعد ربط تطبيق بـValet باستخدام الأمر `link`، يمكنك الوصول إلى التطبيق باستخدام اسم مجلده. وهكذا يمكن الوصول إلى الموقع الذي رُبط في المثال أعلاه على العنوان `http://laravel.test`. كما يتيح لك Valet تلقائيًا الوصول إلى الموقع باستخدام نطاقات فرعية بمحرف بديل (wildcard) مثل `http://foo.laravel.test`.
+بعد ربط تطبيق بـ Valet باستخدام الأمر `link`، يمكنك الوصول إلى التطبيق باستخدام اسم مجلده. وهكذا يمكن الوصول إلى الموقع الذي رُبط في المثال أعلاه على العنوان `http://laravel.test`. كما يتيح لك Valet تلقائيًا الوصول إلى الموقع باستخدام نطاقات فرعية بمحرف بديل (wildcard) مثل `http://foo.laravel.test`.
 
 إذا أردت تشغيل التطبيق على اسم مضيف (hostname) مختلف، فيمكنك تمرير اسم المضيف إلى الأمر `link`. فمثلًا، يمكنك تنفيذ الأمر التالي لإتاحة التطبيق على العنوان `http://application.test`:
 
@@ -251,7 +251,7 @@ valet isolate php@8.0
 valet isolate php@8.0 --site="site-name"
 ```
 
-للتسهيل، يمكنك استخدام الأوامر `valet php` و`composer` و`which-php` لتمرير الاستدعاءات إلى واجهة سطر أوامر PHP (CLI) أو الأداة المناسبة بحسب إصدار PHP المضبوط للموقع:
+للتسهيل، يمكنك استخدام الأوامر `valet php` و`composer` و`which-php` لتمرير الاستدعاءات إلى PHP CLI المناسب أو الأداة المناسبة بحسب إصدار PHP المضبوط للموقع:
 
 ```shell
 valet php
@@ -282,9 +282,9 @@ valet unisolate
 valet share-tool ngrok
 ```
 
-إذا اخترت أداة غير مثبّتة لديك عبر Homebrew (لـngrok وcloudflared) أو عبر Composer (لـExpose)، فسيعرض عليك Valet تلقائيًا تثبيتها. وبالطبع تتطلب الأداتان كلتاهما مصادقة حسابك في ngrok أو Expose قبل أن تبدأ مشاركة المواقع.
+إذا اخترت أداة غير مثبّتة لديك عبر Homebrew (لـ ngrok وcloudflared) أو عبر Composer (لـ Expose)، فسيعرض عليك Valet تلقائيًا تثبيتها. وبالطبع تتطلب الأداتان كلتاهما المصادقة (authentication) على حسابك في ngrok أو Expose قبل أن تبدأ مشاركة المواقع.
 
-لمشاركة موقع، انتقل إلى مجلد الموقع في الطرفية ونفّذ الأمر `share` الخاص بـValet. سيوضع رابط URL يمكن الوصول إليه علنًا في الحافظة، وسيكون جاهزًا للصقه مباشرة في المتصفح أو لمشاركته مع فريقك:
+لمشاركة موقع، انتقل إلى مجلد الموقع في الطرفية (terminal) ونفّذ الأمر `share` الخاص بـ Valet. سيُوضع في الحافظة URL يمكن الوصول إليه علنًا، وسيكون جاهزًا للصقه مباشرة في المتصفح أو لمشاركته مع فريقك:
 
 ```shell
 cd ~/Sites/laravel
@@ -295,33 +295,33 @@ valet share
 ولإيقاف مشاركة موقعك، يمكنك الضغط على `Control + C`.
 
 > [!WARNING]
-> إذا كنت تستخدم خادم DNS مخصصًا (مثل `1.1.1.1`)، فقد لا تعمل المشاركة عبر ngrok بشكل صحيح. إذا كان هذا هو الحال على جهازك، فافتح إعدادات النظام في Mac، ثم انتقل إلى إعدادات الشبكة (Network)، وافتح الإعدادات المتقدمة (Advanced)، ثم انتقل إلى تبويب DNS وأضف `127.0.0.1` بوصفه أول خادم DNS.
+> إذا كنت تستخدم خادم (server) DNS مخصصًا (مثل `1.1.1.1`)، فقد لا تعمل المشاركة عبر ngrok بشكل صحيح. إذا كان هذا هو الحال على جهازك، فافتح إعدادات النظام في Mac، ثم انتقل إلى إعدادات الشبكة (Network)، وافتح الإعدادات المتقدمة (Advanced)، ثم انتقل إلى تبويب DNS وأضف `127.0.0.1` بوصفه أول خادم DNS.
 
 <a name="sharing-sites-via-ngrok"></a>
 #### مشاركة المواقع عبر Ngrok
 
-تتطلب مشاركة موقعك باستخدام ngrok أن [تنشئ حسابًا في ngrok](https://dashboard.ngrok.com/signup) وأن [تُعدّ رمز مصادقة](https://dashboard.ngrok.com/get-started/your-authtoken) (authentication token). وبعد الحصول على رمز المصادقة، يمكنك تحديث إعدادات Valet بهذا الرمز:
+تتطلب مشاركة موقعك باستخدام ngrok أن [تنشئ حسابًا في ngrok](https://dashboard.ngrok.com/signup) وأن [تُعدّ authentication token](https://dashboard.ngrok.com/get-started/your-authtoken). وبعد الحصول على الـ authentication token، يمكنك تحديث إعدادات Valet بهذا الـ token:
 
 ```shell
 valet set-ngrok-token YOUR_TOKEN_HERE
 ```
 
 > [!NOTE]
-> يمكنك تمرير معاملات إضافية خاصة بـngrok إلى الأمر share، مثل `valet share --region=eu`. لمزيد من المعلومات، راجع [توثيق ngrok](https://ngrok.com/docs).
+> يمكنك تمرير معاملات (parameter) إضافية خاصة بـ ngrok إلى الأمر share، مثل `valet share --region=eu`. لمزيد من المعلومات، راجع [توثيق ngrok](https://ngrok.com/docs).
 
 <a name="sharing-sites-via-expose"></a>
 #### مشاركة المواقع عبر Expose
 
-تتطلب مشاركة موقعك باستخدام Expose أن [تنشئ حسابًا في Expose](https://expose.dev/register) وأن [تصادق على Expose عبر رمز المصادقة الخاص بك](https://expose.dev/docs/getting-started/authentication).
+تتطلب مشاركة موقعك باستخدام Expose أن [تنشئ حسابًا في Expose](https://expose.dev/register) وأن [تصادق على Expose عبر الـ authentication token](https://expose.dev/docs/getting-started/authentication).
 
-يمكنك الرجوع إلى [توثيق Expose](https://expose.dev/docs) لمعرفة المعاملات الإضافية لسطر الأوامر التي يدعمها.
+يمكنك الرجوع إلى [توثيق Expose](https://expose.dev/docs) لمعرفة المعاملات (parameter) الإضافية لسطر الأوامر التي يدعمها.
 
 <a name="sharing-sites-on-your-local-network"></a>
 ### مشاركة المواقع على شبكتك المحلية
 
 افتراضيًا، يقصر Valet حركة البيانات الواردة على الواجهة الداخلية `127.0.0.1` حتى لا يتعرض جهاز التطوير لديك لمخاطر أمنية قادمة من الإنترنت.
 
-إذا أردت السماح للأجهزة الأخرى على شبكتك المحلية بالوصول إلى مواقع Valet على جهازك عبر عنوان IP الخاص به (مثل: `192.168.1.10/application.test`)، فعليك تعديل ملف إعدادات Nginx المناسب لذلك الموقع يدويًا لإزالة القيد المفروض على التوجيه `listen`. يجب أن تزيل البادئة `127.0.0.1:` من التوجيه `listen` الخاص بالمنفذين 80 و443.
+إذا أردت السماح للأجهزة الأخرى على شبكتك المحلية بالوصول إلى مواقع Valet على جهازك عبر عنوان IP الخاص به (مثل: `192.168.1.10/application.test`)، فعليك تعديل ملف إعدادات Nginx المناسب لذلك الموقع يدويًا لإزالة القيد المفروض على الـ directive `listen`. يجب أن تزيل البادئة `127.0.0.1:` من الـ directive `listen` الخاص بالمنفذين 80 و443.
 
 إذا لم تنفّذ الأمر `valet secure` على المشروع، فيمكنك فتح الوصول عبر الشبكة لجميع المواقع التي لا تستخدم HTTPS بتعديل الملف `/usr/local/etc/nginx/valet/valet.conf`. أما إذا كنت تشغّل موقع المشروع عبر HTTPS (أي نفّذت الأمر `valet secure` للموقع)، فعليك تعديل الملف `~/.config/valet/Nginx/app-name.test`.
 
@@ -330,7 +330,7 @@ valet set-ngrok-token YOUR_TOKEN_HERE
 <a name="site-specific-environment-variables"></a>
 ## متغيرات البيئة الخاصة بالموقع
 
-تعتمد بعض التطبيقات المبنية على أطر عمل أخرى على متغيرات بيئة الخادم، لكنها لا توفّر طريقة لضبط هذه المتغيرات داخل المشروع. يتيح لك Valet ضبط متغيرات بيئة خاصة بكل موقع بإضافة ملف `.valet-env.php` في جذر مشروعك. يجب أن يُرجع هذا الملف مصفوفة من أزواج موقع / متغير بيئة، وستُضاف هذه الأزواج إلى المصفوفة العامة `$_SERVER` لكل موقع محدد في المصفوفة:
+تعتمد بعض التطبيقات المبنية على أطر عمل (framework) أخرى على متغيرات البيئة (environment variable) الخاصة بالخادم (server)، لكنها لا توفّر طريقة لضبط هذه المتغيرات داخل المشروع. يتيح لك Valet ضبط متغيرات بيئة خاصة بكل موقع بإضافة ملف `.valet-env.php` في جذر مشروعك. يجب أن يُرجع هذا الملف مصفوفة (array) من أزواج موقع / متغير بيئة، وستُضاف هذه الأزواج إلى المصفوفة العامة `$_SERVER` لكل موقع محدد في المصفوفة:
 
 ```php
 <?php
@@ -349,7 +349,7 @@ return [
 ```
 
 <a name="proxying-services"></a>
-## تمرير الطلبات إلى الخدمات (Proxying)
+## تمرير الطلبات إلى الخدمات
 
 قد ترغب أحيانًا في تمرير نطاق من نطاقات Valet إلى خدمة أخرى على جهازك المحلي. فمثلًا، قد تحتاج أحيانًا إلى تشغيل Valet مع تشغيل موقع آخر منفصل في Docker؛ لكن Valet وDocker لا يستطيعان معًا استخدام المنفذ 80 في الوقت نفسه.
 
@@ -376,22 +376,22 @@ valet proxies
 ```
 
 <a name="custom-valet-drivers"></a>
-## مشغّلات Valet المخصصة
+## الـ drivers المخصصة لـ Valet
 
-يمكنك كتابة «مشغّل» (driver) خاص بك في Valet لتشغيل تطبيقات PHP المبنية على إطار عمل أو نظام إدارة محتوى لا يدعمه Valet بشكل أصلي. عند تثبيت Valet، يُنشأ المجلد `~/.config/valet/Drivers` الذي يحتوي على ملف `SampleValetDriver.php`. يتضمن هذا الملف نموذجًا لتنفيذ مشغّل يوضح كيفية كتابة مشغّل مخصص. تتطلب كتابة المشغّل أن تنفّذ (implement) ثلاثة توابع فقط: `serves` و`isStaticFile` و`frontControllerPath`.
+يمكنك كتابة driver خاص بك في Valet لتشغيل تطبيقات PHP المبنية على إطار عمل (framework) أو نظام إدارة محتوى لا يدعمه Valet بشكل أصلي. عند تثبيت Valet، يُنشأ المجلد `~/.config/valet/Drivers` الذي يحتوي على ملف `SampleValetDriver.php`. يتضمن هذا الملف نموذجًا لتنفيذ driver يوضح كيفية كتابة driver مخصص. تتطلب كتابة الـ driver أن تنفّذ (implement) ثلاث دوال فقط: `serves` و`isStaticFile` و`frontControllerPath`.
 
-تستقبل التوابع الثلاثة جميعها القيم `$sitePath` و`$siteName` و`$uri` وسائطَ لها. القيمة `$sitePath` هي المسار الكامل للموقع الذي يُشغَّل على جهازك، مثل `/Users/Lisa/Sites/my-project`. والقيمة `$siteName` هي جزء «المضيف» / «اسم الموقع» من النطاق (`my-project`). أما `$uri` فهي URI الطلب الوارد (`/foo/bar`).
+تستقبل الدوال الثلاثة جميعها القيم `$sitePath` و`$siteName` و`$uri` وسائط (argument) لها. القيمة `$sitePath` هي المسار الكامل للموقع الذي يُشغَّل على جهازك، مثل `/Users/Lisa/Sites/my-project`. والقيمة `$siteName` هي جزء «المضيف» / «اسم الموقع» من النطاق (`my-project`). أما `$uri` فهي URI الطلب (request) الوارد (`/foo/bar`).
 
-بعد أن تنتهي من كتابة مشغّل Valet المخصص، ضعه في المجلد `~/.config/valet/Drivers` مع الالتزام بنمط التسمية `FrameworkValetDriver.php`. فمثلًا، إذا كنت تكتب مشغّل Valet مخصصًا لـWordPress، فيجب أن يكون اسم الملف `WordPressValetDriver.php`.
+بعد أن تنتهي من كتابة driver Valet المخصص، ضعه في المجلد `~/.config/valet/Drivers` مع الالتزام بنمط التسمية `FrameworkValetDriver.php`. فمثلًا، إذا كنت تكتب driver Valet مخصصًا لـ WordPress، فيجب أن يكون اسم الملف `WordPressValetDriver.php`.
 
-لنلقِ نظرة على مثال لتنفيذ كل تابع من التوابع التي يجب أن ينفّذها مشغّل Valet المخصص.
+لنلقِ نظرة على مثال لتنفيذ كل دالة من الدوال التي يجب أن ينفّذها driver Valet المخصص.
 
 <a name="the-serves-method"></a>
-#### التابع `serves`
+#### الدالة `serves`
 
-يجب أن يُرجع التابع `serves` القيمة `true` إذا كان ينبغي لمشغّلك معالجة الطلب الوارد، وإلا فيجب أن يُرجع `false`. لذا ينبغي أن تحاول داخل هذا التابع تحديد ما إذا كان المسار `$sitePath` المعطى يحتوي على مشروع من النوع الذي تريد تشغيله.
+يجب أن تُرجع الدالة `serves` القيمة `true` إذا كان ينبغي للـ driver معالجة الطلب (request) الوارد، وإلا فيجب أن تُرجع `false`. لذا ينبغي أن تحاول داخل هذه الدالة تحديد ما إذا كان المسار `$sitePath` المعطى يحتوي على مشروع من النوع الذي تريد تشغيله.
 
-فمثلًا، لنفترض أننا نكتب `WordPressValetDriver`. قد يبدو التابع `serves` لدينا على النحو التالي:
+فمثلًا، لنفترض أننا نكتب `WordPressValetDriver`. قد تبدو الدالة `serves` لدينا على النحو التالي:
 
 ```php
 /**
@@ -404,9 +404,9 @@ public function serves(string $sitePath, string $siteName, string $uri): bool
 ```
 
 <a name="the-isstaticfile-method"></a>
-#### التابع `isStaticFile`
+#### الدالة `isStaticFile`
 
-ينبغي أن يحدّد التابع `isStaticFile` ما إذا كان الطلب الوارد موجّهًا إلى ملف «ثابت»، مثل صورة أو ورقة أنماط (stylesheet). إذا كان الملف ثابتًا، فيجب أن يُرجع التابع المسار الكامل للملف الثابت على القرص. وإذا لم يكن الطلب الوارد موجّهًا إلى ملف ثابت، فيجب أن يُرجع التابع `false`:
+ينبغي أن تحدّد الدالة `isStaticFile` ما إذا كان الطلب (request) الوارد موجّهًا إلى ملف «ثابت»، مثل صورة أو ورقة أنماط (stylesheet). إذا كان الملف ثابتًا، فيجب أن تُرجع الدالة المسار الكامل للملف الثابت على القرص. وإذا لم يكن الطلب الوارد موجّهًا إلى ملف ثابت، فيجب أن تُرجع الدالة `false`:
 
 ```php
 /**
@@ -425,12 +425,12 @@ public function isStaticFile(string $sitePath, string $siteName, string $uri)
 ```
 
 > [!WARNING]
-> لن يُستدعى التابع `isStaticFile` إلا إذا أرجع التابع `serves` القيمة `true` للطلب الوارد، وكان URI الطلب مختلفًا عن `/`.
+> لن تُستدعى الدالة `isStaticFile` إلا إذا أرجعت الدالة `serves` القيمة `true` للطلب الوارد، وكان URI الطلب مختلفًا عن `/`.
 
 <a name="the-frontcontrollerpath-method"></a>
-#### التابع `frontControllerPath`
+#### الدالة `frontControllerPath`
 
-يجب أن يُرجع التابع `frontControllerPath` المسار الكامل إلى «المتحكّم الأمامي» (front controller) لتطبيقك، وهو عادةً ملف «index.php» أو ما يعادله:
+يجب أن تُرجع الدالة `frontControllerPath` المسار الكامل إلى الـ front controller الخاص بتطبيقك، وهو عادةً ملف «index.php» أو ما يعادله:
 
 ```php
 /**
@@ -443,9 +443,9 @@ public function frontControllerPath(string $sitePath, string $siteName, string $
 ```
 
 <a name="local-drivers"></a>
-### المشغّلات المحلية
+### الـ drivers المحلية
 
-إذا أردت تعريف مشغّل Valet مخصص لتطبيق واحد فقط، فأنشئ ملف `LocalValetDriver.php` في المجلد الجذر للتطبيق. يمكن لمشغّلك المخصص أن يوسّع الصنف الأساسي `ValetDriver`، أو أن يوسّع مشغّلًا موجودًا خاصًا بتطبيق معين مثل `LaravelValetDriver`:
+إذا أردت تعريف driver Valet مخصص لتطبيق واحد فقط، فأنشئ ملف `LocalValetDriver.php` في المجلد الجذر للتطبيق. يمكن للـ driver المخصص الخاص بك أن يوسّع الصنف الأساسي `ValetDriver`، أو أن يوسّع driver موجودًا خاصًا بتطبيق معين مثل `LaravelValetDriver`:
 
 ```php
 use Valet\Drivers\LaravelValetDriver;
@@ -483,10 +483,10 @@ class LocalValetDriver extends LaravelValetDriver
 | `valet forget` | نفّذ هذا الأمر من مجلد «مركون» لإزالته من قائمة المجلدات المركونة. |
 | `valet log` | يعرض قائمة بالسجلات التي تكتبها خدمات Valet. |
 | `valet paths` | يعرض جميع مساراتك «المركونة». |
-| `valet restart` | يعيد تشغيل خدمات Valet الخلفية (daemons). |
+| `valet restart` | يعيد تشغيل خدمات Valet الخلفية (daemon). |
 | `valet start` | يبدأ تشغيل خدمات Valet الخلفية. |
 | `valet stop` | يوقف خدمات Valet الخلفية. |
-| `valet trust` | يضيف ملفات sudoers لـBrew وValet للسماح بتنفيذ أوامر Valet دون أن يُطلب منك إدخال كلمة المرور. |
+| `valet trust` | يضيف ملفات sudoers لـ Brew وValet للسماح بتنفيذ أوامر Valet دون أن يُطلب منك إدخال كلمة المرور. |
 | `valet uninstall` | يزيل Valet: يعرض تعليمات الإزالة اليدوية. مرّر الخيار `--force` لحذف جميع موارد Valet حذفًا شاملًا. |
 
 </div>
@@ -506,7 +506,7 @@ class LocalValetDriver extends LaravelValetDriver
 
 #### `~/.config/valet/Drivers/`
 
-يحتوي هذا المجلد على مشغّلات Valet. تحدّد المشغّلات كيفية تشغيل إطار عمل أو نظام إدارة محتوى معين.
+يحتوي هذا المجلد على drivers Valet. تحدّد الـ drivers كيفية تشغيل إطار عمل (framework) أو نظام إدارة محتوى معين.
 
 #### `~/.config/valet/Nginx/`
 
@@ -518,11 +518,11 @@ class LocalValetDriver extends LaravelValetDriver
 
 #### `~/.config/valet/config.json`
 
-هذا الملف هو ملف الإعدادات الرئيسي لـValet.
+هذا الملف هو ملف الإعدادات الرئيسي لـ Valet.
 
 #### `~/.config/valet/valet.sock`
 
-هذا الملف هو مقبس (socket) PHP-FPM الذي يستخدمه تثبيت Nginx الخاص بـValet. لن يوجد إلا إذا كان PHP يعمل بشكل صحيح.
+هذا الملف هو مقبس (socket) PHP-FPM الذي يستخدمه تثبيت Nginx الخاص بـ Valet. لن يوجد إلا إذا كان PHP يعمل بشكل صحيح.
 
 #### `~/.config/valet/Log/fpm-php.www.log`
 
@@ -538,7 +538,7 @@ class LocalValetDriver extends LaravelValetDriver
 
 #### `/usr/local/var/log/nginx`
 
-يحتوي هذا المجلد على سجلات الوصول والأخطاء الخاصة بـNginx.
+يحتوي هذا المجلد على سجلات الوصول والأخطاء الخاصة بـ Nginx.
 
 #### `/usr/local/etc/php/X.X/conf.d`
 
@@ -557,4 +557,4 @@ class LocalValetDriver extends LaravelValetDriver
 
 منذ macOS 10.14، [أصبح الوصول إلى بعض الملفات والمجلدات مقيّدًا افتراضيًا](https://manuals.info.apple.com/MANUALS/1000/MA1902/en_US/apple-platform-security-guide.pdf). وتشمل هذه القيود مجلدات سطح المكتب (Desktop) والمستندات (Documents) والتنزيلات (Downloads). كما يُقيَّد الوصول إلى وحدات تخزين الشبكة ووحدات التخزين القابلة للإزالة. لذلك يوصي Valet بأن تكون مجلدات مواقعك خارج هذه المواقع المحمية.
 
-ومع ذلك، إذا أردت تشغيل مواقع من داخل أحد تلك المواقع، فعليك منح Nginx «وصولًا كاملًا إلى القرص» (Full Disk Access). وإلا فقد تواجه أخطاء في الخادم أو سلوكًا غير متوقع من Nginx، خاصة عند تقديم الأصول الثابتة. وعادةً سيطلب منك نظام macOS تلقائيًا منح Nginx وصولًا كاملًا إلى هذه المواقع. أو يمكنك فعل ذلك يدويًا عبر `System Preferences` > `Security & Privacy` > `Privacy` ثم اختيار `Full Disk Access`. بعد ذلك، فعّل أي إدخالات باسم `nginx` في اللوحة الرئيسية.
+ومع ذلك، إذا أردت تشغيل مواقع من داخل أحد تلك المواقع، فعليك منح Nginx «وصولًا كاملًا إلى القرص» (Full Disk Access). وإلا فقد تواجه أخطاء في الخادم (server) أو سلوكًا غير متوقع من Nginx، خاصة عند تقديم الأصول الثابتة. وعادةً سيطلب منك نظام macOS تلقائيًا منح Nginx وصولًا كاملًا إلى هذه المواقع. أو يمكنك فعل ذلك يدويًا عبر `System Preferences` > `Security & Privacy` > `Privacy` ثم اختيار `Full Disk Access`. بعد ذلك، فعّل أي إدخالات باسم `nginx` في اللوحة الرئيسية.

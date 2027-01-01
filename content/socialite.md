@@ -5,10 +5,10 @@
 - [ترقية Socialite](#upgrading-socialite)
 - [الإعدادات](#configuration)
 - [المصادقة](#authentication)
-    - [التوجيه](#routing)
+    - [الـ routing](#routing)
     - [المصادقة والتخزين](#authentication-and-storage)
-    - [نطاقات الوصول](#access-scopes)
-    - [نطاقات بوت Slack](#slack-bot-scopes)
+    - [الـ access scopes](#access-scopes)
+    - [الـ scopes الخاصة ببوت Slack](#slack-bot-scopes)
     - [المعاملات الاختيارية](#optional-parameters)
 - [جلب تفاصيل المستخدم](#retrieving-user-details)
 - [الاختبار](#testing)
@@ -16,7 +16,7 @@
 <a name="introduction"></a>
 ## مقدمة
 
-بالإضافة إلى المصادقة التقليدية المعتمدة على نماذج HTML (forms)، يوفّر Laravel أيضًا طريقة بسيطة ومريحة للمصادقة عبر مزوّدي OAuth باستخدام [Laravel Socialite](https://github.com/laravel/socialite). يدعم Socialite حاليًا المصادقة عبر Facebook وX وLinkedIn وGoogle وGitHub وGitLab وBitbucket وSlack.
+بالإضافة إلى المصادقة (authentication) التقليدية المعتمدة على نماذج HTML، يوفّر Laravel أيضًا طريقة بسيطة ومريحة للمصادقة عبر OAuth providers باستخدام [Laravel Socialite](https://github.com/laravel/socialite). يدعم Socialite حاليًا المصادقة عبر Facebook وX وLinkedIn وGoogle وGitHub وGitLab وBitbucket وSlack.
 
 > [!NOTE]
 > تتوفر محوّلات (adapters) لمنصات أخرى عبر موقع [Socialite Providers](https://socialiteproviders.com/) الذي يديره المجتمع.
@@ -24,7 +24,7 @@
 <a name="installation"></a>
 ## التثبيت
 
-للبدء باستخدام Socialite، استخدم مدير الحزم Composer لإضافة الحزمة إلى تبعيات مشروعك:
+للبدء باستخدام Socialite، استخدم مدير الـ packages Composer لإضافة الـ package إلى dependencies مشروعك:
 
 ```shell
 composer require laravel/socialite
@@ -38,9 +38,9 @@ composer require laravel/socialite
 <a name="configuration"></a>
 ## الإعدادات
 
-قبل استخدام Socialite، ستحتاج إلى إضافة بيانات الاعتماد الخاصة بمزوّدي OAuth الذين يستخدمهم تطبيقك. وعادةً يمكنك الحصول على هذه البيانات بإنشاء «تطبيق مطوّر» (developer application) في لوحة تحكم الخدمة التي ستتم المصادقة عبرها.
+قبل استخدام Socialite، ستحتاج إلى إضافة بيانات الاعتماد الخاصة بالـ OAuth providers التي يستخدمها تطبيقك. وعادةً يمكنك الحصول على هذه البيانات بإنشاء «تطبيق مطوّر» (developer application) في لوحة تحكم الخدمة التي ستتم المصادقة (authentication) عبرها.
 
-يجب وضع بيانات الاعتماد هذه في ملف الإعدادات `config/services.php` الخاص بتطبيقك، واستخدام المفتاح `facebook` أو `x` أو `linkedin-openid` أو `google` أو `github` أو `gitlab` أو `bitbucket` أو `slack` أو `slack-openid`، بحسب المزوّدين الذين يحتاج إليهم تطبيقك:
+يجب وضع بيانات الاعتماد هذه في ملف الإعدادات `config/services.php` الخاص بتطبيقك، واستخدام المفتاح `facebook` أو `x` أو `linkedin-openid` أو `google` أو `github` أو `gitlab` أو `bitbucket` أو `slack` أو `slack-openid`، بحسب الـ providers التي يحتاج إليها تطبيقك:
 
 ```php
 'github' => [
@@ -57,9 +57,9 @@ composer require laravel/socialite
 ## المصادقة
 
 <a name="routing"></a>
-### التوجيه
+### الـ routing
 
-لمصادقة المستخدمين عبر مزوّد OAuth، ستحتاج إلى مسارين (routes): الأول لإعادة توجيه المستخدم إلى مزوّد OAuth، والثاني لاستقبال الاستدعاء الراجع (callback) من المزوّد بعد المصادقة. توضّح الأمثلة التالية تنفيذ كلا المسارين:
+لمصادقة المستخدمين عبر OAuth provider، ستحتاج إلى اثنين من الـ routes: الأول لعمل redirect للمستخدم إلى الـ OAuth provider، والثاني لتلقّي الـ callback من الـ provider بعد المصادقة (authentication). توضّح الأمثلة التالية تنفيذ كلا الـ routes:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -75,12 +75,12 @@ Route::get('/auth/callback', function () {
 });
 ```
 
-يتولى التابع `redirect` الذي توفّره الواجهة الساكنة (facade) `Socialite` إعادة توجيه المستخدم إلى مزوّد OAuth، بينما يفحص التابع `user` الطلب الوارد ويجلب معلومات المستخدم من المزوّد بعد موافقته على طلب المصادقة.
+تتولى الدالة `redirect` التي يوفّرها الـ facade `Socialite` عمل redirect للمستخدم إلى الـ OAuth provider، بينما تفحص الدالة `user` الطلب (request) الوارد وتجلب معلومات المستخدم من الـ provider بعد موافقته على طلب المصادقة.
 
 <a name="authentication-and-storage"></a>
 ### المصادقة والتخزين
 
-بعد جلب المستخدم من مزوّد OAuth، يمكنك التحقق مما إذا كان المستخدم موجودًا في قاعدة بيانات تطبيقك و[مصادقته](/docs/{{version}}/authentication#authenticate-a-user-instance). وإذا لم يكن المستخدم موجودًا في قاعدة بيانات تطبيقك، فستنشئ عادةً سجلًا جديدًا في قاعدة البيانات يمثّله:
+بعد جلب المستخدم من الـ OAuth provider، يمكنك التحقق مما إذا كان المستخدم موجودًا في قاعدة بيانات تطبيقك و[مصادقته](/docs/{{version}}/authentication#authenticate-a-user-instance). وإذا لم يكن المستخدم موجودًا في قاعدة بيانات تطبيقك، فستنشئ عادةً سجلًا جديدًا في قاعدة البيانات يمثّله:
 
 ```php
 use App\Models\User;
@@ -106,12 +106,12 @@ Route::get('/auth/callback', function () {
 ```
 
 > [!NOTE]
-> لمزيد من المعلومات حول بيانات المستخدم التي يوفّرها كل مزوّد OAuth، راجع التوثيق الخاص بـ[جلب تفاصيل المستخدم](#retrieving-user-details).
+> لمزيد من المعلومات حول بيانات المستخدم التي يوفّرها كل OAuth provider، راجع التوثيق الخاص بـ[جلب تفاصيل المستخدم](#retrieving-user-details).
 
 <a name="access-scopes"></a>
-### نطاقات الوصول
+### الـ access scopes
 
-قبل إعادة توجيه المستخدم، يمكنك استخدام التابع `scopes` لتحديد «النطاقات» (scopes) التي يجب تضمينها في طلب المصادقة. يدمج هذا التابع جميع النطاقات المحددة سابقًا مع النطاقات التي تحدّدها:
+قبل عمل redirect للمستخدم، يمكنك استخدام الدالة `scopes` لتحديد «الـ scopes» التي يجب تضمينها في طلب (request) المصادقة (authentication). تدمج هذه الدالة جميع الـ scopes المحددة سابقًا مع الـ scopes التي تحدّدها:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -121,7 +121,7 @@ return Socialite::driver('github')
     ->redirect();
 ```
 
-ويمكنك استبدال جميع النطاقات الموجودة في طلب المصادقة باستخدام التابع `setScopes`:
+ويمكنك استبدال جميع الـ scopes الموجودة في طلب المصادقة باستخدام الدالة `setScopes`:
 
 ```php
 return Socialite::driver('github')
@@ -130,9 +130,9 @@ return Socialite::driver('github')
 ```
 
 <a name="slack-bot-scopes"></a>
-### نطاقات بوت Slack
+### الـ scopes الخاصة ببوت Slack
 
-توفّر واجهة Slack البرمجية [أنواعًا مختلفة من رموز الوصول (access tokens)](https://api.slack.com/authentication/token-types)، ولكل نوع مجموعته الخاصة من [نطاقات الصلاحيات](https://api.slack.com/scopes). يتوافق Socialite مع نوعي رموز الوصول التاليين في Slack:
+يوفّر الـ API الخاص بـ Slack [أنواعًا مختلفة من الـ access tokens](https://api.slack.com/authentication/token-types)، ولكل نوع مجموعته الخاصة من [الـ scopes الخاصة بالصلاحيات (permission)](https://api.slack.com/scopes). يتوافق Socialite مع كلا نوعي الـ access tokens التاليين في Slack:
 
 <div class="content-list" markdown="1">
 
@@ -141,9 +141,9 @@ return Socialite::driver('github')
 
 </div>
 
-افتراضيًا، يولّد المشغّل (driver) `slack` رمزًا من نوع `user`، واستدعاء التابع `user` الخاص بالمشغّل يُرجع تفاصيل المستخدم.
+افتراضيًا، يولّد الـ driver `slack` token من نوع `user`، واستدعاء الدالة `user` الخاصة بالـ driver يُرجع تفاصيل المستخدم.
 
-رموز البوت مفيدة أساسًا إذا كان تطبيقك سيرسل إشعارات إلى مساحات عمل Slack خارجية يملكها مستخدمو تطبيقك. لتوليد رمز بوت، استدعِ التابع `asBotUser` قبل إعادة توجيه المستخدم إلى Slack للمصادقة:
+تفيد tokens البوت أساسًا إذا كان تطبيقك سيرسل إشعارات إلى مساحات عمل Slack خارجية يملكها مستخدمو تطبيقك. لتوليد token بوت، استدعِ الدالة `asBotUser` قبل عمل redirect للمستخدم إلى Slack للمصادقة (authentication):
 
 ```php
 return Socialite::driver('slack')
@@ -152,18 +152,18 @@ return Socialite::driver('slack')
     ->redirect();
 ```
 
-وبالإضافة إلى ذلك، يجب استدعاء التابع `asBotUser` قبل استدعاء التابع `user` بعد أن يعيد Slack توجيه المستخدم إلى تطبيقك عقب المصادقة:
+وبالإضافة إلى ذلك، يجب استدعاء الدالة `asBotUser` قبل استدعاء الدالة `user` بعد أن يعمل Slack redirect للمستخدم إلى تطبيقك عقب المصادقة:
 
 ```php
 $user = Socialite::driver('slack')->asBotUser()->user();
 ```
 
-عند توليد رمز بوت، سيظل التابع `user` يُرجع نسخة من `Laravel\Socialite\Two\User`، لكن الخاصية `token` وحدها هي التي تُملأ. يمكن تخزين هذا الرمز من أجل [إرسال إشعارات إلى مساحات عمل Slack الخاصة بالمستخدم الذي تمت مصادقته](/docs/{{version}}/notifications#notifying-external-slack-workspaces).
+عند توليد token بوت، ستظل الدالة `user` تُرجع نسخة (instance) من `Laravel\Socialite\Two\User`، لكن الخاصية `token` وحدها هي التي تُملأ. يمكن تخزين هذا الـ token من أجل [إرسال إشعارات إلى مساحات عمل Slack الخاصة بالمستخدم الذي تمت مصادقته](/docs/{{version}}/notifications#notifying-external-slack-workspaces).
 
 <a name="optional-parameters"></a>
 ### المعاملات الاختيارية
 
-يدعم عدد من مزوّدي OAuth معاملات اختيارية أخرى في طلب إعادة التوجيه. لتضمين أي معاملات اختيارية في الطلب، استدعِ التابع `with` ومرّر إليه مصفوفة ترابطية (associative array):
+يدعم عدد من OAuth providers معاملات (parameter) اختيارية أخرى في طلب (request) الـ redirect. لتضمين أي معاملات اختيارية في الطلب، استدعِ الدالة `with` ومرّر إليه مصفوفة ترابطية (associative array):
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -174,14 +174,14 @@ return Socialite::driver('google')
 ```
 
 > [!WARNING]
-> عند استخدام التابع `with`، احرص على ألا تمرّر أي كلمات محجوزة مثل `state` أو `response_type`.
+> عند استخدام الدالة `with`، احرص على ألا تمرّر أي كلمات محجوزة مثل `state` أو `response_type`.
 
 <a name="retrieving-user-details"></a>
 ## جلب تفاصيل المستخدم
 
-بعد إعادة توجيه المستخدم إلى مسار الاستدعاء الراجع للمصادقة في تطبيقك، يمكنك جلب تفاصيله باستخدام التابع `user` في Socialite. يوفّر الكائن الذي يُرجعه التابع `user` مجموعة متنوعة من الخصائص والتوابع التي يمكنك استخدامها لتخزين معلومات المستخدم في قاعدة بياناتك.
+بعد عمل redirect للمستخدم إلى الـ callback route الخاص بالمصادقة (authentication) في تطبيقك، يمكنك جلب تفاصيله باستخدام الدالة `user` في Socialite. يوفّر الكائن (object) الذي تُرجعه الدالة `user` مجموعة متنوعة من الخصائص (property) والدوال التي يمكنك استخدامها لتخزين معلومات المستخدم في قاعدة بياناتك.
 
-قد تختلف الخصائص والتوابع المتاحة في هذا الكائن بحسب ما إذا كان مزوّد OAuth الذي تصادق عبره يدعم OAuth 1.0 أو OAuth 2.0:
+قد تختلف الخصائص والدوال المتاحة في هذا الكائن بحسب ما إذا كان الـ OAuth provider الذي تصادق عبره يدعم OAuth 1.0 أو OAuth 2.0:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -208,9 +208,9 @@ Route::get('/auth/callback', function () {
 ```
 
 <a name="retrieving-user-details-from-a-token-oauth2"></a>
-#### جلب تفاصيل المستخدم من رمز
+#### جلب تفاصيل المستخدم من token
 
-إذا كان لديك رمز وصول صالح لمستخدم، يمكنك جلب تفاصيله باستخدام التابع `userFromToken` في Socialite:
+إذا كان لديك access token صالح لمستخدم، يمكنك جلب تفاصيله باستخدام الدالة `userFromToken` في Socialite:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -218,7 +218,7 @@ use Laravel\Socialite\Socialite;
 $user = Socialite::driver('github')->userFromToken($token);
 ```
 
-إذا كنت تستخدم Facebook Limited Login عبر تطبيق iOS، فسيُرجع Facebook رمز OIDC بدلًا من رمز وصول. لجلب تفاصيل المستخدم من رمز OIDC، مرّر إلى التابع `userFromToken` قيمة nonce المستخدمة لبدء تسجيل الدخول:
+إذا كنت تستخدم Facebook Limited Login عبر تطبيق iOS، فسيُرجع Facebook OIDC token بدلًا من access token. لجلب تفاصيل المستخدم من الـ OIDC token، مرّر إلى الدالة `userFromToken` قيمة nonce المستخدمة لبدء تسجيل الدخول:
 
 ```php
 $user = Socialite::driver('facebook')->userFromToken($token, $nonce);
@@ -227,7 +227,7 @@ $user = Socialite::driver('facebook')->userFromToken($token, $nonce);
 <a name="stateless-authentication"></a>
 #### المصادقة عديمة الحالة
 
-يمكن استخدام التابع `stateless` لتعطيل التحقق من حالة الجلسة. وهذا مفيد عند إضافة المصادقة الاجتماعية إلى واجهة API عديمة الحالة لا تعتمد على جلسات قائمة على ملفات تعريف الارتباط (cookies):
+يمكن استخدام الدالة `stateless` لتعطيل التحقق من حالة (state) الـ session. وهذا مفيد عند إضافة المصادقة (authentication) الاجتماعية إلى API عديم الحالة لا يعتمد على sessions قائمة على الـ cookies:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -238,12 +238,12 @@ return Socialite::driver('google')->stateless()->user();
 <a name="testing"></a>
 ## الاختبار
 
-يوفّر Laravel Socialite طريقة مريحة لاختبار خطوات مصادقة OAuth دون إرسال طلبات فعلية إلى مزوّدي OAuth. يتيح لك التابع `fake` محاكاة (mock) سلوك مزوّد OAuth وتحديد بيانات المستخدم التي يجب إرجاعها.
+يوفّر Laravel Socialite طريقة مريحة لاختبار خطوات مصادقة (authentication) OAuth دون إرسال طلبات (request) فعلية إلى OAuth providers. تتيح لك الدالة `fake` عمل mock لسلوك الـ OAuth provider وتحديد بيانات المستخدم التي يجب إرجاعها.
 
 <a name="faking-the-redirect"></a>
-#### البديل الوهمي لإعادة التوجيه
+#### عمل fake للـ redirect
 
-لاختبار أن تطبيقك يعيد توجيه المستخدمين إلى مزوّد OAuth بشكل صحيح، يمكنك استدعاء التابع `fake` قبل إرسال طلب إلى مسار إعادة التوجيه. سيجعل ذلك Socialite يُرجع إعادة توجيه إلى رابط تفويض وهمي بدلًا من إعادة التوجيه إلى مزوّد OAuth الفعلي:
+لاختبار أن تطبيقك يعمل redirect للمستخدمين إلى OAuth provider بشكل صحيح، يمكنك استدعاء الدالة `fake` قبل إرسال طلب (request) إلى الـ redirect route. سيجعل ذلك Socialite يُرجع redirect إلى رابط تفويض (authorization) وهمي بدلًا من عمل redirect إلى الـ OAuth provider الفعلي:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -258,9 +258,9 @@ test('user is redirected to github', function () {
 ```
 
 <a name="faking-the-callback"></a>
-#### البديل الوهمي للاستدعاء الراجع
+#### عمل fake للـ callback
 
-لاختبار مسار الاستدعاء الراجع في تطبيقك، يمكنك استدعاء التابع `fake` وتمرير نسخة من `User` لتُرجع عندما يطلب تطبيقك تفاصيل المستخدم من المزوّد. ويمكن إنشاء نسخة `User` باستخدام التابع `fake`:
+لاختبار الـ callback route في تطبيقك، يمكنك استدعاء الدالة `fake` وتمرير نسخة (instance) من `User` لتُرجع عندما يطلب تطبيقك تفاصيل المستخدم من الـ provider. ويمكن إنشاء نسخة `User` باستخدام الدالة `fake`:
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -285,7 +285,7 @@ test('user can login with github', function () {
 });
 ```
 
-افتراضيًا، ستتضمن نسخة `User` قيمًا وهمية لرموز OAuth. وإذا لزم الأمر، يمكنك تجاوز (override) هذه القيم بتمرير سمات إضافية إلى التابع `fake`:
+افتراضيًا، ستتضمن نسخة `User` قيمًا وهمية لـ OAuth tokens. وإذا لزم الأمر، يمكنك تجاوز (override) هذه القيم بتمرير سمات (attribute) إضافية إلى الدالة `fake`:
 
 ```php
 $fakeUser = User::fake([
@@ -299,4 +299,4 @@ $fakeUser = User::fake([
 ]);
 ```
 
-يمكن استخدام بدائل وهمية (fakes) لمستخدمي OAuth 1 باستخدام الصنف `Laravel\Socialite\One\User`.
+يمكن عمل fake لمستخدمي OAuth 1 باستخدام الصنف `Laravel\Socialite\One\User`.

@@ -1,39 +1,39 @@
-# Eloquent: توابع التعديل وتحويل الأنواع (Mutators & Casting)
+# Eloquent: الـ mutators والـ casting
 
 - [مقدمة](#introduction)
-- [توابع الوصول والتعديل](#accessors-and-mutators)
-    - [تعريف تابع الوصول](#defining-an-accessor)
-    - [تعريف تابع التعديل](#defining-a-mutator)
-- [تحويل أنواع السمات](#attribute-casting)
-    - [التحويل إلى مصفوفة وJSON](#array-and-json-casting)
-    - [التحويل إلى Vector](#vector-casting)
-    - [التحويل الثنائي](#binary-casting)
-    - [تحويل التواريخ](#date-casting)
-    - [التحويل إلى تعداد (Enum)](#enum-casting)
-    - [التحويل المشفّر](#encrypted-casting)
-    - [التحويل وقت الاستعلام](#query-time-casting)
-- [التحويلات المخصصة](#custom-casts)
-    - [التحويل إلى كائنات القيمة](#value-object-casting)
-    - [التسلسل إلى مصفوفة / JSON](#array-json-serialization)
-    - [التحويل الوارد فقط](#inbound-casting)
-    - [معاملات التحويل](#cast-parameters)
+- [الـ accessors والـ mutators](#accessors-and-mutators)
+    - [تعريف الـ accessor](#defining-an-accessor)
+    - [تعريف الـ mutator](#defining-a-mutator)
+- [الـ casting للسمات](#attribute-casting)
+    - [الـ casting إلى مصفوفة وJSON](#array-and-json-casting)
+    - [الـ casting إلى Vector](#vector-casting)
+    - [الـ casting الثنائي](#binary-casting)
+    - [الـ casting للتواريخ](#date-casting)
+    - [الـ casting إلى enum](#enum-casting)
+    - [الـ casting المشفّر](#encrypted-casting)
+    - [الـ casting وقت الـ query](#query-time-casting)
+- [الـ casts المخصصة](#custom-casts)
+    - [الـ casting إلى كائنات القيمة](#value-object-casting)
+    - [الـ serialization إلى مصفوفة / JSON](#array-json-serialization)
+    - [الـ casting الوارد فقط](#inbound-casting)
+    - [معاملات الـ cast](#cast-parameters)
     - [مقارنة القيم المحوَّلة](#comparing-cast-values)
-    - [الأصناف القابلة للتحويل (Castables)](#castables)
+    - [الأصناف القابلة للتحويل](#castables)
 
 <a name="introduction"></a>
 ## مقدمة
 
-تتيح لك توابع الوصول (accessors) وتوابع التعديل (mutators) وتحويل أنواع السمات (casting) تحويلَ قيم سمات Eloquent عند جلبها أو تعيينها على نسخ النماذج. فمثلًا، قد ترغب في استخدام [مشفّر Laravel](/docs/{{version}}/encryption) لتشفير قيمة أثناء تخزينها في قاعدة البيانات، ثم فك تشفير السمة تلقائيًا عند الوصول إليها في نموذج Eloquent. أو قد ترغب في تحويل سلسلة JSON نصية مخزّنة في قاعدة بياناتك إلى مصفوفة عند الوصول إليها عبر نموذج Eloquent.
+تتيح لك الـ accessors والـ mutators والـ attribute casting تحويلَ قيم سمات (attribute) Eloquent عند جلبها أو تعيينها على نسخ (instance) الـ models. فمثلًا، قد ترغب في استخدام [مشفّر Laravel](/docs/{{version}}/encryption) لتشفير قيمة أثناء تخزينها في قاعدة البيانات، ثم فك تشفير السمة تلقائيًا عند الوصول إليها في Eloquent model. أو قد ترغب في تحويل سلسلة JSON نصية مخزّنة في قاعدة بياناتك إلى مصفوفة (array) عند الوصول إليها عبر Eloquent model.
 
 <a name="accessors-and-mutators"></a>
-## توابع الوصول والتعديل
+## الـ accessors والـ mutators
 
 <a name="defining-an-accessor"></a>
-### تعريف تابع الوصول
+### تعريف الـ accessor
 
-يحوّل تابع الوصول (accessor) قيمة سمة Eloquent عند الوصول إليها. ولتعريف تابع وصول، أنشئ تابعًا محميًا (protected) في نموذجك يمثّل السمة التي يمكن الوصول إليها. ينبغي أن يطابق اسم هذا التابع تمثيل «camel case» للسمة الفعلية في النموذج / العمود في قاعدة البيانات عند الاقتضاء.
+يحوّل الـ accessor قيمة سمة (attribute) Eloquent عند الوصول إليها. ولتعريف accessor، أنشئ دالة صنف (method) محمية (protected) في الـ model لتمثّل السمة التي يمكن الوصول إليها. ينبغي أن يطابق اسم هذه الدالة تمثيل «camel case» للسمة الفعلية في الـ model / العمود في قاعدة البيانات عند الاقتضاء.
 
-في هذا المثال، سنعرّف تابع وصول للسمة `first_name`. سيستدعي Eloquent هذا التابع تلقائيًا عند محاولة جلب قيمة السمة `first_name`. يجب أن تعلن جميع توابع الوصول / التعديل الخاصة بالسمات عن نوع قيمة مُرجَعة (return type-hint) هو `Illuminate\Database\Eloquent\Casts\Attribute`:
+في هذا المثال، سنعرّف accessor للسمة `first_name`. سيستدعي Eloquent هذا الـ accessor تلقائيًا عند محاولة جلب قيمة السمة `first_name`. يجب أن تحدّد جميع دوال الـ accessor / mutator الخاصة بالسمات نوع القيمة المُرجَعة (type-hint) بأنه `Illuminate\Database\Eloquent\Casts\Attribute`:
 
 ```php
 <?php
@@ -57,9 +57,9 @@ class User extends Model
 }
 ```
 
-تُرجع جميع توابع الوصول نسخة من `Attribute` تحدّد كيفية الوصول إلى السمة، وكيفية تعديلها اختياريًا. في هذا المثال، نحدّد فقط كيفية الوصول إلى السمة. ولفعل ذلك، نمرّر الوسيط `get` إلى الدالة البانية (constructor) للصنف `Attribute`.
+تُرجع جميع الـ accessors نسخة (instance) من `Attribute` تحدّد كيفية الوصول إلى السمة، وكيفية تعديلها اختياريًا. في هذا المثال، نحدّد فقط كيفية الوصول إلى السمة. ولفعل ذلك، نمرّر الوسيط `get` إلى الـ constructor الخاص بالصنف `Attribute`.
 
-كما ترى، تُمرَّر القيمة الأصلية للعمود إلى تابع الوصول، مما يتيح لك معالجتها وإرجاعها. وللوصول إلى قيمة تابع الوصول، يكفي أن تصل إلى السمة `first_name` على نسخة من النموذج:
+كما ترى، تُمرَّر القيمة الأصلية للعمود إلى الـ accessor، مما يتيح لك معالجتها وإرجاعها. وللوصول إلى قيمة الـ accessor، يكفي أن تصل إلى السمة `first_name` على نسخة من الـ model:
 
 ```php
 use App\Models\User;
@@ -70,12 +70,12 @@ $firstName = $user->first_name;
 ```
 
 > [!NOTE]
-> إذا أردت إضافة هذه القيم المحسوبة إلى تمثيلات النموذج على شكل مصفوفة / JSON، [فستحتاج إلى إلحاقها](/docs/{{version}}/eloquent-serialization#appending-values-to-json).
+> إذا أردت إضافة هذه القيم المحسوبة إلى تمثيلات الـ model على شكل مصفوفة (array) / JSON، [فستحتاج إلى إلحاقها](/docs/{{version}}/eloquent-serialization#appending-values-to-json).
 
 <a name="building-value-objects-from-multiple-attributes"></a>
 #### بناء كائنات القيمة من عدة سمات
 
-قد يحتاج تابع الوصول أحيانًا إلى تحويل عدة سمات في النموذج إلى «كائن قيمة» (value object) واحد. ولفعل ذلك، يمكن لدالة `get` المغلقة (closure) أن تقبل وسيطًا ثانيًا هو `$attributes`، وسيُمرَّر إليها تلقائيًا ويحتوي على مصفوفة بجميع سمات النموذج الحالية:
+قد يحتاج الـ accessor أحيانًا إلى تحويل عدة سمات (attribute) في الـ model إلى «كائن قيمة» (value object) واحد. ولفعل ذلك، يمكن للـ closure `get` أن يقبل وسيطًا (argument) ثانيًا هو `$attributes`، وسيُمرَّر إليه تلقائيًا ويحتوي على مصفوفة (array) بجميع سمات الـ model الحالية:
 
 ```php
 use App\Support\Address;
@@ -96,9 +96,9 @@ protected function address(): Attribute
 ```
 
 <a name="accessor-caching"></a>
-#### التخزين المؤقت لتوابع الوصول
+#### الـ caching في الـ accessors
 
-عندما تُرجع توابع الوصول كائنات قيمة، فإن أي تغييرات تُجرى على كائن القيمة ستُزامَن تلقائيًا مع النموذج قبل حفظه. وهذا ممكن لأن Eloquent يحتفظ بالنسخ التي تُرجعها توابع الوصول ليتمكن من إرجاع النسخة نفسها في كل مرة يُستدعى فيها التابع:
+عندما تُرجع الـ accessors كائنات قيمة (value object)، فإن أي تغييرات تُجرى على كائن القيمة ستُزامَن تلقائيًا مع الـ model قبل حفظه. وهذا ممكن لأن Eloquent يحتفظ بالنسخ (instance) التي تُرجعها الـ accessors ليتمكن من إرجاع النسخة نفسها في كل مرة يُستدعى فيها الـ accessor:
 
 ```php
 use App\Models\User;
@@ -111,7 +111,7 @@ $user->address->lineTwo = 'Updated Address Line 2 Value';
 $user->save();
 ```
 
-ومع ذلك، قد ترغب أحيانًا في تفعيل التخزين المؤقت للقيم البدائية مثل السلاسل النصية والقيم المنطقية، خاصة إذا كان حسابها مكلفًا. ولتحقيق ذلك، يمكنك استدعاء التابع `shouldCache` عند تعريف تابع الوصول:
+ومع ذلك، قد ترغب أحيانًا في تفعيل الـ caching للقيم البدائية مثل السلاسل النصية (string) والقيم المنطقية (boolean)، خاصة إذا كان حسابها مكلفًا. ولتحقيق ذلك، يمكنك استدعاء الدالة `shouldCache` عند تعريف الـ accessor:
 
 ```php
 protected function hash(): Attribute
@@ -122,7 +122,7 @@ protected function hash(): Attribute
 }
 ```
 
-وإذا أردت تعطيل سلوك التخزين المؤقت للكائنات في السمات، فيمكنك استدعاء التابع `withoutObjectCaching` عند تعريف السمة:
+وإذا أردت تعطيل سلوك الـ caching للكائنات (object) في السمات (attribute)، فيمكنك استدعاء الدالة `withoutObjectCaching` عند تعريف السمة:
 
 ```php
 /**
@@ -140,9 +140,9 @@ protected function address(): Attribute
 ```
 
 <a name="defining-a-mutator"></a>
-### تعريف تابع التعديل
+### تعريف الـ mutator
 
-يحوّل تابع التعديل (mutator) قيمة سمة Eloquent عند تعيينها. ولتعريف تابع تعديل، يمكنك تمرير الوسيط `set` عند تعريف السمة. لنعرّف تابع تعديل للسمة `first_name`. سيُستدعى هذا التابع تلقائيًا عندما نحاول تعيين قيمة السمة `first_name` على النموذج:
+يحوّل الـ mutator قيمة سمة (attribute) Eloquent عند تعيينها. ولتعريف mutator، يمكنك تمرير الوسيط `set` عند تعريف السمة. لنعرّف mutator للسمة `first_name`. سيُستدعى هذا الـ mutator تلقائيًا عندما نحاول تعيين قيمة السمة `first_name` على الـ model:
 
 ```php
 <?php
@@ -167,7 +167,7 @@ class User extends Model
 }
 ```
 
-ستستقبل الدالة المغلقة الخاصة بتابع التعديل القيمة التي تُعيَّن للسمة، مما يتيح لك معالجتها وإرجاع القيمة بعد معالجتها. ولاستخدام تابع التعديل لدينا، يكفي أن نعيّن السمة `first_name` على نموذج Eloquent:
+سيستقبل الـ closure الخاص بالـ mutator القيمة التي تُعيَّن للسمة، مما يتيح لك معالجتها وإرجاع القيمة بعد معالجتها. ولاستخدام الـ mutator لدينا، يكفي أن نعيّن السمة `first_name` على Eloquent model:
 
 ```php
 use App\Models\User;
@@ -177,12 +177,12 @@ $user = User::find(1);
 $user->first_name = 'Sally';
 ```
 
-في هذا المثال، ستُستدعى دالة رد النداء `set` بالقيمة `Sally`. ثم سيطبّق تابع التعديل الدالة `strtolower` على الاسم ويعيّن القيمة الناتجة في المصفوفة الداخلية `$attributes` للنموذج.
+في هذا المثال، سيُستدعى الـ callback `set` بالقيمة `Sally`. ثم سيطبّق الـ mutator الدالة `strtolower` على الاسم ويعيّن القيمة الناتجة في المصفوفة (array) الداخلية `$attributes` للـ model.
 
 <a name="mutating-multiple-attributes"></a>
 #### تعديل عدة سمات
 
-قد يحتاج تابع التعديل أحيانًا إلى تعيين عدة سمات في النموذج نفسه. ولفعل ذلك، يمكنك إرجاع مصفوفة من الدالة المغلقة `set`. يجب أن يطابق كل مفتاح في المصفوفة سمة فعلية / عمودًا في قاعدة البيانات مرتبطًا بالنموذج:
+قد يحتاج الـ mutator أحيانًا إلى تعيين عدة سمات (attribute) في الـ model نفسه. ولفعل ذلك، يمكنك إرجاع مصفوفة (array) من الـ closure `set`. يجب أن يطابق كل مفتاح في المصفوفة سمة فعلية / عمودًا في قاعدة البيانات مرتبطًا بالـ model:
 
 ```php
 use App\Support\Address;
@@ -207,11 +207,11 @@ protected function address(): Attribute
 ```
 
 <a name="attribute-casting"></a>
-## تحويل أنواع السمات
+## الـ casting للسمات
 
-يوفّر تحويل أنواع السمات (attribute casting) وظيفة مشابهة لتوابع الوصول والتعديل دون أن تضطر إلى تعريف أي توابع إضافية في نموذجك. وبدلًا من ذلك، يوفّر التابع `casts` في نموذجك طريقة مريحة لتحويل السمات إلى أنواع البيانات الشائعة.
+يوفّر الـ attribute casting وظيفة مشابهة للـ accessors والـ mutators دون أن تضطر إلى تعريف أي دوال إضافية في الـ model. وبدلًا من ذلك، توفّر الدالة `casts` في الـ model طريقة مريحة لتحويل السمات (attribute) إلى أنواع البيانات الشائعة.
 
-يجب أن يُرجع التابع `casts` مصفوفة يكون فيها المفتاح هو اسم السمة المراد تحويلها، والقيمة هي النوع الذي تريد تحويل العمود إليه. وأنواع التحويل المدعومة هي:
+يجب أن تُرجع الدالة `casts` مصفوفة (array) يكون فيها المفتاح هو اسم السمة المراد تحويلها، والقيمة هي النوع الذي تريد تحويل العمود إليه. وأنواع الـ cast المدعومة هي:
 
 <div class="content-list" markdown="1">
 
@@ -242,7 +242,7 @@ protected function address(): Attribute
 
 </div>
 
-لتوضيح تحويل أنواع السمات، لنحوّل السمة `is_admin`، المخزّنة في قاعدة بياناتنا كعدد صحيح (`0` أو `1`)، إلى قيمة منطقية:
+لتوضيح الـ attribute casting، لنحوّل السمة `is_admin`، المخزّنة في قاعدة بياناتنا كعدد صحيح (integer) بقيمة `0` أو `1`، إلى قيمة منطقية (boolean):
 
 ```php
 <?php
@@ -267,7 +267,7 @@ class User extends Model
 }
 ```
 
-بعد تعريف التحويل، ستُحوَّل السمة `is_admin` دائمًا إلى قيمة منطقية عند الوصول إليها، حتى لو كانت القيمة الأصلية مخزّنة في قاعدة البيانات كعدد صحيح:
+بعد تعريف الـ cast، ستُحوَّل السمة `is_admin` دائمًا إلى قيمة منطقية عند الوصول إليها، حتى لو كانت القيمة الأصلية مخزّنة في قاعدة البيانات كعدد صحيح:
 
 ```php
 $user = App\Models\User::find(1);
@@ -277,7 +277,7 @@ if ($user->is_admin) {
 }
 ```
 
-إذا احتجت إلى إضافة تحويل جديد مؤقت أثناء التشغيل، فيمكنك استخدام التابع `mergeCasts`. ستُضاف تعريفات التحويل هذه إلى أي تحويلات معرّفة مسبقًا في النموذج:
+إذا احتجت إلى إضافة cast جديد مؤقت في وقت التشغيل (runtime)، فيمكنك استخدام الدالة `mergeCasts`. ستُضاف تعريفات الـ cast هذه إلى أي casts معرّفة مسبقًا في الـ model:
 
 ```php
 $user->mergeCasts([
@@ -287,12 +287,12 @@ $user->mergeCasts([
 ```
 
 > [!WARNING]
-> لن تُحوَّل السمات التي قيمتها `null`. كما ينبغي ألا تعرّف أبدًا تحويلًا (أو سمة) يحمل الاسم نفسه الذي تحمله علاقة، وألا تعيّن تحويلًا للمفتاح الأساسي للنموذج.
+> لن تُحوَّل السمات التي قيمتها `null`. كما ينبغي ألا تعرّف أبدًا cast (أو سمة) يحمل الاسم نفسه الذي تحمله علاقة (relationship)، وألا تعيّن cast للمفتاح الأساسي (primary key) للـ model.
 
 <a name="stringable-casting"></a>
-#### التحويل إلى Stringable
+#### الـ casting إلى Stringable
 
-يمكنك استخدام صنف التحويل `Illuminate\Database\Eloquent\Casts\AsStringable` لتحويل سمة في النموذج إلى [كائن Illuminate\Support\Stringable السلس (fluent)](/docs/{{version}}/strings#fluent-strings-method-list):
+يمكنك استخدام صنف (class) الـ cast `Illuminate\Database\Eloquent\Casts\AsStringable` لتحويل سمة (attribute) في الـ model إلى [كائن (object) Illuminate\Support\Stringable السلس (fluent)](/docs/{{version}}/strings#fluent-strings-method-list):
 
 ```php
 <?php
@@ -319,9 +319,9 @@ class User extends Model
 ```
 
 <a name="array-and-json-casting"></a>
-### التحويل إلى مصفوفة وJSON
+### الـ casting إلى مصفوفة وJSON
 
-يفيد التحويل `array` بصورة خاصة عند التعامل مع أعمدة تُخزَّن بصيغة JSON مُسلسَلة. فمثلًا، إذا كانت قاعدة بياناتك تحتوي على حقل من النوع `JSON` أو `TEXT` يحمل JSON مُسلسَلًا، فإن إضافة التحويل `array` إلى تلك السمة سيفكّ تسلسلها تلقائيًا إلى مصفوفة PHP عند الوصول إليها في نموذج Eloquent:
+يفيد الـ cast `array` بصورة خاصة عند التعامل مع أعمدة تُخزَّن بصيغة serialized JSON. فمثلًا، إذا كانت قاعدة بياناتك تحتوي على حقل من النوع `JSON` أو `TEXT` يحمل serialized JSON، فإن إضافة الـ cast `array` إلى تلك السمة (attribute) ستجعل Eloquent يعمل deserialize لها تلقائيًا إلى مصفوفة (array) PHP عند الوصول إليها عبر Eloquent model:
 
 ```php
 <?php
@@ -346,7 +346,7 @@ class User extends Model
 }
 ```
 
-بعد تعريف التحويل، يمكنك الوصول إلى السمة `options` وسيُفكّ تسلسلها تلقائيًا من JSON إلى مصفوفة PHP. وعندما تعيّن قيمة السمة `options`، ستُسلسَل المصفوفة المعطاة تلقائيًا مرة أخرى إلى JSON للتخزين:
+بعد تعريف الـ cast، يمكنك الوصول إلى السمة `options` وسيجري عمل deserialize لها تلقائيًا من JSON إلى مصفوفة PHP. وعندما تعيّن قيمة السمة `options`، سيجري عمل serialize للمصفوفة المعطاة تلقائيًا مرة أخرى إلى JSON للتخزين:
 
 ```php
 use App\Models\User;
@@ -362,7 +362,7 @@ $user->options = $options;
 $user->save();
 ```
 
-ولتحديث حقل واحد من سمة JSON بصياغة أكثر اختصارًا، يمكنك [جعل السمة قابلة للإسناد الجماعي](/docs/{{version}}/eloquent#mass-assignment-json-columns) واستخدام معامل العملية (operator) `->` عند استدعاء التابع `update`:
+ولتحديث حقل واحد من سمة JSON بصياغة (syntax) أكثر اختصارًا، يمكنك [جعل السمة قابلة للـ mass assignment](/docs/{{version}}/eloquent#mass-assignment-json-columns) واستخدام معامل العملية (operator) `->` عند استدعاء الدالة `update`:
 
 ```php
 $user = User::find(1);
@@ -373,7 +373,7 @@ $user->update(['options->key' => 'value']);
 <a name="json-and-unicode"></a>
 #### JSON وUnicode
 
-إذا أردت تخزين سمة المصفوفة بصيغة JSON مع محارف Unicode غير مُهرَّبة، فيمكنك استخدام التحويل `json:unicode`:
+إذا أردت تخزين سمة (attribute) المصفوفة (array) بصيغة JSON مع محارف Unicode غير مُهرَّبة (escape)، فيمكنك استخدام الـ cast `json:unicode`:
 
 ```php
 /**
@@ -390,9 +390,9 @@ protected function casts(): array
 ```
 
 <a name="array-object-and-collection-casting"></a>
-#### التحويل إلى ArrayObject وCollection
+#### الـ casting إلى ArrayObject وCollection
 
-مع أن التحويل القياسي `array` كافٍ لكثير من التطبيقات، فإن له بعض العيوب. فبما أن التحويل `array` يُرجع نوعًا بدائيًا، لا يمكن تعديل عنصر من عناصر المصفوفة مباشرة. فمثلًا، ستؤدي الشيفرة التالية إلى خطأ في PHP:
+مع أن الـ cast القياسي `array` كافٍ لكثير من التطبيقات، فإن له بعض العيوب. فبما أن الـ cast `array` يُرجع نوعًا (type) بدائيًا، لا يمكن تعديل عنصر من عناصر المصفوفة (array) مباشرة. فمثلًا، ستؤدي الشيفرة التالية إلى خطأ في PHP:
 
 ```php
 $user = User::find(1);
@@ -400,7 +400,7 @@ $user = User::find(1);
 $user->options['key'] = $value;
 ```
 
-ولحل هذه المشكلة، يوفّر Laravel التحويل `AsArrayObject` الذي يحوّل سمة JSON إلى الصنف [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php). وتعتمد هذه الميزة على تنفيذ [التحويلات المخصصة](#custom-casts) في Laravel، الذي يتيح له تخزين الكائن المعدَّل مؤقتًا وتحويله بذكاء بحيث يمكن تعديل عناصر فردية دون حدوث خطأ في PHP. ولاستخدام التحويل `AsArrayObject`، أسنده ببساطة إلى سمة:
+ولحل هذه المشكلة، يوفّر Laravel الـ cast `AsArrayObject` الذي يحوّل سمة (attribute) JSON إلى الصنف (class) [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php). وتعتمد هذه الميزة على تنفيذ [الـ casts المخصصة](#custom-casts) في Laravel، الذي يتيح له حفظ الكائن (object) المعدَّل في الـ cache وتحويله بذكاء بحيث يمكن تعديل عناصر فردية دون حدوث خطأ في PHP. ولاستخدام الـ cast `AsArrayObject`، أسنده ببساطة إلى سمة:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -418,7 +418,7 @@ protected function casts(): array
 }
 ```
 
-وبالمثل، يوفّر Laravel التحويل `AsCollection` الذي يحوّل سمة JSON إلى نسخة من [Collection](/docs/{{version}}/collections) في Laravel:
+وبالمثل، يوفّر Laravel الـ cast `AsCollection` الذي يحوّل سمة JSON إلى نسخة (instance) من [Collection](/docs/{{version}}/collections) في Laravel:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -436,7 +436,7 @@ protected function casts(): array
 }
 ```
 
-افتراضيًا، سيؤدي إسناد `null` إلى سمة محوَّلة بـ`AsArrayObject` أو `AsCollection` إلى تخزين القيمة `null` بصيغة JSON في قاعدة البيانات. وإذا أردت تخزين القيم `null` كقيم `NULL` أصلية في SQL، فيمكنك استدعاء التابع `nullable` عند تعريف التحويل:
+افتراضيًا، سيؤدي إسناد `null` إلى سمة محوَّلة بـ`AsArrayObject` أو `AsCollection` إلى تخزين القيمة `null` بصيغة JSON في قاعدة البيانات. وإذا أردت تخزين القيم `null` كقيم `NULL` أصلية في SQL، فيمكنك استدعاء الدالة `nullable` عند تعريف الـ cast:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -454,15 +454,15 @@ protected function casts(): array
 }
 ```
 
-ويمكن أيضًا دمج التابع `nullable` مع صنف مجموعة مخصص:
+ويمكن أيضًا دمج الدالة `nullable` مع صنف collection مخصص:
 
 ```php
 'options' => AsCollection::nullable(OptionCollection::class),
 ```
 
-كما يوفّر التحويل `AsArrayObject` التابع `nullable` بالسلوك نفسه.
+كما يوفّر الـ cast `AsArrayObject` الدالة `nullable` بالسلوك نفسه.
 
-وإذا أردت أن ينشئ التحويل `AsCollection` نسخة من صنف مجموعة مخصص بدلًا من صنف المجموعة الأساسي في Laravel، فيمكنك تمرير اسم صنف المجموعة وسيطًا للتحويل:
+وإذا أردت أن ينشئ الـ cast `AsCollection` نسخة من صنف collection مخصص بدلًا من صنف الـ collection الأساسي في Laravel، فيمكنك تمرير اسم صنف الـ collection وسيطًا (argument) للـ cast:
 
 ```php
 use App\Collections\OptionCollection;
@@ -481,7 +481,7 @@ protected function casts(): array
 }
 ```
 
-ويمكن استخدام التابع `of` للإشارة إلى أن عناصر المجموعة ينبغي تحويلها إلى كائنات من صنف معين عبر [التابع mapInto](/docs/{{version}}/collections#method-mapinto) في المجموعة:
+ويمكن استخدام الدالة `of` للإشارة إلى أن عناصر الـ collection ينبغي تحويلها إلى كائنات من صنف معين عبر [الدالة mapInto](/docs/{{version}}/collections#method-mapinto) في الـ collection:
 
 ```php
 use App\ValueObjects\Option;
@@ -500,7 +500,7 @@ protected function casts(): array
 }
 ```
 
-عند تحويل المجموعات إلى كائنات، ينبغي أن تنفّذ (implement) الكائنات الواجهتين `Illuminate\Contracts\Support\Arrayable` و`JsonSerializable` لتحديد كيفية تسلسل نسخها إلى JSON في قاعدة البيانات:
+عند تحويل الـ collections إلى كائنات، ينبغي أن تنفّذ (implement) الكائنات الواجهتين `Illuminate\Contracts\Support\Arrayable` و`JsonSerializable` لتحديد كيفية عمل serialize لنسخها إلى JSON في قاعدة البيانات:
 
 ```php
 <?php
@@ -553,9 +553,9 @@ class Option implements Arrayable, JsonSerializable
 ```
 
 <a name="vector-casting"></a>
-### التحويل إلى Vector
+### الـ casting إلى Vector
 
-يمكنك استخدام صنف التحويل `Illuminate\Database\Eloquent\Casts\AsVector` لتحويل عمود متجهات (vector) في قاعدة البيانات إلى مصفوفة PHP ومنها:
+يمكنك استخدام صنف (class) الـ cast `Illuminate\Database\Eloquent\Casts\AsVector` لتحويل عمود متجهات (vector) في قاعدة البيانات إلى مصفوفة (array) PHP ومنها:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsVector;
@@ -573,12 +573,12 @@ protected function casts(): array
 }
 ```
 
-عند تعيين السمة، يقبل التحويل مصفوفة PHP أو نسخة من `Arrayable`، مثل مجموعة (collection) في Laravel. وعند جلب السمة، يُرجع التحويل مصفوفة من الأعداد العشرية (floats).
+عند تعيين السمة (attribute)، يقبل الـ cast مصفوفة PHP أو نسخة (instance) من `Arrayable`، مثل الـ collection في Laravel. وعند جلب السمة، يُرجع الـ cast مصفوفة من الأعداد العشرية (floats).
 
 <a name="binary-casting"></a>
-### التحويل الثنائي
+### الـ casting الثنائي
 
-إذا كان نموذج Eloquent لديك يحتوي على عمود `uuid` أو `ulid` من [النوع الثنائي](/docs/{{version}}/migrations#column-method-binary) إضافةً إلى عمود المعرّف ذي الزيادة التلقائية، فيمكنك استخدام التحويل `AsBinary` لتحويل القيمة تلقائيًا من تمثيلها الثنائي وإليه:
+إذا كان Eloquent model يحتوي على عمود `uuid` أو `ulid` من [النوع الثنائي](/docs/{{version}}/migrations#column-method-binary) إضافةً إلى عمود المعرّف ذي الزيادة التلقائية، فيمكنك استخدام الـ cast `AsBinary` لتحويل القيمة تلقائيًا من تمثيلها الثنائي وإليه:
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsBinary;
@@ -597,7 +597,7 @@ protected function casts(): array
 }
 ```
 
-بعد تعريف التحويل في النموذج، يمكنك تعيين قيمة سمة UUID / ULID ككائن أو كسلسلة نصية. وسيحوّل Eloquent القيمة تلقائيًا إلى تمثيلها الثنائي. وعند جلب قيمة السمة، ستحصل دائمًا على سلسلة نصية عادية:
+بعد تعريف الـ cast في الـ model، يمكنك تعيين قيمة سمة (attribute) UUID / ULID ككائن (object) أو كسلسلة نصية (string). وسيحوّل Eloquent القيمة تلقائيًا إلى تمثيلها الثنائي. وعند جلب قيمة السمة، ستحصل دائمًا على سلسلة نصية عادية:
 
 ```php
 use Illuminate\Support\Str;
@@ -610,11 +610,11 @@ return $user->uuid;
 ```
 
 <a name="date-casting"></a>
-### تحويل التواريخ
+### الـ casting للتواريخ
 
-افتراضيًا، يحوّل Eloquent العمودين `created_at` و`updated_at` إلى نسخ من [Carbon](https://github.com/briannesbitt/Carbon)، الذي يوسّع الصنف `DateTime` في PHP ويوفّر مجموعة متنوعة من التوابع المفيدة. ويمكنك تحويل سمات تواريخ إضافية بتعريف تحويلات تاريخ إضافية في التابع `casts` في نموذجك. وعادةً ينبغي تحويل التواريخ باستخدام أحد النوعين `datetime` أو `immutable_datetime`.
+افتراضيًا، يحوّل Eloquent العمودين `created_at` و`updated_at` إلى نسخ (instance) من [Carbon](https://github.com/briannesbitt/Carbon)، الذي يوسّع الصنف `DateTime` في PHP ويوفّر مجموعة متنوعة من الدوال المفيدة. ويمكنك تحويل سمات (attribute) تواريخ إضافية بتعريف casts تاريخ إضافية في الدالة `casts` في الـ model. وعادةً ينبغي تحويل التواريخ باستخدام أحد النوعين `datetime` أو `immutable_datetime`.
 
-عند تعريف تحويل `date` أو `datetime`، يمكنك أيضًا تحديد صيغة التاريخ. وستُستخدم هذه الصيغة عندما [يُسلسَل النموذج إلى مصفوفة أو JSON](/docs/{{version}}/eloquent-serialization):
+عند تعريف cast `date` أو `datetime`، يمكنك أيضًا تحديد صيغة التاريخ. وستُستخدم هذه الصيغة عندما [يجري عمل serialize للـ model إلى مصفوفة (array) أو JSON](/docs/{{version}}/eloquent-serialization):
 
 ```php
 /**
@@ -630,9 +630,9 @@ protected function casts(): array
 }
 ```
 
-عندما يُحوَّل عمود إلى تاريخ، يمكنك تعيين قيمة سمة النموذج المقابلة إلى طابع زمني UNIX، أو سلسلة تاريخ (`Y-m-d`)، أو سلسلة تاريخ ووقت، أو نسخة من `DateTime` / `Carbon`. وستُحوَّل قيمة التاريخ وتُخزَّن في قاعدة بياناتك بشكل صحيح.
+عندما يُحوَّل عمود إلى تاريخ، يمكنك تعيين قيمة سمة الـ model المقابلة إلى طابع زمني UNIX، أو سلسلة تاريخ (`Y-m-d`)، أو سلسلة تاريخ ووقت، أو نسخة من `DateTime` / `Carbon`. وستُحوَّل قيمة التاريخ وتُخزَّن في قاعدة بياناتك بشكل صحيح.
 
-يمكنك تخصيص صيغة التسلسل الافتراضية لجميع تواريخ نموذجك بتعريف التابع `serializeDate` في النموذج. لا يؤثر هذا التابع في طريقة تنسيق التواريخ للتخزين في قاعدة البيانات:
+يمكنك تخصيص صيغة الـ serialization الافتراضية لجميع تواريخ الـ model بتعريف الدالة `serializeDate` في الـ model. لا تؤثر هذه الدالة في طريقة تنسيق التواريخ للتخزين في قاعدة البيانات:
 
 ```php
 /**
@@ -644,7 +644,7 @@ protected function serializeDate(DateTimeInterface $date): string
 }
 ```
 
-ولتحديد الصيغة التي ينبغي استخدامها عند تخزين تواريخ النموذج فعليًا في قاعدة بياناتك، استخدم الوسيط `dateFormat` في سمة PHP (attribute) `Table` الخاصة بنموذجك:
+ولتحديد الصيغة التي ينبغي استخدامها عند تخزين تواريخ الـ model فعليًا في قاعدة بياناتك، استخدم الوسيط `dateFormat` في سمة PHP `Table` الخاصة بالـ model:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -657,16 +657,16 @@ class Flight extends Model
 ```
 
 <a name="date-casting-and-timezones"></a>
-#### تحويل التواريخ وتسلسلها والمناطق الزمنية
+#### الـ casting للتواريخ والـ serialization والمناطق الزمنية
 
-افتراضيًا، يُسلسِل التحويلان `date` و`datetime` التواريخ إلى سلسلة تاريخ بصيغة ISO-8601 بالتوقيت العالمي UTC (`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`)، بغضّ النظر عن المنطقة الزمنية المحددة في خيار الإعدادات `timezone` في تطبيقك. ونوصيك بشدة باستخدام صيغة التسلسل هذه دائمًا، وبتخزين تواريخ تطبيقك بالمنطقة الزمنية UTC بعدم تغيير خيار الإعدادات `timezone` عن قيمته الافتراضية `UTC`. فاستخدام المنطقة الزمنية UTC باستمرار في تطبيقك يوفّر أقصى درجات التوافق مع مكتبات معالجة التواريخ الأخرى المكتوبة بـPHP وJavaScript.
+افتراضيًا، تحوّل الـ casts `date` و`datetime` التواريخ عند عمل serialize لها إلى سلسلة تاريخ (string) بصيغة ISO-8601 بالتوقيت العالمي UTC (`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`)، بغضّ النظر عن المنطقة الزمنية المحددة في خيار الإعدادات `timezone` في تطبيقك. ونوصيك بشدة باستخدام صيغة الـ serialization هذه دائمًا، وبتخزين تواريخ تطبيقك بالمنطقة الزمنية UTC بعدم تغيير خيار الإعدادات `timezone` عن قيمته الافتراضية `UTC`. فاستخدام المنطقة الزمنية UTC باستمرار في تطبيقك يوفّر أقصى درجات التوافق مع مكتبات معالجة التواريخ الأخرى المكتوبة بـ PHP وJavaScript.
 
-إذا طُبّقت صيغة مخصصة على التحويل `date` أو `datetime`، مثل `datetime:Y-m-d H:i:s`، فستُستخدم المنطقة الزمنية الداخلية لنسخة Carbon أثناء تسلسل التاريخ. وعادةً ستكون هذه هي المنطقة الزمنية المحددة في خيار الإعدادات `timezone` في تطبيقك. لكن من المهم ملاحظة أن أعمدة `timestamp` مثل `created_at` و`updated_at` مستثناة من هذا السلوك وتُنسَّق دائمًا بالتوقيت UTC، بغضّ النظر عن إعداد المنطقة الزمنية في التطبيق.
+إذا طُبّقت صيغة مخصصة على الـ cast `date` أو `datetime`، مثل `datetime:Y-m-d H:i:s`، فستُستخدم المنطقة الزمنية الداخلية لنسخة (instance) Carbon أثناء الـ serialization للتاريخ. وعادةً ستكون هذه هي المنطقة الزمنية المحددة في خيار الإعدادات `timezone` في تطبيقك. لكن من المهم ملاحظة أن أعمدة `timestamp` مثل `created_at` و`updated_at` مستثناة من هذا السلوك وتُنسَّق دائمًا بالتوقيت UTC، بغضّ النظر عن إعداد المنطقة الزمنية في التطبيق.
 
 <a name="enum-casting"></a>
-### التحويل إلى تعداد (Enum)
+### الـ casting إلى enum
 
-يتيح لك Eloquent أيضًا تحويل قيم سماتك إلى [تعدادات (Enums)](https://www.php.net/manual/en/language.enumerations.backed.php) في PHP. ولتحقيق ذلك، يمكنك تحديد السمة والتعداد المراد التحويل إليه في التابع `casts` في نموذجك:
+يتيح لك Eloquent أيضًا تحويل قيم السمات (attribute) إلى [الـ enums](https://www.php.net/manual/en/language.enumerations.backed.php) في PHP. ولتحقيق ذلك، يمكنك تحديد السمة والـ enum المراد التحويل إليه في الدالة `casts` في الـ model:
 
 ```php
 use App\Enums\ServerStatus;
@@ -684,7 +684,7 @@ protected function casts(): array
 }
 ```
 
-بعد تعريف التحويل في نموذجك، ستُحوَّل السمة المحددة تلقائيًا من تعداد وإليه عند التعامل معها:
+بعد تعريف الـ cast في الـ model، ستُحوَّل السمة المحددة تلقائيًا من enum وإليه عند التعامل معها:
 
 ```php
 if ($server->status == ServerStatus::Provisioned) {
@@ -695,9 +695,9 @@ if ($server->status == ServerStatus::Provisioned) {
 ```
 
 <a name="casting-arrays-of-enums"></a>
-#### تحويل مصفوفات التعدادات
+#### تحويل مصفوفات الـ enums
 
-قد تحتاج أحيانًا إلى أن يخزّن نموذجك مصفوفة من قيم التعدادات في عمود واحد. ولتحقيق ذلك، يمكنك استخدام أحد التحويلين `AsEnumArrayObject` أو `AsEnumCollection` اللذين يوفّرهما Laravel:
+قد تحتاج أحيانًا إلى أن يخزّن الـ model مصفوفة (array) من قيم الـ enums في عمود واحد. ولتحقيق ذلك، يمكنك استخدام أحد الـ casts `AsEnumArrayObject` أو `AsEnumCollection` التي يوفّرها Laravel:
 
 ```php
 use App\Enums\ServerStatus;
@@ -717,21 +717,21 @@ protected function casts(): array
 ```
 
 <a name="encrypted-casting"></a>
-### التحويل المشفّر
+### الـ casting المشفّر
 
-يشفّر التحويل `encrypted` قيمة سمة النموذج باستخدام ميزات [التشفير](/docs/{{version}}/encryption) المضمّنة في Laravel. بالإضافة إلى ذلك، تعمل التحويلات `encrypted:array` و`encrypted:collection` و`encrypted:object` و`AsEncryptedArrayObject` و`AsEncryptedCollection` مثل نظيراتها غير المشفّرة؛ لكن القيمة الأساسية تُشفَّر عند تخزينها في قاعدة بياناتك، كما تتوقع.
+يشفّر الـ cast `encrypted` قيمة سمة (attribute) الـ model باستخدام ميزات [التشفير (encryption)](/docs/{{version}}/encryption) المضمّنة في Laravel. بالإضافة إلى ذلك، تعمل الـ casts `encrypted:array` و`encrypted:collection` و`encrypted:object` و`AsEncryptedArrayObject` و`AsEncryptedCollection` مثل نظيراتها غير المشفّرة؛ لكن القيمة الأساسية تُشفَّر عند تخزينها في قاعدة بياناتك، كما تتوقع.
 
-ولأن الطول النهائي للنص المشفّر لا يمكن التنبؤ به وهو أطول من نظيره النصي العادي، فتأكد من أن العمود المرتبط في قاعدة البيانات من النوع `TEXT` أو أكبر. بالإضافة إلى ذلك، وبما أن القيم مشفّرة في قاعدة البيانات، فلن تتمكن من الاستعلام عن قيم السمات المشفّرة أو البحث فيها.
+ولأن الطول النهائي للنص المشفّر لا يمكن التنبؤ به وهو أطول من نظيره النصي العادي، فتأكد من أن العمود المرتبط في قاعدة البيانات من النوع `TEXT` أو أكبر. بالإضافة إلى ذلك، وبما أن القيم مشفّرة في قاعدة البيانات، فلن تتمكن من عمل query عن قيم السمات المشفّرة أو البحث فيها.
 
 <a name="key-rotation"></a>
 #### تدوير المفتاح
 
-كما قد تعلم، يشفّر Laravel السلاسل النصية باستخدام قيمة الإعداد `key` المحددة في ملف الإعدادات `app` في تطبيقك. وعادةً تطابق هذه القيمةُ قيمةَ متغير البيئة `APP_KEY`. وإذا احتجت إلى تدوير مفتاح تشفير تطبيقك، فيمكنك [فعل ذلك بسلاسة](/docs/{{version}}/encryption#gracefully-rotating-encryption-keys).
+كما قد تعلم، يشفّر Laravel السلاسل النصية (string) باستخدام قيمة الإعداد `key` المحددة في ملف الإعدادات `app` في تطبيقك. وعادةً تطابق هذه القيمةُ قيمةَ متغير البيئة `APP_KEY`. وإذا احتجت إلى تدوير مفتاح تشفير تطبيقك، فيمكنك [فعل ذلك بسلاسة](/docs/{{version}}/encryption#gracefully-rotating-encryption-keys).
 
 <a name="query-time-casting"></a>
-### التحويل وقت الاستعلام
+### الـ casting وقت الـ query
 
-قد تحتاج أحيانًا إلى تطبيق تحويلات أثناء تنفيذ استعلام، كما في حالة اختيار قيمة خام من جدول. فمثلًا، تأمل الاستعلام التالي:
+قد تحتاج أحيانًا إلى تطبيق casts أثناء تنفيذ query، كما في حالة اختيار قيمة خام من جدول. فمثلًا، تأمل الـ query التالي:
 
 ```php
 use App\Models\Post;
@@ -744,7 +744,7 @@ $users = User::select([
 ])->get();
 ```
 
-ستكون السمة `last_posted_at` في نتائج هذا الاستعلام سلسلة نصية بسيطة. سيكون رائعًا لو استطعنا تطبيق التحويل `datetime` على هذه السمة أثناء تنفيذ الاستعلام. لحسن الحظ، يمكننا تحقيق ذلك باستخدام التابع `withCasts`:
+ستكون السمة `last_posted_at` في نتائج هذا الـ query سلسلة نصية (string) بسيطة. سيكون رائعًا لو استطعنا تطبيق الـ cast `datetime` على هذه السمة (attribute) أثناء تنفيذ الـ query. لحسن الحظ، يمكننا تحقيق ذلك باستخدام الدالة `withCasts`:
 
 ```php
 $users = User::select([
@@ -757,15 +757,15 @@ $users = User::select([
 ```
 
 <a name="custom-casts"></a>
-## التحويلات المخصصة
+## الـ casts المخصصة
 
-يتضمن Laravel مجموعة متنوعة من أنواع التحويل المفيدة المضمّنة؛ ومع ذلك، قد تحتاج أحيانًا إلى تعريف أنواع تحويل خاصة بك. ولإنشاء تحويل، نفّذ أمر Artisan المسمى `make:cast`. سيوضع صنف التحويل الجديد في المجلد `app/Casts`:
+يتضمن Laravel مجموعة متنوعة من أنواع الـ cast المفيدة المضمّنة؛ ومع ذلك، قد تحتاج أحيانًا إلى تعريف أنواع cast خاصة بك. ولإنشاء cast، نفّذ أمر Artisan المسمى `make:cast`. سيوضع صنف (class) الـ cast الجديد في المجلد `app/Casts`:
 
 ```shell
 php artisan make:cast AsJson
 ```
 
-تنفّذ جميع أصناف التحويل المخصصة الواجهة `CastsAttributes`. ويجب على الأصناف التي تنفّذ هذه الواجهة أن تعرّف التابعين `get` و`set`. يتولى التابع `get` تحويل قيمة خام من قاعدة البيانات إلى قيمة محوَّلة، بينما ينبغي أن يحوّل التابع `set` قيمة محوَّلة إلى قيمة خام يمكن تخزينها في قاعدة البيانات. وعلى سبيل المثال، سنعيد تنفيذ نوع التحويل `json` المضمّن كنوع تحويل مخصص:
+تنفّذ (implement) جميع أصناف الـ cast المخصصة الواجهة `CastsAttributes`. ويجب على الأصناف التي تنفّذ هذه الواجهة (interface) أن تعرّف الدالتين `get` و`set`. تتولى الدالة `get` تحويل قيمة خام من قاعدة البيانات إلى قيمة محوَّلة، بينما ينبغي أن تحوّل الدالة `set` قيمة محوَّلة إلى قيمة خام يمكن تخزينها في قاعدة البيانات. وعلى سبيل المثال، سنعيد تنفيذ نوع الـ cast `json` المضمّن كنوع cast مخصص:
 
 ```php
 <?php
@@ -808,7 +808,7 @@ class AsJson implements CastsAttributes
 }
 ```
 
-بعد تعريف نوع تحويل مخصص، يمكنك ربطه بسمة في النموذج باستخدام اسم صنفه:
+بعد تعريف نوع cast مخصص، يمكنك ربطه بسمة (attribute) في الـ model باستخدام اسم صنفه:
 
 ```php
 <?php
@@ -835,11 +835,11 @@ class User extends Model
 ```
 
 <a name="value-object-casting"></a>
-### التحويل إلى كائنات القيمة
+### الـ casting إلى كائنات القيمة
 
-لست مقيدًا بتحويل القيم إلى أنواع بدائية، فيمكنك أيضًا تحويلها إلى كائنات. وتعريف تحويلات مخصصة تحوّل القيم إلى كائنات يشبه كثيرًا التحويل إلى الأنواع البدائية؛ لكن إذا كان كائن القيمة يشمل أكثر من عمود واحد في قاعدة البيانات، فيجب أن يُرجع التابع `set` مصفوفة من أزواج مفتاح / قيمة تُستخدم لتعيين قيم خام قابلة للتخزين على النموذج. أما إذا كان كائن القيمة يؤثر في عمود واحد فقط، فيكفي أن تُرجع القيمة القابلة للتخزين.
+لست مقيدًا بتحويل القيم إلى أنواع بدائية، فيمكنك أيضًا تحويلها إلى كائنات (object). وتعريف الـ casts المخصصة التي تحوّل القيم إلى كائنات يشبه كثيرًا التحويل إلى الأنواع البدائية؛ لكن إذا كان كائن القيمة (value object) يشمل أكثر من عمود واحد في قاعدة البيانات، فيجب أن تُرجع الدالة `set` مصفوفة (array) من أزواج مفتاح / قيمة تُستخدم لتعيين قيم خام قابلة للتخزين على الـ model. أما إذا كان كائن القيمة يؤثر في عمود واحد فقط، فيكفي أن تُرجع القيمة القابلة للتخزين.
 
-على سبيل المثال، سنعرّف صنف تحويل مخصصًا يحوّل عدة قيم في النموذج إلى كائن قيمة واحد هو `Address`. سنفترض أن كائن القيمة `Address` يحتوي على خاصيتين عامتين: `lineOne` و`lineTwo`:
+على سبيل المثال، سنعرّف صنف (class) الـ cast مخصصًا يحوّل عدة قيم في الـ model إلى كائن قيمة واحد هو `Address`. سنفترض أن كائن القيمة `Address` يحتوي على خاصيتين (property) عامتين: `lineOne` و`lineTwo`:
 
 ```php
 <?php
@@ -894,7 +894,7 @@ class AsAddress implements CastsAttributes
 }
 ```
 
-عند التحويل إلى كائنات قيمة، ستُزامَن أي تغييرات تُجرى على كائن القيمة تلقائيًا مع النموذج قبل حفظه:
+عند التحويل إلى كائنات قيمة، ستُزامَن أي تغييرات تُجرى على كائن القيمة تلقائيًا مع الـ model قبل حفظه:
 
 ```php
 use App\Models\User;
@@ -907,14 +907,14 @@ $user->save();
 ```
 
 > [!NOTE]
-> إذا كنت تخطط لتسلسل نماذج Eloquent التي تحتوي على كائنات قيمة إلى JSON أو مصفوفات، فينبغي أن تنفّذ الواجهتين `Illuminate\Contracts\Support\Arrayable` و`JsonSerializable` في كائن القيمة.
+> إذا كنت تخطط لعمل serialize لـ Eloquent models التي تحتوي على كائنات قيمة إلى JSON أو مصفوفات، فينبغي أن تنفّذ (implement) الواجهتين `Illuminate\Contracts\Support\Arrayable` و`JsonSerializable` في كائن القيمة.
 
 <a name="value-object-caching"></a>
-#### التخزين المؤقت لكائنات القيمة
+#### الـ caching لكائنات القيمة
 
-عندما تُجلب قيم السمات المحوَّلة إلى كائنات قيمة، يخزّنها Eloquent مؤقتًا. ولذلك ستُرجَع نسخة الكائن نفسها إذا جرى الوصول إلى السمة مرة أخرى.
+عندما تُجلب قيم السمات (attribute) المحوَّلة إلى كائنات قيمة (value object)، يحفظها Eloquent في الـ cache. ولذلك ستُرجَع نسخة (instance) الكائن نفسها إذا جرى الوصول إلى السمة مرة أخرى.
 
-وإذا أردت تعطيل سلوك التخزين المؤقت للكائنات في أصناف التحويل المخصصة، فيمكنك تعريف خاصية عامة باسم `withoutObjectCaching` في صنف التحويل المخصص:
+وإذا أردت تعطيل سلوك الـ caching للكائنات في أصناف (class) الـ cast المخصصة، فيمكنك تعريف خاصية (property) عامة باسم `withoutObjectCaching` في صنف الـ cast المخصص:
 
 ```php
 class AsAddress implements CastsAttributes
@@ -926,11 +926,11 @@ class AsAddress implements CastsAttributes
 ```
 
 <a name="array-json-serialization"></a>
-### التسلسل إلى مصفوفة / JSON
+### الـ serialization إلى مصفوفة / JSON
 
-عندما يُحوَّل نموذج Eloquent إلى مصفوفة أو JSON باستخدام التابعين `toArray` و`toJson`، ستُسلسَل عادةً كائنات القيمة في تحويلاتك المخصصة أيضًا ما دامت تنفّذ الواجهتين `Illuminate\Contracts\Support\Arrayable` و`JsonSerializable`. لكن عند استخدام كائنات قيمة توفّرها مكتبات خارجية، قد لا تتمكن من إضافة هاتين الواجهتين إلى الكائن.
+عندما يُحوَّل Eloquent model إلى مصفوفة (array) أو JSON باستخدام الدالتين `toArray` و`toJson`، سيجري عادةً عمل serialize لكائنات القيمة (value object) في الـ casts المخصصة أيضًا ما دامت تنفّذ (implement) الواجهتين `Illuminate\Contracts\Support\Arrayable` و`JsonSerializable`. لكن عند استخدام كائنات قيمة توفّرها مكتبات خارجية، قد لا تتمكن من إضافة هاتين الواجهتين إلى الكائن.
 
-لذلك، يمكنك أن تحدّد أن صنف التحويل المخصص هو المسؤول عن تسلسل كائن القيمة. ولفعل ذلك، ينبغي أن ينفّذ صنف التحويل المخصص الواجهة `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes`. تنص هذه الواجهة على أن صنفك ينبغي أن يحتوي على تابع `serialize` يُرجع الصيغة المُسلسَلة لكائن القيمة:
+لذلك، يمكنك أن تحدّد أن صنف (class) الـ cast المخصص هو المسؤول عن عمل serialize لكائن القيمة. ولفعل ذلك، ينبغي أن ينفّذ صنف الـ cast المخصص الواجهة `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes`. تنص هذه الواجهة (interface) على أن صنفك ينبغي أن يحتوي على دالة `serialize` تُرجع شكل كائن القيمة بعد الـ serialization:
 
 ```php
 /**
@@ -949,17 +949,17 @@ public function serialize(
 ```
 
 <a name="inbound-casting"></a>
-### التحويل الوارد فقط
+### الـ casting الوارد فقط
 
-قد تحتاج أحيانًا إلى كتابة صنف تحويل مخصص يحوّل القيم التي تُعيَّن على النموذج فقط، ولا ينفّذ أي عمليات عند جلب السمات من النموذج.
+قد تحتاج أحيانًا إلى كتابة صنف (class) cast مخصص يحوّل القيم التي تُعيَّن على الـ model فقط، ولا ينفّذ أي عمليات عند جلب السمات (attribute) من الـ model.
 
-ينبغي أن تنفّذ التحويلات المخصصة الواردة فقط الواجهة `CastsInboundAttributes`، التي تتطلب تعريف التابع `set` فقط. ويمكن استدعاء أمر Artisan المسمى `make:cast` مع الخيار `--inbound` لتوليد صنف تحويل وارد فقط:
+ينبغي أن تنفّذ (implement) الـ casts المخصصة الواردة فقط الواجهة `CastsInboundAttributes`، التي تتطلب تعريف الدالة `set` فقط. ويمكن استدعاء أمر Artisan المسمى `make:cast` مع الخيار `--inbound` لتوليد صنف cast وارد فقط:
 
 ```shell
 php artisan make:cast AsHash --inbound
 ```
 
-ومن الأمثلة التقليدية على التحويل الوارد فقط تحويل «التجزئة» (hashing). فمثلًا، يمكننا تعريف تحويل يجزّئ القيم الواردة بخوارزمية معينة:
+ومن الأمثلة التقليدية على الـ cast الوارد فقط الـ cast الخاص بـ «hashing». فمثلًا، يمكننا تعريف cast يعمل hash للقيم الواردة بخوارزمية معينة:
 
 ```php
 <?php
@@ -997,9 +997,9 @@ class AsHash implements CastsInboundAttributes
 ```
 
 <a name="cast-parameters"></a>
-### معاملات التحويل
+### معاملات الـ cast
 
-عند ربط تحويل مخصص بنموذج، يمكن تحديد معاملات التحويل بفصلها عن اسم الصنف بالمحرف `:` وفصل المعاملات المتعددة بفواصل. وستُمرَّر المعاملات إلى الدالة البانية لصنف التحويل:
+عند ربط cast مخصص بـ model، يمكن تحديد معاملات (parameter) الـ cast بفصلها عن اسم الصنف (class) بالمحرف `:` وفصل المعاملات المتعددة بفواصل. وستُمرَّر المعاملات إلى الـ constructor الخاص بصنف الـ cast:
 
 ```php
 /**
@@ -1018,9 +1018,9 @@ protected function casts(): array
 <a name="comparing-cast-values"></a>
 ### مقارنة القيم المحوَّلة
 
-إذا أردت تحديد كيفية مقارنة قيمتين محوَّلتين لمعرفة ما إذا تغيّرتا، فيمكن لصنف التحويل المخصص أن ينفّذ الواجهة `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes`. وهذا يمنحك تحكمًا دقيقًا في القيم التي يعدّها Eloquent متغيّرة، ومن ثم يحفظها في قاعدة البيانات عند تحديث النموذج.
+إذا أردت تحديد كيفية مقارنة قيمتين محوَّلتين لمعرفة ما إذا تغيّرتا، فيمكن لصنف (class) الـ cast المخصص أن ينفّذ (implement) الواجهة `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes`. وهذا يمنحك تحكمًا دقيقًا في القيم التي يعدّها Eloquent متغيّرة، ومن ثم يحفظها في قاعدة البيانات عند تحديث الـ model.
 
-تنص هذه الواجهة على أن صنفك ينبغي أن يحتوي على تابع `compare` يُرجع `true` إذا عُدّت القيمتان المعطيتان متساويتين:
+تنص هذه الواجهة (interface) على أن صنفك ينبغي أن يحتوي على دالة `compare` تُرجع `true` إذا عُدّت القيمتان المعطيتان متساويتين:
 
 ```php
 /**
@@ -1043,9 +1043,9 @@ public function compare(
 ```
 
 <a name="castables"></a>
-### الأصناف القابلة للتحويل (Castables)
+### الأصناف القابلة للتحويل
 
-قد ترغب في السماح لكائنات القيمة في تطبيقك بتعريف أصناف التحويل المخصصة الخاصة بها. فبدلًا من ربط صنف التحويل المخصص بنموذجك، يمكنك ربط صنف كائن قيمة ينفّذ الواجهة `Illuminate\Contracts\Database\Eloquent\Castable`:
+قد ترغب في السماح لكائنات القيمة (value object) في تطبيقك بتعريف أصناف (class) الـ cast المخصصة الخاصة بها. فبدلًا من ربط صنف الـ cast المخصص بالـ model، يمكنك ربط صنف كائن قيمة ينفّذ (implement) الواجهة `Illuminate\Contracts\Database\Eloquent\Castable`:
 
 ```php
 use App\ValueObjects\Address;
@@ -1058,7 +1058,7 @@ protected function casts(): array
 }
 ```
 
-يجب على الكائنات التي تنفّذ الواجهة `Castable` أن تعرّف تابع `castUsing` يُرجع اسم صنف المحوِّل المخصص المسؤول عن التحويل من الصنف `Castable` وإليه:
+يجب على الكائنات (object) التي تنفّذ الواجهة `Castable` أن تعرّف دالة `castUsing` تُرجع اسم صنف الـ caster المخصص المسؤول عن التحويل من الصنف `Castable` وإليه:
 
 ```php
 <?php
@@ -1082,7 +1082,7 @@ class Address implements Castable
 }
 ```
 
-عند استخدام أصناف `Castable`، لا يزال بإمكانك تمرير وسائط في تعريف التابع `casts`. وستُمرَّر هذه الوسائط إلى التابع `castUsing`:
+عند استخدام أصناف `Castable`، لا يزال بإمكانك تمرير وسائط (argument) في تعريف الدالة `casts`. وستُمرَّر هذه الوسائط إلى الدالة `castUsing`:
 
 ```php
 use App\ValueObjects\Address;
@@ -1096,9 +1096,9 @@ protected function casts(): array
 ```
 
 <a name="anonymous-cast-classes"></a>
-#### الأصناف القابلة للتحويل وأصناف التحويل المجهولة
+#### الأصناف القابلة للتحويل وأصناف الـ cast المجهولة
 
-بدمج «الأصناف القابلة للتحويل» مع [الأصناف المجهولة](https://www.php.net/manual/en/language.oop5.anonymous.php) في PHP، يمكنك تعريف كائن قيمة ومنطق تحويله ككائن واحد قابل للتحويل. ولتحقيق ذلك، أرجع صنفًا مجهولًا من التابع `castUsing` في كائن القيمة. وينبغي أن ينفّذ الصنف المجهول الواجهة `CastsAttributes`:
+بدمج «الأصناف القابلة للتحويل» مع [الأصناف (class) المجهولة](https://www.php.net/manual/en/language.oop5.anonymous.php) في PHP، يمكنك تعريف كائن قيمة (value object) ومنطق تحويله ككائن واحد قابل للتحويل. ولتحقيق ذلك، أرجع صنفًا مجهولًا من الدالة `castUsing` في كائن القيمة. وينبغي أن ينفّذ (implement) الصنف المجهول الواجهة `CastsAttributes`:
 
 ```php
 <?php

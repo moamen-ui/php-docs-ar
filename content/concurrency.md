@@ -3,33 +3,33 @@
 - [مقدمة](#introduction)
 - [تشغيل المهام المتزامنة](#running-concurrent-tasks)
     - [النتائج المسمّاة](#named-results)
-    - [مهلات المهام](#task-timeouts)
+    - [الـ timeouts للمهام](#task-timeouts)
 - [تأجيل المهام المتزامنة](#deferring-concurrent-tasks)
 
 <a name="introduction"></a>
 ## مقدمة
 
-قد تحتاج أحيانًا إلى تنفيذ عدة مهام بطيئة لا يعتمد بعضها على بعض. وفي حالات كثيرة يمكن تحقيق تحسّن كبير في الأداء عند تنفيذ هذه المهام بالتزامن (concurrently). يوفّر Laravel عبر الواجهة الساكنة `Concurrency` واجهة برمجية بسيطة ومريحة لتنفيذ الدوال المغلقة (closures) بالتزامن.
+قد تحتاج أحيانًا إلى تنفيذ عدة مهام بطيئة لا يعتمد بعضها على بعض. وفي حالات كثيرة يمكن تحقيق تحسّن كبير في الأداء عند تنفيذ هذه المهام بالتزامن (concurrently). يوفّر الـ facade `Concurrency` في Laravel الـ API البسيط والمريح لتنفيذ الـ closures بالتزامن.
 
 <a name="how-it-works"></a>
 #### كيف يعمل
 
-يحقق Laravel التزامن عن طريق تسلسل (serialization) الدوال المغلقة المعطاة وإرسالها إلى أمر Artisan مخفي في سطر الأوامر، يفكّ تسلسل كل دالة مغلقة ويستدعيها داخل عملية PHP مستقلة خاصة بها. وبعد استدعاء الدالة المغلقة، تُسلسَل القيمة الناتجة وتُعاد إلى العملية الأم.
+يحقق Laravel التزامن عن طريق عمل serialization للـ closures المعطاة وعمل dispatch لها إلى أمر Artisan مخفي في الـ CLI، يفكّ الـ serialization عن كل closure ويستدعيها داخل عملية PHP مستقلة خاصة بها. وبعد استدعاء الـ closure، يُعمل serialization للقيمة الناتجة وتُعاد إلى العملية الأم.
 
-تدعم الواجهة الساكنة `Concurrency` ثلاثة مشغّلات (drivers): `process` (وهو الافتراضي) و`fork` و`sync`.
+يدعم الـ facade `Concurrency` ثلاثة drivers: `process` (وهو الافتراضي) و`fork` و`sync`.
 
-يوفّر المشغّل `fork` أداءً أفضل من المشغّل الافتراضي `process`، لكن لا يمكن استخدامه إلا في سياق سطر الأوامر (CLI) في PHP، لأن PHP لا تدعم تفرّع العمليات (forking) أثناء طلبات الويب. وقبل استخدام المشغّل `fork` عليك تثبيت الحزمة `spatie/fork`:
+يوفّر الـ driver `fork` أداءً أفضل من الـ driver الافتراضي `process`، لكن لا يمكن استخدامه إلا في سياق الـ CLI في PHP، لأن PHP لا تدعم تفرّع العمليات (forking) أثناء طلبات (request) الويب. وقبل استخدام الـ driver `fork` عليك تثبيت الـ package `spatie/fork`:
 
 ```shell
 composer require spatie/fork
 ```
 
-أما المشغّل `sync` فهو مفيد أساسًا أثناء الاختبار، عندما تريد تعطيل التزامن كليًا وتنفيذ الدوال المغلقة المعطاة بالتتابع داخل العملية الأم.
+أما الـ driver `sync` فهو مفيد أساسًا أثناء الاختبار، عندما تريد تعطيل التزامن كليًا وتنفيذ الـ closures المعطاة بالتتابع داخل العملية الأم.
 
 <a name="running-concurrent-tasks"></a>
 ## تشغيل المهام المتزامنة
 
-لتشغيل مهام متزامنة، يمكنك استدعاء التابع `run` في الواجهة الساكنة `Concurrency`. يقبل التابع `run` مصفوفة من الدوال المغلقة التي ينبغي تنفيذها في وقت واحد داخل عمليات PHP فرعية:
+لتشغيل مهام متزامنة، يمكنك استدعاء الدالة `run` في الـ facade `Concurrency`. تقبل الدالة `run` مصفوفة (array) من الـ closures التي ينبغي تنفيذها في وقت واحد داخل عمليات PHP فرعية:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -41,13 +41,13 @@ use Illuminate\Support\Facades\DB;
 ]);
 ```
 
-ولاستخدام مشغّل محدد، يمكنك استخدام التابع `driver`:
+ولاستخدام driver محدد، يمكنك استخدام الدالة `driver`:
 
 ```php
 $results = Concurrency::driver('fork')->run(...);
 ```
 
-أو، لتغيير مشغّل التزامن الافتراضي، انشر ملف الإعدادات `concurrency` عبر أمر Artisan `config:publish` ثم عدّل الخيار `default` داخل الملف:
+أو، لتغيير الـ driver الافتراضي للتزامن، انشر ملف الإعدادات `concurrency` عبر أمر Artisan `config:publish` ثم عدّل الخيار `default` داخل الملف:
 
 ```shell
 php artisan config:publish concurrency
@@ -56,7 +56,7 @@ php artisan config:publish concurrency
 <a name="named-results"></a>
 ### النتائج المسمّاة
 
-إذا أردت الوصول إلى نتائج المهام المتزامنة بالاسم بدلًا من الموضع، فيمكنك تمرير مصفوفة ترابطية (associative array) من الدوال المغلقة. وستُرجَع كل نتيجة بالمفتاح نفسه الذي يقابل دالتها المغلقة:
+إذا أردت الوصول إلى نتائج المهام المتزامنة بالاسم بدلًا من الموضع، فيمكنك تمرير مصفوفة ترابطية (associative array) من الـ closures. وستُرجَع كل نتيجة بالمفتاح نفسه الخاص بالـ closure المقابل لها:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -72,9 +72,9 @@ $orderCount = $results['orders'];
 ```
 
 <a name="task-timeouts"></a>
-### مهلات المهام
+### الـ timeouts للمهام
 
-عند استخدام المشغّل `process` (وهو الافتراضي)، يمكنك تحديد أقصى عدد من الثواني يُسمح لمهمة متزامنة بالعمل خلاله قبل إنهائها، وذلك بتمرير مهلة (timeout) إلى التابع `run`:
+عند استخدام الـ driver `process` (وهو الافتراضي)، يمكنك تحديد أقصى عدد من الثواني يُسمح لمهمة متزامنة بالعمل خلاله قبل إنهائها، وذلك بتمرير timeout إلى الدالة `run`:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -86,7 +86,7 @@ use Illuminate\Support\Facades\DB;
 ], timeout: 30);
 ```
 
-ويمكنك أيضًا تمرير نسخة من `CarbonInterval` إذا كنت تفضّل تعريفًا أكثر تعبيرًا للمهلة:
+ويمكنك أيضًا تمرير نسخة (instance) من `CarbonInterval` إذا كنت تفضّل تعريفًا أكثر تعبيرًا للـ timeout:
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -99,7 +99,7 @@ Concurrency::run([...], timeout: seconds(30));
 <a name="deferring-concurrent-tasks"></a>
 ## تأجيل المهام المتزامنة
 
-إذا أردت تنفيذ مصفوفة من الدوال المغلقة بالتزامن ولم تكن مهتمًا بالنتائج التي تُرجعها، ففكّر في استخدام التابع `defer`. عند استدعاء التابع `defer` لا تُنفَّذ الدوال المغلقة المعطاة فورًا، بل ينفّذها Laravel بالتزامن بعد إرسال استجابة HTTP إلى المستخدم:
+إذا أردت تنفيذ مصفوفة (array) من الـ closures بالتزامن ولم تكن مهتمًا بالنتائج التي تُرجعها، ففكّر في استخدام الدالة `defer`. عند استدعاء الدالة `defer` لا تُنفَّذ الـ closures المعطاة فورًا، بل ينفّذها Laravel بالتزامن بعد إرسال استجابة (response) HTTP إلى المستخدم:
 
 ```php
 use App\Services\Metrics;

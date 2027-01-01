@@ -1,48 +1,48 @@
-# قوالب Blade
+# الـ Blade templates
 
 - [مقدمة](#introduction)
     - [تعزيز Blade باستخدام Livewire](#supercharging-blade-with-livewire)
 - [عرض البيانات](#displaying-data)
     - [ترميز كيانات HTML](#html-entity-encoding)
     - [Blade وأطر عمل JavaScript](#blade-and-javascript-frameworks)
-- [توجيهات Blade](#blade-directives)
+- [الـ Blade directives](#blade-directives)
     - [عبارات if](#if-statements)
     - [عبارات switch](#switch-statements)
     - [الحلقات التكرارية](#loops)
     - [متغير الحلقة](#the-loop-variable)
     - [الأصناف والأنماط الشرطية](#conditional-classes)
     - [سمات إضافية](#additional-attributes)
-    - [تضمين العروض الفرعية](#including-subviews)
-    - [التوجيه `@once`](#the-once-directive)
+    - [تضمين الـ views الفرعية](#including-subviews)
+    - [الـ directive `@once`](#the-once-directive)
     - [شيفرة PHP الخام](#raw-php)
     - [الخطوط](#fonts)
     - [التعليقات](#comments)
-- [المكوّنات](#components)
-    - [تصيير المكوّنات](#rendering-components)
-    - [مكوّنات الفهرس](#index-components)
-    - [تمرير البيانات إلى المكوّنات](#passing-data-to-components)
-    - [سمات المكوّن](#component-attributes)
+- [الـ components](#components)
+    - [عمل render للـ components](#rendering-components)
+    - [الـ index components](#index-components)
+    - [تمرير البيانات إلى الـ components](#passing-data-to-components)
+    - [سمات الـ component](#component-attributes)
     - [الكلمات المحجوزة](#reserved-keywords)
-    - [الفتحات](#slots)
-    - [عروض المكوّنات المضمَّنة](#inline-component-views)
-    - [المكوّنات الديناميكية](#dynamic-components)
-    - [تسجيل المكوّنات يدويًا](#manually-registering-components)
-- [المكوّنات المجهولة](#anonymous-components)
-    - [مكوّنات الفهرس المجهولة](#anonymous-index-components)
+    - [الـ slots](#slots)
+    - [الـ views المضمَّنة للـ components](#inline-component-views)
+    - [الـ components الديناميكية](#dynamic-components)
+    - [تسجيل الـ components يدويًا](#manually-registering-components)
+- [الـ components المجهولة](#anonymous-components)
+    - [الـ index components المجهولة](#anonymous-index-components)
     - [خصائص / سمات البيانات](#data-properties-attributes)
-    - [الوصول إلى بيانات المكوّن الأب](#accessing-parent-data)
-    - [مسارات المكوّنات المجهولة](#anonymous-component-paths)
-- [بناء التخطيطات](#building-layouts)
-    - [التخطيطات باستخدام المكوّنات](#layouts-using-components)
-    - [التخطيطات باستخدام وراثة القوالب](#layouts-using-template-inheritance)
+    - [الوصول إلى بيانات الـ component الأب](#accessing-parent-data)
+    - [مسارات الـ components المجهولة](#anonymous-component-paths)
+- [بناء الـ layouts](#building-layouts)
+    - [الـ layouts باستخدام الـ components](#layouts-using-components)
+    - [الـ layouts باستخدام وراثة الـ templates](#layouts-using-template-inheritance)
 - [النماذج](#forms)
     - [حقل CSRF](#csrf-field)
-    - [حقل فعل HTTP](#method-field)
+    - [حقل طريقة HTTP](#method-field)
     - [أخطاء التحقق من الصحة](#validation-errors)
-- [المكدّسات](#stacks)
+- [الـ stacks](#stacks)
 - [حقن الخدمات](#service-injection)
-- [تصيير قوالب Blade المضمَّنة](#rendering-inline-blade-templates)
-- [تصيير مقاطع Blade](#rendering-blade-fragments)
+- [عمل render للـ Blade templates المضمَّنة](#rendering-inline-blade-templates)
+- [عمل render لمقاطع Blade](#rendering-blade-fragments)
 - [توسيع Blade](#extending-blade)
     - [معالجات الطباعة المخصصة](#custom-echo-handlers)
     - [عبارات if المخصصة](#custom-if-statements)
@@ -50,9 +50,9 @@
 <a name="introduction"></a>
 ## مقدمة
 
-Blade هو محرك قوالب بسيط وقوي في الوقت نفسه، ويأتي مضمَّنًا مع Laravel. وعلى خلاف بعض محركات القوالب في PHP، لا يمنعك Blade من استخدام شيفرة PHP العادية في قوالبك. بل إن جميع قوالب Blade تُصرَّف (compile) إلى شيفرة PHP عادية وتُخزَّن مؤقتًا حتى تُعدَّل، مما يعني أن Blade لا يضيف عمليًا أي عبء على تطبيقك. تستخدم ملفات قوالب Blade الامتداد `.blade.php`، وتُخزَّن عادةً في المجلد `resources/views`.
+Blade هو محرك templates بسيط وقوي في الوقت نفسه، ويأتي مضمَّنًا مع Laravel. وعلى خلاف بعض محركات الـ templates في PHP، لا يمنعك Blade من استخدام شيفرة PHP العادية في الـ templates. بل إن جميع الـ Blade templates تُصرَّف (compile) إلى شيفرة PHP عادية وتُحفظ في الـ cache حتى تُعدَّل، مما يعني أن Blade لا يضيف عمليًا أي عبء على تطبيقك. تستخدم ملفات الـ Blade templates الامتداد `.blade.php`، وتُخزَّن عادةً في المجلد `resources/views`.
 
-يمكن إرجاع عروض Blade (views) من المسارات (routes) أو المتحكّمات (controllers) باستخدام الدالة المساعدة العامة `view`. وبالطبع، كما ذُكر في توثيق [العروض](/docs/{{version}}/views)، يمكن تمرير البيانات إلى عرض Blade باستخدام الوسيط الثاني للدالة المساعدة `view`:
+يمكن إرجاع الـ Blade views من الـ routes أو الـ controllers باستخدام الـ helper العام `view`. وبالطبع، كما ذُكر في توثيق [الـ views](/docs/{{version}}/views)، يمكن تمرير البيانات إلى الـ Blade view باستخدام الوسيط (argument) الثاني للـ helper `view`:
 
 ```php
 Route::get('/', function () {
@@ -63,12 +63,12 @@ Route::get('/', function () {
 <a name="supercharging-blade-with-livewire"></a>
 ### تعزيز Blade باستخدام Livewire
 
-هل تريد الارتقاء بقوالب Blade إلى مستوى أعلى وبناء واجهات ديناميكية بسهولة؟ اطّلع على [Laravel Livewire](https://livewire.laravel.com). يتيح لك Livewire كتابة مكوّنات Blade مدعومة بوظائف ديناميكية لا تتوفر عادةً إلا عبر أطر الواجهة الأمامية مثل React وSvelte وVue، مما يوفّر أسلوبًا ممتازًا لبناء واجهات أمامية حديثة وتفاعلية دون تعقيدات كثير من أطر JavaScript أو التصيير على جهة العميل أو خطوات البناء.
+هل تريد الارتقاء بالـ Blade templates إلى مستوى أعلى وبناء واجهات (interface) ديناميكية بسهولة؟ اطّلع على [Laravel Livewire](https://livewire.laravel.com). يتيح لك Livewire كتابة الـ Blade components مدعومة بوظائف ديناميكية لا تتوفر عادةً إلا عبر أطر عمل (framework) الـ frontend مثل React وSvelte وVue، مما يوفّر أسلوبًا ممتازًا لبناء frontends حديثة وتفاعلية دون تعقيدات كثير من أطر عمل JavaScript أو الـ render على جهة العميل (client) أو خطوات البناء.
 
 <a name="displaying-data"></a>
 ## عرض البيانات
 
-يمكنك عرض البيانات الممرَّرة إلى عروض Blade بوضع المتغير بين قوسين معقوفين مزدوجين (curly braces). فمثلًا، بافتراض وجود المسار التالي:
+يمكنك عرض البيانات الممرَّرة إلى الـ Blade views بوضع المتغير (variable) بين قوسين معقوفين مزدوجين (curly braces). فمثلًا، بافتراض وجود الـ route التالي:
 
 ```php
 Route::get('/', function () {
@@ -85,7 +85,7 @@ Hello, {{ $name }}.
 > [!NOTE]
 > تُمرَّر عبارات الطباعة `{{ }}` في Blade تلقائيًا عبر الدالة `htmlspecialchars` في PHP لمنع هجمات XSS.
 
-لست مقيّدًا بعرض محتوى المتغيرات الممرَّرة إلى العرض فقط. يمكنك أيضًا طباعة نتائج أي دالة PHP. بل يمكنك وضع أي شيفرة PHP تريدها داخل عبارة الطباعة في Blade:
+لست مقيّدًا بعرض محتوى المتغيرات الممرَّرة إلى الـ view فقط. يمكنك أيضًا طباعة نتائج أي دالة (function) PHP. بل يمكنك وضع أي شيفرة PHP تريدها داخل عبارة الطباعة في Blade:
 
 ```blade
 The current UNIX timestamp is {{ time() }}.
@@ -94,7 +94,7 @@ The current UNIX timestamp is {{ time() }}.
 <a name="html-entity-encoding"></a>
 ### ترميز كيانات HTML
 
-افتراضيًا، يرمّز Blade (ودالة Laravel المسماة `e`) كيانات HTML ترميزًا مزدوجًا. وإذا أردت تعطيل الترميز المزدوج، فاستدعِ التابع `Blade::withoutDoubleEncoding` من التابع `boot` في `AppServiceProvider`:
+افتراضيًا، يرمّز Blade (والدالة `e` في Laravel) كيانات HTML ترميزًا مزدوجًا. وإذا أردت تعطيل الترميز المزدوج، فاستدعِ الدالة `Blade::withoutDoubleEncoding` من الدالة `boot` في `AppServiceProvider`:
 
 ```php
 <?php
@@ -119,13 +119,13 @@ class AppServiceProvider extends ServiceProvider
 <a name="displaying-unescaped-data"></a>
 #### عرض البيانات دون تهريب
 
-افتراضيًا، تُمرَّر عبارات `{{ }}` في Blade تلقائيًا عبر الدالة `htmlspecialchars` في PHP لمنع هجمات XSS. وإذا لم ترغب في تهريب المحارف (escape) في بياناتك، فيمكنك استخدام الصياغة التالية:
+افتراضيًا، تُمرَّر عبارات `{{ }}` في Blade تلقائيًا عبر الدالة `htmlspecialchars` في PHP لمنع هجمات XSS. وإذا لم ترغب في تهريب المحارف (escape) في بياناتك، فيمكنك استخدام الصياغة (syntax) التالية:
 
 ```blade
 Hello, {!! $name !!}.
 ```
 
-بدلًا من ذلك، يمكنك تغليف سلسلة نصية بنسخة من `Illuminate\Support\HtmlString`. لن يهرّب Blade المحارف في هذه النسخ، حتى عند عرضها باستخدام العبارة `{{ }}`:
+بدلًا من ذلك، يمكنك تغليف سلسلة نصية (string) بنسخة (instance) من `Illuminate\Support\HtmlString`. لن يهرّب Blade المحارف في هذه النسخ، حتى عند عرضها باستخدام العبارة `{{ }}`:
 
 ```php
 use Illuminate\Support\HtmlString;
@@ -143,7 +143,7 @@ Hello, {{ $name }}.
 <a name="blade-and-javascript-frameworks"></a>
 ### Blade وأطر عمل JavaScript
 
-بما أن كثيرًا من أطر عمل JavaScript تستخدم أيضًا الأقواس المعقوفة للدلالة على أن تعبيرًا معيّنًا يجب عرضه في المتصفح، يمكنك استخدام الرمز `@` لإبلاغ محرك تصيير Blade بأن التعبير يجب أن يبقى كما هو. على سبيل المثال:
+بما أن كثيرًا من أطر عمل (framework) JavaScript تستخدم أيضًا الأقواس المعقوفة للدلالة على أن تعبيرًا (expression) معيّنًا يجب عرضه في المتصفح، يمكنك استخدام الرمز `@` لإبلاغ محرك الـ render في Blade بأن التعبير يجب أن يبقى كما هو. على سبيل المثال:
 
 ```blade
 <h1>Laravel</h1>
@@ -151,9 +151,9 @@ Hello, {{ $name }}.
 Hello, @{{ name }}.
 ```
 
-في هذا المثال، سيزيل Blade الرمز `@`، لكن محرك Blade سيترك التعبير `{{ name }}` كما هو، مما يتيح لإطار عمل JavaScript تصييره.
+في هذا المثال، سيزيل Blade الرمز `@`، لكن محرك Blade سيترك التعبير `{{ name }}` كما هو، مما يتيح لإطار عمل JavaScript أن يعمل render له.
 
-يمكن أيضًا استخدام الرمز `@` لتهريب توجيهات Blade (directives):
+يمكن أيضًا استخدام الرمز `@` لتهريب الـ directives الخاصة بـ Blade:
 
 ```blade
 {{-- Blade template --}}
@@ -164,9 +164,9 @@ Hello, @{{ name }}.
 ```
 
 <a name="rendering-json"></a>
-#### تصيير JSON
+#### عمل render لـ JSON
 
-قد تمرّر أحيانًا مصفوفة إلى عرضك بقصد تصييرها بصيغة JSON لتهيئة متغير JavaScript. على سبيل المثال:
+قد تمرّر أحيانًا مصفوفة (array) إلى الـ view بقصد عمل render لها بصيغة JSON لتهيئة متغير (variable) JavaScript. على سبيل المثال:
 
 ```blade
 <script>
@@ -174,7 +174,7 @@ Hello, @{{ name }}.
 </script>
 ```
 
-لكن بدلًا من استدعاء `json_encode` يدويًا، يمكنك استخدام التابع `Illuminate\Support\Js::from`. يقبل التابع `from` الوسائط نفسها التي تقبلها الدالة `json_encode` في PHP، لكنه يضمن أن تكون صيغة JSON الناتجة مهرَّبة بشكل صحيح لتُضمَّن داخل علامات اقتباس HTML. وسيُرجع التابع `from` سلسلة نصية على شكل عبارة JavaScript من النوع `JSON.parse` تحوّل الكائن أو المصفوفة المعطاة إلى كائن JavaScript صالح:
+لكن بدلًا من استدعاء `json_encode` يدويًا، يمكنك استخدام الدالة `Illuminate\Support\Js::from`. تقبل الدالة `from` الوسائط (argument) نفسها التي تقبلها الدالة `json_encode` في PHP، لكنها تضمن أن تكون صيغة JSON الناتجة مهرَّبة بشكل صحيح لتُضمَّن داخل علامات اقتباس HTML. وستُرجع الدالة `from` سلسلة نصية (string) على شكل عبارة JavaScript من النوع `JSON.parse` تحوّل الكائن (object) أو المصفوفة المعطاة إلى كائن JavaScript صالح:
 
 ```blade
 <script>
@@ -182,7 +182,7 @@ Hello, @{{ name }}.
 </script>
 ```
 
-تتضمن أحدث إصدارات الهيكل الأساسي لتطبيق Laravel واجهة ساكنة (facade) باسم `Js`، توفّر وصولًا مريحًا إلى هذه الوظيفة داخل قوالب Blade:
+تتضمن أحدث إصدارات الهيكل الأساسي لتطبيق Laravel الـ facade `Js`، الذي يوفّر وصولًا مريحًا إلى هذه الوظيفة داخل الـ Blade templates:
 
 ```blade
 <script>
@@ -191,12 +191,12 @@ Hello, @{{ name }}.
 ```
 
 > [!WARNING]
-> يجب ألا تستخدم التابع `Js::from` إلا لتصيير متغيرات موجودة بصيغة JSON. فقوالب Blade تعتمد على التعبيرات النمطية، وقد يؤدي تمرير تعبير معقّد إلى التوجيه إلى إخفاقات غير متوقعة.
+> يجب ألا تستخدم الدالة `Js::from` إلا لعمل render لمتغيرات موجودة بصيغة JSON. فالـ Blade templates تعتمد على التعبيرات النمطية (regular expression)، وقد يؤدي تمرير تعبير معقّد إلى الـ directive إلى إخفاقات غير متوقعة.
 
 <a name="the-at-verbatim-directive"></a>
-#### التوجيه `@verbatim`
+#### الـ directive `@verbatim`
 
-إذا كنت تعرض متغيرات JavaScript في جزء كبير من قالبك، فيمكنك تغليف شيفرة HTML بالتوجيه `@verbatim` حتى لا تضطر إلى وضع الرمز `@` قبل كل عبارة طباعة في Blade:
+إذا كنت تعرض متغيرات (variable) JavaScript في جزء كبير من الـ template، فيمكنك تغليف شيفرة HTML بالـ directive `@verbatim` حتى لا تضطر إلى وضع الرمز `@` قبل كل عبارة طباعة في Blade:
 
 ```blade
 @verbatim
@@ -207,14 +207,14 @@ Hello, @{{ name }}.
 ```
 
 <a name="blade-directives"></a>
-## توجيهات Blade
+## الـ Blade directives
 
-إضافةً إلى وراثة القوالب وعرض البيانات، يوفّر Blade أيضًا اختصارات مريحة لبنى التحكم الشائعة في PHP، مثل العبارات الشرطية والحلقات التكرارية. تتيح هذه الاختصارات طريقة نظيفة ومختصرة جدًا للتعامل مع بنى التحكم في PHP، مع بقائها مألوفة لمن يعرف نظيراتها في PHP.
+إضافةً إلى وراثة الـ templates وعرض البيانات، يوفّر Blade أيضًا اختصارات مريحة لبنى التحكم الشائعة في PHP، مثل العبارات الشرطية والحلقات التكرارية. تتيح هذه الاختصارات طريقة نظيفة ومختصرة جدًا للتعامل مع بنى التحكم في PHP، مع بقائها مألوفة لمن يعرف نظيراتها في PHP.
 
 <a name="if-statements"></a>
 ### عبارات if
 
-يمكنك إنشاء عبارات `if` باستخدام التوجيهات `@if` و`@elseif` و`@else` و`@endif`. تعمل هذه التوجيهات بالطريقة نفسها التي تعمل بها نظيراتها في PHP:
+يمكنك إنشاء عبارات `if` باستخدام الـ directives `@if` و`@elseif` و`@else` و`@endif`. تعمل هذه الـ directives بالطريقة نفسها التي تعمل بها نظيراتها في PHP:
 
 ```blade
 @if (count($records) === 1)
@@ -226,7 +226,7 @@ Hello, @{{ name }}.
 @endif
 ```
 
-وللتسهيل، يوفّر Blade أيضًا التوجيه `@unless`:
+وللتسهيل، يوفّر Blade أيضًا الـ directive `@unless`:
 
 ```blade
 @unless (Auth::check())
@@ -234,7 +234,7 @@ Hello, @{{ name }}.
 @endunless
 ```
 
-إضافةً إلى التوجيهات الشرطية التي ناقشناها، يمكن استخدام التوجيهين `@isset` و`@empty` كاختصارين مريحين لدالتيهما المقابلتين في PHP:
+إضافةً إلى الـ directives الشرطية التي ناقشناها، يمكن استخدام الـ directives `@isset` و`@empty` كاختصارين مريحين لدالتيهما المقابلتين في PHP:
 
 ```blade
 @isset($records)
@@ -247,9 +247,9 @@ Hello, @{{ name }}.
 ```
 
 <a name="authentication-directives"></a>
-#### توجيهات المصادقة
+#### الـ directives الخاصة بالمصادقة
 
-يمكن استخدام التوجيهين `@auth` و`@guest` للتحقق سريعًا مما إذا كان المستخدم الحالي [مصادَقًا عليه](/docs/{{version}}/authentication) أو زائرًا:
+يمكن استخدام الـ directives `@auth` و`@guest` للتحقق سريعًا مما إذا كان المستخدم الحالي [مصادَقًا عليه](/docs/{{version}}/authentication) أو زائرًا:
 
 ```blade
 @auth
@@ -261,7 +261,7 @@ Hello, @{{ name }}.
 @endguest
 ```
 
-عند الحاجة، يمكنك تحديد حارس المصادقة (guard) الذي يجب التحقق منه عند استخدام التوجيهين `@auth` و`@guest`:
+عند الحاجة، يمكنك تحديد الـ guard الخاص بالمصادقة (authentication) الذي يجب التحقق منه عند استخدام الـ directives `@auth` و`@guest`:
 
 ```blade
 @auth('admin')
@@ -274,9 +274,9 @@ Hello, @{{ name }}.
 ```
 
 <a name="environment-directives"></a>
-#### توجيهات البيئة
+#### الـ directives الخاصة بالبيئة
 
-يمكنك التحقق مما إذا كان التطبيق يعمل في بيئة الإنتاج باستخدام التوجيه `@production`:
+يمكنك التحقق مما إذا كان التطبيق يعمل في بيئة الإنتاج باستخدام الـ directive `@production`:
 
 ```blade
 @production
@@ -284,7 +284,7 @@ Hello, @{{ name }}.
 @endproduction
 ```
 
-أو يمكنك معرفة ما إذا كان التطبيق يعمل في بيئة محددة باستخدام التوجيه `@env`:
+أو يمكنك معرفة ما إذا كان التطبيق يعمل في بيئة محددة باستخدام الـ directive `@env`:
 
 ```blade
 @env('staging')
@@ -297,9 +297,9 @@ Hello, @{{ name }}.
 ```
 
 <a name="section-directives"></a>
-#### توجيهات الأقسام
+#### الـ directives الخاصة بالأقسام
 
-يمكنك معرفة ما إذا كان لقسم في وراثة القوالب محتوى باستخدام التوجيه `@hasSection`:
+يمكنك معرفة ما إذا كان لقسم في وراثة الـ templates محتوى باستخدام الـ directive `@hasSection`:
 
 ```blade
 @hasSection('navigation')
@@ -311,7 +311,7 @@ Hello, @{{ name }}.
 @endif
 ```
 
-ويمكنك استخدام التوجيه `sectionMissing` لمعرفة ما إذا كان القسم بلا محتوى:
+ويمكنك استخدام الـ directive `sectionMissing` لمعرفة ما إذا كان القسم بلا محتوى:
 
 ```blade
 @sectionMissing('navigation')
@@ -322,9 +322,9 @@ Hello, @{{ name }}.
 ```
 
 <a name="session-directives"></a>
-#### توجيهات الجلسة
+#### الـ directives الخاصة بالـ session
 
-يمكن استخدام التوجيه `@session` لمعرفة ما إذا كانت هناك قيمة معيّنة في [الجلسة](/docs/{{version}}/session). إذا كانت قيمة الجلسة موجودة، فسيُقيَّم محتوى القالب الواقع بين التوجيهين `@session` و`@endsession`. وداخل محتوى التوجيه `@session`، يمكنك طباعة المتغير `$value` لعرض قيمة الجلسة:
+يمكن استخدام الـ directive `@session` لمعرفة ما إذا كانت هناك قيمة معيّنة في [الـ session](/docs/{{version}}/session). إذا كانت قيمة الـ session موجودة، فسيُقيَّم محتوى الـ template الواقع بين الـ directives `@session` و`@endsession`. وداخل محتوى الـ directive `@session`، يمكنك طباعة المتغير `$value` لعرض قيمة الـ session:
 
 ```blade
 @session('status')
@@ -335,9 +335,9 @@ Hello, @{{ name }}.
 ```
 
 <a name="context-directives"></a>
-#### توجيهات السياق
+#### الـ directives الخاصة بالسياق
 
-يمكن استخدام التوجيه `@context` لمعرفة ما إذا كانت هناك قيمة معيّنة في [السياق](/docs/{{version}}/context). إذا كانت قيمة السياق موجودة، فسيُقيَّم محتوى القالب الواقع بين التوجيهين `@context` و`@endcontext`. وداخل محتوى التوجيه `@context`، يمكنك طباعة المتغير `$value` لعرض قيمة السياق:
+يمكن استخدام الـ directive `@context` لمعرفة ما إذا كانت هناك قيمة معيّنة في [السياق](/docs/{{version}}/context). إذا كانت قيمة السياق موجودة، فسيُقيَّم محتوى الـ template الواقع بين الـ directives `@context` و`@endcontext`. وداخل محتوى الـ directive `@context`، يمكنك طباعة المتغير `$value` لعرض قيمة السياق:
 
 ```blade
 @context('canonical')
@@ -348,7 +348,7 @@ Hello, @{{ name }}.
 <a name="switch-statements"></a>
 ### عبارات switch
 
-يمكن إنشاء عبارات switch باستخدام التوجيهات `@switch` و`@case` و`@break` و`@default` و`@endswitch`:
+يمكن إنشاء عبارات switch باستخدام الـ directives `@switch` و`@case` و`@break` و`@default` و`@endswitch`:
 
 ```blade
 @switch($i)
@@ -368,7 +368,7 @@ Hello, @{{ name }}.
 <a name="loops"></a>
 ### الحلقات التكرارية
 
-إضافةً إلى العبارات الشرطية، يوفّر Blade توجيهات بسيطة للتعامل مع بنى الحلقات في PHP. ومرة أخرى، يعمل كل توجيه منها بالطريقة نفسها التي يعمل بها نظيره في PHP:
+إضافةً إلى العبارات الشرطية، يوفّر Blade directives بسيطة للتعامل مع بنى الحلقات في PHP. ومرة أخرى، يعمل كل directive منها بالطريقة نفسها التي يعمل بها نظيره في PHP:
 
 ```blade
 @for ($i = 0; $i < 10; $i++)
@@ -391,9 +391,9 @@ Hello, @{{ name }}.
 ```
 
 > [!NOTE]
-> أثناء التكرار عبر حلقة `foreach`، يمكنك استخدام [متغير الحلقة](#the-loop-variable) للحصول على معلومات مفيدة عن الحلقة، مثل ما إذا كنت في أول تكرار أو آخر تكرار في الحلقة.
+> أثناء التكرار عبر حلقة `foreach`، يمكنك استخدام [متغير (variable) الحلقة](#the-loop-variable) للحصول على معلومات مفيدة عن الحلقة، مثل ما إذا كنت في أول تكرار أو آخر تكرار في الحلقة.
 
-عند استخدام الحلقات، يمكنك أيضًا تخطي التكرار الحالي أو إنهاء الحلقة باستخدام التوجيهين `@continue` و`@break`:
+عند استخدام الحلقات، يمكنك أيضًا تخطي التكرار الحالي أو إنهاء الحلقة باستخدام الـ directives `@continue` و`@break`:
 
 ```blade
 @foreach ($users as $user)
@@ -409,7 +409,7 @@ Hello, @{{ name }}.
 @endforeach
 ```
 
-ويمكنك أيضًا تضمين شرط المتابعة أو الإنهاء في تعريف التوجيه نفسه:
+ويمكنك أيضًا تضمين شرط المتابعة أو الإنهاء في تعريف الـ directive نفسه:
 
 ```blade
 @foreach ($users as $user)
@@ -424,7 +424,7 @@ Hello, @{{ name }}.
 <a name="the-loop-variable"></a>
 ### متغير الحلقة
 
-أثناء التكرار عبر حلقة `foreach`، سيتوفر المتغير `$loop` داخل حلقتك. يتيح هذا المتغير الوصول إلى بعض المعلومات المفيدة، مثل فهرس التكرار الحالي وما إذا كان هذا أول تكرار أو آخر تكرار في الحلقة:
+أثناء التكرار عبر حلقة `foreach`، سيتوفر المتغير `$loop` داخل حلقتك. يتيح هذا المتغير (variable) الوصول إلى بعض المعلومات المفيدة، مثل فهرس التكرار الحالي وما إذا كان هذا أول تكرار أو آخر تكرار في الحلقة:
 
 ```blade
 @foreach ($users as $user)
@@ -440,7 +440,7 @@ Hello, @{{ name }}.
 @endforeach
 ```
 
-إذا كنت داخل حلقة متداخلة، فيمكنك الوصول إلى المتغير `$loop` الخاص بالحلقة الأم عبر الخاصية `parent`:
+إذا كنت داخل حلقة متداخلة (nested)، فيمكنك الوصول إلى المتغير `$loop` الخاص بالحلقة الأم عبر الخاصية `parent`:
 
 ```blade
 @foreach ($users as $user)
@@ -452,7 +452,7 @@ Hello, @{{ name }}.
 @endforeach
 ```
 
-يحتوي المتغير `$loop` أيضًا على مجموعة متنوعة من الخصائص المفيدة الأخرى:
+يحتوي المتغير `$loop` أيضًا على مجموعة متنوعة من الخصائص (property) المفيدة الأخرى:
 
 <div class="overflow-auto">
 
@@ -474,7 +474,7 @@ Hello, @{{ name }}.
 <a name="conditional-classes"></a>
 ### الأصناف والأنماط الشرطية
 
-يصرّف التوجيه `@class` سلسلة أصناف CSS بشكل شرطي. يقبل التوجيه مصفوفة من الأصناف، حيث يحتوي مفتاح المصفوفة على الصنف أو الأصناف التي تريد إضافتها، بينما تكون القيمة تعبيرًا منطقيًا. وإذا كان لعنصر المصفوفة مفتاح رقمي، فسيُضمَّن دائمًا في قائمة الأصناف المصيَّرة:
+يصرّف (compile) الـ directive `@class` سلسلة أصناف (class) CSS بشكل شرطي. يقبل الـ directive مصفوفة (array) من الأصناف، حيث يحتوي مفتاح المصفوفة على الصنف أو الأصناف التي تريد إضافتها، بينما تكون القيمة تعبيرًا منطقيًا (boolean). وإذا كان لعنصر المصفوفة مفتاح رقمي، فسيُضمَّن دائمًا في قائمة الأصناف الناتجة:
 
 ```blade
 @php
@@ -492,7 +492,7 @@ Hello, @{{ name }}.
 <span class="p-4 text-gray-500 bg-red"></span>
 ```
 
-وبالمثل، يمكن استخدام التوجيه `@style` لإضافة أنماط CSS مضمَّنة (inline) إلى عنصر HTML بشكل شرطي:
+وبالمثل، يمكن استخدام الـ directive `@style` لإضافة أنماط CSS مضمَّنة (inline) إلى عنصر HTML بشكل شرطي:
 
 ```blade
 @php
@@ -510,7 +510,7 @@ Hello, @{{ name }}.
 <a name="additional-attributes"></a>
 ### سمات إضافية
 
-للتسهيل، يمكنك استخدام التوجيه `@checked` لتحديد ما إذا كان مربع اختيار HTML معيّن «محدَّدًا» (checked) بسهولة. سيطبع هذا التوجيه `checked` إذا كانت نتيجة الشرط المعطى `true`:
+للتسهيل، يمكنك استخدام الـ directive `@checked` لتحديد ما إذا كان مربع اختيار HTML معيّن «محدَّدًا» (checked) بسهولة. سيطبع هذا الـ directive `checked` إذا كانت نتيجة الشرط المعطى `true`:
 
 ```blade
 <input
@@ -521,7 +521,7 @@ Hello, @{{ name }}.
 />
 ```
 
-وبالمثل، يمكن استخدام التوجيه `@selected` للإشارة إلى أن خيارًا معيّنًا في قائمة الاختيار يجب أن يكون «مختارًا» (selected):
+وبالمثل، يمكن استخدام الـ directive `@selected` للإشارة إلى أن خيارًا معيّنًا في قائمة الاختيار يجب أن يكون «مختارًا» (selected):
 
 ```blade
 <select name="version">
@@ -533,13 +533,13 @@ Hello, @{{ name }}.
 </select>
 ```
 
-بالإضافة إلى ذلك، يمكن استخدام التوجيه `@disabled` للإشارة إلى أن عنصرًا معيّنًا يجب أن يكون «معطَّلًا» (disabled):
+بالإضافة إلى ذلك، يمكن استخدام الـ directive `@disabled` للإشارة إلى أن عنصرًا معيّنًا يجب أن يكون «معطَّلًا» (disabled):
 
 ```blade
 <button type="submit" @disabled($errors->isNotEmpty())>Submit</button>
 ```
 
-علاوة على ذلك، يمكن استخدام التوجيه `@readonly` للإشارة إلى أن عنصرًا معيّنًا يجب أن يكون «للقراءة فقط» (readonly):
+علاوة على ذلك، يمكن استخدام الـ directive `@readonly` للإشارة إلى أن عنصرًا معيّنًا يجب أن يكون «للقراءة فقط» (readonly):
 
 ```blade
 <input
@@ -550,7 +550,7 @@ Hello, @{{ name }}.
 />
 ```
 
-كذلك، يمكن استخدام التوجيه `@required` للإشارة إلى أن عنصرًا معيّنًا يجب أن يكون «مطلوبًا» (required):
+كذلك، يمكن استخدام الـ directive `@required` للإشارة إلى أن عنصرًا معيّنًا يجب أن يكون «مطلوبًا» (required):
 
 ```blade
 <input
@@ -562,12 +562,12 @@ Hello, @{{ name }}.
 ```
 
 <a name="including-subviews"></a>
-### تضمين العروض الفرعية
+### تضمين الـ views الفرعية
 
 > [!NOTE]
-> مع أنك حرّ في استخدام التوجيه `@include`، فإن [مكوّنات](#components) Blade توفّر وظائف مشابهة وتقدّم عدة مزايا مقارنةً بالتوجيه `@include`، مثل ربط البيانات والسمات.
+> مع أنك حرّ في استخدام الـ directive `@include`، فإن [الـ components](#components) في Blade توفّر وظائف مشابهة وتقدّم عدة مزايا مقارنةً بالـ directive `@include`، مثل ربط البيانات والسمات (attribute).
 
-يتيح لك التوجيه `@include` في Blade تضمين عرض Blade من داخل عرض آخر. وجميع المتغيرات المتاحة في العرض الأب ستكون متاحة للعرض المضمَّن:
+يتيح لك الـ directive `@include` في Blade تضمين Blade view من داخل view آخر. وجميع المتغيرات (variable) المتاحة في الـ view الأب (parent) ستكون متاحة للـ view المضمَّن:
 
 ```blade
 <div>
@@ -579,19 +579,19 @@ Hello, @{{ name }}.
 </div>
 ```
 
-ومع أن العرض المضمَّن سيرث جميع البيانات المتاحة في العرض الأب، يمكنك أيضًا تمرير مصفوفة من البيانات الإضافية التي يجب إتاحتها للعرض المضمَّن:
+ومع أن الـ view المضمَّن سيرث جميع البيانات المتاحة في الـ view الأب، يمكنك أيضًا تمرير مصفوفة (array) من البيانات الإضافية التي يجب إتاحتها للـ view المضمَّن:
 
 ```blade
 @include('view.name', ['status' => 'complete'])
 ```
 
-إذا حاولت استخدام `@include` لعرض غير موجود، فسيرمي Laravel خطأً. وإذا أردت تضمين عرض قد يكون موجودًا أو غير موجود، فعليك استخدام التوجيه `@includeIf`:
+إذا حاولت استخدام `@include` لـ view غير موجود، فسيرمي Laravel خطأً. وإذا أردت تضمين view قد يكون موجودًا أو غير موجود، فعليك استخدام الـ directive `@includeIf`:
 
 ```blade
 @includeIf('view.name', ['status' => 'complete'])
 ```
 
-وإذا أردت استخدام `@include` لتضمين عرض عندما تكون نتيجة تعبير منطقي معيّن `true` أو `false`، فيمكنك استخدام التوجيهين `@includeWhen` و`@includeUnless`:
+وإذا أردت استخدام `@include` لتضمين view عندما تكون نتيجة تعبير منطقي (boolean) معيّن `true` أو `false`، فيمكنك استخدام الـ directives `@includeWhen` و`@includeUnless`:
 
 ```blade
 @includeWhen($boolean, 'view.name', ['status' => 'complete'])
@@ -599,45 +599,45 @@ Hello, @{{ name }}.
 @includeUnless($boolean, 'view.name', ['status' => 'complete'])
 ```
 
-ولتضمين أول عرض موجود من مصفوفة معيّنة من العروض، يمكنك استخدام التوجيه `includeFirst`:
+ولتضمين أول view موجود من مصفوفة معيّنة من الـ views، يمكنك استخدام الـ directive `includeFirst`:
 
 ```blade
 @includeFirst(['custom.admin', 'admin'], ['status' => 'complete'])
 ```
 
-وإذا أردت تضمين عرض دون أن يرث أي متغيرات من العرض الأب، فيمكنك استخدام التوجيه `@includeIsolated`. لن يكون للعرض المضمَّن وصول إلا إلى المتغيرات التي تمرّرها صراحةً:
+وإذا أردت تضمين view دون أن يرث أي متغيرات من الـ view الأب، فيمكنك استخدام الـ directive `@includeIsolated`. لن يكون للـ view المضمَّن وصول إلا إلى المتغيرات التي تمرّرها صراحةً:
 
 ```blade
 @includeIsolated('view.name', ['user' => $user])
 ```
 
 > [!WARNING]
-> يجب تجنّب استخدام الثابتين `__DIR__` و`__FILE__` في عروض Blade، لأنهما سيشيران إلى موقع العرض المصرَّف المخزَّن مؤقتًا.
+> يجب تجنّب استخدام الثابتين (constant) `__DIR__` و`__FILE__` في الـ Blade views، لأنهما سيشيران إلى موقع الـ view المصرَّف (compile) المحفوظ في الـ cache.
 
 <a name="rendering-views-for-collections"></a>
-#### تصيير العروض للمجموعات
+#### عمل render للـ views الخاصة بالـ collections
 
-يمكنك الجمع بين الحلقات والتضمين في سطر واحد باستخدام التوجيه `@each` في Blade:
+يمكنك الجمع بين الحلقات والتضمين في سطر واحد باستخدام الـ directive `@each` في Blade:
 
 ```blade
 @each('view.name', $jobs, 'job')
 ```
 
-الوسيط الأول للتوجيه `@each` هو العرض الذي سيُصيَّر لكل عنصر في المصفوفة أو المجموعة (collection). والوسيط الثاني هو المصفوفة أو المجموعة التي تريد التكرار عليها، أما الوسيط الثالث فهو اسم المتغير الذي سيُسنَد إلى التكرار الحالي داخل العرض. فمثلًا، إذا كنت تكرّر على مصفوفة من `jobs`، فعادةً ستريد الوصول إلى كل مهمة (job) بوصفها المتغير `job` داخل العرض. وسيكون مفتاح المصفوفة للتكرار الحالي متاحًا بوصفه المتغير `key` داخل العرض.
+الوسيط (argument) الأول للـ directive `@each` هو الـ view الذي سيُعرض لكل عنصر في المصفوفة (array) أو الـ collection. والوسيط الثاني هو المصفوفة أو الـ collection التي تريد التكرار عليها، أما الوسيط الثالث فهو اسم المتغير (variable) الذي سيُسنَد إلى التكرار الحالي داخل الـ view. فمثلًا، إذا كنت تكرّر على مصفوفة من `jobs`، فعادةً ستريد الوصول إلى كل job بوصفه المتغير `job` داخل الـ view. وسيكون مفتاح المصفوفة للتكرار الحالي متاحًا بوصفه المتغير `key` داخل الـ view.
 
-يمكنك أيضًا تمرير وسيط رابع إلى التوجيه `@each`. يحدد هذا الوسيط العرض الذي سيُصيَّر إذا كانت المصفوفة المعطاة فارغة.
+يمكنك أيضًا تمرير وسيط رابع إلى الـ directive `@each`. يحدد هذا الوسيط الـ view الذي سيُعرض إذا كانت المصفوفة المعطاة فارغة.
 
 ```blade
 @each('view.name', $jobs, 'job', 'view.empty')
 ```
 
 > [!WARNING]
-> لا ترث العروض المصيَّرة عبر `@each` المتغيرات من العرض الأب. وإذا كان العرض الابن يحتاج إلى هذه المتغيرات، فعليك استخدام التوجيهين `@foreach` و`@include` بدلًا منه.
+> لا ترث الـ views التي تُعرض عبر `@each` المتغيرات من الـ view الأب (parent). وإذا كان الـ view الابن (child) يحتاج إلى هذه المتغيرات، فعليك استخدام الـ directives `@foreach` و`@include` بدلًا من ذلك.
 
 <a name="the-once-directive"></a>
-### التوجيه `@once`
+### الـ directive `@once`
 
-يتيح لك التوجيه `@once` تعريف جزء من القالب لا يُقيَّم إلا مرة واحدة في كل دورة تصيير. قد يفيد ذلك في دفع قطعة JavaScript معيّنة إلى ترويسة الصفحة باستخدام [المكدّسات](#stacks) (stacks). فمثلًا، إذا كنت تصيّر [مكوّنًا](#components) معيّنًا داخل حلقة، فقد ترغب في دفع شيفرة JavaScript إلى الترويسة في أول مرة فقط يُصيَّر فيها المكوّن:
+يتيح لك الـ directive `@once` تعريف جزء من الـ template لا يُقيَّم إلا مرة واحدة في كل دورة render. قد يفيد ذلك في دفع قطعة JavaScript معيّنة إلى ترويسة الصفحة باستخدام [الـ stacks](#stacks). فمثلًا، إذا كنت تعمل render لـ [component](#components) معيّن داخل حلقة، فقد ترغب في دفع شيفرة JavaScript إلى الترويسة في أول مرة فقط يُعرض فيها الـ component:
 
 ```blade
 @once
@@ -649,7 +649,7 @@ Hello, @{{ name }}.
 @endonce
 ```
 
-وبما أن التوجيه `@once` يُستخدم غالبًا مع التوجيه `@push` أو `@prepend`، فقد أُتيح التوجيهان `@pushOnce` و`@prependOnce` للتسهيل:
+وبما أن الـ directive `@once` يُستخدم غالبًا مع الـ directive `@push` أو `@prepend`، فقد أُتيحت الـ directives `@pushOnce` و`@prependOnce` للتسهيل:
 
 ```blade
 @pushOnce('scripts')
@@ -659,7 +659,7 @@ Hello, @{{ name }}.
 @endPushOnce
 ```
 
-وإذا كنت تدفع محتوى مكررًا من قالبَي Blade منفصلين، فعليك تمرير معرّف فريد وسيطًا ثانيًا إلى التوجيه `@pushOnce` لضمان تصيير المحتوى مرة واحدة فقط:
+وإذا كنت تدفع محتوى مكررًا من اثنين من الـ Blade templates المنفصلة، فعليك تمرير معرّف فريد وسيطًا (argument) ثانيًا إلى الـ directive `@pushOnce` لضمان عمل render للمحتوى مرة واحدة فقط:
 
 ```blade
 <!-- pie-chart.blade.php -->
@@ -676,7 +676,7 @@ Hello, @{{ name }}.
 <a name="raw-php"></a>
 ### شيفرة PHP الخام
 
-في بعض الحالات، يفيد تضمين شيفرة PHP في عروضك. يمكنك استخدام التوجيه `@php` في Blade لتنفيذ كتلة من شيفرة PHP العادية داخل قالبك:
+في بعض الحالات، يفيد تضمين شيفرة PHP في الـ views. يمكنك استخدام الـ directive `@php` في Blade لتنفيذ كتلة من شيفرة PHP العادية داخل الـ template:
 
 ```blade
 @php
@@ -684,13 +684,13 @@ Hello, @{{ name }}.
 @endphp
 ```
 
-أو، إذا كنت تحتاج إلى PHP فقط لاستيراد صنف، فيمكنك استخدام التوجيه `@use`:
+أو، إذا كنت تحتاج إلى PHP فقط لاستيراد صنف (class)، فيمكنك استخدام الـ directive `@use`:
 
 ```blade
 @use('App\Models\Flight')
 ```
 
-يمكن تمرير وسيط ثانٍ إلى التوجيه `@use` لإعطاء الصنف المستورد اسمًا مستعارًا:
+يمكن تمرير وسيط (argument) ثانٍ إلى الـ directive `@use` لإعطاء الصنف المستورد اسمًا مستعارًا (alias):
 
 ```blade
 @use('App\Models\Flight', 'FlightModel')
@@ -702,7 +702,7 @@ Hello, @{{ name }}.
 @use('App\Models\{Flight, Airport}')
 ```
 
-يدعم التوجيه `@use` أيضًا استيراد دوال PHP وثوابتها بإضافة المعدِّل `function` أو `const` قبل مسار الاستيراد:
+يدعم الـ directive `@use` أيضًا استيراد دوال (function) PHP وثوابتها (constant) بإضافة المعدِّل `function` أو `const` قبل مسار الاستيراد:
 
 ```blade
 @use(function App\Helpers\format_currency)
@@ -716,7 +716,7 @@ Hello, @{{ name }}.
 @use(const App\Constants\MAX_ATTEMPTS, 'MAX_TRIES')
 ```
 
-كما يُدعم الاستيراد المجمَّع مع المعدِّلين `function` و`const`، مما يتيح لك استيراد عدة رموز من مساحة الأسماء نفسها في توجيه واحد:
+كما يُدعم الاستيراد المجمَّع مع المعدِّلين `function` و`const`، مما يتيح لك استيراد عدة رموز من مساحة الأسماء نفسها في directive واحد:
 
 ```blade
 @use(function App\Helpers\{format_currency, format_date})
@@ -726,7 +726,7 @@ Hello, @{{ name }}.
 <a name="fonts"></a>
 ### الخطوط
 
-عند استخدام [تحسين الخطوط في Vite مع Laravel](/docs/{{version}}/vite#working-with-fonts)، يمكنك استخدام التوجيه `@fonts` لتصيير روابط التحميل المسبق للخطوط المعدَّة وشيفرة CSS المضمَّنة للخطوط في تخطيط تطبيقك:
+عند استخدام [تحسين الخطوط في Vite مع Laravel](/docs/{{version}}/vite#working-with-fonts)، يمكنك استخدام الـ directive `@fonts` لعمل render لروابط التحميل المسبق للخطوط المعدَّة وشيفرة CSS المضمَّنة للخطوط في الـ layout الخاص بتطبيقك:
 
 ```blade
 <!doctype html>
@@ -738,9 +738,9 @@ Hello, @{{ name }}.
 </head>
 ```
 
-يصيّر التوجيه `@fonts` جميع عائلات الخطوط المعدَّة في ملف `vite.config.js`. وعادةً ما ينبغي وضع التوجيه في `<head>` ضمن التخطيط الجذري لتطبيقك، قبل أي محتوى يستخدم تلك الخطوط.
+يعمل الـ directive `@fonts` render لجميع عائلات الخطوط المعدَّة في ملف `vite.config.js`. وعادةً ما ينبغي وضع الـ directive في `<head>` ضمن الـ layout الجذري في تطبيقك، قبل أي محتوى يستخدم تلك الخطوط.
 
-وإذا كانت الصفحة تحتاج إلى بعض الخطوط المعدَّة فقط، فيمكنك تمرير اسم مستعار واحد أو أكثر للخطوط إلى التوجيه:
+وإذا كانت الصفحة تحتاج إلى بعض الخطوط المعدَّة فقط، فيمكنك تمرير اسم مستعار (alias) واحد أو أكثر للخطوط إلى الـ directive:
 
 ```blade
 {{-- Load a single font alias... --}}
@@ -750,7 +750,7 @@ Hello, @{{ name }}.
 @fonts(['sans', 'mono'])
 ```
 
-تُعدّ الأسماء المستعارة للخطوط باستخدام الخيار `alias` عند تعريف الخطوط في إعدادات Vite. يستدعي التوجيه `@fonts` التابع `fonts` الذي توفّره الواجهة الساكنة `Vite`، ويمكن أيضًا استدعاؤه مباشرةً:
+تُعدّ الأسماء المستعارة للخطوط باستخدام الخيار `alias` عند تعريف الخطوط في إعدادات Vite. يستدعي الـ directive `@fonts` الدالة `fonts` التي يوفّرها الـ facade `Vite`، ويمكن أيضًا استدعاؤها مباشرةً:
 
 ```blade
 {{ Vite::fonts(['sans', 'mono']) }}
@@ -759,39 +759,39 @@ Hello, @{{ name }}.
 <a name="comments"></a>
 ### التعليقات
 
-يتيح لك Blade أيضًا تعريف تعليقات في عروضك. لكن على خلاف تعليقات HTML، لا تُضمَّن تعليقات Blade في شيفرة HTML التي يُرجعها تطبيقك:
+يتيح لك Blade أيضًا تعريف تعليقات في الـ views. لكن على خلاف تعليقات HTML، لا تُضمَّن تعليقات Blade في شيفرة HTML التي يُرجعها تطبيقك:
 
 ```blade
 {{-- This comment will not be present in the rendered HTML --}}
 ```
 
 <a name="components"></a>
-## المكوّنات
+## الـ components
 
-توفّر المكوّنات (components) والفتحات (slots) فوائد مشابهة لتلك التي توفّرها الأقسام والتخطيطات والتضمين؛ غير أن بعضهم قد يجد النموذج الذهني للمكوّنات والفتحات أسهل في الفهم. هناك أسلوبان لكتابة المكوّنات: مكوّنات قائمة على الأصناف، ومكوّنات مجهولة (anonymous).
+توفّر الـ components والـ slots فوائد مشابهة لتلك التي توفّرها الأقسام والـ layouts والتضمين؛ غير أن بعضهم قد يجد النموذج الذهني للـ components والـ slots أسهل في الفهم. هناك أسلوبان لكتابة الـ components: components قائمة على الأصناف (class)، وcomponents مجهولة (anonymous).
 
-لإنشاء مكوّن قائم على صنف، يمكنك استخدام أمر Artisan المسمى `make:component`. ولتوضيح كيفية استخدام المكوّنات، سننشئ مكوّنًا بسيطًا باسم `Alert`. سيضع الأمر `make:component` المكوّن في المجلد `app/View/Components`:
+لإنشاء component قائم على صنف، يمكنك استخدام أمر Artisan المسمى `make:component`. ولتوضيح كيفية استخدام الـ components، سننشئ component بسيطًا باسم `Alert`. سيضع الأمر `make:component` الـ component في المجلد `app/View/Components`:
 
 ```shell
 php artisan make:component Alert
 ```
 
-سينشئ الأمر `make:component` أيضًا قالب عرض للمكوّن. وسيوضع العرض في المجلد `resources/views/components`. وعند كتابة مكوّنات لتطبيقك، تُكتشف المكوّنات تلقائيًا داخل المجلدين `app/View/Components` و`resources/views/components`، لذا لا يلزم عادةً أي تسجيل إضافي للمكوّنات.
+سينشئ الأمر `make:component` أيضًا view template للـ component. وسيوضع الـ view في المجلد `resources/views/components`. وعند كتابة components لتطبيقك، تُكتشف الـ components تلقائيًا داخل المجلدين `app/View/Components` و`resources/views/components`، لذا لا يلزم عادةً أي تسجيل إضافي للـ components.
 
-يمكنك أيضًا إنشاء مكوّنات داخل مجلدات فرعية:
+يمكنك أيضًا إنشاء components داخل مجلدات فرعية:
 
 ```shell
 php artisan make:component Forms/Input
 ```
 
-سينشئ الأمر أعلاه مكوّن `Input` في المجلد `app/View/Components/Forms`، وسيوضع العرض في المجلد `resources/views/components/forms`.
+سينشئ الأمر أعلاه component `Input` في المجلد `app/View/Components/Forms`، وسيوضع الـ view في المجلد `resources/views/components/forms`.
 
 <a name="manually-registering-package-components"></a>
-#### تسجيل مكوّنات الحزم يدويًا
+#### تسجيل الـ components الخاصة بالـ packages يدويًا
 
-عند كتابة مكوّنات لتطبيقك، تُكتشف المكوّنات تلقائيًا داخل المجلدين `app/View/Components` و`resources/views/components`.
+عند كتابة components لتطبيقك، تُكتشف الـ components تلقائيًا داخل المجلدين `app/View/Components` و`resources/views/components`.
 
-لكن إذا كنت تبني حزمة تستخدم مكوّنات Blade، فعليك تسجيل صنف المكوّن والاسم المستعار لوسم HTML الخاص به يدويًا. وعادةً ما ينبغي تسجيل مكوّناتك في التابع `boot` في مزوّد الخدمة (service provider) الخاص بحزمتك:
+لكن إذا كنت تبني package يستخدم Blade components، فعليك تسجيل صنف (class) الـ component والاسم المستعار (alias) لوسم HTML الخاص به يدويًا. وعادةً ما ينبغي تسجيل الـ components في الدالة `boot` في الـ service provider الخاص بالـ package:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -805,13 +805,13 @@ public function boot(): void
 }
 ```
 
-بعد تسجيل المكوّن، يمكن تصييره باستخدام الاسم المستعار لوسمه:
+بعد تسجيل الـ component، يمكن عرضه باستخدام الاسم المستعار لوسمه:
 
 ```blade
 <x-package-alert/>
 ```
 
-بدلًا من ذلك، يمكنك استخدام التابع `componentNamespace` لتحميل أصناف المكوّنات تلقائيًا بحسب الاصطلاح. فمثلًا، قد تحتوي حزمة `Nightshade` على المكوّنين `Calendar` و`ColorPicker` الموجودين ضمن مساحة الأسماء `Nightshade\Views\Components`:
+بدلًا من ذلك، يمكنك استخدام الدالة `componentNamespace` لتحميل أصناف الـ components تلقائيًا بحسب الاصطلاح. فمثلًا، قد يحتوي package `Nightshade` على الـ components `Calendar` و`ColorPicker` الموجودة ضمن مساحة الأسماء (namespace) `Nightshade\Views\Components`:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -825,19 +825,19 @@ public function boot(): void
 }
 ```
 
-سيتيح ذلك استخدام مكوّنات الحزمة عبر مساحة أسماء المورّد باستخدام الصياغة `package-name::`:
+سيتيح ذلك استخدام components الـ package عبر مساحة أسماء المورّد باستخدام الصياغة (syntax) `package-name::`:
 
 ```blade
 <x-nightshade::calendar />
 <x-nightshade::color-picker />
 ```
 
-سيكتشف Blade تلقائيًا الصنف المرتبط بهذا المكوّن عبر تحويل اسم المكوّن إلى نمط Pascal (pascal-casing). كما تُدعم المجلدات الفرعية باستخدام صيغة «النقاط» (dot notation).
+سيكتشف Blade تلقائيًا الصنف المرتبط بهذا الـ component عبر تحويل اسم الـ component إلى نمط Pascal (pascal-casing). كما تُدعم المجلدات الفرعية باستخدام صيغة «النقاط» (dot notation).
 
 <a name="rendering-components"></a>
-### تصيير المكوّنات
+### عمل render للـ components
 
-لعرض مكوّن، يمكنك استخدام وسم مكوّن Blade داخل أحد قوالب Blade. تبدأ وسوم مكوّنات Blade بالسلسلة `x-` متبوعةً باسم صنف المكوّن بنمط kebab case:
+لعرض component، يمكنك استخدام وسم Blade component داخل أحد الـ Blade templates. تبدأ وسوم الـ Blade components بالسلسلة `x-` متبوعةً باسم صنف (class) الـ component بنمط kebab case:
 
 ```blade
 <x-alert/>
@@ -845,13 +845,13 @@ public function boot(): void
 <x-user-profile/>
 ```
 
-إذا كان صنف المكوّن موجودًا في مستوى أعمق داخل المجلد `app/View/Components`، فيمكنك استخدام المحرف `.` للإشارة إلى تداخل المجلدات. فمثلًا، بافتراض أن مكوّنًا موجود في `app/View/Components/Inputs/Button.php`، يمكننا تصييره هكذا:
+إذا كان صنف الـ component موجودًا في مستوى أعمق داخل المجلد `app/View/Components`، فيمكنك استخدام المحرف `.` للإشارة إلى تداخل المجلدات. فمثلًا، بافتراض أن component موجود في `app/View/Components/Inputs/Button.php`، يمكننا عرضه هكذا:
 
 ```blade
 <x-inputs.button/>
 ```
 
-وإذا أردت تصيير المكوّن بشكل شرطي، فيمكنك تعريف التابع `shouldRender` في صنف المكوّن. وإذا أرجع التابع `shouldRender` القيمة `false`، فلن يُصيَّر المكوّن:
+وإذا أردت عمل render للـ component بشكل شرطي، فيمكنك تعريف الدالة `shouldRender` في صنف الـ component. وإذا أرجعت الدالة `shouldRender` القيمة `false`، فلن يُعرض الـ component:
 
 ```php
 use Illuminate\Support\Str;
@@ -866,9 +866,9 @@ public function shouldRender(): bool
 ```
 
 <a name="index-components"></a>
-### مكوّنات الفهرس
+### الـ index components
 
-أحيانًا تكون المكوّنات جزءًا من مجموعة مكوّنات، وقد ترغب في تجميع المكوّنات ذات الصلة في مجلد واحد. فمثلًا، تخيّل مكوّن «card» ببنية الأصناف التالية:
+أحيانًا تكون الـ components جزءًا من مجموعة components، وقد ترغب في تجميع الـ components ذات الصلة في مجلد واحد. فمثلًا، تخيّل component «card» ببنية الأصناف (class) التالية:
 
 ```text
 App\View\Components\Card\Card
@@ -876,7 +876,7 @@ App\View\Components\Card\Header
 App\View\Components\Card\Body
 ```
 
-بما أن المكوّن الجذري `Card` متداخل داخل مجلد `Card`، فقد تتوقع أنك ستحتاج إلى تصيير المكوّن عبر `<x-card.card>`. لكن عندما يطابق اسم ملف المكوّن اسم مجلده، يفترض Laravel تلقائيًا أن هذا المكوّن هو المكوّن «الجذري»، ويتيح لك تصييره دون تكرار اسم المجلد:
+بما أن الـ component الجذري `Card` متداخل (nested) داخل مجلد `Card`، فقد تتوقع أنك ستحتاج إلى عمل render للـ component عبر `<x-card.card>`. لكن عندما يطابق اسم ملف الـ component اسم مجلده، يفترض Laravel تلقائيًا أن هذا الـ component هو الـ component «الجذري»، ويتيح لك عمل render له دون تكرار اسم المجلد:
 
 ```blade
 <x-card>
@@ -886,15 +886,15 @@ App\View\Components\Card\Body
 ```
 
 <a name="passing-data-to-components"></a>
-### تمرير البيانات إلى المكوّنات
+### تمرير البيانات إلى الـ components
 
-يمكنك تمرير البيانات إلى مكوّنات Blade باستخدام سمات HTML. يمكن تمرير القيم الأولية المكتوبة صراحةً (hard-coded) إلى المكوّن باستخدام سلاسل سمات HTML البسيطة. أما تعبيرات PHP والمتغيرات فيجب تمريرها إلى المكوّن عبر سمات تبدأ بالمحرف `:`:
+يمكنك تمرير البيانات إلى Blade components باستخدام سمات (attribute) HTML. يمكن تمرير القيم الأولية المكتوبة صراحةً (hard-coded) إلى الـ component باستخدام السلاسل النصية (string) البسيطة لسمات HTML. أما تعبيرات (expression) PHP والمتغيرات (variable) فيجب تمريرها إلى الـ component عبر سمات تبدأ بالمحرف `:`:
 
 ```blade
 <x-alert type="error" :message="$message"/>
 ```
 
-يجب أن تعرّف جميع سمات البيانات الخاصة بالمكوّن في الدالة البانية (constructor) لصنفه. وستُتاح جميع الخصائص العامة في المكوّن تلقائيًا للعرض الخاص به. ولا حاجة إلى تمرير البيانات إلى العرض من التابع `render` في المكوّن:
+يجب أن تعرّف جميع سمات البيانات الخاصة بالـ component في الـ constructor لصنفه (class). وستُتاح جميع الخصائص (property) العامة في الـ component تلقائيًا للـ view الخاص به. ولا حاجة إلى تمرير البيانات إلى الـ view من الدالة `render` في الـ component:
 
 ```php
 <?php
@@ -924,7 +924,7 @@ class Alert extends Component
 }
 ```
 
-عند تصيير المكوّن، يمكنك عرض محتوى المتغيرات العامة في مكوّنك بطباعة المتغيرات بأسمائها:
+عند عمل render للـ component، يمكنك عرض محتوى المتغيرات العامة في الـ component بطباعة المتغيرات بأسمائها:
 
 ```blade
 <div class="alert alert-{{ $type }}">
@@ -935,7 +935,7 @@ class Alert extends Component
 <a name="casing"></a>
 #### نمط كتابة الأسماء
 
-يجب تحديد وسائط الدالة البانية للمكوّن بنمط `camelCase`، بينما يجب استخدام النمط `kebab-case` عند الإشارة إلى أسماء الوسائط في سمات HTML. فمثلًا، بافتراض الدالة البانية التالية للمكوّن:
+يجب تحديد وسائط (argument) الـ constructor للـ component بنمط `camelCase`، بينما يجب استخدام النمط `kebab-case` عند الإشارة إلى أسماء الوسائط في سمات (attribute) HTML. فمثلًا، بافتراض الـ constructor التالي للـ component:
 
 ```php
 /**
@@ -946,7 +946,7 @@ public function __construct(
 ) {}
 ```
 
-يمكن تمرير الوسيط `$alertType` إلى المكوّن هكذا:
+يمكن تمرير الوسيط `$alertType` إلى الـ component هكذا:
 
 ```blade
 <x-alert alert-type="danger" />
@@ -955,7 +955,7 @@ public function __construct(
 <a name="short-attribute-syntax"></a>
 #### صياغة السمات المختصرة
 
-عند تمرير السمات إلى المكوّنات، يمكنك أيضًا استخدام صياغة «السمات المختصرة». وكثيرًا ما يكون ذلك مريحًا لأن أسماء السمات غالبًا ما تطابق أسماء المتغيرات التي تقابلها:
+عند تمرير السمات (attribute) إلى الـ components، يمكنك أيضًا استخدام صياغة (syntax) «السمات المختصرة». وكثيرًا ما يكون ذلك مريحًا لأن أسماء السمات غالبًا ما تطابق أسماء المتغيرات (variable) التي تقابلها:
 
 ```blade
 {{-- Short attribute syntax... --}}
@@ -966,9 +966,9 @@ public function __construct(
 ```
 
 <a name="escaping-attribute-rendering"></a>
-#### تهريب تصيير السمات
+#### تهريب عرض السمات
 
-بما أن بعض أطر عمل JavaScript مثل Alpine.js تستخدم أيضًا سمات تبدأ بنقطتين رأسيتين، يمكنك استخدام بادئة النقطتين المزدوجة (`::`) لإبلاغ Blade بأن السمة ليست تعبير PHP. فمثلًا، بافتراض المكوّن التالي:
+بما أن بعض أطر عمل (framework) JavaScript مثل Alpine.js تستخدم أيضًا سمات (attribute) تبدأ بنقطتين رأسيتين، يمكنك استخدام بادئة النقطتين المزدوجة (`::`) لإبلاغ Blade بأن السمة ليست تعبير (expression) PHP. فمثلًا، بافتراض الـ component التالي:
 
 ```blade
 <x-button ::class="{ danger: isDeleting }">
@@ -976,7 +976,7 @@ public function __construct(
 </x-button>
 ```
 
-سيصيّر Blade شيفرة HTML التالية:
+سيعرض Blade شيفرة HTML التالية:
 
 ```blade
 <button :class="{ danger: isDeleting }">
@@ -985,9 +985,9 @@ public function __construct(
 ```
 
 <a name="component-methods"></a>
-#### توابع المكوّن
+#### دوال الـ component
 
-إضافةً إلى إتاحة المتغيرات العامة لقالب المكوّن، يمكن استدعاء أي توابع عامة في المكوّن. فمثلًا، تخيّل مكوّنًا فيه التابع `isSelected`:
+إضافةً إلى إتاحة المتغيرات (variable) العامة لـ template الـ component، يمكن استدعاء أي دوال صنف (method) عامة في الـ component. فمثلًا، تخيّل component فيه الدالة `isSelected`:
 
 ```php
 /**
@@ -999,7 +999,7 @@ public function isSelected(string $option): bool
 }
 ```
 
-يمكنك تنفيذ هذا التابع من قالب المكوّن باستدعاء المتغير الذي يطابق اسم التابع:
+يمكنك تنفيذ هذه الدالة من template الـ component باستدعاء المتغير الذي يطابق اسم الدالة:
 
 ```blade
 <option {{ $isSelected($value) ? 'selected' : '' }} value="{{ $value }}">
@@ -1008,9 +1008,9 @@ public function isSelected(string $option): bool
 ```
 
 <a name="additional-dependencies"></a>
-#### تبعيات إضافية
+#### الـ dependencies الإضافية
 
-إذا كان مكوّنك يحتاج إلى تبعيات (dependencies) من [حاوية الخدمات](/docs/{{version}}/container) (service container) في Laravel، فيمكنك إدراجها قبل أي من سمات بيانات المكوّن، وستحقنها الحاوية تلقائيًا:
+إذا كان الـ component يحتاج إلى dependencies من [الـ service container](/docs/{{version}}/container) في Laravel، فيمكنك إدراجها قبل أي من سمات (attribute) بيانات الـ component، وسيحقنها الـ container تلقائيًا:
 
 ```php
 use App\Services\AlertCreator;
@@ -1026,9 +1026,9 @@ public function __construct(
 ```
 
 <a name="hiding-attributes-and-methods"></a>
-#### إخفاء السمات / التوابع
+#### إخفاء السمات / الدوال
 
-إذا أردت منع إتاحة بعض التوابع أو الخصائص العامة لقالب المكوّن على شكل متغيرات، فيمكنك إضافتها إلى خاصية مصفوفة باسم `$except` في المكوّن:
+إذا أردت منع إتاحة بعض دوال الصنف (method) أو الخصائص (property) العامة لـ template الـ component على شكل متغيرات (variable)، فيمكنك إضافتها إلى خاصية مصفوفة (array) باسم `$except` في الـ component:
 
 ```php
 <?php
@@ -1056,15 +1056,15 @@ class Alert extends Component
 ```
 
 <a name="component-attributes"></a>
-### سمات المكوّن
+### سمات الـ component
 
-تناولنا سابقًا كيفية تمرير سمات البيانات إلى المكوّن؛ لكنك قد تحتاج أحيانًا إلى تحديد سمات HTML إضافية، مثل `class`، ليست جزءًا من البيانات اللازمة لعمل المكوّن. وعادةً ما تريد تمرير هذه السمات الإضافية إلى العنصر الجذري في قالب المكوّن. فمثلًا، تخيّل أننا نريد تصيير مكوّن `alert` هكذا:
+تناولنا سابقًا كيفية تمرير سمات (attribute) البيانات إلى الـ component؛ لكنك قد تحتاج أحيانًا إلى تحديد سمات HTML إضافية، مثل `class`، ليست جزءًا من البيانات اللازمة لعمل الـ component. وعادةً ما تريد تمرير هذه السمات الإضافية إلى العنصر الجذري في template الـ component. فمثلًا، تخيّل أننا نريد عمل render للـ component `alert` هكذا:
 
 ```blade
 <x-alert type="error" :message="$message" class="mt-4"/>
 ```
 
-ستُضاف جميع السمات التي ليست جزءًا من الدالة البانية للمكوّن تلقائيًا إلى «حقيبة سمات» (attribute bag) المكوّن. وتُتاح حقيبة السمات هذه تلقائيًا للمكوّن عبر المتغير `$attributes`. ويمكن تصيير جميع السمات داخل المكوّن بطباعة هذا المتغير:
+ستُضاف جميع السمات التي ليست جزءًا من الـ constructor للـ component تلقائيًا إلى «حقيبة سمات» (attribute bag) الـ component. وتُتاح حقيبة السمات هذه تلقائيًا للـ component عبر المتغير `$attributes`. ويمكن عرض جميع السمات داخل الـ component بطباعة هذا المتغير (variable):
 
 ```blade
 <div {{ $attributes }}>
@@ -1073,12 +1073,12 @@ class Alert extends Component
 ```
 
 > [!WARNING]
-> لا يُدعم حاليًا استخدام توجيهات مثل `@env` داخل وسوم المكوّنات. فمثلًا، لن يُصرَّف `<x-alert :live="@env('production')"/>`.
+> لا يُدعم حاليًا استخدام directives مثل `@env` داخل وسوم الـ components. فمثلًا، لن يُصرَّف (compile) `<x-alert :live="@env('production')"/>`.
 
 <a name="default-merged-attributes"></a>
 #### السمات الافتراضية / المدمجة
 
-قد تحتاج أحيانًا إلى تحديد قيم افتراضية للسمات أو دمج قيم إضافية في بعض سمات المكوّن. ولتحقيق ذلك، يمكنك استخدام التابع `merge` في حقيبة السمات. وهذا التابع مفيد خصوصًا لتعريف مجموعة من أصناف CSS الافتراضية التي ينبغي تطبيقها دائمًا على المكوّن:
+قد تحتاج أحيانًا إلى تحديد قيم افتراضية للسمات (attribute) أو دمج قيم إضافية في بعض سمات الـ component. ولتحقيق ذلك، يمكنك استخدام الدالة `merge` في حقيبة السمات (attribute bag). وهذه الدالة مفيدة خصوصًا لتعريف مجموعة من أصناف (class) CSS الافتراضية التي ينبغي تطبيقها دائمًا على الـ component:
 
 ```blade
 <div {{ $attributes->merge(['class' => 'alert alert-'.$type]) }}>
@@ -1086,13 +1086,13 @@ class Alert extends Component
 </div>
 ```
 
-بافتراض أن هذا المكوّن يُستخدم هكذا:
+بافتراض أن هذا الـ component يُستخدم هكذا:
 
 ```blade
 <x-alert type="error" :message="$message" class="mb-4"/>
 ```
 
-ستبدو شيفرة HTML النهائية المصيَّرة للمكوّن على النحو التالي:
+ستبدو شيفرة HTML النهائية الناتجة للـ component على النحو التالي:
 
 ```blade
 <div class="alert alert-error mb-4">
@@ -1103,7 +1103,7 @@ class Alert extends Component
 <a name="conditionally-merge-classes"></a>
 #### دمج الأصناف بشكل شرطي
 
-قد ترغب أحيانًا في دمج أصناف إذا كان شرط معيّن `true`. يمكنك تحقيق ذلك عبر التابع `class`، الذي يقبل مصفوفة من الأصناف، حيث يحتوي مفتاح المصفوفة على الصنف أو الأصناف التي تريد إضافتها، بينما تكون القيمة تعبيرًا منطقيًا. وإذا كان لعنصر المصفوفة مفتاح رقمي، فسيُضمَّن دائمًا في قائمة الأصناف المصيَّرة:
+قد ترغب أحيانًا في دمج أصناف (class) إذا كان شرط معيّن `true`. يمكنك تحقيق ذلك عبر الدالة `class`، التي تقبل مصفوفة (array) من الأصناف، حيث يحتوي مفتاح المصفوفة على الصنف أو الأصناف التي تريد إضافتها، بينما تكون القيمة تعبيرًا منطقيًا (boolean). وإذا كان لعنصر المصفوفة مفتاح رقمي، فسيُضمَّن دائمًا في قائمة الأصناف الناتجة:
 
 ```blade
 <div {{ $attributes->class(['p-4', 'bg-red' => $hasError]) }}>
@@ -1111,7 +1111,7 @@ class Alert extends Component
 </div>
 ```
 
-وإذا احتجت إلى دمج سمات أخرى في مكوّنك، فيمكنك ربط التابع `merge` بالتابع `class` في تسلسل واحد:
+وإذا احتجت إلى دمج سمات (attribute) أخرى في الـ component، فيمكنك ربط الدالة `merge` بالدالة `class` في تسلسل واحد:
 
 ```blade
 <button {{ $attributes->class(['p-4'])->merge(['type' => 'button']) }}>
@@ -1120,12 +1120,12 @@ class Alert extends Component
 ```
 
 > [!NOTE]
-> إذا احتجت إلى تصريف الأصناف بشكل شرطي على عناصر HTML أخرى لا ينبغي أن تستقبل السمات المدمجة، فيمكنك استخدام [التوجيه @class](#conditional-classes).
+> إذا احتجت إلى تصريف (compile) الأصناف بشكل شرطي على عناصر HTML أخرى لا ينبغي أن تستقبل السمات المدمجة، فيمكنك استخدام [الـ directive @class](#conditional-classes).
 
 <a name="non-class-attribute-merging"></a>
 #### دمج السمات غير الخاصة بالأصناف
 
-عند دمج سمات ليست سمات `class`، تُعدّ القيم الممرَّرة إلى التابع `merge` هي القيم «الافتراضية» للسمة. لكن، على خلاف السمة `class`، لن تُدمج هذه السمات مع القيم المحقونة للسمة، بل ستحلّ القيم المحقونة محلها. فمثلًا، قد يبدو تنفيذ مكوّن `button` على النحو التالي:
+عند دمج سمات (attribute) ليست سمات `class`، تُعدّ القيم الممرَّرة إلى الدالة `merge` هي القيم «الافتراضية» للسمة. لكن، على خلاف السمة `class`، لن تُدمج هذه السمات مع القيم المحقونة للسمة، بل ستحلّ القيم المحقونة محلها. فمثلًا، قد يبدو تنفيذ (implementation) component `button` على النحو التالي:
 
 ```blade
 <button {{ $attributes->merge(['type' => 'button']) }}>
@@ -1133,7 +1133,7 @@ class Alert extends Component
 </button>
 ```
 
-لتصيير مكوّن الزر بقيمة `type` مخصصة، يمكن تحديدها عند استخدام المكوّن. وإذا لم يُحدَّد نوع، فسيُستخدم النوع `button`:
+لعمل render لـ component الزر بقيمة `type` مخصصة، يمكن تحديدها عند استخدام الـ component. وإذا لم يُحدَّد نوع (type)، فسيُستخدم النوع `button`:
 
 ```blade
 <x-button type="submit">
@@ -1141,7 +1141,7 @@ class Alert extends Component
 </x-button>
 ```
 
-ستكون شيفرة HTML المصيَّرة لمكوّن `button` في هذا المثال:
+ستكون شيفرة HTML الناتجة لـ component `button` في هذا المثال:
 
 ```blade
 <button type="submit">
@@ -1149,7 +1149,7 @@ class Alert extends Component
 </button>
 ```
 
-وإذا أردت أن تُدمج القيمة الافتراضية لسمة غير `class` مع القيم المحقونة، فيمكنك استخدام التابع `prepends`. في هذا المثال، ستبدأ السمة `data-controller` دائمًا بالقيمة `profile-controller`، وستوضع أي قيم إضافية محقونة للسمة `data-controller` بعد هذه القيمة الافتراضية:
+وإذا أردت أن تُدمج القيمة الافتراضية لسمة غير `class` مع القيم المحقونة، فيمكنك استخدام الدالة `prepends`. في هذا المثال، ستبدأ السمة `data-controller` دائمًا بالقيمة `profile-controller`، وستوضع أي قيم إضافية محقونة للسمة `data-controller` بعد هذه القيمة الافتراضية:
 
 ```blade
 <div {{ $attributes->merge(['data-controller' => $attributes->prepends('profile-controller')]) }}>
@@ -1160,31 +1160,31 @@ class Alert extends Component
 <a name="filtering-attributes"></a>
 #### جلب السمات وتصفيتها
 
-يمكنك تصفية السمات باستخدام التابع `filter`. يقبل هذا التابع دالة مغلقة (closure) يجب أن تُرجع `true` إذا أردت الاحتفاظ بالسمة في حقيبة السمات:
+يمكنك تصفية السمات (attribute) باستخدام الدالة `filter`. تقبل هذه الدالة closure يجب أن يُرجع `true` إذا أردت الاحتفاظ بالسمة في حقيبة السمات (attribute bag):
 
 ```blade
 {{ $attributes->filter(fn (string $value, string $key) => $key == 'foo') }}
 ```
 
-وللتسهيل، يمكنك استخدام التابع `whereStartsWith` لجلب جميع السمات التي تبدأ مفاتيحها بسلسلة نصية معيّنة:
+وللتسهيل، يمكنك استخدام الدالة `whereStartsWith` لجلب جميع السمات التي تبدأ مفاتيحها بسلسلة نصية (string) معيّنة:
 
 ```blade
 {{ $attributes->whereStartsWith('wire:model') }}
 ```
 
-وعلى العكس، يمكن استخدام التابع `whereDoesntStartWith` لاستبعاد جميع السمات التي تبدأ مفاتيحها بسلسلة نصية معيّنة:
+وعلى العكس، يمكن استخدام الدالة `whereDoesntStartWith` لاستبعاد جميع السمات التي تبدأ مفاتيحها بسلسلة نصية معيّنة:
 
 ```blade
 {{ $attributes->whereDoesntStartWith('wire:model') }}
 ```
 
-باستخدام التابع `first`، يمكنك تصيير أول سمة في حقيبة سمات معيّنة:
+باستخدام الدالة `first`، يمكنك عرض أول سمة في حقيبة سمات معيّنة:
 
 ```blade
 {{ $attributes->whereStartsWith('wire:model')->first() }}
 ```
 
-وإذا أردت التحقق مما إذا كانت سمة موجودة في المكوّن، فيمكنك استخدام التابع `has`. يقبل هذا التابع اسم السمة وسيطًا وحيدًا، ويُرجع قيمة منطقية تدل على وجود السمة أو عدم وجودها:
+وإذا أردت التحقق مما إذا كانت سمة موجودة في الـ component، فيمكنك استخدام الدالة `has`. تقبل هذه الدالة اسم السمة وسيطًا (argument) وحيدًا، وتُرجع قيمة منطقية (boolean) تدل على وجود السمة أو عدم وجودها:
 
 ```blade
 @if ($attributes->has('class'))
@@ -1192,7 +1192,7 @@ class Alert extends Component
 @endif
 ```
 
-وإذا مُرِّرت مصفوفة إلى التابع `has`، فسيتحقق التابع مما إذا كانت جميع السمات المعطاة موجودة في المكوّن:
+وإذا مُرِّرت مصفوفة (array) إلى الدالة `has`، فستتحقق الدالة مما إذا كانت جميع السمات المعطاة موجودة في الـ component:
 
 ```blade
 @if ($attributes->has(['name', 'class']))
@@ -1200,7 +1200,7 @@ class Alert extends Component
 @endif
 ```
 
-ويمكن استخدام التابع `hasAny` لمعرفة ما إذا كانت أي من السمات المعطاة موجودة في المكوّن:
+ويمكن استخدام الدالة `hasAny` لمعرفة ما إذا كانت أي من السمات المعطاة موجودة في الـ component:
 
 ```blade
 @if ($attributes->hasAny(['href', ':href', 'v-bind:href']))
@@ -1208,19 +1208,19 @@ class Alert extends Component
 @endif
 ```
 
-يمكنك جلب قيمة سمة معيّنة باستخدام التابع `get`:
+يمكنك جلب قيمة سمة معيّنة باستخدام الدالة `get`:
 
 ```blade
 {{ $attributes->get('class') }}
 ```
 
-ويمكن استخدام التابع `only` لجلب السمات ذات المفاتيح المعطاة فقط:
+ويمكن استخدام الدالة `only` لجلب السمات ذات المفاتيح المعطاة فقط:
 
 ```blade
 {{ $attributes->only(['class']) }}
 ```
 
-ويمكن استخدام التابع `except` لجلب جميع السمات باستثناء السمات ذات المفاتيح المعطاة:
+ويمكن استخدام الدالة `except` لجلب جميع السمات باستثناء السمات ذات المفاتيح المعطاة:
 
 ```blade
 {{ $attributes->except(['class']) }}
@@ -1229,7 +1229,7 @@ class Alert extends Component
 <a name="reserved-keywords"></a>
 ### الكلمات المحجوزة
 
-افتراضيًا، تُحجز بعض الكلمات للاستخدام الداخلي في Blade من أجل تصيير المكوّنات. ولا يمكن تعريف الكلمات التالية كخصائص عامة أو كأسماء توابع داخل مكوّناتك:
+افتراضيًا، تُحجز بعض الكلمات للاستخدام الداخلي في Blade من أجل عمل render للـ components. ولا يمكن تعريف الكلمات التالية كخصائص (property) عامة أو كأسماء دوال الصنف (method) داخل الـ components:
 
 <div class="content-list" markdown="1">
 
@@ -1245,9 +1245,9 @@ class Alert extends Component
 </div>
 
 <a name="slots"></a>
-### الفتحات
+### الـ slots
 
-ستحتاج غالبًا إلى تمرير محتوى إضافي إلى مكوّنك عبر «الفتحات» (slots). تُصيَّر فتحات المكوّن بطباعة المتغير `$slot`. ولاستكشاف هذا المفهوم، لنتخيّل أن مكوّن `alert` يحتوي على الشيفرة التالية:
+ستحتاج غالبًا إلى تمرير محتوى إضافي إلى الـ component عبر «الـ slots». تُعرض الـ slots الخاصة بالـ component بطباعة المتغير `$slot`. ولاستكشاف هذا المفهوم، لنتخيّل أن component `alert` يحتوي على الشيفرة التالية:
 
 ```blade
 <!-- /resources/views/components/alert.blade.php -->
@@ -1257,7 +1257,7 @@ class Alert extends Component
 </div>
 ```
 
-يمكننا تمرير محتوى إلى `slot` بحقن المحتوى داخل المكوّن:
+يمكننا تمرير محتوى إلى `slot` بحقن المحتوى داخل الـ component:
 
 ```blade
 <x-alert>
@@ -1265,7 +1265,7 @@ class Alert extends Component
 </x-alert>
 ```
 
-قد يحتاج المكوّن أحيانًا إلى تصيير عدة فتحات مختلفة في مواضع مختلفة داخله. لنعدّل مكوّن alert ليتيح حقن فتحة «title»:
+قد يحتاج الـ component أحيانًا إلى عمل render لعدة slots مختلفة في مواضع مختلفة داخله. لنعدّل component alert ليتيح حقن slot «title»:
 
 ```blade
 <!-- /resources/views/components/alert.blade.php -->
@@ -1277,7 +1277,7 @@ class Alert extends Component
 </div>
 ```
 
-يمكنك تعريف محتوى الفتحة المسمّاة باستخدام الوسم `x-slot`. وسيُمرَّر أي محتوى خارج وسم `x-slot` صريح إلى المكوّن في المتغير `$slot`:
+يمكنك تعريف محتوى الـ slot المسمّى باستخدام الوسم `x-slot`. وسيُمرَّر أي محتوى خارج وسم `x-slot` صريح إلى الـ component في المتغير `$slot`:
 
 ```xml
 <x-alert>
@@ -1289,7 +1289,7 @@ class Alert extends Component
 </x-alert>
 ```
 
-يمكنك استدعاء التابع `isEmpty` في الفتحة لمعرفة ما إذا كانت تحتوي على محتوى:
+يمكنك استدعاء الدالة `isEmpty` في الـ slot لمعرفة ما إذا كان يحتوي على محتوى:
 
 ```blade
 <span class="alert-title">{{ $title }}</span>
@@ -1303,7 +1303,7 @@ class Alert extends Component
 </div>
 ```
 
-بالإضافة إلى ذلك، يمكن استخدام التابع `hasActualContent` لمعرفة ما إذا كانت الفتحة تحتوي على أي محتوى «فعلي» ليس تعليق HTML:
+بالإضافة إلى ذلك، يمكن استخدام الدالة `hasActualContent` لمعرفة ما إذا كان الـ slot يحتوي على أي محتوى «فعلي» ليس تعليق HTML:
 
 ```blade
 @if ($slot->hasActualContent())
@@ -1312,9 +1312,9 @@ class Alert extends Component
 ```
 
 <a name="scoped-slots"></a>
-#### الفتحات ذات النطاق
+#### الـ scoped slots
 
-إذا استخدمت إطار عمل JavaScript مثل Vue، فقد تكون على دراية بـ«الفتحات ذات النطاق» (scoped slots)، التي تتيح لك الوصول إلى بيانات المكوّن أو توابعه من داخل الفتحة. يمكنك الحصول على سلوك مشابه في Laravel بتعريف توابع أو خصائص عامة في مكوّنك والوصول إلى المكوّن من داخل الفتحة عبر المتغير `$component`. في هذا المثال، سنفترض أن للمكوّن `x-alert` التابع العام `formatAlert` معرَّفًا في صنف المكوّن:
+إذا استخدمت إطار عمل (framework) JavaScript مثل Vue، فقد تكون على دراية بالـ scoped slots، التي تتيح لك الوصول إلى بيانات الـ component أو دوال الصنف (method) فيه من داخل الـ slot. يمكنك الحصول على سلوك مشابه في Laravel بتعريف دوال صنف أو خصائص (property) عامة في الـ component والوصول إلى الـ component من داخل الـ slot عبر المتغير `$component`. في هذا المثال، سنفترض أن للـ component `x-alert` الدالة العامة `formatAlert` معرَّفة في صنف (class) الـ component:
 
 ```blade
 <x-alert>
@@ -1327,9 +1327,9 @@ class Alert extends Component
 ```
 
 <a name="slot-attributes"></a>
-#### سمات الفتحات
+#### سمات الـ slots
 
-كما في مكوّنات Blade، يمكنك إسناد [سمات](#component-attributes) إضافية إلى الفتحات، مثل أسماء أصناف CSS:
+كما في Blade components، يمكنك إسناد [سمات](#component-attributes) (attribute) إضافية إلى الـ slots، مثل أسماء أصناف (class) CSS:
 
 ```xml
 <x-card class="shadow-sm">
@@ -1345,7 +1345,7 @@ class Alert extends Component
 </x-card>
 ```
 
-للتعامل مع سمات الفتحة، يمكنك الوصول إلى الخاصية `attributes` في متغير الفتحة. ولمزيد من المعلومات حول كيفية التعامل مع السمات، راجع توثيق [سمات المكوّن](#component-attributes):
+للتعامل مع سمات الـ slot، يمكنك الوصول إلى الخاصية `attributes` في متغير (variable) الـ slot. ولمزيد من المعلومات حول كيفية التعامل مع السمات، راجع توثيق [سمات الـ component](#component-attributes):
 
 ```blade
 @props([
@@ -1367,9 +1367,9 @@ class Alert extends Component
 ```
 
 <a name="inline-component-views"></a>
-### عروض المكوّنات المضمَّنة
+### الـ views المضمَّنة للـ components
 
-بالنسبة إلى المكوّنات الصغيرة جدًا، قد تبدو إدارة كل من صنف المكوّن وقالب عرضه مرهقة. ولهذا السبب، يمكنك إرجاع شيفرة المكوّن مباشرةً من التابع `render` بتغليفها في نسخة من `Illuminate\View\RawTemplate`:
+بالنسبة إلى الـ components الصغيرة جدًا، قد تبدو إدارة كل من صنف (class) الـ component وtemplate الـ view الخاص به مرهقة. ولهذا السبب، يمكنك إرجاع شيفرة الـ component مباشرةً من الدالة `render` بتغليفها في نسخة (instance) من `Illuminate\View\RawTemplate`:
 
 ```php
 use Illuminate\View\RawTemplate;
@@ -1388,21 +1388,21 @@ public function render(): RawTemplate
 ```
 
 > [!WARNING]
-> يُصرَّف `RawTemplate` ويُنفَّذ بوصفه Blade، لذا قد يتيح المحتوى المحقون تنفيذ شيفرة عن بُعد. لا تبنِ القالب أبدًا من بيانات غير موثوقة. بدلًا من ذلك، مرّر البيانات إلى المكوّن واعرضها باستخدام صياغة `{{ }}` المهرِّبة في Blade.
+> يُصرَّف (compile) `RawTemplate` ويُنفَّذ بوصفه Blade، لذا قد يتيح المحتوى المحقون تنفيذ شيفرة عن بُعد. لا تبنِ الـ template أبدًا من بيانات غير موثوقة. بدلًا من ذلك، مرّر البيانات إلى الـ component واعرضها باستخدام صياغة (syntax) `{{ }}` المهرِّبة في Blade.
 
 <a name="generating-inline-view-components"></a>
-#### إنشاء مكوّنات عروض مضمَّنة
+#### إنشاء components بـ views مضمَّنة
 
-لإنشاء مكوّن يصيّر عرضًا مضمَّنًا، يمكنك استخدام الخيار `inline` عند تنفيذ الأمر `make:component`:
+لإنشاء component يعمل render لـ view مضمَّن، يمكنك استخدام الخيار `inline` عند تنفيذ الأمر `make:component`:
 
 ```shell
 php artisan make:component Alert --inline
 ```
 
 <a name="using-attributes-slots-within-component-class"></a>
-#### الوصول إلى السمات والفتحات في العروض المضمَّنة
+#### الوصول إلى السمات والـ slots في الـ views المضمَّنة
 
-إذا احتجت إلى اسم المكوّن أو سماته أو فتحته داخل التابع `render` في الصنف، فيمكنك إرجاع دالة مغلقة بدلًا من ذلك. تستقبل الدالة المغلقة المصفوفة `$data` وسيطًا وحيدًا:
+إذا احتجت إلى اسم الـ component أو سماته أو الـ slot الخاص به داخل الدالة `render` في الصنف (class)، فيمكنك إرجاع closure بدلًا من ذلك. يستقبل الـ closure المصفوفة (array) `$data` وسيطًا (argument) وحيدًا:
 
 ```php
 use Closure;
@@ -1427,17 +1427,17 @@ public function render(): Closure
 }
 ```
 
-يساوي `componentName` الاسم المستخدم في وسم HTML بعد البادئة `x-`. وبذلك سيكون `componentName` للوسم `<x-alert />` هو `alert`. وسيحتوي العنصر `attributes` على جميع السمات الموجودة في وسم HTML. أما العنصر `slot` فهو نسخة من `Illuminate\View\ComponentSlot` تحتوي على محتوى فتحة المكوّن.
+يساوي `componentName` الاسم المستخدم في وسم HTML بعد البادئة `x-`. وبذلك سيكون `componentName` للوسم `<x-alert />` هو `alert`. وسيحتوي العنصر `attributes` على جميع السمات (attribute) الموجودة في وسم HTML. أما العنصر `slot` فهو نسخة (instance) من `Illuminate\View\ComponentSlot` تحتوي على محتوى الـ slot الخاص بالـ component.
 
-يجب أن تُرجع الدالة المغلقة إما اسم عرض أو نسخة من `RawTemplate`.
+يجب أن يُرجع الـ closure إما اسم view أو نسخة من `RawTemplate`.
 
 > [!WARNING]
-> يجب التعامل مع عناصر المصفوفة `$data` على أنها غير موثوقة، لأنها تحتوي على السمات ومحتوى الفتحة الممرَّرة إلى المكوّن. لا تضمّنها أبدًا في القالب الذي تُرجعه دالتك المغلقة، لأن ذلك قد يتيح تنفيذ شيفرة عن بُعد.
+> يجب التعامل مع عناصر المصفوفة `$data` على أنها غير موثوقة، لأنها تحتوي على السمات ومحتوى الـ slot الممرَّرة إلى الـ component. لا تضمّنها أبدًا في الـ template الذي يُرجعه الـ closure، لأن ذلك قد يتيح تنفيذ شيفرة عن بُعد.
 
 <a name="dynamic-components"></a>
-### المكوّنات الديناميكية
+### الـ components الديناميكية
 
-قد تحتاج أحيانًا إلى تصيير مكوّن دون أن تعرف أي مكوّن ينبغي تصييره إلا وقت التشغيل. في هذه الحالة، يمكنك استخدام المكوّن المضمَّن في Laravel المسمى `dynamic-component` لتصيير المكوّن بناءً على قيمة أو متغير وقت التشغيل:
+قد تحتاج أحيانًا إلى عمل render لـ component دون أن تعرف أي component ينبغي عمل render له إلا وقت التشغيل (runtime). في هذه الحالة، يمكنك استخدام الـ component المضمَّن في Laravel المسمى `dynamic-component` لعمل render للـ component بناءً على قيمة أو متغير (variable) وقت التشغيل:
 
 ```blade
 // $componentName = "secondary-button";
@@ -1446,14 +1446,14 @@ public function render(): Closure
 ```
 
 <a name="manually-registering-components"></a>
-### تسجيل المكوّنات يدويًا
+### تسجيل الـ components يدويًا
 
 > [!NOTE]
-> يهمّ التوثيق التالي حول تسجيل المكوّنات يدويًا في المقام الأول من يكتبون حزم Laravel التي تتضمن مكوّنات عروض. وإذا كنت لا تكتب حزمة، فقد لا يعنيك هذا الجزء من توثيق المكوّنات.
+> يهمّ التوثيق التالي حول تسجيل الـ components يدويًا في المقام الأول من يكتبون packages لـ Laravel تتضمن view components. وإذا كنت لا تكتب package، فقد لا يعنيك هذا الجزء من توثيق الـ components.
 
-عند كتابة مكوّنات لتطبيقك، تُكتشف المكوّنات تلقائيًا داخل المجلدين `app/View/Components` و`resources/views/components`.
+عند كتابة components لتطبيقك، تُكتشف الـ components تلقائيًا داخل المجلدين `app/View/Components` و`resources/views/components`.
 
-لكن إذا كنت تبني حزمة تستخدم مكوّنات Blade، أو تضع المكوّنات في مجلدات غير اعتيادية، فعليك تسجيل صنف المكوّن والاسم المستعار لوسم HTML الخاص به يدويًا حتى يعرف Laravel مكان العثور على المكوّن. وعادةً ما ينبغي تسجيل مكوّناتك في التابع `boot` في مزوّد الخدمة الخاص بحزمتك:
+لكن إذا كنت تبني package يستخدم Blade components، أو تضع الـ components في مجلدات غير اعتيادية، فعليك تسجيل صنف (class) الـ component والاسم المستعار (alias) لوسم HTML الخاص به يدويًا حتى يعرف Laravel مكان العثور على الـ component. وعادةً ما ينبغي تسجيل الـ components في الدالة `boot` في الـ service provider الخاص بالـ package:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -1468,15 +1468,15 @@ public function boot(): void
 }
 ```
 
-بعد تسجيل المكوّن، يمكن تصييره باستخدام الاسم المستعار لوسمه:
+بعد تسجيل الـ component، يمكن عرضه باستخدام الاسم المستعار لوسمه:
 
 ```blade
 <x-package-alert/>
 ```
 
-#### التحميل التلقائي لمكوّنات الحزم
+#### التحميل التلقائي لـ components الـ packages
 
-بدلًا من ذلك، يمكنك استخدام التابع `componentNamespace` لتحميل أصناف المكوّنات تلقائيًا بحسب الاصطلاح. فمثلًا، قد تحتوي حزمة `Nightshade` على المكوّنين `Calendar` و`ColorPicker` الموجودين ضمن مساحة الأسماء `Nightshade\Views\Components`:
+بدلًا من ذلك، يمكنك استخدام الدالة `componentNamespace` لتحميل أصناف (class) الـ components تلقائيًا بحسب الاصطلاح. فمثلًا، قد يحتوي package `Nightshade` على الـ components `Calendar` و`ColorPicker` الموجودة ضمن مساحة الأسماء (namespace) `Nightshade\Views\Components`:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -1490,49 +1490,49 @@ public function boot(): void
 }
 ```
 
-سيتيح ذلك استخدام مكوّنات الحزمة عبر مساحة أسماء المورّد باستخدام الصياغة `package-name::`:
+سيتيح ذلك استخدام components الـ package عبر مساحة أسماء المورّد باستخدام الصياغة (syntax) `package-name::`:
 
 ```blade
 <x-nightshade::calendar />
 <x-nightshade::color-picker />
 ```
 
-سيكتشف Blade تلقائيًا الصنف المرتبط بهذا المكوّن عبر تحويل اسم المكوّن إلى نمط Pascal (pascal-casing). كما تُدعم المجلدات الفرعية باستخدام صيغة «النقاط».
+سيكتشف Blade تلقائيًا الصنف المرتبط بهذا الـ component عبر تحويل اسم الـ component إلى نمط Pascal (pascal-casing). كما تُدعم المجلدات الفرعية باستخدام صيغة «النقاط» (dot notation).
 
 <a name="anonymous-components"></a>
-## المكوّنات المجهولة
+## الـ components المجهولة
 
-على غرار المكوّنات المضمَّنة، توفّر المكوّنات المجهولة آلية لإدارة المكوّن عبر ملف واحد. لكن المكوّنات المجهولة تستخدم ملف عرض واحدًا ولا يرتبط بها أي صنف. ولتعريف مكوّن مجهول، كل ما عليك هو وضع قالب Blade داخل المجلد `resources/views/components`. فمثلًا، بافتراض أنك عرّفت مكوّنًا في `resources/views/components/alert.blade.php`، يمكنك تصييره ببساطة هكذا:
+على غرار الـ components المضمَّنة، توفّر الـ components المجهولة (anonymous) آلية لإدارة الـ component عبر ملف واحد. لكن الـ components المجهولة تستخدم ملف view واحدًا ولا يرتبط بها أي صنف (class). ولتعريف component مجهول، كل ما عليك هو وضع Blade template داخل المجلد `resources/views/components`. فمثلًا، بافتراض أنك عرّفت component في `resources/views/components/alert.blade.php`، يمكنك عرضه ببساطة هكذا:
 
 ```blade
 <x-alert/>
 ```
 
-يمكنك استخدام المحرف `.` للإشارة إلى أن المكوّن موجود في مستوى أعمق داخل المجلد `components`. فمثلًا، بافتراض أن المكوّن معرَّف في `resources/views/components/inputs/button.blade.php`، يمكنك تصييره هكذا:
+يمكنك استخدام المحرف `.` للإشارة إلى أن الـ component موجود في مستوى أعمق داخل المجلد `components`. فمثلًا، بافتراض أن الـ component معرَّف في `resources/views/components/inputs/button.blade.php`، يمكنك عرضه هكذا:
 
 ```blade
 <x-inputs.button/>
 ```
 
-لإنشاء مكوّن مجهول عبر Artisan، يمكنك استخدام الراية (flag) المسماة `--view` عند استدعاء الأمر `make:component`:
+لإنشاء component مجهول عبر Artisan، يمكنك استخدام خيار سطر الأوامر (flag) المسمى `--view` عند استدعاء الأمر `make:component`:
 
 ```shell
 php artisan make:component forms.input --view
 ```
 
-سينشئ الأمر أعلاه ملف Blade في `resources/views/components/forms/input.blade.php`، ويمكن تصييره كمكوّن عبر `<x-forms.input />`.
+سينشئ الأمر أعلاه ملف Blade في `resources/views/components/forms/input.blade.php`، ويمكن عرضه كـ component عبر `<x-forms.input />`.
 
 <a name="anonymous-index-components"></a>
-### مكوّنات الفهرس المجهولة
+### الـ index components المجهولة
 
-أحيانًا، عندما يتكوّن المكوّن من عدة قوالب Blade، قد ترغب في تجميع قوالبه في مجلد واحد. فمثلًا، تخيّل مكوّن «accordion» ببنية المجلدات التالية:
+أحيانًا، عندما يتكوّن الـ component من عدة Blade templates، قد ترغب في تجميع الـ templates الخاصة به في مجلد واحد. فمثلًا، تخيّل component «accordion» ببنية المجلدات التالية:
 
 ```text
 /resources/views/components/accordion.blade.php
 /resources/views/components/accordion/item.blade.php
 ```
 
-تتيح لك بنية المجلدات هذه تصيير مكوّن accordion وعنصره هكذا:
+تتيح لك بنية المجلدات هذه عمل render لـ component accordion وعنصره هكذا:
 
 ```blade
 <x-accordion>
@@ -1542,9 +1542,9 @@ php artisan make:component forms.input --view
 </x-accordion>
 ```
 
-لكن، لكي نصيّر مكوّن accordion عبر `x-accordion`، اضطررنا إلى وضع قالب «الفهرس» لمكوّن accordion في المجلد `resources/views/components` بدلًا من وضعه داخل المجلد `accordion` مع قوالب accordion الأخرى.
+لكن، لكي نعمل render لـ component accordion عبر `x-accordion`، اضطررنا إلى وضع template «index» لـ component accordion في المجلد `resources/views/components` بدلًا من وضعه داخل المجلد `accordion` مع بقية الـ templates المتعلقة بـ accordion.
 
-لحسن الحظ، يتيح لك Blade وضع ملف يطابق اسمه اسم مجلد المكوّن داخل مجلد المكوّن نفسه. وعندما يوجد هذا القالب، يمكن تصييره كعنصر «جذري» للمكوّن مع أنه متداخل داخل مجلد. لذا يمكننا الاستمرار في استخدام صياغة Blade نفسها الواردة في المثال أعلاه؛ لكن سنعدّل بنية المجلدات هكذا:
+لحسن الحظ، يتيح لك Blade وضع ملف يطابق اسمه اسم مجلد الـ component داخل مجلد الـ component نفسه. وعندما يوجد هذا الـ template، يمكن عرضه كعنصر «جذري» للـ component مع أنه متداخل (nested) داخل مجلد. لذا يمكننا الاستمرار في استخدام صياغة (syntax) Blade نفسها الواردة في المثال أعلاه؛ لكن سنعدّل بنية المجلدات هكذا:
 
 ```text
 /resources/views/components/accordion/accordion.blade.php
@@ -1554,9 +1554,9 @@ php artisan make:component forms.input --view
 <a name="data-properties-attributes"></a>
 ### خصائص / سمات البيانات
 
-بما أن المكوّنات المجهولة لا يرتبط بها أي صنف، فقد تتساءل كيف يمكنك التمييز بين البيانات التي ينبغي تمريرها إلى المكوّن كمتغيرات، والسمات التي ينبغي وضعها في [حقيبة سمات](#component-attributes) المكوّن.
+بما أن الـ components المجهولة لا يرتبط بها أي صنف (class)، فقد تتساءل كيف يمكنك التمييز بين البيانات التي ينبغي تمريرها إلى الـ component كمتغيرات (variable)، والسمات (attribute) التي ينبغي وضعها في [حقيبة السمات (attribute bag)](#component-attributes) الخاصة بالـ component.
 
-يمكنك تحديد السمات التي ينبغي اعتبارها متغيرات بيانات باستخدام التوجيه `@props` في أعلى قالب Blade الخاص بالمكوّن. وستكون جميع السمات الأخرى في المكوّن متاحة عبر حقيبة سمات المكوّن. وإذا أردت إعطاء متغير بيانات قيمة افتراضية، فيمكنك تحديد اسم المتغير كمفتاح للمصفوفة والقيمة الافتراضية كقيمة لها:
+يمكنك تحديد السمات التي ينبغي اعتبارها متغيرات بيانات باستخدام الـ directive `@props` في أعلى Blade template الخاص بالـ component. وستكون جميع السمات الأخرى في الـ component متاحة عبر حقيبة سمات الـ component. وإذا أردت إعطاء متغير بيانات قيمة افتراضية، فيمكنك تحديد اسم المتغير كمفتاح للمصفوفة (array) والقيمة الافتراضية كقيمة لها:
 
 ```blade
 <!-- /resources/views/components/alert.blade.php -->
@@ -1568,16 +1568,16 @@ php artisan make:component forms.input --view
 </div>
 ```
 
-بافتراض تعريف المكوّن أعلاه، يمكننا تصيير المكوّن هكذا:
+بافتراض تعريف الـ component أعلاه، يمكننا عمل render للـ component هكذا:
 
 ```blade
 <x-alert type="error" :message="$message" class="mb-4"/>
 ```
 
 <a name="accessing-parent-data"></a>
-### الوصول إلى بيانات المكوّن الأب
+### الوصول إلى بيانات الـ component الأب
 
-قد ترغب أحيانًا في الوصول إلى بيانات من مكوّن أب داخل مكوّن ابن. في هذه الحالات، يمكنك استخدام التوجيه `@aware`. فمثلًا، تخيّل أننا نبني مكوّن قائمة معقّدًا يتكوّن من مكوّن أب `<x-menu>` ومكوّن ابن `<x-menu.item>`:
+قد ترغب أحيانًا في الوصول إلى بيانات من component أب (parent) داخل component ابن (child). في هذه الحالات، يمكنك استخدام الـ directive `@aware`. فمثلًا، تخيّل أننا نبني component قائمة معقّدًا يتكوّن من component أب `<x-menu>` وcomponent ابن `<x-menu.item>`:
 
 ```blade
 <x-menu color="purple">
@@ -1586,7 +1586,7 @@ php artisan make:component forms.input --view
 </x-menu>
 ```
 
-قد يكون تنفيذ المكوّن `<x-menu>` على النحو التالي:
+قد يكون تنفيذ (implementation) الـ component `<x-menu>` على النحو التالي:
 
 ```blade
 <!-- /resources/views/components/menu/index.blade.php -->
@@ -1598,7 +1598,7 @@ php artisan make:component forms.input --view
 </ul>
 ```
 
-بما أن الخاصية `color` مُرِّرت إلى المكوّن الأب (`<x-menu>`) فقط، فلن تكون متاحة داخل `<x-menu.item>`. لكن إذا استخدمنا التوجيه `@aware`، يمكننا جعلها متاحة داخل `<x-menu.item>` أيضًا:
+بما أن الـ prop `color` مُرِّر إلى الـ component الأب (`<x-menu>`) فقط، فلن يكون متاحًا داخل `<x-menu.item>`. لكن إذا استخدمنا الـ directive `@aware`، يمكننا جعله متاحًا داخل `<x-menu.item>` أيضًا:
 
 ```blade
 <!-- /resources/views/components/menu/item.blade.php -->
@@ -1611,14 +1611,14 @@ php artisan make:component forms.input --view
 ```
 
 > [!WARNING]
-> لا يستطيع التوجيه `@aware` الوصول إلى بيانات المكوّن الأب التي لم تُمرَّر إليه صراحةً عبر سمات HTML. ولا يمكن للتوجيه `@aware` الوصول إلى القيم الافتراضية في `@props` التي لم تُمرَّر صراحةً إلى المكوّن الأب.
+> لا يستطيع الـ directive `@aware` الوصول إلى بيانات الـ component الأب التي لم تُمرَّر إليه صراحةً عبر سمات (attribute) HTML. ولا يمكن للـ directive `@aware` الوصول إلى القيم الافتراضية في `@props` التي لم تُمرَّر صراحةً إلى الـ component الأب.
 
 <a name="anonymous-component-paths"></a>
-### مسارات المكوّنات المجهولة
+### مسارات الـ components المجهولة
 
-كما ذكرنا سابقًا، تُعرَّف المكوّنات المجهولة عادةً بوضع قالب Blade داخل المجلد `resources/views/components`. لكنك قد ترغب أحيانًا في تسجيل مسارات أخرى للمكوّنات المجهولة لدى Laravel بالإضافة إلى المسار الافتراضي.
+كما ذكرنا سابقًا، تُعرَّف الـ components المجهولة عادةً بوضع Blade template داخل المجلد `resources/views/components`. لكنك قد ترغب أحيانًا في تسجيل مسارات أخرى للـ components المجهولة لدى Laravel بالإضافة إلى المسار الافتراضي.
 
-يقبل التابع `anonymousComponentPath` «مسار» (path) موقع المكوّنات المجهولة وسيطًا أول، و«مساحة أسماء» اختيارية تُوضع المكوّنات تحتها وسيطًا ثانيًا. وعادةً ما ينبغي استدعاء هذا التابع من التابع `boot` في أحد [مزوّدي الخدمات](/docs/{{version}}/providers) في تطبيقك:
+تقبل الدالة `anonymousComponentPath` «مسار» (path) موقع الـ components المجهولة وسيطًا (argument) أول، و«مساحة أسماء» (namespace) اختيارية تُوضع الـ components تحتها وسيطًا ثانيًا. وعادةً ما ينبغي استدعاء هذه الدالة من الدالة `boot` في أحد [الـ service providers](/docs/{{version}}/providers) في تطبيقك:
 
 ```php
 /**
@@ -1630,36 +1630,36 @@ public function boot(): void
 }
 ```
 
-عندما تُسجَّل مسارات المكوّنات دون بادئة محددة كما في المثال أعلاه، يمكن تصييرها في مكوّنات Blade دون بادئة مقابلة أيضًا. فمثلًا، إذا وُجد مكوّن `panel.blade.php` في المسار المسجَّل أعلاه، فيمكن تصييره هكذا:
+عندما تُسجَّل مسارات الـ components دون بادئة محددة كما في المثال أعلاه، يمكن عرضها في Blade components دون بادئة مقابلة أيضًا. فمثلًا، إذا وُجد component `panel.blade.php` في المسار المسجَّل أعلاه، فيمكن عرضه هكذا:
 
 ```blade
 <x-panel />
 ```
 
-يمكن تمرير «مساحات أسماء» البادئة وسيطًا ثانيًا إلى التابع `anonymousComponentPath`:
+يمكن تمرير «مساحات أسماء» البادئة وسيطًا ثانيًا إلى الدالة `anonymousComponentPath`:
 
 ```php
 Blade::anonymousComponentPath(__DIR__.'/../components', 'dashboard');
 ```
 
-عند تحديد بادئة، يمكن تصيير المكوّنات الموجودة ضمن «مساحة الأسماء» هذه بوضع مساحة أسماء المكوّن قبل اسمه عند تصييره:
+عند تحديد بادئة، يمكن عرض الـ components الموجودة ضمن «مساحة الأسماء» هذه بوضع مساحة أسماء الـ component قبل اسمه عند عرضه:
 
 ```blade
 <x-dashboard::panel />
 ```
 
 <a name="building-layouts"></a>
-## بناء التخطيطات
+## بناء الـ layouts
 
 <a name="layouts-using-components"></a>
-### التخطيطات باستخدام المكوّنات
+### الـ layouts باستخدام الـ components
 
-تحافظ معظم تطبيقات الويب على التخطيط العام نفسه عبر صفحات متعددة. وسيكون الأمر مرهقًا للغاية وستصعب صيانة تطبيقنا لو اضطررنا إلى تكرار شيفرة HTML الكاملة للتخطيط في كل عرض ننشئه. لحسن الحظ، من المريح تعريف هذا التخطيط كـ[مكوّن Blade](#components) واحد ثم استخدامه في أنحاء تطبيقنا.
+تحافظ معظم تطبيقات الويب على الـ layout العام نفسه عبر صفحات متعددة. وسيكون الأمر مرهقًا للغاية وستصعب صيانة تطبيقنا لو اضطررنا إلى تكرار شيفرة HTML الكاملة للـ layout في كل view ننشئه. لحسن الحظ، من المريح تعريف هذا الـ layout كـ[Blade component](#components) واحد ثم استخدامه في أنحاء تطبيقنا.
 
 <a name="defining-the-layout-component"></a>
-#### تعريف مكوّن التخطيط
+#### تعريف component الـ layout
 
-فمثلًا، تخيّل أننا نبني تطبيق قائمة «مهام» (todo). قد نعرّف مكوّن `layout` يبدو على النحو التالي:
+فمثلًا، تخيّل أننا نبني تطبيق قائمة «مهام» (todo). قد نعرّف component `layout` يبدو على النحو التالي:
 
 ```blade
 <!-- resources/views/components/layout.blade.php -->
@@ -1677,9 +1677,9 @@ Blade::anonymousComponentPath(__DIR__.'/../components', 'dashboard');
 ```
 
 <a name="applying-the-layout-component"></a>
-#### تطبيق مكوّن التخطيط
+#### تطبيق component الـ layout
 
-بعد تعريف المكوّن `layout`، يمكننا إنشاء عرض Blade يستخدم هذا المكوّن. في هذا المثال، سنعرّف عرضًا بسيطًا يعرض قائمة مهامنا:
+بعد تعريف الـ component `layout`، يمكننا إنشاء Blade view يستخدم هذا الـ component. في هذا المثال، سنعرّف view بسيطًا يعرض قائمة مهامنا:
 
 ```blade
 <!-- resources/views/tasks.blade.php -->
@@ -1691,7 +1691,7 @@ Blade::anonymousComponentPath(__DIR__.'/../components', 'dashboard');
 </x-layout>
 ```
 
-تذكّر أن المحتوى المحقون في المكوّن سيُمرَّر إلى المتغير الافتراضي `$slot` داخل مكوّن `layout` لدينا. وكما لاحظت، يراعي `layout` لدينا أيضًا الفتحة `$title` إن وُجدت؛ وإلا فسيُعرض عنوان افتراضي. يمكننا حقن عنوان مخصص من عرض قائمة المهام باستخدام صياغة الفتحات القياسية التي ناقشناها في [توثيق المكوّنات](#components):
+تذكّر أن المحتوى المحقون في الـ component سيُمرَّر إلى المتغير (variable) الافتراضي `$slot` داخل component `layout` لدينا. وكما لاحظت، يراعي `layout` لدينا أيضًا الـ slot `$title` إن وُجد؛ وإلا فسيُعرض عنوان افتراضي. يمكننا حقن عنوان مخصص من view قائمة المهام باستخدام صياغة (syntax) الـ slots القياسية التي ناقشناها في [توثيق الـ components](#components):
 
 ```blade
 <!-- resources/views/tasks.blade.php -->
@@ -1707,7 +1707,7 @@ Blade::anonymousComponentPath(__DIR__.'/../components', 'dashboard');
 </x-layout>
 ```
 
-الآن بعد أن عرّفنا عرضَي التخطيط وقائمة المهام، كل ما علينا هو إرجاع العرض `task` من أحد المسارات:
+الآن بعد أن عرّفنا الـ layout والـ view الخاص بقائمة المهام، كل ما علينا هو إرجاع الـ view `task` من أحد الـ routes:
 
 ```php
 use App\Models\Task;
@@ -1718,14 +1718,14 @@ Route::get('/tasks', function () {
 ```
 
 <a name="layouts-using-template-inheritance"></a>
-### التخطيطات باستخدام وراثة القوالب
+### الـ layouts باستخدام وراثة الـ templates
 
 <a name="defining-a-layout"></a>
-#### تعريف تخطيط
+#### تعريف layout
 
-يمكن أيضًا إنشاء التخطيطات عبر «وراثة القوالب». وكانت هذه هي الطريقة الأساسية لبناء التطبيقات قبل ظهور [المكوّنات](#components).
+يمكن أيضًا إنشاء الـ layouts عبر «وراثة الـ templates». وكانت هذه هي الطريقة الأساسية لبناء التطبيقات قبل ظهور [الـ components](#components).
 
-للبدء، لنلقِ نظرة على مثال بسيط. أولًا، سندرس تخطيط صفحة. بما أن معظم تطبيقات الويب تحافظ على التخطيط العام نفسه عبر صفحات متعددة، فمن المريح تعريف هذا التخطيط كعرض Blade واحد:
+للبدء، لنلقِ نظرة على مثال بسيط. أولًا، سندرس layout صفحة. بما أن معظم تطبيقات الويب تحافظ على الـ layout العام نفسه عبر صفحات متعددة، فمن المريح تعريف هذا الـ layout كـ Blade view واحد:
 
 ```blade
 <!-- resources/views/layouts/app.blade.php -->
@@ -1746,14 +1746,14 @@ Route::get('/tasks', function () {
 </html>
 ```
 
-كما ترى، يحتوي هذا الملف على شيفرة HTML المعتادة. لكن انتبه إلى التوجيهين `@section` و`@yield`. فالتوجيه `@section` يعرّف، كما يوحي اسمه، قسمًا من المحتوى، بينما يُستخدم التوجيه `@yield` لعرض محتوى قسم معيّن.
+كما ترى، يحتوي هذا الملف على شيفرة HTML المعتادة. لكن انتبه إلى الـ directives `@section` و`@yield`. فالـ directive `@section` يعرّف، كما يوحي اسمه، قسمًا من المحتوى، بينما يُستخدم الـ directive `@yield` لعرض محتوى قسم معيّن.
 
-بعد أن عرّفنا تخطيطًا لتطبيقنا، لنعرّف صفحة ابنة ترث هذا التخطيط.
+بعد أن عرّفنا layout لتطبيقنا، لنعرّف صفحة ابنة (child) ترث هذا الـ layout.
 
 <a name="extending-a-layout"></a>
-#### توسيع تخطيط
+#### توسيع layout
 
-عند تعريف عرض ابن، استخدم توجيه Blade المسمى `@extends` لتحديد التخطيط الذي ينبغي أن «يرثه» العرض الابن. ويمكن للعروض التي توسّع تخطيط Blade أن تحقن محتوى في أقسام التخطيط باستخدام التوجيهات `@section`. وتذكّر، كما في المثال أعلاه، أن محتوى هذه الأقسام سيُعرض في التخطيط باستخدام `@yield`:
+عند تعريف view ابن (child)، استخدم الـ directive المسمى `@extends` لتحديد الـ layout الذي ينبغي أن «يرثه» الـ view الابن. ويمكن للـ views التي توسّع Blade layout أن تحقن محتوى في أقسام الـ layout باستخدام الـ directives `@section`. وتذكّر، كما في المثال أعلاه، أن محتوى هذه الأقسام سيُعرض في الـ layout باستخدام `@yield`:
 
 ```blade
 <!-- resources/views/child.blade.php -->
@@ -1773,12 +1773,12 @@ Route::get('/tasks', function () {
 @endsection
 ```
 
-في هذا المثال، يستخدم القسم `sidebar` التوجيه `@@parent` لإلحاق محتوى بالشريط الجانبي للتخطيط (بدلًا من استبدال محتواه). وسيُستبدل التوجيه `@@parent` بمحتوى التخطيط عند تصيير العرض.
+في هذا المثال، يستخدم القسم `sidebar` الـ directive `@@parent` لإلحاق محتوى بالشريط الجانبي للـ layout (بدلًا من استبدال محتواه). وسيُستبدل الـ directive `@@parent` بمحتوى الـ layout عند عمل render للـ view.
 
 > [!NOTE]
-> على خلاف المثال السابق، ينتهي هذا القسم `sidebar` بـ`@endsection` بدلًا من `@show`. فالتوجيه `@endsection` يعرّف القسم فقط، بينما يعرّف `@show` القسم **ويعرضه فورًا**.
+> على خلاف المثال السابق، ينتهي هذا القسم `sidebar` بـ`@endsection` بدلًا من `@show`. فالـ directive `@endsection` يعرّف القسم فقط، بينما يعرّف `@show` القسم **ويعرضه فورًا**.
 
-يقبل التوجيه `@yield` أيضًا قيمة افتراضية في معامله الثاني. وستُصيَّر هذه القيمة إذا كان القسم المعروض غير معرَّف:
+يقبل الـ directive `@yield` أيضًا قيمة افتراضية في معامله (parameter) الثاني. وستُعرض هذه القيمة إذا كان القسم المعروض غير معرَّف:
 
 ```blade
 @yield('content', 'Default content')
@@ -1790,7 +1790,7 @@ Route::get('/tasks', function () {
 <a name="csrf-field"></a>
 ### حقل CSRF
 
-كلما عرّفت نموذج HTML (form) في تطبيقك، ينبغي أن تضمّن فيه حقلًا مخفيًا لرمز CSRF (token) حتى تتمكن البرمجية الوسيطة (middleware) الخاصة بـ[حماية CSRF](/docs/{{version}}/csrf) من التحقق من الطلب. يمكنك استخدام توجيه Blade المسمى `@csrf` لتوليد حقل الرمز:
+كلما عرّفت نموذج HTML في تطبيقك، ينبغي أن تضمّن فيه حقلًا مخفيًا لـ CSRF token حتى يتمكن الـ middleware الخاص بـ[حماية CSRF](/docs/{{version}}/csrf) من التحقق (validation) من الطلب (request). يمكنك استخدام الـ directive `@csrf` لتوليد حقل الـ token:
 
 ```blade
 <form method="POST" action="/profile">
@@ -1801,9 +1801,9 @@ Route::get('/tasks', function () {
 ```
 
 <a name="method-field"></a>
-### حقل فعل HTTP
+### حقل طريقة HTTP
 
-بما أن نماذج HTML لا تستطيع إرسال طلبات `PUT` أو `PATCH` أو `DELETE`، فستحتاج إلى إضافة حقل مخفي باسم `_method` لانتحال أفعال HTTP هذه. ويمكن لتوجيه Blade المسمى `@method` إنشاء هذا الحقل لك:
+بما أن نماذج HTML لا تستطيع إرسال طلبات (request) `PUT` أو `PATCH` أو `DELETE`، فستحتاج إلى إضافة حقل مخفي باسم `_method` لانتحال طرق HTTP (HTTP method) هذه. ويمكن للـ directive `@method` إنشاء هذا الحقل لك:
 
 ```blade
 <form action="/foo/bar" method="POST">
@@ -1816,7 +1816,7 @@ Route::get('/tasks', function () {
 <a name="validation-errors"></a>
 ### أخطاء التحقق من الصحة
 
-يمكن استخدام التوجيه `@error` للتحقق سريعًا مما إذا كانت [رسائل أخطاء التحقق من الصحة](/docs/{{version}}/validation#quick-displaying-the-validation-errors) موجودة لسمة معيّنة. وداخل التوجيه `@error`، يمكنك طباعة المتغير `$message` لعرض رسالة الخطأ:
+يمكن استخدام الـ directive `@error` للتحقق سريعًا مما إذا كانت [رسائل أخطاء التحقق من الصحة (validation)](/docs/{{version}}/validation#quick-displaying-the-validation-errors) موجودة لسمة (attribute) معيّنة. وداخل الـ directive `@error`، يمكنك طباعة المتغير `$message` لعرض رسالة الخطأ:
 
 ```blade
 <!-- /resources/views/post/create.blade.php -->
@@ -1834,7 +1834,7 @@ Route::get('/tasks', function () {
 @enderror
 ```
 
-بما أن التوجيه `@error` يُصرَّف إلى عبارة «if»، فيمكنك استخدام التوجيه `@else` لتصيير محتوى عندما لا يوجد خطأ للسمة:
+بما أن الـ directive `@error` يُصرَّف (compile) إلى عبارة «if»، فيمكنك استخدام الـ directive `@else` لعرض محتوى عندما لا يوجد خطأ للسمة:
 
 ```blade
 <!-- /resources/views/auth.blade.php -->
@@ -1848,7 +1848,7 @@ Route::get('/tasks', function () {
 />
 ```
 
-يمكنك تمرير [اسم حقيبة أخطاء (error bag) محددة](/docs/{{version}}/validation#named-error-bags) معاملًا ثانيًا إلى التوجيه `@error` لجلب رسائل أخطاء التحقق من الصحة في الصفحات التي تحتوي على عدة نماذج:
+يمكنك تمرير [اسم error bag محدد](/docs/{{version}}/validation#named-error-bags) معاملًا (parameter) ثانيًا إلى الـ directive `@error` لجلب رسائل أخطاء التحقق من الصحة في الصفحات التي تحتوي على عدة نماذج:
 
 ```blade
 <!-- /resources/views/auth.blade.php -->
@@ -1867,9 +1867,9 @@ Route::get('/tasks', function () {
 ```
 
 <a name="stacks"></a>
-## المكدّسات
+## الـ stacks
 
-يتيح لك Blade الدفع إلى مكدّسات مسمّاة يمكن تصييرها في مكان آخر ضمن عرض أو تخطيط آخر. وقد يكون ذلك مفيدًا خصوصًا لتحديد أي مكتبات JavaScript تحتاج إليها عروضك الابنة:
+يتيح لك Blade الدفع إلى stacks مسمّاة يمكن عرضها في مكان آخر ضمن view أو layout آخر. وقد يكون ذلك مفيدًا خصوصًا لتحديد أي مكتبات JavaScript تحتاج إليها الـ views الابنة (child):
 
 ```blade
 @push('scripts')
@@ -1877,7 +1877,7 @@ Route::get('/tasks', function () {
 @endpush
 ```
 
-وإذا أردت استخدام `@push` لدفع محتوى عندما تكون نتيجة تعبير منطقي معيّن `true`، فيمكنك استخدام التوجيه `@pushIf`:
+وإذا أردت استخدام `@push` لدفع محتوى عندما تكون نتيجة تعبير منطقي (boolean) معيّن `true`، فيمكنك استخدام الـ directive `@pushIf`:
 
 ```blade
 @pushIf($shouldPush, 'scripts')
@@ -1885,7 +1885,7 @@ Route::get('/tasks', function () {
 @endPushIf
 ```
 
-يمكنك الدفع إلى المكدّس أي عدد من المرات حسب الحاجة. ولتصيير محتوى المكدّس كاملًا، مرّر اسم المكدّس إلى التوجيه `@stack`:
+يمكنك الدفع إلى الـ stack أي عدد من المرات حسب الحاجة. ولعرض محتوى الـ stack كاملًا، مرّر اسم الـ stack إلى الـ directive `@stack`:
 
 ```blade
 <head>
@@ -1895,9 +1895,9 @@ Route::get('/tasks', function () {
 </head>
 ```
 
-يصيّر التوجيه `@stack` المحتوى الذي دُفع إلى المكدّس لحظة الوصول إليه. أما المحتوى الذي يُدفع بعد ذلك، مثل المحتوى القادم من مكوّن يُصيَّر أسفل التوجيه `@stack` في مكوّن التخطيط نفسه، فلن يُضمَّن. وإذا احتجت إلى الدفع من مكوّنات كهذه، فضع التوجيه `@stack` بعدها، مثلًا في نهاية الوسم `<body>`.
+يعمل الـ directive `@stack` render للمحتوى الذي دُفع إلى الـ stack لحظة الوصول إليه. أما المحتوى الذي يُدفع بعد ذلك، مثل المحتوى القادم من component يُعرض أسفل الـ directive `@stack` في component الـ layout نفسه، فلن يُضمَّن. وإذا احتجت إلى الدفع من components كهذه، فضع الـ directive `@stack` بعدها، مثلًا في نهاية الوسم `<body>`.
 
-وإذا أردت إضافة محتوى إلى بداية المكدّس، فعليك استخدام التوجيه `@prepend`:
+وإذا أردت إضافة محتوى إلى بداية الـ stack، فعليك استخدام الـ directive `@prepend`:
 
 ```blade
 @push('scripts')
@@ -1911,7 +1911,7 @@ Route::get('/tasks', function () {
 @endprepend
 ```
 
-يمكن استخدام التوجيه `@hasstack` لمعرفة ما إذا كان المكدّس فارغًا:
+يمكن استخدام الـ directive `@hasstack` لمعرفة ما إذا كان الـ stack فارغًا:
 
 ```blade
 @hasstack('list')
@@ -1924,7 +1924,7 @@ Route::get('/tasks', function () {
 <a name="service-injection"></a>
 ## حقن الخدمات
 
-يمكن استخدام التوجيه `@inject` لجلب خدمة من [حاوية الخدمات](/docs/{{version}}/container) في Laravel. الوسيط الأول الممرَّر إلى `@inject` هو اسم المتغير الذي ستوضع فيه الخدمة، بينما الوسيط الثاني هو اسم الصنف أو الواجهة (interface) الخاص بالخدمة التي تريد استخراجها (resolve):
+يمكن استخدام الـ directive `@inject` لجلب خدمة من [الـ service container](/docs/{{version}}/container) في Laravel. الوسيط (argument) الأول الممرَّر إلى `@inject` هو اسم المتغير (variable) الذي ستوضع فيه الخدمة، بينما الوسيط الثاني هو اسم الصنف (class) أو الواجهة (interface) الخاص بالخدمة التي تريد استخراجها:
 
 ```blade
 @inject('metrics', 'App\Services\MetricsService')
@@ -1935,9 +1935,9 @@ Route::get('/tasks', function () {
 ```
 
 <a name="rendering-inline-blade-templates"></a>
-## تصيير قوالب Blade المضمَّنة
+## عمل render للـ Blade templates المضمَّنة
 
-قد تحتاج أحيانًا إلى تحويل سلسلة نصية خام لقالب Blade إلى HTML صالح. يمكنك تحقيق ذلك باستخدام التابع `render` الذي توفّره الواجهة الساكنة `Blade`. يقبل التابع `render` السلسلة النصية لقالب Blade ومصفوفة اختيارية من البيانات لتزويد القالب بها:
+قد تحتاج أحيانًا إلى تحويل سلسلة نصية (string) خام لـ Blade template إلى HTML صالح. يمكنك تحقيق ذلك باستخدام الدالة `render` التي يوفّرها الـ facade `Blade`. تقبل الدالة `render` السلسلة النصية لـ Blade template ومصفوفة (array) اختيارية من البيانات لتزويد الـ template بها:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -1945,7 +1945,7 @@ use Illuminate\Support\Facades\Blade;
 return Blade::render('Hello, {{ $name }}', ['name' => 'Julian Bashir']);
 ```
 
-يصيّر Laravel قوالب Blade المضمَّنة بكتابتها في المجلد `storage/framework/views`. وإذا أردت أن يزيل Laravel هذه الملفات المؤقتة بعد تصيير قالب Blade، فيمكنك تمرير الوسيط `deleteCachedView` إلى التابع:
+يعمل Laravel render للـ Blade templates المضمَّنة بكتابتها في المجلد `storage/framework/views`. وإذا أردت أن يزيل Laravel هذه الملفات المؤقتة بعد عمل render لـ Blade template، فيمكنك تمرير الوسيط `deleteCachedView` إلى الدالة:
 
 ```php
 return Blade::render(
@@ -1956,12 +1956,12 @@ return Blade::render(
 ```
 
 > [!WARNING]
-> تُصرَّف السلسلة النصية للقالب الممرَّرة إلى التابع `render` وتُنفَّذ بوصفها Blade، لذا قد يتيح المحتوى المحقون تنفيذ شيفرة عن بُعد. لا تبنِ القالب أبدًا من بيانات غير موثوقة. بدلًا من ذلك، مرّر البيانات باستخدام الوسيط الثاني للتابع واعرضها باستخدام صياغة `{{ }}` المهرِّبة في Blade.
+> تُصرَّف (compile) السلسلة النصية للـ template الممرَّرة إلى الدالة `render` وتُنفَّذ بوصفها Blade، لذا قد يتيح المحتوى المحقون تنفيذ شيفرة عن بُعد. لا تبنِ الـ template أبدًا من بيانات غير موثوقة. بدلًا من ذلك، مرّر البيانات باستخدام الوسيط (argument) الثاني للدالة واعرضها باستخدام صياغة (syntax) `{{ }}` المهرِّبة في Blade.
 
 <a name="rendering-blade-fragments"></a>
-## تصيير مقاطع Blade
+## عمل render لمقاطع Blade
 
-عند استخدام أطر عمل الواجهة الأمامية مثل [Turbo](https://turbo.hotwired.dev/) و[htmx](https://htmx.org/)، قد تحتاج أحيانًا إلى إرجاع جزء فقط من قالب Blade ضمن استجابة HTTP. تتيح لك «مقاطع» (fragments) Blade فعل ذلك تمامًا. للبدء، ضع جزءًا من قالب Blade بين التوجيهين `@fragment` و`@endfragment`:
+عند استخدام أطر عمل (framework) الـ frontend مثل [Turbo](https://turbo.hotwired.dev/) و[htmx](https://htmx.org/)، قد تحتاج أحيانًا إلى إرجاع جزء فقط من Blade template ضمن استجابة (response) HTTP. تتيح لك «مقاطع» (fragment) Blade فعل ذلك تمامًا. للبدء، ضع جزءًا من Blade template بين الـ directives `@fragment` و`@endfragment`:
 
 ```blade
 @fragment('user-list')
@@ -1973,20 +1973,20 @@ return Blade::render(
 @endfragment
 ```
 
-ثم، عند تصيير العرض الذي يستخدم هذا القالب، يمكنك استدعاء التابع `fragment` لتحديد أن المقطع المحدد وحده هو ما يجب تضمينه في استجابة HTTP الصادرة:
+ثم، عند عمل render للـ view الذي يستخدم هذا الـ template، يمكنك استدعاء الدالة `fragment` لتحديد أن المقطع المحدد وحده هو ما يجب تضمينه في استجابة HTTP الصادرة:
 
 ```php
 return view('dashboard', ['users' => $users])->fragment('user-list');
 ```
 
-يتيح لك التابع `fragmentIf` إرجاع مقطع من عرض بشكل شرطي بناءً على شرط معيّن. وإلا فسيُرجَع العرض كاملًا:
+تتيح لك الدالة `fragmentIf` إرجاع مقطع من view بشكل شرطي بناءً على شرط معيّن. وإلا فسيُرجَع الـ view كاملًا:
 
 ```php
 return view('dashboard', ['users' => $users])
     ->fragmentIf($request->hasHeader('HX-Request'), 'user-list');
 ```
 
-يتيح لك التابعان `fragments` و`fragmentsIf` إرجاع عدة مقاطع من العرض في الاستجابة. وستُدمج المقاطع معًا بعضها خلف بعض:
+تتيح لك الدالتان `fragments` و`fragmentsIf` إرجاع عدة مقاطع من الـ view في الاستجابة. وستُدمج المقاطع معًا بعضها خلف بعض:
 
 ```php
 view('dashboard', ['users' => $users])
@@ -2002,9 +2002,9 @@ view('dashboard', ['users' => $users])
 <a name="extending-blade"></a>
 ## توسيع Blade
 
-يتيح لك Blade تعريف توجيهاتك المخصصة باستخدام التابع `directive`. وعندما يصادف مصرِّف Blade (compiler) التوجيه المخصص، فإنه يستدعي دالة رد النداء (callback) المعطاة ويمرّر إليها التعبير الذي يحتويه التوجيه.
+يتيح لك Blade تعريف directives مخصصة باستخدام الدالة `directive`. وعندما يصادف مصرِّف Blade (compiler) الـ directive المخصص، فإنه يستدعي الـ callback المعطى ويمرّر إليه التعبير (expression) الذي يحتويه الـ directive.
 
-ينشئ المثال التالي التوجيه `@datetime($var)` الذي ينسّق المتغير `$var` المعطى، والذي ينبغي أن يكون نسخة من `DateTime`:
+ينشئ المثال التالي الـ directive `@datetime($var)` الذي ينسّق المتغير `$var` المعطى، والذي ينبغي أن يكون نسخة (instance) من `DateTime`:
 
 ```php
 <?php
@@ -2036,21 +2036,21 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-كما ترى، سنربط التابع `format` بأي تعبير يُمرَّر إلى التوجيه. لذا ستكون شيفرة PHP النهائية التي يولّدها هذا التوجيه في هذا المثال:
+كما ترى، سنربط الدالة `format` بأي تعبير يُمرَّر إلى الـ directive. لذا ستكون شيفرة PHP النهائية التي يولّدها هذا الـ directive في هذا المثال:
 
 ```php
 <?php echo ($var)->format('m/d/Y H:i'); ?>
 ```
 
 > [!WARNING]
-> بعد تحديث منطق توجيه Blade، ستحتاج إلى حذف جميع عروض Blade المخزَّنة مؤقتًا. ويمكن إزالة عروض Blade المخزَّنة مؤقتًا باستخدام أمر Artisan المسمى `view:clear`.
+> بعد تحديث منطق Blade directive، ستحتاج إلى حذف جميع الـ Blade views المحفوظة في الـ cache. ويمكن إزالة الـ Blade views المحفوظة في الـ cache باستخدام أمر Artisan المسمى `view:clear`.
 
 <a name="custom-echo-handlers"></a>
 ### معالجات الطباعة المخصصة
 
-إذا حاولت «طباعة» كائن باستخدام Blade، فسيُستدعى التابع `__toString` في الكائن. والتابع [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) هو أحد «التوابع السحرية» المضمَّنة في PHP. لكنك قد لا تتحكم أحيانًا في التابع `__toString` في صنف معيّن، كأن ينتمي الصنف الذي تتعامل معه إلى مكتبة تابعة لجهة خارجية.
+إذا حاولت «طباعة» كائن (object) باستخدام Blade، فستُستدعى الدالة `__toString` في الكائن. والدالة [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) هي إحدى «الدوال السحرية» المضمَّنة في PHP. لكنك قد لا تتحكم أحيانًا في الدالة `__toString` في صنف (class) معيّن، كأن ينتمي الصنف الذي تتعامل معه إلى مكتبة تابعة لجهة خارجية.
 
-في هذه الحالات، يتيح لك Blade تسجيل معالج طباعة مخصص لذلك النوع من الكائنات. ولتحقيق ذلك، ينبغي أن تستدعي التابع `stringable` في Blade. يقبل التابع `stringable` دالة مغلقة. وينبغي أن تحدّد هذه الدالة المغلقة نوع الكائن (type-hint) المسؤولة عن تصييره. وعادةً ما ينبغي استدعاء التابع `stringable` داخل التابع `boot` في الصنف `AppServiceProvider` الخاص بتطبيقك:
+في هذه الحالات، يتيح لك Blade تسجيل معالج طباعة مخصص لذلك النوع من الكائنات. ولتحقيق ذلك، ينبغي أن تستدعي الدالة `stringable` في Blade. تقبل الدالة `stringable` closure. وينبغي أن يحدّد هذا الـ closure النوع (type-hint) الخاص بالكائن الذي يعمل render له. وعادةً ما ينبغي استدعاء الدالة `stringable` داخل الدالة `boot` في الصنف `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -2067,7 +2067,7 @@ public function boot(): void
 }
 ```
 
-بعد تعريف معالج الطباعة المخصص، يمكنك ببساطة طباعة الكائن في قالب Blade:
+بعد تعريف معالج الطباعة المخصص، يمكنك ببساطة طباعة الكائن في Blade template:
 
 ```blade
 Cost: {{ $money }}
@@ -2076,7 +2076,7 @@ Cost: {{ $money }}
 <a name="custom-if-statements"></a>
 ### عبارات if المخصصة
 
-تكون برمجة توجيه مخصص أحيانًا أكثر تعقيدًا من اللازم عند تعريف عبارات شرطية مخصصة بسيطة. ولهذا السبب، يوفّر Blade التابع `Blade::if` الذي يتيح لك تعريف توجيهات شرطية مخصصة بسرعة باستخدام الدوال المغلقة. فمثلًا، لنعرّف شرطًا مخصصًا يتحقق من «القرص» (disk) الافتراضي المعدّ للتطبيق. يمكننا فعل ذلك في التابع `boot` في `AppServiceProvider`:
+تكون برمجة directive مخصص أحيانًا أكثر تعقيدًا من اللازم عند تعريف عبارات شرطية مخصصة بسيطة. ولهذا السبب، يوفّر Blade الدالة `Blade::if` التي تتيح لك تعريف directives شرطية مخصصة بسرعة باستخدام الـ closures. فمثلًا، لنعرّف شرطًا مخصصًا يتحقق من الـ disk الافتراضي المعدّ للتطبيق. يمكننا فعل ذلك في الدالة `boot` في `AppServiceProvider`:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -2092,7 +2092,7 @@ public function boot(): void
 }
 ```
 
-بعد تعريف الشرط المخصص، يمكنك استخدامه داخل قوالبك:
+بعد تعريف الشرط المخصص، يمكنك استخدامه داخل الـ templates:
 
 ```blade
 @disk('local')

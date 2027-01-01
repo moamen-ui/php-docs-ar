@@ -4,12 +4,12 @@
 - [ترقية Cashier](#upgrading-cashier)
 - [التثبيت](#installation)
 - [الإعدادات](#configuration)
-    - [النموذج القابل للفوترة](#billable-model)
+    - [الـ model القابل للفوترة](#billable-model)
     - [مفاتيح API](#api-keys)
     - [إعداد العملة](#currency-configuration)
     - [إعداد الضرائب](#tax-configuration)
-    - [التسجيل (Logging)](#logging)
-    - [استخدام نماذج مخصصة](#using-custom-models)
+    - [التسجيل](#logging)
+    - [استخدام models مخصصة](#using-custom-models)
 - [بداية سريعة](#quickstart)
     - [بيع المنتجات](#quickstart-selling-products)
     - [بيع الاشتراكات](#quickstart-selling-subscriptions)
@@ -44,7 +44,7 @@
     - [مع طلب طريقة الدفع مسبقًا](#with-payment-method-up-front)
     - [دون طلب طريقة الدفع مسبقًا](#without-payment-method-up-front)
     - [تمديد الفترات التجريبية](#extending-trials)
-- [معالجة webhooks الخاصة بـStripe](#handling-stripe-webhooks)
+- [معالجة webhooks الخاصة بـ Stripe](#handling-stripe-webhooks)
     - [تعريف معالجات أحداث webhook](#defining-webhook-event-handlers)
     - [التحقق من توقيعات webhook](#verifying-webhook-signatures)
 - [عمليات الدفع الفردية](#single-charges)
@@ -57,7 +57,7 @@
     - [الفواتير القادمة](#upcoming-invoices)
     - [معاينة فواتير الاشتراك](#previewing-subscription-invoices)
     - [إنشاء فواتير PDF](#generating-invoice-pdfs)
-- [الدفع (Checkout)](#checkout)
+- [الدفع عبر Checkout](#checkout)
     - [الدفع للمنتجات](#product-checkouts)
     - [الدفع لعملية فردية](#single-charge-checkouts)
     - [الدفع للاشتراكات](#subscription-checkouts)
@@ -74,7 +74,7 @@
 <a name="introduction"></a>
 ## مقدمة
 
-يوفّر [Laravel Cashier Stripe](https://github.com/laravel/cashier-stripe) واجهة سلسة (fluent) ومعبّرة للتعامل مع خدمات فوترة الاشتراكات في [Stripe](https://stripe.com). فهو يتولى تقريبًا كل الشيفرة المتكررة (boilerplate) لفوترة الاشتراكات التي تخشى كتابتها. وإلى جانب إدارة الاشتراكات الأساسية، يستطيع Cashier التعامل مع القسائم (coupons)، وتبديل الاشتراكات، و«كميات» الاشتراك، وفترات السماح عند الإلغاء، بل وإنشاء فواتير بصيغة PDF.
+يوفّر [Laravel Cashier Stripe](https://github.com/laravel/cashier-stripe) واجهة (interface) سلسة (fluent) ومعبّرة للتعامل مع خدمات فوترة الاشتراكات في [Stripe](https://stripe.com). فهو يتولى تقريبًا كل شيفرة الـ boilerplate الخاصة بفوترة الاشتراكات التي تخشى كتابتها. وإلى جانب إدارة الاشتراكات الأساسية، يستطيع Cashier التعامل مع القسائم (coupons)، وتبديل الاشتراكات، و«كميات» الاشتراك، وفترات السماح عند الإلغاء، بل وإنشاء فواتير بصيغة PDF.
 
 <a name="upgrading-cashier"></a>
 ## ترقية Cashier
@@ -82,30 +82,30 @@
 عند الترقية إلى إصدار جديد من Cashier، من المهم أن تراجع [دليل الترقية](https://github.com/laravel/cashier-stripe/blob/16.x/UPGRADE.md) بعناية.
 
 > [!WARNING]
-> يستخدم Cashier إصدار واجهة Stripe API الذي تحدّده النسخة المثبّتة لديك من حزمة `stripe/stripe-php`. فعلى سبيل المثال، تستخدم الحزمة `stripe/stripe-php` بإصدارها 21.x إصدار واجهة Stripe API `2026-08-26.dahlia`. ولأن الإصدار الرئيسي الجديد من حزمة Stripe يستهدف عادةً إصدارًا جديدًا من واجهة Stripe API، يجب أن تراجع [سجل تغييرات واجهة Stripe API](https://docs.stripe.com/changelog) قبل ترقية `stripe/stripe-php` إلى إصدار رئيسي جديد.
+> يستخدم Cashier إصدار Stripe API الذي تحدّده النسخة المثبّتة لديك من الـ SDK `stripe/stripe-php`. فعلى سبيل المثال، يستخدم الـ SDK `stripe/stripe-php` بإصداره 21.x إصدار Stripe API `2026-08-26.dahlia`. ولأن الإصدار الرئيسي الجديد من الـ SDK الخاص بـ Stripe يستهدف عادةً إصدارًا جديدًا من Stripe API، يجب أن تراجع [سجل تغييرات Stripe API](https://docs.stripe.com/changelog) قبل ترقية `stripe/stripe-php` إلى إصدار رئيسي جديد.
 
 <a name="installation"></a>
 ## التثبيت
 
-أولًا، ثبّت حزمة Cashier الخاصة بـStripe باستخدام مدير الحزم Composer:
+أولًا، ثبّت الـ package الخاص بـ Cashier لـ Stripe باستخدام مدير الـ packages Composer:
 
 ```shell
 composer require laravel/cashier
 ```
 
-بعد تثبيت الحزمة، انشر تهجيرات (migrations) Cashier باستخدام أمر Artisan `vendor:publish`:
+بعد تثبيت الـ package، انشر الـ migrations الخاصة بـ Cashier باستخدام أمر Artisan `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --tag="cashier-migrations"
 ```
 
-ثم نفّذ تهجيرات قاعدة البيانات:
+ثم شغّل الـ migrations الخاصة بقاعدة البيانات:
 
 ```shell
 php artisan migrate
 ```
 
-ستضيف تهجيرات Cashier عدة أعمدة إلى جدول `users`. كما ستنشئ جدول `subscriptions` جديدًا لحفظ جميع اشتراكات عملائك، وجدول `subscription_items` للاشتراكات التي تضم عدة أسعار.
+ستضيف الـ migrations الخاصة بـ Cashier عدة أعمدة إلى جدول `users`. كما ستنشئ جدول `subscriptions` جديدًا لحفظ جميع اشتراكات عملائك، وجدول `subscription_items` للاشتراكات التي تضم عدة أسعار.
 
 وإن شئت، يمكنك أيضًا نشر ملف إعدادات Cashier باستخدام أمر Artisan `vendor:publish`:
 
@@ -113,7 +113,7 @@ php artisan migrate
 php artisan vendor:publish --tag="cashier-config"
 ```
 
-وأخيرًا، لضمان أن يتعامل Cashier مع جميع أحداث Stripe بالشكل الصحيح، تذكّر أن [تضبط معالجة webhook في Cashier](#handling-stripe-webhooks).
+وأخيرًا، لضمان أن يتعامل Cashier مع جميع أحداث (event) Stripe بالشكل الصحيح، تذكّر أن [تضبط معالجة webhook في Cashier](#handling-stripe-webhooks).
 
 > [!WARNING]
 > توصي Stripe بأن يكون أي عمود يُستخدم لتخزين معرّفات Stripe حسّاسًا لحالة الأحرف. لذلك يجب أن تتأكد من ضبط ترتيب المقارنة (collation) للعمود `stripe_id` على `utf8_bin` عند استخدام MySQL. يمكنك الاطلاع على مزيد من المعلومات في [توثيق Stripe](https://stripe.com/docs/upgrades#what-changes-does-stripe-consider-to-be-backwards-compatible).
@@ -122,9 +122,9 @@ php artisan vendor:publish --tag="cashier-config"
 ## الإعدادات
 
 <a name="billable-model"></a>
-### النموذج القابل للفوترة
+### الـ model القابل للفوترة
 
-قبل استخدام Cashier، أضف السمة (trait) `Billable` إلى تعريف النموذج القابل للفوترة. وعادةً سيكون هذا النموذج `App\Models\User`. توفّر هذه السمة توابع متعددة تتيح لك تنفيذ مهام الفوترة الشائعة، مثل إنشاء الاشتراكات، وتطبيق القسائم، وتحديث بيانات طريقة الدفع:
+قبل استخدام Cashier، أضف الـ trait `Billable` إلى تعريف الـ model القابل للفوترة. وعادةً سيكون هذا الـ model `App\Models\User`. يوفّر هذا الـ trait دوال متعددة تتيح لك تنفيذ مهام الفوترة الشائعة، مثل إنشاء الاشتراكات، وتطبيق القسائم، وتحديث بيانات طريقة الدفع:
 
 ```php
 use Laravel\Cashier\Billable;
@@ -135,7 +135,7 @@ class User extends Authenticatable
 }
 ```
 
-يفترض Cashier أن النموذج القابل للفوترة هو الصنف `App\Models\User` الذي يأتي مع Laravel. وإذا أردت تغيير ذلك، فيمكنك تحديد نموذج آخر عبر التابع `useCustomerModel`. وعادةً يجب استدعاء هذا التابع داخل التابع `boot` في الصنف `AppServiceProvider`:
+يفترض Cashier أن الـ model القابل للفوترة هو الصنف `App\Models\User` الذي يأتي مع Laravel. وإذا أردت تغيير ذلك، فيمكنك تحديد model آخر عبر الدالة `useCustomerModel`. وعادةً يجب استدعاء هذه الدالة داخل الدالة `boot` في الصنف `AppServiceProvider`:
 
 ```php
 use App\Models\Cashier\User;
@@ -151,7 +151,7 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> إذا كنت تستخدم نموذجًا غير النموذج `App\Models\User` الذي يوفّره Laravel، فستحتاج إلى نشر [تهجيرات Cashier](#installation) وتعديلها لتطابق اسم جدول النموذج البديل.
+> إذا كنت تستخدم model غير الـ model `App\Models\User` الذي يوفّره Laravel، فستحتاج إلى نشر [الـ migrations الخاصة بـ Cashier](#installation) وتعديلها لتطابق اسم جدول الـ model البديل.
 
 <a name="api-keys"></a>
 ### مفاتيح API
@@ -183,12 +183,12 @@ CASHIER_CURRENCY_LOCALE=nl_BE
 ```
 
 > [!WARNING]
-> لاستخدام لغات محلية غير `en`، تأكد من تثبيت امتداد PHP `ext-intl` وإعداده على خادمك.
+> لاستخدام لغات محلية غير `en`، تأكد من تثبيت امتداد PHP `ext-intl` وإعداده على خادمك (server).
 
 <a name="tax-configuration"></a>
 ### إعداد الضرائب
 
-بفضل [Stripe Tax](https://stripe.com/tax)، يمكن حساب الضرائب تلقائيًا لجميع الفواتير التي تنشئها Stripe. يمكنك تفعيل الحساب التلقائي للضرائب باستدعاء التابع `calculateTaxes` داخل التابع `boot` في الصنف `App\Providers\AppServiceProvider` الخاص بتطبيقك:
+بفضل [Stripe Tax](https://stripe.com/tax)، يمكن حساب الضرائب تلقائيًا لجميع الفواتير التي تنشئها Stripe. يمكنك تفعيل الحساب التلقائي للضرائب باستدعاء الدالة `calculateTaxes` داخل الدالة `boot` في الصنف `App\Providers\AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Laravel\Cashier\Cashier;
@@ -204,23 +204,23 @@ public function boot(): void
 
 بعد تفعيل حساب الضرائب، ستُحسب الضرائب تلقائيًا لأي اشتراكات جديدة ولأي فواتير تُنشأ لمرة واحدة.
 
-ولكي تعمل هذه الميزة بشكل صحيح، يجب مزامنة بيانات الفوترة الخاصة بالعميل، مثل اسمه وعنوانه ومعرّفه الضريبي، مع Stripe. يمكنك استخدام توابع [مزامنة بيانات العميل](#syncing-customer-data-with-stripe) و[المعرّف الضريبي](#tax-ids) التي يوفّرها Cashier لتحقيق ذلك.
+ولكي تعمل هذه الميزة بشكل صحيح، يجب مزامنة بيانات الفوترة الخاصة بالعميل، مثل اسمه وعنوانه ومعرّفه الضريبي، مع Stripe. يمكنك استخدام دوال [مزامنة بيانات العميل](#syncing-customer-data-with-stripe) و[المعرّف الضريبي](#tax-ids) التي يوفّرها Cashier لتحقيق ذلك.
 
 <a name="logging"></a>
-### التسجيل (Logging)
+### التسجيل
 
-يتيح لك Cashier تحديد قناة السجل التي تُستخدم عند تسجيل أخطاء Stripe الفادحة. يمكنك تحديد قناة السجل بتعريف متغير البيئة `CASHIER_LOGGER` في ملف `.env` الخاص بتطبيقك:
+يتيح لك Cashier تحديد الـ log channel الذي يُستخدم عند تسجيل أخطاء Stripe الفادحة. يمكنك تحديد الـ log channel بتعريف متغير البيئة `CASHIER_LOGGER` في ملف `.env` الخاص بتطبيقك:
 
 ```ini
 CASHIER_LOGGER=stack
 ```
 
-أما الاستثناءات الناتجة عن استدعاءات Stripe API فستُسجَّل عبر قناة السجل الافتراضية في تطبيقك.
+أما الاستثناءات (exception) الناتجة عن استدعاءات Stripe API فستُسجَّل عبر الـ log channel الافتراضي في تطبيقك.
 
 <a name="using-custom-models"></a>
-### استخدام نماذج مخصصة
+### استخدام models مخصصة
 
-يمكنك توسيع النماذج التي يستخدمها Cashier داخليًا بتعريف نموذج خاص بك يوسّع النموذج المقابل في Cashier:
+يمكنك توسيع الـ models التي يستخدمها Cashier داخليًا بتعريف model خاص بك يوسّع الـ model المقابل في Cashier:
 
 ```php
 use Laravel\Cashier\Subscription as CashierSubscription;
@@ -231,7 +231,7 @@ class Subscription extends CashierSubscription
 }
 ```
 
-بعد تعريف نموذجك، يمكنك توجيه Cashier إلى استخدام النموذج المخصص عبر الصنف `Laravel\Cashier\Cashier`. وعادةً يجب أن تُعلِم Cashier بنماذجك المخصصة داخل التابع `boot` في الصنف `App\Providers\AppServiceProvider` الخاص بتطبيقك:
+بعد تعريف الـ model، يمكنك توجيه Cashier إلى استخدام الـ model المخصص عبر الصنف `Laravel\Cashier\Cashier`. وعادةً يجب أن تُعلِم Cashier بالـ models المخصصة داخل الدالة `boot` في الصنف `App\Providers\AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use App\Models\Cashier\Subscription;
@@ -258,7 +258,7 @@ public function boot(): void
 
 قد يبدو تقديم الفوترة للمنتجات والاشتراكات عبر تطبيقك أمرًا مخيفًا. لكن بفضل Cashier و[Stripe Checkout](https://stripe.com/payments/checkout)، يمكنك بسهولة بناء تكاملات دفع حديثة ومتينة.
 
-لتحصيل المال من العملاء مقابل منتجات غير متكررة تُدفع مرة واحدة، سنستخدم Cashier لتوجيه العملاء إلى Stripe Checkout، حيث يُدخلون بيانات الدفع ويؤكدون عملية الشراء. وبعد إتمام الدفع عبر Checkout، يُعاد توجيه العميل إلى رابط نجاح تختاره داخل تطبيقك:
+لتحصيل المال من العملاء مقابل منتجات غير متكررة تُدفع مرة واحدة، سنستخدم Cashier لتوجيه العملاء إلى Stripe Checkout، حيث يُدخلون بيانات الدفع ويؤكدون عملية الشراء. وبعد إتمام الدفع عبر Checkout، تعمل Stripe redirect للعميل إلى رابط نجاح تختاره داخل تطبيقك:
 
 ```php
 use Illuminate\Http\Request;
@@ -278,16 +278,16 @@ Route::view('/checkout/success', 'checkout.success')->name('checkout-success');
 Route::view('/checkout/cancel', 'checkout.cancel')->name('checkout-cancel');
 ```
 
-كما ترى في المثال أعلاه، سنستخدم التابع `checkout` الذي يوفّره Cashier لإعادة توجيه العميل إلى Stripe Checkout من أجل «معرّف سعر» (price identifier) معيّن. وعند استخدام Stripe، تشير «الأسعار» (prices) إلى [الأسعار المعرّفة لمنتجات محددة](https://stripe.com/docs/products-prices/how-products-and-prices-work).
+كما ترى في المثال أعلاه، سنستخدم الدالة `checkout` التي يوفّرها Cashier لعمل redirect للعميل إلى Stripe Checkout من أجل «معرّف سعر» (price identifier) معيّن. وعند استخدام Stripe، تشير «الأسعار» (prices) إلى [الأسعار المعرّفة لمنتجات محددة](https://stripe.com/docs/products-prices/how-products-and-prices-work).
 
-عند الحاجة، سينشئ التابع `checkout` تلقائيًا عميلًا في Stripe ويربط سجل عميل Stripe ذاك بالمستخدم المقابل في قاعدة بيانات تطبيقك. وبعد إكمال جلسة الدفع، يُعاد توجيه العميل إلى صفحة نجاح أو إلغاء مخصصة يمكنك أن تعرض فيها رسالة توضيحية له.
+عند الحاجة، ستنشئ الدالة `checkout` تلقائيًا عميلًا في Stripe وتربط سجل عميل Stripe ذاك بالمستخدم المقابل في قاعدة بيانات تطبيقك. وبعد إكمال جلسة الدفع، تعمل Stripe redirect للعميل إلى صفحة نجاح أو إلغاء مخصصة يمكنك أن تعرض فيها رسالة توضيحية له.
 
 <a name="providing-meta-data-to-stripe-checkout"></a>
-#### تمرير بيانات وصفية إلى Stripe Checkout
+#### تمرير metadata إلى Stripe Checkout
 
-عند بيع المنتجات، من الشائع تتبّع الطلبات المكتملة والمنتجات المشتراة عبر النموذجين `Cart` و`Order` اللذين يعرّفهما تطبيقك. وعند إعادة توجيه العملاء إلى Stripe Checkout لإتمام عملية شراء، قد تحتاج إلى تمرير معرّف طلب موجود لتتمكن من ربط عملية الشراء المكتملة بالطلب المقابل عندما يعود العميل إلى تطبيقك.
+عند بيع المنتجات، من الشائع تتبّع الطلبات المكتملة والمنتجات المشتراة عبر الـ models `Cart` و`Order` التي يعرّفها تطبيقك. وعند عمل redirect للعملاء إلى Stripe Checkout لإتمام عملية شراء، قد تحتاج إلى تمرير معرّف طلب موجود لتتمكن من ربط عملية الشراء المكتملة بالطلب المقابل عندما يعود العميل إلى تطبيقك.
 
-ولتحقيق ذلك، يمكنك تمرير مصفوفة `metadata` إلى التابع `checkout`. لنتخيل أن طلبًا `Order` معلّقًا يُنشأ داخل تطبيقنا عندما يبدأ المستخدم عملية الدفع. تذكّر أن النموذجين `Cart` و`Order` في هذا المثال توضيحيان فقط ولا يوفّرهما Cashier، ولك حرية تنفيذ هذه المفاهيم بما يناسب احتياجات تطبيقك:
+ولتحقيق ذلك، يمكنك تمرير مصفوفة (array) `metadata` إلى الدالة `checkout`. لنتخيل أن طلبًا `Order` معلّقًا يُنشأ داخل تطبيقنا عندما يبدأ المستخدم عملية الدفع. تذكّر أن الـ models `Cart` و`Order` في هذا المثال توضيحية فقط ولا يوفّرها Cashier، ولك حرية تنفيذ هذه المفاهيم بما يناسب احتياجات تطبيقك:
 
 ```php
 use App\Models\Cart;
@@ -309,9 +309,9 @@ Route::get('/cart/{cart}/checkout', function (Request $request, Cart $cart) {
 })->name('checkout');
 ```
 
-كما ترى في المثال أعلاه، عندما يبدأ المستخدم عملية الدفع، نمرّر إلى التابع `checkout` جميع معرّفات أسعار Stripe المرتبطة بالسلة / الطلب. وبالطبع، يقع على عاتق تطبيقك ربط هذه العناصر بـ«سلة التسوق» أو بالطلب عندما يضيفها العميل. كما نمرّر معرّف الطلب إلى جلسة Stripe Checkout عبر المصفوفة `metadata`. وأخيرًا، أضفنا متغير القالب `CHECKOUT_SESSION_ID` إلى مسار النجاح الخاص بـCheckout. وعندما تعيد Stripe توجيه العملاء إلى تطبيقك، سيُملأ متغير القالب هذا تلقائيًا بمعرّف جلسة Checkout.
+كما ترى في المثال أعلاه، عندما يبدأ المستخدم عملية الدفع، نمرّر إلى الدالة `checkout` جميع معرّفات أسعار Stripe المرتبطة بالسلة / الطلب. وبالطبع، يقع على عاتق تطبيقك ربط هذه العناصر بـ«سلة التسوق» أو بالطلب عندما يضيفها العميل. كما نمرّر معرّف الطلب إلى جلسة Stripe Checkout عبر المصفوفة `metadata`. وأخيرًا، أضفنا متغير (variable) الـ template `CHECKOUT_SESSION_ID` إلى الـ route الخاص بنجاح Checkout. وعندما تعمل Stripe redirect للعملاء إلى تطبيقك، سيُملأ متغير الـ template هذا تلقائيًا بمعرّف جلسة Checkout.
 
-بعد ذلك، لنبنِ مسار النجاح الخاص بـCheckout. هذا هو المسار الذي يُعاد توجيه المستخدمين إليه بعد إتمام عملية الشراء عبر Stripe Checkout. وداخل هذا المسار، يمكننا جلب معرّف جلسة Stripe Checkout وكائن Stripe Checkout المرتبط به للوصول إلى البيانات الوصفية التي مررناها وتحديث طلب العميل وفقًا لذلك:
+بعد ذلك، لنبنِ الـ route الخاص بنجاح Checkout. هذا هو الـ route الذي تعمل Stripe redirect للمستخدمين إليه بعد إتمام عملية الشراء عبر Stripe Checkout. وداخل هذا الـ route، يمكننا جلب معرّف جلسة Stripe Checkout وكائن (object) Stripe Checkout المرتبط به للوصول إلى الـ metadata الذي مررناه وتحديث طلب العميل وفقًا لذلك:
 
 ```php
 use App\Models\Order;
@@ -353,7 +353,7 @@ Route::get('/checkout/success', function (Request $request) {
 
 لتعلّم كيفية بيع الاشتراكات باستخدام Cashier وStripe Checkout، لنأخذ مثالًا بسيطًا لخدمة اشتراك لها خطة أساسية شهرية (`price_basic_monthly`) وسنوية (`price_basic_yearly`). يمكن تجميع هذين السعرين تحت منتج «Basic» (`pro_basic`) في لوحة تحكم Stripe. وبالإضافة إلى ذلك، قد تقدّم خدمة الاشتراك لدينا خطة Expert باسم `pro_expert`.
 
-أولًا، لنكتشف كيف يمكن للعميل أن يشترك في خدماتنا. بالطبع، يمكنك أن تتخيل أن العميل ينقر زر «اشترك» للخطة الأساسية في صفحة الأسعار بتطبيقنا. يجب أن يوجّه هذا الزر أو الرابط المستخدم إلى مسار في Laravel ينشئ جلسة Stripe Checkout للخطة التي اختارها:
+أولًا، لنكتشف كيف يمكن للعميل أن يشترك في خدماتنا. بالطبع، يمكنك أن تتخيل أن العميل ينقر زر «اشترك» للخطة الأساسية في صفحة الأسعار بتطبيقنا. يجب أن يوجّه هذا الزر أو الرابط المستخدم إلى route في Laravel ينشئ جلسة Stripe Checkout للخطة التي اختارها:
 
 ```php
 use Illuminate\Http\Request;
@@ -370,9 +370,9 @@ Route::get('/subscription-checkout', function (Request $request) {
 });
 ```
 
-كما ترى في المثال أعلاه، سنعيد توجيه العميل إلى جلسة Stripe Checkout تتيح له الاشتراك في خطتنا الأساسية. وبعد نجاح الدفع أو إلغائه، يُعاد توجيه العميل إلى الرابط الذي مررناه إلى التابع `checkout`. ولمعرفة متى بدأ اشتراكه فعليًا (لأن بعض طرق الدفع تحتاج إلى بضع ثوانٍ للمعالجة)، سنحتاج أيضًا إلى [ضبط معالجة webhook في Cashier](#handling-stripe-webhooks).
+كما ترى في المثال أعلاه، سنعمل redirect للعميل إلى جلسة Stripe Checkout تتيح له الاشتراك في خطتنا الأساسية. وبعد نجاح الدفع أو إلغائه، تعمل Stripe redirect للعميل إلى الرابط الذي مررناه إلى الدالة `checkout`. ولمعرفة متى بدأ اشتراكه فعليًا (لأن بعض طرق الدفع تحتاج إلى بضع ثوانٍ للمعالجة)، سنحتاج أيضًا إلى [ضبط معالجة webhook في Cashier](#handling-stripe-webhooks).
 
-الآن وقد صار بإمكان العملاء بدء الاشتراكات، نحتاج إلى تقييد أجزاء معينة من تطبيقنا بحيث لا يصل إليها إلا المشتركون. وبالطبع، يمكننا دائمًا معرفة حالة اشتراك المستخدم الحالية عبر التابع `subscribed` الذي توفّره السمة (trait) `Billable` في Cashier:
+الآن وقد صار بإمكان العملاء بدء الاشتراكات، نحتاج إلى تقييد أجزاء معينة من تطبيقنا بحيث لا يصل إليها إلا المشتركون. وبالطبع، يمكننا دائمًا معرفة حالة اشتراك المستخدم الحالية عبر الدالة `subscribed` التي يوفّرها الـ trait `Billable` في Cashier:
 
 ```blade
 @if ($user->subscribed())
@@ -393,9 +393,9 @@ Route::get('/subscription-checkout', function (Request $request) {
 ```
 
 <a name="quickstart-building-a-subscribed-middleware"></a>
-#### بناء برمجية وسيطة للمشتركين
+#### بناء middleware للمشتركين
 
-لتسهيل الأمر، قد ترغب في إنشاء [برمجية وسيطة (middleware)](/docs/{{version}}/middleware) تحدد ما إذا كان الطلب الوارد من مستخدم مشترك. وبعد تعريف هذه البرمجية الوسيطة، يمكنك بسهولة إسنادها إلى مسار لمنع المستخدمين غير المشتركين من الوصول إليه:
+لتسهيل الأمر، قد ترغب في إنشاء [middleware](/docs/{{version}}/middleware) يحدد ما إذا كان الطلب (request) الوارد من مستخدم مشترك. وبعد تعريف هذا الـ middleware، يمكنك بسهولة إسناده إلى route لمنع المستخدمين غير المشتركين من الوصول إليه:
 
 ```php
 <?php
@@ -423,7 +423,7 @@ class Subscribed
 }
 ```
 
-بعد تعريف البرمجية الوسيطة، يمكنك إسنادها إلى مسار:
+بعد تعريف الـ middleware، يمكنك إسناده إلى route:
 
 ```php
 use App\Http\Middleware\Subscribed;
@@ -438,7 +438,7 @@ Route::get('/dashboard', function () {
 
 بالطبع، قد يرغب العملاء في تغيير خطة اشتراكهم إلى منتج آخر أو «مستوى» آخر. وأسهل طريقة للسماح بذلك هي توجيه العملاء إلى [بوابة فوترة العملاء](https://stripe.com/docs/no-code/customer-portal) من Stripe، وهي واجهة مستخدم مستضافة تتيح للعملاء تنزيل الفواتير وتحديث طريقة الدفع وتغيير خطط الاشتراك.
 
-أولًا، عرّف رابطًا أو زرًا داخل تطبيقك يوجّه المستخدمين إلى مسار في Laravel سنستخدمه لبدء جلسة بوابة الفوترة:
+أولًا، عرّف رابطًا أو زرًا داخل تطبيقك يوجّه المستخدمين إلى route في Laravel سنستخدمه لبدء جلسة بوابة الفوترة:
 
 ```blade
 <a href="{{ route('billing') }}">
@@ -446,7 +446,7 @@ Route::get('/dashboard', function () {
 </a>
 ```
 
-بعد ذلك، لنعرّف المسار الذي يبدأ جلسة بوابة فوترة العملاء في Stripe ويعيد توجيه المستخدم إلى البوابة. يقبل التابع `redirectToBillingPortal` الرابط الذي يجب أن يعود إليه المستخدمون عند الخروج من البوابة:
+بعد ذلك، لنعرّف الـ route الذي يبدأ جلسة بوابة فوترة العملاء في Stripe ويعمل redirect للمستخدم إلى البوابة. تقبل الدالة `redirectToBillingPortal` الرابط الذي يجب أن يعود إليه المستخدمون عند الخروج من البوابة:
 
 ```php
 use Illuminate\Http\Request;
@@ -457,7 +457,7 @@ Route::get('/billing', function (Request $request) {
 ```
 
 > [!NOTE]
-> ما دمت قد ضبطت معالجة webhook في Cashier، فسيحافظ Cashier تلقائيًا على تزامن جداول قاعدة بيانات تطبيقك المرتبطة بـCashier عبر فحص webhooks الواردة من Stripe. فعلى سبيل المثال، عندما يلغي المستخدم اشتراكه عبر بوابة فوترة العملاء في Stripe، سيستقبل Cashier الـwebhook المقابل ويعلّم الاشتراك بأنه «ملغى» في قاعدة بيانات تطبيقك.
+> ما دمت قد ضبطت معالجة webhook في Cashier، فسيحافظ Cashier تلقائيًا على تزامن جداول قاعدة بيانات تطبيقك المرتبطة بـ Cashier عبر فحص webhooks الواردة من Stripe. فعلى سبيل المثال، عندما يلغي المستخدم اشتراكه عبر بوابة فوترة العملاء في Stripe، سيستقبل Cashier الـ webhook المقابل ويعلّم الاشتراك بأنه «ملغى» في قاعدة بيانات تطبيقك.
 
 <a name="customers"></a>
 ## العملاء
@@ -465,7 +465,7 @@ Route::get('/billing', function (Request $request) {
 <a name="retrieving-customers"></a>
 ### جلب العملاء
 
-يمكنك جلب عميل بمعرّف Stripe الخاص به باستخدام التابع `Cashier::findBillable`. يُرجع هذا التابع نسخة من النموذج القابل للفوترة:
+يمكنك جلب عميل بمعرّف Stripe الخاص به باستخدام الدالة `Cashier::findBillable`. تُرجع هذه الدالة نسخة (instance) من الـ model القابل للفوترة:
 
 ```php
 use Laravel\Cashier\Cashier;
@@ -476,25 +476,25 @@ $user = Cashier::findBillable($stripeId);
 <a name="creating-customers"></a>
 ### إنشاء العملاء
 
-أحيانًا قد ترغب في إنشاء عميل في Stripe دون بدء اشتراك. يمكنك فعل ذلك باستخدام التابع `createAsStripeCustomer`:
+أحيانًا قد ترغب في إنشاء عميل في Stripe دون بدء اشتراك. يمكنك فعل ذلك باستخدام الدالة `createAsStripeCustomer`:
 
 ```php
 $stripeCustomer = $user->createAsStripeCustomer();
 ```
 
-بعد إنشاء العميل في Stripe، يمكنك بدء اشتراك في وقت لاحق. ويمكنك تقديم مصفوفة `$options` اختيارية لتمرير أي [معاملات إنشاء عميل أخرى تدعمها Stripe API](https://stripe.com/docs/api/customers/create):
+بعد إنشاء العميل في Stripe، يمكنك بدء اشتراك في وقت لاحق. ويمكنك تقديم مصفوفة (array) `$options` اختيارية لتمرير أي [معاملات (parameter) إنشاء عميل أخرى تدعمها Stripe API](https://stripe.com/docs/api/customers/create):
 
 ```php
 $stripeCustomer = $user->createAsStripeCustomer($options);
 ```
 
-يمكنك استخدام التابع `asStripeCustomer` إذا أردت إرجاع كائن عميل Stripe للنموذج القابل للفوترة:
+يمكنك استخدام الدالة `asStripeCustomer` إذا أردت إرجاع كائن (object) عميل Stripe للـ model القابل للفوترة:
 
 ```php
 $stripeCustomer = $user->asStripeCustomer();
 ```
 
-ويمكن استخدام التابع `createOrGetStripeCustomer` إذا أردت جلب كائن عميل Stripe لنموذج قابل للفوترة معيّن وأنت لست متأكدًا مما إذا كان هذا النموذج عميلًا في Stripe بالفعل. سينشئ هذا التابع عميلًا جديدًا في Stripe إذا لم يكن موجودًا:
+ويمكن استخدام الدالة `createOrGetStripeCustomer` إذا أردت جلب كائن عميل Stripe لـ model قابل للفوترة معيّن وأنت لست متأكدًا مما إذا كان هذا الـ model عميلًا في Stripe بالفعل. ستنشئ هذه الدالة عميلًا جديدًا في Stripe إذا لم يكن موجودًا:
 
 ```php
 $stripeCustomer = $user->createOrGetStripeCustomer();
@@ -503,7 +503,7 @@ $stripeCustomer = $user->createOrGetStripeCustomer();
 <a name="updating-customers"></a>
 ### تحديث العملاء
 
-أحيانًا قد ترغب في تحديث عميل Stripe مباشرةً بمعلومات إضافية. يمكنك فعل ذلك باستخدام التابع `updateStripeCustomer`. يقبل هذا التابع مصفوفة من [خيارات تحديث العميل التي تدعمها Stripe API](https://stripe.com/docs/api/customers/update):
+أحيانًا قد ترغب في تحديث عميل Stripe مباشرةً بمعلومات إضافية. يمكنك فعل ذلك باستخدام الدالة `updateStripeCustomer`. تقبل هذه الدالة مصفوفة (array) من [خيارات تحديث العميل التي تدعمها Stripe API](https://stripe.com/docs/api/customers/update):
 
 ```php
 $stripeCustomer = $user->updateStripeCustomer($options);
@@ -512,25 +512,25 @@ $stripeCustomer = $user->updateStripeCustomer($options);
 <a name="balances"></a>
 ### الأرصدة
 
-تتيح لك Stripe إضافة مبلغ إلى «رصيد» العميل أو خصمه منه. وسيُضاف هذا الرصيد أو يُخصم لاحقًا على الفواتير الجديدة. للتحقق من إجمالي رصيد العميل، يمكنك استخدام التابع `balance` المتاح في نموذجك القابل للفوترة. يُرجع التابع `balance` تمثيلًا نصيًا منسّقًا للرصيد بعملة العميل:
+تتيح لك Stripe إضافة مبلغ إلى «رصيد» العميل أو خصمه منه. وسيُضاف هذا الرصيد أو يُخصم لاحقًا على الفواتير الجديدة. للتحقق من إجمالي رصيد العميل، يمكنك استخدام الدالة `balance` المتاحة في الـ model القابل للفوترة. تُرجع الدالة `balance` تمثيلًا نصيًا منسّقًا للرصيد بعملة العميل:
 
 ```php
 $balance = $user->balance();
 ```
 
-لإضافة مبلغ إلى رصيد العميل، يمكنك تمرير قيمة إلى التابع `creditBalance`. وإن شئت، يمكنك أيضًا تمرير وصف:
+لإضافة مبلغ إلى رصيد العميل، يمكنك تمرير قيمة إلى الدالة `creditBalance`. وإن شئت، يمكنك أيضًا تمرير وصف:
 
 ```php
 $user->creditBalance(500, 'Premium customer top-up.');
 ```
 
-أما تمرير قيمة إلى التابع `debitBalance` فسيخصم من رصيد العميل:
+أما تمرير قيمة إلى الدالة `debitBalance` فسيخصم من رصيد العميل:
 
 ```php
 $user->debitBalance(300, 'Bad usage penalty.');
 ```
 
-ينشئ التابع `applyBalance` معاملات رصيد جديدة للعميل. ويمكنك جلب سجلات هذه المعاملات باستخدام التابع `balanceTransactions`، وهو مفيد لتوفير سجل بالإضافات والخصومات ليراجعه العميل:
+تنشئ الدالة `applyBalance` معاملات رصيد جديدة للعميل. ويمكنك جلب سجلات هذه المعاملات باستخدام الدالة `balanceTransactions`، وهي مفيدة لتوفير سجل بالإضافات والخصومات ليراجعه العميل:
 
 ```php
 // Retrieve all transactions...
@@ -548,7 +548,7 @@ foreach ($transactions as $transaction) {
 <a name="tax-ids"></a>
 ### المعرّفات الضريبية
 
-يوفّر Cashier طريقة سهلة لإدارة المعرّفات الضريبية للعميل. فعلى سبيل المثال، يمكن استخدام التابع `taxIds` لجلب جميع [المعرّفات الضريبية](https://stripe.com/docs/api/customer_tax_ids/object) المسندة إلى عميل في صورة مجموعة (collection):
+يوفّر Cashier طريقة سهلة لإدارة المعرّفات الضريبية للعميل. فعلى سبيل المثال، يمكن استخدام الدالة `taxIds` لجلب جميع [المعرّفات الضريبية](https://stripe.com/docs/api/customer_tax_ids/object) المسندة إلى عميل في صورة collection:
 
 ```php
 $taxIds = $user->taxIds();
@@ -560,15 +560,15 @@ $taxIds = $user->taxIds();
 $taxId = $user->findTaxId('txi_belgium');
 ```
 
-ويمكنك إنشاء معرّف ضريبي جديد بتمرير [نوع](https://stripe.com/docs/api/customer_tax_ids/object#tax_id_object-type) وقيمة صالحين إلى التابع `createTaxId`:
+ويمكنك إنشاء معرّف ضريبي جديد بتمرير [نوع](https://stripe.com/docs/api/customer_tax_ids/object#tax_id_object-type) وقيمة صالحين إلى الدالة `createTaxId`:
 
 ```php
 $taxId = $user->createTaxId('eu_vat', 'BE0123456789');
 ```
 
-يضيف التابع `createTaxId` معرّف ضريبة القيمة المضافة (VAT) إلى حساب العميل فورًا. و[تتحقق Stripe أيضًا من معرّفات VAT](https://stripe.com/docs/invoicing/customer/tax-ids#validation)، لكن هذه العملية غير متزامنة. يمكنك أن تُشعَر بتحديثات التحقق بالاشتراك في حدث webhook `customer.tax_id.updated` وفحص [معامل `verification` الخاص بمعرّفات VAT](https://stripe.com/docs/api/customer_tax_ids/object#tax_id_object-verification). وللمزيد من المعلومات حول معالجة webhooks، يُرجى الرجوع إلى [التوثيق الخاص بتعريف معالجات webhook](#handling-stripe-webhooks).
+تضيف الدالة `createTaxId` معرّف ضريبة القيمة المضافة (VAT) إلى حساب العميل فورًا. و[تتحقق Stripe أيضًا من معرّفات VAT](https://stripe.com/docs/invoicing/customer/tax-ids#validation)، لكن هذه العملية غير متزامنة (asynchronous). يمكنك أن تُشعَر بتحديثات التحقق بعمل subscribe في حدث (event) webhook `customer.tax_id.updated` وفحص [معامل `verification` الخاص بمعرّفات VAT](https://stripe.com/docs/api/customer_tax_ids/object#tax_id_object-verification). وللمزيد من المعلومات حول معالجة webhooks، يُرجى الرجوع إلى [التوثيق الخاص بتعريف معالجات webhook](#handling-stripe-webhooks).
 
-يمكنك حذف معرّف ضريبي باستخدام التابع `deleteTaxId`:
+يمكنك حذف معرّف ضريبي باستخدام الدالة `deleteTaxId`:
 
 ```php
 $user->deleteTaxId('txi_belgium');
@@ -579,7 +579,7 @@ $user->deleteTaxId('txi_belgium');
 
 عادةً، عندما يحدّث مستخدمو تطبيقك أسماءهم أو عناوين بريدهم الإلكتروني أو أي معلومات أخرى تخزّنها Stripe أيضًا، يجب أن تُعلِم Stripe بهذه التحديثات. وبذلك تبقى نسخة Stripe من المعلومات متزامنة مع نسخة تطبيقك.
 
-ولأتمتة ذلك، يمكنك تعريف مستمع حدث (event listener) على نموذجك القابل للفوترة يستجيب للحدث `updated` الخاص بالنموذج. ثم، داخل المستمع، يمكنك استدعاء التابع `syncStripeCustomerDetails` على النموذج:
+ولأتمتة ذلك، يمكنك تعريف event listener على الـ model القابل للفوترة يستجيب للحدث `updated` الخاص بالـ model. ثم، داخل الـ listener، يمكنك استدعاء الدالة `syncStripeCustomerDetails` على الـ model:
 
 ```php
 use App\Models\User;
@@ -598,9 +598,9 @@ protected static function booted(): void
 }
 ```
 
-الآن، في كل مرة يُحدَّث فيها نموذج العميل، ستُزامَن معلوماته مع Stripe. ولتسهيل الأمر، سيزامن Cashier معلومات العميل تلقائيًا مع Stripe عند إنشاء العميل أول مرة.
+الآن، في كل مرة يُحدَّث فيها الـ model الخاص بالعميل، ستُزامَن معلوماته مع Stripe. ولتسهيل الأمر، سيزامن Cashier معلومات العميل تلقائيًا مع Stripe عند إنشاء العميل أول مرة.
 
-يمكنك تخصيص الأعمدة المستخدمة في مزامنة معلومات العميل مع Stripe بتجاوز (override) عدد من التوابع التي يوفّرها Cashier. فعلى سبيل المثال، يمكنك تجاوز التابع `stripeName` لتخصيص السمة التي تُعتبر «اسم» العميل عندما يزامن Cashier معلومات العميل مع Stripe:
+يمكنك تخصيص الأعمدة المستخدمة في مزامنة معلومات العميل مع Stripe بتجاوز (override) عدد من الدوال التي يوفّرها Cashier. فعلى سبيل المثال، يمكنك تجاوز الدالة `stripeName` لتخصيص السمة (attribute) التي تُعتبر «اسم» العميل عندما يزامن Cashier معلومات العميل مع Stripe:
 
 ```php
 /**
@@ -612,12 +612,12 @@ public function stripeName(): string|null
 }
 ```
 
-وبالمثل، يمكنك تجاوز التوابع `stripeEmail` و`stripePhone` (بحد أقصى 20 حرفًا) و`stripeAddress` و`stripePreferredLocales`. ستزامن هذه التوابع المعلومات مع معاملات العميل المقابلة عند [تحديث كائن عميل Stripe](https://stripe.com/docs/api/customers/update). وإذا أردت التحكم الكامل في عملية مزامنة معلومات العميل، فيمكنك تجاوز التابع `syncStripeCustomerDetails`.
+وبالمثل، يمكنك تجاوز الدوال `stripeEmail` و`stripePhone` (بحد أقصى 20 حرفًا) و`stripeAddress` و`stripePreferredLocales`. ستزامن هذه الدوال المعلومات مع معاملات (parameter) العميل المقابلة عند [تحديث كائن (object) عميل Stripe](https://stripe.com/docs/api/customers/update). وإذا أردت التحكم الكامل في عملية مزامنة معلومات العميل، فيمكنك تجاوز الدالة `syncStripeCustomerDetails`.
 
 <a name="billing-portal"></a>
 ### بوابة الفوترة
 
-توفّر Stripe [طريقة سهلة لإعداد بوابة فوترة](https://stripe.com/docs/billing/subscriptions/customer-portal) ليتمكن عميلك من إدارة اشتراكه وطرق الدفع وعرض سجل الفوترة. يمكنك إعادة توجيه مستخدميك إلى بوابة الفوترة باستدعاء التابع `redirectToBillingPortal` على النموذج القابل للفوترة من متحكّم (controller) أو مسار:
+توفّر Stripe [طريقة سهلة لإعداد بوابة فوترة](https://stripe.com/docs/billing/subscriptions/customer-portal) ليتمكن عميلك من إدارة اشتراكه وطرق الدفع وعرض سجل الفوترة. يمكنك عمل redirect لمستخدميك إلى بوابة الفوترة باستدعاء الدالة `redirectToBillingPortal` على الـ model القابل للفوترة من controller أو route:
 
 ```php
 use Illuminate\Http\Request;
@@ -627,7 +627,7 @@ Route::get('/billing-portal', function (Request $request) {
 });
 ```
 
-افتراضيًا، عندما ينتهي المستخدم من إدارة اشتراكه، سيتمكن من العودة إلى المسار `home` في تطبيقك عبر رابط داخل بوابة فوترة Stripe. ويمكنك تحديد رابط مخصص يعود إليه المستخدم بتمرير الرابط وسيطًا إلى التابع `redirectToBillingPortal`:
+افتراضيًا، عندما ينتهي المستخدم من إدارة اشتراكه، سيتمكن من العودة إلى الـ route `home` في تطبيقك عبر رابط داخل بوابة فوترة Stripe. ويمكنك تحديد رابط مخصص يعود إليه المستخدم بتمرير الرابط وسيطًا (argument) إلى الدالة `redirectToBillingPortal`:
 
 ```php
 use Illuminate\Http\Request;
@@ -637,7 +637,7 @@ Route::get('/billing-portal', function (Request $request) {
 });
 ```
 
-وإذا أردت إنشاء رابط بوابة الفوترة دون إنشاء استجابة إعادة توجيه HTTP، فيمكنك استدعاء التابع `billingPortalUrl`:
+وإذا أردت إنشاء رابط بوابة الفوترة دون إنشاء استجابة (response) HTTP redirect، فيمكنك استدعاء الدالة `billingPortalUrl`:
 
 ```php
 $url = $request->user()->billingPortalUrl(route('billing'));
@@ -656,7 +656,7 @@ $url = $request->user()->billingPortalUrl(route('billing'));
 <a name="payment-element-for-subscriptions"></a>
 #### Payment Element للاشتراكات
 
-أولًا، أنشئ Setup Intent ومرّره إلى العرض (view):
+أولًا، أنشئ Setup Intent ومرّره إلى الـ view:
 
 ```php
 return view('subscribe', [
@@ -664,7 +664,7 @@ return view('subscribe', [
 ]);
 ```
 
-ركّب Payment Element باستخدام `client_secret` الخاص بـSetup Intent:
+ركّب Payment Element باستخدام `client_secret` الخاص بـ Setup Intent:
 
 ```html
 <div id="payment-element"></div>
@@ -697,7 +697,7 @@ return view('subscribe', [
 </script>
 ```
 
-بعد أن تعيد Stripe التوجيه إلى `return_url` الخاص بك، سيتوفر معرّف `setup_intent` معاملًا في سلسلة الاستعلام (query string). يمكنك استخدام هذه القيمة لجلب طريقة الدفع وإنشاء الاشتراك:
+بعد أن تعمل Stripe redirect إلى `return_url` الخاص بك، سيتوفر معرّف `setup_intent` معاملًا (parameter) في الـ query string. يمكنك استخدام هذه القيمة لجلب طريقة الدفع وإنشاء الاشتراك:
 
 ```php
 use Illuminate\Http\Request;
@@ -717,12 +717,12 @@ Route::get('/subscription/complete', function (Request $request) {
 })->name('subscription.complete');
 ```
 
-وإذا كنت تستخدم Payment Element لتحديث طريقة الدفع الافتراضية للعميل بدلًا من إنشاء اشتراك، فيمكنك تمرير معرّف طريقة الدفع إلى التابع [`updateDefaultPaymentMethod`](#updating-the-default-payment-method).
+وإذا كنت تستخدم Payment Element لتحديث طريقة الدفع الافتراضية للعميل بدلًا من إنشاء اشتراك، فيمكنك تمرير معرّف طريقة الدفع إلى الدالة [`updateDefaultPaymentMethod`](#updating-the-default-payment-method).
 
 <a name="payment-element-for-single-charges"></a>
 #### Payment Element لعمليات الدفع الفردية
 
-في عمليات الدفع لمرة واحدة، أنشئ Payment Intent باستخدام التابع `pay` في Cashier. وعادةً يجب أن تخزّن معرّف Payment Intent في الطلب المقابل داخل تطبيقك، لكي تتمكن من جلب الطلب بعد أن تعيد Stripe توجيه العميل إلى تطبيقك. يفترض المثال التالي أن تطبيقك يحتوي على نموذج `Order` له الأعمدة `user_id` و`amount` و`status` و`stripe_payment_intent_id`:
+في عمليات الدفع لمرة واحدة، أنشئ Payment Intent باستخدام الدالة `pay` في Cashier. وعادةً يجب أن تخزّن معرّف Payment Intent في الطلب المقابل داخل تطبيقك، لكي تتمكن من جلب الطلب بعد أن تعمل Stripe redirect للعميل إلى تطبيقك. يفترض المثال التالي أن تطبيقك يحتوي على model `Order` له الأعمدة `user_id` و`amount` و`status` و`stripe_payment_intent_id`:
 
 ```php
 use App\Models\Order;
@@ -780,7 +780,7 @@ Route::post('/pay', function (Request $request) {
 </script>
 ```
 
-بعد إعادة التوجيه، يمكنك استخدام معامل سلسلة الاستعلام `payment_intent` لجلب الطلب وPayment Intent المقابلين. وقبل تنفيذ الطلب، يجب أن تتحقق من أن الطلب يخص العميل المصادَق عليه، وأن Payment Intent يخص العميل المصادَق عليه أيضًا وقد نجح:
+بعد الـ redirect، يمكنك استخدام معامل (parameter) الـ query string `payment_intent` لجلب الطلب وPayment Intent المقابلين. وقبل تنفيذ الطلب، يجب أن تتحقق من أن الطلب يخص العميل المصادَق عليه، وأن Payment Intent يخص العميل المصادَق عليه أيضًا وقد نجح:
 
 ```php
 use App\Models\Order;
@@ -810,25 +810,25 @@ Route::get('/payment/complete', function (Request $request) {
 <a name="retrieving-payment-methods"></a>
 ### جلب طرق الدفع
 
-يُرجع التابع `paymentMethods` على نسخة النموذج القابل للفوترة مجموعة من نسخ `Laravel\Cashier\PaymentMethod`:
+تُرجع الدالة `paymentMethods` على نسخة (instance) الـ model القابل للفوترة collection من نسخ `Laravel\Cashier\PaymentMethod`:
 
 ```php
 $paymentMethods = $user->paymentMethods();
 ```
 
-افتراضيًا، يُرجع هذا التابع طرق الدفع من جميع الأنواع. ولجلب طرق دفع من نوع محدد، يمكنك تمرير `type` وسيطًا إلى التابع:
+افتراضيًا، تُرجع هذه الدالة طرق الدفع من جميع الأنواع. ولجلب طرق دفع من نوع محدد، يمكنك تمرير `type` وسيطًا (argument) إلى الدالة:
 
 ```php
 $paymentMethods = $user->paymentMethods('sepa_debit');
 ```
 
-ولجلب طريقة الدفع الافتراضية للعميل، يمكن استخدام التابع `defaultPaymentMethod`:
+ولجلب طريقة الدفع الافتراضية للعميل، يمكن استخدام الدالة `defaultPaymentMethod`:
 
 ```php
 $paymentMethod = $user->defaultPaymentMethod();
 ```
 
-ويمكنك جلب طريقة دفع محددة مرتبطة بالنموذج القابل للفوترة باستخدام التابع `findPaymentMethod`:
+ويمكنك جلب طريقة دفع محددة مرتبطة بالـ model القابل للفوترة باستخدام الدالة `findPaymentMethod`:
 
 ```php
 $paymentMethod = $user->findPaymentMethod($paymentMethodId);
@@ -837,7 +837,7 @@ $paymentMethod = $user->findPaymentMethod($paymentMethodId);
 <a name="payment-method-presence"></a>
 ### وجود طريقة دفع
 
-لمعرفة ما إذا كان للنموذج القابل للفوترة طريقة دفع افتراضية مرتبطة بحسابه، استدعِ التابع `hasDefaultPaymentMethod`:
+لمعرفة ما إذا كان للـ model القابل للفوترة طريقة دفع افتراضية مرتبطة بحسابه، استدعِ الدالة `hasDefaultPaymentMethod`:
 
 ```php
 if ($user->hasDefaultPaymentMethod()) {
@@ -845,7 +845,7 @@ if ($user->hasDefaultPaymentMethod()) {
 }
 ```
 
-ويمكنك استخدام التابع `hasPaymentMethod` لمعرفة ما إذا كانت لدى النموذج القابل للفوترة طريقة دفع واحدة على الأقل مرتبطة بحسابه:
+ويمكنك استخدام الدالة `hasPaymentMethod` لمعرفة ما إذا كانت لدى الـ model القابل للفوترة طريقة دفع واحدة على الأقل مرتبطة بحسابه:
 
 ```php
 if ($user->hasPaymentMethod()) {
@@ -853,7 +853,7 @@ if ($user->hasPaymentMethod()) {
 }
 ```
 
-يتحقق هذا التابع مما إذا كانت للنموذج القابل للفوترة أي طريقة دفع على الإطلاق. ولمعرفة ما إذا كانت للنموذج طريقة دفع من نوع محدد، يمكنك تمرير `type` وسيطًا إلى التابع:
+تتحقق هذه الدالة مما إذا كانت للـ model القابل للفوترة أي طريقة دفع على الإطلاق. ولمعرفة ما إذا كانت للـ model طريقة دفع من نوع محدد، يمكنك تمرير `type` وسيطًا (argument) إلى الدالة:
 
 ```php
 if ($user->hasPaymentMethod('sepa_debit')) {
@@ -864,13 +864,13 @@ if ($user->hasPaymentMethod('sepa_debit')) {
 <a name="updating-the-default-payment-method"></a>
 ### تحديث طريقة الدفع الافتراضية
 
-يمكن استخدام التابع `updateDefaultPaymentMethod` لتحديث معلومات طريقة الدفع الافتراضية للعميل. يقبل هذا التابع معرّف طريقة دفع من Stripe ويعيّن طريقة الدفع الجديدة طريقةً افتراضية للفوترة:
+يمكن استخدام الدالة `updateDefaultPaymentMethod` لتحديث معلومات طريقة الدفع الافتراضية للعميل. تقبل هذه الدالة معرّف طريقة دفع من Stripe وتعيّن طريقة الدفع الجديدة طريقةً افتراضية للفوترة:
 
 ```php
 $user->updateDefaultPaymentMethod($paymentMethod);
 ```
 
-ولمزامنة معلومات طريقة الدفع الافتراضية لديك مع معلومات طريقة الدفع الافتراضية للعميل في Stripe، يمكنك استخدام التابع `updateDefaultPaymentMethodFromStripe`:
+ولمزامنة معلومات طريقة الدفع الافتراضية لديك مع معلومات طريقة الدفع الافتراضية للعميل في Stripe، يمكنك استخدام الدالة `updateDefaultPaymentMethodFromStripe`:
 
 ```php
 $user->updateDefaultPaymentMethodFromStripe();
@@ -882,7 +882,7 @@ $user->updateDefaultPaymentMethodFromStripe();
 <a name="adding-payment-methods"></a>
 ### إضافة طرق الدفع
 
-لإضافة طريقة دفع جديدة، يمكنك استدعاء التابع `addPaymentMethod` على النموذج القابل للفوترة وتمرير معرّف طريقة الدفع:
+لإضافة طريقة دفع جديدة، يمكنك استدعاء الدالة `addPaymentMethod` على الـ model القابل للفوترة وتمرير معرّف طريقة الدفع:
 
 ```php
 $user->addPaymentMethod($paymentMethod);
@@ -894,25 +894,25 @@ $user->addPaymentMethod($paymentMethod);
 <a name="deleting-payment-methods"></a>
 ### حذف طرق الدفع
 
-لحذف طريقة دفع، يمكنك استدعاء التابع `delete` على نسخة `Laravel\Cashier\PaymentMethod` التي تريد حذفها:
+لحذف طريقة دفع، يمكنك استدعاء الدالة `delete` على نسخة `Laravel\Cashier\PaymentMethod` التي تريد حذفها:
 
 ```php
 $paymentMethod->delete();
 ```
 
-يحذف التابع `deletePaymentMethod` طريقة دفع محددة من النموذج القابل للفوترة:
+تحذف الدالة `deletePaymentMethod` طريقة دفع محددة من الـ model القابل للفوترة:
 
 ```php
 $user->deletePaymentMethod('pm_visa');
 ```
 
-ويحذف التابع `deletePaymentMethods` جميع معلومات طرق الدفع الخاصة بالنموذج القابل للفوترة:
+وتحذف الدالة `deletePaymentMethods` جميع معلومات طرق الدفع الخاصة بالـ model القابل للفوترة:
 
 ```php
 $user->deletePaymentMethods();
 ```
 
-افتراضيًا، يحذف هذا التابع طرق الدفع من جميع الأنواع. ولحذف طرق دفع من نوع محدد، يمكنك تمرير `type` وسيطًا إلى التابع:
+افتراضيًا، تحذف هذه الدالة طرق الدفع من جميع الأنواع. ولحذف طرق دفع من نوع محدد، يمكنك تمرير `type` وسيطًا (argument) إلى الدالة:
 
 ```php
 $user->deletePaymentMethods('sepa_debit');
@@ -929,7 +929,7 @@ $user->deletePaymentMethods('sepa_debit');
 <a name="creating-subscriptions"></a>
 ### إنشاء الاشتراكات
 
-لإنشاء اشتراك، اجلب أولًا نسخة من نموذجك القابل للفوترة، وستكون عادةً نسخة من `App\Models\User`. وبعد جلب نسخة النموذج، يمكنك استخدام التابع `newSubscription` لإنشاء اشتراك للنموذج:
+لإنشاء اشتراك، اجلب أولًا نسخة (instance) من الـ model القابل للفوترة، وستكون عادةً نسخة من `App\Models\User`. وبعد جلب نسخة الـ model، يمكنك استخدام الدالة `newSubscription` لإنشاء اشتراك للـ model:
 
 ```php
 use Illuminate\Http\Request;
@@ -943,12 +943,12 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-يجب أن يكون الوسيط الأول الممرَّر إلى التابع `newSubscription` هو النوع الداخلي للاشتراك. فإذا كان تطبيقك يقدّم اشتراكًا واحدًا فقط، فيمكنك تسميته `default` أو `primary`. هذا النوع مخصص للاستخدام الداخلي في التطبيق فقط ولا يُقصد عرضه للمستخدمين. وبالإضافة إلى ذلك، يجب ألا يحتوي على مسافات، ويجب ألا يُغيَّر أبدًا بعد إنشاء الاشتراك. أما الوسيط الثاني فهو السعر المحدد الذي يشترك فيه المستخدم. ويجب أن تطابق هذه القيمة معرّف السعر في Stripe.
+يجب أن يكون الوسيط (argument) الأول الممرَّر إلى الدالة `newSubscription` هو النوع الداخلي للاشتراك. فإذا كان تطبيقك يقدّم اشتراكًا واحدًا فقط، فيمكنك تسميته `default` أو `primary`. هذا النوع مخصص للاستخدام الداخلي في التطبيق فقط ولا يُقصد عرضه للمستخدمين. وبالإضافة إلى ذلك، يجب ألا يحتوي على مسافات، ويجب ألا يُغيَّر أبدًا بعد إنشاء الاشتراك. أما الوسيط الثاني فهو السعر المحدد الذي يشترك فيه المستخدم. ويجب أن تطابق هذه القيمة معرّف السعر في Stripe.
 
-يقبل التابع `create` [معرّف طريقة دفع من Stripe](#storing-payment-methods) أو كائن `PaymentMethod` من Stripe، ويبدأ الاشتراك ويحدّث قاعدة بياناتك بمعرّف عميل Stripe الخاص بالنموذج القابل للفوترة وبمعلومات الفوترة الأخرى ذات الصلة.
+تقبل الدالة `create` [معرّف طريقة دفع من Stripe](#storing-payment-methods) أو كائن `PaymentMethod` من Stripe، وتبدأ الاشتراك وتحدّث قاعدة بياناتك بمعرّف عميل Stripe الخاص بالـ model القابل للفوترة وبمعلومات الفوترة الأخرى ذات الصلة.
 
 > [!WARNING]
-> تمرير معرّف طريقة دفع مباشرةً إلى التابع `create` الخاص بالاشتراك سيضيفها أيضًا تلقائيًا إلى طرق الدفع المخزّنة للمستخدم.
+> تمرير معرّف طريقة دفع مباشرةً إلى الدالة `create` الخاصة بالاشتراك سيضيفها أيضًا تلقائيًا إلى طرق الدفع المخزّنة للمستخدم.
 
 <a name="collecting-recurring-payments-via-invoice-emails"></a>
 #### تحصيل المدفوعات المتكررة عبر رسائل الفواتير
@@ -970,7 +970,7 @@ $user->newSubscription('default', 'price_monthly')->createAndSendInvoice([], [
 <a name="subscription-quantities"></a>
 #### الكميات
 
-إذا أردت تحديد [كمية](https://stripe.com/docs/billing/subscriptions/quantities) معينة للسعر عند إنشاء الاشتراك، فيجب أن تستدعي التابع `quantity` على منشئ الاشتراك قبل إنشائه:
+إذا أردت تحديد [كمية](https://stripe.com/docs/billing/subscriptions/quantities) معينة للسعر عند إنشاء الاشتراك، فيجب أن تستدعي الدالة `quantity` على منشئ الاشتراك قبل إنشائه:
 
 ```php
 $user->newSubscription('default', 'price_monthly')
@@ -981,7 +981,7 @@ $user->newSubscription('default', 'price_monthly')
 <a name="additional-details"></a>
 #### تفاصيل إضافية
 
-إذا أردت تحديد خيارات إضافية لـ[العميل](https://stripe.com/docs/api/customers/create) أو [الاشتراك](https://stripe.com/docs/api/subscriptions/create) تدعمها Stripe، فيمكنك تمريرها وسيطين ثانيًا وثالثًا إلى التابع `create`:
+إذا أردت تحديد خيارات إضافية لـ[العميل](https://stripe.com/docs/api/customers/create) أو [الاشتراك](https://stripe.com/docs/api/subscriptions/create) تدعمها Stripe، فيمكنك تمريرها وسيطين (argument) ثانيًا وثالثًا إلى الدالة `create`:
 
 ```php
 $user->newSubscription('default', 'price_monthly')->create($paymentMethod, [
@@ -994,7 +994,7 @@ $user->newSubscription('default', 'price_monthly')->create($paymentMethod, [
 <a name="coupons"></a>
 #### القسائم
 
-إذا أردت تطبيق قسيمة عند إنشاء الاشتراك، فيمكنك استخدام التابع `withCoupon`:
+إذا أردت تطبيق قسيمة عند إنشاء الاشتراك، فيمكنك استخدام الدالة `withCoupon`:
 
 ```php
 $user->newSubscription('default', 'price_monthly')
@@ -1002,7 +1002,7 @@ $user->newSubscription('default', 'price_monthly')
     ->create($paymentMethod);
 ```
 
-أو، إذا أردت تطبيق [رمز ترويجي من Stripe](https://stripe.com/docs/billing/subscriptions/discounts/codes)، فيمكنك استخدام التابع `withPromotionCode`:
+أو، إذا أردت تطبيق [رمز ترويجي من Stripe](https://stripe.com/docs/billing/subscriptions/discounts/codes)، فيمكنك استخدام الدالة `withPromotionCode`:
 
 ```php
 $user->newSubscription('default', 'price_monthly')
@@ -1010,7 +1010,7 @@ $user->newSubscription('default', 'price_monthly')
     ->create($paymentMethod);
 ```
 
-يجب أن يكون معرّف الرمز الترويجي الممرَّر هو معرّف Stripe API المسند إلى الرمز الترويجي، وليس الرمز الترويجي الذي يراه العميل. وإذا احتجت إلى إيجاد معرّف رمز ترويجي انطلاقًا من الرمز الذي يراه العميل، فيمكنك استخدام التابع `findPromotionCode`:
+يجب أن يكون معرّف الرمز الترويجي الممرَّر هو معرّف Stripe API المسند إلى الرمز الترويجي، وليس الرمز الترويجي الذي يراه العميل. وإذا احتجت إلى إيجاد معرّف رمز ترويجي انطلاقًا من الرمز الذي يراه العميل، فيمكنك استخدام الدالة `findPromotionCode`:
 
 ```php
 // Find a promotion code ID by its customer facing code...
@@ -1020,7 +1020,7 @@ $promotionCode = $user->findPromotionCode('SUMMERSALE');
 $promotionCode = $user->findActivePromotionCode('SUMMERSALE');
 ```
 
-في المثال أعلاه، الكائن `$promotionCode` المُرجَع هو نسخة من `Laravel\Cashier\PromotionCode`. يغلّف هذا الصنف كائن `Stripe\PromotionCode` الأصلي. ويمكنك جلب القسيمة المرتبطة بالرمز الترويجي باستدعاء التابع `coupon`:
+في المثال أعلاه، الكائن `$promotionCode` المُرجَع هو نسخة (instance) من `Laravel\Cashier\PromotionCode`. يغلّف هذا الصنف (class) كائن `Stripe\PromotionCode` الأصلي. ويمكنك جلب القسيمة المرتبطة بالرمز الترويجي باستدعاء الدالة `coupon`:
 
 ```php
 $coupon = $user->findPromotionCode('SUMMERSALE')->coupon();
@@ -1044,13 +1044,13 @@ $discount = $billable->discount();
 $discount = $subscription->discount();
 ```
 
-تغلّف نسخ `Laravel\Cashier\Discount` المُرجَعة كائن `Stripe\Discount` الأصلي. ويمكنك جلب القسيمة المرتبطة بهذا الخصم باستدعاء التابع `coupon`:
+تغلّف نسخ `Laravel\Cashier\Discount` المُرجَعة كائن `Stripe\Discount` الأصلي. ويمكنك جلب القسيمة المرتبطة بهذا الخصم باستدعاء الدالة `coupon`:
 
 ```php
 $coupon = $subscription->discount()->coupon();
 ```
 
-وإذا أردت تطبيق قسيمة أو رمز ترويجي جديد على عميل أو اشتراك، فيمكنك فعل ذلك عبر التابعين `applyCoupon` أو `applyPromotionCode`:
+وإذا أردت تطبيق قسيمة أو رمز ترويجي جديد على عميل أو اشتراك، فيمكنك فعل ذلك عبر الدالتين `applyCoupon` أو `applyPromotionCode`:
 
 ```php
 $billable->applyCoupon('coupon_id');
@@ -1067,7 +1067,7 @@ $subscription->applyPromotionCode('promotion_code_id');
 <a name="adding-subscriptions"></a>
 #### إضافة اشتراكات
 
-إذا أردت إضافة اشتراك إلى عميل لديه طريقة دفع افتراضية بالفعل، فيمكنك استدعاء التابع `add` على منشئ الاشتراك:
+إذا أردت إضافة اشتراك إلى عميل لديه طريقة دفع افتراضية بالفعل، فيمكنك استدعاء الدالة `add` على منشئ الاشتراك:
 
 ```php
 use App\Models\User;
@@ -1080,7 +1080,7 @@ $user->newSubscription('default', 'price_monthly')->add();
 <a name="creating-subscriptions-from-the-stripe-dashboard"></a>
 #### إنشاء الاشتراكات من لوحة تحكم Stripe
 
-يمكنك أيضًا إنشاء الاشتراكات من لوحة تحكم Stripe نفسها. وعند ذلك، سيزامن Cashier الاشتراكات المضافة حديثًا ويسند إليها النوع `default`. ولتخصيص نوع الاشتراك المسند إلى الاشتراكات المنشأة من لوحة التحكم، [عرّف معالجات أحداث webhook](#defining-webhook-event-handlers).
+يمكنك أيضًا إنشاء الاشتراكات من لوحة تحكم Stripe نفسها. وعند ذلك، سيزامن Cashier الاشتراكات المضافة حديثًا ويسند إليها النوع `default`. ولتخصيص نوع الاشتراك المسند إلى الاشتراكات المنشأة من لوحة التحكم، [عرّف معالجات أحداث (event) webhook](#defining-webhook-event-handlers).
 
 وبالإضافة إلى ذلك، لا يمكنك إنشاء إلا نوع واحد من الاشتراكات عبر لوحة تحكم Stripe. فإذا كان تطبيقك يقدّم عدة اشتراكات تستخدم أنواعًا مختلفة، فلا يمكن إضافة سوى نوع واحد منها عبر لوحة تحكم Stripe.
 
@@ -1089,7 +1089,7 @@ $user->newSubscription('default', 'price_monthly')->add();
 <a name="checking-subscription-status"></a>
 ### التحقق من حالة الاشتراك
 
-بعد أن يشترك العميل في تطبيقك، يمكنك بسهولة التحقق من حالة اشتراكه باستخدام توابع متعددة ملائمة. أولًا، يُرجع التابع `subscribed` القيمة `true` إذا كان للعميل اشتراك نشط، حتى لو كان الاشتراك حاليًا ضمن فترته التجريبية. ويقبل التابع `subscribed` نوع الاشتراك وسيطًا أول:
+بعد أن يشترك العميل في تطبيقك، يمكنك بسهولة التحقق من حالة اشتراكه باستخدام دوال متعددة ملائمة. أولًا، تُرجع الدالة `subscribed` القيمة `true` إذا كان للعميل اشتراك نشط، حتى لو كان الاشتراك حاليًا ضمن فترته التجريبية. وتقبل الدالة `subscribed` نوع الاشتراك وسيطًا (argument) أول:
 
 ```php
 if ($user->subscribed('default')) {
@@ -1097,7 +1097,7 @@ if ($user->subscribed('default')) {
 }
 ```
 
-والتابع `subscribed` مرشّح ممتاز أيضًا لاستخدامه في [برمجية وسيطة للمسارات](/docs/{{version}}/middleware)، مما يتيح لك تقييد الوصول إلى المسارات والمتحكّمات بحسب حالة اشتراك المستخدم:
+والدالة `subscribed` مرشّحة ممتازة أيضًا لاستخدامها في [route middleware](/docs/{{version}}/middleware)، مما يتيح لك تقييد الوصول إلى الـ routes والـ controllers بحسب حالة اشتراك المستخدم:
 
 ```php
 <?php
@@ -1127,7 +1127,7 @@ class EnsureUserIsSubscribed
 }
 ```
 
-وإذا أردت معرفة ما إذا كان المستخدم لا يزال ضمن فترته التجريبية، فيمكنك استخدام التابع `onTrial`. ويفيد هذا التابع في تحديد ما إذا كان عليك عرض تحذير للمستخدم بأنه لا يزال في فترته التجريبية:
+وإذا أردت معرفة ما إذا كان المستخدم لا يزال ضمن فترته التجريبية، فيمكنك استخدام الدالة `onTrial`. وتفيد هذه الدالة في تحديد ما إذا كان عليك عرض تحذير للمستخدم بأنه لا يزال في فترته التجريبية:
 
 ```php
 if ($user->subscription('default')->onTrial()) {
@@ -1135,7 +1135,7 @@ if ($user->subscription('default')->onTrial()) {
 }
 ```
 
-يمكن استخدام التابع `subscribedToProduct` لمعرفة ما إذا كان المستخدم مشتركًا في منتج معيّن، استنادًا إلى معرّف منتج Stripe. وفي Stripe، المنتجات هي مجموعات من الأسعار. وفي هذا المثال، سنتحقق مما إذا كان الاشتراك `default` للمستخدم مشتركًا فعليًا في منتج «premium» الخاص بالتطبيق. ويجب أن يطابق معرّف منتج Stripe الممرَّر أحد معرّفات منتجاتك في لوحة تحكم Stripe:
+يمكن استخدام الدالة `subscribedToProduct` لمعرفة ما إذا كان المستخدم مشتركًا في منتج معيّن، استنادًا إلى معرّف منتج Stripe. وفي Stripe، المنتجات هي مجموعات من الأسعار. وفي هذا المثال، سنتحقق مما إذا كان الاشتراك `default` للمستخدم مشتركًا فعليًا في منتج «premium» الخاص بالتطبيق. ويجب أن يطابق معرّف منتج Stripe الممرَّر أحد معرّفات منتجاتك في لوحة تحكم Stripe:
 
 ```php
 if ($user->subscribedToProduct('prod_premium', 'default')) {
@@ -1143,7 +1143,7 @@ if ($user->subscribedToProduct('prod_premium', 'default')) {
 }
 ```
 
-وبتمرير مصفوفة إلى التابع `subscribedToProduct`، يمكنك معرفة ما إذا كان الاشتراك `default` للمستخدم مشتركًا فعليًا في منتج «basic» أو «premium» الخاص بالتطبيق:
+وبتمرير مصفوفة (array) إلى الدالة `subscribedToProduct`، يمكنك معرفة ما إذا كان الاشتراك `default` للمستخدم مشتركًا فعليًا في منتج «basic» أو «premium» الخاص بالتطبيق:
 
 ```php
 if ($user->subscribedToProduct(['prod_basic', 'prod_premium'], 'default')) {
@@ -1151,7 +1151,7 @@ if ($user->subscribedToProduct(['prod_basic', 'prod_premium'], 'default')) {
 }
 ```
 
-يمكن استخدام التابع `subscribedToPrice` لمعرفة ما إذا كان اشتراك العميل يطابق معرّف سعر معيّن:
+يمكن استخدام الدالة `subscribedToPrice` لمعرفة ما إذا كان اشتراك العميل يطابق معرّف سعر معيّن:
 
 ```php
 if ($user->subscribedToPrice('price_basic_monthly', 'default')) {
@@ -1159,7 +1159,7 @@ if ($user->subscribedToPrice('price_basic_monthly', 'default')) {
 }
 ```
 
-ويمكن استخدام التابع `recurring` لمعرفة ما إذا كان المستخدم مشتركًا حاليًا وخرج من فترته التجريبية:
+ويمكن استخدام الدالة `recurring` لمعرفة ما إذا كان المستخدم مشتركًا حاليًا وخرج من فترته التجريبية:
 
 ```php
 if ($user->subscription('default')->recurring()) {
@@ -1168,12 +1168,12 @@ if ($user->subscription('default')->recurring()) {
 ```
 
 > [!WARNING]
-> إذا كان لدى المستخدم اشتراكان من النوع نفسه، فسيُرجع التابع `subscription` دائمًا أحدث اشتراك. فعلى سبيل المثال، قد يكون لدى المستخدم سجلا اشتراك من النوع `default`، أحدهما اشتراك قديم منتهي الصلاحية والآخر هو الاشتراك الحالي النشط. سيُرجَع دائمًا الاشتراك الأحدث، بينما تبقى الاشتراكات الأقدم في قاعدة البيانات للمراجعة التاريخية.
+> إذا كان لدى المستخدم اشتراكان من النوع نفسه، فستُرجع الدالة `subscription` دائمًا أحدث اشتراك. فعلى سبيل المثال، قد يكون لدى المستخدم سجلا اشتراك من النوع `default`، أحدهما اشتراك قديم منتهي الصلاحية والآخر هو الاشتراك الحالي النشط. سيُرجَع دائمًا الاشتراك الأحدث، بينما تبقى الاشتراكات الأقدم في قاعدة البيانات للمراجعة التاريخية.
 
 <a name="cancelled-subscription-status"></a>
 #### حالة الاشتراك الملغى
 
-لمعرفة ما إذا كان المستخدم مشتركًا نشطًا في السابق ثم ألغى اشتراكه، يمكنك استخدام التابع `canceled`:
+لمعرفة ما إذا كان المستخدم مشتركًا نشطًا في السابق ثم ألغى اشتراكه، يمكنك استخدام الدالة `canceled`:
 
 ```php
 if ($user->subscription('default')->canceled()) {
@@ -1181,7 +1181,7 @@ if ($user->subscription('default')->canceled()) {
 }
 ```
 
-ويمكنك أيضًا معرفة ما إذا كان المستخدم قد ألغى اشتراكه لكنه لا يزال في «فترة السماح» حتى ينتهي الاشتراك تمامًا. فعلى سبيل المثال، إذا ألغى مستخدم اشتراكًا في 5 مارس كان مقررًا أصلًا أن ينتهي في 10 مارس، فإن المستخدم يكون في «فترة السماح» حتى 10 مارس. لاحظ أن التابع `subscribed` يظل يُرجع `true` خلال هذه الفترة:
+ويمكنك أيضًا معرفة ما إذا كان المستخدم قد ألغى اشتراكه لكنه لا يزال في «فترة السماح» حتى ينتهي الاشتراك تمامًا. فعلى سبيل المثال، إذا ألغى مستخدم اشتراكًا في 5 مارس كان مقررًا أصلًا أن ينتهي في 10 مارس، فإن المستخدم يكون في «فترة السماح» حتى 10 مارس. لاحظ أن الدالة `subscribed` تظل تُرجع `true` خلال هذه الفترة:
 
 ```php
 if ($user->subscription('default')->onGracePeriod()) {
@@ -1189,7 +1189,7 @@ if ($user->subscription('default')->onGracePeriod()) {
 }
 ```
 
-ولمعرفة ما إذا كان المستخدم قد ألغى اشتراكه ولم يعد ضمن «فترة السماح»، يمكنك استخدام التابع `ended`:
+ولمعرفة ما إذا كان المستخدم قد ألغى اشتراكه ولم يعد ضمن «فترة السماح»، يمكنك استخدام الدالة `ended`:
 
 ```php
 if ($user->subscription('default')->ended()) {
@@ -1200,9 +1200,9 @@ if ($user->subscription('default')->ended()) {
 <a name="incomplete-and-past-due-status"></a>
 #### حالتا عدم الاكتمال وتأخر السداد
 
-إذا تطلّب الاشتراك إجراء دفع ثانويًا بعد إنشائه، فسيُعلَّم الاشتراك بالحالة `incomplete`. وتُخزَّن حالات الاشتراك في العمود `stripe_status` في جدول قاعدة البيانات `subscriptions` الخاص بـCashier.
+إذا تطلّب الاشتراك إجراء دفع ثانويًا بعد إنشائه، فسيُعلَّم الاشتراك بالحالة `incomplete`. وتُخزَّن حالات الاشتراك في العمود `stripe_status` في جدول قاعدة البيانات `subscriptions` الخاص بـ Cashier.
 
-وبالمثل، إذا تطلّب الأمر إجراء دفع ثانويًا عند تبديل الأسعار، فسيُعلَّم الاشتراك بالحالة `past_due`. وعندما يكون اشتراكك في إحدى هاتين الحالتين، فلن يكون نشطًا حتى يؤكد العميل دفعته. ويمكن معرفة ما إذا كان للاشتراك دفعة غير مكتملة باستخدام التابع `hasIncompletePayment` على النموذج القابل للفوترة أو على نسخة الاشتراك:
+وبالمثل، إذا تطلّب الأمر إجراء دفع ثانويًا عند تبديل الأسعار، فسيُعلَّم الاشتراك بالحالة `past_due`. وعندما يكون اشتراكك في إحدى هاتين الحالتين، فلن يكون نشطًا حتى يؤكد العميل دفعته. ويمكن معرفة ما إذا كان للاشتراك دفعة غير مكتملة باستخدام الدالة `hasIncompletePayment` على الـ model القابل للفوترة أو على نسخة (instance) الاشتراك:
 
 ```php
 if ($user->hasIncompletePayment('default')) {
@@ -1214,7 +1214,7 @@ if ($user->subscription('default')->hasIncompletePayment()) {
 }
 ```
 
-عندما يكون للاشتراك دفعة غير مكتملة، يجب أن توجّه المستخدم إلى صفحة تأكيد الدفع في Cashier، مع تمرير المعرّف `latestPayment`. ويمكنك استخدام التابع `latestPayment` المتاح على نسخة الاشتراك لجلب هذا المعرّف:
+عندما يكون للاشتراك دفعة غير مكتملة، يجب أن توجّه المستخدم إلى صفحة تأكيد الدفع في Cashier، مع تمرير المعرّف `latestPayment`. ويمكنك استخدام الدالة `latestPayment` المتاحة على نسخة الاشتراك لجلب هذا المعرّف:
 
 ```html
 <a href="{{ route('cashier.payment', $subscription->latestPayment()->id) }}">
@@ -1222,7 +1222,7 @@ if ($user->subscription('default')->hasIncompletePayment()) {
 </a>
 ```
 
-وإذا أردت أن يظل الاشتراك يُعتبر نشطًا عندما يكون في الحالة `past_due` أو `incomplete`، فيمكنك استخدام التابعين `keepPastDueSubscriptionsActive` و`keepIncompleteSubscriptionsActive` اللذين يوفّرهما Cashier. وعادةً يجب استدعاء هذين التابعين داخل التابع `register` في `App\Providers\AppServiceProvider`:
+وإذا أردت أن يظل الاشتراك يُعتبر نشطًا عندما يكون في الحالة `past_due` أو `incomplete`، فيمكنك استخدام الدالتين `keepPastDueSubscriptionsActive` و`keepIncompleteSubscriptionsActive` اللتين يوفّرهما Cashier. وعادةً يجب استدعاء هاتين الدالتين داخل الدالة `register` في `App\Providers\AppServiceProvider`:
 
 ```php
 use Laravel\Cashier\Cashier;
@@ -1238,12 +1238,12 @@ public function register(): void
 ```
 
 > [!WARNING]
-> عندما يكون الاشتراك في الحالة `incomplete`، لا يمكن تغييره حتى تُؤكَّد الدفعة. لذلك سيرمي التابعان `swap` و`updateQuantity` استثناءً عندما يكون الاشتراك في الحالة `incomplete`.
+> عندما يكون الاشتراك في الحالة `incomplete`، لا يمكن تغييره حتى تُؤكَّد الدفعة. لذلك سيرمي الدالتان `swap` و`updateQuantity` استثناءً (exception) عندما يكون الاشتراك في الحالة `incomplete`.
 
 <a name="subscription-scopes"></a>
-#### نطاقات الاشتراك
+#### الـ scopes الخاصة بالاشتراك
 
-معظم حالات الاشتراك متاحة أيضًا في صورة نطاقات استعلام (query scopes)، لتتمكن بسهولة من الاستعلام في قاعدة بياناتك عن الاشتراكات التي في حالة معيّنة:
+معظم حالات الاشتراك متاحة أيضًا في صورة query scopes، لتتمكن بسهولة من عمل query في قاعدة بياناتك عن الاشتراكات التي في حالة معيّنة:
 
 ```php
 // Get all active subscriptions...
@@ -1253,7 +1253,7 @@ $subscriptions = Subscription::query()->active()->get();
 $subscriptions = $user->subscriptions()->canceled()->get();
 ```
 
-وفيما يلي قائمة كاملة بالنطاقات المتاحة:
+وفيما يلي قائمة كاملة بالـ scopes المتاحة:
 
 ```php
 Subscription::query()->active();
@@ -1272,7 +1272,7 @@ Subscription::query()->recurring();
 <a name="changing-prices"></a>
 ### تغيير الأسعار
 
-بعد أن يشترك العميل في تطبيقك، قد يرغب أحيانًا في التحول إلى سعر اشتراك جديد. لتبديل العميل إلى سعر جديد، مرّر معرّف سعر Stripe إلى التابع `swap`. وعند تبديل الأسعار، يُفترض أن المستخدم يرغب في إعادة تفعيل اشتراكه إذا كان قد ألغاه سابقًا. ويجب أن يطابق معرّف السعر الممرَّر معرّف سعر في Stripe متاحًا في لوحة تحكم Stripe:
+بعد أن يشترك العميل في تطبيقك، قد يرغب أحيانًا في التحول إلى سعر اشتراك جديد. لتبديل العميل إلى سعر جديد، مرّر معرّف سعر Stripe إلى الدالة `swap`. وعند تبديل الأسعار، يُفترض أن المستخدم يرغب في إعادة تفعيل اشتراكه إذا كان قد ألغاه سابقًا. ويجب أن يطابق معرّف السعر الممرَّر معرّف سعر في Stripe متاحًا في لوحة تحكم Stripe:
 
 ```php
 use App\Models\User;
@@ -1284,7 +1284,7 @@ $user->subscription('default')->swap('price_yearly');
 
 إذا كان العميل في فترة تجريبية، فستبقى الفترة التجريبية كما هي. وبالإضافة إلى ذلك، إذا كانت هناك «كمية» للاشتراك، فستبقى هذه الكمية كما هي أيضًا.
 
-وإذا أردت تبديل الأسعار وإلغاء أي فترة تجريبية يمر بها العميل حاليًا، فيمكنك استدعاء التابع `skipTrial`:
+وإذا أردت تبديل الأسعار وإلغاء أي فترة تجريبية يمر بها العميل حاليًا، فيمكنك استدعاء الدالة `skipTrial`:
 
 ```php
 $user->subscription('default')
@@ -1292,7 +1292,7 @@ $user->subscription('default')
     ->swap('price_yearly');
 ```
 
-وإذا أردت تبديل الأسعار وإصدار فاتورة للعميل فورًا بدلًا من انتظار دورة الفوترة التالية، فيمكنك استخدام التابع `swapAndInvoice`:
+وإذا أردت تبديل الأسعار وإصدار فاتورة للعميل فورًا بدلًا من انتظار دورة الفوترة التالية، فيمكنك استخدام الدالة `swapAndInvoice`:
 
 ```php
 $user = User::find(1);
@@ -1301,9 +1301,9 @@ $user->subscription('default')->swapAndInvoice('price_yearly');
 ```
 
 <a name="prorations"></a>
-#### التوزيع النسبي للرسوم (Prorations)
+#### التوزيع النسبي للرسوم
 
-افتراضيًا، توزّع Stripe الرسوم توزيعًا نسبيًا عند التبديل بين الأسعار. ويمكن استخدام التابع `noProrate` لتحديث سعر الاشتراك دون توزيع الرسوم نسبيًا:
+افتراضيًا، توزّع Stripe الرسوم توزيعًا نسبيًا (prorate) عند التبديل بين الأسعار. ويمكن استخدام الدالة `noProrate` لتحديث سعر الاشتراك دون توزيع الرسوم نسبيًا:
 
 ```php
 $user->subscription('default')->noProrate()->swap('price_yearly');
@@ -1312,12 +1312,12 @@ $user->subscription('default')->noProrate()->swap('price_yearly');
 لمزيد من المعلومات حول التوزيع النسبي في الاشتراكات، راجع [توثيق Stripe](https://stripe.com/docs/billing/subscriptions/prorations).
 
 > [!WARNING]
-> تنفيذ التابع `noProrate` قبل التابع `swapAndInvoice` لن يكون له أي تأثير على التوزيع النسبي. وستُصدَر الفاتورة دائمًا.
+> تنفيذ الدالة `noProrate` قبل الدالة `swapAndInvoice` لن يكون له أي تأثير على التوزيع النسبي. وستُصدَر الفاتورة دائمًا.
 
 <a name="subscription-quantity"></a>
 ### كمية الاشتراك
 
-أحيانًا تتأثر الاشتراكات بـ«الكمية». فعلى سبيل المثال، قد يفرض تطبيق لإدارة المشاريع 10 دولارات شهريًا عن كل مشروع. يمكنك استخدام التابعين `incrementQuantity` و`decrementQuantity` لزيادة كمية اشتراكك أو إنقاصها بسهولة:
+أحيانًا تتأثر الاشتراكات بـ«الكمية». فعلى سبيل المثال، قد يفرض تطبيق لإدارة المشاريع 10 دولارات شهريًا عن كل مشروع. يمكنك استخدام الدالتين `incrementQuantity` و`decrementQuantity` لزيادة كمية اشتراكك أو إنقاصها بسهولة:
 
 ```php
 use App\Models\User;
@@ -1335,13 +1335,13 @@ $user->subscription('default')->decrementQuantity();
 $user->subscription('default')->decrementQuantity(5);
 ```
 
-أو يمكنك تحديد كمية معينة باستخدام التابع `updateQuantity`:
+أو يمكنك تحديد كمية معينة باستخدام الدالة `updateQuantity`:
 
 ```php
 $user->subscription('default')->updateQuantity(10);
 ```
 
-ويمكن استخدام التابع `noProrate` لتحديث كمية الاشتراك دون توزيع الرسوم نسبيًا:
+ويمكن استخدام الدالة `noProrate` لتحديث كمية الاشتراك دون توزيع الرسوم نسبيًا:
 
 ```php
 $user->subscription('default')->noProrate()->updateQuantity(10);
@@ -1352,7 +1352,7 @@ $user->subscription('default')->noProrate()->updateQuantity(10);
 <a name="quantities-for-subscription-with-multiple-products"></a>
 #### كميات الاشتراكات متعددة المنتجات
 
-إذا كان اشتراكك [اشتراكًا متعدد المنتجات](#subscriptions-with-multiple-products)، فيجب أن تمرّر معرّف السعر الذي تريد زيادة كميته أو إنقاصها وسيطًا ثانيًا إلى توابع الزيادة / الإنقاص:
+إذا كان اشتراكك [اشتراكًا متعدد المنتجات](#subscriptions-with-multiple-products)، فيجب أن تمرّر معرّف السعر الذي تريد زيادة كميته أو إنقاصها وسيطًا (argument) ثانيًا إلى دوال الزيادة / الإنقاص:
 
 ```php
 $user->subscription('default')->incrementQuantity(1, 'price_chat');
@@ -1361,9 +1361,9 @@ $user->subscription('default')->incrementQuantity(1, 'price_chat');
 <a name="subscriptions-with-multiple-products"></a>
 ### الاشتراكات متعددة المنتجات
 
-تتيح لك [الاشتراكات متعددة المنتجات](https://stripe.com/docs/billing/subscriptions/multiple-products) إسناد عدة منتجات فوترة إلى اشتراك واحد. فعلى سبيل المثال، تخيّل أنك تبني تطبيق «مكتب مساعدة» لخدمة العملاء، سعر اشتراكه الأساسي 10 دولارات شهريًا، لكنه يقدّم منتج دردشة مباشرة إضافيًا مقابل 15 دولارًا أخرى شهريًا. تُخزَّن معلومات الاشتراكات متعددة المنتجات في جدول قاعدة البيانات `subscription_items` الخاص بـCashier.
+تتيح لك [الاشتراكات متعددة المنتجات](https://stripe.com/docs/billing/subscriptions/multiple-products) إسناد عدة منتجات فوترة إلى اشتراك واحد. فعلى سبيل المثال، تخيّل أنك تبني تطبيق «مكتب مساعدة» لخدمة العملاء، سعر اشتراكه الأساسي 10 دولارات شهريًا، لكنه يقدّم منتج دردشة مباشرة إضافيًا مقابل 15 دولارًا أخرى شهريًا. تُخزَّن معلومات الاشتراكات متعددة المنتجات في جدول قاعدة البيانات `subscription_items` الخاص بـ Cashier.
 
-يمكنك تحديد عدة منتجات لاشتراك معيّن بتمرير مصفوفة من الأسعار وسيطًا ثانيًا إلى التابع `newSubscription`:
+يمكنك تحديد عدة منتجات لاشتراك معيّن بتمرير مصفوفة (array) من الأسعار وسيطًا (argument) ثانيًا إلى الدالة `newSubscription`:
 
 ```php
 use Illuminate\Http\Request;
@@ -1378,7 +1378,7 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-في المثال أعلاه، سيكون لدى العميل سعران مرتبطان باشتراكه `default`. وسيُحاسَب على كلا السعرين وفق فترة الفوترة الخاصة بكل منهما. وعند الحاجة، يمكنك استخدام التابع `quantity` لتحديد كمية معينة لكل سعر:
+في المثال أعلاه، سيكون لدى العميل سعران مرتبطان باشتراكه `default`. وسيُحاسَب على كلا السعرين وفق فترة الفوترة الخاصة بكل منهما. وعند الحاجة، يمكنك استخدام الدالة `quantity` لتحديد كمية معينة لكل سعر:
 
 ```php
 $user = User::find(1);
@@ -1388,7 +1388,7 @@ $user->newSubscription('default', ['price_monthly', 'price_chat'])
     ->create($paymentMethod);
 ```
 
-وإذا أردت إضافة سعر آخر إلى اشتراك موجود، فيمكنك استدعاء التابع `addPrice` الخاص بالاشتراك:
+وإذا أردت إضافة سعر آخر إلى اشتراك موجود، فيمكنك استدعاء الدالة `addPrice` الخاصة بالاشتراك:
 
 ```php
 $user = User::find(1);
@@ -1396,13 +1396,13 @@ $user = User::find(1);
 $user->subscription('default')->addPrice('price_chat');
 ```
 
-سيضيف المثال أعلاه السعر الجديد، وسيُحاسَب العميل عليه في دورة الفوترة التالية. وإذا أردت محاسبة العميل فورًا، فيمكنك استخدام التابع `addPriceAndInvoice`:
+سيضيف المثال أعلاه السعر الجديد، وسيُحاسَب العميل عليه في دورة الفوترة التالية. وإذا أردت محاسبة العميل فورًا، فيمكنك استخدام الدالة `addPriceAndInvoice`:
 
 ```php
 $user->subscription('default')->addPriceAndInvoice('price_chat');
 ```
 
-وإذا أردت إضافة سعر بكمية معينة، فيمكنك تمرير الكمية وسيطًا ثانيًا إلى التابعين `addPrice` أو `addPriceAndInvoice`:
+وإذا أردت إضافة سعر بكمية معينة، فيمكنك تمرير الكمية وسيطًا ثانيًا إلى الدالتين `addPrice` أو `addPriceAndInvoice`:
 
 ```php
 $user = User::find(1);
@@ -1410,7 +1410,7 @@ $user = User::find(1);
 $user->subscription('default')->addPrice('price_chat', 5);
 ```
 
-ويمكنك إزالة أسعار من الاشتراكات باستخدام التابع `removePrice`:
+ويمكنك إزالة أسعار من الاشتراكات باستخدام الدالة `removePrice`:
 
 ```php
 $user->subscription('default')->removePrice('price_chat');
@@ -1434,7 +1434,7 @@ $user->subscription('default')->swap(['price_pro', 'price_chat']);
 
 عند تنفيذ المثال أعلاه، يُحذف عنصر الاشتراك المرتبط بالسعر `price_basic` ويُحتفظ بالعنصر المرتبط بالسعر `price_chat`. وبالإضافة إلى ذلك، يُنشأ عنصر اشتراك جديد للسعر `price_pro`.
 
-ويمكنك أيضًا تحديد خيارات عنصر الاشتراك بتمرير مصفوفة من أزواج المفتاح / القيمة إلى التابع `swap`. فعلى سبيل المثال، قد تحتاج إلى تحديد كميات أسعار الاشتراك:
+ويمكنك أيضًا تحديد خيارات عنصر الاشتراك بتمرير مصفوفة (array) من أزواج المفتاح / القيمة إلى الدالة `swap`. فعلى سبيل المثال، قد تحتاج إلى تحديد كميات أسعار الاشتراك:
 
 ```php
 $user = User::find(1);
@@ -1445,7 +1445,7 @@ $user->subscription('default')->swap([
 ]);
 ```
 
-وإذا أردت تبديل سعر واحد في الاشتراك، فيمكنك فعل ذلك باستخدام التابع `swap` على عنصر الاشتراك نفسه. وهذا الأسلوب مفيد بشكل خاص إذا أردت الحفاظ على جميع البيانات الوصفية الموجودة على الأسعار الأخرى في الاشتراك:
+وإذا أردت تبديل سعر واحد في الاشتراك، فيمكنك فعل ذلك باستخدام الدالة `swap` على عنصر الاشتراك نفسه. وهذا الأسلوب مفيد بشكل خاص إذا أردت الحفاظ على جميع الـ metadata الموجود على الأسعار الأخرى في الاشتراك:
 
 ```php
 $user = User::find(1);
@@ -1458,7 +1458,7 @@ $user->subscription('default')
 <a name="proration"></a>
 #### التوزيع النسبي
 
-افتراضيًا، ستوزّع Stripe الرسوم توزيعًا نسبيًا عند إضافة أسعار إلى اشتراك متعدد المنتجات أو إزالتها منه. وإذا أردت إجراء تعديل على السعر دون توزيع نسبي، فيجب أن تضيف التابع `noProrate` إلى تسلسل استدعاءات عملية السعر:
+افتراضيًا، ستوزّع Stripe الرسوم توزيعًا نسبيًا عند إضافة أسعار إلى اشتراك متعدد المنتجات أو إزالتها منه. وإذا أردت إجراء تعديل على السعر دون توزيع نسبي، فيجب أن تضيف الدالة `noProrate` إلى تسلسل استدعاءات عملية السعر:
 
 ```php
 $user->subscription('default')->noProrate()->removePrice('price_chat');
@@ -1467,7 +1467,7 @@ $user->subscription('default')->noProrate()->removePrice('price_chat');
 <a name="swapping-quantities"></a>
 #### الكميات
 
-إذا أردت تحديث الكميات لأسعار الاشتراك كلًا على حدة، فيمكنك فعل ذلك باستخدام [توابع الكمية الموجودة](#subscription-quantity) بتمرير معرّف السعر وسيطًا إضافيًا إلى التابع:
+إذا أردت تحديث الكميات لأسعار الاشتراك كلًا على حدة، فيمكنك فعل ذلك باستخدام [دوال الكمية الموجودة](#subscription-quantity) بتمرير معرّف السعر وسيطًا (argument) إضافيًا إلى الدالة:
 
 ```php
 $user = User::find(1);
@@ -1480,7 +1480,7 @@ $user->subscription('default')->updateQuantity(10, 'price_chat');
 ```
 
 > [!WARNING]
-> عندما يكون للاشتراك عدة أسعار، ستكون السمتان `stripe_price` و`quantity` في النموذج `Subscription` بقيمة `null`. وللوصول إلى سمات كل سعر على حدة، يجب أن تستخدم العلاقة `items` المتاحة في النموذج `Subscription`.
+> عندما يكون للاشتراك عدة أسعار، ستكون السمتان `stripe_price` و`quantity` في الـ model `Subscription` بقيمة `null`. وللوصول إلى سمات (attribute) كل سعر على حدة، يجب أن تستخدم العلاقة `items` المتاحة في الـ model `Subscription`.
 
 <a name="subscription-items"></a>
 #### عناصر الاشتراك
@@ -1499,7 +1499,7 @@ $stripePrice = $subscriptionItem->stripe_price;
 $quantity = $subscriptionItem->quantity;
 ```
 
-ويمكنك أيضًا جلب سعر محدد باستخدام التابع `findItemOrFail`:
+ويمكنك أيضًا جلب سعر محدد باستخدام الدالة `findItemOrFail`:
 
 ```php
 $user = User::find(1);
@@ -1512,7 +1512,7 @@ $subscriptionItem = $user->subscription('default')->findItemOrFail('price_chat')
 
 تتيح Stripe لعملائك أن يكون لديهم عدة اشتراكات في الوقت نفسه. فعلى سبيل المثال، قد تدير ناديًا رياضيًا يقدّم اشتراك سباحة واشتراك رفع أثقال، ولكل اشتراك سعر مختلف. وبالطبع، ينبغي أن يتمكن العملاء من الاشتراك في إحدى الخطتين أو في كلتيهما.
 
-عندما ينشئ تطبيقك اشتراكات، يمكنك تمرير نوع الاشتراك إلى التابع `newSubscription`. ويمكن أن يكون النوع أي سلسلة نصية تمثّل نوع الاشتراك الذي يبدؤه المستخدم:
+عندما ينشئ تطبيقك اشتراكات، يمكنك تمرير نوع الاشتراك إلى الدالة `newSubscription`. ويمكن أن يكون النوع أي سلسلة نصية (string) تمثّل نوع الاشتراك الذي يبدؤه المستخدم:
 
 ```php
 use Illuminate\Http\Request;
@@ -1543,7 +1543,7 @@ $user->subscription('swimming')->cancel();
 
 تتيح لك [الفوترة بحسب الاستخدام](https://stripe.com/docs/billing/subscriptions/metered-billing) محاسبة العملاء بناءً على استخدامهم للمنتج خلال دورة الفوترة. فعلى سبيل المثال، يمكنك محاسبة العملاء بحسب عدد الرسائل النصية أو رسائل البريد الإلكتروني التي يرسلونها شهريًا.
 
-للبدء في استخدام الفوترة بحسب الاستخدام، ستحتاج أولًا إلى إنشاء منتج جديد في لوحة تحكم Stripe بـ[نموذج فوترة بحسب الاستخدام](https://docs.stripe.com/billing/subscriptions/usage-based/implementation-guide) و[عدّاد (meter)](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#configure-meter). وبعد إنشاء العدّاد، احفظ اسم الحدث المرتبط به ومعرّف العدّاد، فستحتاج إليهما للإبلاغ عن الاستخدام وجلبه. ثم استخدم التابع `meteredPrice` لإضافة معرّف السعر المحسوب حسب الاستهلاك (metered) إلى اشتراك العميل:
+للبدء في استخدام الفوترة بحسب الاستخدام، ستحتاج أولًا إلى إنشاء منتج جديد في لوحة تحكم Stripe بـ[نموذج فوترة بحسب الاستخدام](https://docs.stripe.com/billing/subscriptions/usage-based/implementation-guide) و[عدّاد (meter)](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#configure-meter). وبعد إنشاء العدّاد، احفظ اسم الحدث (event) المرتبط به ومعرّف العدّاد، فستحتاج إليهما للإبلاغ عن الاستخدام وجلبه. ثم استخدم الدالة `meteredPrice` لإضافة معرّف السعر المحسوب حسب الاستهلاك (metered) إلى اشتراك العميل:
 
 ```php
 use Illuminate\Http\Request;
@@ -1573,7 +1573,7 @@ return view('your-checkout-view', [
 <a name="reporting-usage"></a>
 #### الإبلاغ عن الاستخدام
 
-أثناء استخدام عميلك لتطبيقك، ستبلغ Stripe باستخدامه لكي يُحاسَب بدقة. وللإبلاغ عن استخدام حدث محسوب حسب الاستهلاك، يمكنك استخدام التابع `reportMeterEvent` على نموذجك `Billable`:
+أثناء استخدام عميلك لتطبيقك، ستبلغ Stripe باستخدامه لكي يُحاسَب بدقة. وللإبلاغ عن استخدام حدث (event) محسوب حسب الاستهلاك، يمكنك استخدام الدالة `reportMeterEvent` على الـ model `Billable`:
 
 ```php
 $user = User::find(1);
@@ -1589,7 +1589,7 @@ $user = User::find(1);
 $user->reportMeterEvent('emails-sent', quantity: 15);
 ```
 
-ولجلب ملخص أحداث العميل لعدّاد معيّن، يمكنك استخدام التابع `meterEventSummaries` في نسخة `Billable`:
+ولجلب ملخص أحداث العميل لعدّاد معيّن، يمكنك استخدام الدالة `meterEventSummaries` في نسخة `Billable`:
 
 ```php
 $user = User::find(1);
@@ -1599,9 +1599,9 @@ $meterUsage = $user->meterEventSummaries($meterId);
 $meterUsage->first()->aggregated_value; // 10
 ```
 
-يُرجى الرجوع إلى [توثيق كائن Meter Event Summary](https://docs.stripe.com/api/billing/meter-event_summary/object) في Stripe لمزيد من المعلومات حول ملخصات أحداث العدّادات.
+يُرجى الرجوع إلى [توثيق كائن (object) Meter Event Summary](https://docs.stripe.com/api/billing/meter-event_summary/object) في Stripe لمزيد من المعلومات حول ملخصات أحداث العدّادات.
 
-و[لسرد جميع العدّادات](https://docs.stripe.com/api/billing/meter/list)، يمكنك استخدام التابع `meters` في نسخة `Billable`:
+و[لسرد جميع العدّادات](https://docs.stripe.com/api/billing/meter/list)، يمكنك استخدام الدالة `meters` في نسخة `Billable`:
 
 ```php
 $user = User::find(1);
@@ -1615,7 +1615,7 @@ $user->meters();
 > [!NOTE]
 > بدلًا من حساب معدلات الضرائب يدويًا، يمكنك [حساب الضرائب تلقائيًا باستخدام Stripe Tax](#tax-configuration)
 
-لتحديد معدلات الضرائب التي يدفعها المستخدم على اشتراك، يجب أن تنفّذ (implement) التابع `taxRates` في نموذجك القابل للفوترة وتُرجع مصفوفة تحتوي على معرّفات معدلات الضرائب في Stripe. ويمكنك تعريف معدلات الضرائب هذه في [لوحة تحكم Stripe](https://dashboard.stripe.com/test/tax-rates):
+لتحديد معدلات الضرائب التي يدفعها المستخدم على اشتراك، يجب أن تنفّذ (implement) الدالة `taxRates` في الـ model القابل للفوترة وتُرجع مصفوفة (array) تحتوي على معرّفات معدلات الضرائب في Stripe. ويمكنك تعريف معدلات الضرائب هذه في [لوحة تحكم Stripe](https://dashboard.stripe.com/test/tax-rates):
 
 ```php
 /**
@@ -1629,9 +1629,9 @@ public function taxRates(): array
 }
 ```
 
-يتيح لك التابع `taxRates` تطبيق معدل ضريبي لكل عميل على حدة، وقد يفيد ذلك إذا كان مستخدموك موزّعين على عدة دول ومعدلات ضرائب.
+تتيح لك الدالة `taxRates` تطبيق معدل ضريبي لكل عميل على حدة، وقد يفيد ذلك إذا كان مستخدموك موزّعين على عدة دول ومعدلات ضرائب.
 
-وإذا كنت تقدّم اشتراكات متعددة المنتجات، فيمكنك تعريف معدلات ضرائب مختلفة لكل سعر بتنفيذ التابع `priceTaxRates` في نموذجك القابل للفوترة:
+وإذا كنت تقدّم اشتراكات متعددة المنتجات، فيمكنك تعريف معدلات ضرائب مختلفة لكل سعر بتنفيذ الدالة `priceTaxRates` في الـ model القابل للفوترة:
 
 ```php
 /**
@@ -1648,23 +1648,23 @@ public function priceTaxRates(): array
 ```
 
 > [!WARNING]
-> يُطبَّق التابع `taxRates` على رسوم الاشتراك فقط. وإذا استخدمت Cashier لتنفيذ عمليات دفع «لمرة واحدة»، فستحتاج إلى تحديد معدل الضريبة يدويًا في ذلك الوقت.
+> تُطبَّق الدالة `taxRates` على رسوم الاشتراك فقط. وإذا استخدمت Cashier لتنفيذ عمليات دفع «لمرة واحدة»، فستحتاج إلى تحديد معدل الضريبة يدويًا في ذلك الوقت.
 
 <a name="syncing-tax-rates"></a>
 #### مزامنة معدلات الضرائب
 
-عند تغيير معرّفات معدلات الضرائب المكتوبة مباشرةً في الشيفرة والتي يُرجعها التابع `taxRates`، ستبقى إعدادات الضرائب في أي اشتراكات موجودة للمستخدم كما هي. وإذا أردت تحديث قيمة الضريبة في الاشتراكات الموجودة بقيم `taxRates` الجديدة، فيجب أن تستدعي التابع `syncTaxRates` على نسخة اشتراك المستخدم:
+عند تغيير معرّفات معدلات الضرائب المكتوبة مباشرةً في الشيفرة والتي تُرجعها الدالة `taxRates`، ستبقى إعدادات الضرائب في أي اشتراكات موجودة للمستخدم كما هي. وإذا أردت تحديث قيمة الضريبة في الاشتراكات الموجودة بقيم `taxRates` الجديدة، فيجب أن تستدعي الدالة `syncTaxRates` على نسخة (instance) اشتراك المستخدم:
 
 ```php
 $user->subscription('default')->syncTaxRates();
 ```
 
-سيزامن هذا أيضًا معدلات ضرائب العناصر في الاشتراك متعدد المنتجات. وإذا كان تطبيقك يقدّم اشتراكات متعددة المنتجات، فيجب أن تتأكد من أن نموذجك القابل للفوترة ينفّذ التابع `priceTaxRates` [المذكور أعلاه](#subscription-taxes).
+سيزامن هذا أيضًا معدلات ضرائب العناصر في الاشتراك متعدد المنتجات. وإذا كان تطبيقك يقدّم اشتراكات متعددة المنتجات، فيجب أن تتأكد من أن الـ model القابل للفوترة ينفّذ الدالة `priceTaxRates` [المذكورة أعلاه](#subscription-taxes).
 
 <a name="tax-exemption"></a>
 #### الإعفاء الضريبي
 
-يوفّر Cashier أيضًا التوابع `isNotTaxExempt` و`isTaxExempt` و`reverseChargeApplies` لمعرفة ما إذا كان العميل معفى من الضرائب. تستدعي هذه التوابع Stripe API لتحديد حالة الإعفاء الضريبي للعميل:
+يوفّر Cashier أيضًا الدوال `isNotTaxExempt` و`isTaxExempt` و`reverseChargeApplies` لمعرفة ما إذا كان العميل معفى من الضرائب. تستدعي هذه الدوال Stripe API لتحديد حالة الإعفاء الضريبي للعميل:
 
 ```php
 use App\Models\User;
@@ -1677,12 +1677,12 @@ $user->reverseChargeApplies();
 ```
 
 > [!WARNING]
-> هذه التوابع متاحة أيضًا على أي كائن `Laravel\Cashier\Invoice`. لكن عند استدعائها على كائن `Invoice`، ستحدد التوابع حالة الإعفاء وقت إنشاء الفاتورة.
+> هذه الدوال متاحة أيضًا على أي كائن `Laravel\Cashier\Invoice`. لكن عند استدعائها على كائن `Invoice`، ستحدد الدوال حالة الإعفاء وقت إنشاء الفاتورة.
 
 <a name="subscription-anchor-date"></a>
 ### تاريخ بداية دورة فوترة الاشتراك
 
-افتراضيًا، تكون بداية دورة الفوترة (billing cycle anchor) هي تاريخ إنشاء الاشتراك، أو تاريخ انتهاء الفترة التجريبية إن وُجدت. وإذا أردت تعديل تاريخ بداية دورة الفوترة، فيمكنك استخدام التابع `anchorBillingCycleOn`:
+افتراضيًا، تكون بداية دورة الفوترة (billing cycle anchor) هي تاريخ إنشاء الاشتراك، أو تاريخ انتهاء الفترة التجريبية إن وُجدت. وإذا أردت تعديل تاريخ بداية دورة الفوترة، فيمكنك استخدام الدالة `anchorBillingCycleOn`:
 
 ```php
 use Illuminate\Http\Request;
@@ -1703,17 +1703,17 @@ Route::post('/user/subscribe', function (Request $request) {
 <a name="cancelling-subscriptions"></a>
 ### إلغاء الاشتراكات
 
-لإلغاء اشتراك، استدعِ التابع `cancel` على اشتراك المستخدم:
+لإلغاء اشتراك، استدعِ الدالة `cancel` على اشتراك المستخدم:
 
 ```php
 $user->subscription('default')->cancel();
 ```
 
-عند إلغاء اشتراك، سيضبط Cashier تلقائيًا العمود `ends_at` في جدول `subscriptions` بقاعدة بياناتك. ويُستخدم هذا العمود لمعرفة متى يجب أن يبدأ التابع `subscribed` بإرجاع `false`.
+عند إلغاء اشتراك، سيضبط Cashier تلقائيًا العمود `ends_at` في جدول `subscriptions` بقاعدة بياناتك. ويُستخدم هذا العمود لمعرفة متى يجب أن تبدأ الدالة `subscribed` بإرجاع `false`.
 
-فعلى سبيل المثال، إذا ألغى عميل اشتراكًا في 1 مارس، لكن الاشتراك لم يكن مقررًا أن ينتهي حتى 5 مارس، فسيستمر التابع `subscribed` في إرجاع `true` حتى 5 مارس. ويحدث هذا لأن المستخدم يُسمح له عادةً بمواصلة استخدام التطبيق حتى نهاية دورة فوترته.
+فعلى سبيل المثال، إذا ألغى عميل اشتراكًا في 1 مارس، لكن الاشتراك لم يكن مقررًا أن ينتهي حتى 5 مارس، فستستمر الدالة `subscribed` في إرجاع `true` حتى 5 مارس. ويحدث هذا لأن المستخدم يُسمح له عادةً بمواصلة استخدام التطبيق حتى نهاية دورة فوترته.
 
-ويمكنك معرفة ما إذا كان المستخدم قد ألغى اشتراكه لكنه لا يزال في «فترة السماح» باستخدام التابع `onGracePeriod`:
+ويمكنك معرفة ما إذا كان المستخدم قد ألغى اشتراكه لكنه لا يزال في «فترة السماح» باستخدام الدالة `onGracePeriod`:
 
 ```php
 if ($user->subscription('default')->onGracePeriod()) {
@@ -1721,13 +1721,13 @@ if ($user->subscription('default')->onGracePeriod()) {
 }
 ```
 
-وإذا أردت إلغاء اشتراك فورًا، فاستدعِ التابع `cancelNow` على اشتراك المستخدم:
+وإذا أردت إلغاء اشتراك فورًا، فاستدعِ الدالة `cancelNow` على اشتراك المستخدم:
 
 ```php
 $user->subscription('default')->cancelNow();
 ```
 
-وإذا أردت إلغاء اشتراك فورًا وإصدار فاتورة بأي استخدام متبقٍّ محسوب حسب الاستهلاك لم تصدر به فاتورة، أو بأي عناصر فاتورة جديدة / معلّقة ناتجة عن التوزيع النسبي، فاستدعِ التابع `cancelNowAndInvoice` على اشتراك المستخدم:
+وإذا أردت إلغاء اشتراك فورًا وإصدار فاتورة بأي استخدام متبقٍّ محسوب حسب الاستهلاك لم تصدر به فاتورة، أو بأي عناصر فاتورة جديدة / معلّقة ناتجة عن التوزيع النسبي، فاستدعِ الدالة `cancelNowAndInvoice` على اشتراك المستخدم:
 
 ```php
 $user->subscription('default')->cancelNowAndInvoice();
@@ -1741,7 +1741,7 @@ $user->subscription('default')->cancelAt(
 );
 ```
 
-وأخيرًا، يجب أن تلغي اشتراكات المستخدمين دائمًا قبل حذف نموذج المستخدم المرتبط بها:
+وأخيرًا، يجب أن تلغي اشتراكات المستخدمين دائمًا قبل حذف الـ model الخاص بالمستخدم المرتبط بها:
 
 ```php
 $user->subscription('default')->cancelNow();
@@ -1752,7 +1752,7 @@ $user->delete();
 <a name="resuming-subscriptions"></a>
 ### استئناف الاشتراكات
 
-إذا ألغى عميل اشتراكه وأردت استئنافه، فيمكنك استدعاء التابع `resume` على الاشتراك. ويجب أن يكون العميل لا يزال ضمن «فترة السماح» ليتمكن من استئناف الاشتراك:
+إذا ألغى عميل اشتراكه وأردت استئنافه، فيمكنك استدعاء الدالة `resume` على الاشتراك. ويجب أن يكون العميل لا يزال ضمن «فترة السماح» ليتمكن من استئناف الاشتراك:
 
 ```php
 $user->subscription('default')->resume();
@@ -1766,7 +1766,7 @@ $user->subscription('default')->resume();
 <a name="with-payment-method-up-front"></a>
 ### مع طلب طريقة الدفع مسبقًا
 
-إذا أردت تقديم فترات تجريبية لعملائك مع الاستمرار في جمع معلومات طريقة الدفع مسبقًا، فيجب أن تستخدم التابع `trialDays` عند إنشاء اشتراكاتك:
+إذا أردت تقديم فترات تجريبية لعملائك مع الاستمرار في جمع معلومات طريقة الدفع مسبقًا، فيجب أن تستخدم الدالة `trialDays` عند إنشاء اشتراكاتك:
 
 ```php
 use Illuminate\Http\Request;
@@ -1780,12 +1780,12 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-يضبط هذا التابع تاريخ انتهاء الفترة التجريبية في سجل الاشتراك داخل قاعدة البيانات، ويوجّه Stripe إلى عدم بدء محاسبة العميل إلا بعد هذا التاريخ. وعند استخدام التابع `trialDays`، سيستبدل Cashier أي فترة تجريبية افتراضية مضبوطة للسعر في Stripe.
+تضبط هذه الدالة تاريخ انتهاء الفترة التجريبية في سجل الاشتراك داخل قاعدة البيانات، وتوجّه Stripe إلى عدم بدء محاسبة العميل إلا بعد هذا التاريخ. وعند استخدام الدالة `trialDays`، سيستبدل Cashier أي فترة تجريبية افتراضية مضبوطة للسعر في Stripe.
 
 > [!WARNING]
 > إذا لم يُلغَ اشتراك العميل قبل تاريخ انتهاء الفترة التجريبية، فسيُحاسَب بمجرد انتهائها، لذلك احرص على إخطار مستخدميك بتاريخ انتهاء فترتهم التجريبية.
 
-يتيح لك التابع `trialUntil` تمرير نسخة `DateTime` تحدد وقت انتهاء الفترة التجريبية:
+تتيح لك الدالة `trialUntil` تمرير نسخة `DateTime` تحدد وقت انتهاء الفترة التجريبية:
 
 ```php
 use Illuminate\Support\Carbon;
@@ -1795,7 +1795,7 @@ $user->newSubscription('default', 'price_monthly')
     ->create($paymentMethod);
 ```
 
-يمكنك معرفة ما إذا كان المستخدم ضمن فترته التجريبية باستخدام التابع `onTrial` في نسخة المستخدم أو التابع `onTrial` في نسخة الاشتراك. المثالان أدناه متكافئان:
+يمكنك معرفة ما إذا كان المستخدم ضمن فترته التجريبية باستخدام الدالة `onTrial` في نسخة (instance) المستخدم أو الدالة `onTrial` في نسخة الاشتراك. المثالان أدناه متكافئان:
 
 ```php
 if ($user->onTrial('default')) {
@@ -1807,13 +1807,13 @@ if ($user->subscription('default')->onTrial()) {
 }
 ```
 
-ويمكنك استخدام التابع `endTrial` لإنهاء الفترة التجريبية للاشتراك فورًا:
+ويمكنك استخدام الدالة `endTrial` لإنهاء الفترة التجريبية للاشتراك فورًا:
 
 ```php
 $user->subscription('default')->endTrial();
 ```
 
-ولمعرفة ما إذا كانت فترة تجريبية موجودة قد انتهت، يمكنك استخدام التابع `hasExpiredTrial`:
+ولمعرفة ما إذا كانت فترة تجريبية موجودة قد انتهت، يمكنك استخدام الدالة `hasExpiredTrial`:
 
 ```php
 if ($user->hasExpiredTrial('default')) {
@@ -1828,7 +1828,7 @@ if ($user->subscription('default')->hasExpiredTrial()) {
 <a name="defining-trial-days-in-stripe-cashier"></a>
 #### تحديد أيام الفترة التجريبية في Stripe / Cashier
 
-يمكنك اختيار تحديد عدد أيام الفترة التجريبية لأسعارك في لوحة تحكم Stripe، أو تمريرها دائمًا صراحةً باستخدام Cashier. وإذا اخترت تحديد أيام الفترة التجريبية لسعرك في Stripe، فاعلم أن الاشتراكات الجديدة، بما فيها الاشتراكات الجديدة لعميل كان له اشتراك سابقًا، ستحصل دائمًا على فترة تجريبية ما لم تستدعِ التابع `skipTrial()` صراحةً.
+يمكنك اختيار تحديد عدد أيام الفترة التجريبية لأسعارك في لوحة تحكم Stripe، أو تمريرها دائمًا صراحةً باستخدام Cashier. وإذا اخترت تحديد أيام الفترة التجريبية لسعرك في Stripe، فاعلم أن الاشتراكات الجديدة، بما فيها الاشتراكات الجديدة لعميل كان له اشتراك سابقًا، ستحصل دائمًا على فترة تجريبية ما لم تستدعِ الدالة `skipTrial()` صراحةً.
 
 <a name="without-payment-method-up-front"></a>
 ### دون طلب طريقة الدفع مسبقًا
@@ -1845,9 +1845,9 @@ $user = User::create([
 ```
 
 > [!WARNING]
-> احرص على إضافة [تحويل نوع التاريخ (date cast)](/docs/{{version}}/eloquent-mutators#date-casting) للسمة `trial_ends_at` داخل تعريف صنف نموذجك القابل للفوترة.
+> احرص على إضافة [date cast](/docs/{{version}}/eloquent-mutators#date-casting) للسمة `trial_ends_at` داخل تعريف صنف (class) الـ model القابل للفوترة.
 
-يسمي Cashier هذا النوع من الفترات التجريبية «فترة تجريبية عامة» (generic trial)، لأنها غير مرتبطة بأي اشتراك موجود. وسيُرجع التابع `onTrial` على نسخة النموذج القابل للفوترة القيمة `true` إذا لم يتجاوز التاريخ الحالي قيمة `trial_ends_at`:
+يسمي Cashier هذا النوع من الفترات التجريبية «فترة تجريبية عامة» (generic trial)، لأنها غير مرتبطة بأي اشتراك موجود. وستُرجع الدالة `onTrial` على نسخة (instance) الـ model القابل للفوترة القيمة `true` إذا لم يتجاوز التاريخ الحالي قيمة `trial_ends_at`:
 
 ```php
 if ($user->onTrial()) {
@@ -1855,7 +1855,7 @@ if ($user->onTrial()) {
 }
 ```
 
-عندما تكون مستعدًا لإنشاء اشتراك فعلي للمستخدم، يمكنك استخدام التابع `newSubscription` كالمعتاد:
+عندما تكون مستعدًا لإنشاء اشتراك فعلي للمستخدم، يمكنك استخدام الدالة `newSubscription` كالمعتاد:
 
 ```php
 $user = User::find(1);
@@ -1863,7 +1863,7 @@ $user = User::find(1);
 $user->newSubscription('default', 'price_monthly')->create($paymentMethod);
 ```
 
-لجلب تاريخ انتهاء الفترة التجريبية للمستخدم، يمكنك استخدام التابع `trialEndsAt`. يُرجع هذا التابع نسخة تاريخ Carbon إذا كان المستخدم في فترة تجريبية، أو `null` إذا لم يكن كذلك. ويمكنك أيضًا تمرير معامل اختياري لنوع الاشتراك إذا أردت جلب تاريخ انتهاء الفترة التجريبية لاشتراك محدد غير الاشتراك الافتراضي:
+لجلب تاريخ انتهاء الفترة التجريبية للمستخدم، يمكنك استخدام الدالة `trialEndsAt`. تُرجع هذه الدالة نسخة تاريخ Carbon إذا كان المستخدم في فترة تجريبية، أو `null` إذا لم يكن كذلك. ويمكنك أيضًا تمرير معامل (parameter) اختياري لنوع الاشتراك إذا أردت جلب تاريخ انتهاء الفترة التجريبية لاشتراك محدد غير الاشتراك الافتراضي:
 
 ```php
 if ($user->onTrial()) {
@@ -1871,7 +1871,7 @@ if ($user->onTrial()) {
 }
 ```
 
-ويمكنك أيضًا استخدام التابع `onGenericTrial` إذا أردت أن تعرف تحديدًا أن المستخدم ضمن فترته التجريبية «العامة» ولم ينشئ اشتراكًا فعليًا بعد:
+ويمكنك أيضًا استخدام الدالة `onGenericTrial` إذا أردت أن تعرف تحديدًا أن المستخدم ضمن فترته التجريبية «العامة» ولم ينشئ اشتراكًا فعليًا بعد:
 
 ```php
 if ($user->onGenericTrial()) {
@@ -1882,7 +1882,7 @@ if ($user->onGenericTrial()) {
 <a name="extending-trials"></a>
 ### تمديد الفترات التجريبية
 
-يتيح لك التابع `extendTrial` تمديد الفترة التجريبية للاشتراك بعد إنشائه. وإذا كانت الفترة التجريبية قد انتهت بالفعل وكان العميل يُحاسَب على الاشتراك، فلا يزال بإمكانك منحه فترة تجريبية ممدّدة. وسيُخصم الوقت الذي قضاه ضمن الفترة التجريبية من فاتورة العميل التالية:
+تتيح لك الدالة `extendTrial` تمديد الفترة التجريبية للاشتراك بعد إنشائه. وإذا كانت الفترة التجريبية قد انتهت بالفعل وكان العميل يُحاسَب على الاشتراك، فلا يزال بإمكانك منحه فترة تجريبية ممدّدة. وسيُخصم الوقت الذي قضاه ضمن الفترة التجريبية من فاتورة العميل التالية:
 
 ```php
 use App\Models\User;
@@ -1901,16 +1901,16 @@ $subscription->extendTrial(
 ```
 
 <a name="handling-stripe-webhooks"></a>
-## معالجة webhooks الخاصة بـStripe
+## معالجة webhooks الخاصة بـ Stripe
 
 > [!NOTE]
 > يمكنك استخدام [Stripe CLI](https://stripe.com/docs/stripe-cli) للمساعدة في اختبار webhooks أثناء التطوير المحلي.
 
-يمكن لـStripe إشعار تطبيقك بمجموعة متنوعة من الأحداث عبر webhooks. افتراضيًا، يسجّل مزوّد الخدمة (service provider) الخاص بـCashier تلقائيًا مسارًا يشير إلى متحكّم webhook في Cashier. وسيعالج هذا المتحكّم جميع طلبات webhook الواردة.
+يمكن لـ Stripe إشعار تطبيقك بمجموعة متنوعة من الأحداث (event) عبر webhooks. افتراضيًا، يسجّل الـ service provider الخاص بـ Cashier تلقائيًا route يشير إلى الـ webhook controller في Cashier. وسيعالج هذا الـ controller جميع طلبات (request) webhook الواردة.
 
-افتراضيًا، سيعالج متحكّم webhook في Cashier تلقائيًا إلغاء الاشتراكات التي تتجاوز محاولات الدفع الفاشلة فيها الحد المسموح (كما تحدده إعدادات Stripe)، وتحديثات العملاء، وحذف العملاء، وتحديثات الاشتراكات، وتغييرات طرق الدفع. لكن، كما سنرى بعد قليل، يمكنك توسيع هذا المتحكّم لمعالجة أي حدث webhook من Stripe تريده.
+افتراضيًا، سيعالج الـ webhook controller في Cashier تلقائيًا إلغاء الاشتراكات التي تتجاوز محاولات الدفع الفاشلة فيها الحد المسموح (كما تحدده إعدادات Stripe)، وتحديثات العملاء، وحذف العملاء، وتحديثات الاشتراكات، وتغييرات طرق الدفع. لكن، كما سنرى بعد قليل، يمكنك توسيع هذا الـ controller لمعالجة أي حدث webhook من Stripe تريده.
 
-لضمان قدرة تطبيقك على معالجة webhooks الخاصة بـStripe، احرص على ضبط رابط webhook في لوحة تحكم Stripe. افتراضيًا، يستجيب متحكّم webhook في Cashier لمسار الرابط `/stripe/webhook`. وفيما يلي القائمة الكاملة لجميع webhooks التي يجب أن تفعّلها في لوحة تحكم Stripe:
+لضمان قدرة تطبيقك على معالجة webhooks الخاصة بـ Stripe، احرص على ضبط رابط webhook في لوحة تحكم Stripe. افتراضيًا، يستجيب الـ webhook controller في Cashier لمسار الرابط `/stripe/webhook`. وفيما يلي القائمة الكاملة لجميع webhooks التي يجب أن تفعّلها في لوحة تحكم Stripe:
 
 - `customer.subscription.created`
 - `customer.subscription.updated`
@@ -1927,31 +1927,31 @@ $subscription->extendTrial(
 php artisan cashier:webhook
 ```
 
-افتراضيًا، سيشير الـwebhook المُنشأ إلى الرابط المعرَّف في متغير البيئة `APP_URL` وإلى المسار `cashier.webhook` المضمَّن مع Cashier. ويمكنك تمرير الخيار `--url` عند استدعاء الأمر إذا أردت استخدام رابط مختلف:
+افتراضيًا، سيشير الـ webhook المُنشأ إلى الرابط المعرَّف في متغير البيئة `APP_URL` وإلى الـ route `cashier.webhook` المضمَّن مع Cashier. ويمكنك تمرير الخيار `--url` عند استدعاء الأمر إذا أردت استخدام رابط مختلف:
 
 ```shell
 php artisan cashier:webhook --url "https://example.com/stripe/webhook"
 ```
 
-سيستخدم الـwebhook المُنشأ إصدار Stripe API نفسه الذي يستخدمه Cashier، والذي يتحدد بحسب النسخة المثبّتة لديك من `stripe/stripe-php`. وإذا أردت استخدام إصدار مختلف من Stripe، فيمكنك تمرير الخيار `--api-version`:
+سيستخدم الـ webhook المُنشأ إصدار Stripe API نفسه الذي يستخدمه Cashier، والذي يتحدد بحسب النسخة المثبّتة لديك من `stripe/stripe-php`. وإذا أردت استخدام إصدار مختلف من Stripe، فيمكنك تمرير الخيار `--api-version`:
 
 ```shell
 php artisan cashier:webhook --api-version="2019-12-03"
 ```
 
-بعد الإنشاء، سيكون الـwebhook نشطًا فورًا. وإذا أردت إنشاء الـwebhook مع إبقائه معطّلًا حتى تصبح جاهزًا، فيمكنك تمرير الخيار `--disabled` عند استدعاء الأمر:
+بعد الإنشاء، سيكون الـ webhook نشطًا فورًا. وإذا أردت إنشاء الـ webhook مع إبقائه معطّلًا حتى تصبح جاهزًا، فيمكنك تمرير الخيار `--disabled` عند استدعاء الأمر:
 
 ```shell
 php artisan cashier:webhook --disabled
 ```
 
 > [!WARNING]
-> احرص على حماية طلبات webhook الواردة من Stripe بالبرمجية الوسيطة المضمَّنة في Cashier لـ[التحقق من توقيع webhook](#verifying-webhook-signatures).
+> احرص على حماية طلبات webhook الواردة من Stripe بالـ middleware المضمَّن في Cashier لـ[التحقق من توقيع webhook](#verifying-webhook-signatures).
 
 <a name="webhooks-csrf-protection"></a>
-#### webhooks وحماية CSRF
+#### الـ webhooks وحماية CSRF
 
-بما أن webhooks الخاصة بـStripe يجب أن تتجاوز [الحماية من CSRF](/docs/{{version}}/csrf) في Laravel، فيجب أن تتأكد من أن Laravel لا يحاول التحقق من رمز CSRF لطلبات webhook الواردة من Stripe. ولتحقيق ذلك، يجب أن تستثني `stripe/*` من الحماية من CSRF في ملف `bootstrap/app.php` الخاص بتطبيقك:
+بما أن webhooks الخاصة بـ Stripe يجب أن تتجاوز [الحماية من CSRF](/docs/{{version}}/csrf) في Laravel، فيجب أن تتأكد من أن Laravel لا يحاول التحقق (validation) من الـ CSRF token لطلبات webhook الواردة من Stripe. ولتحقيق ذلك، يجب أن تستثني `stripe/*` من الحماية من CSRF في ملف `bootstrap/app.php` الخاص بتطبيقك:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -1964,12 +1964,12 @@ php artisan cashier:webhook --disabled
 <a name="defining-webhook-event-handlers"></a>
 ### تعريف معالجات أحداث webhook
 
-يعالج Cashier تلقائيًا إلغاء الاشتراكات بسبب فشل الدفع وأحداث webhook الشائعة الأخرى من Stripe. لكن إذا كانت لديك أحداث webhook إضافية تريد معالجتها، فيمكنك فعل ذلك بالاستماع إلى الحدثين التاليين اللذين يطلقهما Cashier:
+يعالج Cashier تلقائيًا إلغاء الاشتراكات بسبب فشل الدفع وأحداث (event) webhook الشائعة الأخرى من Stripe. لكن إذا كانت لديك أحداث webhook إضافية تريد معالجتها، فيمكنك فعل ذلك بالاستماع إلى الحدثين التاليين اللذين يعمل Cashier dispatch لهما:
 
 - `Laravel\Cashier\Events\WebhookReceived`
 - `Laravel\Cashier\Events\WebhookHandled`
 
-يحتوي كلا الحدثين على الحمولة (payload) الكاملة لـwebhook من Stripe. فعلى سبيل المثال، إذا أردت معالجة webhook `invoice.payment_succeeded`، فيمكنك تسجيل [مستمع (listener)](/docs/{{version}}/events#defining-listeners) يعالج الحدث:
+يحتوي كلا الحدثين على الـ payload الكامل لـ webhook من Stripe. فعلى سبيل المثال، إذا أردت معالجة webhook `invoice.payment_succeeded`، فيمكنك تسجيل [listener](/docs/{{version}}/events#defining-listeners) يعالج الحدث:
 
 ```php
 <?php
@@ -1995,9 +1995,9 @@ class StripeEventListener
 <a name="verifying-webhook-signatures"></a>
 ### التحقق من توقيعات webhook
 
-لتأمين webhooks الخاصة بك، يمكنك استخدام [توقيعات webhook في Stripe](https://stripe.com/docs/webhooks/signatures). ولتسهيل الأمر، يتضمن Cashier تلقائيًا برمجية وسيطة تتحقق من صحة طلب webhook الوارد من Stripe.
+لتأمين webhooks الخاصة بك، يمكنك استخدام [توقيعات webhook في Stripe](https://stripe.com/docs/webhooks/signatures). ولتسهيل الأمر، يتضمن Cashier تلقائيًا middleware يتحقق من صحة طلب (request) webhook الوارد من Stripe.
 
-لتفعيل التحقق من webhook، تأكد من ضبط متغير البيئة `STRIPE_WEBHOOK_SECRET` في ملف `.env` الخاص بتطبيقك. ويمكنك جلب `secret` الخاص بـwebhook من لوحة حساب Stripe.
+لتفعيل التحقق من webhook، تأكد من ضبط متغير البيئة `STRIPE_WEBHOOK_SECRET` في ملف `.env` الخاص بتطبيقك. ويمكنك جلب `secret` الخاص بـ webhook من لوحة حساب Stripe.
 
 <a name="single-charges"></a>
 ## عمليات الدفع الفردية
@@ -2005,7 +2005,7 @@ class StripeEventListener
 <a name="simple-charge"></a>
 ### عملية دفع بسيطة
 
-إذا أردت تحصيل مبلغ من عميل لمرة واحدة باستخدام معرّف طريقة دفع، فيمكنك استخدام التابع `charge` على نسخة النموذج القابل للفوترة. وإذا كنت بحاجة إلى جمع بيانات الدفع من العميل قبل معالجة عملية الدفع لمرة واحدة، فراجع توثيق [Payment Element لعمليات الدفع الفردية](#payment-element-for-single-charges):
+إذا أردت تحصيل مبلغ من عميل لمرة واحدة باستخدام معرّف طريقة دفع، فيمكنك استخدام الدالة `charge` على نسخة (instance) الـ model القابل للفوترة. وإذا كنت بحاجة إلى جمع بيانات الدفع من العميل قبل معالجة عملية الدفع لمرة واحدة، فراجع توثيق [Payment Element لعمليات الدفع الفردية](#payment-element-for-single-charges):
 
 ```php
 use Illuminate\Http\Request;
@@ -2019,7 +2019,7 @@ Route::post('/purchase', function (Request $request) {
 });
 ```
 
-يقبل التابع `charge` مصفوفة وسيطًا ثالثًا، مما يتيح لك تمرير أي خيارات تريدها إلى عملية إنشاء Payment Intent في Stripe. يمكنك الاطلاع على مزيد من المعلومات حول الخيارات المتاحة عند إنشاء Payment Intents في [توثيق Stripe](https://stripe.com/docs/api/payment_intents/create):
+تقبل الدالة `charge` مصفوفة (array) وسيطًا (argument) ثالثًا، مما يتيح لك تمرير أي خيارات تريدها إلى عملية إنشاء Payment Intent في Stripe. يمكنك الاطلاع على مزيد من المعلومات حول الخيارات المتاحة عند إنشاء Payment Intents في [توثيق Stripe](https://stripe.com/docs/api/payment_intents/create):
 
 ```php
 $user->charge(100, $paymentMethod, [
@@ -2027,7 +2027,7 @@ $user->charge(100, $paymentMethod, [
 ]);
 ```
 
-ويمكنك أيضًا استخدام التابع `charge` دون عميل أو مستخدم محدد. ولتحقيق ذلك، استدعِ التابع `charge` على نسخة جديدة من النموذج القابل للفوترة في تطبيقك:
+ويمكنك أيضًا استخدام الدالة `charge` دون عميل أو مستخدم محدد. ولتحقيق ذلك، استدعِ الدالة `charge` على نسخة جديدة من الـ model القابل للفوترة في تطبيقك:
 
 ```php
 use App\Models\User;
@@ -2035,7 +2035,7 @@ use App\Models\User;
 $payment = (new User)->charge(100, $paymentMethod);
 ```
 
-سيرمي التابع `charge` استثناءً إذا فشلت عملية الدفع. وإذا نجحت، فسيُرجع التابع نسخة من `Laravel\Cashier\Payment`:
+سترمي الدالة `charge` استثناءً (exception) إذا فشلت عملية الدفع. وإذا نجحت، فستُرجع الدالة نسخة من `Laravel\Cashier\Payment`:
 
 ```php
 try {
@@ -2046,18 +2046,18 @@ try {
 ```
 
 > [!WARNING]
-> يقبل التابع `charge` مبلغ الدفع بأصغر وحدة في العملة التي يستخدمها تطبيقك. فعلى سبيل المثال، إذا كان العملاء يدفعون بالدولار الأمريكي، فيجب تحديد المبالغ بالسنتات.
+> تقبل الدالة `charge` مبلغ الدفع بأصغر وحدة في العملة التي يستخدمها تطبيقك. فعلى سبيل المثال، إذا كان العملاء يدفعون بالدولار الأمريكي، فيجب تحديد المبالغ بالسنتات.
 
 <a name="charge-with-invoice"></a>
 ### الدفع مع فاتورة
 
-أحيانًا قد تحتاج إلى إجراء عملية دفع لمرة واحدة وتقديم فاتورة بصيغة PDF لعميلك. يتيح لك التابع `invoicePrice` فعل ذلك تمامًا. فعلى سبيل المثال، لنُصدر فاتورة لعميل مقابل خمسة قمصان جديدة:
+أحيانًا قد تحتاج إلى إجراء عملية دفع لمرة واحدة وتقديم فاتورة بصيغة PDF لعميلك. تتيح لك الدالة `invoicePrice` فعل ذلك تمامًا. فعلى سبيل المثال، لنُصدر فاتورة لعميل مقابل خمسة قمصان جديدة:
 
 ```php
 $user->invoicePrice('price_tshirt', 5);
 ```
 
-ستُحصَّل الفاتورة فورًا من طريقة الدفع الافتراضية للمستخدم. ويقبل التابع `invoicePrice` أيضًا مصفوفة وسيطًا ثالثًا، وتحتوي هذه المصفوفة على خيارات الفوترة لعنصر الفاتورة. أما الوسيط الرابع الذي يقبله التابع فهو أيضًا مصفوفة تحتوي على خيارات الفوترة للفاتورة نفسها:
+ستُحصَّل الفاتورة فورًا من طريقة الدفع الافتراضية للمستخدم. وتقبل الدالة `invoicePrice` أيضًا مصفوفة (array) وسيطًا (argument) ثالثًا، وتحتوي هذه المصفوفة على خيارات الفوترة لعنصر الفاتورة. أما الوسيط الرابع الذي تقبله الدالة فهو أيضًا مصفوفة تحتوي على خيارات الفوترة للفاتورة نفسها:
 
 ```php
 $user->invoicePrice('price_tshirt', 5, [
@@ -2069,7 +2069,7 @@ $user->invoicePrice('price_tshirt', 5, [
 ]);
 ```
 
-وعلى غرار `invoicePrice`، يمكنك استخدام التابع `tabPrice` لإجراء عملية دفع لمرة واحدة عن عدة عناصر (حتى 250 عنصرًا في الفاتورة الواحدة) بإضافتها إلى «حساب» العميل (tab) ثم إصدار فاتورة له. فعلى سبيل المثال، يمكننا إصدار فاتورة لعميل مقابل خمسة قمصان وكوبين:
+وعلى غرار `invoicePrice`، يمكنك استخدام الدالة `tabPrice` لإجراء عملية دفع لمرة واحدة عن عدة عناصر (حتى 250 عنصرًا في الفاتورة الواحدة) بإضافتها إلى «حساب» العميل (tab) ثم إصدار فاتورة له. فعلى سبيل المثال، يمكننا إصدار فاتورة لعميل مقابل خمسة قمصان وكوبين:
 
 ```php
 $user->tabPrice('price_tshirt', 5);
@@ -2077,21 +2077,21 @@ $user->tabPrice('price_mug', 2);
 $user->invoice();
 ```
 
-أو يمكنك استخدام التابع `invoiceFor` لإجراء عملية دفع «لمرة واحدة» من طريقة الدفع الافتراضية للعميل:
+أو يمكنك استخدام الدالة `invoiceFor` لإجراء عملية دفع «لمرة واحدة» من طريقة الدفع الافتراضية للعميل:
 
 ```php
 $user->invoiceFor('One Time Fee', 500);
 ```
 
-ومع أن التابع `invoiceFor` متاح للاستخدام، فيُنصح باستخدام التابعين `invoicePrice` و`tabPrice` مع أسعار معرّفة مسبقًا. وبذلك ستتاح لك تحليلات وبيانات أفضل في لوحة تحكم Stripe عن مبيعاتك على مستوى كل منتج.
+ومع أن الدالة `invoiceFor` متاحة للاستخدام، فيُنصح باستخدام الدالتين `invoicePrice` و`tabPrice` مع أسعار معرّفة مسبقًا. وبذلك ستتاح لك تحليلات وبيانات أفضل في لوحة تحكم Stripe عن مبيعاتك على مستوى كل منتج.
 
 > [!WARNING]
-> ستنشئ التوابع `invoice` و`invoicePrice` و`invoiceFor` فاتورة في Stripe تعيد محاولة عمليات الدفع الفاشلة. وإذا كنت لا تريد أن تعيد الفواتير محاولة الدفع الفاشل، فستحتاج إلى إغلاقها باستخدام Stripe API بعد أول عملية دفع فاشلة.
+> ستنشئ الدوال `invoice` و`invoicePrice` و`invoiceFor` فاتورة في Stripe تعيد محاولة عمليات الدفع الفاشلة. وإذا كنت لا تريد أن تعيد الفواتير محاولة الدفع الفاشل، فستحتاج إلى إغلاقها باستخدام Stripe API بعد أول عملية دفع فاشلة.
 
 <a name="creating-payment-intents"></a>
 ### إنشاء Payment Intents
 
-يمكنك إنشاء Payment Intent جديد في Stripe باستدعاء التابع `pay` على نسخة النموذج القابل للفوترة. سينشئ استدعاء هذا التابع Payment Intent مغلَّفًا في نسخة `Laravel\Cashier\Payment`:
+يمكنك إنشاء Payment Intent جديد في Stripe باستدعاء الدالة `pay` على نسخة (instance) الـ model القابل للفوترة. سينشئ استدعاء هذه الدالة Payment Intent مغلَّفًا في نسخة `Laravel\Cashier\Payment`:
 
 ```php
 use Illuminate\Http\Request;
@@ -2105,9 +2105,9 @@ Route::post('/pay', function (Request $request) {
 });
 ```
 
-بعد إنشاء Payment Intent، يمكنك إرجاع سر العميل (client secret) إلى واجهة تطبيقك الأمامية ليتمكن المستخدم من إكمال الدفع في متصفحه. ولقراءة المزيد عن بناء مسارات دفع كاملة باستخدام Payment Intents من Stripe، يُرجى الرجوع إلى [توثيق Stripe](https://stripe.com/docs/payments/accept-a-payment?platform=web).
+بعد إنشاء Payment Intent، يمكنك إرجاع سر العميل (client secret) إلى الـ frontend الخاص بتطبيقك ليتمكن المستخدم من إكمال الدفع في متصفحه. ولقراءة المزيد عن بناء مسارات دفع كاملة باستخدام Payment Intents من Stripe، يُرجى الرجوع إلى [توثيق Stripe](https://stripe.com/docs/payments/accept-a-payment?platform=web).
 
-عند استخدام التابع `pay`، ستكون طرق الدفع الافتراضية المفعّلة في لوحة تحكم Stripe متاحة للعميل. أو، إذا أردت السماح باستخدام بعض طرق الدفع المحددة فقط، فيمكنك استخدام التابع `payWith`:
+عند استخدام الدالة `pay`، ستكون طرق الدفع الافتراضية المفعّلة في لوحة تحكم Stripe متاحة للعميل. أو، إذا أردت السماح باستخدام بعض طرق الدفع المحددة فقط، فيمكنك استخدام الدالة `payWith`:
 
 ```php
 use Illuminate\Http\Request;
@@ -2122,12 +2122,12 @@ Route::post('/pay', function (Request $request) {
 ```
 
 > [!WARNING]
-> يقبل التابعان `pay` و`payWith` مبلغ الدفع بأصغر وحدة في العملة التي يستخدمها تطبيقك. فعلى سبيل المثال، إذا كان العملاء يدفعون بالدولار الأمريكي، فيجب تحديد المبالغ بالسنتات.
+> تقبل الدالتان `pay` و`payWith` مبلغ الدفع بأصغر وحدة في العملة التي يستخدمها تطبيقك. فعلى سبيل المثال، إذا كان العملاء يدفعون بالدولار الأمريكي، فيجب تحديد المبالغ بالسنتات.
 
 <a name="refunding-charges"></a>
 ### ردّ المبالغ المدفوعة
 
-إذا احتجت إلى ردّ مبلغ دفعة في Stripe، فيمكنك استخدام التابع `refund`. يقبل هذا التابع معرّف Payment Intent في Stripe وسيطًا أول:
+إذا احتجت إلى ردّ مبلغ دفعة في Stripe، فيمكنك استخدام الدالة `refund`. تقبل هذه الدالة معرّف Payment Intent في Stripe وسيطًا (argument) أول:
 
 ```php
 $payment = $user->charge(100, $paymentMethodId);
@@ -2141,19 +2141,19 @@ $user->refund($payment->id);
 <a name="retrieving-invoices"></a>
 ### جلب الفواتير
 
-يمكنك بسهولة جلب مصفوفة من فواتير نموذج قابل للفوترة باستخدام التابع `invoices`. يُرجع التابع `invoices` مجموعة (collection) من نسخ `Laravel\Cashier\Invoice`:
+يمكنك بسهولة جلب مصفوفة (array) من فواتير model قابل للفوترة باستخدام الدالة `invoices`. تُرجع الدالة `invoices` collection من نسخ `Laravel\Cashier\Invoice`:
 
 ```php
 $invoices = $user->invoices();
 ```
 
-وإذا أردت تضمين الفواتير المعلّقة في النتائج، فيمكنك استخدام التابع `invoicesIncludingPending`:
+وإذا أردت تضمين الفواتير المعلّقة في النتائج، فيمكنك استخدام الدالة `invoicesIncludingPending`:
 
 ```php
 $invoices = $user->invoicesIncludingPending();
 ```
 
-ويمكنك استخدام التابع `findInvoice` لجلب فاتورة محددة بمعرّفها:
+ويمكنك استخدام الدالة `findInvoice` لجلب فاتورة محددة بمعرّفها:
 
 ```php
 $invoice = $user->findInvoice($invoiceId);
@@ -2162,7 +2162,7 @@ $invoice = $user->findInvoice($invoiceId);
 <a name="displaying-invoice-information"></a>
 #### عرض معلومات الفاتورة
 
-عند عرض قائمة فواتير العميل، يمكنك استخدام توابع الفاتورة لعرض المعلومات ذات الصلة بها. فعلى سبيل المثال، قد ترغب في سرد كل فاتورة في جدول، بحيث يتمكن المستخدم من تنزيل أي منها بسهولة:
+عند عرض قائمة فواتير العميل، يمكنك استخدام دوال الفاتورة لعرض المعلومات ذات الصلة بها. فعلى سبيل المثال، قد ترغب في سرد كل فاتورة في جدول، بحيث يتمكن المستخدم من تنزيل أي منها بسهولة:
 
 ```blade
 <table>
@@ -2179,7 +2179,7 @@ $invoice = $user->findInvoice($invoiceId);
 <a name="upcoming-invoices"></a>
 ### الفواتير القادمة
 
-لجلب الفاتورة القادمة لعميل، يمكنك استخدام التابع `upcomingInvoice`:
+لجلب الفاتورة القادمة لعميل، يمكنك استخدام الدالة `upcomingInvoice`:
 
 ```php
 $invoice = $user->upcomingInvoice();
@@ -2194,13 +2194,13 @@ $invoice = $user->subscription('default')->upcomingInvoice();
 <a name="previewing-subscription-invoices"></a>
 ### معاينة فواتير الاشتراك
 
-باستخدام التابع `previewInvoice`، يمكنك معاينة فاتورة قبل إجراء تغييرات على الأسعار. وهذا يتيح لك معرفة شكل فاتورة العميل عند إجراء تغيير معيّن في السعر:
+باستخدام الدالة `previewInvoice`، يمكنك معاينة فاتورة قبل إجراء تغييرات على الأسعار. وهذا يتيح لك معرفة شكل فاتورة العميل عند إجراء تغيير معيّن في السعر:
 
 ```php
 $invoice = $user->subscription('default')->previewInvoice('price_yearly');
 ```
 
-ويمكنك تمرير مصفوفة من الأسعار إلى التابع `previewInvoice` لمعاينة فواتير تتضمن عدة أسعار جديدة:
+ويمكنك تمرير مصفوفة (array) من الأسعار إلى الدالة `previewInvoice` لمعاينة فواتير تتضمن عدة أسعار جديدة:
 
 ```php
 $invoice = $user->subscription('default')->previewInvoice(['price_yearly', 'price_metered']);
@@ -2209,13 +2209,13 @@ $invoice = $user->subscription('default')->previewInvoice(['price_yearly', 'pric
 <a name="generating-invoice-pdfs"></a>
 ### إنشاء فواتير PDF
 
-قبل إنشاء فواتير PDF، يجب أن تستخدم Composer لتثبيت مكتبة Dompdf، وهي مصيّر (renderer) الفواتير الافتراضي في Cashier:
+قبل إنشاء فواتير PDF، يجب أن تستخدم Composer لتثبيت مكتبة Dompdf، وهي الـ renderer الافتراضي للفواتير في Cashier:
 
 ```shell
 composer require dompdf/dompdf
 ```
 
-من داخل مسار أو متحكّم، يمكنك استخدام التابع `downloadInvoice` لإنشاء ملف PDF قابل للتنزيل لفاتورة معيّنة. سينشئ هذا التابع تلقائيًا استجابة HTTP المناسبة اللازمة لتنزيل الفاتورة:
+من داخل route أو controller، يمكنك استخدام الدالة `downloadInvoice` لإنشاء ملف PDF قابل للتنزيل لفاتورة معيّنة. ستنشئ هذه الدالة تلقائيًا استجابة (response) HTTP المناسبة اللازمة لتنزيل الفاتورة:
 
 ```php
 use Illuminate\Http\Request;
@@ -2225,7 +2225,7 @@ Route::get('/user/invoice/{invoice}', function (Request $request, string $invoic
 });
 ```
 
-افتراضيًا، تُستمد جميع بيانات الفاتورة من بيانات العميل والفاتورة المخزّنة في Stripe. ويعتمد اسم الملف على قيمة الإعداد `app.name`. لكن يمكنك تخصيص بعض هذه البيانات بتمرير مصفوفة وسيطًا ثانيًا إلى التابع `downloadInvoice`. تتيح لك هذه المصفوفة تخصيص معلومات مثل بيانات شركتك ومنتجك:
+افتراضيًا، تُستمد جميع بيانات الفاتورة من بيانات العميل والفاتورة المخزّنة في Stripe. ويعتمد اسم الملف على قيمة الإعداد `app.name`. لكن يمكنك تخصيص بعض هذه البيانات بتمرير مصفوفة (array) وسيطًا (argument) ثانيًا إلى الدالة `downloadInvoice`. تتيح لك هذه المصفوفة تخصيص معلومات مثل بيانات شركتك ومنتجك:
 
 ```php
 return $request->user()->downloadInvoice($invoiceId, [
@@ -2240,16 +2240,16 @@ return $request->user()->downloadInvoice($invoiceId, [
 ]);
 ```
 
-ويتيح التابع `downloadInvoice` أيضًا تحديد اسم ملف مخصص عبر وسيطه الثالث. وستُلحَق بهذا الاسم تلقائيًا اللاحقة `.pdf`:
+وتتيح الدالة `downloadInvoice` أيضًا تحديد اسم ملف مخصص عبر وسيطه الثالث. وستُلحَق بهذا الاسم تلقائيًا اللاحقة `.pdf`:
 
 ```php
 return $request->user()->downloadInvoice($invoiceId, [], 'my-invoice');
 ```
 
 <a name="custom-invoice-render"></a>
-#### مصيّر فواتير مخصص
+#### الـ renderer المخصص للفواتير
 
-يتيح Cashier أيضًا استخدام مصيّر فواتير مخصص. افتراضيًا، يستخدم Cashier التنفيذ `DompdfInvoiceRenderer` الذي يعتمد على مكتبة PHP [dompdf](https://github.com/dompdf/dompdf) لإنشاء فواتير Cashier. لكن يمكنك استخدام أي مصيّر تريده بتنفيذ الواجهة (interface) `Laravel\Cashier\Contracts\InvoiceRenderer`. فعلى سبيل المثال، قد ترغب في تصيير فاتورة PDF عبر استدعاء API لخدمة تصيير PDF تابعة لجهة خارجية:
+يتيح Cashier أيضًا استخدام renderer مخصص للفواتير. افتراضيًا، يستخدم Cashier التنفيذ `DompdfInvoiceRenderer` الذي يعتمد على مكتبة PHP [dompdf](https://github.com/dompdf/dompdf) لإنشاء فواتير Cashier. لكن يمكنك استخدام أي renderer تريده بتنفيذ الواجهة (interface) `Laravel\Cashier\Contracts\InvoiceRenderer`. فعلى سبيل المثال، قد ترغب في عمل render لفاتورة PDF عبر استدعاء API لخدمة تعمل render لملفات PDF تابعة لجهة خارجية:
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -2270,19 +2270,19 @@ class ApiInvoiceRenderer implements InvoiceRenderer
 }
 ```
 
-بعد تنفيذ عقد (contract) مصيّر الفواتير، يجب أن تحدّث قيمة الإعداد `cashier.invoices.renderer` في ملف الإعدادات `config/cashier.php` الخاص بتطبيقك. ويجب ضبط هذه القيمة على اسم صنف تنفيذ المصيّر المخصص لديك.
+بعد تنفيذ الـ contract الخاص بـ renderer الفواتير، يجب أن تحدّث قيمة الإعداد `cashier.invoices.renderer` في ملف الإعدادات `config/cashier.php` الخاص بتطبيقك. ويجب ضبط هذه القيمة على اسم صنف (class) تنفيذ الـ renderer المخصص لديك.
 
 <a name="checkout"></a>
-## الدفع (Checkout)
+## الدفع عبر Checkout
 
 يدعم Cashier Stripe أيضًا [Stripe Checkout](https://stripe.com/payments/checkout). يزيل Stripe Checkout عناء تنفيذ صفحات مخصصة لقبول المدفوعات، إذ يوفّر صفحة دفع مستضافة وجاهزة.
 
-يحتوي التوثيق التالي على معلومات حول كيفية البدء في استخدام Stripe Checkout مع Cashier. ولمعرفة المزيد عن Stripe Checkout، يُستحسن أيضًا مراجعة [توثيق Stripe الخاص بـCheckout](https://stripe.com/docs/payments/checkout).
+يحتوي التوثيق التالي على معلومات حول كيفية البدء في استخدام Stripe Checkout مع Cashier. ولمعرفة المزيد عن Stripe Checkout، يُستحسن أيضًا مراجعة [توثيق Stripe الخاص بـ Checkout](https://stripe.com/docs/payments/checkout).
 
 <a name="product-checkouts"></a>
 ### الدفع للمنتجات
 
-يمكنك إجراء عملية دفع لمنتج موجود أُنشئ في لوحة تحكم Stripe باستخدام التابع `checkout` على نموذج قابل للفوترة. سيبدأ التابع `checkout` جلسة Stripe Checkout جديدة. وافتراضيًا، يُطلب منك تمرير معرّف سعر (Price ID) من Stripe:
+يمكنك إجراء عملية دفع لمنتج موجود أُنشئ في لوحة تحكم Stripe باستخدام الدالة `checkout` على model قابل للفوترة. ستبدأ الدالة `checkout` جلسة Stripe Checkout جديدة. وافتراضيًا، يُطلب منك تمرير معرّف سعر (Price ID) من Stripe:
 
 ```php
 use Illuminate\Http\Request;
@@ -2302,7 +2302,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-عندما يزور العميل هذا المسار، سيُعاد توجيهه إلى صفحة Checkout الخاصة بـStripe. وافتراضيًا، عندما يُكمل المستخدم عملية الشراء بنجاح أو يلغيها، سيُعاد توجيهه إلى المسار `home` في تطبيقك، لكن يمكنك تحديد روابط رد نداء (callback) مخصصة باستخدام الخيارين `success_url` و`cancel_url`:
+عندما يزور العميل هذا الـ route، سيعمل redirect له إلى صفحة Checkout الخاصة بـ Stripe. وافتراضيًا، عندما يُكمل المستخدم عملية الشراء بنجاح أو يلغيها، ستعمل Stripe redirect له إلى الـ route `home` في تطبيقك، لكن يمكنك تحديد روابط callback مخصصة باستخدام الخيارين `success_url` و`cancel_url`:
 
 ```php
 use Illuminate\Http\Request;
@@ -2315,7 +2315,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-عند تعريف خيار `success_url` للدفع، يمكنك توجيه Stripe إلى إضافة معرّف جلسة الدفع معاملًا في سلسلة الاستعلام عند استدعاء رابطك. ولفعل ذلك، أضف السلسلة النصية الحرفية `{CHECKOUT_SESSION_ID}` إلى سلسلة استعلام `success_url`. وستستبدل Stripe هذا العنصر النائب بمعرّف جلسة الدفع الفعلي:
+عند تعريف خيار `success_url` للدفع، يمكنك توجيه Stripe إلى إضافة معرّف جلسة الدفع معاملًا (parameter) في الـ query string عند استدعاء رابطك. ولفعل ذلك، أضف السلسلة النصية (string) الحرفية `{CHECKOUT_SESSION_ID}` إلى الـ query string الخاص بـ `success_url`. وستستبدل Stripe هذا العنصر النائب بمعرّف جلسة الدفع الفعلي:
 
 ```php
 use Illuminate\Http\Request;
@@ -2339,7 +2339,7 @@ Route::get('/checkout-success', function (Request $request) {
 <a name="checkout-promotion-codes"></a>
 #### الرموز الترويجية
 
-افتراضيًا، لا يسمح Stripe Checkout بـ[الرموز الترويجية التي يمكن للمستخدم إدخالها](https://stripe.com/docs/billing/subscriptions/discounts/codes). ولحسن الحظ، توجد طريقة سهلة لتفعيلها في صفحة Checkout الخاصة بك. ولفعل ذلك، يمكنك استدعاء التابع `allowPromotionCodes`:
+افتراضيًا، لا يسمح Stripe Checkout بـ[الرموز الترويجية التي يمكن للمستخدم إدخالها](https://stripe.com/docs/billing/subscriptions/discounts/codes). ولحسن الحظ، توجد طريقة سهلة لتفعيلها في صفحة Checkout الخاصة بك. ولفعل ذلك، يمكنك استدعاء الدالة `allowPromotionCodes`:
 
 ```php
 use Illuminate\Http\Request;
@@ -2354,7 +2354,7 @@ Route::get('/product-checkout', function (Request $request) {
 <a name="single-charge-checkouts"></a>
 ### الدفع لعملية فردية
 
-يمكنك أيضًا إجراء عملية دفع بسيطة لمنتج مخصص لم يُنشأ في لوحة تحكم Stripe. ولفعل ذلك، يمكنك استخدام التابع `checkoutCharge` على نموذج قابل للفوترة وتمرير مبلغ قابل للتحصيل، واسم منتج، وكمية اختيارية. وعندما يزور العميل هذا المسار، سيُعاد توجيهه إلى صفحة Checkout الخاصة بـStripe:
+يمكنك أيضًا إجراء عملية دفع بسيطة لمنتج مخصص لم يُنشأ في لوحة تحكم Stripe. ولفعل ذلك، يمكنك استخدام الدالة `checkoutCharge` على model قابل للفوترة وتمرير مبلغ قابل للتحصيل، واسم منتج، وكمية اختيارية. وعندما يزور العميل هذا الـ route، سيعمل redirect له إلى صفحة Checkout الخاصة بـ Stripe:
 
 ```php
 use Illuminate\Http\Request;
@@ -2365,15 +2365,15 @@ Route::get('/charge-checkout', function (Request $request) {
 ```
 
 > [!WARNING]
-> عند استخدام التابع `checkoutCharge`، ستنشئ Stripe دائمًا منتجًا وسعرًا جديدين في لوحة تحكم Stripe. لذلك نوصي بإنشاء المنتجات مسبقًا في لوحة تحكم Stripe واستخدام التابع `checkout` بدلًا من ذلك.
+> عند استخدام الدالة `checkoutCharge`، ستنشئ Stripe دائمًا منتجًا وسعرًا جديدين في لوحة تحكم Stripe. لذلك نوصي بإنشاء المنتجات مسبقًا في لوحة تحكم Stripe واستخدام الدالة `checkout` بدلًا من ذلك.
 
 <a name="subscription-checkouts"></a>
 ### الدفع للاشتراكات
 
 > [!WARNING]
-> يتطلب استخدام Stripe Checkout للاشتراكات تفعيل webhook `customer.subscription.created` في لوحة تحكم Stripe. سينشئ هذا الـwebhook سجل الاشتراك في قاعدة بياناتك ويخزّن جميع عناصر الاشتراك ذات الصلة.
+> يتطلب استخدام Stripe Checkout للاشتراكات تفعيل webhook `customer.subscription.created` في لوحة تحكم Stripe. سينشئ هذا الـ webhook سجل الاشتراك في قاعدة بياناتك ويخزّن جميع عناصر الاشتراك ذات الصلة.
 
-يمكنك أيضًا استخدام Stripe Checkout لبدء الاشتراكات. بعد تعريف اشتراكك باستخدام توابع منشئ الاشتراك في Cashier، يمكنك استدعاء التابع `checkout`. وعندما يزور العميل هذا المسار، سيُعاد توجيهه إلى صفحة Checkout الخاصة بـStripe:
+يمكنك أيضًا استخدام Stripe Checkout لبدء الاشتراكات. بعد تعريف اشتراكك باستخدام دوال منشئ الاشتراك في Cashier، يمكنك استدعاء الدالة `checkout`. وعندما يزور العميل هذا الـ route، سيعمل redirect له إلى صفحة Checkout الخاصة بـ Stripe:
 
 ```php
 use Illuminate\Http\Request;
@@ -2414,7 +2414,7 @@ Route::get('/subscription-checkout', function (Request $request) {
 ```
 
 > [!WARNING]
-> للأسف، لا يدعم Stripe Checkout جميع خيارات فوترة الاشتراكات عند بدء الاشتراكات. فاستخدام التابع `anchorBillingCycleOn` على منشئ الاشتراك، أو ضبط سلوك التوزيع النسبي، أو ضبط سلوك الدفع، لن يكون له أي تأثير أثناء جلسات Stripe Checkout. يُرجى مراجعة [توثيق واجهة Stripe Checkout Session API](https://stripe.com/docs/api/checkout/sessions/create) لمعرفة المعاملات المتاحة.
+> للأسف، لا يدعم Stripe Checkout جميع خيارات فوترة الاشتراكات عند بدء الاشتراكات. فاستخدام الدالة `anchorBillingCycleOn` على منشئ الاشتراك، أو ضبط سلوك التوزيع النسبي، أو ضبط سلوك الدفع، لن يكون له أي تأثير أثناء جلسات Stripe Checkout. يُرجى مراجعة [توثيق Stripe Checkout Session API](https://stripe.com/docs/api/checkout/sessions/create) لمعرفة المعاملات (parameter) المتاحة.
 
 <a name="stripe-checkout-trial-periods"></a>
 #### Stripe Checkout والفترات التجريبية
@@ -2437,21 +2437,21 @@ $checkout = Auth::user()->newSubscription('default', 'price_monthly')
 <a name="collecting-tax-ids"></a>
 ### جمع المعرّفات الضريبية
 
-يدعم Checkout أيضًا جمع المعرّف الضريبي للعميل. ولتفعيل ذلك في جلسة دفع، استدعِ التابع `collectTaxIds` عند إنشاء الجلسة:
+يدعم Checkout أيضًا جمع المعرّف الضريبي للعميل. ولتفعيل ذلك في جلسة دفع، استدعِ الدالة `collectTaxIds` عند إنشاء الجلسة:
 
 ```php
 $checkout = $user->collectTaxIds()->checkout('price_tshirt');
 ```
 
-عند استدعاء هذا التابع، سيتوفر للعميل مربع اختيار جديد يتيح له الإشارة إلى أنه يشتري بصفته شركة. وإذا فعل ذلك، فستتاح له فرصة إدخال رقم معرّفه الضريبي.
+عند استدعاء هذه الدالة، سيتوفر للعميل مربع اختيار جديد يتيح له الإشارة إلى أنه يشتري بصفته شركة. وإذا فعل ذلك، فستتاح له فرصة إدخال رقم معرّفه الضريبي.
 
 > [!NOTE]
-> إذا كنت قد ضبطت [التحصيل التلقائي للضرائب](#tax-configuration) في مزوّد الخدمة الخاص بتطبيقك، فستُفعَّل هذه الميزة تلقائيًا ولن تحتاج إلى استدعاء التابع `collectTaxIds`.
+> إذا كنت قد ضبطت [التحصيل التلقائي للضرائب](#tax-configuration) في الـ service provider الخاص بتطبيقك، فستُفعَّل هذه الميزة تلقائيًا ولن تحتاج إلى استدعاء الدالة `collectTaxIds`.
 
 <a name="guest-checkouts"></a>
 ### دفع الزوار
 
-باستخدام التابع `Checkout::guest`، يمكنك بدء جلسات دفع لزوار تطبيقك الذين ليس لديهم «حساب»:
+باستخدام الدالة `Checkout::guest`، يمكنك بدء جلسات دفع لزوار تطبيقك الذين ليس لديهم «حساب»:
 
 ```php
 use Illuminate\Http\Request;
@@ -2465,7 +2465,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-وكما هو الحال عند إنشاء جلسات دفع للمستخدمين الموجودين، يمكنك استخدام توابع إضافية متاحة في نسخة `Laravel\Cashier\CheckoutBuilder` لتخصيص جلسة الدفع للزائر:
+وكما هو الحال عند إنشاء جلسات دفع للمستخدمين الموجودين، يمكنك استخدام دوال إضافية متاحة في نسخة `Laravel\Cashier\CheckoutBuilder` لتخصيص جلسة الدفع للزائر:
 
 ```php
 use Illuminate\Http\Request;
@@ -2481,14 +2481,14 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-بعد إكمال الزائر عملية الدفع، يمكن لـStripe إطلاق حدث webhook `checkout.session.completed`، لذلك احرص على [ضبط webhook في Stripe](https://dashboard.stripe.com/webhooks) ليرسل هذا الحدث فعلًا إلى تطبيقك. وبعد تفعيل الـwebhook في لوحة تحكم Stripe، يمكنك [معالجته باستخدام Cashier](#handling-stripe-webhooks). وسيكون الكائن الموجود في حمولة الـwebhook [كائن Checkout](https://stripe.com/docs/api/checkout/sessions/object) يمكنك فحصه لتنفيذ طلب عميلك.
+بعد إكمال الزائر عملية الدفع، يمكن لـ Stripe عمل dispatch لحدث (event) webhook `checkout.session.completed`، لذلك احرص على [ضبط webhook في Stripe](https://dashboard.stripe.com/webhooks) ليرسل هذا الحدث فعلًا إلى تطبيقك. وبعد تفعيل الـ webhook في لوحة تحكم Stripe، يمكنك [معالجته باستخدام Cashier](#handling-stripe-webhooks). وسيكون الكائن (object) الموجود في الـ payload الخاص بالـ webhook [كائن Checkout](https://stripe.com/docs/api/checkout/sessions/object) يمكنك فحصه لتنفيذ طلب عميلك.
 
 <a name="handling-failed-payments"></a>
 ## معالجة المدفوعات الفاشلة
 
-أحيانًا قد تفشل مدفوعات الاشتراكات أو العمليات الفردية. وعندما يحدث ذلك، سيرمي Cashier استثناء `Laravel\Cashier\Exceptions\IncompletePayment` يُعلمك بحدوث ذلك. وبعد التقاط هذا الاستثناء، أمامك خياران للمتابعة.
+أحيانًا قد تفشل مدفوعات الاشتراكات أو العمليات الفردية. وعندما يحدث ذلك، سيرمي Cashier استثناء `Laravel\Cashier\Exceptions\IncompletePayment` يُعلمك بحدوث ذلك. وبعد التقاط هذا الاستثناء (exception)، أمامك خياران للمتابعة.
 
-أولًا، يمكنك إعادة توجيه عميلك إلى صفحة تأكيد الدفع المخصصة المضمَّنة مع Cashier. لهذه الصفحة بالفعل مسار مسمّى (named route) مسجَّل عبر مزوّد خدمة Cashier. لذلك يمكنك التقاط الاستثناء `IncompletePayment` وإعادة توجيه المستخدم إلى صفحة تأكيد الدفع:
+أولًا، يمكنك عمل redirect لعميلك إلى صفحة تأكيد الدفع المخصصة المضمَّنة مع Cashier. لهذه الصفحة بالفعل named route مسجَّل عبر الـ service provider الخاص بـ Cashier. لذلك يمكنك التقاط الاستثناء `IncompletePayment` وعمل redirect للمستخدم إلى صفحة تأكيد الدفع:
 
 ```php
 use Laravel\Cashier\Exceptions\IncompletePayment;
@@ -2504,7 +2504,7 @@ try {
 }
 ```
 
-في صفحة تأكيد الدفع، سيُطلب من العميل إدخال معلومات بطاقته الائتمانية مجددًا وتنفيذ أي إجراءات إضافية تطلبها Stripe، مثل تأكيد «3D Secure». وبعد تأكيد الدفع، سيُعاد توجيه المستخدم إلى الرابط المحدد في المعامل `redirect` أعلاه. وعند إعادة التوجيه، سيُضاف المتغيران `message` (سلسلة نصية) و`success` (عدد صحيح) إلى سلسلة استعلام الرابط. تدعم صفحة الدفع حاليًا أنواع طرق الدفع التالية:
+في صفحة تأكيد الدفع، سيُطلب من العميل إدخال معلومات بطاقته الائتمانية مجددًا وتنفيذ أي إجراءات إضافية تطلبها Stripe، مثل تأكيد «3D Secure». وبعد تأكيد الدفع، ستعمل Stripe redirect للمستخدم إلى الرابط المحدد في المعامل `redirect` أعلاه. وعند الـ redirect، سيُضاف المتغيران `message` من نوع سلسلة نصية (string) و`success` من نوع عدد صحيح (integer) إلى الـ query string الخاص بالرابط. تدعم صفحة الدفع حاليًا أنواع طرق الدفع التالية:
 
 <div class="content-list" markdown="1">
 
@@ -2519,11 +2519,11 @@ try {
 
 </div>
 
-أو يمكنك ترك Stripe تتولى تأكيد الدفع نيابةً عنك. في هذه الحالة، بدلًا من إعادة التوجيه إلى صفحة تأكيد الدفع، يمكنك [إعداد رسائل الفوترة التلقائية في Stripe](https://dashboard.stripe.com/account/billing/automatic) في لوحة تحكم Stripe. لكن إذا التُقط استثناء `IncompletePayment`، فيجب أن تُعلم المستخدم بأنه سيتلقى رسالة بريد إلكتروني تتضمن تعليمات إضافية لتأكيد الدفع.
+أو يمكنك ترك Stripe تتولى تأكيد الدفع نيابةً عنك. في هذه الحالة، بدلًا من عمل redirect إلى صفحة تأكيد الدفع، يمكنك [إعداد رسائل الفوترة التلقائية في Stripe](https://dashboard.stripe.com/account/billing/automatic) في لوحة تحكم Stripe. لكن إذا التُقط استثناء `IncompletePayment`، فيجب أن تُعلم المستخدم بأنه سيتلقى رسالة بريد إلكتروني تتضمن تعليمات إضافية لتأكيد الدفع.
 
-قد تُرمى استثناءات الدفع من التوابع التالية: `charge` و`invoiceFor` و`invoice` في النماذج التي تستخدم السمة (trait) `Billable`. وعند التعامل مع الاشتراكات، قد يرمي التابع `create` في `SubscriptionBuilder`، والتابعان `incrementAndInvoice` و`swapAndInvoice` في النموذجين `Subscription` و`SubscriptionItem`، استثناءات الدفع غير المكتمل.
+قد تُرمى استثناءات الدفع من الدوال التالية: `charge` و`invoiceFor` و`invoice` في الـ models التي تستخدم الـ trait `Billable`. وعند التعامل مع الاشتراكات، قد ترمي الدالة `create` في `SubscriptionBuilder`، والدالتان `incrementAndInvoice` و`swapAndInvoice` في الـ model `Subscription` والـ model `SubscriptionItem`، استثناءات الدفع غير المكتمل.
 
-ويمكن معرفة ما إذا كان لاشتراك موجود دفعة غير مكتملة باستخدام التابع `hasIncompletePayment` على النموذج القابل للفوترة أو على نسخة الاشتراك:
+ويمكن معرفة ما إذا كان لاشتراك موجود دفعة غير مكتملة باستخدام الدالة `hasIncompletePayment` على الـ model القابل للفوترة أو على نسخة (instance) الاشتراك:
 
 ```php
 if ($user->hasIncompletePayment('default')) {
@@ -2558,7 +2558,7 @@ try {
 <a name="confirming-payments"></a>
 ### تأكيد المدفوعات
 
-تتطلب بعض طرق الدفع بيانات إضافية لتأكيد المدفوعات. فعلى سبيل المثال، تتطلب طرق دفع SEPA بيانات «تفويض» (mandate) إضافية أثناء عملية الدفع. يمكنك تمرير هذه البيانات إلى Cashier باستخدام التابع `withPaymentConfirmationOptions`:
+تتطلب بعض طرق الدفع بيانات إضافية لتأكيد المدفوعات. فعلى سبيل المثال، تتطلب طرق دفع SEPA بيانات «تفويض» (mandate) إضافية أثناء عملية الدفع. يمكنك تمرير هذه البيانات إلى Cashier باستخدام الدالة `withPaymentConfirmationOptions`:
 
 ```php
 $subscription->withPaymentConfirmationOptions([
@@ -2574,14 +2574,14 @@ $subscription->withPaymentConfirmationOptions([
 إذا كان نشاطك التجاري أو أحد عملائك مقيمًا في أوروبا، فسيتعين عليك الالتزام بلوائح المصادقة القوية للعملاء (SCA) في الاتحاد الأوروبي. فرض الاتحاد الأوروبي هذه اللوائح في سبتمبر 2019 لمنع الاحتيال في المدفوعات. ولحسن الحظ، فإن Stripe وCashier مهيآن لبناء تطبيقات متوافقة مع SCA.
 
 > [!NOTE]
-> قبل البدء، راجع [دليل Stripe حول PSD2 وSCA](https://stripe.com/guides/strong-customer-authentication) وكذلك [توثيقها حول واجهات SCA الجديدة](https://stripe.com/docs/strong-customer-authentication).
+> قبل البدء، راجع [دليل Stripe حول PSD2 وSCA](https://stripe.com/guides/strong-customer-authentication) وكذلك [توثيقها حول الـ APIs الجديدة الخاصة بـ SCA](https://stripe.com/docs/strong-customer-authentication).
 
 <a name="payments-requiring-additional-confirmation"></a>
 ### المدفوعات التي تتطلب تأكيدًا إضافيًا
 
-غالبًا ما تتطلب لوائح SCA تحققًا إضافيًا لتأكيد الدفعة ومعالجتها. وعند حدوث ذلك، سيرمي Cashier استثناء `Laravel\Cashier\Exceptions\IncompletePayment` يُعلمك بأن هناك حاجة إلى تحقق إضافي. يمكنك الاطلاع على مزيد من المعلومات حول كيفية التعامل مع هذه الاستثناءات في التوثيق الخاص بـ[معالجة المدفوعات الفاشلة](#handling-failed-payments).
+غالبًا ما تتطلب لوائح SCA تحققًا إضافيًا لتأكيد الدفعة ومعالجتها. وعند حدوث ذلك، سيرمي Cashier استثناء `Laravel\Cashier\Exceptions\IncompletePayment` يُعلمك بأن هناك حاجة إلى تحقق إضافي. يمكنك الاطلاع على مزيد من المعلومات حول كيفية التعامل مع هذه الاستثناءات (exception) في التوثيق الخاص بـ[معالجة المدفوعات الفاشلة](#handling-failed-payments).
 
-قد تكون شاشات تأكيد الدفع التي تعرضها Stripe أو Cashier مصممة وفق مسار الدفع الخاص ببنك أو جهة مصدرة لبطاقة معيّنة، وقد تتضمن تأكيدًا إضافيًا للبطاقة، أو خصمًا صغيرًا مؤقتًا، أو مصادقة عبر جهاز منفصل، أو أشكالًا أخرى من التحقق.
+قد تكون شاشات تأكيد الدفع التي تعرضها Stripe أو Cashier مصممة وفق مسار الدفع الخاص ببنك أو جهة مصدرة لبطاقة معيّنة، وقد تتضمن تأكيدًا إضافيًا للبطاقة، أو خصمًا صغيرًا مؤقتًا، أو مصادقة (authentication) عبر جهاز منفصل، أو أشكالًا أخرى من التحقق.
 
 <a name="incomplete-and-past-due-state"></a>
 #### حالتا عدم الاكتمال وتأخر السداد
@@ -2593,13 +2593,13 @@ $subscription->withPaymentConfirmationOptions([
 <a name="off-session-payment-notifications"></a>
 ### إشعارات الدفع خارج الجلسة
 
-بما أن لوائح SCA تتطلب من العملاء التحقق من بيانات الدفع الخاصة بهم من وقت لآخر حتى أثناء نشاط اشتراكهم، يستطيع Cashier إرسال إشعار إلى العميل عندما يلزم تأكيد الدفع خارج الجلسة (off-session). وقد يحدث ذلك مثلًا عند تجديد اشتراك. ويمكن تفعيل إشعار الدفع في Cashier بضبط متغير البيئة `CASHIER_PAYMENT_NOTIFICATION` على صنف إشعار. وهذا الإشعار معطّل افتراضيًا. وبالطبع، يتضمن Cashier صنف إشعار يمكنك استخدامه لهذا الغرض، لكن لك حرية توفير صنف إشعار خاص بك إن شئت:
+بما أن لوائح SCA تتطلب من العملاء التحقق من بيانات الدفع الخاصة بهم من وقت لآخر حتى أثناء نشاط اشتراكهم، يستطيع Cashier إرسال إشعار إلى العميل عندما يلزم تأكيد الدفع خارج الجلسة (off-session). وقد يحدث ذلك مثلًا عند تجديد اشتراك. ويمكن تفعيل إشعار الدفع في Cashier بضبط متغير البيئة `CASHIER_PAYMENT_NOTIFICATION` على صنف (class) إشعار. وهذا الإشعار معطّل افتراضيًا. وبالطبع، يتضمن Cashier صنف إشعار يمكنك استخدامه لهذا الغرض، لكن لك حرية توفير صنف إشعار خاص بك إن شئت:
 
 ```ini
 CASHIER_PAYMENT_NOTIFICATION=Laravel\Cashier\Notifications\ConfirmPayment
 ```
 
-ولضمان تسليم إشعارات تأكيد الدفع خارج الجلسة، تحقق من [ضبط webhooks الخاصة بـStripe](#handling-stripe-webhooks) لتطبيقك ومن تفعيل webhook `invoice.payment_action_required` في لوحة تحكم Stripe. وبالإضافة إلى ذلك، يجب أن يستخدم نموذجك `Billable` أيضًا السمة (trait) `Illuminate\Notifications\Notifiable` من Laravel.
+ولضمان تسليم إشعارات تأكيد الدفع خارج الجلسة، تحقق من [ضبط webhooks الخاصة بـ Stripe](#handling-stripe-webhooks) لتطبيقك ومن تفعيل webhook `invoice.payment_action_required` في لوحة تحكم Stripe. وبالإضافة إلى ذلك، يجب أن يستخدم الـ model `Billable` أيضًا الـ trait `Illuminate\Notifications\Notifiable` من Laravel.
 
 > [!WARNING]
 > ستُرسَل الإشعارات حتى عندما ينفّذ العملاء يدويًا دفعة تتطلب تأكيدًا إضافيًا. وللأسف، لا توجد طريقة تعرف بها Stripe أن الدفعة نُفّذت يدويًا أو «خارج الجلسة». لكن العميل سيرى ببساطة رسالة «تم الدفع بنجاح» إذا زار صفحة الدفع بعد أن أكّد دفعته بالفعل. ولن يُسمح للعميل بتأكيد الدفعة نفسها مرتين عن طريق الخطأ وتحمّل خصم ثانٍ غير مقصود.
@@ -2607,7 +2607,7 @@ CASHIER_PAYMENT_NOTIFICATION=Laravel\Cashier\Notifications\ConfirmPayment
 <a name="stripe-sdk"></a>
 ## Stripe SDK
 
-كثير من كائنات Cashier هي أغلفة (wrappers) حول كائنات Stripe SDK. وإذا أردت التعامل مع كائنات Stripe مباشرةً، فيمكنك جلبها بسهولة باستخدام التابع `asStripe`:
+كثير من كائنات (object) Cashier هي wrappers حول كائنات Stripe SDK. وإذا أردت التعامل مع كائنات Stripe مباشرةً، فيمكنك جلبها بسهولة باستخدام الدالة `asStripe`:
 
 ```php
 $stripeSubscription = $subscription->asStripeSubscription();
@@ -2617,13 +2617,13 @@ $stripeSubscription->application_fee_percent = 5;
 $stripeSubscription->save();
 ```
 
-ويمكنك أيضًا استخدام التابع `updateStripeSubscription` لتحديث اشتراك Stripe مباشرةً:
+ويمكنك أيضًا استخدام الدالة `updateStripeSubscription` لتحديث اشتراك Stripe مباشرةً:
 
 ```php
 $subscription->updateStripeSubscription(['application_fee_percent' => 5]);
 ```
 
-ويمكنك استدعاء التابع `stripe` على الصنف `Cashier` إذا أردت استخدام العميل `Stripe\StripeClient` مباشرةً. فعلى سبيل المثال، يمكنك استخدام هذا التابع للوصول إلى نسخة `StripeClient` وجلب قائمة بالأسعار من حسابك في Stripe:
+ويمكنك استدعاء الدالة `stripe` على الصنف `Cashier` إذا أردت استخدام العميل `Stripe\StripeClient` مباشرةً. فعلى سبيل المثال، يمكنك استخدام هذه الدالة للوصول إلى نسخة `StripeClient` وجلب قائمة بالأسعار من حسابك في Stripe:
 
 ```php
 use Laravel\Cashier\Cashier;
@@ -2634,9 +2634,9 @@ $prices = Cashier::stripe()->prices->all();
 <a name="testing"></a>
 ## الاختبار
 
-عند اختبار تطبيق يستخدم Cashier، يمكنك محاكاة (mock) طلبات HTTP الفعلية إلى Stripe API، لكن هذا يتطلب منك إعادة تنفيذ جزء من سلوك Cashier نفسه. لذلك نوصي بالسماح لاختباراتك بالوصول إلى Stripe API الفعلية. ومع أن ذلك أبطأ، فإنه يمنحك ثقة أكبر بأن تطبيقك يعمل كما هو متوقع، ويمكن وضع أي اختبارات بطيئة في مجموعة اختبار Pest / PHPUnit خاصة بها.
+عند اختبار تطبيق يستخدم Cashier، يمكنك عمل mock لطلبات (request) HTTP الفعلية إلى Stripe API، لكن هذا يتطلب منك إعادة تنفيذ جزء من سلوك Cashier نفسه. لذلك نوصي بالسماح لاختباراتك بالوصول إلى Stripe API الفعلية. ومع أن ذلك أبطأ، فإنه يمنحك ثقة أكبر بأن تطبيقك يعمل كما هو متوقع، ويمكن وضع أي اختبارات بطيئة في مجموعة اختبار Pest / PHPUnit خاصة بها.
 
-وعند الاختبار، تذكّر أن Cashier نفسه لديه بالفعل مجموعة اختبارات ممتازة، لذلك يجب أن تركّز فقط على اختبار مسار الاشتراك والدفع في تطبيقك، لا على كل سلوك أساسي في Cashier.
+وعند الاختبار، تذكّر أن Cashier نفسه لديه بالفعل test suite ممتاز، لذلك يجب أن تركّز فقط على اختبار مسار الاشتراك والدفع في تطبيقك، لا على كل سلوك أساسي في Cashier.
 
 للبدء، أضف نسخة **الاختبار** من مفتاح Stripe السري إلى ملف `phpunit.xml`:
 
@@ -2647,4 +2647,4 @@ $prices = Cashier::stripe()->prices->all();
 الآن، كلما تعاملت مع Cashier أثناء الاختبار، سيرسل طلبات API فعلية إلى بيئة الاختبار في Stripe. ولتسهيل الأمر، يجب أن تملأ حساب الاختبار في Stripe مسبقًا باشتراكات / أسعار يمكنك استخدامها أثناء الاختبار.
 
 > [!NOTE]
-> لاختبار مجموعة متنوعة من سيناريوهات الفوترة، مثل رفض البطاقات الائتمانية وفشلها، يمكنك استخدام المجموعة الواسعة من [أرقام البطاقات والرموز التجريبية](https://stripe.com/docs/testing) التي توفّرها Stripe.
+> لاختبار مجموعة متنوعة من سيناريوهات الفوترة، مثل رفض البطاقات الائتمانية وفشلها، يمكنك استخدام المجموعة الواسعة من [أرقام البطاقات والـ tokens التجريبية](https://stripe.com/docs/testing) التي توفّرها Stripe.

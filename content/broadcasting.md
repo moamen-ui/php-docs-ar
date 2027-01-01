@@ -1,4 +1,4 @@
-# البث (Broadcasting)
+# الـ broadcasting
 
 - [مقدمة](#introduction)
 - [بداية سريعة](#quickstart)
@@ -14,89 +14,89 @@
     - [Mercure](#client-mercure)
 - [نظرة عامة على المفاهيم](#concept-overview)
     - [استخدام تطبيق تجريبي](#using-example-application)
-- [تعريف أحداث البث](#defining-broadcast-events)
-    - [اسم البث](#broadcast-name)
-    - [بيانات البث](#broadcast-data)
-    - [قائمة انتظار البث](#broadcast-queue)
-    - [شروط البث](#broadcast-conditions)
-    - [البث ومعاملات قاعدة البيانات](#broadcasting-and-database-transactions)
-- [تفويض القنوات](#authorizing-channels)
-    - [تعريف دوال رد نداء التفويض](#defining-authorization-callbacks)
-    - [تعريف أصناف القنوات](#defining-channel-classes)
-- [بث الأحداث](#broadcasting-events)
-    - [البث إلى الآخرين فقط](#only-to-others)
+- [تعريف أحداث الـ broadcast](#defining-broadcast-events)
+    - [اسم الـ broadcast](#broadcast-name)
+    - [بيانات الـ broadcast](#broadcast-data)
+    - [الـ queue الخاص بالـ broadcast](#broadcast-queue)
+    - [شروط الـ broadcast](#broadcast-conditions)
+    - [الـ broadcasting والـ transactions في قاعدة البيانات](#broadcasting-and-database-transactions)
+- [تفويض الـ channels](#authorizing-channels)
+    - [تعريف الـ callbacks الخاصة بالتفويض](#defining-authorization-callbacks)
+    - [تعريف أصناف الـ channels](#defining-channel-classes)
+- [الـ broadcasting للأحداث](#broadcasting-events)
+    - [الـ broadcast إلى الآخرين فقط](#only-to-others)
     - [تخصيص الاتصال](#customizing-the-connection)
     - [الأحداث المجهولة](#anonymous-events)
-    - [إنقاذ عمليات البث](#rescuing-broadcasts)
-- [استقبال عمليات البث](#receiving-broadcasts)
+    - [إنقاذ عمليات الـ broadcast](#rescuing-broadcasts)
+- [استقبال عمليات الـ broadcast](#receiving-broadcasts)
     - [الاستماع إلى الأحداث](#listening-for-events)
-    - [مغادرة قناة](#leaving-a-channel)
+    - [مغادرة channel](#leaving-a-channel)
     - [مساحات الأسماء](#namespaces)
     - [استخدام React أو Vue أو Svelte](#using-react-or-vue)
-- [قنوات الحضور](#presence-channels)
-    - [تفويض قنوات الحضور](#authorizing-presence-channels)
-    - [الانضمام إلى قنوات الحضور](#joining-presence-channels)
-    - [البث إلى قنوات الحضور](#broadcasting-to-presence-channels)
-- [القنوات الخاصة المشفّرة](#encrypted-private-channels)
-- [بث النماذج](#model-broadcasting)
-    - [اصطلاحات بث النماذج](#model-broadcasting-conventions)
-    - [الاستماع إلى عمليات بث النماذج](#listening-for-model-broadcasts)
+- [الـ presence channels](#presence-channels)
+    - [تفويض الـ presence channels](#authorizing-presence-channels)
+    - [الانضمام إلى الـ presence channels](#joining-presence-channels)
+    - [الـ broadcast إلى الـ presence channels](#broadcasting-to-presence-channels)
+- [الـ private channels المشفّرة](#encrypted-private-channels)
+- [الـ broadcasting للـ models](#model-broadcasting)
+    - [اصطلاحات الـ model broadcasting](#model-broadcasting-conventions)
+    - [الاستماع إلى عمليات الـ broadcast للـ models](#listening-for-model-broadcasts)
 - [أحداث العميل](#client-events)
 - [الإشعارات](#notifications)
 
 <a name="introduction"></a>
 ## مقدمة
 
-في كثير من تطبيقات الويب الحديثة، تُستخدم WebSockets لبناء واجهات مستخدم فورية تتحدّث مباشرة. فعندما تتغير بيانات على الخادم، تُرسل عادةً رسالة عبر اتصال WebSocket ليعالجها العميل. وتوفّر WebSockets بديلًا أكثر كفاءة من الاستطلاع المتكرر (polling) لخادم تطبيقك لمعرفة تغيّرات البيانات التي ينبغي أن تظهر في واجهة المستخدم.
+في كثير من تطبيقات الويب الحديثة، تُستخدم WebSockets لبناء واجهات مستخدم فورية تتحدّث مباشرة. فعندما تتغير بيانات على الخادم (server)، تُرسل عادةً رسالة عبر اتصال WebSocket ليعالجها العميل (client). وتوفّر WebSockets بديلًا أكثر كفاءة من الاستطلاع المتكرر (polling) لخادم تطبيقك لمعرفة تغيّرات البيانات التي ينبغي أن تظهر في واجهة المستخدم.
 
-على سبيل المثال، تخيّل أن تطبيقك قادر على تصدير بيانات المستخدم إلى ملف CSV وإرساله إليه بالبريد الإلكتروني. لكن إنشاء ملف CSV هذا يستغرق عدة دقائق، فتقرر إنشاءه وإرساله بالبريد داخل [مهمة (job) في قائمة الانتظار](/docs/{{version}}/queues). وعند إنشاء الملف وإرساله إلى المستخدم، يمكننا استخدام بث الأحداث (event broadcasting) لإطلاق الحدث `App\Events\UserDataExported` الذي تستقبله شيفرة JavaScript في تطبيقنا. وبمجرد استقباله، يمكننا عرض رسالة للمستخدم تخبره بأن ملف CSV قد أُرسل إلى بريده دون أن يحتاج إلى تحديث الصفحة.
+على سبيل المثال، تخيّل أن تطبيقك قادر على تصدير بيانات المستخدم إلى ملف CSV وإرساله إليه بالبريد الإلكتروني. لكن إنشاء ملف CSV هذا يستغرق عدة دقائق، فتقرر إنشاءه وإرساله بالبريد داخل [الـ job في الـ queue](/docs/{{version}}/queues). وعند إنشاء الملف وإرساله إلى المستخدم، يمكننا استخدام الـ broadcasting للأحداث (event) لعمل dispatch للحدث `App\Events\UserDataExported` الذي تستقبله شيفرة JavaScript في تطبيقنا. وبمجرد استقباله، يمكننا عرض رسالة للمستخدم تخبره بأن ملف CSV قد أُرسل إلى بريده دون أن يحتاج إلى تحديث الصفحة.
 
-ولمساعدتك على بناء هذا النوع من الميزات، يسهّل Laravel «بث» [أحداث](/docs/{{version}}/events) Laravel في جهة الخادم عبر اتصال WebSocket. ويتيح لك بث أحداث Laravel مشاركة أسماء الأحداث والبيانات نفسها بين تطبيق Laravel في جهة الخادم وتطبيق JavaScript في جهة العميل.
+ولمساعدتك على بناء هذا النوع من الميزات، يسهّل Laravel عمل «broadcast» لـ[أحداث](/docs/{{version}}/events) Laravel في جهة الخادم عبر اتصال WebSocket. ويتيح لك الـ broadcasting لأحداث Laravel مشاركة أسماء الأحداث والبيانات نفسها بين تطبيق Laravel في جهة الخادم وتطبيق JavaScript في جهة العميل.
 
-المفاهيم الأساسية للبث بسيطة: يتصل العملاء بقنوات (channels) مسمّاة في الواجهة الأمامية، بينما يبث تطبيق Laravel الأحداث إلى هذه القنوات في الواجهة الخلفية. ويمكن أن تحتوي هذه الأحداث على أي بيانات إضافية تريد إتاحتها للواجهة الأمامية.
+المفاهيم الأساسية للـ broadcasting بسيطة: يتصل العملاء بـ channels مسمّاة في الـ frontend، بينما يعمل تطبيق Laravel broadcast للأحداث على هذه الـ channels في الـ backend. ويمكن أن تحتوي هذه الأحداث على أي بيانات إضافية تريد إتاحتها للـ frontend.
 
 <a name="supported-drivers"></a>
-#### المشغّلات المدعومة
+#### الـ drivers المدعومة
 
-افتراضيًا، يتضمن Laravel أربعة مشغّلات (drivers) للبث في جهة الخادم لتختار منها: [Laravel Reverb](https://reverb.laravel.com) و[Pusher Channels](https://pusher.com/channels) و[Ably](https://ably.com) و[Mercure](https://mercure.rocks).
+افتراضيًا، يتضمن Laravel أربعة drivers للـ broadcasting في جهة الخادم (server) لتختار منها: [Laravel Reverb](https://reverb.laravel.com) و[Pusher Channels](https://pusher.com/channels) و[Ably](https://ably.com) و[Mercure](https://mercure.rocks).
 
 > [!NOTE]
-> قبل التعمق في بث الأحداث، تأكد من أنك قرأت توثيق Laravel حول [الأحداث والمستمعين](/docs/{{version}}/events).
+> قبل التعمق في الـ broadcasting للأحداث (event)، تأكد من أنك قرأت توثيق Laravel حول [الأحداث والـ listeners](/docs/{{version}}/events).
 
 <a name="quickstart"></a>
 ## بداية سريعة
 
-افتراضيًا، لا يكون البث مفعّلًا في تطبيقات Laravel الجديدة. ويمكنك تفعيله باستخدام أمر Artisan `install:broadcasting`:
+افتراضيًا، لا يكون الـ broadcasting مفعّلًا في تطبيقات Laravel الجديدة. ويمكنك تفعيله باستخدام أمر Artisan `install:broadcasting`:
 
 ```shell
 php artisan install:broadcasting
 ```
 
-سيسألك الأمر `install:broadcasting` عن خدمة بث الأحداث التي تريد استخدامها. كما سينشئ ملف الإعدادات `config/broadcasting.php` والملف `routes/channels.php` الذي يمكنك فيه تسجيل مسارات تفويض البث ودوال رد النداء (callbacks) الخاصة بتطبيقك.
+سيسألك الأمر `install:broadcasting` عن خدمة الـ broadcasting للأحداث (event) التي تريد استخدامها. كما سينشئ ملف الإعدادات `config/broadcasting.php` والملف `routes/channels.php` الذي يمكنك فيه تسجيل الـ routes الخاصة بتفويض (authorization) الـ broadcast والـ callbacks الخاصة بتطبيقك.
 
-يدعم Laravel عدة مشغّلات للبث دون إعداد مسبق: [Laravel Reverb](/docs/{{version}}/reverb) و[Pusher Channels](https://pusher.com/channels) و[Ably](https://ably.com) و[Mercure](https://mercure.rocks)، إضافةً إلى مشغّل `log` للتطوير المحلي وتصحيح الأخطاء. كما يتضمن مشغّلًا باسم `null` يتيح لك تعطيل البث أثناء الاختبار. ويوجد مثال للإعدادات لكل من هذه المشغّلات في ملف الإعدادات `config/broadcasting.php`.
+يدعم Laravel عدة drivers للـ broadcasting دون إعداد مسبق: [Laravel Reverb](/docs/{{version}}/reverb) و[Pusher Channels](https://pusher.com/channels) و[Ably](https://ably.com) و[Mercure](https://mercure.rocks)، إضافةً إلى الـ driver `log` للتطوير المحلي وتصحيح الأخطاء. كما يتضمن الـ driver `null` الذي يتيح لك تعطيل الـ broadcasting أثناء الاختبار. ويوجد مثال للإعدادات لكل من هذه الـ drivers في ملف الإعدادات `config/broadcasting.php`.
 
-تُخزَّن جميع إعدادات بث الأحداث في تطبيقك داخل ملف الإعدادات `config/broadcasting.php`. لا تقلق إن لم يكن هذا الملف موجودًا في تطبيقك؛ فسيُنشأ عند تشغيل أمر Artisan `install:broadcasting`.
+تُخزَّن جميع إعدادات الـ broadcasting للأحداث في تطبيقك داخل ملف الإعدادات `config/broadcasting.php`. لا تقلق إن لم يكن هذا الملف موجودًا في تطبيقك؛ فسيُنشأ عند تشغيل أمر Artisan `install:broadcasting`.
 
 <a name="quickstart-next-steps"></a>
 #### الخطوات التالية
 
-بعد تفعيل بث الأحداث، تكون مستعدًا للتعرف أكثر على [تعريف أحداث البث](#defining-broadcast-events) و[الاستماع إلى الأحداث](#listening-for-events). وإذا كنت تستخدم [حزم البداية](/docs/{{version}}/starter-kits) الخاصة بـLaravel مع React أو Vue أو Svelte، فيمكنك الاستماع إلى الأحداث باستخدام [الخطاف useEcho](#using-react-or-vue) من Echo.
+بعد تفعيل الـ broadcasting للأحداث (event)، تكون مستعدًا للتعرف أكثر على [تعريف أحداث الـ broadcast](#defining-broadcast-events) و[الاستماع إلى الأحداث](#listening-for-events). وإذا كنت تستخدم [الـ starter kits](/docs/{{version}}/starter-kits) الخاصة بـ Laravel مع React أو Vue أو Svelte، فيمكنك الاستماع إلى الأحداث باستخدام [الـ hook useEcho](#using-react-or-vue) من Echo.
 
 > [!NOTE]
-> قبل بث أي حدث، يجب أن تهيّئ [عامل قائمة الانتظار (queue worker)](/docs/{{version}}/queues) وتشغّله. فبث الأحداث كله يتم عبر مهام في قائمة الانتظار حتى لا يتأثر زمن استجابة تطبيقك تأثرًا كبيرًا ببث الأحداث. ويُستثنى من ذلك مشغّل Mercure، إذ [يبث الأحداث بشكل متزامن (synchronous)](#mercure-synchronous-broadcasting) افتراضيًا.
+> قبل عمل broadcast لأي حدث، يجب أن تهيّئ [الـ queue worker](/docs/{{version}}/queues) وتشغّله. فالـ broadcasting للأحداث كله يتم عبر الـ jobs في الـ queue حتى لا يتأثر زمن استجابة (response) تطبيقك تأثرًا كبيرًا بعمل broadcast للأحداث. ويُستثنى من ذلك الـ driver الخاص بـ Mercure، إذ [يعمل broadcast للأحداث بشكل متزامن (synchronous)](#mercure-synchronous-broadcasting) افتراضيًا.
 
 <a name="server-side-installation"></a>
 ## التثبيت في جهة الخادم
 
-للبدء في استخدام بث الأحداث في Laravel، علينا ضبط بعض الإعدادات داخل تطبيق Laravel وتثبيت بعض الحزم.
+للبدء في استخدام الـ broadcasting للأحداث (event) في Laravel، علينا ضبط بعض الإعدادات داخل تطبيق Laravel وتثبيت بعض الـ packages.
 
-يتم بث الأحداث عبر مشغّل بث في جهة الخادم يبث أحداث Laravel بحيث يستقبلها Laravel Echo (مكتبة JavaScript) داخل متصفح العميل. لا تقلق، سنشرح كل جزء من عملية التثبيت خطوة بخطوة.
+يُنجَز الـ broadcasting للأحداث عبر driver في جهة الخادم (server) يعمل broadcast لأحداث Laravel بحيث يستقبلها Laravel Echo (مكتبة JavaScript) داخل متصفح العميل (client). لا تقلق، سنشرح كل جزء من عملية التثبيت خطوة بخطوة.
 
 <a name="reverb"></a>
 ### Reverb
 
-لتفعيل ميزات البث في Laravel بسرعة عند استخدام Reverb لبث الأحداث، استدعِ أمر Artisan `install:broadcasting` مع الخيار `--reverb`. سيثبّت هذا الأمر حزم Composer وNPM التي يحتاجها Reverb، ويحدّث ملف `.env` في تطبيقك بالمتغيرات المناسبة:
+لتفعيل ميزات الـ broadcasting في Laravel بسرعة عند استخدام Reverb كـ broadcaster للأحداث (event)، استدعِ أمر Artisan `install:broadcasting` مع الخيار `--reverb`. سيثبّت هذا الأمر الـ packages التي يحتاجها Reverb من Composer وNPM، ويحدّث ملف `.env` في تطبيقك بالمتغيرات (variable) المناسبة:
 
 ```shell
 php artisan install:broadcasting --reverb
@@ -105,13 +105,13 @@ php artisan install:broadcasting --reverb
 <a name="reverb-manual-installation"></a>
 #### التثبيت اليدوي
 
-عند تشغيل الأمر `install:broadcasting` ستُسأل عما إذا كنت تريد تثبيت [Laravel Reverb](/docs/{{version}}/reverb). ويمكنك بالطبع تثبيت Reverb يدويًا باستخدام مدير الحزم Composer:
+عند تشغيل الأمر `install:broadcasting` ستُسأل عما إذا كنت تريد تثبيت [Laravel Reverb](/docs/{{version}}/reverb). ويمكنك بالطبع تثبيت Reverb يدويًا باستخدام الـ Composer package manager:
 
 ```shell
 composer require laravel/reverb
 ```
 
-بعد تثبيت الحزمة، يمكنك تشغيل أمر التثبيت الخاص بـReverb لنشر ملف الإعدادات، وإضافة متغيرات البيئة التي يحتاجها Reverb، وتفعيل بث الأحداث في تطبيقك:
+بعد تثبيت الـ package، يمكنك تشغيل أمر التثبيت الخاص بـ Reverb لنشر ملف الإعدادات، وإضافة متغيرات البيئة (environment variable) التي يحتاجها Reverb، وتفعيل الـ broadcasting للأحداث (event) في تطبيقك:
 
 ```shell
 php artisan reverb:install
@@ -122,7 +122,7 @@ php artisan reverb:install
 <a name="pusher-channels"></a>
 ### Pusher Channels
 
-لتفعيل ميزات البث في Laravel بسرعة عند استخدام Pusher لبث الأحداث، استدعِ أمر Artisan `install:broadcasting` مع الخيار `--pusher`. سيطلب منك هذا الأمر بيانات اعتماد Pusher، ويثبّت حزمتي Pusher SDK للغتي PHP وJavaScript، ويحدّث ملف `.env` في تطبيقك بالمتغيرات المناسبة:
+لتفعيل ميزات الـ broadcasting في Laravel بسرعة عند استخدام Pusher كـ broadcaster للأحداث (event)، استدعِ أمر Artisan `install:broadcasting` مع الخيار `--pusher`. سيطلب منك هذا الأمر بيانات اعتماد Pusher، ويثبّت الـ SDKs الخاصة بـ Pusher للغتي PHP وJavaScript، ويحدّث ملف `.env` في تطبيقك بالمتغيرات (variable) المناسبة:
 
 ```shell
 php artisan install:broadcasting --pusher
@@ -131,7 +131,7 @@ php artisan install:broadcasting --pusher
 <a name="pusher-manual-installation"></a>
 #### التثبيت اليدوي
 
-لتثبيت دعم Pusher يدويًا، ثبّت حزمة Pusher Channels PHP SDK باستخدام مدير الحزم Composer:
+لتثبيت دعم Pusher يدويًا، ثبّت Pusher Channels PHP SDK باستخدام الـ Composer package manager:
 
 ```shell
 composer require pusher/pusher-php-server
@@ -157,12 +157,12 @@ PUSHER_APP_CLUSTER="mt1"
 BROADCAST_CONNECTION=pusher
 ```
 
-وأخيرًا، أصبحت جاهزًا لتثبيت [Laravel Echo](#client-side-installation) وإعداده، وهو الذي سيستقبل الأحداث المبثوثة في جهة العميل.
+وأخيرًا، أصبحت جاهزًا لتثبيت [Laravel Echo](#client-side-installation) وإعداده، وهو الذي سيستقبل أحداث (event) الـ broadcast في جهة العميل (client).
 
 <a name="pusher-manual-installation-encrypted-private-channels"></a>
-#### القنوات الخاصة المشفّرة
+#### الـ private channels المشفّرة
 
-إذا كنت تنوي استخدام [القنوات الخاصة المشفّرة من طرف إلى طرف](#encrypted-private-channels)، فأضف الخيار `encryption_master_key_base64` الذي يحتوي على مفتاح بطول 32 بايت مرمّز بصيغة base64 إلى مصفوفة `options` في اتصال `pusher`:
+إذا كنت تنوي استخدام [الـ private channels المشفّرة من طرف إلى طرف](#encrypted-private-channels)، فأضف الخيار `encryption_master_key_base64` الذي يحتوي على مفتاح بطول 32 بايت مرمّز بصيغة base64 إلى مصفوفة `options` في اتصال `pusher`:
 
 ```php
 'options' => [
@@ -181,9 +181,9 @@ openssl rand -base64 32
 ### Ably
 
 > [!NOTE]
-> يشرح التوثيق أدناه كيفية استخدام Ably في وضع «التوافق مع Pusher». لكن فريق Ably يوصي بمشغّل بث وعميل Echo يتولى الفريق صيانتهما ويستفيدان من الإمكانات الفريدة التي توفرها Ably. لمزيد من المعلومات حول استخدام المشغّلات التي تصونها Ably، يرجى [مراجعة توثيق مشغّل البث الخاص بـLaravel من Ably](https://github.com/ably/laravel-broadcaster).
+> يشرح التوثيق أدناه كيفية استخدام Ably في وضع «التوافق مع Pusher». لكن فريق Ably يوصي بـ broadcaster وعميل (client) Echo يتولى الفريق صيانتهما ويستفيدان من الإمكانات الفريدة التي توفرها Ably. لمزيد من المعلومات حول استخدام الـ drivers التي تصونها Ably، يرجى [مراجعة توثيق الـ broadcaster الخاص بـ Laravel من Ably](https://github.com/ably/laravel-broadcaster).
 
-لتفعيل ميزات البث في Laravel بسرعة عند استخدام [Ably](https://ably.com) لبث الأحداث، استدعِ أمر Artisan `install:broadcasting` مع الخيار `--ably`. سيطلب منك هذا الأمر بيانات اعتماد Ably، ويثبّت حزمتي Ably SDK للغتي PHP وJavaScript، ويحدّث ملف `.env` في تطبيقك بالمتغيرات المناسبة:
+لتفعيل ميزات الـ broadcasting في Laravel بسرعة عند استخدام [Ably](https://ably.com) كـ broadcaster للأحداث (event)، استدعِ أمر Artisan `install:broadcasting` مع الخيار `--ably`. سيطلب منك هذا الأمر بيانات اعتماد Ably، ويثبّت الـ SDKs الخاصة بـ Ably للغتي PHP وJavaScript، ويحدّث ملف `.env` في تطبيقك بالمتغيرات (variable) المناسبة:
 
 ```shell
 php artisan install:broadcasting --ably
@@ -194,14 +194,14 @@ php artisan install:broadcasting --ably
 <a name="ably-manual-installation"></a>
 #### التثبيت اليدوي
 
-لتثبيت دعم Ably يدويًا، ثبّت حزمة Ably PHP SDK باستخدام مدير الحزم Composer:
+لتثبيت دعم Ably يدويًا، ثبّت Ably PHP SDK باستخدام الـ Composer package manager:
 
 ```shell
 composer require ably/pubsub-server
 ```
 
 > [!NOTE]
-> تحل الحزمة `ably/pubsub-server` محل الحزمة `ably/ably-php`. فإذا كان تطبيقك يستخدم حاليًا `ably/ably-php`، فعليك استبدالها بـ`ably/pubsub-server`. وإذا كانت إعدادات Ably لديك تتضمن الخيار `environment` أو الخيار `restHost`، فعليك استبداله بالخيار `endpoint`، لأن `ably/pubsub-server` تتجاهل هذين الخيارين. لمزيد من المعلومات، راجع [دليل الترقية](https://github.com/ably/ably-pubsub-php/blob/main/UPDATING.md) الخاص بـAbly.
+> يحل الـ package `ably/pubsub-server` محل الـ package `ably/ably-php`. فإذا كان تطبيقك يستخدم حاليًا `ably/ably-php`، فعليك استبداله بـ`ably/pubsub-server`. وإذا كانت إعدادات Ably لديك تتضمن الخيار `environment` أو الخيار `restHost`، فعليك استبداله بالخيار `endpoint`، لأن `ably/pubsub-server` يتجاهل هذين الخيارين. لمزيد من المعلومات، راجع [دليل الترقية](https://github.com/ably/ably-pubsub-php/blob/main/UPDATING.md) الخاص بـ Ably.
 
 بعد ذلك، اضبط بيانات اعتماد Ably في ملف الإعدادات `config/broadcasting.php`. يتضمن هذا الملف مثالًا جاهزًا لإعدادات Ably يتيح لك تحديد المفتاح بسرعة. وعادةً يجب ضبط هذه القيمة عبر [متغير البيئة](/docs/{{version}}/configuration#environment-configuration) `ABLY_KEY`:
 
@@ -215,12 +215,12 @@ ABLY_KEY=your-ably-key
 BROADCAST_CONNECTION=ably
 ```
 
-وأخيرًا، أصبحت جاهزًا لتثبيت [Laravel Echo](#client-side-installation) وإعداده، وهو الذي سيستقبل الأحداث المبثوثة في جهة العميل.
+وأخيرًا، أصبحت جاهزًا لتثبيت [Laravel Echo](#client-side-installation) وإعداده، وهو الذي سيستقبل أحداث (event) الـ broadcast في جهة العميل (client).
 
 <a name="mercure"></a>
 ### Mercure
 
-لتفعيل ميزات البث في Laravel بسرعة عند استخدام Mercure لبث الأحداث، استدعِ أمر Artisan `install:broadcasting` مع الخيار `--mercure`. سيطلب منك هذا الأمر بيانات اعتماد Mercure، ويثبّت حزمتي Mercure SDK للغتي PHP وJavaScript، ويحدّث ملف `.env` في تطبيقك بالمتغيرات المناسبة:
+لتفعيل ميزات الـ broadcasting في Laravel بسرعة عند استخدام Mercure كـ broadcaster للأحداث (event)، استدعِ أمر Artisan `install:broadcasting` مع الخيار `--mercure`. سيطلب منك هذا الأمر بيانات اعتماد Mercure، ويثبّت الـ SDKs الخاصة بـ Mercure للغتي PHP وJavaScript، ويحدّث ملف `.env` في تطبيقك بالمتغيرات (variable) المناسبة:
 
 ```shell
 php artisan install:broadcasting --mercure
@@ -229,7 +229,7 @@ php artisan install:broadcasting --mercure
 <a name="mercure-manual-installation"></a>
 #### التثبيت اليدوي
 
-لتثبيت دعم Mercure يدويًا، ثبّت مكوّن Symfony Mercure ومكتبة JWT:
+لتثبيت دعم Mercure يدويًا، ثبّت الـ Symfony Mercure component ومكتبة JWT:
 
 ```shell
 composer require symfony/mercure:^0.8 web-token/jwt-library:^4.1
@@ -245,37 +245,37 @@ MERCURE_PUBLIC_URL=https://mercure.example.com/.well-known/mercure
 MERCURE_JWT_SECRET=<your-mercure-jwt-secret>
 ```
 
-القيمة `MERCURE_URL` هي الرابط الذي يستخدمه Laravel لنشر التحديثات، أما `MERCURE_PUBLIC_URL` فهي الرابط الذي يستخدمه العملاء في المتصفح للاشتراك. ويجب أن يُضبط مركز Mercure (hub) الخاص بك بسر JWT نفسه.
+القيمة `MERCURE_URL` هي الـ URL الذي يستخدمه Laravel لنشر التحديثات، أما `MERCURE_PUBLIC_URL` فهي الـ URL الذي يستخدمه العملاء (client) في المتصفح لعمل subscribe. ويجب أن يُضبط الـ Mercure hub بسر JWT نفسه.
 
-لاستخدام [القنوات الخاصة المشفّرة من طرف إلى طرف](#encrypted-private-channels)، اضبط متغير البيئة `MERCURE_ENCRYPTION_KEY` بمفتاح بطول 32 بايت:
+لاستخدام [الـ private channels المشفّرة من طرف إلى طرف](#encrypted-private-channels)، اضبط متغير البيئة `MERCURE_ENCRYPTION_KEY` بمفتاح بطول 32 بايت:
 
 ```ini
 MERCURE_ENCRYPTION_KEY=<your-32-byte-encryption-key>
 ```
 
-وأخيرًا، أصبحت جاهزًا لتثبيت [Laravel Echo](#client-side-installation) وإعداده، وهو الذي سيستقبل الأحداث المبثوثة في جهة العميل.
+وأخيرًا، أصبحت جاهزًا لتثبيت [Laravel Echo](#client-side-installation) وإعداده، وهو الذي سيستقبل أحداث (event) الـ broadcast في جهة العميل.
 
 <a name="mercure-frankenphp"></a>
-#### المركز المدمج في FrankenPHP
+#### الـ hub المدمج في FrankenPHP
 
-يتضمن [FrankenPHP](https://frankenphp.dev) مركز Mercure مدمجًا. وعندما يُقدَّم تطبيقك عبر FrankenPHP، يمكنك ترك متغيري البيئة `MERCURE_URL` و`MERCURE_PUBLIC_URL` فارغين. عندها ينشر Laravel التحديثات مباشرةً إلى المركز دون أي طلب HTTP، وتشترك المتصفحات في المسار `/.well-known/mercure` على نطاق تطبيقك. وعند استخدام [Laravel Octane](/docs/{{version}}/octane)، يُضبط المركز المدمج تلقائيًا.
+يتضمن [FrankenPHP](https://frankenphp.dev) الـ Mercure hub مدمجًا. وعندما يُقدَّم تطبيقك عبر FrankenPHP، يمكنك ترك متغيري البيئة `MERCURE_URL` و`MERCURE_PUBLIC_URL` فارغين. عندها ينشر Laravel التحديثات مباشرةً إلى الـ hub دون أي طلب (request) HTTP، وتعمل المتصفحات subscribe في المسار `/.well-known/mercure` على نطاق تطبيقك. وعند استخدام [Laravel Octane](/docs/{{version}}/octane)، يُضبط الـ hub المدمج تلقائيًا.
 
-النشر المباشر إلى المركز المدمج ممكن فقط من الطلبات التي يقدّمها FrankenPHP. ولبث الأحداث من عمليات أخرى، مثل أوامر Artisan أو عمّال قائمة الانتظار، اضبط رابط المركز:
+النشر المباشر إلى الـ hub المدمج ممكن فقط من الطلبات التي يقدّمها FrankenPHP. ولعمل broadcast للأحداث (event) من عمليات أخرى، مثل أوامر Artisan أو الـ queue workers، اضبط الـ URL الخاص بالـ hub:
 
 ```ini
 MERCURE_URL="${APP_URL}/.well-known/mercure"
 ```
 
 <a name="mercure-synchronous-broadcasting"></a>
-#### البث المتزامن
+#### الـ broadcasting المتزامن
 
-على عكس المشغّلات الأخرى، يبث مشغّل Mercure الأحداث فورًا بدلًا من وضعها في قائمة الانتظار، ولذلك لا يحتاج إلى عامل قائمة انتظار. ونشر التحديث سريع، لأن المركز يرسله إلى المشتركين بشكل غير متزامن (asynchronous). ولبث الأحداث عبر [قائمة الانتظار](#broadcast-queue) بدلًا من ذلك، اضبط متغير البيئة `MERCURE_ASYNC` على `true`:
+على عكس الـ drivers الأخرى، يعمل الـ driver الخاص بـ Mercure broadcast للأحداث (event) فورًا بدلًا من وضعها في الـ queue، ولذلك لا يحتاج إلى queue worker. ونشر التحديث سريع، لأن الـ hub يعمل dispatch له إلى الـ subscribers بشكل غير متزامن (asynchronous). ولعمل broadcast للأحداث عبر [الـ queue](#broadcast-queue) بدلًا من ذلك، اضبط متغير البيئة `MERCURE_ASYNC` على `true`:
 
 ```ini
 MERCURE_ASYNC=true
 ```
 
-وبما أن عمّال قائمة الانتظار ينشرون التحديثات عبر HTTP، فإن `MERCURE_ASYNC` يتطلب متغير البيئة `MERCURE_URL`. وعند استخدام المركز المدمج في FrankenPHP، اضبطه على رابط المركز، [كما هو موضح أعلاه](#mercure-frankenphp).
+وبما أن الـ queue workers تنشر التحديثات عبر HTTP، فإن `MERCURE_ASYNC` يتطلب متغير البيئة `MERCURE_URL`. وعند استخدام الـ hub المدمج في FrankenPHP، اضبطه على الـ URL الخاص بالـ hub، [كما هو موضح أعلاه](#mercure-frankenphp).
 
 <a name="client-side-installation"></a>
 ## التثبيت في جهة العميل
@@ -283,20 +283,20 @@ MERCURE_ASYNC=true
 <a name="client-reverb"></a>
 ### Reverb
 
-[Laravel Echo](https://github.com/laravel/echo) مكتبة JavaScript تجعل الاشتراك في القنوات والاستماع إلى الأحداث التي يبثها مشغّل البث في جهة الخادم أمرًا سهلًا.
+[Laravel Echo](https://github.com/laravel/echo) مكتبة JavaScript تجعل عمل subscribe في الـ channels والاستماع إلى أحداث (event) الـ broadcast الصادرة عن الـ broadcasting driver في جهة الخادم (server) أمرًا سهلًا.
 
-عند تثبيت Laravel Reverb عبر أمر Artisan `install:broadcasting`، تُضاف الشيفرة الأولية والإعدادات الخاصة بـReverb وEcho إلى تطبيقك تلقائيًا. لكن إذا أردت إعداد Laravel Echo يدويًا، فيمكنك ذلك باتباع التعليمات أدناه.
+عند تثبيت Laravel Reverb عبر أمر Artisan `install:broadcasting`، يُضاف الـ scaffolding والإعدادات الخاصة بـ Reverb وEcho إلى تطبيقك تلقائيًا. لكن إذا أردت إعداد Laravel Echo يدويًا، فيمكنك ذلك باتباع التعليمات أدناه.
 
 <a name="reverb-client-manual-installation"></a>
 #### التثبيت اليدوي
 
-لإعداد Laravel Echo يدويًا في الواجهة الأمامية لتطبيقك، ثبّت أولًا حزمة `pusher-js` لأن Reverb يستخدم بروتوكول Pusher في اشتراكات WebSocket والقنوات والرسائل:
+لإعداد Laravel Echo يدويًا في الـ frontend الخاص بتطبيقك، ثبّت أولًا الـ package `pusher-js` لأن Reverb يستخدم بروتوكول Pusher في الـ WebSocket subscriptions والـ channels والرسائل:
 
 ```shell
 npm install --save-dev laravel-echo pusher-js
 ```
 
-بعد تثبيت Echo، تكون جاهزًا لإنشاء نسخة Echo جديدة في شيفرة JavaScript الخاصة بتطبيقك. ومن الأماكن المناسبة لذلك أسفل ملف `resources/js/app.js` المضمّن مع إطار عمل Laravel:
+بعد تثبيت Echo، تكون جاهزًا لإنشاء نسخة (instance) Echo جديدة في شيفرة JavaScript الخاصة بتطبيقك. ومن الأماكن المناسبة لذلك أسفل ملف `resources/js/app.js` المضمّن مع إطار عمل (framework) Laravel:
 
 ```js tab=JavaScript
 import Echo from 'laravel-echo';
@@ -357,32 +357,32 @@ configureEcho({
 });
 ```
 
-بعد ذلك، يجب أن تصرّف أصول (assets) تطبيقك:
+بعد ذلك، يجب أن تصرّف (compile) الـ assets الخاصة بتطبيقك:
 
 ```shell
 npm run build
 ```
 
 > [!WARNING]
-> يتطلب مشغّل البث `reverb` في Laravel Echo الإصدار laravel-echo v1.16.0 أو أحدث.
+> يتطلب الـ broadcaster `reverb` في Laravel Echo الإصدار laravel-echo v1.16.0 أو أحدث.
 
 <a name="client-pusher-channels"></a>
 ### Pusher Channels
 
-[Laravel Echo](https://github.com/laravel/echo) مكتبة JavaScript تجعل الاشتراك في القنوات والاستماع إلى الأحداث التي يبثها مشغّل البث في جهة الخادم أمرًا سهلًا.
+[Laravel Echo](https://github.com/laravel/echo) مكتبة JavaScript تجعل عمل subscribe في الـ channels والاستماع إلى أحداث (event) الـ broadcast الصادرة عن الـ broadcasting driver في جهة الخادم (server) أمرًا سهلًا.
 
-عند تثبيت دعم البث عبر أمر Artisan `install:broadcasting --pusher`، تُضاف الشيفرة الأولية والإعدادات الخاصة بـPusher وEcho إلى تطبيقك تلقائيًا. لكن إذا أردت إعداد Laravel Echo يدويًا، فيمكنك ذلك باتباع التعليمات أدناه.
+عند تثبيت دعم الـ broadcasting عبر أمر Artisan `install:broadcasting --pusher`، يُضاف الـ scaffolding والإعدادات الخاصة بـ Pusher وEcho إلى تطبيقك تلقائيًا. لكن إذا أردت إعداد Laravel Echo يدويًا، فيمكنك ذلك باتباع التعليمات أدناه.
 
 <a name="pusher-client-manual-installation"></a>
 #### التثبيت اليدوي
 
-لإعداد Laravel Echo يدويًا في الواجهة الأمامية لتطبيقك، ثبّت أولًا الحزمتين `laravel-echo` و`pusher-js` اللتين تستخدمان بروتوكول Pusher في اشتراكات WebSocket والقنوات والرسائل:
+لإعداد Laravel Echo يدويًا في الـ frontend الخاص بتطبيقك، ثبّت أولًا الـ packages `laravel-echo` و`pusher-js` التي تستخدم بروتوكول Pusher في الـ WebSocket subscriptions والـ channels والرسائل:
 
 ```shell
 npm install --save-dev laravel-echo pusher-js
 ```
 
-بعد تثبيت Echo، تكون جاهزًا لإنشاء نسخة Echo جديدة في ملف `resources/js/app.js` الخاص بتطبيقك:
+بعد تثبيت Echo، تكون جاهزًا لإنشاء نسخة (instance) Echo جديدة في ملف `resources/js/app.js` الخاص بتطبيقك:
 
 ```js tab=JavaScript
 import Echo from 'laravel-echo';
@@ -443,7 +443,7 @@ configureEcho({
 });
 ```
 
-بعد ذلك، يجب أن تحدد القيم المناسبة لمتغيرات بيئة Pusher في ملف `.env` الخاص بتطبيقك. وإذا لم تكن هذه المتغيرات موجودة في ملف `.env`، فأضفها:
+بعد ذلك، يجب أن تحدد القيم المناسبة لمتغيرات بيئة (environment variable) Pusher في ملف `.env` الخاص بتطبيقك. وإذا لم تكن هذه المتغيرات موجودة في ملف `.env`، فأضفها:
 
 ```ini
 PUSHER_APP_ID="your-pusher-app-id"
@@ -462,19 +462,19 @@ VITE_PUSHER_SCHEME="${PUSHER_SCHEME}"
 VITE_PUSHER_APP_CLUSTER="${PUSHER_APP_CLUSTER}"
 ```
 
-بعد أن تعدّل إعدادات Echo بما يناسب تطبيقك، يمكنك تصريف أصول تطبيقك:
+بعد أن تعدّل إعدادات Echo بما يناسب تطبيقك، يمكنك تصريف (compile) الـ assets الخاصة بتطبيقك:
 
 ```shell
 npm run build
 ```
 
 > [!NOTE]
-> لمعرفة المزيد عن تصريف أصول JavaScript الخاصة بتطبيقك، راجع التوثيق الخاص بـ[Vite](/docs/{{version}}/vite).
+> لمعرفة المزيد عن تصريف الـ JavaScript assets الخاصة بتطبيقك، راجع التوثيق الخاص بـ[Vite](/docs/{{version}}/vite).
 
 <a name="using-an-existing-client-instance"></a>
 #### استخدام نسخة عميل موجودة
 
-إذا كانت لديك نسخة جاهزة ومهيّأة مسبقًا من عميل Pusher Channels وتريد أن يستخدمها Echo، فيمكنك تمريرها إلى Echo عبر خيار الإعداد `client`:
+إذا كانت لديك نسخة (instance) جاهزة ومهيّأة مسبقًا من عميل (client) Pusher Channels وتريد أن يستخدمها Echo، فيمكنك تمريرها إلى Echo عبر خيار الإعداد `client`:
 
 ```js
 import Echo from 'laravel-echo';
@@ -495,16 +495,16 @@ window.Echo = new Echo({
 ### Ably
 
 > [!NOTE]
-> يشرح التوثيق أدناه كيفية استخدام Ably في وضع «التوافق مع Pusher». لكن فريق Ably يوصي بمشغّل بث وعميل Echo يتولى الفريق صيانتهما ويستفيدان من الإمكانات الفريدة التي توفرها Ably. لمزيد من المعلومات حول استخدام المشغّلات التي تصونها Ably، يرجى [مراجعة توثيق مشغّل البث الخاص بـLaravel من Ably](https://github.com/ably/laravel-broadcaster).
+> يشرح التوثيق أدناه كيفية استخدام Ably في وضع «التوافق مع Pusher». لكن فريق Ably يوصي بـ broadcaster وعميل (client) Echo يتولى الفريق صيانتهما ويستفيدان من الإمكانات الفريدة التي توفرها Ably. لمزيد من المعلومات حول استخدام الـ drivers التي تصونها Ably، يرجى [مراجعة توثيق الـ broadcaster الخاص بـ Laravel من Ably](https://github.com/ably/laravel-broadcaster).
 
-[Laravel Echo](https://github.com/laravel/echo) مكتبة JavaScript تجعل الاشتراك في القنوات والاستماع إلى الأحداث التي يبثها مشغّل البث في جهة الخادم أمرًا سهلًا.
+[Laravel Echo](https://github.com/laravel/echo) مكتبة JavaScript تجعل عمل subscribe في الـ channels والاستماع إلى أحداث (event) الـ broadcast الصادرة عن الـ broadcasting driver في جهة الخادم (server) أمرًا سهلًا.
 
-عند تثبيت دعم البث عبر أمر Artisan `install:broadcasting --ably`، تُضاف الشيفرة الأولية والإعدادات الخاصة بـAbly وEcho إلى تطبيقك تلقائيًا. لكن إذا أردت إعداد Laravel Echo يدويًا، فيمكنك ذلك باتباع التعليمات أدناه.
+عند تثبيت دعم الـ broadcasting عبر أمر Artisan `install:broadcasting --ably`، يُضاف الـ scaffolding والإعدادات الخاصة بـ Ably وEcho إلى تطبيقك تلقائيًا. لكن إذا أردت إعداد Laravel Echo يدويًا، فيمكنك ذلك باتباع التعليمات أدناه.
 
 <a name="ably-client-manual-installation"></a>
 #### التثبيت اليدوي
 
-لإعداد Laravel Echo يدويًا في الواجهة الأمامية لتطبيقك، ثبّت أولًا الحزمتين `laravel-echo` و`pusher-js` اللتين تستخدمان بروتوكول Pusher في اشتراكات WebSocket والقنوات والرسائل:
+لإعداد Laravel Echo يدويًا في الـ frontend الخاص بتطبيقك، ثبّت أولًا الـ packages `laravel-echo` و`pusher-js` التي تستخدم بروتوكول Pusher في الـ WebSocket subscriptions والـ channels والرسائل:
 
 ```shell
 npm install --save-dev laravel-echo pusher-js
@@ -512,7 +512,7 @@ npm install --save-dev laravel-echo pusher-js
 
 **قبل المتابعة، يجب أن تفعّل دعم بروتوكول Pusher في إعدادات تطبيقك على Ably. ويمكنك تفعيل هذه الميزة من قسم «Protocol Adapter Settings» في لوحة إعدادات تطبيق Ably.**
 
-بعد تثبيت Echo، تكون جاهزًا لإنشاء نسخة Echo جديدة في ملف `resources/js/app.js` الخاص بتطبيقك:
+بعد تثبيت Echo، تكون جاهزًا لإنشاء نسخة (instance) Echo جديدة في ملف `resources/js/app.js` الخاص بتطبيقك:
 
 ```js tab=JavaScript
 import Echo from 'laravel-echo';
@@ -569,27 +569,27 @@ configureEcho({
 });
 ```
 
-ربما لاحظت أن إعدادات Ably Echo لدينا تشير إلى متغير البيئة `VITE_ABLY_PUBLIC_KEY`. يجب أن تكون قيمة هذا المتغير هي مفتاح Ably العام لديك. والمفتاح العام هو الجزء من مفتاح Ably الذي يسبق المحرف `:`.
+ربما لاحظت أن إعدادات Ably Echo لدينا تشير إلى متغير البيئة `VITE_ABLY_PUBLIC_KEY`. يجب أن تكون قيمة هذا المتغير (variable) هي مفتاح Ably العام لديك. والمفتاح العام هو الجزء من مفتاح Ably الذي يسبق المحرف `:`.
 
-بعد أن تعدّل إعدادات Echo بما يناسب احتياجاتك، يمكنك تصريف أصول تطبيقك:
+بعد أن تعدّل إعدادات Echo بما يناسب احتياجاتك، يمكنك تصريف (compile) الـ assets الخاصة بتطبيقك:
 
 ```shell
 npm run dev
 ```
 
 > [!NOTE]
-> لمعرفة المزيد عن تصريف أصول JavaScript الخاصة بتطبيقك، راجع التوثيق الخاص بـ[Vite](/docs/{{version}}/vite).
+> لمعرفة المزيد عن تصريف الـ JavaScript assets الخاصة بتطبيقك، راجع التوثيق الخاص بـ[Vite](/docs/{{version}}/vite).
 
 <a name="client-mercure"></a>
 ### Mercure
 
-لاستخدام Mercure مع Laravel Echo، ثبّت الحزمة `laravel-echo`:
+لاستخدام Mercure مع Laravel Echo، ثبّت الـ package `laravel-echo`:
 
 ```shell
 npm install --save-dev laravel-echo
 ```
 
-بعد ذلك، أنشئ نسخة Echo مع مشغّل البث `mercure`. القيمة الافتراضية للخيار `host` هي `/.well-known/mercure` على الأصل (origin) الحالي:
+بعد ذلك، أنشئ نسخة (instance) Echo مع الـ broadcaster `mercure`. القيمة الافتراضية للخيار `host` هي `/.well-known/mercure` على الأصل (origin) الحالي:
 
 ```js tab=JavaScript
 import Echo from 'laravel-echo';
@@ -624,7 +624,7 @@ configureEcho({
 });
 ```
 
-عرّف رابط المركز (hub) في ملف `.env` الخاص بك:
+عرّف الـ hub URL في ملف `.env` الخاص بك:
 
 ```ini
 VITE_MERCURE_HUB_URL="${MERCURE_PUBLIC_URL}"
@@ -633,14 +633,14 @@ VITE_MERCURE_HUB_URL="${MERCURE_PUBLIC_URL}"
 <a name="concept-overview"></a>
 ## نظرة عامة على المفاهيم
 
-يتيح لك بث الأحداث في Laravel بث أحداث Laravel في جهة الخادم إلى تطبيق JavaScript في جهة العميل باستخدام نهج قائم على المشغّلات. ويأتي Laravel حاليًا مع مشغّلات [Laravel Reverb](https://reverb.laravel.com) و[Pusher Channels](https://pusher.com/channels) و[Ably](https://ably.com) و[Mercure](https://mercure.rocks). ويمكن استهلاك الأحداث بسهولة في جهة العميل باستخدام حزمة JavaScript [Laravel Echo](#client-side-installation).
+يتيح لك الـ broadcasting للأحداث (event) في Laravel عمل broadcast لأحداث Laravel في جهة الخادم (server) إلى تطبيق JavaScript في جهة العميل (client) باستخدام نهج قائم على الـ drivers. ويأتي Laravel حاليًا مع الـ drivers [Laravel Reverb](https://reverb.laravel.com) و[Pusher Channels](https://pusher.com/channels) و[Ably](https://ably.com) و[Mercure](https://mercure.rocks). ويمكن استهلاك الأحداث بسهولة في جهة العميل باستخدام الـ JavaScript package [Laravel Echo](#client-side-installation).
 
-تُبث الأحداث عبر «قنوات»، ويمكن تحديدها على أنها عامة أو خاصة. يمكن لأي زائر لتطبيقك الاشتراك في قناة عامة دون أي مصادقة أو تفويض؛ أما للاشتراك في قناة خاصة، فيجب أن يكون المستخدم مصادَقًا عليه ومفوَّضًا بالاستماع إلى تلك القناة.
+يُعمل broadcast للأحداث عبر «channels»، ويمكن تحديدها على أنها public أو private. يمكن لأي زائر لتطبيقك عمل subscribe في public channel دون أي مصادقة (authentication) أو تفويض (authorization)؛ أما لعمل subscribe في private channel، فيجب أن يكون المستخدم مصادَقًا عليه ومفوَّضًا بالاستماع إلى ذلك الـ channel.
 
 <a name="using-example-application"></a>
 ### استخدام تطبيق تجريبي
 
-قبل التعمق في كل مكوّن من مكوّنات بث الأحداث، لنلقِ نظرة عامة عالية المستوى باستخدام متجر تجارة إلكترونية مثالًا.
+قبل التعمق في كل component من الـ components الخاصة بالـ broadcasting للأحداث (event)، لنلقِ نظرة عامة عالية المستوى باستخدام متجر تجارة إلكترونية مثالًا.
 
 لنفترض أن في تطبيقنا صفحة تتيح للمستخدمين عرض حالة شحن طلباتهم. ولنفترض أيضًا أن الحدث `OrderShipmentStatusUpdated` يُطلق عندما يعالج التطبيق تحديثًا لحالة الشحن:
 
@@ -653,7 +653,7 @@ OrderShipmentStatusUpdated::dispatch($order);
 <a name="the-shouldbroadcast-interface"></a>
 #### الواجهة `ShouldBroadcast`
 
-عندما يعرض المستخدم أحد طلباته، لا نريده أن يضطر إلى تحديث الصفحة لرؤية تحديثات الحالة. بل نريد بث التحديثات إلى التطبيق فور إنشائها. لذلك علينا تمييز الحدث `OrderShipmentStatusUpdated` بالواجهة (interface) `ShouldBroadcast`. سيوجّه ذلك Laravel إلى بث الحدث عند إطلاقه:
+عندما يعرض المستخدم أحد طلباته، لا نريده أن يضطر إلى تحديث الصفحة لرؤية تحديثات الحالة. بل نريد عمل broadcast للتحديثات إلى التطبيق فور إنشائها. لذلك علينا تمييز الحدث `OrderShipmentStatusUpdated` بالواجهة `ShouldBroadcast`. سيوجّه ذلك Laravel إلى عمل broadcast للحدث (event) عند إطلاقه:
 
 ```php
 <?php
@@ -678,7 +678,7 @@ class OrderShipmentStatusUpdated implements ShouldBroadcast
 }
 ```
 
-تتطلب الواجهة `ShouldBroadcast` أن يعرّف حدثنا التابع `broadcastOn`. وهذا التابع مسؤول عن إرجاع القنوات التي يجب أن يُبث الحدث عليها. وتحتوي أصناف الأحداث المولَّدة على هيكل فارغ لهذا التابع بالفعل، لذا لا نحتاج إلا إلى ملء تفاصيله. نريد أن يتمكن منشئ الطلب وحده من رؤية تحديثات الحالة، لذلك سنبث الحدث على قناة خاصة مرتبطة بالطلب:
+تتطلب الواجهة `ShouldBroadcast` أن يعرّف حدثنا الدالة `broadcastOn`. وهذه الدالة مسؤولة عن إرجاع الـ channels التي يجب أن يُعمل broadcast للحدث عليها. وتحتوي أصناف (class) الأحداث المولَّدة على stub فارغ لهذه الدالة بالفعل، لذا لا نحتاج إلا إلى ملء تفاصيلها. نريد أن يتمكن منشئ الطلب وحده من رؤية تحديثات الحالة، لذلك سنعمل broadcast للحدث على private channel مرتبط بالطلب:
 
 ```php
 use Illuminate\Broadcasting\Channel;
@@ -693,7 +693,7 @@ public function broadcastOn(): Channel
 }
 ```
 
-وإذا أردت أن يُبث الحدث على عدة قنوات، فيمكنك إرجاع مصفوفة `array` بدلًا من ذلك:
+وإذا أردت أن يُعمل broadcast للحدث على عدة channels، فيمكنك إرجاع مصفوفة `array` بدلًا من ذلك:
 
 ```php
 use Illuminate\Broadcasting\PrivateChannel;
@@ -713,9 +713,9 @@ public function broadcastOn(): array
 ```
 
 <a name="example-application-authorizing-channels"></a>
-#### تفويض القنوات
+#### تفويض الـ channels
 
-تذكّر أن المستخدمين يجب أن يكونوا مفوَّضين بالاستماع إلى القنوات الخاصة. يمكننا تعريف قواعد تفويض القنوات في ملف `routes/channels.php` الخاص بتطبيقنا. في هذا المثال، علينا التحقق من أن أي مستخدم يحاول الاستماع إلى القناة الخاصة `orders.1` هو فعلًا منشئ الطلب:
+تذكّر أن المستخدمين يجب أن يكونوا مفوَّضين بالاستماع إلى الـ private channels. يمكننا تعريف قواعد تفويض (authorization) الـ channels في ملف `routes/channels.php` الخاص بتطبيقنا. في هذا المثال، علينا التحقق من أن أي مستخدم يحاول الاستماع إلى الـ private channel `orders.1` هو فعلًا منشئ الطلب:
 
 ```php
 use App\Models\Order;
@@ -726,14 +726,14 @@ Broadcast::channel('orders.{orderId}', function (User $user, int $orderId) {
 });
 ```
 
-يقبل التابع `channel` وسيطين: اسم القناة، ودالة رد نداء تُرجع `true` أو `false` لتحدد ما إذا كان المستخدم مفوَّضًا بالاستماع إلى القناة.
+تقبل الدالة `channel` وسيطين (argument): اسم الـ channel، والـ callback الذي يُرجع `true` أو `false` ليحدد ما إذا كان المستخدم مفوَّضًا بالاستماع إلى الـ channel.
 
-تستقبل جميع دوال رد نداء التفويض المستخدم المصادَق عليه حاليًا وسيطًا أول، وأي معاملات محرف بديل (wildcard) إضافية وسائط لاحقة. في هذا المثال، نستخدم العنصر النائب `{orderId}` للإشارة إلى أن جزء «المعرّف» في اسم القناة محرف بديل.
+تستقبل جميع الـ callbacks الخاصة بالتفويض المستخدم المصادَق عليه حاليًا وسيطًا أول، وأي معاملات (parameter) محرف بديل (wildcard) إضافية وسائط لاحقة. في هذا المثال، نستخدم العنصر النائب `{orderId}` للإشارة إلى أن جزء «المعرّف» في اسم الـ channel محرف بديل.
 
 <a name="listening-for-event-broadcasts"></a>
-#### الاستماع إلى الأحداث المبثوثة
+#### الاستماع إلى أحداث الـ broadcast
 
-بعد ذلك، لم يتبقَّ إلا الاستماع إلى الحدث في تطبيق JavaScript. ويمكننا فعل ذلك باستخدام [Laravel Echo](#client-side-installation). تجعل خطافات React وVue وSvelte المدمجة في Laravel Echo البدء أمرًا بسيطًا، وافتراضيًا ستُضمَّن جميع الخصائص العامة للحدث في الحدث المبثوث:
+بعد ذلك، لم يتبقَّ إلا الاستماع إلى الحدث (event) في تطبيق JavaScript. ويمكننا فعل ذلك باستخدام [Laravel Echo](#client-side-installation). تجعل الـ hooks المدمجة في Laravel Echo لـ React وVue وSvelte البدء أمرًا بسيطًا، وافتراضيًا ستُضمَّن جميع الخصائص (property) العامة للحدث في حدث الـ broadcast:
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";
@@ -776,11 +776,11 @@ useEcho(
 ```
 
 <a name="defining-broadcast-events"></a>
-## تعريف أحداث البث
+## تعريف أحداث الـ broadcast
 
-لإخبار Laravel بأن حدثًا معيّنًا يجب بثه، عليك تنفيذ (implement) الواجهة `Illuminate\Contracts\Broadcasting\ShouldBroadcast` في صنف الحدث. وهذه الواجهة مستورَدة بالفعل في جميع أصناف الأحداث التي يولّدها إطار العمل، فيمكنك إضافتها بسهولة إلى أي من أحداثك.
+لإخبار Laravel بأن حدثًا (event) معيّنًا يجب عمل broadcast له، عليك تنفيذ (implement) الواجهة `Illuminate\Contracts\Broadcasting\ShouldBroadcast` في صنف (class) الحدث. وهذه الواجهة (interface) مستورَدة بالفعل في جميع أصناف الأحداث التي يولّدها إطار العمل (framework)، فيمكنك إضافتها بسهولة إلى أي من أحداثك.
 
-تتطلب الواجهة `ShouldBroadcast` أن تنفّذ تابعًا واحدًا هو `broadcastOn`. يجب أن يُرجع التابع `broadcastOn` قناة أو مصفوفة قنوات يُبث الحدث عليها. ويجب أن تكون القنوات نسخًا من `Channel` أو `PrivateChannel` أو `PresenceChannel`. تمثّل نسخ `Channel` قنوات عامة يمكن لأي مستخدم الاشتراك فيها، بينما تمثّل `PrivateChannels` و`PresenceChannels` قنوات خاصة تتطلب [تفويض القناة](#authorizing-channels):
+تتطلب الواجهة `ShouldBroadcast` أن تنفّذ دالة واحدة هي `broadcastOn`. يجب أن تُرجع الدالة `broadcastOn` channel أو مصفوفة (array) من الـ channels يُعمل broadcast للحدث عليها. ويجب أن تكون الـ channels نسخًا (instance) من `Channel` أو `PrivateChannel` أو `PresenceChannel`. تمثّل نسخ `Channel` public channels يمكن لأي مستخدم عمل subscribe فيها، بينما تمثّل `PrivateChannels` و`PresenceChannels` private channels تتطلب [تفويض (authorization) الـ channel](#authorizing-channels):
 
 ```php
 <?php
@@ -820,12 +820,12 @@ class ServerCreated implements ShouldBroadcast
 }
 ```
 
-بعد تنفيذ الواجهة `ShouldBroadcast`، لا تحتاج إلا إلى [إطلاق الحدث](/docs/{{version}}/events) كما تفعل عادةً. وبمجرد إطلاقه، ستبث [مهمة في قائمة الانتظار](/docs/{{version}}/queues) الحدثَ تلقائيًا باستخدام مشغّل البث الذي حددته.
+بعد تنفيذ الواجهة `ShouldBroadcast`، لا تحتاج إلا إلى [إطلاق الحدث](/docs/{{version}}/events) كما تفعل عادةً. وبمجرد إطلاقه، ستعمل [الـ job في الـ queue](/docs/{{version}}/queues) broadcast للحدث تلقائيًا باستخدام الـ broadcast driver الذي حددته.
 
 <a name="broadcast-name"></a>
-### اسم البث
+### اسم الـ broadcast
 
-افتراضيًا، سيبث Laravel الحدث باستخدام اسم صنف الحدث. لكن يمكنك تخصيص اسم البث بتعريف التابع `broadcastAs` في الحدث:
+افتراضيًا، سيعمل Laravel broadcast للحدث (event) باستخدام اسم صنف (class) الحدث. لكن يمكنك تخصيص اسم الـ broadcast بتعريف الدالة `broadcastAs` في الحدث:
 
 ```php
 /**
@@ -837,7 +837,7 @@ public function broadcastAs(): string
 }
 ```
 
-إذا خصّصت اسم البث باستخدام التابع `broadcastAs`، فتأكد من تسجيل المستمع مع محرف `.` في البداية. سيوجّه ذلك Echo إلى عدم إضافة مساحة أسماء التطبيق (namespace) في بداية اسم الحدث:
+إذا خصّصت اسم الـ broadcast باستخدام الدالة `broadcastAs`، فتأكد من تسجيل الـ listener مع محرف `.` في البداية. سيوجّه ذلك Echo إلى عدم إضافة مساحة الأسماء (namespace) الخاصة بالتطبيق في بداية اسم الحدث:
 
 ```js
 .listen('.server.created', function (e) {
@@ -846,9 +846,9 @@ public function broadcastAs(): string
 ```
 
 <a name="broadcast-data"></a>
-### بيانات البث
+### بيانات الـ broadcast
 
-عند بث حدث، تُسلسَل جميع خصائصه العامة `public` تلقائيًا وتُبث على أنها حمولة (payload) الحدث، ما يتيح لك الوصول إلى أي من بياناته العامة من تطبيق JavaScript. فعلى سبيل المثال، إذا كان لحدثك خاصية عامة واحدة هي `$user` تحتوي على نموذج Eloquent، فستكون حمولة بث الحدث:
+عند عمل broadcast لحدث (event)، يُعمل serialization لجميع خصائصه (property) العامة `public` تلقائيًا، ويُعمل broadcast لها على أنها الـ payload الخاص بالحدث، ما يتيح لك الوصول إلى أي من بياناته العامة من تطبيق JavaScript. فعلى سبيل المثال، إذا كان لحدثك خاصية عامة واحدة هي `$user` تحتوي على model في Eloquent، فسيكون الـ payload الخاص بالـ broadcast للحدث:
 
 ```json
 {
@@ -860,7 +860,7 @@ public function broadcastAs(): string
 }
 ```
 
-لكن إذا أردت تحكمًا أدق في حمولة البث، فيمكنك إضافة التابع `broadcastWith` إلى حدثك. يجب أن يُرجع هذا التابع مصفوفة البيانات التي تريد بثها على أنها حمولة الحدث:
+لكن إذا أردت تحكمًا أدق في الـ payload الخاص بالـ broadcast، فيمكنك إضافة الدالة `broadcastWith` إلى حدثك. يجب أن تُرجع هذه الدالة مصفوفة (array) البيانات التي تريد عمل broadcast لها على أنها الـ payload الخاص بالحدث:
 
 ```php
 /**
@@ -875,9 +875,9 @@ public function broadcastWith(): array
 ```
 
 <a name="broadcast-queue"></a>
-### قائمة انتظار البث
+### الـ queue الخاص بالـ broadcast
 
-افتراضيًا، يوضع كل حدث بث في قائمة الانتظار الافتراضية لاتصال قائمة الانتظار الافتراضي المحدد في ملف الإعدادات `queue.php`. ويمكنك تخصيص اتصال قائمة الانتظار واسمها اللذين يستخدمهما مشغّل البث عبر سمتي PHP (attributes) `Connection` و`Queue` في صنف الحدث:
+افتراضيًا، يوضع كل حدث (event) من أحداث الـ broadcast في الـ queue الافتراضي الخاص باتصال الـ queue الافتراضي المحدد في ملف الإعدادات `queue.php`. ويمكنك تخصيص اتصال الـ queue واسمه اللذين يستخدمهما الـ broadcaster عبر سمتي (attribute) PHP `Connection` و`Queue` في صنف (class) الحدث:
 
 ```php
 use Illuminate\Queue\Attributes\Connection;
@@ -891,7 +891,7 @@ class ServerCreated implements ShouldBroadcast
 }
 ```
 
-أو يمكنك تخصيص اسم قائمة الانتظار بتعريف التابع `broadcastQueue` في حدثك:
+أو يمكنك تخصيص اسم الـ queue بتعريف الدالة `broadcastQueue` في حدثك:
 
 ```php
 /**
@@ -903,9 +903,9 @@ public function broadcastQueue(): string
 }
 ```
 
-وإذا أردت أن تستخدم جميع أحداث البث لديك قائمة الانتظار نفسها دون تخصيص كل صنف حدث، فيمكنك بدلًا من ذلك [توجيه العقد (contract) `ShouldBroadcast` إلى قائمة انتظار](/docs/{{version}}/queues#queue-routing).
+وإذا أردت أن تستخدم جميع أحداث الـ broadcast لديك الـ queue نفسه دون تخصيص كل صنف حدث، فيمكنك بدلًا من ذلك [توجيه الـ contract `ShouldBroadcast` إلى queue](/docs/{{version}}/queues#queue-routing).
 
-وإذا أردت بث الحدث باستخدام قائمة الانتظار `sync` بدلًا من مشغّل قائمة الانتظار الافتراضي، فيمكنك تنفيذ الواجهة `ShouldBroadcastNow` بدلًا من `ShouldBroadcast`:
+وإذا أردت عمل broadcast للحدث باستخدام الـ queue `sync` بدلًا من الـ queue driver الافتراضي، فيمكنك تنفيذ الواجهة `ShouldBroadcastNow` بدلًا من `ShouldBroadcast`:
 
 ```php
 <?php
@@ -921,9 +921,9 @@ class OrderShipmentStatusUpdated implements ShouldBroadcastNow
 ```
 
 <a name="broadcast-conditions"></a>
-### شروط البث
+### شروط الـ broadcast
 
-قد ترغب أحيانًا في بث الحدث فقط إذا تحقق شرط معيّن. ويمكنك تعريف هذه الشروط بإضافة التابع `broadcastWhen` إلى صنف الحدث:
+قد ترغب أحيانًا في عمل broadcast للحدث (event) فقط إذا تحقق شرط معيّن. ويمكنك تعريف هذه الشروط بإضافة الدالة `broadcastWhen` إلى صنف (class) الحدث:
 
 ```php
 /**
@@ -936,11 +936,11 @@ public function broadcastWhen(): bool
 ```
 
 <a name="broadcasting-and-database-transactions"></a>
-#### البث ومعاملات قاعدة البيانات
+#### الـ broadcasting والـ transactions في قاعدة البيانات
 
-عندما تُطلق أحداث البث داخل معاملات (transactions) قاعدة البيانات، قد تعالجها قائمة الانتظار قبل اعتماد المعاملة (commit). وعندما يحدث ذلك، قد لا تنعكس بعد في قاعدة البيانات أي تحديثات أجريتها على النماذج أو سجلات قاعدة البيانات أثناء المعاملة. كما قد لا تكون النماذج أو السجلات التي أُنشئت داخل المعاملة موجودة في قاعدة البيانات. وإذا كان حدثك يعتمد على هذه النماذج، فقد تحدث أخطاء غير متوقعة عند معالجة المهمة التي تبث الحدث.
+عند عمل dispatch لأحداث (event) الـ broadcast داخل الـ transactions في قاعدة البيانات، قد يعالجها الـ queue قبل اعتماد (commit) الـ transaction. وعندما يحدث ذلك، قد لا تنعكس بعد في قاعدة البيانات أي تحديثات أجريتها على الـ models أو سجلات قاعدة البيانات أثناء الـ transaction. كما قد لا تكون الـ models أو السجلات التي أُنشئت داخل الـ transaction موجودة في قاعدة البيانات. وإذا كان حدثك يعتمد على هذه الـ models، فقد تحدث أخطاء غير متوقعة عند معالجة الـ job الذي يعمل broadcast للحدث.
 
-وإذا كان خيار الإعداد `after_commit` في اتصال قائمة الانتظار لديك مضبوطًا على `false`، فلا يزال بإمكانك تحديد أن حدث بث معيّنًا يجب إطلاقه بعد اعتماد جميع معاملات قاعدة البيانات المفتوحة، وذلك بتنفيذ الواجهة `ShouldDispatchAfterCommit` في صنف الحدث:
+وإذا كان خيار الإعداد `after_commit` في اتصال الـ queue لديك مضبوطًا على `false`، فلا يزال بإمكانك تحديد أن حدث broadcast معيّنًا يجب عمل dispatch له بعد اعتماد جميع الـ transactions المفتوحة في قاعدة البيانات، وذلك بتنفيذ (implement) الواجهة `ShouldDispatchAfterCommit` في صنف (class) الحدث:
 
 ```php
 <?php
@@ -958,14 +958,14 @@ class ServerCreated implements ShouldBroadcast, ShouldDispatchAfterCommit
 ```
 
 > [!NOTE]
-> لمعرفة المزيد عن طرق معالجة هذه المشكلات، راجع التوثيق الخاص بـ[المهام في قائمة الانتظار ومعاملات قاعدة البيانات](/docs/{{version}}/queues#jobs-and-database-transactions).
+> لمعرفة المزيد عن طرق معالجة هذه المشكلات، راجع التوثيق الخاص بـ[الـ jobs في الـ queue والـ transactions في قاعدة البيانات](/docs/{{version}}/queues#jobs-and-database-transactions).
 
 <a name="authorizing-channels"></a>
-## تفويض القنوات
+## تفويض الـ channels
 
-تتطلب القنوات الخاصة أن تتحقق من أن المستخدم المصادَق عليه حاليًا يستطيع فعلًا الاستماع إلى القناة. ويتم ذلك بإرسال طلب HTTP إلى تطبيق Laravel يتضمن اسم القناة، وترك التطبيق يحدد ما إذا كان بإمكان المستخدم الاستماع إلى تلك القناة. وعند استخدام [Laravel Echo](#client-side-installation)، يُرسل طلب HTTP الخاص بتفويض الاشتراك في القنوات الخاصة تلقائيًا.
+تتطلب الـ private channels أن تتحقق من أن المستخدم المصادَق عليه حاليًا يستطيع فعلًا الاستماع إلى الـ channel. ويتم ذلك بإرسال طلب (request) HTTP إلى تطبيق Laravel يتضمن اسم الـ channel، وترك التطبيق يحدد ما إذا كان بإمكان المستخدم الاستماع إلى ذلك الـ channel. وعند استخدام [Laravel Echo](#client-side-installation)، يُرسل طلب HTTP الخاص بتفويض (authorization) الـ subscriptions في الـ private channels تلقائيًا.
 
-عند تثبيت البث، يحاول Laravel تسجيل المسار `/broadcasting/auth` تلقائيًا لمعالجة طلبات التفويض. وإذا فشل Laravel في تسجيل هذه المسارات تلقائيًا، فيمكنك تسجيلها يدويًا في ملف `/bootstrap/app.php` الخاص بتطبيقك:
+عند تثبيت الـ broadcasting، يحاول Laravel تسجيل الـ route `/broadcasting/auth` تلقائيًا لمعالجة طلبات التفويض. وإذا فشل Laravel في تسجيل هذه الـ routes تلقائيًا، فيمكنك تسجيلها يدويًا في ملف `/bootstrap/app.php` الخاص بتطبيقك:
 
 ```php
 ->withRouting(
@@ -976,9 +976,9 @@ class ServerCreated implements ShouldBroadcast, ShouldDispatchAfterCommit
 ```
 
 <a name="defining-authorization-callbacks"></a>
-### تعريف دوال رد نداء التفويض
+### تعريف الـ callbacks الخاصة بالتفويض
 
-بعد ذلك، علينا تعريف المنطق الذي يحدد فعليًا ما إذا كان بإمكان المستخدم المصادَق عليه حاليًا الاستماع إلى قناة معيّنة. ويتم ذلك في ملف `routes/channels.php` الذي أنشأه أمر Artisan `install:broadcasting`. في هذا الملف، يمكنك استخدام التابع `Broadcast::channel` لتسجيل دوال رد نداء تفويض القنوات:
+بعد ذلك، علينا تعريف المنطق الذي يحدد فعليًا ما إذا كان بإمكان المستخدم المصادَق عليه حاليًا الاستماع إلى channel معيّن. ويتم ذلك في ملف `routes/channels.php` الذي أنشأه أمر Artisan `install:broadcasting`. في هذا الملف، يمكنك استخدام الدالة `Broadcast::channel` لتسجيل الـ callbacks الخاصة بتفويض (authorization) الـ channels:
 
 ```php
 use App\Models\User;
@@ -988,20 +988,20 @@ Broadcast::channel('orders.{orderId}', function (User $user, int $orderId) {
 });
 ```
 
-يقبل التابع `channel` وسيطين: اسم القناة، ودالة رد نداء تُرجع `true` أو `false` لتحدد ما إذا كان المستخدم مفوَّضًا بالاستماع إلى القناة.
+تقبل الدالة `channel` وسيطين (argument): اسم الـ channel، والـ callback الذي يُرجع `true` أو `false` ليحدد ما إذا كان المستخدم مفوَّضًا بالاستماع إلى الـ channel.
 
-تستقبل جميع دوال رد نداء التفويض المستخدم المصادَق عليه حاليًا وسيطًا أول، وأي معاملات محرف بديل إضافية وسائط لاحقة. في هذا المثال، نستخدم العنصر النائب `{orderId}` للإشارة إلى أن جزء «المعرّف» في اسم القناة محرف بديل.
+تستقبل جميع الـ callbacks الخاصة بالتفويض المستخدم المصادَق عليه حاليًا وسيطًا أول، وأي معاملات (parameter) محرف بديل (wildcard) إضافية وسائط لاحقة. في هذا المثال، نستخدم العنصر النائب `{orderId}` للإشارة إلى أن جزء «المعرّف» في اسم الـ channel محرف بديل.
 
-يمكنك عرض قائمة دوال رد نداء تفويض البث في تطبيقك باستخدام أمر Artisan `channel:list`:
+يمكنك عرض قائمة الـ callbacks الخاصة بتفويض الـ broadcast في تطبيقك باستخدام أمر Artisan `channel:list`:
 
 ```shell
 php artisan channel:list
 ```
 
 <a name="authorization-callback-model-binding"></a>
-#### ربط النماذج في دوال رد نداء التفويض
+#### الـ model binding في الـ callbacks الخاصة بالتفويض
 
-مثل مسارات HTTP، يمكن لمسارات القنوات أيضًا الاستفادة من [ربط النماذج بالمسارات (route model binding)](/docs/{{version}}/routing#route-model-binding) الضمني والصريح. فمثلًا، بدلًا من استقبال معرّف الطلب نصًا أو رقمًا، يمكنك طلب نسخة فعلية من النموذج `Order`:
+مثل الـ HTTP routes، يمكن للـ channel routes أيضًا الاستفادة من [الـ route model binding](/docs/{{version}}/routing#route-model-binding) الضمني والصريح. فمثلًا، بدلًا من استقبال معرّف الطلب كسلسلة نصية (string) أو كرقم، يمكنك طلب نسخة (instance) فعلية من الـ model `Order`:
 
 ```php
 use App\Models\Order;
@@ -1013,12 +1013,12 @@ Broadcast::channel('orders.{order}', function (User $user, Order $order) {
 ```
 
 > [!WARNING]
-> على عكس ربط النماذج بمسارات HTTP، لا يدعم ربط النماذج في القنوات [تحديد نطاق الربط الضمني للنماذج](/docs/{{version}}/routing#implicit-model-binding-scoping) تلقائيًا. لكن نادرًا ما تكون هذه مشكلة، لأن معظم القنوات يمكن تحديد نطاقها بالاعتماد على المفتاح الأساسي الفريد لنموذج واحد.
+> على عكس الـ HTTP route model binding، لا يدعم الـ channel model binding [الـ scoping للـ implicit model binding](/docs/{{version}}/routing#implicit-model-binding-scoping) تلقائيًا. لكن نادرًا ما تكون هذه مشكلة، لأن معظم الـ channels يمكن عمل scope لها بالاعتماد على المفتاح الأساسي (primary key) الفريد لـ model واحد.
 
 <a name="authorization-callback-authentication"></a>
-#### مصادقة دوال رد نداء التفويض
+#### مصادقة الـ callbacks الخاصة بالتفويض
 
-تصادق قنوات البث الخاصة وقنوات الحضور (presence) على المستخدم الحالي عبر حارس (guard) المصادقة الافتراضي في تطبيقك. وإذا لم يكن المستخدم مصادَقًا عليه، يُرفض تفويض القناة تلقائيًا ولا تُنفَّذ دالة رد نداء التفويض أبدًا. لكن يمكنك عند الحاجة إسناد عدة حراس مخصصين لمصادقة الطلب الوارد:
+تصادق الـ private channels والـ presence channels الخاصة بالـ broadcast على المستخدم الحالي عبر الـ guard الافتراضي للمصادقة (authentication) في تطبيقك. وإذا لم يكن المستخدم مصادَقًا عليه، يُرفض تفويض (authorization) الـ channel تلقائيًا ولا يُنفَّذ الـ callback الخاص بالتفويض أبدًا. لكن يمكنك عند الحاجة إسناد عدة guards مخصصة لمصادقة الطلب (request) الوارد:
 
 ```php
 Broadcast::channel('channel', function () {
@@ -1027,15 +1027,15 @@ Broadcast::channel('channel', function () {
 ```
 
 <a name="defining-channel-classes"></a>
-### تعريف أصناف القنوات
+### تعريف أصناف الـ channels
 
-إذا كان تطبيقك يستهلك قنوات كثيرة ومختلفة، فقد يصبح ملف `routes/channels.php` ضخمًا. لذلك، بدلًا من استخدام الدوال المغلقة (closures) لتفويض القنوات، يمكنك استخدام أصناف القنوات. ولتوليد صنف قناة، استخدم أمر Artisan `make:channel`. سيضع هذا الأمر صنف القناة الجديد في المجلد `App/Broadcasting`.
+إذا كان تطبيقك يستهلك channels كثيرة ومختلفة، فقد يصبح ملف `routes/channels.php` ضخمًا. لذلك، بدلًا من استخدام الـ closures لتفويض (authorization) الـ channels، يمكنك استخدام أصناف (class) الـ channels. ولتوليد صنف channel، استخدم أمر Artisan `make:channel`. سيضع هذا الأمر صنف الـ channel الجديد في المجلد `App/Broadcasting`.
 
 ```shell
 php artisan make:channel OrderChannel
 ```
 
-بعد ذلك، سجّل قناتك في ملف `routes/channels.php`:
+بعد ذلك، سجّل الـ channel في ملف `routes/channels.php`:
 
 ```php
 use App\Broadcasting\OrderChannel;
@@ -1043,7 +1043,7 @@ use App\Broadcasting\OrderChannel;
 Broadcast::channel('orders.{order}', OrderChannel::class);
 ```
 
-وأخيرًا، يمكنك وضع منطق تفويض قناتك في التابع `join` داخل صنف القناة. سيحتوي هذا التابع على المنطق نفسه الذي كنت ستضعه عادةً في الدالة المغلقة الخاصة بتفويض القناة. ويمكنك أيضًا الاستفادة من ربط النماذج في القنوات:
+وأخيرًا، يمكنك وضع منطق تفويض الـ channel في الدالة `join` داخل صنف الـ channel. ستحتوي هذه الدالة على المنطق نفسه الذي كنت ستضعه عادةً في الـ closure الخاص بتفويض الـ channel. ويمكنك أيضًا الاستفادة من الـ model binding في الـ channels:
 
 ```php
 <?php
@@ -1071,12 +1071,12 @@ class OrderChannel
 ```
 
 > [!NOTE]
-> مثل كثير من الأصناف الأخرى في Laravel، تُستخرج أصناف القنوات تلقائيًا من [حاوية الخدمات (service container)](/docs/{{version}}/container). لذلك يمكنك تحديد نوع (type-hint) أي تبعيات تحتاجها قناتك في دالتها البانية (constructor).
+> مثل كثير من الأصناف الأخرى في Laravel، تُستخرج أصناف الـ channels تلقائيًا من [الـ service container](/docs/{{version}}/container). لذلك يمكنك تحديد النوع (type-hint) لأي dependencies يحتاجها الـ channel في الـ constructor الخاص به.
 
 <a name="broadcasting-events"></a>
-## بث الأحداث
+## الـ broadcasting للأحداث
 
-بعد أن تعرّف حدثًا وتميّزه بالواجهة `ShouldBroadcast`، لا تحتاج إلا إلى إطلاقه باستخدام تابع الإطلاق (dispatch) الخاص بالحدث. سيلاحظ مُطلِق الأحداث (dispatcher) أن الحدث مميّز بالواجهة `ShouldBroadcast` فيضعه في قائمة الانتظار لبثه:
+بعد أن تعرّف حدثًا (event) وتميّزه بالواجهة `ShouldBroadcast`، لا تحتاج إلا إلى إطلاقه باستخدام دالة الـ dispatch الخاصة بالحدث. سيلاحظ الـ dispatcher الخاص بالأحداث أن الحدث مميّز بالواجهة `ShouldBroadcast` فيضعه في الـ queue لعمل broadcast له:
 
 ```php
 use App\Events\OrderShipmentStatusUpdated;
@@ -1085,9 +1085,9 @@ OrderShipmentStatusUpdated::dispatch($order);
 ```
 
 <a name="only-to-others"></a>
-### البث إلى الآخرين فقط
+### الـ broadcast إلى الآخرين فقط
 
-عند بناء تطبيق يستخدم بث الأحداث، قد تحتاج أحيانًا إلى بث حدث إلى جميع المشتركين في قناة معيّنة باستثناء المستخدم الحالي. ويمكنك فعل ذلك باستخدام الدالة المساعدة `broadcast` والتابع `toOthers`:
+عند بناء تطبيق يستخدم الـ broadcasting للأحداث (event)، قد تحتاج أحيانًا إلى عمل broadcast لحدث إلى جميع الـ subscribers في channel معيّن باستثناء المستخدم الحالي. ويمكنك فعل ذلك باستخدام الـ helper `broadcast` والدالة `toOthers`:
 
 ```php
 use App\Events\OrderShipmentStatusUpdated;
@@ -1095,7 +1095,7 @@ use App\Events\OrderShipmentStatusUpdated;
 broadcast(new OrderShipmentStatusUpdated($update))->toOthers();
 ```
 
-لفهم الحالات التي قد تريد فيها استخدام التابع `toOthers` بشكل أفضل، لنتخيل تطبيق قائمة مهام يمكن للمستخدم فيه إنشاء مهمة جديدة بإدخال اسمها. ولإنشاء المهمة، قد يرسل تطبيقك طلبًا إلى الرابط `/task` الذي يبث حدث إنشاء المهمة ويُرجع تمثيلًا للمهمة الجديدة بصيغة JSON. وعندما يتلقى تطبيق JavaScript الاستجابة من نقطة النهاية (end-point)، قد يُدرج المهمة الجديدة مباشرةً في قائمة المهام هكذا:
+لفهم الحالات التي قد تريد فيها استخدام الدالة `toOthers` بشكل أفضل، لنتخيل تطبيق قائمة مهام يمكن للمستخدم فيه إنشاء مهمة جديدة بإدخال اسمها. ولإنشاء المهمة، قد يرسل تطبيقك طلبًا (request) إلى الـ URL `/task` الذي يعمل broadcast لحدث إنشاء المهمة ويُرجع تمثيلًا للمهمة الجديدة بصيغة JSON. وعندما يتلقى تطبيق JavaScript الاستجابة (response) من الـ endpoint، قد يُدرج المهمة الجديدة مباشرةً في قائمة المهام هكذا:
 
 ```js
 axios.post('/task', task)
@@ -1104,17 +1104,17 @@ axios.post('/task', task)
     });
 ```
 
-لكن تذكّر أننا نبث أيضًا حدث إنشاء المهمة. وإذا كان تطبيق JavaScript يستمع إلى هذا الحدث أيضًا لإضافة المهام إلى القائمة، فستظهر مهام مكررة في قائمتك: واحدة من نقطة النهاية وأخرى من البث. ويمكنك حل ذلك باستخدام التابع `toOthers` لتوجيه مشغّل البث إلى عدم بث الحدث إلى المستخدم الحالي.
+لكن تذكّر أننا نعمل broadcast أيضًا لحدث إنشاء المهمة. وإذا كان تطبيق JavaScript يستمع إلى هذا الحدث أيضًا لإضافة المهام إلى القائمة، فستظهر مهام مكررة في قائمتك: واحدة من الـ endpoint وأخرى من الـ broadcast. ويمكنك حل ذلك باستخدام الدالة `toOthers` لتوجيه الـ broadcaster إلى عدم عمل broadcast للحدث إلى المستخدم الحالي.
 
 > [!WARNING]
-> يجب أن يستخدم حدثك السمة (trait) `Illuminate\Broadcasting\InteractsWithSockets` لكي تتمكن من استدعاء التابع `toOthers`.
+> يجب أن يستخدم حدثك الـ trait `Illuminate\Broadcasting\InteractsWithSockets` لكي تتمكن من استدعاء الدالة `toOthers`.
 
 <a name="only-to-others-configuration"></a>
 #### الإعدادات
 
-عند تهيئة نسخة من Laravel Echo، يُسند معرّف مقبس (socket ID) إلى الاتصال. وإذا كنت تستخدم نسخة [Axios](https://github.com/axios/axios) عامة لإرسال طلبات HTTP من تطبيق JavaScript، فسيُرفق معرّف المقبس تلقائيًا بكل طلب صادر على هيئة ترويسة `X-Socket-ID`. ثم عند استدعاء التابع `toOthers`، سيستخرج Laravel معرّف المقبس من الترويسة ويوجّه مشغّل البث إلى عدم البث إلى أي اتصال يحمل معرّف المقبس هذا.
+عند تهيئة نسخة (instance) من Laravel Echo، يُسند socket ID إلى الاتصال. وإذا كنت تستخدم نسخة [Axios](https://github.com/axios/axios) عامة لإرسال طلبات (request) HTTP من تطبيق JavaScript، فسيُرفق الـ socket ID تلقائيًا بكل طلب صادر على هيئة header `X-Socket-ID`. ثم عند استدعاء الدالة `toOthers`، سيستخرج Laravel الـ socket ID من الـ header ويوجّه الـ broadcaster إلى عدم عمل broadcast إلى أي اتصال يحمل هذا الـ socket ID.
 
-وإذا كنت لا تستخدم نسخة Axios عامة، فعليك إعداد تطبيق JavaScript يدويًا لإرسال الترويسة `X-Socket-ID` مع جميع الطلبات الصادرة. ويمكنك الحصول على معرّف المقبس باستخدام التابع `Echo.socketId`:
+وإذا كنت لا تستخدم نسخة Axios عامة، فعليك إعداد تطبيق JavaScript يدويًا لإرسال الـ header `X-Socket-ID` مع جميع الطلبات الصادرة. ويمكنك الحصول على الـ socket ID باستخدام الدالة `Echo.socketId`:
 
 ```js
 var socketId = Echo.socketId();
@@ -1123,7 +1123,7 @@ var socketId = Echo.socketId();
 <a name="customizing-the-connection"></a>
 ### تخصيص الاتصال
 
-إذا كان تطبيقك يتعامل مع عدة اتصالات بث وتريد بث حدث باستخدام مشغّل بث غير الافتراضي، فيمكنك تحديد الاتصال الذي يُدفع إليه الحدث باستخدام التابع `via`:
+إذا كان تطبيقك يتعامل مع عدة اتصالات broadcast وتريد عمل broadcast لحدث (event) باستخدام broadcaster غير الافتراضي، فيمكنك تحديد الاتصال الذي يُدفع إليه الحدث باستخدام الدالة `via`:
 
 ```php
 use App\Events\OrderShipmentStatusUpdated;
@@ -1131,7 +1131,7 @@ use App\Events\OrderShipmentStatusUpdated;
 broadcast(new OrderShipmentStatusUpdated($update))->via('pusher');
 ```
 
-أو يمكنك تحديد اتصال بث الحدث باستدعاء التابع `broadcastVia` داخل الدالة البانية للحدث. لكن قبل ذلك، تأكد من أن صنف الحدث يستخدم السمة (trait) `InteractsWithBroadcasting`:
+أو يمكنك تحديد اتصال الـ broadcast للحدث باستدعاء الدالة `broadcastVia` داخل الـ constructor الخاص بالحدث. لكن قبل ذلك، تأكد من أن صنف (class) الحدث يستخدم الـ trait `InteractsWithBroadcasting`:
 
 ```php
 <?php
@@ -1163,13 +1163,13 @@ class OrderShipmentStatusUpdated implements ShouldBroadcast
 <a name="anonymous-events"></a>
 ### الأحداث المجهولة
 
-قد ترغب أحيانًا في بث حدث بسيط إلى الواجهة الأمامية لتطبيقك دون إنشاء صنف حدث مخصص. ولتسهيل ذلك، تتيح لك الواجهة الساكنة (facade) `Broadcast` بث «أحداث مجهولة»:
+قد ترغب أحيانًا في عمل broadcast لحدث (event) بسيط إلى الـ frontend الخاص بتطبيقك دون إنشاء صنف (class) حدث مخصص. ولتسهيل ذلك، يتيح لك الـ facade `Broadcast` عمل broadcast لـ«أحداث مجهولة»:
 
 ```php
 Broadcast::on('orders.'.$order->id)->send();
 ```
 
-سيبث المثال أعلاه الحدث التالي:
+سيعمل المثال أعلاه broadcast للحدث التالي:
 
 ```json
 {
@@ -1179,7 +1179,7 @@ Broadcast::on('orders.'.$order->id)->send();
 }
 ```
 
-وباستخدام التابعين `as` و`with`، يمكنك تخصيص اسم الحدث وبياناته:
+وباستخدام الدالتين `as` و`with`، يمكنك تخصيص اسم الحدث وبياناته:
 
 ```php
 Broadcast::on('orders.'.$order->id)
@@ -1188,7 +1188,7 @@ Broadcast::on('orders.'.$order->id)
     ->send();
 ```
 
-سيبث المثال أعلاه حدثًا كالتالي:
+سيعمل المثال أعلاه broadcast لحدث كالتالي:
 
 ```json
 {
@@ -1198,20 +1198,20 @@ Broadcast::on('orders.'.$order->id)
 }
 ```
 
-وإذا أردت بث الحدث المجهول على قناة خاصة أو قناة حضور، فيمكنك استخدام التابعين `private` و`presence`:
+وإذا أردت عمل broadcast للحدث المجهول على private channel أو presence channel، فيمكنك استخدام الدالتين `private` و`presence`:
 
 ```php
 Broadcast::private('orders.'.$order->id)->send();
 Broadcast::presence('channels.'.$channel->id)->send();
 ```
 
-يؤدي بث حدث مجهول باستخدام التابع `send` إلى إرسال الحدث إلى [قائمة الانتظار](/docs/{{version}}/queues) في تطبيقك لمعالجته. لكن إذا أردت بث الحدث فورًا، فيمكنك استخدام التابع `sendNow`:
+يؤدي عمل broadcast لحدث مجهول باستخدام الدالة `send` إلى عمل dispatch للحدث في [الـ queue](/docs/{{version}}/queues) الخاص بتطبيقك لمعالجته. لكن إذا أردت عمل broadcast للحدث فورًا، فيمكنك استخدام الدالة `sendNow`:
 
 ```php
 Broadcast::on('orders.'.$order->id)->sendNow();
 ```
 
-ولبث الحدث إلى جميع مشتركي القناة باستثناء المستخدم المصادَق عليه حاليًا، يمكنك استدعاء التابع `toOthers`:
+ولعمل broadcast للحدث إلى جميع الـ subscribers في الـ channel باستثناء المستخدم المصادَق عليه حاليًا، يمكنك استدعاء الدالة `toOthers`:
 
 ```php
 Broadcast::on('orders.'.$order->id)
@@ -1220,11 +1220,11 @@ Broadcast::on('orders.'.$order->id)
 ```
 
 <a name="rescuing-broadcasts"></a>
-### إنقاذ عمليات البث
+### إنقاذ عمليات الـ broadcast
 
-عندما يكون خادم قائمة الانتظار غير متاح، أو يواجه Laravel خطأً أثناء بث حدث، يُرمى استثناء يتسبب عادةً في أن يرى المستخدم النهائي خطأً في التطبيق. وبما أن بث الأحداث غالبًا ما يكون مكمّلًا للوظائف الأساسية لتطبيقك، يمكنك منع هذه الاستثناءات من إفساد تجربة المستخدم بتنفيذ الواجهة `ShouldRescue` في أحداثك.
+عندما يكون خادم (server) الـ queue غير متاح، أو يواجه Laravel خطأً أثناء عمل broadcast لحدث (event)، يُرمى استثناء (exception) يتسبب عادةً في أن يرى المستخدم النهائي خطأً في التطبيق. وبما أن الـ broadcasting للأحداث غالبًا ما يكون مكمّلًا للوظائف الأساسية لتطبيقك، يمكنك منع هذه الاستثناءات من إفساد تجربة المستخدم بتنفيذ الواجهة `ShouldRescue` في أحداثك.
 
-الأحداث التي تنفّذ الواجهة `ShouldRescue` تستخدم تلقائيًا [الدالة المساعدة rescue](/docs/{{version}}/helpers#method-rescue) في Laravel أثناء محاولات البث. وتلتقط هذه الدالة أي استثناءات، وتبلّغ بها معالج الاستثناءات في تطبيقك لتسجيلها، وتتيح للتطبيق مواصلة التنفيذ بشكل طبيعي دون مقاطعة سير عمل المستخدم:
+الأحداث التي تنفّذ الواجهة `ShouldRescue` تستخدم تلقائيًا [الدالة المساعدة rescue](/docs/{{version}}/helpers#method-rescue) في Laravel أثناء محاولات الـ broadcast. ويلتقط هذا الـ helper أي استثناءات، ويبلّغ بها معالج الاستثناءات في تطبيقك لتسجيلها، ويتيح للتطبيق مواصلة التنفيذ بشكل طبيعي دون مقاطعة سير عمل المستخدم:
 
 ```php
 <?php
@@ -1241,12 +1241,12 @@ class ServerCreated implements ShouldBroadcast, ShouldRescue
 ```
 
 <a name="receiving-broadcasts"></a>
-## استقبال عمليات البث
+## استقبال عمليات الـ broadcast
 
 <a name="listening-for-events"></a>
 ### الاستماع إلى الأحداث
 
-بعد أن [تثبّت Laravel Echo وتنشئ منه نسخة](#client-side-installation)، تكون جاهزًا لبدء الاستماع إلى الأحداث المبثوثة من تطبيق Laravel. أولًا، استخدم التابع `channel` للحصول على نسخة من قناة، ثم استدعِ التابع `listen` للاستماع إلى حدث محدد:
+بعد أن [تثبّت Laravel Echo وتنشئ منه نسخة (instance)](#client-side-installation)، تكون جاهزًا لبدء الاستماع إلى الأحداث (event) التي يُعمل لها broadcast من تطبيق Laravel. أولًا، استخدم الدالة `channel` للحصول على نسخة من channel، ثم استدعِ الدالة `listen` للاستماع إلى حدث محدد:
 
 ```js
 Echo.channel(`orders.${this.order.id}`)
@@ -1255,7 +1255,7 @@ Echo.channel(`orders.${this.order.id}`)
     });
 ```
 
-وإذا أردت الاستماع إلى الأحداث على قناة خاصة، فاستخدم التابع `private` بدلًا من ذلك. ويمكنك مواصلة تسلسل استدعاءات التابع `listen` للاستماع إلى عدة أحداث على قناة واحدة:
+وإذا أردت الاستماع إلى الأحداث على private channel، فاستخدم الدالة `private` بدلًا من ذلك. ويمكنك مواصلة تسلسل استدعاءات الدالة `listen` للاستماع إلى عدة أحداث على channel واحد:
 
 ```js
 Echo.private(`orders.${this.order.id}`)
@@ -1267,7 +1267,7 @@ Echo.private(`orders.${this.order.id}`)
 <a name="stop-listening-for-events"></a>
 #### إيقاف الاستماع إلى الأحداث
 
-إذا أردت التوقف عن الاستماع إلى حدث معيّن دون [مغادرة القناة](#leaving-a-channel)، فيمكنك استخدام التابع `stopListening`:
+إذا أردت التوقف عن الاستماع إلى حدث (event) معيّن دون [مغادرة الـ channel](#leaving-a-channel)، فيمكنك استخدام الدالة `stopListening`:
 
 ```js
 Echo.private(`orders.${this.order.id}`)
@@ -1275,15 +1275,15 @@ Echo.private(`orders.${this.order.id}`)
 ```
 
 <a name="leaving-a-channel"></a>
-### مغادرة قناة
+### مغادرة channel
 
-لمغادرة قناة، يمكنك استدعاء التابع `leaveChannel` على نسخة Echo لديك:
+لمغادرة channel، يمكنك استدعاء الدالة `leaveChannel` على نسخة (instance) Echo لديك:
 
 ```js
 Echo.leaveChannel(`orders.${this.order.id}`);
 ```
 
-وإذا أردت مغادرة قناة مع قنواتها الخاصة وقنوات الحضور المرتبطة بها، فيمكنك استدعاء التابع `leave`:
+وإذا أردت مغادرة channel مع الـ private channels والـ presence channels المرتبطة بها، فيمكنك استدعاء الدالة `leave`:
 
 ```js
 Echo.leave(`orders.${this.order.id}`);
@@ -1291,7 +1291,7 @@ Echo.leave(`orders.${this.order.id}`);
 <a name="namespaces"></a>
 ### مساحات الأسماء
 
-ربما لاحظت في الأمثلة أعلاه أننا لم نحدد مساحة الأسماء `App\Events` الكاملة لأصناف الأحداث. وذلك لأن Echo يفترض تلقائيًا أن الأحداث موجودة في مساحة الأسماء `App\Events`. لكن يمكنك ضبط مساحة الأسماء الجذرية عند إنشاء نسخة Echo بتمرير خيار الإعداد `namespace`:
+ربما لاحظت في الأمثلة أعلاه أننا لم نحدد مساحة الأسماء `App\Events` الكاملة لأصناف (class) الأحداث (event). وذلك لأن Echo يفترض تلقائيًا أن الأحداث موجودة في مساحة الأسماء `App\Events`. لكن يمكنك ضبط مساحة الأسماء (namespace) الجذرية عند إنشاء نسخة (instance) Echo بتمرير خيار الإعداد `namespace`:
 
 ```js
 window.Echo = new Echo({
@@ -1301,7 +1301,7 @@ window.Echo = new Echo({
 });
 ```
 
-أو يمكنك إضافة `.` في بداية أسماء أصناف الأحداث عند الاشتراك فيها باستخدام Echo. سيتيح لك ذلك تحديد اسم الصنف المؤهَّل بالكامل دائمًا:
+أو يمكنك إضافة `.` في بداية أسماء أصناف الأحداث عند عمل subscribe فيها باستخدام Echo. سيتيح لك ذلك تحديد اسم الصنف المؤهَّل بالكامل دائمًا:
 
 ```js
 Echo.channel('orders')
@@ -1313,7 +1313,7 @@ Echo.channel('orders')
 <a name="using-react-or-vue"></a>
 ### استخدام React أو Vue أو Svelte
 
-يتضمن Laravel Echo خطافات (hooks) لـReact وVue وSvelte تجعل الاستماع إلى الأحداث أمرًا سهلًا. للبدء، استدعِ الخطاف `useEcho` الذي يُستخدم للاستماع إلى الأحداث الخاصة. وسيغادر الخطاف `useEcho` القنوات تلقائيًا عند إزالة المكوّن (component) المستهلِك له من الصفحة:
+يتضمن Laravel Echo hooks لـ React وVue وSvelte تجعل الاستماع إلى الأحداث (event) أمرًا سهلًا. للبدء، استدعِ الـ hook `useEcho` الذي يُستخدم للاستماع إلى الأحداث الخاصة. وسيغادر الـ hook `useEcho` الـ channels تلقائيًا عند إزالة الـ component المستهلِك له من الصفحة:
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";
@@ -1355,7 +1355,7 @@ useEcho(
 </script>
 ```
 
-يمكنك الاستماع إلى عدة أحداث بتمرير مصفوفة من الأحداث إلى `useEcho`:
+يمكنك الاستماع إلى عدة أحداث بتمرير مصفوفة (array) من الأحداث إلى `useEcho`:
 
 ```js
 useEcho(
@@ -1367,7 +1367,7 @@ useEcho(
 );
 ```
 
-ويمكنك أيضًا تحديد شكل بيانات حمولة الحدث المبثوث، ما يوفّر أمانًا أكبر للأنواع وسهولة أكبر في التحرير:
+ويمكنك أيضًا تحديد شكل بيانات الـ payload الخاص بحدث الـ broadcast، ما يوفّر أمانًا أكبر للأنواع (type) وسهولة أكبر في التحرير:
 
 ```ts
 type OrderData = {
@@ -1387,7 +1387,7 @@ useEcho<OrderData>(`orders.${orderId}`, "OrderShipmentStatusUpdated", (e) => {
 });
 ```
 
-سيغادر الخطاف `useEcho` القنوات تلقائيًا عند إزالة المكوّن المستهلِك له؛ لكن يمكنك الاستفادة من الدوال المُرجعة لإيقاف الاستماع إلى القنوات أو بدئه يدويًا من الشيفرة عند الحاجة:
+سيغادر الـ hook `useEcho` الـ channels تلقائيًا عند إزالة الـ component المستهلِك له؛ لكن يمكنك الاستفادة من الدوال (function) المُرجعة لإيقاف الاستماع إلى الـ channels أو بدئه يدويًا من الشيفرة عند الحاجة:
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";
@@ -1466,9 +1466,9 @@ leave();
 ```
 
 <a name="react-vue-connecting-to-public-channels"></a>
-#### الاتصال بالقنوات العامة
+#### الاتصال بالـ public channels
 
-للاتصال بقناة عامة، يمكنك استخدام الخطاف `useEchoPublic`:
+للاتصال بـ public channel، يمكنك استخدام الـ hook `useEchoPublic`:
 
 ```js tab=React
 import { useEchoPublic } from "@laravel/echo-react";
@@ -1499,9 +1499,9 @@ useEchoPublic("posts", "PostPublished", (e) => {
 ```
 
 <a name="react-vue-connecting-to-presence-channels"></a>
-#### الاتصال بقنوات الحضور
+#### الاتصال بالـ presence channels
 
-للاتصال بقناة حضور، يمكنك استخدام الخطاف `useEchoPresence`:
+للاتصال بـ presence channel، يمكنك استخدام الـ hook `useEchoPresence`:
 
 ```js tab=React
 import { useEchoPresence } from "@laravel/echo-react";
@@ -1534,7 +1534,7 @@ useEchoPresence("posts", "PostPublished", (e) => {
 <a name="react-vue-connection-status"></a>
 #### حالة الاتصال
 
-يمكنك الحصول على حالة اتصال WebSocket الحالية باستخدام الخطاف `useConnectionStatus`، وهو يوفّر حالة تفاعلية تتحدث تلقائيًا عند تغيّر حالة الاتصال:
+يمكنك الحصول على حالة اتصال WebSocket الحالية باستخدام الـ hook `useConnectionStatus`، وهو يوفّر حالة تفاعلية تتحدث تلقائيًا عند تغيّر حالة (state) الاتصال:
 
 ```js tab=React
 import { useConnectionStatus } from "@laravel/echo-react";
@@ -1572,7 +1572,7 @@ const status = useConnectionStatus();
 
 <div class="content-list" markdown="1">
 
-- `connected` - تم الاتصال بخادم WebSocket بنجاح.
+- `connected` - تم الاتصال بخادم (server) WebSocket بنجاح.
 - `connecting` - محاولة الاتصال الأولى جارية.
 - `reconnecting` - تجري محاولة إعادة الاتصال بعد انقطاع.
 - `disconnected` - غير متصل ولا تجري محاولة لإعادة الاتصال.
@@ -1581,9 +1581,9 @@ const status = useConnectionStatus();
 </div>
 
 <a name="react-vue-socket-id"></a>
-#### معرّف المقبس (Socket ID)
+#### الـ socket ID
 
-يمكنك الحصول على معرّف مقبس WebSocket الحالي باستخدام الخطاف `useSocketId`، وهو يوفّر قيمة تفاعلية تتحدث تلقائيًا عندما يُعاد الاتصال بمعرّف مقبس جديد:
+يمكنك الحصول على الـ WebSocket socket ID الحالي باستخدام الـ hook `useSocketId`، وهو يوفّر قيمة تفاعلية تتحدث تلقائيًا عندما يُعاد الاتصال بـ socket ID جديد:
 
 ```js tab=React
 import { useSocketId } from "@laravel/echo-react";
@@ -1618,16 +1618,16 @@ const socketId = useSocketId();
 ```
 
 <a name="presence-channels"></a>
-## قنوات الحضور
+## الـ presence channels
 
-تبني قنوات الحضور (presence channels) على أمان القنوات الخاصة، وتضيف ميزة معرفة من هم المشتركون في القناة. وهذا يسهّل بناء ميزات تعاونية قوية في التطبيقات، مثل إشعار المستخدمين عندما يشاهد مستخدم آخر الصفحة نفسها، أو عرض قائمة المتواجدين في غرفة محادثة.
+تبني الـ presence channels على أمان الـ private channels، وتضيف ميزة معرفة من عمل subscribe في الـ channel. وهذا يسهّل بناء ميزات تعاونية قوية في التطبيقات، مثل إشعار المستخدمين عندما يشاهد مستخدم آخر الصفحة نفسها، أو عرض قائمة المتواجدين في غرفة محادثة.
 
 <a name="authorizing-presence-channels"></a>
-### تفويض قنوات الحضور
+### تفويض الـ presence channels
 
-جميع قنوات الحضور هي أيضًا قنوات خاصة؛ ولذلك يجب أن يكون المستخدمون [مفوَّضين بالوصول إليها](#authorizing-channels). لكن عند تعريف دوال رد نداء التفويض لقنوات الحضور، لا تُرجع `true` إذا كان المستخدم مفوَّضًا بالانضمام إلى القناة. بل يجب أن تُرجع مصفوفة بيانات عن المستخدم.
+جميع الـ presence channels هي أيضًا private channels؛ ولذلك يجب أن يكون المستخدمون [مفوَّضين بالوصول إليها](#authorizing-channels). لكن عند تعريف الـ callbacks الخاصة بالتفويض (authorization) للـ presence channels، لا تُرجع `true` إذا كان المستخدم مفوَّضًا بالانضمام إلى الـ channel. بل يجب أن تُرجع مصفوفة (array) بيانات عن المستخدم.
 
-ستُتاح البيانات التي تُرجعها دالة رد نداء التفويض لمستمعي أحداث قناة الحضور في تطبيق JavaScript. وإذا لم يكن المستخدم مفوَّضًا بالانضمام إلى قناة الحضور، فيجب أن تُرجع `false` أو `null`:
+ستُتاح البيانات التي يُرجعها الـ callback الخاص بالتفويض للـ listeners الخاصة بأحداث (event) الـ presence channel في تطبيق JavaScript. وإذا لم يكن المستخدم مفوَّضًا بالانضمام إلى الـ presence channel، فيجب أن تُرجع `false` أو `null`:
 
 ```php
 use App\Models\User;
@@ -1640,9 +1640,9 @@ Broadcast::channel('chat.{roomId}', function (User $user, int $roomId) {
 ```
 
 <a name="joining-presence-channels"></a>
-### الانضمام إلى قنوات الحضور
+### الانضمام إلى الـ presence channels
 
-للانضمام إلى قناة حضور، يمكنك استخدام التابع `join` من Echo. يُرجع التابع `join` تنفيذًا (implementation) للصنف `PresenceChannel` يتيح لك، إضافةً إلى التابع `listen`، الاشتراك في الأحداث `here` و`joining` و`leaving`.
+للانضمام إلى presence channel، يمكنك استخدام الدالة `join` من Echo. تُرجع الدالة `join` تنفيذًا (implementation) للصنف `PresenceChannel` يتيح لك، إضافةً إلى الدالة `listen`، عمل subscribe في الأحداث `here` و`joining` و`leaving`.
 
 ```js
 Echo.join(`chat.${roomId}`)
@@ -1660,12 +1660,12 @@ Echo.join(`chat.${roomId}`)
     });
 ```
 
-تُنفَّذ دالة رد النداء `here` فور الانضمام إلى القناة بنجاح، وتستقبل مصفوفة تحتوي على معلومات جميع المستخدمين الآخرين المشتركين حاليًا في القناة. ويُنفَّذ التابع `joining` عندما ينضم مستخدم جديد إلى القناة، بينما يُنفَّذ التابع `leaving` عندما يغادر مستخدم القناة. ويُنفَّذ التابع `error` عندما تُرجع نقطة نهاية المصادقة رمز حالة HTTP غير 200، أو عند حدوث مشكلة في تحليل JSON المُرجَع.
+يُنفَّذ الـ callback `here` فور الانضمام إلى الـ channel بنجاح، ويستقبل مصفوفة (array) تحتوي على معلومات جميع المستخدمين الآخرين الذين عملوا subscribe في الـ channel حاليًا. وتُنفَّذ الدالة `joining` عندما ينضم مستخدم جديد إلى الـ channel، بينما تُنفَّذ الدالة `leaving` عندما يغادر مستخدم الـ channel. وتُنفَّذ الدالة `error` عندما يُرجع الـ endpoint الخاص بالمصادقة (authentication) رمز حالة HTTP غير 200، أو عند حدوث مشكلة في تحليل JSON المُرجَع.
 
 <a name="broadcasting-to-presence-channels"></a>
-### البث إلى قنوات الحضور
+### الـ broadcast إلى الـ presence channels
 
-يمكن لقنوات الحضور استقبال الأحداث مثل القنوات العامة أو الخاصة. وبأخذ غرفة محادثة مثالًا، قد نريد بث أحداث `NewMessage` إلى قناة الحضور الخاصة بالغرفة. ولفعل ذلك، سنُرجع نسخة من `PresenceChannel` من التابع `broadcastOn` في الحدث:
+يمكن للـ presence channels استقبال الأحداث (event) مثل الـ public channels أو الـ private channels. وبأخذ غرفة محادثة مثالًا، قد نريد عمل broadcast لأحداث `NewMessage` إلى الـ presence channel الخاص بالغرفة. ولفعل ذلك، سنُرجع نسخة (instance) من `PresenceChannel` من الدالة `broadcastOn` في الحدث:
 
 ```php
 /**
@@ -1681,7 +1681,7 @@ public function broadcastOn(): array
 }
 ```
 
-وكما في الأحداث الأخرى، يمكنك استخدام الدالة المساعدة `broadcast` والتابع `toOthers` لاستثناء المستخدم الحالي من استقبال البث:
+وكما في الأحداث الأخرى، يمكنك استخدام الـ helper `broadcast` والدالة `toOthers` لاستثناء المستخدم الحالي من تلقي الـ broadcast:
 
 ```php
 broadcast(new NewMessage($message));
@@ -1689,7 +1689,7 @@ broadcast(new NewMessage($message));
 broadcast(new NewMessage($message))->toOthers();
 ```
 
-وكما هو معتاد في أنواع الأحداث الأخرى، يمكنك الاستماع إلى الأحداث المرسلة إلى قنوات الحضور باستخدام التابع `listen` من Echo:
+وكما هو معتاد في أنواع (type) الأحداث الأخرى، يمكنك الاستماع إلى الأحداث المرسلة إلى الـ presence channels باستخدام الدالة `listen` من Echo:
 
 ```js
 Echo.join(`chat.${roomId}`)
@@ -1702,11 +1702,11 @@ Echo.join(`chat.${roomId}`)
 ```
 
 <a name="encrypted-private-channels"></a>
-## القنوات الخاصة المشفّرة
+## الـ private channels المشفّرة
 
-تضمن القنوات الخاصة أن المستخدمين المفوَّضين فقط يمكنهم الاستماع إلى القناة. لكن بيانات الحدث نفسها لا تزال تمر عبر خدمة البث لديك نصًا عاديًا غير مشفّر. وعند استخدام Pusher Channels أو Mercure، يمكنك استخدام قنوات خاصة مشفّرة من طرف إلى طرف بحيث لا يتمكن من قراءة بيانات الحدث إلا تطبيقك والعملاء المفوَّضون.
+تضمن الـ private channels أن المستخدمين المفوَّضين فقط يمكنهم الاستماع إلى الـ channel. لكن بيانات الحدث (event) نفسها لا تزال تمر عبر خدمة الـ broadcasting لديك نصًا عاديًا غير مشفّر. وعند استخدام Pusher Channels أو Mercure، يمكنك استخدام private channels مشفّرة من طرف إلى طرف بحيث لا يتمكن من قراءة بيانات الحدث إلا تطبيقك والعملاء (client) المفوَّضون.
 
-للبدء، اضبط مفتاح تشفير لـ[Pusher Channels](#pusher-manual-installation) أو [Mercure](#mercure-manual-installation). ثم أرجع نسخة من `EncryptedPrivateChannel` من التابع `broadcastOn` في حدثك:
+للبدء، اضبط مفتاح تشفير (encryption) لـ[Pusher Channels](#pusher-manual-installation) أو [Mercure](#mercure-manual-installation). ثم أرجع نسخة (instance) من `EncryptedPrivateChannel` من الدالة `broadcastOn` في حدثك:
 
 ```php
 use Illuminate\Broadcasting\EncryptedPrivateChannel;
@@ -1724,9 +1724,9 @@ public function broadcastOn(): array
 }
 ```
 
-تُفوَّض القنوات الخاصة المشفّرة تمامًا مثل القنوات الخاصة، لذا فإن دالة رد نداء التفويض `orders.{orderId}` في ملف `routes/channels.php` الخاص بتطبيقك ستفوّض أيضًا القناة المشفّرة `orders.1`.
+تُفوَّض الـ private channels المشفّرة تمامًا مثل الـ private channels، لذا فإن الـ callback `orders.{orderId}` الخاص بالتفويض (authorization) في ملف `routes/channels.php` الخاص بتطبيقك سيفوّض أيضًا الـ channel المشفّر `orders.1`.
 
-وفي تطبيق JavaScript، يمكنك الاشتراك في القناة باستخدام التابع `encryptedPrivate` من Echo:
+وفي تطبيق JavaScript، يمكنك عمل subscribe في الـ channel باستخدام الدالة `encryptedPrivate` من Echo:
 
 ```js
 Echo.encryptedPrivate(`orders.${orderId}`)
@@ -1743,16 +1743,16 @@ window.Pusher = Pusher;
 ```
 
 <a name="model-broadcasting"></a>
-## بث النماذج
+## الـ broadcasting للـ models
 
 > [!NOTE]
-> قبل قراءة التوثيق التالي حول بث النماذج، نوصيك بالتعرف على المفاهيم العامة لخدمات بث النماذج في Laravel، وكيفية إنشاء أحداث البث والاستماع إليها يدويًا.
+> قبل قراءة التوثيق التالي حول الـ broadcasting للـ models، نوصيك بالتعرف على المفاهيم العامة لخدمات الـ model broadcasting في Laravel، وكيفية إنشاء أحداث (event) الـ broadcast والاستماع إليها يدويًا.
 
-من الشائع بث الأحداث عند إنشاء [نماذج Eloquent](/docs/{{version}}/eloquent) في تطبيقك أو تحديثها أو حذفها. ويمكن إنجاز ذلك بسهولة بالطبع عبر [تعريف أحداث مخصصة لتغيّرات حالة نموذج Eloquent](/docs/{{version}}/eloquent#events) وتمييز هذه الأحداث بالواجهة `ShouldBroadcast`.
+من الشائع عمل broadcast للأحداث عند إنشاء [الـ models في Eloquent](/docs/{{version}}/eloquent) في تطبيقك أو تحديثها أو حذفها. ويمكن إنجاز ذلك بسهولة بالطبع عبر [تعريف أحداث مخصصة لتغيّرات حالة (state) الـ model في Eloquent](/docs/{{version}}/eloquent#events) وتمييز هذه الأحداث بالواجهة `ShouldBroadcast`.
 
-لكن إذا كنت لا تستخدم هذه الأحداث لأي غرض آخر في تطبيقك، فقد يكون إنشاء أصناف أحداث لغرض بثها فقط أمرًا مرهقًا. ولمعالجة ذلك، يتيح لك Laravel الإشارة إلى أن نموذج Eloquent يجب أن يبث تغيّرات حالته تلقائيًا.
+لكن إذا كنت لا تستخدم هذه الأحداث لأي غرض آخر في تطبيقك، فقد يكون إنشاء أصناف (class) أحداث لغرض عمل broadcast لها فقط أمرًا مرهقًا. ولمعالجة ذلك، يتيح لك Laravel الإشارة إلى أن الـ model في Eloquent يجب أن يعمل broadcast لتغيّرات حالته تلقائيًا.
 
-للبدء، يجب أن يستخدم نموذج Eloquent السمة (trait) `Illuminate\Database\Eloquent\BroadcastsEvents`. إضافةً إلى ذلك، يجب أن يعرّف النموذج التابع `broadcastOn` الذي يُرجع مصفوفة القنوات التي يجب أن تُبث عليها أحداث النموذج:
+للبدء، يجب أن يستخدم الـ model في Eloquent الـ trait `Illuminate\Database\Eloquent\BroadcastsEvents`. إضافةً إلى ذلك، يجب أن يعرّف الـ model الدالة `broadcastOn` التي تُرجع مصفوفة (array) الـ channels التي يجب أن يُعمل broadcast لأحداث الـ model عليها:
 
 ```php
 <?php
@@ -1790,9 +1790,9 @@ class Post extends Model
 }
 ```
 
-بمجرد أن يستخدم نموذجك هذه السمة (trait) ويعرّف قنوات البث، سيبدأ ببث الأحداث تلقائيًا عند إنشاء نسخة من النموذج أو تحديثها أو حذفها أو نقلها إلى المحذوفات (trashed) أو استعادتها.
+بمجرد أن يستخدم الـ model هذا الـ trait ويعرّف الـ channels الخاصة بالـ broadcast، سيبدأ في عمل broadcast للأحداث تلقائيًا عند إنشاء نسخة (instance) من الـ model أو تحديثها أو حذفها أو نقلها إلى المحذوفات (trashed) أو استعادتها.
 
-إضافةً إلى ذلك، ربما لاحظت أن التابع `broadcastOn` يستقبل الوسيط النصي `$event`. يحتوي هذا الوسيط على نوع الحدث الذي وقع على النموذج، وستكون قيمته `created` أو `updated` أو `deleted` أو `trashed` أو `restored`. وبفحص قيمة هذا المتغير، يمكنك تحديد القنوات (إن وُجدت) التي يجب أن يبث النموذج عليها عند حدث معيّن:
+إضافةً إلى ذلك، ربما لاحظت أن الدالة `broadcastOn` تستقبل الوسيط النصي `$event`. يحتوي هذا الوسيط (argument) على نوع (type) الحدث الذي وقع على الـ model، وستكون قيمته `created` أو `updated` أو `deleted` أو `trashed` أو `restored`. وبفحص قيمة هذا المتغير (variable)، يمكنك تحديد الـ channels (إن وُجدت) التي يجب أن يعمل الـ model broadcast عليها عند حدث معيّن:
 
 ```php
 /**
@@ -1810,9 +1810,9 @@ public function broadcastOn(string $event): array
 ```
 
 <a name="customizing-model-broadcasting-event-creation"></a>
-#### تخصيص إنشاء حدث بث النموذج
+#### تخصيص إنشاء حدث الـ broadcast الخاص بالـ model
 
-قد ترغب أحيانًا في تخصيص طريقة إنشاء Laravel لحدث البث الذي يقوم عليه بث النموذج. ويمكنك فعل ذلك بتعريف التابع `newBroadcastableEvent` في نموذج Eloquent. يجب أن يُرجع هذا التابع نسخة من `Illuminate\Database\Eloquent\BroadcastableModelEventOccurred`:
+قد ترغب أحيانًا في تخصيص طريقة إنشاء Laravel لحدث (event) الـ broadcast الذي يقوم عليه الـ model broadcasting. ويمكنك فعل ذلك بتعريف الدالة `newBroadcastableEvent` في الـ model في Eloquent. يجب أن تُرجع هذه الدالة نسخة (instance) من `Illuminate\Database\Eloquent\BroadcastableModelEventOccurred`:
 
 ```php
 use Illuminate\Database\Eloquent\BroadcastableModelEventOccurred;
@@ -1829,14 +1829,14 @@ protected function newBroadcastableEvent(string $event): BroadcastableModelEvent
 ```
 
 <a name="model-broadcasting-conventions"></a>
-### اصطلاحات بث النماذج
+### اصطلاحات الـ model broadcasting
 
 <a name="model-broadcasting-channel-conventions"></a>
-#### اصطلاحات القنوات
+#### اصطلاحات الـ channels
 
-لعلك لاحظت أن التابع `broadcastOn` في مثال النموذج أعلاه لم يُرجع نسخًا من `Channel`، بل أُرجعت نماذج Eloquent مباشرةً. وإذا أرجع التابع `broadcastOn` في نموذجك نسخة من نموذج Eloquent (أو كانت ضمن مصفوفة يُرجعها التابع)، فسينشئ Laravel تلقائيًا نسخة قناة خاصة للنموذج، مستخدمًا اسم صنف النموذج ومعرّف مفتاحه الأساسي اسمًا للقناة.
+لعلك لاحظت أن الدالة `broadcastOn` في مثال الـ model أعلاه لم تُرجع نسخًا (instance) من `Channel`، بل أُرجعت الـ models في Eloquent مباشرةً. وإذا أرجعت الدالة `broadcastOn` في الـ model نسخة من الـ model في Eloquent (أو كانت ضمن مصفوفة (array) تُرجعها الدالة)، فسينشئ Laravel تلقائيًا نسخة private channel للـ model، مستخدمًا اسم صنف (class) الـ model ومعرّف مفتاحه الأساسي (primary key) اسمًا للـ channel.
 
-فالنموذج `App\Models\User` الذي معرّفه `id` يساوي `1` سيتحول إلى نسخة من `Illuminate\Broadcasting\PrivateChannel` باسم `App.Models.User.1`. وبالطبع، إضافةً إلى إرجاع نسخ نماذج Eloquent من التابع `broadcastOn` في نموذجك، يمكنك إرجاع نسخ `Channel` كاملة للتحكم الكامل في أسماء قنوات النموذج:
+فالـ model `App\Models\User` الذي معرّفه `id` يساوي `1` سيتحول إلى نسخة من `Illuminate\Broadcasting\PrivateChannel` باسم `App.Models.User.1`. وبالطبع، إضافةً إلى إرجاع نسخ الـ models في Eloquent من الدالة `broadcastOn` في الـ model، يمكنك إرجاع نسخ `Channel` كاملة للتحكم الكامل في أسماء الـ channels الخاصة بالـ model:
 
 ```php
 use Illuminate\Broadcasting\PrivateChannel;
@@ -1854,13 +1854,13 @@ public function broadcastOn(string $event): array
 }
 ```
 
-وإذا كنت تنوي إرجاع نسخة قناة صراحةً من التابع `broadcastOn` في نموذجك، فيمكنك تمرير نسخة من نموذج Eloquent إلى الدالة البانية للقناة. وعندها سيستخدم Laravel اصطلاحات قنوات النماذج المشروحة أعلاه لتحويل نموذج Eloquent إلى سلسلة نصية تمثل اسم القناة:
+وإذا كنت تنوي إرجاع نسخة channel صراحةً من الدالة `broadcastOn` في الـ model، فيمكنك تمرير نسخة من الـ model في Eloquent إلى الـ constructor الخاص بالـ channel. وعندها سيستخدم Laravel اصطلاحات الـ channels الخاصة بالـ models المشروحة أعلاه لتحويل الـ model في Eloquent إلى سلسلة نصية (string) تمثل اسم الـ channel:
 
 ```php
 return [new Channel($this->user)];
 ```
 
-وإذا احتجت إلى معرفة اسم قناة نموذج، فيمكنك استدعاء التابع `broadcastChannel` على أي نسخة من النموذج. فعلى سبيل المثال، يُرجع هذا التابع السلسلة النصية `App.Models.User.1` للنموذج `App\Models\User` الذي معرّفه `id` يساوي `1`:
+وإذا احتجت إلى معرفة اسم الـ channel الخاص بـ model، فيمكنك استدعاء الدالة `broadcastChannel` على أي نسخة من الـ model. فعلى سبيل المثال، تُرجع هذه الدالة السلسلة النصية `App.Models.User.1` للـ model `App\Models\User` الذي معرّفه `id` يساوي `1`:
 
 ```php
 $user->broadcastChannel();
@@ -1869,9 +1869,9 @@ $user->broadcastChannel();
 <a name="model-broadcasting-event-conventions"></a>
 #### اصطلاحات الأحداث
 
-بما أن أحداث بث النماذج غير مرتبطة بحدث «فعلي» داخل المجلد `App\Events` في تطبيقك، فإنها تُسند إليها أسماء وحمولات بحسب اصطلاحات. واصطلاح Laravel هو بث الحدث باسم صنف النموذج (دون مساحة الأسماء) واسم حدث النموذج الذي تسبب في البث.
+بما أن أحداث (event) الـ broadcast الخاصة بالـ models غير مرتبطة بحدث «فعلي» داخل المجلد `App\Events` في تطبيقك، فإنها تُسند إليها أسماء وpayloads بحسب اصطلاحات. واصطلاح Laravel هو عمل broadcast للحدث باسم صنف (class) الـ model، دون مساحة الأسماء (namespace)، واسم حدث الـ model الذي تسبب في الـ broadcast.
 
-فمثلًا، سيؤدي تحديث النموذج `App\Models\Post` إلى بث حدث إلى تطبيق العميل باسم `PostUpdated` ومعه الحمولة التالية:
+فمثلًا، سيؤدي تحديث الـ model `App\Models\Post` إلى عمل broadcast لحدث إلى تطبيق العميل (client) باسم `PostUpdated` ومعه الـ payload التالي:
 
 ```json
 {
@@ -1885,9 +1885,9 @@ $user->broadcastChannel();
 }
 ```
 
-وسيؤدي حذف النموذج `App\Models\User` إلى بث حدث باسم `UserDeleted`.
+وسيؤدي حذف الـ model `App\Models\User` إلى عمل broadcast لحدث باسم `UserDeleted`.
 
-وإذا أردت، يمكنك تعريف اسم بث وحمولة مخصصين بإضافة التابعين `broadcastAs` و`broadcastWith` إلى نموذجك. يستقبل هذان التابعان اسم حدث النموذج / العملية الجارية، ما يتيح لك تخصيص اسم الحدث وحمولته لكل عملية على النموذج. وإذا أرجع التابع `broadcastAs` القيمة `null`، فسيستخدم Laravel اصطلاحات أسماء أحداث بث النماذج المشروحة أعلاه عند بث الحدث:
+وإذا أردت، يمكنك تعريف اسم broadcast وpayload مخصصين بإضافة الدالتين `broadcastAs` و`broadcastWith` إلى الـ model. تستقبل هاتان الدالتان اسم حدث الـ model / العملية الجارية، ما يتيح لك تخصيص اسم الحدث والـ payload الخاص به لكل عملية على الـ model. وإذا أرجعت الدالة `broadcastAs` القيمة `null`، فسيستخدم Laravel اصطلاحات أسماء أحداث الـ model broadcasting المشروحة أعلاه عند عمل broadcast للحدث:
 
 ```php
 /**
@@ -1916,13 +1916,13 @@ public function broadcastWith(string $event): array
 ```
 
 <a name="listening-for-model-broadcasts"></a>
-### الاستماع إلى عمليات بث النماذج
+### الاستماع إلى عمليات الـ broadcast للـ models
 
-بعد أن تضيف السمة (trait) `BroadcastsEvents` إلى نموذجك وتعرّف التابع `broadcastOn` فيه، تكون جاهزًا لبدء الاستماع إلى أحداث النموذج المبثوثة في تطبيق العميل. وقبل البدء، قد ترغب في مراجعة التوثيق الكامل حول [الاستماع إلى الأحداث](#listening-for-events).
+بعد أن تضيف الـ trait `BroadcastsEvents` إلى الـ model وتعرّف الدالة `broadcastOn` فيه، تكون جاهزًا لبدء الاستماع إلى أحداث (event) الـ model التي يُعمل لها broadcast في تطبيق العميل (client). وقبل البدء، قد ترغب في مراجعة التوثيق الكامل حول [الاستماع إلى الأحداث](#listening-for-events).
 
-أولًا، استخدم التابع `private` للحصول على نسخة من قناة، ثم استدعِ التابع `listen` للاستماع إلى حدث محدد. وعادةً يجب أن يتوافق اسم القناة الممرَّر إلى التابع `private` مع [اصطلاحات بث النماذج](#model-broadcasting-conventions) في Laravel.
+أولًا، استخدم الدالة `private` للحصول على نسخة (instance) من channel، ثم استدعِ الدالة `listen` للاستماع إلى حدث محدد. وعادةً يجب أن يتوافق اسم الـ channel الممرَّر إلى الدالة `private` مع [اصطلاحات الـ model broadcasting](#model-broadcasting-conventions) في Laravel.
 
-بعد الحصول على نسخة القناة، يمكنك استخدام التابع `listen` للاستماع إلى حدث معيّن. وبما أن أحداث بث النماذج غير مرتبطة بحدث «فعلي» داخل المجلد `App\Events` في تطبيقك، يجب أن يبدأ [اسم الحدث](#model-broadcasting-event-conventions) بالمحرف `.` للإشارة إلى أنه لا ينتمي إلى مساحة أسماء معيّنة. ولكل حدث بث نموذج خاصية `model` تحتوي على جميع الخصائص القابلة للبث في النموذج:
+بعد الحصول على نسخة الـ channel، يمكنك استخدام الدالة `listen` للاستماع إلى حدث معيّن. وبما أن أحداث الـ model broadcasting غير مرتبطة بحدث «فعلي» داخل المجلد `App\Events` في تطبيقك، يجب أن يبدأ [اسم الحدث](#model-broadcasting-event-conventions) بالمحرف `.` للإشارة إلى أنه لا ينتمي إلى مساحة أسماء (namespace) معيّنة. ولكل حدث broadcast للـ model خاصية `model` تحتوي على جميع الخصائص (property) القابلة للـ broadcast في الـ model:
 
 ```js
 Echo.private(`App.Models.User.${this.user.id}`)
@@ -1934,7 +1934,7 @@ Echo.private(`App.Models.User.${this.user.id}`)
 <a name="model-broadcasts-with-react-or-vue"></a>
 #### استخدام React أو Vue أو Svelte
 
-إذا كنت تستخدم React أو Vue أو Svelte، فيمكنك استخدام الخطاف `useEchoModel` المضمّن في Laravel Echo للاستماع بسهولة إلى عمليات بث النماذج:
+إذا كنت تستخدم React أو Vue أو Svelte، فيمكنك استخدام الـ hook `useEchoModel` المضمّن في Laravel Echo للاستماع بسهولة إلى عمليات الـ broadcast للـ models:
 
 ```js tab=React
 import { useEchoModel } from "@laravel/echo-react";
@@ -1964,7 +1964,7 @@ useEchoModel("App.Models.User", userId, ["UserUpdated"], (e) => {
 </script>
 ```
 
-ويمكنك أيضًا تحديد شكل بيانات حمولة حدث النموذج، ما يوفّر أمانًا أكبر للأنواع وسهولة أكبر في التحرير:
+ويمكنك أيضًا تحديد شكل بيانات الـ payload الخاص بحدث (event) الـ model، ما يوفّر أمانًا أكبر للأنواع (type) وسهولة أكبر في التحرير:
 
 ```ts
 type User = {
@@ -1983,11 +1983,11 @@ useEchoModel<User, "App.Models.User">("App.Models.User", userId, ["UserUpdated"]
 ## أحداث العميل
 
 > [!NOTE]
-> عند استخدام [Pusher Channels](https://pusher.com/channels)، يجب أن تفعّل الخيار «Client Events» في قسم «App Settings» من [لوحة تحكم التطبيق](https://dashboard.pusher.com/) لكي تتمكن من إرسال أحداث العميل.
+> عند استخدام [Pusher Channels](https://pusher.com/channels)، يجب أن تفعّل الخيار «Client Events» في قسم «App Settings» من [لوحة تحكم التطبيق](https://dashboard.pusher.com/) لكي تتمكن من إرسال أحداث (event) العميل (client).
 
-قد ترغب أحيانًا في بث حدث إلى عملاء متصلين آخرين دون المرور بتطبيق Laravel إطلاقًا. ويمكن أن يكون ذلك مفيدًا بشكل خاص في أمور مثل إشعارات «الكتابة»، حيث تريد تنبيه مستخدمي تطبيقك بأن مستخدمًا آخر يكتب رسالة في شاشة معيّنة.
+قد ترغب أحيانًا في عمل broadcast لحدث إلى عملاء متصلين آخرين دون المرور بتطبيق Laravel إطلاقًا. ويمكن أن يكون ذلك مفيدًا بشكل خاص في أمور مثل إشعارات «الكتابة»، حيث تريد تنبيه مستخدمي تطبيقك بأن مستخدمًا آخر يكتب رسالة في شاشة معيّنة.
 
-لبث أحداث العميل، يمكنك استخدام التابع `whisper` من Echo:
+لعمل broadcast لأحداث العميل، يمكنك استخدام الدالة `whisper` من Echo:
 
 ```js tab=JavaScript
 Echo.private(`chat.${roomId}`)
@@ -2030,7 +2030,7 @@ channel().whisper('typing', { name: user.name });
 </script>
 ```
 
-وللاستماع إلى أحداث العميل، يمكنك استخدام التابع `listenForWhisper`:
+وللاستماع إلى أحداث العميل، يمكنك استخدام الدالة `listenForWhisper`:
 
 ```js tab=JavaScript
 Echo.private(`chat.${roomId}`)
@@ -2082,9 +2082,9 @@ channel().listenForWhisper('typing', (e) => {
 <a name="notifications"></a>
 ## الإشعارات
 
-بالجمع بين بث الأحداث و[الإشعارات](/docs/{{version}}/notifications)، يمكن لتطبيق JavaScript استقبال الإشعارات الجديدة فور حدوثها دون الحاجة إلى تحديث الصفحة. وقبل البدء، احرص على قراءة التوثيق حول استخدام [قناة إشعارات البث](/docs/{{version}}/notifications#broadcast-notifications).
+بالجمع بين الـ broadcasting للأحداث (event) و[الإشعارات](/docs/{{version}}/notifications)، يمكن لتطبيق JavaScript استقبال الإشعارات الجديدة فور حدوثها دون الحاجة إلى تحديث الصفحة. وقبل البدء، احرص على قراءة التوثيق حول استخدام [الـ broadcast notification channel](/docs/{{version}}/notifications#broadcast-notifications).
 
-بعد أن تهيّئ إشعارًا لاستخدام قناة البث، يمكنك الاستماع إلى أحداث البث باستخدام التابع `notification` من Echo. تذكّر أن اسم القناة يجب أن يطابق اسم صنف الكيان الذي يستقبل الإشعارات:
+بعد أن تهيّئ إشعارًا لاستخدام الـ broadcast channel، يمكنك الاستماع إلى أحداث الـ broadcast باستخدام الدالة `notification` من Echo. تذكّر أن اسم الـ channel يجب أن يطابق اسم صنف (class) الكيان الذي يستقبل الإشعارات:
 
 ```js tab=JavaScript
 Echo.private(`App.Models.User.${userId}`)
@@ -2127,12 +2127,12 @@ channel().notification((notification) => {
 </script>
 ```
 
-في هذا المثال، ستستقبل دالة رد النداء جميع الإشعارات المرسلة إلى نسخ `App\Models\User` عبر القناة `broadcast`. ويتضمن ملف `routes/channels.php` في تطبيقك دالة رد نداء لتفويض القناة `App.Models.User.{id}`.
+في هذا المثال، سيستقبل الـ callback جميع الإشعارات المرسلة إلى نسخ `App\Models\User` عبر الـ channel `broadcast`. ويتضمن ملف `routes/channels.php` في تطبيقك callback لتفويض (authorization) الـ channel `App.Models.User.{id}`.
 
 <a name="stop-listening-for-notifications"></a>
 #### إيقاف الاستماع إلى الإشعارات
 
-إذا أردت التوقف عن الاستماع إلى الإشعارات دون [مغادرة القناة](#leaving-a-channel)، فيمكنك استخدام التابع `stopListeningForNotification`:
+إذا أردت التوقف عن الاستماع إلى الإشعارات دون [مغادرة الـ channel](#leaving-a-channel)، فيمكنك استخدام الدالة `stopListeningForNotification`:
 
 ```js
 const callback = (notification) => {

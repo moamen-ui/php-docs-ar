@@ -1,22 +1,22 @@
-# المحاكاة (Mocking)
+# الـ mocking
 
 - [مقدمة](#introduction)
-- [محاكاة الكائنات](#mocking-objects)
-- [محاكاة الواجهات الساكنة](#mocking-facades)
-    - [جواسيس الواجهات الساكنة](#facade-spies)
+- [عمل mock للكائنات](#mocking-objects)
+- [عمل mock للـ facades](#mocking-facades)
+    - [الـ spies للـ facades](#facade-spies)
 - [التعامل مع الوقت](#interacting-with-time)
 
 <a name="introduction"></a>
 ## مقدمة
 
-عند اختبار تطبيقات Laravel، قد ترغب في «محاكاة» (mock) بعض أجزاء تطبيقك كي لا تُنفَّذ فعليًا أثناء اختبار معيّن. فمثلًا، عند اختبار متحكّم (controller) يطلق حدثًا، قد ترغب في محاكاة مستمعي الحدث كي لا يُنفَّذوا أثناء الاختبار. هذا يتيح لك اختبار استجابة HTTP الخاصة بالمتحكّم فقط دون الانشغال بتنفيذ المستمعين، إذ يمكن اختبار المستمعين في حالات اختبار مستقلة بهم.
+عند اختبار تطبيقات Laravel، قد ترغب في عمل mock لبعض أجزاء تطبيقك كي لا تُنفَّذ فعليًا أثناء اختبار معيّن. فمثلًا، عند اختبار الـ controller الذي يعمل dispatch لحدث (event)، قد ترغب في عمل mock للـ listeners الخاصة بالحدث كي لا تُنفَّذ أثناء الاختبار. هذا يتيح لك اختبار استجابة (response) HTTP الخاصة بالـ controller فقط دون الانشغال بتنفيذ الـ listeners، إذ يمكن اختبار الـ listeners في حالات اختبار مستقلة بها.
 
-يوفّر Laravel دون إعداد مسبق توابع مفيدة لمحاكاة الأحداث والمهام (jobs) وغيرها من الواجهات الساكنة (facades). وتوفّر هذه الدوال المساعدة في الأساس طبقة تسهيل فوق Mockery، فلا تضطر إلى كتابة استدعاءات Mockery المعقدة يدويًا.
+يوفّر Laravel دون إعداد مسبق دوال (method) مفيدة لعمل mock للأحداث والـ jobs وغيرها من الـ facades. وتوفّر هذه الـ helpers في الأساس طبقة تسهيل فوق Mockery، فلا تضطر إلى كتابة استدعاءات Mockery المعقدة يدويًا.
 
 <a name="mocking-objects"></a>
-## محاكاة الكائنات
+## عمل mock للكائنات
 
-عند محاكاة كائن سيُحقن في تطبيقك عبر [حاوية الخدمات](/docs/{{version}}/container) (service container) في Laravel، عليك ربط النسخة المحاكاة بالحاوية بوصفها ربطًا من نوع `instance`. وهذا يوجّه الحاوية إلى استخدام النسخة المحاكاة من الكائن بدلًا من إنشاء الكائن بنفسها:
+عند عمل mock لكائن (object) سيُحقن في تطبيقك عبر [الـ service container](/docs/{{version}}/container) في Laravel، عليك ربط نسخة (instance) الـ mock بالـ container بوصفها binding من نوع `instance`. وهذا يوجّه الـ container إلى استخدام نسخة الـ mock من الكائن بدلًا من إنشاء الكائن بنفسه:
 
 ```php tab=Pest
 use App\Service;
@@ -49,7 +49,7 @@ public function test_something_can_be_mocked(): void
 }
 ```
 
-ولتسهيل ذلك، يمكنك استخدام التابع `mock` الذي يوفّره صنف الاختبار الأساسي في Laravel. فالمثال التالي مثلًا مكافئ للمثال السابق:
+ولتسهيل ذلك، يمكنك استخدام الدالة `mock` التي يوفّرها صنف (class) الاختبار الأساسي في Laravel. فالمثال التالي مثلًا مكافئ للمثال السابق:
 
 ```php
 use App\Service;
@@ -60,7 +60,7 @@ $mock = $this->mock(Service::class, function (MockInterface $mock) {
 });
 ```
 
-يمكنك استخدام التابع `partialMock` عندما تحتاج إلى محاكاة بعض توابع الكائن فقط. أما التوابع التي لم تُحاكَ فستُنفَّذ بشكل طبيعي عند استدعائها:
+يمكنك استخدام الدالة `partialMock` عندما تحتاج إلى عمل mock لبعض دوال الكائن فقط. أما الدوال التي لا يشملها الـ mock فستُنفَّذ بشكل طبيعي عند استدعائها:
 
 ```php
 use App\Service;
@@ -71,7 +71,7 @@ $mock = $this->partialMock(Service::class, function (MockInterface $mock) {
 });
 ```
 
-وبالمثل، إذا أردت [مراقبة](http://docs.mockery.io/en/latest/reference/spies.html) كائن بجاسوس (spy)، فإن صنف الاختبار الأساسي في Laravel يوفّر التابع `spy` غلافًا مريحًا حول التابع `Mockery::spy`. الجواسيس تشبه المحاكيات (mocks)، لكنها تسجّل كل تفاعل بين الجاسوس والشيفرة قيد الاختبار، مما يتيح لك كتابة التأكيدات (assertions) بعد تنفيذ الشيفرة:
+وبالمثل، إذا أردت عمل [spy](http://docs.mockery.io/en/latest/reference/spies.html) لكائن، فإن صنف الاختبار الأساسي في Laravel يوفّر الدالة `spy` بوصفها wrapper مريحًا حول الدالة `Mockery::spy`. الـ spies تشبه الـ mocks، لكنها تسجّل كل تفاعل بين الـ spy والشيفرة قيد الاختبار، مما يتيح لك كتابة الـ assertions بعد تنفيذ الشيفرة:
 
 ```php
 use App\Service;
@@ -84,9 +84,9 @@ $spy->shouldHaveReceived('process');
 ```
 
 <a name="mocking-facades"></a>
-## محاكاة الواجهات الساكنة
+## عمل mock للـ facades
 
-على خلاف استدعاءات التوابع الساكنة التقليدية، يمكن محاكاة [الواجهات الساكنة](/docs/{{version}}/facades) (facades)، بما فيها [الواجهات الساكنة الفورية](/docs/{{version}}/facades#real-time-facades). وهذه ميزة كبيرة على التوابع الساكنة التقليدية، إذ تمنحك قابلية الاختبار نفسها التي تحصل عليها عند استخدام حقن التبعيات (dependency injection) التقليدي. وعند الاختبار، قد ترغب كثيرًا في محاكاة استدعاء لواجهة ساكنة في Laravel يحدث داخل أحد المتحكّمات. فلنأخذ مثلًا الإجراء التالي في متحكّم:
+على خلاف استدعاءات الدوال الثابتة (static) التقليدية، يمكن عمل mock للـ [facades](/docs/{{version}}/facades)، بما فيها [الـ facades الفورية](/docs/{{version}}/facades#real-time-facades) (real-time facades). وهذه ميزة كبيرة على الدوال الثابتة التقليدية، إذ تمنحك قابلية الاختبار نفسها التي تحصل عليها عند استخدام الـ dependency injection التقليدي. وعند الاختبار، قد ترغب كثيرًا في عمل mock لاستدعاء facade في Laravel يحدث داخل أحد الـ controllers. فلنأخذ مثلًا الـ action التالي في الـ controller:
 
 ```php
 <?php
@@ -111,7 +111,7 @@ class UserController extends Controller
 }
 ```
 
-يمكننا محاكاة استدعاء الواجهة الساكنة `Cache` باستخدام التابع `expects`، الذي يُرجع نسخة من محاكي [Mockery](https://github.com/padraic/mockery). ولأن Laravel هو من يستخرج الواجهات الساكنة ويديرها عبر [حاوية الخدمات](/docs/{{version}}/container)، فإن قابليتها للاختبار أعلى بكثير من الصنف الساكن المعتاد. فلنحاكِ مثلًا استدعاءنا للتابع `get` في الواجهة الساكنة `Cache`:
+يمكننا عمل mock لاستدعاء الـ facade `Cache` باستخدام الدالة `expects`، التي تُرجع نسخة (instance) من الـ mock الذي توفّره [Mockery](https://github.com/padraic/mockery). ولأن Laravel هو من يستخرج الـ facades من [الـ service container](/docs/{{version}}/container) ويديرها، فإن قابليتها للاختبار أعلى بكثير من الصنف (class) الثابت المعتاد. فلنعمل mock مثلًا لاستدعائنا الدالة `get` في الـ facade `Cache`:
 
 ```php tab=Pest
 <?php
@@ -153,12 +153,12 @@ class UserControllerTest extends TestCase
 ```
 
 > [!WARNING]
-> يجب ألا تحاكي الواجهة الساكنة `Request`. بدلًا من ذلك، مرّر المدخلات التي تريدها إلى [توابع اختبار HTTP](/docs/{{version}}/http-tests) مثل `get` و`post` عند تشغيل الاختبار. وبالمثل، بدلًا من محاكاة الواجهة الساكنة `Config`، استدعِ التابع `Config::set` في اختباراتك.
+> يجب ألا تعمل mock للـ facade `Request`. بدلًا من ذلك، مرّر المدخلات التي تريدها إلى [دوال اختبار HTTP](/docs/{{version}}/http-tests) مثل `get` و`post` عند تشغيل الاختبار. وبالمثل، بدلًا من عمل mock للـ facade `Config`، استدعِ الدالة `Config::set` في اختباراتك.
 
 <a name="facade-spies"></a>
-### جواسيس الواجهات الساكنة
+### الـ spies للـ facades
 
-إذا أردت [مراقبة](http://docs.mockery.io/en/latest/reference/spies.html) واجهة ساكنة بجاسوس، يمكنك استدعاء التابع `spy` على الواجهة الساكنة المعنية. الجواسيس تشبه المحاكيات، لكنها تسجّل كل تفاعل بين الجاسوس والشيفرة قيد الاختبار، مما يتيح لك كتابة التأكيدات بعد تنفيذ الشيفرة:
+إذا أردت عمل [spy](http://docs.mockery.io/en/latest/reference/spies.html) لـ facade، يمكنك استدعاء الدالة `spy` على الـ facade المقابل. الـ spies تشبه الـ mocks، لكنها تسجّل كل تفاعل بين الـ spy والشيفرة قيد الاختبار، مما يتيح لك كتابة الـ assertions بعد تنفيذ الشيفرة:
 
 ```php tab=Pest
 <?php
@@ -194,7 +194,7 @@ public function test_values_are_stored_in_cache(): void
 <a name="interacting-with-time"></a>
 ## التعامل مع الوقت
 
-عند الاختبار، قد تحتاج أحيانًا إلى تعديل الوقت الذي تُرجعه دوال مساعدة مثل `now` أو `Illuminate\Support\Carbon::now()`. لحسن الحظ، يتضمن صنف اختبار الميزات الأساسي في Laravel دوال مساعدة تتيح لك التحكم في الوقت الحالي:
+عند الاختبار، قد تحتاج أحيانًا إلى تعديل الوقت الذي تُرجعه الـ helpers مثل `now` أو `Illuminate\Support\Carbon::now()`. لحسن الحظ، يتضمن صنف (class) اختبار الميزات الأساسي في Laravel helpers تتيح لك التحكم في الوقت الحالي:
 
 ```php tab=Pest
 test('time can be manipulated', function () {
@@ -241,7 +241,7 @@ public function test_time_can_be_manipulated(): void
 }
 ```
 
-يمكنك أيضًا تمرير دالة مغلقة (closure) إلى توابع السفر عبر الزمن المختلفة. ستُستدعى الدالة المغلقة والوقت مجمَّد عند اللحظة المحددة. وبعد انتهاء تنفيذها يعود الوقت إلى مجراه الطبيعي:
+يمكنك أيضًا تمرير closure إلى دوال (method) السفر عبر الزمن المختلفة. سيُستدعى الـ closure والوقت مجمَّد عند اللحظة المحددة. وبعد انتهاء تنفيذه يعود الوقت إلى مجراه الطبيعي:
 
 ```php
 $this->travel(5)->days(function () {
@@ -253,7 +253,7 @@ $this->travelTo(now()->minus(days: 10), function () {
 });
 ```
 
-يمكن استخدام التابع `freezeTime` لتجميد الوقت الحالي. وبالمثل، يجمّد التابع `freezeSecond` الوقت الحالي لكن عند بداية الثانية الحالية:
+يمكن استخدام الدالة `freezeTime` لتجميد الوقت الحالي. وبالمثل، تجمّد الدالة `freezeSecond` الوقت الحالي لكن عند بداية الثانية الحالية:
 
 ```php
 use Illuminate\Support\Carbon;
@@ -269,7 +269,7 @@ $this->freezeSecond(function (Carbon $time) {
 });
 ```
 
-وكما تتوقع، فإن جميع التوابع المذكورة أعلاه مفيدة أساسًا لاختبار سلوك التطبيق المرتبط بالوقت، مثل قفل المنشورات الخاملة في منتدى نقاش:
+وكما تتوقع، فإن جميع الدوال المذكورة أعلاه مفيدة أساسًا لاختبار سلوك التطبيق المرتبط بالوقت، مثل قفل المنشورات الخاملة في منتدى نقاش:
 
 ```php tab=Pest
 use App\Models\Thread;

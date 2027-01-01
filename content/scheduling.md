@@ -3,7 +3,7 @@
 - [مقدمة](#introduction)
 - [تعريف الجداول](#defining-schedules)
     - [جدولة أوامر Artisan](#scheduling-artisan-commands)
-    - [جدولة المهام في قائمة الانتظار](#scheduling-queued-jobs)
+    - [جدولة الـ jobs في الـ queue](#scheduling-queued-jobs)
     - [جدولة أوامر الصدفة](#scheduling-shell-commands)
     - [خيارات تكرار الجدولة](#schedule-frequency-options)
     - [المناطق الزمنية](#timezones)
@@ -13,24 +13,24 @@
     - [وضع الصيانة](#maintenance-mode)
     - [إيقاف المهام المجدولة مؤقتًا](#pausing-scheduled-tasks)
     - [مجموعات الجدولة](#schedule-groups)
-- [تشغيل المجدول](#running-the-scheduler)
+- [تشغيل الـ scheduler](#running-the-scheduler)
     - [المهام المجدولة بتكرار أقل من دقيقة](#sub-minute-scheduled-tasks)
-    - [تشغيل المجدول محليًا](#running-the-scheduler-locally)
+    - [تشغيل الـ scheduler محليًا](#running-the-scheduler-locally)
 - [مخرجات المهام](#task-output)
-- [خطافات المهام](#task-hooks)
+- [الـ hooks الخاصة بالمهام](#task-hooks)
 - [الأحداث](#events)
 
 <a name="introduction"></a>
 ## مقدمة
 
-ربما كنت في الماضي تكتب إدخال إعداد cron لكل مهمة تحتاج إلى جدولتها على خادمك. لكن هذا قد يصبح مزعجًا بسرعة، لأن جدول مهامك لم يعد ضمن نظام التحكم في الإصدارات، وعليك الدخول إلى خادمك عبر SSH لعرض إدخالات cron الحالية أو إضافة إدخالات جديدة.
+ربما كنت في الماضي تكتب إدخال إعداد cron لكل مهمة تحتاج إلى جدولتها على خادمك (server). لكن هذا قد يصبح مزعجًا بسرعة، لأن جدول مهامك لم يعد ضمن نظام التحكم في الإصدارات، وعليك الدخول إلى خادمك عبر SSH لعرض إدخالات cron الحالية أو إضافة إدخالات جديدة.
 
-يقدّم مجدول الأوامر (command scheduler) في Laravel أسلوبًا جديدًا لإدارة المهام المجدولة على خادمك. فهو يتيح لك تعريف جدول أوامرك بأسلوب سلس (fluent) ومعبّر داخل تطبيق Laravel نفسه. وعند استخدام المجدول، لا تحتاج على خادمك إلا إلى إدخال cron واحد. ويُعرَّف جدول مهامك عادةً في الملف `routes/console.php` في تطبيقك.
+يقدّم الـ scheduler في Laravel أسلوبًا جديدًا لإدارة المهام المجدولة على خادمك. فهو يتيح لك تعريف جدول أوامرك بأسلوب سلس (fluent) ومعبّر داخل تطبيق Laravel نفسه. وعند استخدام الـ scheduler، لا تحتاج على خادمك إلا إلى إدخال cron واحد. ويُعرَّف جدول مهامك عادةً في الملف `routes/console.php` في تطبيقك.
 
 <a name="defining-schedules"></a>
 ## تعريف الجداول
 
-يمكنك تعريف جميع مهامك المجدولة في الملف `routes/console.php` في تطبيقك. وللبدء، لنلقِ نظرة على مثال. في هذا المثال سنجدول دالة مغلقة (closure) لتُستدعى كل يوم عند منتصف الليل. وداخل الدالة المغلقة سننفّذ استعلام قاعدة بيانات لتفريغ جدول:
+يمكنك تعريف جميع مهامك المجدولة في الملف `routes/console.php` في تطبيقك. وللبدء، لنلقِ نظرة على مثال. في هذا المثال سنجدول closure يُستدعى كل يوم عند منتصف الليل. وداخل الـ closure سننفّذ query على قاعدة البيانات لتفريغ جدول:
 
 ```php
 <?php
@@ -43,13 +43,13 @@ Schedule::call(function () {
 })->daily();
 ```
 
-وإلى جانب الجدولة باستخدام الدوال المغلقة، يمكنك أيضًا جدولة [كائنات قابلة للاستدعاء (invokable objects)](https://secure.php.net/manual/en/language.oop5.magic.php#object.invoke). وهي أصناف PHP بسيطة تحتوي على التابع `__invoke`:
+وإلى جانب الجدولة باستخدام الـ closures، يمكنك أيضًا جدولة [كائنات (object) قابلة للاستدعاء (invokable)](https://secure.php.net/manual/en/language.oop5.magic.php#object.invoke). وهي أصناف (class) PHP بسيطة تحتوي على الدالة `__invoke`:
 
 ```php
 Schedule::call(new DeleteRecentUsers)->daily();
 ```
 
-وإذا كنت تفضّل تخصيص الملف `routes/console.php` لتعريفات الأوامر فقط، فيمكنك استخدام التابع `withSchedule` في الملف `bootstrap/app.php` في تطبيقك لتعريف مهامك المجدولة. يقبل هذا التابع دالة مغلقة تتلقى نسخة من المجدول:
+وإذا كنت تفضّل تخصيص الملف `routes/console.php` لتعريفات الأوامر فقط، فيمكنك استخدام الدالة `withSchedule` في الملف `bootstrap/app.php` في تطبيقك لتعريف مهامك المجدولة. تقبل هذه الدالة closure يتلقى نسخة (instance) من الـ scheduler:
 
 ```php
 use Illuminate\Console\Scheduling\Schedule;
@@ -68,9 +68,9 @@ php artisan schedule:list
 <a name="scheduling-artisan-commands"></a>
 ### جدولة أوامر Artisan
 
-وإلى جانب جدولة الدوال المغلقة، يمكنك أيضًا جدولة [أوامر Artisan](/docs/{{version}}/artisan) وأوامر النظام. فمثلًا، يمكنك استخدام التابع `command` لجدولة أمر Artisan باستخدام اسم الأمر أو صنفه.
+وإلى جانب جدولة الـ closures، يمكنك أيضًا جدولة [أوامر Artisan](/docs/{{version}}/artisan) وأوامر النظام. فمثلًا، يمكنك استخدام الدالة `command` لجدولة أمر Artisan باستخدام اسم الأمر أو صنفه (class).
 
-وعند جدولة أوامر Artisan باستخدام اسم صنف الأمر، يمكنك تمرير مصفوفة من وسائط سطر الأوامر الإضافية التي ينبغي تزويد الأمر بها عند استدعائه:
+وعند جدولة أوامر Artisan باستخدام اسم صنف الأمر، يمكنك تمرير مصفوفة (array) من وسائط (argument) سطر الأوامر الإضافية التي ينبغي تزويد الأمر بها عند استدعائه:
 
 ```php
 use App\Console\Commands\SendEmailsCommand;
@@ -82,9 +82,9 @@ Schedule::command(SendEmailsCommand::class, ['Taylor', '--force'])->daily();
 ```
 
 <a name="scheduling-artisan-closure-commands"></a>
-#### جدولة أوامر Artisan المعرّفة بدوال مغلقة
+#### جدولة أوامر Artisan المعرّفة بـ closures
 
-إذا أردت جدولة أمر Artisan معرّف بدالة مغلقة، فيمكنك استدعاء توابع الجدولة بالتسلسل بعد تعريف الأمر:
+إذا أردت جدولة أمر Artisan معرّف بـ closure، فيمكنك استدعاء دوال الجدولة بالتسلسل بعد تعريف الأمر:
 
 ```php
 Artisan::command('delete:recent-users', function () {
@@ -92,7 +92,7 @@ Artisan::command('delete:recent-users', function () {
 })->purpose('Delete recent users')->daily();
 ```
 
-وإذا احتجت إلى تمرير وسائط إلى أمر الدالة المغلقة، فيمكنك تزويده بها عبر التابع `schedule`:
+وإذا احتجت إلى تمرير وسائط (argument) إلى أمر الـ closure، فيمكنك تزويده بها عبر الدالة `schedule`:
 
 ```php
 Artisan::command('emails:send {user} {--force}', function ($user) {
@@ -101,9 +101,9 @@ Artisan::command('emails:send {user} {--force}', function ($user) {
 ```
 
 <a name="scheduling-queued-jobs"></a>
-### جدولة المهام في قائمة الانتظار
+### جدولة الـ jobs في الـ queue
 
-يمكن استخدام التابع `job` لجدولة [مهمة (job) في قائمة الانتظار (queue)](/docs/{{version}}/queues). يوفّر هذا التابع طريقة مريحة لجدولة مهام قائمة الانتظار دون استخدام التابع `call` لتعريف دوال مغلقة تضع المهمة في القائمة:
+يمكن استخدام الدالة `job` لجدولة [job في الـ queue](/docs/{{version}}/queues). توفّر هذه الدالة طريقة مريحة لجدولة الـ jobs في الـ queue دون استخدام الدالة `call` لتعريف closures تضع الـ job في الـ queue:
 
 ```php
 use App\Jobs\Heartbeat;
@@ -112,7 +112,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::job(new Heartbeat)->everyFiveMinutes();
 ```
 
-ويمكن تمرير وسيطين ثانٍ وثالث اختياريين إلى التابع `job` لتحديد اسم قائمة الانتظار واتصالها اللذين ينبغي استخدامهما لوضع المهمة في القائمة:
+ويمكن تمرير وسيطين (argument) ثانٍ وثالث اختياريين إلى الدالة `job` لتحديد اسم الـ queue واتصاله اللذين ينبغي استخدامهما لوضع الـ job في الـ queue:
 
 ```php
 use App\Jobs\Heartbeat;
@@ -125,7 +125,7 @@ Schedule::job(new Heartbeat, 'heartbeats', 'sqs')->everyFiveMinutes();
 <a name="scheduling-shell-commands"></a>
 ### جدولة أوامر الصدفة
 
-يمكن استخدام التابع `exec` لإصدار أمر إلى نظام التشغيل:
+يمكن استخدام الدالة `exec` لإصدار أمر إلى نظام التشغيل:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -140,7 +140,7 @@ Schedule::exec('node /home/forge/script.js')->daily();
 
 <div class="overflow-auto">
 
-| التابع                             | الوصف                                                    |
+| الدالة                             | الوصف                                                    |
 | ---------------------------------- | -------------------------------------------------------- |
 | `->cron('* * * * *');`             | تشغيل المهمة وفق جدول cron مخصص.                         |
 | `->everySecond();`                 | تشغيل المهمة كل ثانية.                                   |
@@ -184,7 +184,7 @@ Schedule::exec('node /home/forge/script.js')->daily();
 
 </div>
 
-يمكن دمج هذه التوابع مع قيود إضافية لإنشاء جداول أدق تعمل في أيام معينة من الأسبوع فقط. فمثلًا، يمكنك جدولة أمر ليعمل أسبوعيًا يوم الاثنين:
+يمكن دمج هذه الدوال مع قيود (constraint) إضافية لإنشاء جداول أدق تعمل في أيام معينة من الأسبوع فقط. فمثلًا، يمكنك جدولة أمر ليعمل أسبوعيًا يوم الاثنين:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -206,7 +206,7 @@ Schedule::command('foo')
 
 <div class="overflow-auto">
 
-| التابع                                   | الوصف                                                  |
+| الدالة                                   | الوصف                                                  |
 | ---------------------------------------- | ------------------------------------------------------ |
 | `->weekdays();`                          | حصر المهمة في أيام العمل.                              |
 | `->weekends();`                          | حصر المهمة في عطلة نهاية الأسبوع.                      |
@@ -228,7 +228,7 @@ Schedule::command('foo')
 <a name="day-constraints"></a>
 #### قيود الأيام
 
-يمكن استخدام التابع `days` لحصر تنفيذ المهمة في أيام محددة من الأسبوع. فمثلًا، يمكنك جدولة أمر ليعمل كل ساعة أيام الأحد والأربعاء:
+يمكن استخدام الدالة `days` لحصر تنفيذ المهمة في أيام محددة من الأسبوع. فمثلًا، يمكنك جدولة أمر ليعمل كل ساعة أيام الأحد والأربعاء:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -238,7 +238,7 @@ Schedule::command('emails:send')
     ->days([0, 3]);
 ```
 
-وبدلًا من ذلك، يمكنك استخدام الثوابت المتاحة في الصنف `Illuminate\Console\Scheduling\Schedule` عند تحديد الأيام التي ينبغي أن تعمل فيها المهمة:
+وبدلًا من ذلك، يمكنك استخدام الثوابت (constant) المتاحة في الصنف `Illuminate\Console\Scheduling\Schedule` عند تحديد الأيام التي ينبغي أن تعمل فيها المهمة:
 
 ```php
 use Illuminate\Support\Facades;
@@ -252,7 +252,7 @@ Facades\Schedule::command('emails:send')
 <a name="between-time-constraints"></a>
 #### قيود الفترة الزمنية
 
-يمكن استخدام التابع `between` لحصر تنفيذ المهمة بحسب وقت اليوم:
+يمكن استخدام الدالة `between` لحصر تنفيذ المهمة بحسب وقت اليوم:
 
 ```php
 Schedule::command('emails:send')
@@ -260,7 +260,7 @@ Schedule::command('emails:send')
     ->between('7:00', '22:00');
 ```
 
-وبالمثل، يمكن استخدام التابع `unlessBetween` لمنع تنفيذ المهمة خلال فترة زمنية:
+وبالمثل، يمكن استخدام الدالة `unlessBetween` لمنع تنفيذ المهمة خلال فترة زمنية:
 
 ```php
 Schedule::command('emails:send')
@@ -271,7 +271,7 @@ Schedule::command('emails:send')
 <a name="truth-test-constraints"></a>
 #### قيود اختبار الصحة
 
-يمكن استخدام التابع `when` لحصر تنفيذ المهمة بحسب نتيجة اختبار صحة معيّن. وبعبارة أخرى، إذا أرجعت الدالة المغلقة المعطاة القيمة `true`، فستُنفَّذ المهمة ما دامت لا توجد شروط تقييد أخرى تمنعها من العمل:
+يمكن استخدام الدالة `when` لحصر تنفيذ المهمة بحسب نتيجة اختبار صحة معيّن. وبعبارة أخرى، إذا أرجع الـ closure المعطى القيمة `true`، فستُنفَّذ المهمة ما دامت لا توجد شروط تقييد أخرى تمنعها من العمل:
 
 ```php
 Schedule::command('emails:send')->daily()->when(function () {
@@ -279,7 +279,7 @@ Schedule::command('emails:send')->daily()->when(function () {
 });
 ```
 
-ويمكن اعتبار التابع `skip` عكس `when`. فإذا أرجع التابع `skip` القيمة `true`، فلن تُنفَّذ المهمة المجدولة:
+ويمكن اعتبار الدالة `skip` عكس `when`. فإذا أرجعت الدالة `skip` القيمة `true`، فلن تُنفَّذ المهمة المجدولة:
 
 ```php
 Schedule::command('emails:send')->daily()->skip(function () {
@@ -287,12 +287,12 @@ Schedule::command('emails:send')->daily()->skip(function () {
 });
 ```
 
-وعند استخدام توابع `when` المتسلسلة، لن يُنفَّذ الأمر المجدول إلا إذا أرجعت جميع شروط `when` القيمة `true`.
+وعند استخدام الدوال `when` المتسلسلة، لن يُنفَّذ الأمر المجدول إلا إذا أرجعت جميع شروط `when` القيمة `true`.
 
 <a name="environment-constraints"></a>
 #### قيود البيئة
 
-يمكن استخدام التابع `environments` لتنفيذ المهام في البيئات المعطاة فقط (كما يحددها [متغير البيئة](/docs/{{version}}/configuration#environment-configuration) `APP_ENV`):
+يمكن استخدام الدالة `environments` لتنفيذ المهام في البيئات المعطاة فقط (كما يحددها [متغير البيئة](/docs/{{version}}/configuration#environment-configuration) `APP_ENV`):
 
 ```php
 Schedule::command('emails:send')
@@ -303,7 +303,7 @@ Schedule::command('emails:send')
 <a name="timezones"></a>
 ### المناطق الزمنية
 
-باستخدام التابع `timezone`، يمكنك تحديد أن وقت المهمة المجدولة يُفسَّر ضمن منطقة زمنية معينة:
+باستخدام الدالة `timezone`، يمكنك تحديد أن وقت المهمة المجدولة يُفسَّر ضمن منطقة زمنية معينة:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -327,7 +327,7 @@ Schedule::command('report:generate')
 <a name="preventing-task-overlaps"></a>
 ### منع تداخل المهام
 
-افتراضيًا، ستعمل المهام المجدولة حتى لو كانت النسخة السابقة من المهمة لا تزال قيد التشغيل. ولمنع ذلك، يمكنك استخدام التابع `withoutOverlapping`:
+افتراضيًا، ستعمل المهام المجدولة حتى لو كانت النسخة (instance) السابقة من المهمة لا تزال قيد التشغيل. ولمنع ذلك، يمكنك استخدام الدالة `withoutOverlapping`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -335,7 +335,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('emails:send')->withoutOverlapping();
 ```
 
-في هذا المثال، سيعمل [أمر Artisan](/docs/{{version}}/artisan) `emails:send` كل دقيقة إذا لم يكن قيد التشغيل بالفعل. ويفيد التابع `withoutOverlapping` خصوصًا إذا كانت لديك مهام تتفاوت مدة تنفيذها تفاوتًا كبيرًا، مما يمنعك من التنبؤ بدقة بالمدة التي ستستغرقها مهمة معينة.
+في هذا المثال، سيعمل [أمر Artisan](/docs/{{version}}/artisan) `emails:send` كل دقيقة إذا لم يكن قيد التشغيل بالفعل. وتفيد الدالة `withoutOverlapping` خصوصًا إذا كانت لديك مهام تتفاوت مدة تنفيذها تفاوتًا كبيرًا، مما يمنعك من التنبؤ بدقة بالمدة التي ستستغرقها مهمة معينة.
 
 وإذا لزم الأمر، يمكنك تحديد عدد الدقائق التي يجب أن تمر قبل انتهاء صلاحية قفل «منع التداخل». افتراضيًا، تنتهي صلاحية القفل بعد 24 ساعة:
 
@@ -343,17 +343,17 @@ Schedule::command('emails:send')->withoutOverlapping();
 Schedule::command('emails:send')->withoutOverlapping(10);
 ```
 
-خلف الكواليس، يستخدم التابع `withoutOverlapping` [ذاكرة التخزين المؤقت](/docs/{{version}}/cache) في تطبيقك للحصول على الأقفال. وإذا لزم الأمر، يمكنك مسح هذه الأقفال من ذاكرة التخزين المؤقت باستخدام أمر Artisan `schedule:clear-cache`. وعادةً لا يلزم ذلك إلا إذا علقت مهمة بسبب مشكلة غير متوقعة في الخادم.
+خلف الكواليس، تستخدم الدالة `withoutOverlapping` [الـ cache](/docs/{{version}}/cache) في تطبيقك للحصول على الأقفال. وإذا لزم الأمر، يمكنك مسح هذه الأقفال من الـ cache باستخدام أمر Artisan `schedule:clear-cache`. وعادةً لا يلزم ذلك إلا إذا علقت مهمة بسبب مشكلة غير متوقعة في الخادم (server).
 
 <a name="running-tasks-on-one-server"></a>
 ### تشغيل المهام على خادم واحد
 
 > [!WARNING]
-> لاستخدام هذه الميزة، يجب أن يستخدم تطبيقك أحد مشغّلات ذاكرة التخزين المؤقت `database` أو `memcached` أو `dynamodb` أو `redis` بوصفه مشغّل ذاكرة التخزين المؤقت الافتراضي لتطبيقك. بالإضافة إلى ذلك، يجب أن تتصل جميع الخوادم بخادم ذاكرة التخزين المؤقت المركزي نفسه.
+> لاستخدام هذه الميزة، يجب أن يستخدم تطبيقك أحد الـ cache drivers `database` أو `memcached` أو `dynamodb` أو `redis` بوصفه الـ cache driver الافتراضي لتطبيقك. بالإضافة إلى ذلك، يجب أن تتصل جميع الخوادم (server) بخادم الـ cache المركزي نفسه.
 
-إذا كان مجدول تطبيقك يعمل على عدة خوادم، فيمكنك حصر مهمة مجدولة بحيث تُنفَّذ على خادم واحد فقط. فمثلًا، افترض أن لديك مهمة مجدولة تنشئ تقريرًا جديدًا مساء كل يوم جمعة. إذا كان مجدول المهام يعمل على ثلاثة خوادم تشغّل العمّال (workers)، فستعمل المهمة المجدولة على الخوادم الثلاثة جميعها وتنشئ التقرير ثلاث مرات. وهذا غير مرغوب!
+إذا كان الـ scheduler في تطبيقك يعمل على عدة خوادم، فيمكنك حصر job مجدول بحيث يُنفَّذ على خادم واحد فقط. فمثلًا، افترض أن لديك مهمة مجدولة تنشئ تقريرًا جديدًا مساء كل يوم جمعة. إذا كان الـ scheduler يعمل على ثلاثة خوادم تشغّل الـ workers، فستعمل المهمة المجدولة على الخوادم الثلاثة جميعها وتنشئ التقرير ثلاث مرات. وهذا غير مرغوب!
 
-وللإشارة إلى أن المهمة ينبغي أن تعمل على خادم واحد فقط، استخدم التابع `onOneServer` عند تعريف المهمة المجدولة. وسيحصل أول خادم يتسلم المهمة على قفل ذرّي (atomic lock) عليها لمنع الخوادم الأخرى من تشغيل المهمة نفسها في الوقت نفسه:
+وللإشارة إلى أن المهمة ينبغي أن تعمل على خادم واحد فقط، استخدم الدالة `onOneServer` عند تعريف المهمة المجدولة. وسيحصل أول خادم يتسلم المهمة على الـ atomic lock الخاص بها لمنع الخوادم الأخرى من تشغيل المهمة نفسها في الوقت نفسه:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -364,7 +364,7 @@ Schedule::command('report:generate')
     ->onOneServer();
 ```
 
-ولتطبيق `onOneServer` على جميع المهام المجدولة، يمكنك استدعاء التابع `alwaysOnOneServer` في التابع `boot` في `AppServiceProvider` الخاص بتطبيقك:
+ولتطبيق `onOneServer` على جميع المهام المجدولة، يمكنك استدعاء الدالة `alwaysOnOneServer` في الدالة `boot` في `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -375,18 +375,18 @@ public function boot(): void
 }
 ```
 
-وتُستثنى الدوال المغلقة المجدولة التي ليس لها [اسم](#naming-unique-jobs)، وستستمر في العمل على كل خادم.
+وتُستثنى الـ closures المجدولة التي ليس لها [اسم](#naming-unique-jobs)، وستستمر في العمل على كل خادم.
 
-ويمكنك استخدام التابع `useCache` لتخصيص مخزن ذاكرة التخزين المؤقت الذي يستخدمه المجدول للحصول على الأقفال الذرّية اللازمة لمهام الخادم الواحد:
+ويمكنك استخدام الدالة `useCache` لتخصيص الـ cache store الذي يستخدمه الـ scheduler للحصول على الـ atomic locks اللازمة لمهام الخادم الواحد:
 
 ```php
 Schedule::useCache('database');
 ```
 
 <a name="naming-unique-jobs"></a>
-#### تسمية مهام الخادم الواحد
+#### تسمية الـ jobs التي تعمل على خادم واحد
 
-قد تحتاج أحيانًا إلى جدولة المهمة نفسها لتُرسَل بمعاملات مختلفة، مع الاستمرار في توجيه Laravel إلى تشغيل كل تركيبة من المهمة على خادم واحد. ولتحقيق ذلك، يمكنك إسناد اسم فريد إلى كل تعريف جدولة عبر التابع `name`:
+قد تحتاج أحيانًا إلى جدولة الـ job نفسه بحيث يعمل dispatch له بمعاملات (parameter) مختلفة، مع الاستمرار في توجيه Laravel إلى تشغيل كل تركيبة من الـ job على خادم واحد (server). ولتحقيق ذلك، يمكنك إسناد اسم فريد إلى كل تعريف جدولة عبر الدالة `name`:
 
 ```php
 Schedule::job(new CheckUptime('https://laravel.com'))
@@ -400,7 +400,7 @@ Schedule::job(new CheckUptime('https://vapor.laravel.com'))
     ->onOneServer();
 ```
 
-وبالمثل، يجب إسناد اسم إلى الدوال المغلقة المجدولة إذا كان المقصود تشغيلها على خادم واحد:
+وبالمثل، يجب إسناد اسم إلى الـ closures المجدولة إذا كان المقصود تشغيلها على خادم واحد:
 
 ```php
 Schedule::call(fn () => User::resetApiRequestCount())
@@ -412,7 +412,7 @@ Schedule::call(fn () => User::resetApiRequestCount())
 <a name="background-tasks"></a>
 ### المهام في الخلفية
 
-افتراضيًا، تُنفَّذ المهام المتعددة المجدولة في الوقت نفسه بالتتابع بحسب ترتيب تعريفها في التابع `schedule`. وإذا كانت لديك مهام طويلة التشغيل، فقد يؤدي ذلك إلى بدء المهام اللاحقة في وقت متأخر كثيرًا عمّا هو متوقع. وإذا أردت تشغيل المهام في الخلفية كي تعمل جميعها في آن واحد، فيمكنك استخدام التابع `runInBackground`:
+افتراضيًا، تُنفَّذ المهام المتعددة المجدولة في الوقت نفسه بالتتابع بحسب ترتيب تعريفها في الدالة `schedule`. وإذا كانت لديك مهام طويلة التشغيل، فقد يؤدي ذلك إلى بدء المهام اللاحقة في وقت متأخر كثيرًا عمّا هو متوقع. وإذا أردت تشغيل المهام في الخلفية كي تعمل جميعها في آن واحد، فيمكنك استخدام الدالة `runInBackground`:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -423,12 +423,12 @@ Schedule::command('analytics:report')
 ```
 
 > [!WARNING]
-> لا يمكن استخدام التابع `runInBackground` إلا عند جدولة المهام عبر التابعين `command` و`exec`.
+> لا يمكن استخدام الدالة `runInBackground` إلا عند جدولة المهام عبر الدالتين `command` و`exec`.
 
 <a name="maintenance-mode"></a>
 ### وضع الصيانة
 
-لن تعمل المهام المجدولة في تطبيقك حين يكون التطبيق في [وضع الصيانة](/docs/{{version}}/configuration#maintenance-mode)، لأننا لا نريد أن تتداخل مهامك مع أي صيانة غير مكتملة تجريها على خادمك. لكن إذا أردت إجبار مهمة على العمل حتى في وضع الصيانة، فيمكنك استدعاء التابع `evenInMaintenanceMode` عند تعريف المهمة:
+لن تعمل المهام المجدولة في تطبيقك حين يكون التطبيق في [وضع الصيانة](/docs/{{version}}/configuration#maintenance-mode)، لأننا لا نريد أن تتداخل مهامك مع أي صيانة غير مكتملة تجريها على خادمك (server). لكن إذا أردت إجبار مهمة على العمل حتى في وضع الصيانة، فيمكنك استدعاء الدالة `evenInMaintenanceMode` عند تعريف المهمة:
 
 ```php
 Schedule::command('emails:send')->evenInMaintenanceMode();
@@ -443,13 +443,13 @@ Schedule::command('emails:send')->evenInMaintenanceMode();
 php artisan schedule:pause
 ```
 
-وما دام المجدول متوقفًا مؤقتًا، فلن تعمل أي مهمة مجدولة. ويمكنك استئناف معالجة المهام المجدولة باستخدام الأمر `schedule:continue`:
+وما دام الـ scheduler متوقفًا مؤقتًا، فلن تعمل أي مهمة مجدولة. ويمكنك استئناف معالجة المهام المجدولة باستخدام الأمر `schedule:continue`:
 
 ```shell
 php artisan schedule:continue
 ```
 
-وإذا كان ينبغي لمهمة ما أن تعمل رغم إيقاف المجدول مؤقتًا، فيمكنك وسمها بالتابع `evenWhenPaused`:
+وإذا كان ينبغي لمهمة ما أن تعمل رغم إيقاف الـ scheduler مؤقتًا، فيمكنك وسمها بالدالة `evenWhenPaused`:
 
 ```php
 Schedule::command('emails:send')->evenWhenPaused();
@@ -460,7 +460,7 @@ Schedule::command('emails:send')->evenWhenPaused();
 
 عند تعريف عدة مهام مجدولة بإعدادات متشابهة، يمكنك استخدام ميزة تجميع المهام في Laravel لتجنب تكرار الإعدادات نفسها لكل مهمة. ويبسّط تجميع المهام شيفرتك ويضمن الاتساق بين المهام المترابطة.
 
-ولإنشاء مجموعة من المهام المجدولة، استدعِ توابع إعداد المهمة المطلوبة، ثم التابع `group`. يقبل التابع `group` دالة مغلقة مسؤولة عن تعريف المهام التي تشترك في الإعدادات المحددة:
+ولإنشاء مجموعة من المهام المجدولة، استدعِ دوال إعداد المهمة المطلوبة، ثم الدالة `group`. تقبل الدالة `group` closure مسؤول عن تعريف المهام التي تشترك في الإعدادات المحددة:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -475,11 +475,11 @@ Schedule::daily()
 ```
 
 <a name="running-the-scheduler"></a>
-## تشغيل المجدول
+## تشغيل الـ scheduler
 
-بعد أن تعلمنا كيفية تعريف المهام المجدولة، لنناقش كيفية تشغيلها فعليًا على خادمنا. يقيّم أمر Artisan `schedule:run` جميع مهامك المجدولة ويحدد ما إذا كان ينبغي تشغيلها بناءً على الوقت الحالي للخادم.
+بعد أن تعلمنا كيفية تعريف المهام المجدولة، لنناقش كيفية تشغيلها فعليًا على خادمنا (server). يقيّم أمر Artisan `schedule:run` جميع مهامك المجدولة ويحدد ما إذا كان ينبغي تشغيلها بناءً على الوقت الحالي للخادم.
 
-لذا، عند استخدام مجدول Laravel، لا نحتاج إلا إلى إضافة إدخال إعداد cron واحد إلى خادمنا يشغّل الأمر `schedule:run` كل دقيقة. وإذا كنت لا تعرف كيفية إضافة إدخالات cron إلى خادمك، ففكّر في استخدام منصة مُدارة مثل [Laravel Cloud](https://cloud.laravel.com) التي يمكنها إدارة تنفيذ المهام المجدولة نيابةً عنك:
+لذا، عند استخدام الـ scheduler في Laravel، لا نحتاج إلا إلى إضافة إدخال إعداد cron واحد إلى خادمنا يشغّل الأمر `schedule:run` كل دقيقة. وإذا كنت لا تعرف كيفية إضافة إدخالات cron إلى خادمك، ففكّر في استخدام منصة مُدارة مثل [Laravel Cloud](https://cloud.laravel.com) التي يمكنها إدارة تنفيذ المهام المجدولة نيابةً عنك:
 
 ```shell
 * * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
@@ -488,7 +488,7 @@ Schedule::daily()
 <a name="sub-minute-scheduled-tasks"></a>
 ### المهام المجدولة بتكرار أقل من دقيقة
 
-في معظم أنظمة التشغيل، تقتصر مهام cron على العمل مرة واحدة في الدقيقة على الأكثر. لكن مجدول Laravel يتيح لك جدولة المهام لتعمل على فترات أقصر، قد تصل إلى مرة كل ثانية:
+في معظم أنظمة التشغيل، تقتصر الـ cron jobs على العمل مرة واحدة في الدقيقة على الأكثر. لكن الـ scheduler في Laravel يتيح لك جدولة المهام لتعمل على فترات أقصر، قد تصل إلى مرة كل ثانية:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -500,7 +500,7 @@ Schedule::call(function () {
 
 وعند تعريف مهام بتكرار أقل من دقيقة في تطبيقك، يستمر الأمر `schedule:run` في العمل حتى نهاية الدقيقة الحالية بدلًا من الخروج فورًا. وهذا يتيح للأمر استدعاء جميع هذه المهام المطلوبة على مدار الدقيقة.
 
-ولأن المهام ذات التكرار الأقل من دقيقة التي تستغرق وقتًا أطول من المتوقع قد تؤخر تنفيذ المهام اللاحقة منها، يُنصح بأن ترسل جميع هذه المهام مهامَّ إلى قائمة الانتظار أو تشغّل أوامر في الخلفية لتتولى المعالجة الفعلية للمهمة:
+ولأن المهام ذات التكرار الأقل من دقيقة التي تستغرق وقتًا أطول من المتوقع قد تؤخر تنفيذ المهام اللاحقة منها، يُنصح بأن تعمل جميع هذه المهام dispatch للـ jobs في الـ queue أو للأوامر في الخلفية لتتولى المعالجة الفعلية للمهمة:
 
 ```php
 use App\Jobs\DeleteRecentUsers;
@@ -513,7 +513,7 @@ Schedule::command('users:delete')->everyTenSeconds()->runInBackground();
 <a name="interrupting-sub-minute-tasks"></a>
 #### مقاطعة المهام ذات التكرار الأقل من دقيقة
 
-بما أن الأمر `schedule:run` يعمل طوال الدقيقة التي استُدعي فيها عند تعريف مهام بتكرار أقل من دقيقة، فقد تحتاج أحيانًا إلى مقاطعة الأمر عند نشر تطبيقك. وإلا فإن نسخة الأمر `schedule:run` التي تعمل بالفعل ستواصل استخدام شيفرة تطبيقك المنشورة سابقًا حتى تنتهي الدقيقة الحالية.
+بما أن الأمر `schedule:run` يعمل طوال الدقيقة التي استُدعي فيها عند تعريف مهام بتكرار أقل من دقيقة، فقد تحتاج أحيانًا إلى مقاطعة الأمر عند نشر تطبيقك. وإلا فإن نسخة (instance) من الأمر `schedule:run` التي تعمل بالفعل ستواصل استخدام شيفرة تطبيقك المنشورة سابقًا حتى تنتهي الدقيقة الحالية.
 
 ولمقاطعة استدعاءات `schedule:run` الجارية، يمكنك إضافة الأمر `schedule:interrupt` إلى سكربت نشر تطبيقك. وينبغي استدعاء هذا الأمر بعد انتهاء نشر تطبيقك:
 
@@ -522,9 +522,9 @@ php artisan schedule:interrupt
 ```
 
 <a name="running-the-scheduler-locally"></a>
-### تشغيل المجدول محليًا
+### تشغيل الـ scheduler محليًا
 
-عادةً لا تضيف إدخال cron للمجدول إلى جهاز التطوير المحلي. وبدلًا من ذلك، يمكنك استخدام أمر Artisan `schedule:work`. يعمل هذا الأمر في المقدمة ويستدعي المجدول كل دقيقة إلى أن تنهي الأمر. وعند تعريف مهام بتكرار أقل من دقيقة، سيواصل المجدول العمل داخل كل دقيقة لمعالجة تلك المهام:
+عادةً لا تضيف إدخال cron للـ scheduler إلى جهاز التطوير المحلي. وبدلًا من ذلك، يمكنك استخدام أمر Artisan `schedule:work`. يعمل هذا الأمر في المقدمة ويستدعي الـ scheduler كل دقيقة إلى أن تنهي الأمر. وعند تعريف مهام بتكرار أقل من دقيقة، سيواصل الـ scheduler العمل داخل كل دقيقة لمعالجة تلك المهام:
 
 ```shell
 php artisan schedule:work
@@ -533,7 +533,7 @@ php artisan schedule:work
 <a name="task-output"></a>
 ## مخرجات المهام
 
-يوفّر مجدول Laravel عدة توابع مريحة للتعامل مع المخرجات التي تولّدها المهام المجدولة. أولًا، باستخدام التابع `sendOutputTo`، يمكنك إرسال المخرجات إلى ملف لفحصها لاحقًا:
+يوفّر الـ scheduler في Laravel عدة دوال مريحة للتعامل مع المخرجات التي تولّدها المهام المجدولة. أولًا، باستخدام الدالة `sendOutputTo`، يمكنك إرسال المخرجات إلى ملف لفحصها لاحقًا:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -543,7 +543,7 @@ Schedule::command('emails:send')
     ->sendOutputTo($filePath);
 ```
 
-وإذا أردت إلحاق المخرجات بملف معيّن، فيمكنك استخدام التابع `appendOutputTo`:
+وإذا أردت إلحاق المخرجات بملف معيّن، فيمكنك استخدام الدالة `appendOutputTo`:
 
 ```php
 Schedule::command('emails:send')
@@ -551,7 +551,7 @@ Schedule::command('emails:send')
     ->appendOutputTo($filePath);
 ```
 
-وباستخدام التابع `emailOutputTo`، يمكنك إرسال المخرجات بالبريد الإلكتروني إلى عنوان بريد تختاره. وقبل إرسال مخرجات مهمة بالبريد، ينبغي أن تُعِدّ [خدمات البريد الإلكتروني](/docs/{{version}}/mail) في Laravel:
+وباستخدام الدالة `emailOutputTo`، يمكنك إرسال المخرجات بالبريد الإلكتروني إلى عنوان بريد تختاره. وقبل إرسال مخرجات مهمة بالبريد، ينبغي أن تُعِدّ [خدمات البريد الإلكتروني](/docs/{{version}}/mail) في Laravel:
 
 ```php
 Schedule::command('report:generate')
@@ -560,7 +560,7 @@ Schedule::command('report:generate')
     ->emailOutputTo('taylor@example.com');
 ```
 
-وإذا أردت إرسال المخرجات بالبريد فقط عندما ينتهي أمر Artisan أو أمر النظام المجدول برمز خروج غير صفري، فاستخدم التابع `emailOutputOnFailure`:
+وإذا أردت إرسال المخرجات بالبريد فقط عندما ينتهي أمر Artisan أو أمر النظام المجدول برمز خروج غير صفري، فاستخدم الدالة `emailOutputOnFailure`:
 
 ```php
 Schedule::command('report:generate')
@@ -569,12 +569,12 @@ Schedule::command('report:generate')
 ```
 
 > [!WARNING]
-> التوابع `emailOutputTo` و`emailOutputOnFailure` و`sendOutputTo` و`appendOutputTo` خاصة بالتابعين `command` و`exec` فقط.
+> الدوال `emailOutputTo` و`emailOutputOnFailure` و`sendOutputTo` و`appendOutputTo` خاصة بالدالتين `command` و`exec` فقط.
 
 <a name="task-hooks"></a>
-## خطافات المهام
+## الـ hooks الخاصة بالمهام
 
-باستخدام التابعين `before` و`after`، يمكنك تحديد شيفرة تُنفَّذ قبل تنفيذ المهمة المجدولة وبعده:
+باستخدام الدالتين `before` و`after`، يمكنك تحديد شيفرة تُنفَّذ قبل تنفيذ المهمة المجدولة وبعده:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -589,7 +589,7 @@ Schedule::command('emails:send')
     });
 ```
 
-يتيح لك التابعان `onSuccess` و`onFailure` تحديد شيفرة تُنفَّذ إذا نجحت المهمة المجدولة أو فشلت. ويعني الفشل أن أمر Artisan أو أمر النظام المجدول انتهى برمز خروج غير صفري:
+يتيح لك الدالتان `onSuccess` و`onFailure` تحديد شيفرة تُنفَّذ إذا نجحت المهمة المجدولة أو فشلت. ويعني الفشل أن أمر Artisan أو أمر النظام المجدول انتهى برمز خروج غير صفري:
 
 ```php
 Schedule::command('emails:send')
@@ -602,7 +602,7 @@ Schedule::command('emails:send')
     });
 ```
 
-وإذا كانت هناك مخرجات متاحة من أمرك، فيمكنك الوصول إليها في الخطافات `after` أو `onSuccess` أو `onFailure` بتحديد النوع (type-hint) `Illuminate\Support\Stringable` للوسيط `$output` في تعريف الدالة المغلقة للخطاف:
+وإذا كانت هناك مخرجات متاحة من أمرك، فيمكنك الوصول إليها في الـ hooks `after` أو `onSuccess` أو `onFailure` بتحديد النوع (type-hint) `Illuminate\Support\Stringable` للوسيط `$output` في تعريف الـ closure الخاص بالـ hook:
 
 ```php
 use Illuminate\Support\Stringable;
@@ -618,9 +618,9 @@ Schedule::command('emails:send')
 ```
 
 <a name="pinging-urls"></a>
-#### إرسال ping إلى الروابط
+#### إرسال ping إلى الـ URLs
 
-باستخدام التابعين `pingBefore` و`thenPing`، يمكن للمجدول إرسال ping تلقائيًا إلى رابط URL معيّن قبل تنفيذ المهمة أو بعده. ويفيد ذلك في إخطار خدمة خارجية، مثل [Envoyer](https://envoyer.io)، بأن مهمتك المجدولة على وشك البدء أو انتهى تنفيذها:
+باستخدام الدالتين `pingBefore` و`thenPing`، يمكن للـ scheduler إرسال ping تلقائيًا إلى URL معيّن قبل تنفيذ المهمة أو بعده. ويفيد ذلك في إخطار خدمة خارجية، مثل [Envoyer](https://envoyer.io)، بأن مهمتك المجدولة على وشك البدء أو انتهى تنفيذها:
 
 ```php
 Schedule::command('emails:send')
@@ -629,7 +629,7 @@ Schedule::command('emails:send')
     ->thenPing($url);
 ```
 
-ويمكن استخدام التابعين `pingOnSuccess` و`pingOnFailure` لإرسال ping إلى رابط URL معيّن فقط إذا نجحت المهمة أو فشلت. ويعني الفشل أن أمر Artisan أو أمر النظام المجدول انتهى برمز خروج غير صفري:
+ويمكن استخدام الدالتين `pingOnSuccess` و`pingOnFailure` لإرسال ping إلى URL معيّن فقط إذا نجحت المهمة أو فشلت. ويعني الفشل أن أمر Artisan أو أمر النظام المجدول انتهى برمز خروج غير صفري:
 
 ```php
 Schedule::command('emails:send')
@@ -638,7 +638,7 @@ Schedule::command('emails:send')
     ->pingOnFailure($failureUrl);
 ```
 
-ويمكن استخدام التوابع `pingBeforeIf` و`thenPingIf` و`pingOnSuccessIf` و`pingOnFailureIf` لإرسال ping إلى رابط URL معيّن فقط إذا كان شرط معيّن `true`:
+ويمكن استخدام الدوال `pingBeforeIf` و`thenPingIf` و`pingOnSuccessIf` و`pingOnFailureIf` لإرسال ping إلى URL معيّن فقط إذا كان شرط معيّن `true`:
 
 ```php
 Schedule::command('emails:send')
@@ -655,7 +655,7 @@ Schedule::command('emails:send')
 <a name="events"></a>
 ## الأحداث
 
-يُطلق Laravel مجموعة متنوعة من [الأحداث](/docs/{{version}}/events) أثناء عملية الجدولة. ويمكنك [تعريف مستمعين](/docs/{{version}}/events) لأي من الأحداث التالية:
+يعمل Laravel dispatch لمجموعة متنوعة من [الأحداث (event)](/docs/{{version}}/events) أثناء عملية الجدولة. ويمكنك [تعريف listeners](/docs/{{version}}/events) لأي من الأحداث التالية:
 
 <div class="overflow-auto">
 

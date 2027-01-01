@@ -1,21 +1,21 @@
-# الواجهة الأمامية
+# الـ frontend
 
 - [مقدمة](#introduction)
 - [استخدام PHP](#using-php)
     - [PHP وBlade](#php-and-blade)
     - [Livewire](#livewire)
-    - [حزم البداية](#php-starter-kits)
+    - [الـ starter kits](#php-starter-kits)
 - [استخدام React أو Svelte أو Vue](#using-react-svelte-or-vue)
     - [Inertia](#inertia)
-    - [حزم البداية](#inertia-starter-kits)
-- [تحزيم الأصول](#bundling-assets)
+    - [الـ starter kits](#inertia-starter-kits)
+- [الـ bundling للأصول](#bundling-assets)
 
 <a name="introduction"></a>
 ## مقدمة
 
-Laravel هو إطار عمل (framework) للواجهة الخلفية، ويوفّر جميع الميزات التي تحتاج إليها لبناء تطبيقات الويب الحديثة، مثل [التوجيه](/docs/{{version}}/routing) و[التحقق من الصحة](/docs/{{version}}/validation) و[التخزين المؤقت](/docs/{{version}}/cache) و[قوائم الانتظار](/docs/{{version}}/queues) و[تخزين الملفات](/docs/{{version}}/filesystem) وغيرها. ومع ذلك، نرى أن من المهم أن نقدّم للمطوّرين تجربة متكاملة وأنيقة تشمل الواجهتين الخلفية والأمامية، بما في ذلك طرق قوية لبناء الواجهة الأمامية لتطبيقك.
+Laravel هو إطار عمل (framework) للـ backend، ويوفّر جميع الميزات التي تحتاج إليها لبناء تطبيقات الويب الحديثة، مثل [الـ routing](/docs/{{version}}/routing) و[التحقق (validation)](/docs/{{version}}/validation) و[الـ caching](/docs/{{version}}/cache) و[الـ queues](/docs/{{version}}/queues) و[تخزين الملفات](/docs/{{version}}/filesystem) وغيرها. ومع ذلك، نرى أن من المهم أن نقدّم للمطوّرين تجربة متكاملة وأنيقة تشمل الـ backend والـ frontend، بما في ذلك طرق قوية لبناء الـ frontend لتطبيقك.
 
-هناك طريقتان رئيسيتان لتطوير الواجهة الأمامية عند بناء تطبيق باستخدام Laravel، ويعتمد اختيارك بينهما على ما إذا كنت تريد بناء الواجهة الأمامية باستخدام PHP أو باستخدام أطر عمل JavaScript مثل React وSvelte وVue. سنناقش كلا الخيارين أدناه لتتمكن من اتخاذ قرار مدروس بشأن أنسب طريقة لتطوير الواجهة الأمامية لتطبيقك.
+هناك طريقتان رئيسيتان لتطوير الـ frontend عند بناء تطبيق باستخدام Laravel، ويعتمد اختيارك بينهما على ما إذا كنت تريد بناء الـ frontend باستخدام PHP أو باستخدام أطر عمل JavaScript مثل React وSvelte وVue. سنناقش كلا الخيارين أدناه لتتمكن من اتخاذ قرار مدروس بشأن أنسب طريقة لتطوير الـ frontend لتطبيقك.
 
 <a name="using-php"></a>
 ## استخدام PHP
@@ -23,7 +23,7 @@ Laravel هو إطار عمل (framework) للواجهة الخلفية، ويو�
 <a name="php-and-blade"></a>
 ### PHP وBlade
 
-في الماضي، كانت معظم تطبيقات PHP تصيّر HTML للمتصفح باستخدام قوالب HTML بسيطة تتخللها عبارات `echo` الخاصة بـPHP، وهي تعرض بيانات جُلبت من قاعدة البيانات أثناء الطلب:
+في الماضي، كانت معظم تطبيقات PHP تعمل render لـ HTML للمتصفح باستخدام HTML templates بسيطة تتخللها عبارات `echo` الخاصة بـ PHP، وهي تعرض بيانات جُلبت من قاعدة البيانات أثناء الطلب (request):
 
 ```blade
 <div>
@@ -33,7 +33,7 @@ Laravel هو إطار عمل (framework) للواجهة الخلفية، ويو�
 </div>
 ```
 
-في Laravel، لا يزال بالإمكان تصيير HTML بهذه الطريقة باستخدام [العروض (views)](/docs/{{version}}/views) و[Blade](/docs/{{version}}/blade). Blade لغة قوالب خفيفة جدًا، توفّر صياغة قصيرة ومريحة لعرض البيانات والتكرار عليها وغير ذلك:
+في Laravel، لا يزال بالإمكان عمل render لـ HTML بهذه الطريقة باستخدام الـ [views](/docs/{{version}}/views) و[Blade](/docs/{{version}}/blade). Blade لغة templating خفيفة جدًا، توفّر صياغة (syntax) قصيرة ومريحة لعرض البيانات والتكرار عليها وغير ذلك:
 
 ```blade
 <div>
@@ -43,23 +43,23 @@ Laravel هو إطار عمل (framework) للواجهة الخلفية، ويو�
 </div>
 ```
 
-عند بناء التطبيقات بهذه الطريقة، تتلقى عمليات إرسال النماذج وتفاعلات الصفحة الأخرى عادةً مستند HTML جديدًا كليًا من الخادم، ويعيد المتصفح تصيير الصفحة بأكملها. وحتى اليوم، قد تناسب هذه الطريقة تطبيقات كثيرة تمامًا، فتُبنى واجهاتها الأمامية بقوالب Blade بسيطة.
+عند بناء التطبيقات بهذه الطريقة، تتلقى عمليات إرسال النماذج وتفاعلات الصفحة الأخرى عادةً مستند HTML جديدًا كليًا من الخادم (server)، ويعيد المتصفح عمل render للصفحة بأكملها. وحتى اليوم، قد تناسب هذه الطريقة تطبيقات كثيرة تمامًا، فتُبنى الـ frontends الخاصة بها بـ Blade templates بسيطة.
 
 <a name="growing-expectations"></a>
 #### توقعات متزايدة
 
-لكن مع نضج توقعات المستخدمين من تطبيقات الويب، وجد كثير من المطوّرين أنهم بحاجة إلى بناء واجهات أمامية أكثر ديناميكية، بتفاعلات أكثر سلاسة. ولهذا السبب، يختار بعض المطوّرين بناء الواجهة الأمامية لتطبيقهم باستخدام أطر عمل JavaScript مثل React وSvelte وVue.
+لكن مع نضج توقعات المستخدمين من تطبيقات الويب، وجد كثير من المطوّرين أنهم بحاجة إلى بناء frontends أكثر ديناميكية، بتفاعلات أكثر سلاسة. ولهذا السبب، يختار بعض المطوّرين بناء الـ frontend لتطبيقهم باستخدام أطر عمل (framework) JavaScript مثل React وSvelte وVue.
 
-وطوّر آخرون، ممن يفضّلون البقاء مع لغة الواجهة الخلفية التي يرتاحون إليها، حلولًا تتيح بناء واجهات مستخدم لتطبيقات ويب حديثة مع الاعتماد أساسًا على لغة الواجهة الخلفية التي اختاروها. ففي منظومة [Rails](https://rubyonrails.org/) مثلًا، أدى ذلك إلى ظهور مكتبات مثل [Turbo](https://turbo.hotwired.dev/) و[Hotwire](https://hotwired.dev/) و[Stimulus](https://stimulus.hotwired.dev/).
+وطوّر آخرون، ممن يفضّلون البقاء مع لغة الـ backend التي يرتاحون إليها، حلولًا تتيح بناء واجهات مستخدم لتطبيقات ويب حديثة مع الاعتماد أساسًا على لغة الـ backend التي اختاروها. ففي منظومة [Rails](https://rubyonrails.org/) مثلًا، أدى ذلك إلى ظهور مكتبات مثل [Turbo](https://turbo.hotwired.dev/) و[Hotwire](https://hotwired.dev/) و[Stimulus](https://stimulus.hotwired.dev/).
 
-وفي منظومة Laravel، أدت الحاجة إلى إنشاء واجهات أمامية حديثة وديناميكية باستخدام PHP أساسًا إلى ظهور [Laravel Livewire](https://livewire.laravel.com) و[Alpine.js](https://alpinejs.dev/).
+وفي منظومة Laravel، أدت الحاجة إلى إنشاء frontends حديثة وديناميكية باستخدام PHP أساسًا إلى ظهور [Laravel Livewire](https://livewire.laravel.com) و[Alpine.js](https://alpinejs.dev/).
 
 <a name="livewire"></a>
 ### Livewire
 
-[Laravel Livewire](https://livewire.laravel.com) إطار عمل لبناء واجهات أمامية مدعومة بـLaravel، تبدو ديناميكية وحديثة وحيّة تمامًا مثل الواجهات المبنية بأطر عمل JavaScript الحديثة كـReact وSvelte وVue.
+[Laravel Livewire](https://livewire.laravel.com) إطار عمل (framework) لبناء frontends مدعومة بـ Laravel، تبدو ديناميكية وحديثة وحيّة تمامًا مثل الـ frontends المبنية بأطر عمل JavaScript الحديثة كـ React وSvelte وVue.
 
-عند استخدام Livewire، تنشئ «مكوّنات» Livewire تصيّر جزءًا مستقلًا من واجهة المستخدم، وتتيح توابع وبيانات يمكن استدعاؤها والتفاعل معها من الواجهة الأمامية لتطبيقك. فعلى سبيل المثال، قد يبدو مكوّن «عدّاد» بسيط على النحو التالي:
+عند استخدام Livewire، تنشئ «components» في Livewire تعمل render لجزء مستقل من واجهة المستخدم، وتتيح دوال الصنف (method) وبيانات يمكن استدعاؤها والتفاعل معها من الـ frontend لتطبيقك. فعلى سبيل المثال، قد يبدو component «عدّاد» بسيط على النحو التالي:
 
 ```php
 <?php
@@ -84,32 +84,32 @@ new class extends Component
 
 ```
 
-كما ترى، يتيح لك Livewire كتابة سمات HTML جديدة مثل `wire:click` تربط الواجهة الأمامية لتطبيق Laravel بواجهته الخلفية. كما يمكنك عرض الحالة الحالية للمكوّن باستخدام تعبيرات Blade بسيطة.
+كما ترى، يتيح لك Livewire كتابة سمات (attribute) HTML جديدة مثل `wire:click` تربط الـ frontend والـ backend في تطبيق Laravel. كما يمكنك عرض الحالة (state) الحالية للـ component باستخدام تعبيرات (expression) Blade بسيطة.
 
-بالنسبة إلى كثيرين، غيّر Livewire تطوير الواجهات الأمامية مع Laravel جذريًا، إذ يتيح لهم البقاء ضمن بيئة Laravel المريحة أثناء بناء تطبيقات ويب حديثة وديناميكية. وعادةً ما يستخدم المطوّرون الذين يعتمدون Livewire مكتبة [Alpine.js](https://alpinejs.dev/) أيضًا لإضافة «لمسات» من JavaScript إلى الواجهة الأمامية في المواضع التي تحتاج إليه فقط، مثل تصيير نافذة حوار.
+بالنسبة إلى كثيرين، غيّر Livewire تطوير الـ frontends مع Laravel جذريًا، إذ يتيح لهم البقاء ضمن بيئة Laravel المريحة أثناء بناء تطبيقات ويب حديثة وديناميكية. وعادةً ما يستخدم المطوّرون الذين يعتمدون Livewire مكتبة [Alpine.js](https://alpinejs.dev/) أيضًا لإضافة «لمسات» من JavaScript إلى الـ frontend في المواضع التي تحتاج إليه فقط، مثل عمل render لنافذة حوار.
 
-إذا كنت جديدًا على Laravel، فنوصيك بأن تتعرف أولًا على الاستخدام الأساسي لـ[العروض (views)](/docs/{{version}}/views) و[Blade](/docs/{{version}}/blade). ثم راجع [توثيق Laravel Livewire](https://livewire.laravel.com/docs) الرسمي لتتعلم كيف ترتقي بتطبيقك بمكوّنات Livewire التفاعلية.
+إذا كنت جديدًا على Laravel، فنوصيك بأن تتعرف أولًا على الاستخدام الأساسي للـ [views](/docs/{{version}}/views) و[Blade](/docs/{{version}}/blade). ثم راجع [توثيق Laravel Livewire](https://livewire.laravel.com/docs) الرسمي لتتعلم كيف ترتقي بتطبيقك بالـ components التفاعلية في Livewire.
 
 <a name="php-starter-kits"></a>
-### حزم البداية
+### الـ starter kits
 
-إذا أردت بناء الواجهة الأمامية باستخدام PHP وLivewire، فيمكنك الاستفادة من [حزمة البداية الخاصة بـLivewire](/docs/{{version}}/starter-kits) لتسريع بدء تطوير تطبيقك.
+إذا أردت بناء الـ frontend باستخدام PHP وLivewire، فيمكنك الاستفادة من [الـ starter kit الخاص بـ Livewire](/docs/{{version}}/starter-kits) لتسريع بدء تطوير تطبيقك.
 
 <a name="using-react-svelte-or-vue"></a>
 ## استخدام React أو Svelte أو Vue
 
-مع أن بناء واجهات أمامية حديثة ممكن باستخدام Laravel وLivewire، لا يزال كثير من المطوّرين يفضّلون الاستفادة من قوة إطار عمل JavaScript مثل React أو Svelte أو Vue. فهذا يتيح لهم الاستفادة من المنظومة الغنية لحزم JavaScript وأدواتها المتاحة عبر NPM.
+مع أن بناء واجهات أمامية حديثة ممكن باستخدام Laravel وLivewire، لا يزال كثير من المطوّرين يفضّلون الاستفادة من قوة إطار عمل (framework) JavaScript مثل React أو Svelte أو Vue. فهذا يتيح لهم الاستفادة من المنظومة الغنية لـ JavaScript packages وأدواتها المتاحة عبر NPM.
 
-لكن من دون أدوات إضافية، سيضعنا الجمع بين Laravel وReact أو Svelte أو Vue أمام مشكلات معقدة متنوعة، مثل التوجيه من جهة العميل وتعبئة البيانات (data hydration) والمصادقة. وغالبًا ما يُبسَّط التوجيه من جهة العميل باستخدام أطر عمل React / Svelte / Vue التي تفرض أسلوبًا محددًا (opinionated) مثل [Next](https://nextjs.org/) و[Nuxt](https://nuxt.com/)، إلا أن تعبئة البيانات والمصادقة تبقيان مشكلتين معقدتين ومرهقتين عند الجمع بين إطار عمل خلفي مثل Laravel وهذه الأطر الأمامية.
+لكن من دون أدوات إضافية، سيضعنا الجمع بين Laravel وReact أو Svelte أو Vue أمام مشكلات معقدة متنوعة، مثل الـ routing من جهة العميل (client) والـ data hydration والمصادقة (authentication). وغالبًا ما يُبسَّط الـ routing من جهة العميل باستخدام أطر عمل React / Svelte / Vue التي تفرض أسلوبًا محددًا (opinionated) مثل [Next](https://nextjs.org/) و[Nuxt](https://nuxt.com/)، إلا أن الـ data hydration والمصادقة تبقيان مشكلتين معقدتين ومرهقتين عند الجمع بين إطار عمل للـ backend مثل Laravel وأطر عمل الـ frontend هذه.
 
 إضافة إلى ذلك، يجد المطوّرون أنفسهم مضطرين إلى صيانة مستودعين برمجيين منفصلين، وغالبًا ما يحتاجون إلى تنسيق الصيانة والإصدارات والنشر في كليهما. ومع أن هذه المشكلات ليست مستعصية، فإننا لا نعتقد أن هذه طريقة منتجة أو ممتعة لتطوير التطبيقات.
 
 <a name="inertia"></a>
 ### Inertia
 
-لحسن الحظ، يجمع لك Laravel أفضل ما في الطريقتين. يسدّ [Inertia](https://inertiajs.com) الفجوة بين تطبيق Laravel وواجهتك الأمامية الحديثة المبنية بـReact أو Svelte أو Vue، فيتيح لك بناء واجهات أمامية حديثة متكاملة باستخدام React أو Svelte أو Vue، مع الاستفادة من مسارات Laravel ومتحكّماته في التوجيه وتعبئة البيانات والمصادقة، وكل ذلك داخل مستودع برمجي واحد. وبهذه الطريقة يمكنك التمتع بكامل قوة Laravel وReact / Svelte / Vue دون أن تقيّد إمكانيات أي منهما.
+لحسن الحظ، يجمع لك Laravel أفضل ما في الطريقتين. يسدّ [Inertia](https://inertiajs.com) الفجوة بين تطبيق Laravel والـ frontend الحديث المبني بـ React أو Svelte أو Vue، فيتيح لك بناء frontends حديثة متكاملة باستخدام React أو Svelte أو Vue، مع الاستفادة من الـ routes والـ controllers في Laravel من أجل الـ routing والـ data hydration والمصادقة (authentication)، وكل ذلك داخل مستودع برمجي واحد. وبهذه الطريقة يمكنك التمتع بكامل قوة Laravel وReact / Svelte / Vue دون أن تقيّد إمكانيات أي منهما.
 
-بعد تثبيت Inertia في تطبيق Laravel، ستكتب المسارات والمتحكّمات كالمعتاد. لكن بدلًا من إرجاع قالب Blade من المتحكّم، سترجع صفحة Inertia:
+بعد تثبيت Inertia في تطبيق Laravel، ستكتب الـ routes والـ controllers كالمعتاد. لكن بدلًا من إرجاع Blade template من الـ controller، سترجع صفحة Inertia:
 
 ```php
 <?php
@@ -134,7 +134,7 @@ class UserController extends Controller
 }
 ```
 
-تقابل صفحة Inertia مكوّن React أو Svelte أو Vue، وتُخزَّن عادةً في المجلد `resources/js/pages` من تطبيقك. وتُستخدم البيانات الممرَّرة إلى الصفحة عبر التابع `Inertia::render` لتعبئة «خصائص» (props) مكوّن الصفحة:
+تقابل صفحة Inertia الـ component في React أو Svelte أو Vue، وتُخزَّن عادةً في المجلد `resources/js/pages` من تطبيقك. وتُستخدم البيانات الممرَّرة إلى الصفحة عبر الدالة `Inertia::render` لعمل hydrate للـ props في الـ component الخاص بالصفحة:
 
 ```jsx
 import Layout from '@/layouts/authenticated';
@@ -151,25 +151,25 @@ export default function Show({ user }) {
 }
 ```
 
-كما ترى، يتيح لك Inertia الاستفادة من كامل قوة React أو Svelte أو Vue عند بناء الواجهة الأمامية، ويوفّر في الوقت نفسه جسرًا خفيفًا بين واجهتك الخلفية المدعومة بـLaravel وواجهتك الأمامية المدعومة بـJavaScript.
+كما ترى، يتيح لك Inertia الاستفادة من كامل قوة React أو Svelte أو Vue عند بناء الـ frontend، ويوفّر في الوقت نفسه جسرًا خفيفًا بين الـ backend المدعوم بـ Laravel والـ frontend المدعوم بـ JavaScript.
 
-#### التصيير من جهة الخادم
+#### الـ server-side rendering
 
-إذا كان ترددك في اعتماد Inertia سببه أن تطبيقك يحتاج إلى التصيير من جهة الخادم (server-side rendering)، فلا داعي للقلق. يوفّر Inertia [دعمًا للتصيير من جهة الخادم](https://inertiajs.com/server-side-rendering). وعند نشر تطبيقك عبر [Laravel Cloud](https://cloud.laravel.com) أو [Laravel Forge](https://forge.laravel.com)، يصبح ضمان بقاء عملية التصيير من جهة الخادم الخاصة بـInertia قيد التشغيل دائمًا أمرًا سهلًا جدًا.
+إذا كان ترددك في اعتماد Inertia سببه أن تطبيقك يحتاج إلى الـ server-side rendering، فلا داعي للقلق. يوفّر Inertia [دعمًا للـ server-side rendering](https://inertiajs.com/server-side-rendering). وعند نشر تطبيقك عبر [Laravel Cloud](https://cloud.laravel.com) أو [Laravel Forge](https://forge.laravel.com)، يصبح ضمان بقاء عملية الـ server-side rendering الخاصة بـ Inertia قيد التشغيل دائمًا أمرًا سهلًا جدًا.
 
 <a name="inertia-starter-kits"></a>
-### حزم البداية
+### الـ starter kits
 
-إذا أردت بناء الواجهة الأمامية باستخدام Inertia وReact / Svelte / Vue، فيمكنك الاستفادة من [حزم البداية للتطبيقات بـReact أو Svelte أو Vue](/docs/{{version}}/starter-kits) لتسريع بدء تطوير تطبيقك. وتهيّئ جميع حزم البداية هذه تدفق المصادقة في الواجهتين الخلفية والأمامية باستخدام Inertia وReact / Svelte / Vue و[Tailwind](https://tailwindcss.com) و[Vite](https://vitejs.dev)، لتتمكن من البدء في بناء فكرتك الكبيرة التالية.
+إذا أردت بناء الـ frontend باستخدام Inertia وReact / Svelte / Vue، فيمكنك الاستفادة من [الـ starter kits للتطبيقات بـ React أو Svelte أو Vue](/docs/{{version}}/starter-kits) لتسريع بدء تطوير تطبيقك. وتهيّئ جميع الـ starter kits هذه تدفق المصادقة (authentication) في الـ backend والـ frontend باستخدام Inertia وReact / Svelte / Vue و[Tailwind](https://tailwindcss.com) و[Vite](https://vitejs.dev)، لتتمكن من البدء في بناء فكرتك الكبيرة التالية.
 
 <a name="bundling-assets"></a>
-## تحزيم الأصول
+## الـ bundling للأصول
 
-سواء اخترت تطوير الواجهة الأمامية باستخدام Blade وLivewire أو باستخدام React / Svelte / Vue وInertia، فمن المرجح أنك ستحتاج إلى تحزيم ملفات CSS الخاصة بتطبيقك في أصول (assets) جاهزة لبيئة الإنتاج. وبالطبع، إذا اخترت بناء الواجهة الأمامية بـReact أو Svelte أو Vue، فستحتاج أيضًا إلى تحزيم مكوّناتك في أصول JavaScript جاهزة للمتصفح.
+سواء اخترت تطوير الـ frontend باستخدام Blade وLivewire أو باستخدام React / Svelte / Vue وInertia، فمن المرجح أنك ستحتاج إلى عمل bundle لملفات CSS الخاصة بتطبيقك في أصول (asset) جاهزة لبيئة الإنتاج. وبالطبع، إذا اخترت بناء الـ frontend بـ React أو Svelte أو Vue، فستحتاج أيضًا إلى عمل bundle للـ components في أصول JavaScript جاهزة للمتصفح.
 
-افتراضيًا، يستخدم Laravel أداة [Vite](https://vitejs.dev) لتحزيم الأصول. يوفّر Vite أوقات بناء فائقة السرعة، واستبدالًا شبه لحظي للوحدات (Hot Module Replacement أو HMR) أثناء التطوير المحلي. وفي جميع تطبيقات Laravel الجديدة، بما فيها تلك التي تستخدم [حزم البداية](/docs/{{version}}/starter-kits)، ستجد الملف `vite.config.js` الذي يحمّل إضافة Laravel Vite الخفيفة التي تجعل استخدام Vite مع تطبيقات Laravel ممتعًا.
+افتراضيًا، يستخدم Laravel أداة [Vite](https://vitejs.dev) لعمل bundle للأصول. يوفّر Vite أوقات بناء فائقة السرعة، والـ Hot Module Replacement (HMR) شبه اللحظي أثناء التطوير المحلي. وفي جميع تطبيقات Laravel الجديدة، بما فيها تلك التي تستخدم [الـ starter kits](/docs/{{version}}/starter-kits)، ستجد الملف `vite.config.js` الذي يحمّل الـ plugin الخفيف الخاص بـ Laravel Vite، وهو الـ plugin الذي يجعل استخدام Vite مع تطبيقات Laravel ممتعًا.
 
-أسرع طريقة للبدء مع Laravel وVite هي بدء تطوير تطبيقك باستخدام [حزم بداية التطبيقات لدينا](/docs/{{version}}/starter-kits)، التي تسرّع بدء تطبيقك بتوفير هيكل المصادقة للواجهتين الأمامية والخلفية.
+أسرع طريقة للبدء مع Laravel وVite هي بدء تطوير تطبيقك باستخدام [الـ starter kits للتطبيقات لدينا](/docs/{{version}}/starter-kits)، التي تسرّع بدء تطبيقك بتوفير هيكل المصادقة (authentication) للـ frontend والـ backend.
 
 > [!NOTE]
-> لمزيد من التفاصيل حول استخدام Vite مع Laravel، راجع [التوثيق المخصص لتحزيم الأصول وتصريفها](/docs/{{version}}/vite).
+> لمزيد من التفاصيل حول استخدام Vite مع Laravel، راجع [التوثيق المخصص لعمل bundle للأصول وتصريفها (compile)](/docs/{{version}}/vite).

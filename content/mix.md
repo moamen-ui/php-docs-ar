@@ -6,9 +6,9 @@
 ## مقدمة
 
 > [!WARNING]
-> Laravel Mix حزمة قديمة لم تعد تحظى بصيانة نشطة. يمكنك استخدام [Vite](/docs/{{version}}/vite) بديلًا حديثًا.
+> Laravel Mix package قديم لم يعد يحظى بصيانة نشطة. يمكنك استخدام [Vite](/docs/{{version}}/vite) بديلًا حديثًا.
 
-يوفّر [Laravel Mix](https://github.com/laravel-mix/laravel-mix)، وهو حزمة طوّرها مؤسس [Laracasts](https://laracasts.com) جيفري واي (Jeffrey Way)، واجهة برمجية سلسة (fluent) لتعريف خطوات البناء في [webpack](https://webpack.js.org) لتطبيق Laravel الخاص بك، باستخدام عدد من معالجات CSS وJavaScript المسبقة الشائعة.
+يوفّر [Laravel Mix](https://github.com/laravel-mix/laravel-mix)، وهو package طوّره مؤسس [Laracasts](https://laracasts.com) جيفري واي (Jeffrey Way)، API سلسًا (fluent) لتعريف خطوات البناء في [webpack](https://webpack.js.org) لتطبيق Laravel الخاص بك، باستخدام عدد من معالجات CSS وJavaScript المسبقة الشائعة.
 
 بعبارة أخرى، يجعل Mix تصريف (compile) ملفات CSS وJavaScript في تطبيقك وتصغيرها (minify) أمرًا في غاية السهولة. ومن خلال تسلسل الاستدعاءات البسيط، يمكنك تعريف خط معالجة الأصول (asset pipeline) بصورة سلسة. على سبيل المثال:
 

@@ -8,7 +8,7 @@
     - [الإعداد المسبق](#setup)
     - [المتغيرات](#variables)
     - [القصص](#stories)
-    - [الخطافات](#completion-hooks)
+    - [الـ hooks](#completion-hooks)
 - [تشغيل المهام](#running-tasks)
     - [تأكيد تنفيذ المهمة](#confirming-task-execution)
 - [الإشعارات](#notifications)
@@ -20,12 +20,12 @@
 <a name="introduction"></a>
 ## مقدمة
 
-[Laravel Envoy](https://github.com/laravel/envoy) أداة لتنفيذ المهام الشائعة التي تشغّلها على خوادمك البعيدة. باستخدام صياغة (syntax) على غرار [Blade](/docs/{{version}}/blade)، يمكنك بسهولة إعداد مهام للنشر وأوامر Artisan وغيرها. يدعم Envoy حاليًا نظامي التشغيل Mac وLinux فقط، لكن يمكن تشغيله على Windows باستخدام [WSL2](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+[Laravel Envoy](https://github.com/laravel/envoy) أداة لتنفيذ المهام الشائعة التي تشغّلها على خوادمك (server) البعيدة. باستخدام صياغة (syntax) على غرار [Blade](/docs/{{version}}/blade)، يمكنك بسهولة إعداد مهام للنشر وأوامر Artisan وغيرها. يدعم Envoy حاليًا نظامي التشغيل Mac وLinux فقط، لكن يمكن تشغيله على Windows باستخدام [WSL2](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
 
 <a name="installation"></a>
 ## التثبيت
 
-ثبّت Envoy أولًا في مشروعك باستخدام مدير الحزم Composer:
+ثبّت Envoy أولًا في مشروعك باستخدام مدير الـ packages Composer:
 
 ```shell
 composer require laravel/envoy --dev
@@ -43,7 +43,7 @@ php vendor/bin/envoy
 <a name="defining-tasks"></a>
 ### تعريف المهام
 
-المهام هي اللبنة الأساسية في Envoy. تحدّد المهمة أوامر الصدفة (shell) التي يجب أن تُنفَّذ على خوادمك البعيدة عند استدعاء المهمة. فمثلًا، يمكنك تعريف مهمة تنفّذ الأمر `php artisan queue:restart` على جميع الخوادم التي تشغّل عمّال قوائم الانتظار في تطبيقك.
+المهام هي اللبنة الأساسية في Envoy. تحدّد المهمة أوامر الصدفة (shell) التي يجب أن تُنفَّذ على خوادمك (server) البعيدة عند استدعاء المهمة. فمثلًا، يمكنك تعريف مهمة تنفّذ الأمر `php artisan queue:restart` على جميع الخوادم التي تشغّل الـ queue workers في تطبيقك.
 
 يجب تعريف جميع مهام Envoy في ملف `Envoy.blade.php` في جذر تطبيقك. إليك مثالًا للبدء:
 
@@ -61,7 +61,7 @@ php vendor/bin/envoy
 <a name="local-tasks"></a>
 #### المهام المحلية
 
-يمكنك إجبار سكربت على العمل على حاسوبك المحلي بتحديد عنوان IP الخاص بالخادم على أنه `127.0.0.1`:
+يمكنك إجبار سكربت على العمل على حاسوبك المحلي بتحديد عنوان IP الخاص بالخادم (server) على أنه `127.0.0.1`:
 
 ```blade
 @servers(['localhost' => '127.0.0.1'])
@@ -70,7 +70,7 @@ php vendor/bin/envoy
 <a name="importing-envoy-tasks"></a>
 #### استيراد مهام Envoy
 
-باستخدام التوجيه (directive) `@import` يمكنك استيراد ملفات Envoy أخرى لتُضاف قصصها (stories) ومهامها إلى ملفك. بعد استيراد الملفات، يمكنك تنفيذ المهام التي تحتوي عليها كما لو كانت معرّفة في ملف Envoy الخاص بك:
+باستخدام الـ directive `@import` يمكنك استيراد ملفات Envoy أخرى لتُضاف قصصها (stories) ومهامها إلى ملفك. بعد استيراد الملفات، يمكنك تنفيذ المهام التي تحتوي عليها كما لو كانت معرّفة في ملف Envoy الخاص بك:
 
 ```blade
 @import('vendor/package/Envoy.blade.php')
@@ -79,7 +79,7 @@ php vendor/bin/envoy
 <a name="multiple-servers"></a>
 ### الخوادم المتعددة
 
-يتيح لك Envoy تشغيل مهمة على عدة خوادم بسهولة. أضف أولًا خوادم إضافية إلى التصريح `@servers`، وأعطِ كل خادم اسمًا فريدًا. بعد تعريف الخوادم الإضافية، يمكنك سرد كل خادم في المصفوفة `on` الخاصة بالمهمة:
+يتيح لك Envoy تشغيل مهمة على عدة خوادم (server) بسهولة. أضف أولًا خوادم إضافية إلى التصريح `@servers`، وأعطِ كل خادم اسمًا فريدًا. بعد تعريف الخوادم الإضافية، يمكنك سرد كل خادم في المصفوفة `on` الخاصة بالمهمة:
 
 ```blade
 @servers(['web-1' => '192.168.1.1', 'web-2' => '192.168.1.2'])
@@ -94,7 +94,7 @@ php vendor/bin/envoy
 <a name="parallel-execution"></a>
 #### التنفيذ المتوازي
 
-افتراضيًا، تُنفَّذ المهام على كل خادم بالتسلسل. أي إن المهمة تنتهي من العمل على الخادم الأول قبل أن تبدأ على الخادم الثاني. إذا أردت تشغيل مهمة على عدة خوادم بالتوازي، فأضف الخيار `parallel` إلى تعريف المهمة:
+افتراضيًا، تُنفَّذ المهام على كل خادم (server) بالتسلسل. أي إن المهمة تنتهي من العمل على الخادم الأول قبل أن تبدأ على الخادم الثاني. إذا أردت تشغيل مهمة على عدة خوادم بالتوازي، فأضف الخيار `parallel` إلى تعريف المهمة:
 
 ```blade
 @servers(['web-1' => '192.168.1.1', 'web-2' => '192.168.1.2'])
@@ -109,7 +109,7 @@ php vendor/bin/envoy
 <a name="setup"></a>
 ### الإعداد المسبق
 
-قد تحتاج أحيانًا إلى تنفيذ شيفرة PHP أيًّا كانت قبل تشغيل مهام Envoy. يمكنك استخدام التوجيه `@setup` لتعريف كتلة من شيفرة PHP تُنفَّذ قبل مهامك:
+قد تحتاج أحيانًا إلى تنفيذ شيفرة PHP أيًّا كانت قبل تشغيل مهام Envoy. يمكنك استخدام الـ directive `@setup` لتعريف كتلة من شيفرة PHP تُنفَّذ قبل مهامك:
 
 ```blade
 @setup
@@ -117,7 +117,7 @@ php vendor/bin/envoy
 @endsetup
 ```
 
-إذا احتجت إلى تضمين ملفات PHP أخرى قبل تنفيذ مهمتك، فيمكنك استخدام التوجيه `@include` في أعلى ملف `Envoy.blade.php`:
+إذا احتجت إلى تضمين ملفات PHP أخرى قبل تنفيذ مهمتك، فيمكنك استخدام الـ directive `@include` في أعلى ملف `Envoy.blade.php`:
 
 ```blade
 @include('vendor/autoload.php')
@@ -130,13 +130,13 @@ php vendor/bin/envoy
 <a name="variables"></a>
 ### المتغيرات
 
-عند الحاجة، يمكنك تمرير وسائط إلى مهام Envoy بتحديدها في سطر الأوامر عند استدعاء Envoy:
+عند الحاجة، يمكنك تمرير وسائط (argument) إلى مهام Envoy بتحديدها في سطر الأوامر عند استدعاء Envoy:
 
 ```shell
 php vendor/bin/envoy run deploy --branch=master
 ```
 
-يمكنك الوصول إلى هذه الخيارات داخل مهامك باستخدام صياغة «الطباعة» (echo) في Blade. ويمكنك أيضًا تعريف عبارات `if` وحلقات تكرار من Blade داخل مهامك. فمثلًا، لنتحقق من وجود المتغير `$branch` قبل تنفيذ الأمر `git pull`:
+يمكنك الوصول إلى هذه الخيارات داخل مهامك باستخدام صياغة (syntax) «الطباعة» (echo) في Blade. ويمكنك أيضًا تعريف عبارات `if` وحلقات تكرار من Blade داخل مهامك. فمثلًا، لنتحقق من وجود المتغير `$branch` قبل تنفيذ الأمر `git pull`:
 
 ```blade
 @servers(['web' => ['user@192.168.1.1']])
@@ -183,16 +183,16 @@ php vendor/bin/envoy run deploy
 ```
 
 <a name="completion-hooks"></a>
-### الخطافات
+### الـ hooks
 
-يُنفَّذ عدد من الخطافات (hooks) عند تشغيل المهام والقصص. أنواع الخطافات التي يدعمها Envoy هي `@before` و`@after` و`@error` و`@success` و`@finished`. تُفسَّر كل الشيفرة داخل هذه الخطافات على أنها PHP وتُنفَّذ محليًا، لا على الخوادم البعيدة التي تتعامل معها مهامك.
+تُنفَّذ عدة hooks عند تشغيل المهام والقصص. أنواع الـ hooks التي يدعمها Envoy هي `@before` و`@after` و`@error` و`@success` و`@finished`. تُفسَّر كل الشيفرة داخل هذه الـ hooks على أنها PHP وتُنفَّذ محليًا، لا على الخوادم (server) البعيدة التي تتعامل معها مهامك.
 
-يمكنك تعريف أي عدد تريده من كل نوع من هذه الخطافات. وستُنفَّذ بالترتيب الذي تظهر به في سكربت Envoy.
+يمكنك تعريف أي عدد تريده من كل نوع من هذه الـ hooks. وستُنفَّذ بالترتيب الذي تظهر به في سكربت Envoy.
 
 <a name="hook-before"></a>
 #### `@before`
 
-قبل تنفيذ كل مهمة، تُنفَّذ جميع خطافات `@before` المسجلة في سكربت Envoy. تتلقى خطافات `@before` اسم المهمة التي ستُنفَّذ:
+قبل تنفيذ كل مهمة، تُنفَّذ جميع الـ hooks `@before` المسجلة في سكربت Envoy. تتلقى الـ hooks `@before` اسم المهمة التي ستُنفَّذ:
 
 ```blade
 @before
@@ -205,7 +205,7 @@ php vendor/bin/envoy run deploy
 <a name="completion-after"></a>
 #### `@after`
 
-بعد تنفيذ كل مهمة، تُنفَّذ جميع خطافات `@after` المسجلة في سكربت Envoy. تتلقى خطافات `@after` اسم المهمة التي نُفِّذت:
+بعد تنفيذ كل مهمة، تُنفَّذ جميع الـ hooks `@after` المسجلة في سكربت Envoy. تتلقى الـ hooks `@after` اسم المهمة التي نُفِّذت:
 
 ```blade
 @after
@@ -218,7 +218,7 @@ php vendor/bin/envoy run deploy
 <a name="completion-error"></a>
 #### `@error`
 
-بعد كل فشل لمهمة (أي انتهائها برمز حالة أكبر من `0`)، تُنفَّذ جميع خطافات `@error` المسجلة في سكربت Envoy. تتلقى خطافات `@error` اسم المهمة التي نُفِّذت:
+بعد كل فشل لمهمة (أي انتهائها برمز حالة أكبر من `0`)، تُنفَّذ جميع الـ hooks `@error` المسجلة في سكربت Envoy. تتلقى الـ hooks `@error` اسم المهمة التي نُفِّذت:
 
 ```blade
 @error
@@ -231,7 +231,7 @@ php vendor/bin/envoy run deploy
 <a name="completion-success"></a>
 #### `@success`
 
-إذا نُفِّذت جميع المهام دون أخطاء، تُنفَّذ جميع خطافات `@success` المسجلة في سكربت Envoy:
+إذا نُفِّذت جميع المهام دون أخطاء، تُنفَّذ جميع الـ hooks `@success` المسجلة في سكربت Envoy:
 
 ```blade
 @success
@@ -242,7 +242,7 @@ php vendor/bin/envoy run deploy
 <a name="completion-finished"></a>
 #### `@finished`
 
-بعد تنفيذ جميع المهام (بصرف النظر عن حالة الخروج)، تُنفَّذ جميع خطافات `@finished`. تتلقى خطافات `@finished` رمز حالة المهمة المنتهية، وقد يكون `null` أو عددًا صحيحًا (`integer`) أكبر من أو يساوي `0`:
+بعد تنفيذ جميع المهام (بصرف النظر عن حالة الخروج)، تُنفَّذ جميع الـ hooks `@finished`. تتلقى الـ hooks `@finished` رمز حالة المهمة المنتهية، وقد يكون `null` أو عددًا صحيحًا (`integer`) أكبر من أو يساوي `0`:
 
 ```blade
 @finished
@@ -255,7 +255,7 @@ php vendor/bin/envoy run deploy
 <a name="running-tasks"></a>
 ## تشغيل المهام
 
-لتشغيل مهمة أو قصة معرّفة في ملف `Envoy.blade.php` في تطبيقك، نفّذ الأمر `run` في Envoy ومرّر إليه اسم المهمة أو القصة التي تريد تنفيذها. سينفّذ Envoy المهمة ويعرض المخرجات القادمة من خوادمك البعيدة أثناء تشغيلها:
+لتشغيل مهمة أو قصة معرّفة في ملف `Envoy.blade.php` في تطبيقك، نفّذ الأمر `run` في Envoy ومرّر إليه اسم المهمة أو القصة التي تريد تنفيذها. سينفّذ Envoy المهمة ويعرض المخرجات القادمة من خوادمك (server) البعيدة أثناء تشغيلها:
 
 ```shell
 php vendor/bin/envoy run deploy
@@ -264,7 +264,7 @@ php vendor/bin/envoy run deploy
 <a name="confirming-task-execution"></a>
 ### تأكيد تنفيذ المهمة
 
-إذا أردت أن يُطلب منك التأكيد قبل تشغيل مهمة معينة على خوادمك، فأضف التوجيه `confirm` إلى تعريف المهمة. هذا الخيار مفيد خصوصًا في العمليات المدمّرة:
+إذا أردت أن يُطلب منك التأكيد قبل تشغيل مهمة معينة على خوادمك (server)، فأضف الـ directive `confirm` إلى تعريف المهمة. هذا الخيار مفيد خصوصًا في العمليات المدمّرة:
 
 ```blade
 @task('deploy', ['on' => 'web', 'confirm' => true])
@@ -280,9 +280,9 @@ php vendor/bin/envoy run deploy
 <a name="slack"></a>
 ### Slack
 
-يدعم Envoy إرسال الإشعارات إلى [Slack](https://slack.com) بعد تنفيذ كل مهمة. يقبل التوجيه `@slack` رابط URL لـwebhook في Slack واسم قناة أو مستخدم. يمكنك الحصول على رابط URL الخاص بالـwebhook بإنشاء تكامل «Incoming WebHooks» من لوحة تحكم Slack.
+يدعم Envoy إرسال الإشعارات إلى [Slack](https://slack.com) بعد تنفيذ كل مهمة. يقبل الـ directive `@slack` رابط URL لـ webhook في Slack واسم channel أو مستخدم. يمكنك الحصول على رابط URL الخاص بالـ webhook بإنشاء تكامل «Incoming WebHooks» من لوحة تحكم Slack.
 
-يجب أن تمرّر رابط URL الكامل للـwebhook وسيطًا أول إلى التوجيه `@slack`. أما الوسيط الثاني فيجب أن يكون اسم قناة (`#channel`) أو اسم مستخدم (`@user`):
+يجب أن تمرّر رابط URL الكامل للـ webhook وسيطًا (argument) أول إلى الـ directive `@slack`. أما الوسيط الثاني فيجب أن يكون اسم channel (`#channel`) أو اسم مستخدم (`@user`):
 
 ```blade
 @finished
@@ -290,7 +290,7 @@ php vendor/bin/envoy run deploy
 @endfinished
 ```
 
-افتراضيًا، سيرسل Envoy إلى قناة الإشعارات رسالة تصف المهمة التي نُفِّذت. لكن يمكنك استبدال هذه الرسالة برسالة مخصصة من عندك بتمرير وسيط ثالث إلى التوجيه `@slack`:
+افتراضيًا، سيرسل Envoy إلى الـ channel الخاص بالإشعارات رسالة تصف المهمة التي نُفِّذت. لكن يمكنك استبدال هذه الرسالة برسالة مخصصة من عندك بتمرير وسيط ثالث إلى الـ directive `@slack`:
 
 ```blade
 @finished
@@ -301,7 +301,7 @@ php vendor/bin/envoy run deploy
 <a name="discord"></a>
 ### Discord
 
-يدعم Envoy أيضًا إرسال الإشعارات إلى [Discord](https://discord.com) بعد تنفيذ كل مهمة. يقبل التوجيه `@discord` رابط URL لـwebhook في Discord ورسالة. يمكنك الحصول على رابط URL الخاص بالـwebhook بإنشاء «Webhook» في إعدادات الخادم واختيار القناة التي سينشر فيها. يجب أن تمرّر رابط URL الكامل للـwebhook إلى التوجيه `@discord`:
+يدعم Envoy أيضًا إرسال الإشعارات إلى [Discord](https://discord.com) بعد تنفيذ كل مهمة. يقبل الـ directive `@discord` رابط URL لـ webhook في Discord ورسالة. يمكنك الحصول على رابط URL الخاص بالـ webhook بإنشاء «Webhook» في إعدادات الخادم (Server Settings) واختيار الـ channel الذي سينشر فيه. يجب أن تمرّر رابط URL الكامل للـ webhook إلى الـ directive `@discord`:
 
 ```blade
 @finished
@@ -312,7 +312,7 @@ php vendor/bin/envoy run deploy
 <a name="telegram"></a>
 ### Telegram
 
-يدعم Envoy أيضًا إرسال الإشعارات إلى [Telegram](https://telegram.org) بعد تنفيذ كل مهمة. يقبل التوجيه `@telegram` معرّف بوت Telegram (Bot ID) ومعرّف محادثة (Chat ID). يمكنك الحصول على معرّف البوت بإنشاء بوت جديد باستخدام [BotFather](https://t.me/botfather). ويمكنك الحصول على معرّف محادثة صالح باستخدام [@username_to_id_bot](https://t.me/username_to_id_bot). يجب أن تمرّر معرّف البوت ومعرّف المحادثة كاملين إلى التوجيه `@telegram`:
+يدعم Envoy أيضًا إرسال الإشعارات إلى [Telegram](https://telegram.org) بعد تنفيذ كل مهمة. يقبل الـ directive `@telegram` معرّف بوت Telegram (Bot ID) ومعرّف محادثة (Chat ID). يمكنك الحصول على معرّف البوت بإنشاء بوت جديد باستخدام [BotFather](https://t.me/botfather). ويمكنك الحصول على معرّف محادثة صالح باستخدام [@username_to_id_bot](https://t.me/username_to_id_bot). يجب أن تمرّر معرّف البوت ومعرّف المحادثة كاملين إلى الـ directive `@telegram`:
 
 ```blade
 @finished
@@ -323,7 +323,7 @@ php vendor/bin/envoy run deploy
 <a name="microsoft-teams"></a>
 ### Microsoft Teams
 
-يدعم Envoy أيضًا إرسال الإشعارات إلى [Microsoft Teams](https://www.microsoft.com/en-us/microsoft-teams) بعد تنفيذ كل مهمة. يقبل التوجيه `@microsoftTeams` رابط Teams Webhook (مطلوب)، ورسالة، ولون المظهر (success أو info أو warning أو error)، ومصفوفة خيارات. يمكنك الحصول على رابط Teams Webhook بإنشاء [incoming webhook](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook) جديد. وتوفّر واجهة Teams البرمجية (API) سمات كثيرة أخرى لتخصيص مربع الرسالة، مثل العنوان والملخص والأقسام. يمكنك الاطلاع على مزيد من المعلومات في [توثيق Microsoft Teams](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using?tabs=cURL#example-of-connector-message). يجب أن تمرّر رابط URL الكامل للـwebhook إلى التوجيه `@microsoftTeams`:
+يدعم Envoy أيضًا إرسال الإشعارات إلى [Microsoft Teams](https://www.microsoft.com/en-us/microsoft-teams) بعد تنفيذ كل مهمة. يقبل الـ directive `@microsoftTeams` رابط Teams Webhook (مطلوب)، ورسالة، ولون المظهر (success أو info أو warning أو error)، ومصفوفة (array) خيارات. يمكنك الحصول على رابط Teams Webhook بإنشاء [incoming webhook](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook) جديد. ويوفّر الـ Teams API سمات (attribute) كثيرة أخرى لتخصيص مربع الرسالة، مثل العنوان والملخص والأقسام. يمكنك الاطلاع على مزيد من المعلومات في [توثيق Microsoft Teams](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using?tabs=cURL#example-of-connector-message). يجب أن تمرّر رابط URL الكامل للـ webhook إلى الـ directive `@microsoftTeams`:
 
 ```blade
 @finished

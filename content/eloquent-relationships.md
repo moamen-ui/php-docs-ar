@@ -2,69 +2,69 @@
 
 - [مقدمة](#introduction)
 - [تعريف العلاقات](#defining-relationships)
-    - [واحد إلى واحد / Has One](#one-to-one)
-    - [واحد إلى متعدد / Has Many](#one-to-many)
-    - [واحد إلى متعدد (عكسي) / Belongs To](#one-to-many-inverse)
-    - [واحد من متعدد](#has-one-of-many)
-    - [واحد عبر وسيط](#has-one-through)
-    - [متعدد عبر وسيط](#has-many-through)
-- [العلاقات المقيّدة بنطاق](#scoped-relationships)
-- [علاقات متعدد إلى متعدد](#many-to-many)
+    - [علاقة One to One / Has One](#one-to-one)
+    - [علاقة One to Many / Has Many](#one-to-many)
+    - [علاقة One to Many (عكسية) / Belongs To](#one-to-many-inverse)
+    - [علاقة Has One of Many](#has-one-of-many)
+    - [علاقة Has One Through](#has-one-through)
+    - [علاقة Has Many Through](#has-many-through)
+- [العلاقات المقيّدة بـ scope](#scoped-relationships)
+- [علاقات Many to Many](#many-to-many)
     - [جلب أعمدة الجدول الوسيط](#retrieving-intermediate-table-columns)
-    - [تصفية الاستعلامات عبر أعمدة الجدول الوسيط](#filtering-queries-via-intermediate-table-columns)
-    - [ترتيب الاستعلامات عبر أعمدة الجدول الوسيط](#ordering-queries-via-intermediate-table-columns)
-    - [تعريف نماذج مخصصة للجدول الوسيط](#defining-custom-intermediate-table-models)
-        - [تعبئة علاقات pivot تلقائيًا](#automatically-hydrating-pivot-relationships)
-- [العلاقات متعددة الأشكال](#polymorphic-relationships)
-    - [واحد إلى واحد (متعددة الأشكال)](#one-to-one-polymorphic-relations)
-    - [واحد إلى متعدد (متعددة الأشكال)](#one-to-many-polymorphic-relations)
-    - [واحد من متعدد (متعددة الأشكال)](#one-of-many-polymorphic-relations)
-    - [متعدد إلى متعدد (متعددة الأشكال)](#many-to-many-polymorphic-relations)
-    - [الأنواع المخصصة في العلاقات متعددة الأشكال](#custom-polymorphic-types)
+    - [تصفية الـ queries عبر أعمدة الجدول الوسيط](#filtering-queries-via-intermediate-table-columns)
+    - [ترتيب الـ queries عبر أعمدة الجدول الوسيط](#ordering-queries-via-intermediate-table-columns)
+    - [تعريف models مخصصة للجدول الوسيط](#defining-custom-intermediate-table-models)
+        - [عمل hydrate تلقائي لعلاقات pivot](#automatically-hydrating-pivot-relationships)
+- [علاقات Polymorphic](#polymorphic-relationships)
+    - [علاقة One to One (Polymorphic)](#one-to-one-polymorphic-relations)
+    - [علاقة One to Many (Polymorphic)](#one-to-many-polymorphic-relations)
+    - [علاقة One of Many (Polymorphic)](#one-of-many-polymorphic-relations)
+    - [علاقة Many to Many (Polymorphic)](#many-to-many-polymorphic-relations)
+    - [الأنواع المخصصة في علاقات Polymorphic](#custom-polymorphic-types)
 - [العلاقات الديناميكية](#dynamic-relationships)
-- [الاستعلام عن العلاقات](#querying-relations)
-    - [توابع العلاقات مقابل الخصائص الديناميكية](#relationship-methods-vs-dynamic-properties)
-    - [الاستعلام عن وجود العلاقة](#querying-relationship-existence)
-    - [الاستعلام عن غياب العلاقة](#querying-relationship-absence)
-    - [الاستعلام عن علاقات Morph To](#querying-morph-to-relationships)
-- [تجميع بيانات النماذج المرتبطة](#aggregating-related-models)
-    - [عدّ النماذج المرتبطة](#counting-related-models)
+- [عمل query عن العلاقات](#querying-relations)
+    - [دوال العلاقات مقابل الخصائص الديناميكية](#relationship-methods-vs-dynamic-properties)
+    - [عمل query عن وجود العلاقة](#querying-relationship-existence)
+    - [عمل query عن غياب العلاقة](#querying-relationship-absence)
+    - [عمل query عن علاقات Morph To](#querying-morph-to-relationships)
+- [تجميع بيانات الـ models المرتبطة](#aggregating-related-models)
+    - [عدّ الـ models المرتبطة](#counting-related-models)
     - [دوال التجميع الأخرى](#other-aggregate-functions)
-    - [عدّ النماذج المرتبطة في علاقات Morph To](#counting-related-models-on-morph-to-relationships)
-- [التحميل المبكر](#eager-loading)
-    - [تقييد التحميل المبكر](#constraining-eager-loads)
-    - [التحميل المبكر الكسول](#lazy-eager-loading)
-    - [التحميل المبكر التلقائي](#automatic-eager-loading)
-    - [منع التحميل الكسول](#preventing-lazy-loading)
-- [إدراج النماذج المرتبطة وتحديثها](#inserting-and-updating-related-models)
-    - [التابع `save`](#the-save-method)
-    - [التابع `create`](#the-create-method)
-    - [علاقات الانتماء (Belongs To)](#updating-belongs-to-relationships)
-    - [علاقات متعدد إلى متعدد](#updating-many-to-many-relationships)
-- [تحديث الطوابع الزمنية للنماذج الأب](#touching-parent-timestamps)
+    - [عدّ الـ models المرتبطة في علاقات Morph To](#counting-related-models-on-morph-to-relationships)
+- [الـ eager loading](#eager-loading)
+    - [تقييد الـ eager loading](#constraining-eager-loads)
+    - [الـ lazy eager loading](#lazy-eager-loading)
+    - [الـ eager loading التلقائي](#automatic-eager-loading)
+    - [منع الـ lazy loading](#preventing-lazy-loading)
+- [إدراج الـ models المرتبطة وتحديثها](#inserting-and-updating-related-models)
+    - [الدالة `save`](#the-save-method)
+    - [الدالة `create`](#the-create-method)
+    - [علاقات Belongs To](#updating-belongs-to-relationships)
+    - [علاقات Many to Many](#updating-many-to-many-relationships)
+- [تحديث الطوابع الزمنية للـ models الأب](#touching-parent-timestamps)
 
 <a name="introduction"></a>
 ## مقدمة
 
-غالبًا ما ترتبط جداول قاعدة البيانات ببعضها. فمثلًا، قد يحتوي منشور في مدونة على تعليقات كثيرة، وقد يرتبط الطلب بالمستخدم الذي أنشأه. يجعل Eloquent إدارة هذه العلاقات والتعامل معها أمرًا سهلًا، ويدعم مجموعة من العلاقات الشائعة:
+غالبًا ما ترتبط جداول قاعدة البيانات ببعضها. فمثلًا، قد يحتوي منشور في مدونة على تعليقات كثيرة، وقد يرتبط الطلب بالمستخدم الذي أنشأه. يجعل Eloquent إدارة هذه العلاقات (relationship) والتعامل معها أمرًا سهلًا، ويدعم مجموعة من العلاقات الشائعة:
 
 <div class="content-list" markdown="1">
 
-- [واحد إلى واحد](#one-to-one)
-- [واحد إلى متعدد](#one-to-many)
-- [متعدد إلى متعدد](#many-to-many)
-- [واحد عبر وسيط](#has-one-through)
-- [متعدد عبر وسيط](#has-many-through)
-- [واحد إلى واحد (متعددة الأشكال)](#one-to-one-polymorphic-relations)
-- [واحد إلى متعدد (متعددة الأشكال)](#one-to-many-polymorphic-relations)
-- [متعدد إلى متعدد (متعددة الأشكال)](#many-to-many-polymorphic-relations)
+- [One to One](#one-to-one)
+- [One to Many](#one-to-many)
+- [Many to Many](#many-to-many)
+- [Has One Through](#has-one-through)
+- [Has Many Through](#has-many-through)
+- [One to One (Polymorphic)](#one-to-one-polymorphic-relations)
+- [One to Many (Polymorphic)](#one-to-many-polymorphic-relations)
+- [Many to Many (Polymorphic)](#many-to-many-polymorphic-relations)
 
 </div>
 
 <a name="defining-relationships"></a>
 ## تعريف العلاقات
 
-تُعرَّف علاقات Eloquent على أنها توابع داخل أصناف نماذج Eloquent. وبما أن العلاقات تعمل أيضًا [منشئات استعلامات (query builders)](/docs/{{version}}/queries) قوية، فإن تعريفها على شكل توابع يمنحك تسلسل استدعاءات (method chaining) وقدرات استعلام قوية. فمثلًا، يمكننا إضافة قيود استعلام أخرى على علاقة `posts` هذه عبر تسلسل الاستدعاءات:
+تُعرَّف علاقات (relationship) Eloquent على أنها دوال الصنف (method) داخل أصناف (class) الـ models في Eloquent. وبما أن العلاقات تعمل أيضًا كـ[query builders](/docs/{{version}}/queries) قوية، فإن تعريفها على شكل دوال الصنف يمنحك تسلسل استدعاءات (method chaining) وقدرات قوية في بناء الـ queries. فمثلًا، يمكننا إضافة قيود (constraint) أخرى إلى الـ query الخاص بعلاقة `posts` هذه عبر تسلسل الاستدعاءات:
 
 ```php
 $user->posts()->where('active', 1)->get();
@@ -73,9 +73,9 @@ $user->posts()->where('active', 1)->get();
 لكن قبل التعمق في استخدام العلاقات، لنتعلم كيف نعرّف كل نوع من العلاقات التي يدعمها Eloquent.
 
 <a name="one-to-one"></a>
-### واحد إلى واحد / Has One
+### علاقة One to One / Has One
 
-علاقة واحد إلى واحد هي نوع أساسي جدًا من علاقات قاعدة البيانات. فمثلًا، قد يرتبط نموذج `User` بنموذج `Phone` واحد. لتعريف هذه العلاقة، سنضع تابعًا باسم `phone` في نموذج `User`. ينبغي أن يستدعي التابع `phone` التابع `hasOne` وأن يُرجع نتيجته. يتوفر التابع `hasOne` لنموذجك عبر الصنف الأساسي `Illuminate\Database\Eloquent\Model`:
+علاقة One to One هي نوع أساسي جدًا من علاقات (relationship) قاعدة البيانات. فمثلًا، قد يرتبط الـ model `User` بـ model `Phone` واحد. لتعريف هذه العلاقة، سنضع دالة باسم `phone` في الـ model `User`. ينبغي أن تستدعي الدالة `phone` الدالة `hasOne` وأن تُرجع نتيجتها. تتوفر الدالة `hasOne` للـ model عبر الصنف الأساسي `Illuminate\Database\Eloquent\Model`:
 
 ```php
 <?php
@@ -97,19 +97,19 @@ class User extends Model
 }
 ```
 
-الوسيط الأول الذي يُمرَّر إلى التابع `hasOne` هو اسم صنف النموذج المرتبط. وبعد تعريف العلاقة، يمكننا جلب السجل المرتبط باستخدام الخصائص الديناميكية (dynamic properties) في Eloquent. تتيح لك الخصائص الديناميكية الوصول إلى توابع العلاقات كما لو كانت خصائص معرّفة في النموذج:
+الوسيط (argument) الأول الذي يُمرَّر إلى الدالة `hasOne` هو اسم صنف (class) الـ model المرتبط. وبعد تعريف العلاقة، يمكننا جلب السجل المرتبط باستخدام الخصائص الديناميكية (dynamic properties) في Eloquent. تتيح لك الخصائص الديناميكية الوصول إلى العلاقات كما لو كانت خصائص معرّفة في الـ model:
 
 ```php
 $phone = User::find(1)->phone;
 ```
 
-يحدّد Eloquent المفتاح الأجنبي للعلاقة اعتمادًا على اسم النموذج الأب. في هذه الحالة، يُفترض تلقائيًا أن نموذج `Phone` يحتوي على مفتاح أجنبي اسمه `user_id`. إذا أردت تجاوز (override) هذا العرف، يمكنك تمرير وسيط ثانٍ إلى التابع `hasOne`:
+يحدّد Eloquent المفتاح الأجنبي (foreign key) للعلاقة اعتمادًا على اسم الـ model الأب (parent). في هذه الحالة، يُفترض تلقائيًا أن الـ model `Phone` يحتوي على مفتاح أجنبي اسمه `user_id`. إذا أردت تجاوز (override) هذا العرف، يمكنك تمرير وسيط ثانٍ إلى الدالة `hasOne`:
 
 ```php
 return $this->hasOne(Phone::class, 'foreign_key');
 ```
 
-بالإضافة إلى ذلك، يفترض Eloquent أن قيمة المفتاح الأجنبي يجب أن تطابق قيمة عمود المفتاح الأساسي في النموذج الأب. بعبارة أخرى، سيبحث Eloquent عن قيمة العمود `id` للمستخدم في العمود `user_id` ضمن سجل `Phone`. إذا أردت أن تستخدم العلاقة قيمة مفتاح أساسي غير `id` أو غير المفتاح الأساسي لنموذجك، يمكنك تمرير وسيط ثالث إلى التابع `hasOne`:
+بالإضافة إلى ذلك، يفترض Eloquent أن قيمة المفتاح الأجنبي يجب أن تطابق قيمة عمود المفتاح الأساسي (primary key) في الـ model الأب. بعبارة أخرى، سيبحث Eloquent عن قيمة العمود `id` للمستخدم في العمود `user_id` ضمن سجل `Phone`. إذا أردت أن تستخدم العلاقة قيمة مفتاح أساسي غير `id` أو غير المفتاح الأساسي للـ model، يمكنك تمرير وسيط ثالث إلى الدالة `hasOne`:
 
 ```php
 return $this->hasOne(Phone::class, 'foreign_key', 'local_key');
@@ -118,7 +118,7 @@ return $this->hasOne(Phone::class, 'foreign_key', 'local_key');
 <a name="one-to-one-defining-the-inverse-of-the-relationship"></a>
 #### تعريف العلاقة العكسية
 
-إذن، يمكننا الوصول إلى نموذج `Phone` من نموذج `User`. والآن لنعرّف علاقة في نموذج `Phone` تتيح لنا الوصول إلى المستخدم الذي يملك الهاتف. يمكننا تعريف العلاقة العكسية لعلاقة `hasOne` باستخدام التابع `belongsTo`:
+إذن، يمكننا الوصول إلى الـ model `Phone` من الـ model `User`. والآن لنعرّف علاقة (relationship) في الـ model `Phone` تتيح لنا الوصول إلى المستخدم الذي يملك الهاتف. يمكننا تعريف العلاقة العكسية لعلاقة `hasOne` باستخدام الدالة `belongsTo`:
 
 ```php
 <?php
@@ -140,9 +140,9 @@ class Phone extends Model
 }
 ```
 
-عند استدعاء التابع `user`، سيحاول Eloquent إيجاد نموذج `User` تطابق قيمة `id` فيه قيمة العمود `user_id` في نموذج `Phone`.
+عند استدعاء الدالة `user`، سيحاول Eloquent إيجاد model `User` تطابق قيمة `id` فيه قيمة العمود `user_id` في الـ model `Phone`.
 
-يحدّد Eloquent اسم المفتاح الأجنبي بفحص اسم تابع العلاقة وإلحاق `_id` بهذا الاسم. لذلك يفترض Eloquent في هذه الحالة أن نموذج `Phone` يحتوي على عمود `user_id`. لكن إذا لم يكن المفتاح الأجنبي في نموذج `Phone` هو `user_id`، يمكنك تمرير اسم مفتاح مخصص وسيطًا ثانيًا إلى التابع `belongsTo`:
+يحدّد Eloquent اسم المفتاح الأجنبي (foreign key) بفحص اسم الدالة التي تعرّف العلاقة وإلحاق `_id` بهذا الاسم. لذلك يفترض Eloquent في هذه الحالة أن الـ model `Phone` يحتوي على عمود `user_id`. لكن إذا لم يكن المفتاح الأجنبي في الـ model `Phone` هو `user_id`، يمكنك تمرير اسم مفتاح مخصص وسيطًا (argument) ثانيًا إلى الدالة `belongsTo`:
 
 ```php
 /**
@@ -154,7 +154,7 @@ public function user(): BelongsTo
 }
 ```
 
-إذا كان النموذج الأب لا يستخدم `id` مفتاحًا أساسيًا، أو أردت إيجاد النموذج المرتبط عبر عمود مختلف، فيمكنك تمرير وسيط ثالث إلى التابع `belongsTo` تحدّد فيه المفتاح المخصص في جدول النموذج الأب:
+إذا كان الـ model الأب (parent) لا يستخدم `id` مفتاحًا أساسيًا (primary key)، أو أردت إيجاد الـ model المرتبط عبر عمود مختلف، فيمكنك تمرير وسيط ثالث إلى الدالة `belongsTo` تحدّد فيه المفتاح المخصص في جدول الـ model الأب:
 
 ```php
 /**
@@ -167,9 +167,9 @@ public function user(): BelongsTo
 ```
 
 <a name="one-to-many"></a>
-### واحد إلى متعدد / Has Many
+### علاقة One to Many / Has Many
 
-تُستخدم علاقة واحد إلى متعدد لتعريف العلاقات التي يكون فيها نموذج واحد أبًا لنموذج فرعي واحد أو أكثر. فمثلًا، قد يحتوي منشور في مدونة على عدد لا نهائي من التعليقات. وككل علاقات Eloquent الأخرى، تُعرَّف علاقات واحد إلى متعدد بتعريف تابع في نموذج Eloquent:
+تُستخدم علاقة One to Many لتعريف العلاقات (relationship) التي يكون فيها model واحد أبًا (parent) لـ model ابن (child) واحد أو أكثر. فمثلًا، قد يحتوي منشور في مدونة على عدد لا نهائي من التعليقات. وككل علاقات Eloquent الأخرى، تُعرَّف علاقات One to Many بتعريف دالة الصنف (method) في الـ Eloquent model:
 
 ```php
 <?php
@@ -191,9 +191,9 @@ class Post extends Model
 }
 ```
 
-تذكّر أن Eloquent سيحدّد تلقائيًا عمود المفتاح الأجنبي المناسب في نموذج `Comment`. وفق العرف، يأخذ Eloquent اسم النموذج الأب بصيغة «snake case» ويلحق به `_id`. لذلك يفترض Eloquent في هذا المثال أن عمود المفتاح الأجنبي في نموذج `Comment` هو `post_id`.
+تذكّر أن Eloquent سيحدّد تلقائيًا عمود المفتاح الأجنبي (foreign key) المناسب في الـ model `Comment`. وفق العرف، يأخذ Eloquent اسم الـ model الأب بصيغة «snake case» ويلحق به `_id`. لذلك يفترض Eloquent في هذا المثال أن عمود المفتاح الأجنبي في الـ model `Comment` هو `post_id`.
 
-بعد تعريف تابع العلاقة، يمكننا الوصول إلى [المجموعة (collection)](/docs/{{version}}/eloquent-collections) من التعليقات المرتبطة عبر الخاصية `comments`. تذكّر أنه بما أن Eloquent يوفّر «خصائص العلاقات الديناميكية»، يمكننا الوصول إلى توابع العلاقات كما لو كانت معرّفة كخصائص في النموذج:
+بعد تعريف العلاقة، يمكننا الوصول إلى [الـ collection](/docs/{{version}}/eloquent-collections) من التعليقات المرتبطة عبر الخاصية `comments`. تذكّر أنه بما أن Eloquent يوفّر «خصائص العلاقات الديناميكية»، يمكننا الوصول إلى العلاقات كما لو كانت معرّفة كخصائص (property) في الـ model:
 
 ```php
 use App\Models\Post;
@@ -205,7 +205,7 @@ foreach ($comments as $comment) {
 }
 ```
 
-وبما أن جميع العلاقات تعمل أيضًا كمنشئات استعلامات، يمكنك إضافة قيود أخرى إلى استعلام العلاقة باستدعاء التابع `comments` ثم متابعة تسلسل الشروط على الاستعلام:
+وبما أن جميع العلاقات تعمل أيضًا كـ query builders، يمكنك إضافة قيود (constraint) أخرى إلى الـ query الخاص بالعلاقة باستدعاء الدالة `comments` ثم متابعة تسلسل الشروط على الـ query:
 
 ```php
 $comment = Post::find(1)->comments()
@@ -213,7 +213,7 @@ $comment = Post::find(1)->comments()
     ->first();
 ```
 
-وكما في التابع `hasOne`، يمكنك أيضًا تجاوز المفتاح الأجنبي والمفتاح المحلي بتمرير وسائط إضافية إلى التابع `hasMany`:
+وكما في الدالة `hasOne`، يمكنك أيضًا تجاوز (override) المفتاح الأجنبي والمفتاح المحلي بتمرير وسائط (argument) إضافية إلى الدالة `hasMany`:
 
 ```php
 return $this->hasMany(Comment::class, 'foreign_key');
@@ -222,9 +222,9 @@ return $this->hasMany(Comment::class, 'foreign_key', 'local_key');
 ```
 
 <a name="automatically-hydrating-parent-models-on-children"></a>
-#### تعبئة النماذج الأب تلقائيًا في النماذج الفرعية
+#### عمل hydrate تلقائي للـ models الأب في الـ models الابن
 
-حتى عند استخدام التحميل المبكر (eager loading) في Eloquent، قد تظهر مشكلة استعلامات «N + 1» إذا حاولت الوصول إلى النموذج الأب من نموذج فرعي أثناء التكرار على النماذج الفرعية:
+حتى عند استخدام الـ eager loading في Eloquent، قد تظهر مشكلة الـ queries «N + 1» إذا حاولت الوصول إلى الـ model الأب (parent) من model ابن (child) أثناء التكرار على الـ models الابن:
 
 ```php
 $posts = Post::with('comments')->get();
@@ -236,9 +236,9 @@ foreach ($posts as $post) {
 }
 ```
 
-في المثال أعلاه، ظهرت مشكلة استعلامات «N + 1» لأنه رغم تحميل التعليقات تحميلًا مبكرًا لكل نموذج `Post`، فإن Eloquent لا يعبّئ النموذج الأب `Post` تلقائيًا في كل نموذج `Comment` فرعي.
+في المثال أعلاه، ظهرت مشكلة الـ queries «N + 1» لأنه رغم تحميل التعليقات بأسلوب eager لكل model `Post`، فإن Eloquent لا يعمل hydrate للـ model الأب `Post` تلقائيًا في كل model `Comment` ابن.
 
-إذا أردت أن يعبّئ Eloquent النماذج الأب تلقائيًا في نماذجها الفرعية، يمكنك استدعاء التابع `chaperone` عند تعريف علاقة `hasMany`:
+إذا أردت أن يعمل Eloquent hydrate للـ models الأب تلقائيًا في الـ models الابن الخاصة بها، يمكنك استدعاء الدالة `chaperone` عند تعريف علاقة `hasMany`:
 
 ```php
 <?php
@@ -260,7 +260,7 @@ class Post extends Model
 }
 ```
 
-أو إذا أردت تفعيل التعبئة التلقائية للنموذج الأب وقت التنفيذ فقط، يمكنك استدعاء التابع `chaperone` عند التحميل المبكر للعلاقة:
+أو إذا أردت تفعيل عمل hydrate تلقائي للـ model الأب وقت التشغيل (runtime) فقط، يمكنك استدعاء الدالة `chaperone` عند تحميل العلاقة (relationship) بأسلوب eager:
 
 ```php
 use App\Models\Post;
@@ -271,9 +271,9 @@ $posts = Post::with([
 ```
 
 <a name="one-to-many-inverse"></a>
-### واحد إلى متعدد (عكسي) / Belongs To
+### علاقة One to Many (عكسية) / Belongs To
 
-بعد أن أصبح بإمكاننا الوصول إلى جميع تعليقات المنشور، لنعرّف علاقة تتيح للتعليق الوصول إلى المنشور الأب. لتعريف العلاقة العكسية لعلاقة `hasMany`، عرّف تابع علاقة في النموذج الفرعي يستدعي التابع `belongsTo`:
+بعد أن أصبح بإمكاننا الوصول إلى جميع تعليقات المنشور، لنعرّف علاقة (relationship) تتيح للتعليق الوصول إلى المنشور الأب (parent). لتعريف العلاقة العكسية لعلاقة `hasMany`، عرّف دالة الصنف (method) للعلاقة في الـ model الابن (child) تستدعي الدالة `belongsTo`:
 
 ```php
 <?php
@@ -295,7 +295,7 @@ class Comment extends Model
 }
 ```
 
-بعد تعريف العلاقة، يمكننا جلب المنشور الأب لتعليق ما عبر الوصول إلى «خاصية العلاقة الديناميكية» `post`:
+بعد تعريف العلاقة، يمكننا جلب المنشور الأب لتعليق ما عبر الوصول إلى «خاصية (property) العلاقة الديناميكية» `post`:
 
 ```php
 use App\Models\Comment;
@@ -305,11 +305,11 @@ $comment = Comment::find(1);
 return $comment->post->title;
 ```
 
-في المثال أعلاه، سيحاول Eloquent إيجاد نموذج `Post` تطابق قيمة `id` فيه قيمة العمود `post_id` في نموذج `Comment`.
+في المثال أعلاه، سيحاول Eloquent إيجاد model `Post` تطابق قيمة `id` فيه قيمة العمود `post_id` في الـ model `Comment`.
 
-يحدّد Eloquent اسم المفتاح الأجنبي الافتراضي بفحص اسم تابع العلاقة وإلحاق `_` به متبوعًا باسم عمود المفتاح الأساسي في النموذج الأب. لذلك يفترض Eloquent في هذا المثال أن المفتاح الأجنبي لنموذج `Post` في جدول `comments` هو `post_id`.
+يحدّد Eloquent اسم المفتاح الأجنبي (foreign key) الافتراضي بفحص اسم الدالة التي تعرّف العلاقة وإلحاق `_` به متبوعًا باسم عمود المفتاح الأساسي (primary key) في الـ model الأب. لذلك يفترض Eloquent في هذا المثال أن المفتاح الأجنبي للـ model `Post` في جدول `comments` هو `post_id`.
 
-لكن إذا كان المفتاح الأجنبي لعلاقتك لا يتبع هذه الأعراف، يمكنك تمرير اسم مفتاح أجنبي مخصص وسيطًا ثانيًا إلى التابع `belongsTo`:
+لكن إذا كان المفتاح الأجنبي لعلاقتك لا يتبع هذه الأعراف، يمكنك تمرير اسم مفتاح أجنبي مخصص وسيطًا (argument) ثانيًا إلى الدالة `belongsTo`:
 
 ```php
 /**
@@ -321,7 +321,7 @@ public function post(): BelongsTo
 }
 ```
 
-وإذا كان النموذج الأب لا يستخدم `id` مفتاحًا أساسيًا، أو أردت إيجاد النموذج المرتبط عبر عمود مختلف، يمكنك تمرير وسيط ثالث إلى التابع `belongsTo` تحدّد فيه المفتاح المخصص في جدول النموذج الأب:
+وإذا كان الـ model الأب لا يستخدم `id` مفتاحًا أساسيًا، أو أردت إيجاد الـ model المرتبط عبر عمود مختلف، يمكنك تمرير وسيط ثالث إلى الدالة `belongsTo` تحدّد فيه المفتاح المخصص في جدول الـ model الأب:
 
 ```php
 /**
@@ -334,9 +334,9 @@ public function post(): BelongsTo
 ```
 
 <a name="default-models"></a>
-#### النماذج الافتراضية
+#### الـ models الافتراضية
 
-تتيح لك العلاقات `belongsTo` و`hasOne` و`hasOneThrough` و`morphOne` تعريف نموذج افتراضي يُرجَع إذا كانت العلاقة المعنية `null`. يُعرف هذا النمط غالبًا باسم [نمط الكائن الفارغ (Null Object pattern)](https://en.wikipedia.org/wiki/Null_Object_pattern)، ويمكنه أن يساعد في إزالة الفحوص الشرطية من شيفرتك. في المثال التالي، ستُرجع علاقة `user` نموذج `App\Models\User` فارغًا إذا لم يكن هناك مستخدم مرتبط بنموذج `Post`:
+تتيح لك العلاقات `belongsTo` و`hasOne` و`hasOneThrough` و`morphOne` تعريف model افتراضي يُرجَع إذا كانت العلاقة (relationship) المعنية `null`. يُعرف هذا النمط غالبًا باسم [نمط الكائن الفارغ (Null Object pattern)](https://en.wikipedia.org/wiki/Null_Object_pattern)، ويمكنه أن يساعد في إزالة الفحوص الشرطية من شيفرتك. في المثال التالي، ستُرجع علاقة `user` model `App\Models\User` فارغًا إذا لم يكن هناك مستخدم مرتبط بالـ model `Post`:
 
 ```php
 /**
@@ -348,7 +348,7 @@ public function user(): BelongsTo
 }
 ```
 
-لتعبئة النموذج الافتراضي بسمات، يمكنك تمرير مصفوفة أو دالة مغلقة (closure) إلى التابع `withDefault`:
+لتعبئة الـ model الافتراضي بسمات (attribute)، يمكنك تمرير مصفوفة (array) أو closure إلى الدالة `withDefault`:
 
 ```php
 /**
@@ -373,9 +373,9 @@ public function user(): BelongsTo
 ```
 
 <a name="querying-belongs-to-relationships"></a>
-#### الاستعلام عن علاقات Belongs To
+#### عمل query عن علاقات Belongs To
 
-عند الاستعلام عن الأبناء في علاقة «belongs to»، يمكنك بناء جملة `where` يدويًا لجلب نماذج Eloquent المطابقة:
+عند عمل query عن الأبناء (children) في علاقة (relationship) «belongs to»، يمكنك بناء جملة `where` يدويًا لجلب الـ Eloquent models المطابقة:
 
 ```php
 use App\Models\Post;
@@ -383,13 +383,13 @@ use App\Models\Post;
 $posts = Post::where('user_id', $user->id)->get();
 ```
 
-لكنك قد تجد أن استخدام التابع `whereBelongsTo` أكثر راحة، إذ يحدّد تلقائيًا العلاقة والمفتاح الأجنبي المناسبين للنموذج المعطى:
+لكنك قد تجد أن استخدام الدالة `whereBelongsTo` أكثر راحة، إذ يحدّد تلقائيًا العلاقة والمفتاح الأجنبي (foreign key) المناسبين للـ model المعطى:
 
 ```php
 $posts = Post::whereBelongsTo($user)->get();
 ```
 
-يمكنك أيضًا تمرير نسخة من [مجموعة](/docs/{{version}}/eloquent-collections) إلى التابع `whereBelongsTo`. عندها سيجلب Laravel النماذج التي تنتمي إلى أي من النماذج الأب الموجودة في المجموعة:
+يمكنك أيضًا تمرير نسخة (instance) من [collection](/docs/{{version}}/eloquent-collections) إلى الدالة `whereBelongsTo`. عندها سيجلب Laravel الـ models التي تنتمي إلى أي من الـ models الأب (parent) الموجودة في الـ collection:
 
 ```php
 $users = User::where('vip', true)->get();
@@ -397,16 +397,16 @@ $users = User::where('vip', true)->get();
 $posts = Post::whereBelongsTo($users)->get();
 ```
 
-افتراضيًا، يحدّد Laravel العلاقة المرتبطة بالنموذج المعطى اعتمادًا على اسم صنف النموذج؛ لكن يمكنك تحديد اسم العلاقة يدويًا بتمريره وسيطًا ثانيًا إلى التابع `whereBelongsTo`:
+افتراضيًا، يحدّد Laravel العلاقة المرتبطة بالـ model المعطى اعتمادًا على اسم صنف (class) الـ model؛ لكن يمكنك تحديد اسم العلاقة يدويًا بتمريره وسيطًا (argument) ثانيًا إلى الدالة `whereBelongsTo`:
 
 ```php
 $posts = Post::whereBelongsTo($user, 'author')->get();
 ```
 
 <a name="has-one-of-many"></a>
-### واحد من متعدد
+### علاقة Has One of Many
 
-أحيانًا يكون للنموذج نماذج مرتبطة كثيرة، لكنك تريد جلب النموذج المرتبط «الأحدث» أو «الأقدم» في العلاقة بسهولة. فمثلًا، قد يرتبط نموذج `User` بنماذج `Order` كثيرة، لكنك تريد تعريف طريقة مريحة للتعامل مع أحدث طلب أنشأه المستخدم. يمكنك تحقيق ذلك باستخدام علاقة `hasOne` مع توابع `ofMany`:
+أحيانًا يكون للـ model عدة models مرتبطة، لكنك تريد جلب الـ model المرتبط «الأحدث» أو «الأقدم» في العلاقة (relationship) بسهولة. فمثلًا، قد يرتبط الـ model `User` بـ models `Order` كثيرة، لكنك تريد تعريف طريقة مريحة للتعامل مع أحدث طلب أنشأه المستخدم. يمكنك تحقيق ذلك باستخدام علاقة `hasOne` مع دوال `ofMany`:
 
 ```php
 /**
@@ -418,7 +418,7 @@ public function latestOrder(): HasOne
 }
 ```
 
-وبالمثل، يمكنك تعريف تابع لجلب النموذج المرتبط «الأقدم»، أي الأول، في العلاقة:
+وبالمثل، يمكنك تعريف دالة لجلب الـ model المرتبط «الأقدم»، أي الأول، في العلاقة:
 
 ```php
 /**
@@ -430,9 +430,9 @@ public function oldestOrder(): HasOne
 }
 ```
 
-افتراضيًا، يجلب التابعان `latestOfMany` و`oldestOfMany` النموذج المرتبط الأحدث أو الأقدم بالاعتماد على المفتاح الأساسي للنموذج، ويجب أن يكون قابلًا للترتيب. لكنك قد ترغب أحيانًا في جلب نموذج واحد من علاقة أكبر باستخدام معيار ترتيب مختلف.
+افتراضيًا، تجلب الدالتان `latestOfMany` و`oldestOfMany` الـ model المرتبط الأحدث أو الأقدم بالاعتماد على المفتاح الأساسي (primary key) للـ model، ويجب أن يكون قابلًا للترتيب. لكنك قد ترغب أحيانًا في جلب model واحد من علاقة أكبر باستخدام معيار ترتيب مختلف.
 
-فمثلًا، باستخدام التابع `ofMany` يمكنك جلب أغلى طلب للمستخدم. يقبل التابع `ofMany` العمود القابل للترتيب وسيطًا أول، والدالة التجميعية (`min` أو `max`) التي تُطبَّق عند الاستعلام عن النموذج المرتبط وسيطًا ثانيًا:
+فمثلًا، باستخدام الدالة `ofMany` يمكنك جلب أغلى طلب للمستخدم. تقبل الدالة `ofMany` العمود القابل للترتيب وسيطًا (argument) أول، والدالة (function) التجميعية (`min` أو `max`) التي تُطبَّق عند عمل query عن الـ model المرتبط وسيطًا ثانيًا:
 
 ```php
 /**
@@ -445,12 +445,12 @@ public function largestOrder(): HasOne
 ```
 
 > [!WARNING]
-> بما أن PostgreSQL لا يدعم تنفيذ الدالة `MAX` على أعمدة UUID، فلا يمكن حاليًا استخدام علاقات «واحد من متعدد» (one-of-many) مع أعمدة UUID في PostgreSQL.
+> بما أن PostgreSQL لا يدعم تنفيذ الدالة `MAX` على أعمدة UUID، فلا يمكن حاليًا استخدام علاقات «one-of-many» مع أعمدة UUID في PostgreSQL.
 
 <a name="converting-many-relationships-to-has-one-relationships"></a>
-#### تحويل علاقات «متعدد» إلى علاقات Has One
+#### تحويل علاقات «Many» إلى علاقات Has One
 
-غالبًا، عند جلب نموذج واحد باستخدام التوابع `latestOfMany` أو `oldestOfMany` أو `ofMany`، تكون قد عرّفت بالفعل علاقة «has many» للنموذج نفسه. ولتسهيل ذلك، يتيح لك Laravel تحويل هذه العلاقة بسهولة إلى علاقة «has one» باستدعاء التابع `one` على العلاقة:
+غالبًا، عند جلب model واحد باستخدام الدوال `latestOfMany` أو `oldestOfMany` أو `ofMany`، تكون قد عرّفت بالفعل علاقة (relationship) «has many» للـ model نفسه. ولتسهيل ذلك، يتيح لك Laravel تحويل هذه العلاقة بسهولة إلى علاقة «has one» باستدعاء الدالة `one` على العلاقة:
 
 ```php
 /**
@@ -470,7 +470,7 @@ public function largestOrder(): HasOne
 }
 ```
 
-يمكنك أيضًا استخدام التابع `one` لتحويل علاقات `HasManyThrough` إلى علاقات `HasOneThrough`:
+يمكنك أيضًا استخدام الدالة `one` لتحويل علاقات `HasManyThrough` إلى علاقات `HasOneThrough`:
 
 ```php
 public function latestDeployment(): HasOneThrough
@@ -482,9 +482,9 @@ public function latestDeployment(): HasOneThrough
 <a name="advanced-has-one-of-many-relationships"></a>
 #### علاقات Has One of Many المتقدمة
 
-يمكن بناء علاقات «has one of many» أكثر تقدمًا. فمثلًا، قد يرتبط نموذج `Product` بنماذج `Price` كثيرة تبقى محفوظة في النظام حتى بعد نشر أسعار جديدة. بالإضافة إلى ذلك، قد تُنشر بيانات الأسعار الجديدة للمنتج مسبقًا لتصبح سارية في تاريخ مستقبلي عبر العمود `published_at`.
+يمكن بناء علاقات (relationship) «has one of many» أكثر تقدمًا. فمثلًا، قد يرتبط الـ model `Product` بـ models `Price` كثيرة تبقى محفوظة في النظام حتى بعد نشر أسعار جديدة. بالإضافة إلى ذلك، قد تُنشر بيانات الأسعار الجديدة للمنتج مسبقًا لتصبح سارية في تاريخ مستقبلي عبر العمود `published_at`.
 
-وخلاصة القول، نحتاج إلى جلب أحدث سعر منشور بشرط ألا يكون تاريخ نشره في المستقبل. بالإضافة إلى ذلك، إذا كان لسعرين تاريخ النشر نفسه، فسنفضّل السعر ذا المعرّف (ID) الأكبر. ولتحقيق ذلك، يجب أن نمرّر مصفوفة إلى التابع `ofMany` تحتوي على الأعمدة القابلة للترتيب التي تحدد أحدث سعر. وبالإضافة إلى ذلك، سنمرّر دالة مغلقة وسيطًا ثانيًا إلى التابع `ofMany`. ستتولى هذه الدالة إضافة قيود تاريخ النشر إلى استعلام العلاقة:
+وخلاصة القول، نحتاج إلى جلب أحدث سعر منشور بشرط ألا يكون تاريخ نشره في المستقبل. بالإضافة إلى ذلك، إذا كان لسعرين تاريخ النشر نفسه، فسنفضّل السعر ذا المعرّف (ID) الأكبر. ولتحقيق ذلك، يجب أن نمرّر مصفوفة (array) إلى الدالة `ofMany` تحتوي على الأعمدة القابلة للترتيب التي تحدد أحدث سعر. وبالإضافة إلى ذلك، سنمرّر closure وسيطًا (argument) ثانيًا إلى الدالة `ofMany`. سيتولى هذا الـ closure إضافة قيود (constraint) تاريخ النشر إلى الـ query الخاص بالعلاقة:
 
 ```php
 /**
@@ -502,11 +502,11 @@ public function currentPricing(): HasOne
 ```
 
 <a name="has-one-through"></a>
-### واحد عبر وسيط
+### علاقة Has One Through
 
-تعرّف علاقة «has-one-through» علاقة واحد إلى واحد مع نموذج آخر. لكنها تعني أن النموذج المعرِّف يمكن مطابقته مع نسخة واحدة من نموذج آخر بالمرور _عبر_ نموذج ثالث.
+تعرّف علاقة (relationship) «has-one-through» علاقة One to One مع model آخر. لكنها تعني أن الـ model المعرِّف يمكن مطابقته مع نسخة (instance) واحدة من model آخر بالمرور _عبر_ model ثالث.
 
-فمثلًا، في تطبيق لورشة تصليح مركبات، قد يرتبط كل نموذج `Mechanic` بنموذج `Car` واحد، وقد يرتبط كل نموذج `Car` بنموذج `Owner` واحد. ورغم أنه لا توجد علاقة مباشرة في قاعدة البيانات بين الميكانيكي والمالك، يستطيع الميكانيكي الوصول إلى المالك _عبر_ نموذج `Car`. لنلقِ نظرة على الجداول اللازمة لتعريف هذه العلاقة:
+فمثلًا، في تطبيق لورشة تصليح مركبات، قد يرتبط كل model `Mechanic` بـ model `Car` واحد، وقد يرتبط كل model `Car` بـ model `Owner` واحد. ورغم أنه لا توجد علاقة مباشرة في قاعدة البيانات بين الميكانيكي والمالك، يستطيع الميكانيكي الوصول إلى المالك _عبر_ الـ model `Car`. لنلقِ نظرة على الجداول اللازمة لتعريف هذه العلاقة:
 
 ```text
 mechanics
@@ -524,7 +524,7 @@ owners
     car_id - integer
 ```
 
-بعد أن فحصنا بنية الجداول الخاصة بالعلاقة، لنعرّف العلاقة في نموذج `Mechanic`:
+بعد أن فحصنا بنية الجداول الخاصة بالعلاقة، لنعرّف العلاقة في الـ model `Mechanic`:
 
 ```php
 <?php
@@ -546,9 +546,9 @@ class Mechanic extends Model
 }
 ```
 
-الوسيط الأول الذي يُمرَّر إلى التابع `hasOneThrough` هو اسم النموذج النهائي الذي نريد الوصول إليه، أما الوسيط الثاني فهو اسم النموذج الوسيط.
+الوسيط (argument) الأول الذي يُمرَّر إلى الدالة `hasOneThrough` هو اسم الـ model النهائي الذي نريد الوصول إليه، أما الوسيط الثاني فهو اسم الـ model الوسيط.
 
-أو، إذا كانت العلاقات المعنية معرّفة أصلًا في جميع النماذج المشاركة في العلاقة، فيمكنك تعريف علاقة «has-one-through» بأسلوب سلس (fluent) باستدعاء التابع `through` وتمرير أسماء تلك العلاقات. فمثلًا، إذا كان في نموذج `Mechanic` علاقة `cars` وفي نموذج `Car` علاقة `owner`، فيمكنك تعريف علاقة «has-one-through» تربط الميكانيكي بالمالك على النحو التالي:
+أو، إذا كانت العلاقات المعنية معرّفة أصلًا في جميع الـ models المشاركة في العلاقة، فيمكنك تعريف علاقة «has-one-through» بأسلوب سلس (fluent) باستدعاء الدالة `through` وتمرير أسماء تلك العلاقات. فمثلًا، إذا كان في الـ model `Mechanic` علاقة `cars` وفي الـ model `Car` علاقة `owner`، فيمكنك تعريف علاقة «has-one-through» تربط الميكانيكي بالمالك على النحو التالي:
 
 ```php
 // String based syntax...
@@ -561,7 +561,7 @@ return $this->throughCars()->hasOwner();
 <a name="has-one-through-key-conventions"></a>
 #### أعراف المفاتيح
 
-تُستخدم أعراف المفاتيح الأجنبية المعتادة في Eloquent عند تنفيذ استعلامات العلاقة. إذا أردت تخصيص مفاتيح العلاقة، يمكنك تمريرها وسيطين ثالثًا ورابعًا إلى التابع `hasOneThrough`. الوسيط الثالث هو اسم المفتاح الأجنبي في النموذج الوسيط، والوسيط الرابع هو اسم المفتاح الأجنبي في النموذج النهائي. أما الوسيط الخامس فهو المفتاح المحلي، والوسيط السادس هو المفتاح المحلي للنموذج الوسيط:
+تُستخدم أعراف المفاتيح الأجنبية (foreign key) المعتادة في Eloquent عند تنفيذ الـ queries الخاصة بالعلاقة (relationship). إذا أردت تخصيص مفاتيح العلاقة، يمكنك تمريرها وسيطين (argument) ثالثًا ورابعًا إلى الدالة `hasOneThrough`. الوسيط الثالث هو اسم المفتاح الأجنبي في الـ model الوسيط، والوسيط الرابع هو اسم المفتاح الأجنبي في الـ model النهائي. أما الوسيط الخامس فهو المفتاح المحلي، والوسيط السادس هو المفتاح المحلي للـ model الوسيط:
 
 ```php
 class Mechanic extends Model
@@ -583,7 +583,7 @@ class Mechanic extends Model
 }
 ```
 
-أو، كما ورد سابقًا، إذا كانت العلاقات المعنية معرّفة أصلًا في جميع النماذج المشاركة في العلاقة، فيمكنك تعريف علاقة «has-one-through» بأسلوب سلس باستدعاء التابع `through` وتمرير أسماء تلك العلاقات. يتميز هذا الأسلوب بإعادة استخدام أعراف المفاتيح المعرّفة أصلًا في العلاقات الموجودة:
+أو، كما ورد سابقًا، إذا كانت العلاقات المعنية معرّفة أصلًا في جميع الـ models المشاركة في العلاقة، فيمكنك تعريف علاقة «has-one-through» بأسلوب سلس (fluent) باستدعاء الدالة `through` وتمرير أسماء تلك العلاقات. يتميز هذا الأسلوب بإعادة استخدام أعراف المفاتيح المعرّفة أصلًا في العلاقات الموجودة:
 
 ```php
 // String based syntax...
@@ -594,9 +594,9 @@ return $this->throughCars()->hasOwner();
 ```
 
 <a name="has-many-through"></a>
-### متعدد عبر وسيط
+### علاقة Has Many Through
 
-توفّر علاقة «has-many-through» طريقة مريحة للوصول إلى علاقات بعيدة عبر علاقة وسيطة. فمثلًا، لنفترض أننا نبني منصة نشر مثل [Laravel Cloud](https://cloud.laravel.com). قد يصل نموذج `Application` إلى نماذج `Deployment` كثيرة عبر نموذج وسيط هو `Environment`. وباستخدام هذا المثال، يمكنك بسهولة جمع جميع عمليات النشر لتطبيق معيّن. لنلقِ نظرة على الجداول اللازمة لتعريف هذه العلاقة:
+توفّر علاقة «has-many-through» طريقة مريحة للوصول إلى علاقات (relationship) بعيدة عبر علاقة وسيطة. فمثلًا، لنفترض أننا نبني منصة نشر مثل [Laravel Cloud](https://cloud.laravel.com). قد يصل الـ model `Application` إلى models `Deployment` كثيرة عبر model وسيط هو `Environment`. وباستخدام هذا المثال، يمكنك بسهولة جمع جميع عمليات النشر لتطبيق معيّن. لنلقِ نظرة على الجداول اللازمة لتعريف هذه العلاقة:
 
 ```text
 applications
@@ -614,7 +614,7 @@ deployments
     commit_hash - string
 ```
 
-بعد أن فحصنا بنية الجداول الخاصة بالعلاقة، لنعرّف العلاقة في نموذج `Application`:
+بعد أن فحصنا بنية الجداول الخاصة بالعلاقة، لنعرّف العلاقة في الـ model `Application`:
 
 ```php
 <?php
@@ -636,9 +636,9 @@ class Application extends Model
 }
 ```
 
-الوسيط الأول الذي يُمرَّر إلى التابع `hasManyThrough` هو اسم النموذج النهائي الذي نريد الوصول إليه، أما الوسيط الثاني فهو اسم النموذج الوسيط.
+الوسيط (argument) الأول الذي يُمرَّر إلى الدالة `hasManyThrough` هو اسم الـ model النهائي الذي نريد الوصول إليه، أما الوسيط الثاني فهو اسم الـ model الوسيط.
 
-أو، إذا كانت العلاقات المعنية معرّفة أصلًا في جميع النماذج المشاركة في العلاقة، فيمكنك تعريف علاقة «has-many-through» بأسلوب سلس باستدعاء التابع `through` وتمرير أسماء تلك العلاقات. فمثلًا، إذا كان في نموذج `Application` علاقة `environments` وفي نموذج `Environment` علاقة `deployments`، فيمكنك تعريف علاقة «has-many-through» تربط التطبيق بعمليات النشر على النحو التالي:
+أو، إذا كانت العلاقات المعنية معرّفة أصلًا في جميع الـ models المشاركة في العلاقة، فيمكنك تعريف علاقة «has-many-through» بأسلوب سلس (fluent) باستدعاء الدالة `through` وتمرير أسماء تلك العلاقات. فمثلًا، إذا كان في الـ model `Application` علاقة `environments` وفي الـ model `Environment` علاقة `deployments`، فيمكنك تعريف علاقة «has-many-through» تربط التطبيق بعمليات النشر على النحو التالي:
 
 ```php
 // String based syntax...
@@ -648,12 +648,12 @@ return $this->through('environments')->has('deployments');
 return $this->throughEnvironments()->hasDeployments();
 ```
 
-مع أن جدول نموذج `Deployment` لا يحتوي على عمود `application_id`، فإن علاقة `hasManyThrough` تتيح الوصول إلى عمليات نشر التطبيق عبر `$application->deployments`. ولجلب هذه النماذج، يفحص Eloquent عمود `application_id` في جدول النموذج الوسيط `Environment`. وبعد إيجاد معرّفات البيئات المعنية، تُستخدم هذه المعرّفات للاستعلام عن جدول نموذج `Deployment`.
+مع أن جدول الـ model `Deployment` لا يحتوي على عمود `application_id`، فإن علاقة `hasManyThrough` تتيح الوصول إلى عمليات نشر التطبيق عبر `$application->deployments`. ولجلب هذه الـ models، يفحص Eloquent عمود `application_id` في جدول الـ model الوسيط `Environment`. وبعد إيجاد معرّفات البيئات المعنية، تُستخدم هذه المعرّفات لعمل query عن جدول الـ model `Deployment`.
 
 <a name="has-many-through-key-conventions"></a>
 #### أعراف المفاتيح
 
-تُستخدم أعراف المفاتيح الأجنبية المعتادة في Eloquent عند تنفيذ استعلامات العلاقة. إذا أردت تخصيص مفاتيح العلاقة، يمكنك تمريرها وسيطين ثالثًا ورابعًا إلى التابع `hasManyThrough`. الوسيط الثالث هو اسم المفتاح الأجنبي في النموذج الوسيط، والوسيط الرابع هو اسم المفتاح الأجنبي في النموذج النهائي. أما الوسيط الخامس فهو المفتاح المحلي، والوسيط السادس هو المفتاح المحلي للنموذج الوسيط:
+تُستخدم أعراف المفاتيح الأجنبية (foreign key) المعتادة في Eloquent عند تنفيذ الـ queries الخاصة بالعلاقة (relationship). إذا أردت تخصيص مفاتيح العلاقة، يمكنك تمريرها وسيطين (argument) ثالثًا ورابعًا إلى الدالة `hasManyThrough`. الوسيط الثالث هو اسم المفتاح الأجنبي في الـ model الوسيط، والوسيط الرابع هو اسم المفتاح الأجنبي في الـ model النهائي. أما الوسيط الخامس فهو المفتاح المحلي، والوسيط السادس هو المفتاح المحلي للـ model الوسيط:
 
 ```php
 class Application extends Model
@@ -672,7 +672,7 @@ class Application extends Model
 }
 ```
 
-أو، كما ورد سابقًا، إذا كانت العلاقات المعنية معرّفة أصلًا في جميع النماذج المشاركة في العلاقة، فيمكنك تعريف علاقة «has-many-through» بأسلوب سلس باستدعاء التابع `through` وتمرير أسماء تلك العلاقات. يتميز هذا الأسلوب بإعادة استخدام أعراف المفاتيح المعرّفة أصلًا في العلاقات الموجودة:
+أو، كما ورد سابقًا، إذا كانت العلاقات المعنية معرّفة أصلًا في جميع الـ models المشاركة في العلاقة، فيمكنك تعريف علاقة «has-many-through» بأسلوب سلس (fluent) باستدعاء الدالة `through` وتمرير أسماء تلك العلاقات. يتميز هذا الأسلوب بإعادة استخدام أعراف المفاتيح المعرّفة أصلًا في العلاقات الموجودة:
 
 ```php
 // String based syntax...
@@ -683,9 +683,9 @@ return $this->throughEnvironments()->hasDeployments();
 ```
 
 <a name="scoped-relationships"></a>
-### العلاقات المقيّدة بنطاق
+### العلاقات المقيّدة بـ scope
 
-من الشائع أن تضاف إلى النماذج توابع إضافية تقيّد العلاقات. فمثلًا، قد تضيف تابع `featuredPosts` إلى نموذج `User` يقيّد علاقة `posts` الأعم بقيد `where` إضافي:
+من الشائع أن تضاف إلى الـ models دوال الصنف (method) إضافية تقيّد العلاقات (relationship). فمثلًا، قد تضيف دالة `featuredPosts` إلى الـ model `User` تقيّد علاقة `posts` الأعم بقيد `where` إضافي:
 
 ```php
 <?php
@@ -715,7 +715,7 @@ class User extends Model
 }
 ```
 
-لكن إذا حاولت إنشاء نموذج عبر التابع `featuredPosts`، فلن تُضبط السمة `featured` فيه على `true`. وإذا أردت إنشاء نماذج عبر توابع العلاقات مع تحديد السمات التي ينبغي إضافتها إلى جميع النماذج المنشأة عبر تلك العلاقة، فيمكنك استخدام التابع `withAttributes` عند بناء استعلام العلاقة:
+لكن إذا حاولت إنشاء model عبر الدالة `featuredPosts`، فلن تُضبط السمة `featured` فيه على `true`. وإذا أردت إنشاء models عبر دوال العلاقات مع تحديد السمات (attribute) التي ينبغي إضافتها إلى جميع الـ models المنشأة عبر تلك العلاقة، فيمكنك استخدام الدالة `withAttributes` عند بناء الـ query الخاص بالعلاقة:
 
 ```php
 /**
@@ -727,7 +727,7 @@ public function featuredPosts(): HasMany
 }
 ```
 
-يضيف التابع `withAttributes` شروط `where` إلى الاستعلام باستخدام السمات المعطاة، كما يضيف السمات المعطاة إلى أي نماذج تُنشأ عبر تابع العلاقة:
+تضيف الدالة `withAttributes` شروط `where` إلى الـ query باستخدام السمات المعطاة، كما تضيف السمات المعطاة إلى أي models تُنشأ عبر دالة العلاقة:
 
 ```php
 $post = $user->featuredPosts()->create(['title' => 'Featured Post']);
@@ -735,21 +735,21 @@ $post = $user->featuredPosts()->create(['title' => 'Featured Post']);
 $post->featured; // true
 ```
 
-ولتوجيه التابع `withAttributes` إلى ألا يضيف شروط `where` إلى الاستعلام، يمكنك ضبط الوسيط `asConditions` على `false`:
+ولتوجيه الدالة `withAttributes` إلى ألا تضيف شروط `where` إلى الـ query، يمكنك ضبط الوسيط (argument) `asConditions` على `false`:
 
 ```php
 return $this->posts()->withAttributes(['featured' => true], asConditions: false);
 ```
 
 <a name="many-to-many"></a>
-## علاقات متعدد إلى متعدد
+## علاقات Many to Many
 
-علاقات متعدد إلى متعدد أكثر تعقيدًا قليلًا من علاقتي `hasOne` و`hasMany`. ومثال عليها مستخدم له أدوار كثيرة، وهذه الأدوار يشترك فيها مستخدمون آخرون في التطبيق. فمثلًا، قد يُسنَد إلى مستخدم دورا «Author» و«Editor»؛ لكن يمكن أيضًا إسناد هذين الدورين إلى مستخدمين آخرين. أي أن للمستخدم أدوارًا كثيرة، وللدور مستخدمين كثيرين.
+علاقات (relationship) Many to Many أكثر تعقيدًا قليلًا من علاقتي `hasOne` و`hasMany`. ومثال عليها مستخدم له أدوار كثيرة، وهذه الأدوار يشترك فيها مستخدمون آخرون في التطبيق. فمثلًا، قد يُسنَد إلى مستخدم دورا «Author» و«Editor»؛ لكن يمكن أيضًا إسناد هذين الدورين إلى مستخدمين آخرين. أي أن للمستخدم أدوارًا كثيرة، وللدور مستخدمين كثيرين.
 
 <a name="many-to-many-table-structure"></a>
 #### بنية الجداول
 
-لتعريف هذه العلاقة، نحتاج إلى ثلاثة جداول في قاعدة البيانات: `users` و`roles` و`role_user`. يُشتق اسم جدول `role_user` من الترتيب الأبجدي لأسماء النماذج المرتبطة، ويحتوي على العمودين `user_id` و`role_id`. يُستخدم هذا الجدول كجدول وسيط يربط المستخدمين بالأدوار.
+لتعريف هذه العلاقة (relationship)، نحتاج إلى ثلاثة جداول في قاعدة البيانات: `users` و`roles` و`role_user`. يُشتق اسم جدول `role_user` من الترتيب الأبجدي لأسماء الـ models المرتبطة، ويحتوي على العمودين `user_id` و`role_id`. يُستخدم هذا الجدول كجدول وسيط يربط المستخدمين بالأدوار.
 
 تذكّر أنه بما أن الدور قد ينتمي إلى مستخدمين كثيرين، فلا يمكننا ببساطة وضع عمود `user_id` في جدول `roles`، لأن ذلك يعني أن الدور لا ينتمي إلا إلى مستخدم واحد. ولدعم إسناد الأدوار إلى عدة مستخدمين، نحتاج إلى جدول `role_user`. يمكننا تلخيص بنية جداول العلاقة على النحو التالي:
 
@@ -768,9 +768,9 @@ role_user
 ```
 
 <a name="many-to-many-model-structure"></a>
-#### بنية النموذج
+#### بنية الـ model
 
-تُعرَّف علاقات متعدد إلى متعدد بكتابة تابع يُرجع نتيجة التابع `belongsToMany`. يوفّر الصنف الأساسي `Illuminate\Database\Eloquent\Model` التابع `belongsToMany`، وتستخدمه جميع نماذج Eloquent في تطبيقك. فمثلًا، لنعرّف التابع `roles` في نموذج `User`. الوسيط الأول الذي يُمرَّر إلى هذا التابع هو اسم صنف النموذج المرتبط:
+تُعرَّف علاقات (relationship) Many to Many بكتابة دالة تُرجع نتيجة الدالة `belongsToMany`. يوفّر الصنف الأساسي `Illuminate\Database\Eloquent\Model` الدالة `belongsToMany`، وتستخدمها جميع الـ Eloquent models في تطبيقك. فمثلًا، لنعرّف الدالة `roles` في الـ model `User`. الوسيط (argument) الأول الذي يُمرَّر إلى هذه الدالة هو اسم صنف (class) الـ model المرتبط:
 
 ```php
 <?php
@@ -792,7 +792,7 @@ class User extends Model
 }
 ```
 
-بعد تعريف العلاقة، يمكنك الوصول إلى أدوار المستخدم عبر خاصية العلاقة الديناميكية `roles`:
+بعد تعريف العلاقة، يمكنك الوصول إلى أدوار المستخدم عبر خاصية (property) العلاقة الديناميكية `roles`:
 
 ```php
 use App\Models\User;
@@ -804,19 +804,19 @@ foreach ($user->roles as $role) {
 }
 ```
 
-وبما أن جميع العلاقات تعمل أيضًا كمنشئات استعلامات، يمكنك إضافة قيود أخرى إلى استعلام العلاقة باستدعاء التابع `roles` ثم متابعة تسلسل الشروط على الاستعلام:
+وبما أن جميع العلاقات تعمل أيضًا كـ query builders، يمكنك إضافة قيود (constraint) أخرى إلى الـ query الخاص بالعلاقة باستدعاء الدالة `roles` ثم متابعة تسلسل الشروط على الـ query:
 
 ```php
 $roles = User::find(1)->roles()->orderBy('name')->get();
 ```
 
-لتحديد اسم الجدول الوسيط للعلاقة، يضم Eloquent اسمَي النموذجين المرتبطين بترتيب أبجدي. لكن يمكنك تجاوز هذا العرف بتمرير وسيط ثانٍ إلى التابع `belongsToMany`:
+لتحديد اسم الجدول الوسيط للعلاقة، يضم Eloquent اسمَي الـ models المرتبطة بترتيب أبجدي. لكن يمكنك تجاوز (override) هذا العرف بتمرير وسيط ثانٍ إلى الدالة `belongsToMany`:
 
 ```php
 return $this->belongsToMany(Role::class, 'role_user');
 ```
 
-بالإضافة إلى تخصيص اسم الجدول الوسيط، يمكنك أيضًا تخصيص أسماء أعمدة المفاتيح في الجدول بتمرير وسائط إضافية إلى التابع `belongsToMany`. الوسيط الثالث هو اسم المفتاح الأجنبي للنموذج الذي تعرّف العلاقة فيه، والوسيط الرابع هو اسم المفتاح الأجنبي للنموذج الذي تربط به:
+بالإضافة إلى تخصيص اسم الجدول الوسيط، يمكنك أيضًا تخصيص أسماء أعمدة المفاتيح في الجدول بتمرير وسائط إضافية إلى الدالة `belongsToMany`. الوسيط الثالث هو اسم المفتاح الأجنبي (foreign key) للـ model الذي تعرّف العلاقة فيه، والوسيط الرابع هو اسم المفتاح الأجنبي للـ model الذي تربط به:
 
 ```php
 return $this->belongsToMany(Role::class, 'role_user', 'user_id', 'role_id');
@@ -825,7 +825,7 @@ return $this->belongsToMany(Role::class, 'role_user', 'user_id', 'role_id');
 <a name="many-to-many-defining-the-inverse-of-the-relationship"></a>
 #### تعريف العلاقة العكسية
 
-لتعريف «العكس» في علاقة متعدد إلى متعدد، عرّف تابعًا في النموذج المرتبط يُرجع هو أيضًا نتيجة التابع `belongsToMany`. ولإكمال مثال المستخدم والدور، لنعرّف التابع `users` في نموذج `Role`:
+لتعريف «العكس» في علاقة (relationship) Many to Many، عرّف دالة في الـ model المرتبط تُرجع هي أيضًا نتيجة الدالة `belongsToMany`. ولإكمال مثال المستخدم والدور، لنعرّف الدالة `users` في الـ model `Role`:
 
 ```php
 <?php
@@ -847,12 +847,12 @@ class Role extends Model
 }
 ```
 
-كما ترى، تُعرَّف العلاقة بالطريقة نفسها تمامًا كما في نظيرتها في نموذج `User`، باستثناء الإشارة إلى نموذج `App\Models\User`. وبما أننا نعيد استخدام التابع `belongsToMany`، فإن جميع خيارات تخصيص الجداول والمفاتيح المعتادة متاحة عند تعريف «عكس» علاقات متعدد إلى متعدد.
+كما ترى، تُعرَّف العلاقة بالطريقة نفسها تمامًا كما في نظيرتها في الـ model `User`، باستثناء الإشارة إلى الـ model `App\Models\User`. وبما أننا نعيد استخدام الدالة `belongsToMany`، فإن جميع خيارات تخصيص الجداول والمفاتيح المعتادة متاحة عند تعريف «عكس» علاقات Many to Many.
 
 <a name="retrieving-intermediate-table-columns"></a>
 ### جلب أعمدة الجدول الوسيط
 
-كما تعلمت سابقًا، يتطلب التعامل مع علاقات متعدد إلى متعدد وجود جدول وسيط. ويوفّر Eloquent طرقًا مفيدة جدًا للتعامل مع هذا الجدول. فمثلًا، لنفترض أن نموذج `User` يرتبط بنماذج `Role` كثيرة. بعد الوصول إلى هذه العلاقة، يمكننا الوصول إلى الجدول الوسيط عبر السمة `pivot` في النماذج:
+كما تعلمت سابقًا، يتطلب التعامل مع علاقات (relationship) Many to Many وجود جدول وسيط. ويوفّر Eloquent طرقًا مفيدة جدًا للتعامل مع هذا الجدول. فمثلًا، لنفترض أن الـ model `User` يرتبط بـ models `Role` كثيرة. بعد الوصول إلى هذه العلاقة، يمكننا الوصول إلى الجدول الوسيط عبر السمة `pivot` في الـ models:
 
 ```php
 use App\Models\User;
@@ -864,15 +864,15 @@ foreach ($user->roles as $role) {
 }
 ```
 
-لاحظ أن كل نموذج `Role` نجلبه تُسنَد إليه تلقائيًا سمة `pivot`. تحتوي هذه السمة على نموذج يمثّل الجدول الوسيط.
+لاحظ أن كل model `Role` نجلبه تُسنَد إليه تلقائيًا سمة `pivot`. تحتوي هذه السمة (attribute) على model يمثّل الجدول الوسيط.
 
-افتراضيًا، لا توجد في نموذج `pivot` سوى مفاتيح النموذجين. إذا كان جدولك الوسيط يحتوي على سمات إضافية، فيجب تحديدها عند تعريف العلاقة:
+افتراضيًا، لا توجد في الـ model `pivot` سوى مفاتيح الـ models. إذا كان جدولك الوسيط يحتوي على سمات إضافية، فيجب تحديدها عند تعريف العلاقة:
 
 ```php
 return $this->belongsToMany(Role::class)->withPivot('active', 'created_by');
 ```
 
-إذا أردت أن يحتوي جدولك الوسيط على الطابعين الزمنيين `created_at` و`updated_at` بحيث يحدّثهما Eloquent تلقائيًا، فاستدعِ التابع `withTimestamps` عند تعريف العلاقة:
+إذا أردت أن يحتوي جدولك الوسيط على الطابعين الزمنيين `created_at` و`updated_at` بحيث يحدّثهما Eloquent تلقائيًا، فاستدعِ الدالة `withTimestamps` عند تعريف العلاقة:
 
 ```php
 return $this->belongsToMany(Role::class)->withTimestamps();
@@ -884,9 +884,9 @@ return $this->belongsToMany(Role::class)->withTimestamps();
 <a name="customizing-the-pivot-attribute-name"></a>
 #### تخصيص اسم السمة `pivot`
 
-كما ذُكر سابقًا، يمكن الوصول إلى سمات الجدول الوسيط في النماذج عبر السمة `pivot`. لكن يمكنك تخصيص اسم هذه السمة ليعكس بشكل أفضل غرضها في تطبيقك.
+كما ذُكر سابقًا، يمكن الوصول إلى سمات (attribute) الجدول الوسيط في الـ models عبر السمة `pivot`. لكن يمكنك تخصيص اسم هذه السمة ليعكس بشكل أفضل غرضها في تطبيقك.
 
-فمثلًا، إذا كان تطبيقك يحتوي على مستخدمين يمكنهم الاشتراك في برامج بودكاست، فمن المرجح أن بين المستخدمين وبرامج البودكاست علاقة متعدد إلى متعدد. في هذه الحالة، قد ترغب في إعادة تسمية سمة الجدول الوسيط إلى `subscription` بدلًا من `pivot`. يمكنك فعل ذلك باستخدام التابع `as` عند تعريف العلاقة:
+فمثلًا، إذا كان تطبيقك يحتوي على مستخدمين يمكنهم الاشتراك في برامج بودكاست، فمن المرجح أن بين المستخدمين وبرامج البودكاست علاقة (relationship) Many to Many. في هذه الحالة، قد ترغب في إعادة تسمية سمة الجدول الوسيط إلى `subscription` بدلًا من `pivot`. يمكنك فعل ذلك باستخدام الدالة `as` عند تعريف العلاقة:
 
 ```php
 return $this->belongsToMany(Podcast::class)
@@ -905,9 +905,9 @@ foreach ($users->flatMap->podcasts as $podcast) {
 ```
 
 <a name="filtering-queries-via-intermediate-table-columns"></a>
-### تصفية الاستعلامات عبر أعمدة الجدول الوسيط
+### تصفية الـ queries عبر أعمدة الجدول الوسيط
 
-يمكنك أيضًا تصفية النتائج التي تُرجعها استعلامات علاقة `belongsToMany` باستخدام التوابع `wherePivot` و`wherePivotIn` و`wherePivotNotIn` و`wherePivotBetween` و`wherePivotNotBetween` و`wherePivotNull` و`wherePivotNotNull` عند تعريف العلاقة:
+يمكنك أيضًا تصفية النتائج التي تُرجعها الـ queries الخاصة بعلاقة `belongsToMany` باستخدام الدوال `wherePivot` و`wherePivotIn` و`wherePivotNotIn` و`wherePivotBetween` و`wherePivotNotBetween` و`wherePivotNull` و`wherePivotNotNull` عند تعريف العلاقة (relationship):
 
 ```php
 return $this->belongsToMany(Role::class)
@@ -937,9 +937,9 @@ return $this->belongsToMany(Podcast::class)
 ```
 
 > [!NOTE]
-> عند التصفية بقيمة في الجدول الوسيط (pivot) تأتي من مدخلات المستخدم، يجب أن تحدّد معامل المقارنة (operator) صراحةً دائمًا: `->wherePivot('invite_code', '=', $code)`.
+> عند التصفية بقيمة pivot تأتي من مدخلات المستخدم، يجب أن تحدّد معامل المقارنة (operator) صراحةً دائمًا: `->wherePivot('invite_code', '=', $code)`.
 
-يضيف التابع `wherePivot` قيد `where` إلى الاستعلام، لكنه لا يضيف القيمة المحددة عند إنشاء نماذج جديدة عبر العلاقة المعرّفة. إذا كنت تحتاج إلى الاستعلام وإنشاء العلاقات بقيمة pivot معيّنة في آن واحد، فيمكنك استخدام التابع `withPivotValue`:
+تضيف الدالة `wherePivot` قيد `where` إلى الـ query، لكنها لا تضيف القيمة المحددة عند إنشاء models جديدة عبر العلاقة المعرّفة. إذا كنت تحتاج إلى عمل query وإنشاء العلاقات بقيمة pivot معيّنة في آن واحد، فيمكنك استخدام الدالة `withPivotValue`:
 
 ```php
 return $this->belongsToMany(Role::class)
@@ -947,9 +947,9 @@ return $this->belongsToMany(Role::class)
 ```
 
 <a name="ordering-queries-via-intermediate-table-columns"></a>
-### ترتيب الاستعلامات عبر أعمدة الجدول الوسيط
+### ترتيب الـ queries عبر أعمدة الجدول الوسيط
 
-يمكنك ترتيب النتائج التي تُرجعها استعلامات علاقة `belongsToMany` باستخدام التابعين `orderByPivot` و`orderByPivotDesc`. في المثال التالي، سنجلب جميع أحدث الشارات للمستخدم:
+يمكنك ترتيب النتائج التي تُرجعها الـ queries الخاصة بعلاقة `belongsToMany` باستخدام الدالتين `orderByPivot` و`orderByPivotDesc`. في المثال التالي، سنجلب جميع أحدث الشارات للمستخدم:
 
 ```php
 return $this->belongsToMany(Badge::class)
@@ -958,11 +958,11 @@ return $this->belongsToMany(Badge::class)
 ```
 
 <a name="defining-custom-intermediate-table-models"></a>
-### تعريف نماذج مخصصة للجدول الوسيط
+### تعريف models مخصصة للجدول الوسيط
 
-إذا أردت تعريف نموذج مخصص يمثّل الجدول الوسيط في علاقة متعدد إلى متعدد، يمكنك استدعاء التابع `using` عند تعريف العلاقة. تتيح لك نماذج pivot المخصصة تعريف سلوك إضافي في نموذج pivot، مثل التوابع وتحويلات النوع (casts).
+إذا أردت تعريف model مخصص يمثّل الجدول الوسيط في علاقة (relationship) Many to Many، يمكنك استدعاء الدالة `using` عند تعريف العلاقة. تتيح لك الـ pivot models المخصصة تعريف سلوك إضافي في الـ pivot model، مثل دوال الصنف (method) والـ casts.
 
-ينبغي أن توسّع نماذج pivot المخصصة لعلاقات متعدد إلى متعدد الصنف `Illuminate\Database\Eloquent\Relations\Pivot`، بينما ينبغي أن توسّع نماذج pivot المخصصة لعلاقات متعدد إلى متعدد متعددة الأشكال الصنف `Illuminate\Database\Eloquent\Relations\MorphPivot`. فمثلًا، يمكننا تعريف نموذج `Role` يستخدم نموذج pivot مخصصًا باسم `RoleUser`:
+ينبغي أن توسّع الـ pivot models المخصصة لعلاقات Many to Many الصنف `Illuminate\Database\Eloquent\Relations\Pivot`، بينما ينبغي أن توسّع الـ pivot models المخصصة لعلاقات Many to Many (Polymorphic) الصنف `Illuminate\Database\Eloquent\Relations\MorphPivot`. فمثلًا، يمكننا تعريف model `Role` يستخدم pivot model مخصصًا باسم `RoleUser`:
 
 ```php
 <?php
@@ -984,7 +984,7 @@ class Role extends Model
 }
 ```
 
-عند تعريف نموذج `RoleUser`، ينبغي أن توسّع الصنف `Illuminate\Database\Eloquent\Relations\Pivot`:
+عند تعريف الـ model `RoleUser`، ينبغي أن توسّع الصنف `Illuminate\Database\Eloquent\Relations\Pivot`:
 
 ```php
 <?php
@@ -1000,12 +1000,12 @@ class RoleUser extends Pivot
 ```
 
 > [!WARNING]
-> لا يمكن لنماذج pivot استخدام السمة (trait) `SoftDeletes`. إذا احتجت إلى الحذف الناعم (soft delete) لسجلات pivot، ففكّر في تحويل نموذج pivot إلى نموذج Eloquent فعلي.
+> لا يمكن للـ pivot models استخدام الـ trait `SoftDeletes`. إذا احتجت إلى الـ soft delete لسجلات pivot، ففكّر في تحويل الـ pivot model إلى Eloquent model فعلي.
 
 <a name="custom-pivot-models-and-incrementing-ids"></a>
-#### نماذج pivot المخصصة والمعرّفات المتزايدة
+#### الـ pivot models المخصصة والمعرّفات المتزايدة
 
-إذا عرّفت علاقة متعدد إلى متعدد تستخدم نموذج pivot مخصصًا، وكان لنموذج pivot هذا مفتاح أساسي متزايد تلقائيًا، فتأكد من أن صنف نموذج pivot المخصص يستخدم سمة PHP (attribute) باسم `Table` مع ضبط `incrementing` على `true`:
+إذا عرّفت علاقة (relationship) Many to Many تستخدم pivot model مخصصًا، وكان للـ pivot model هذا مفتاح أساسي (primary key) متزايد تلقائيًا، فتأكد من أن صنف (class) الـ pivot model المخصص يستخدم سمة (attribute) PHP باسم `Table` مع ضبط `incrementing` على `true`:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -1019,9 +1019,9 @@ class RoleUser extends Pivot
 ```
 
 <a name="automatically-hydrating-pivot-relationships"></a>
-#### تعبئة علاقات pivot تلقائيًا
+#### عمل hydrate تلقائي لعلاقات pivot
 
-عندما يعرّف نموذج pivot مخصص علاقات `belongsTo` للنموذجين المعرِّف والمرتبط، يمكنك استدعاء `chaperone` لتعبئة هذه العلاقات تلقائيًا في كل نموذج pivot. يتجنب ذلك استعلامات إضافية عند الوصول إلى النماذج عبر pivot:
+عندما يعرّف pivot model مخصص علاقات `belongsTo` للـ model المعرِّف والـ model المرتبط، يمكنك استدعاء `chaperone` لعمل hydrate لهذه العلاقات (relationship) تلقائيًا في كل pivot model. يتجنب ذلك queries إضافية عند الوصول إلى الـ models عبر pivot:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -1053,7 +1053,7 @@ class Role extends Model
 }
 ```
 
-سيحاول Eloquent استنتاج أسماء علاقات pivot. وإذا كان نموذج pivot لديك يستخدم أسماء غير معتادة، فمرّر اسمَي العلاقتين المعرِّفة والمرتبطة إلى `chaperone`:
+سيحاول Eloquent استنتاج أسماء علاقات pivot. وإذا كان الـ pivot model لديك يستخدم أسماء غير معتادة، فمرّر اسمَي العلاقتين المعرِّفة والمرتبطة إلى `chaperone`:
 
 ```php
 return $this->belongsToMany(User::class)
@@ -1062,17 +1062,17 @@ return $this->belongsToMany(User::class)
 ```
 
 <a name="polymorphic-relationships"></a>
-## العلاقات متعددة الأشكال
+## علاقات Polymorphic
 
-تتيح العلاقة متعددة الأشكال (polymorphic) للنموذج الفرعي أن ينتمي إلى أكثر من نوع من النماذج عبر ارتباط واحد. فمثلًا، تخيّل أنك تبني تطبيقًا يتيح للمستخدمين مشاركة منشورات المدونة ومقاطع الفيديو. في مثل هذا التطبيق، قد ينتمي نموذج `Comment` إلى نموذجي `Post` و`Video` معًا.
+تتيح علاقة (relationship) polymorphic للـ model الابن (child) أن ينتمي إلى أكثر من نوع (type) من الـ models عبر ارتباط واحد. فمثلًا، تخيّل أنك تبني تطبيقًا يتيح للمستخدمين مشاركة منشورات المدونة ومقاطع الفيديو. في مثل هذا التطبيق، قد ينتمي model `Comment` إلى الـ models `Post` و`Video` معًا.
 
 <a name="one-to-one-polymorphic-relations"></a>
-### واحد إلى واحد (متعددة الأشكال)
+### علاقة One to One (Polymorphic)
 
 <a name="one-to-one-polymorphic-table-structure"></a>
 #### بنية الجداول
 
-علاقة واحد إلى واحد متعددة الأشكال تشبه علاقة واحد إلى واحد المعتادة؛ لكن النموذج الفرعي يمكنه أن ينتمي إلى أكثر من نوع من النماذج عبر ارتباط واحد. فمثلًا، قد يشترك منشور المدونة `Post` والمستخدم `User` في علاقة متعددة الأشكال مع نموذج `Image`. يتيح لك استخدام علاقة واحد إلى واحد متعددة الأشكال أن يكون لديك جدول واحد للصور الفريدة يمكن ربطها بالمنشورات والمستخدمين. لنفحص أولًا بنية الجداول:
+علاقة (relationship) One to One (Polymorphic) تشبه علاقة One to One المعتادة؛ لكن الـ model الابن (child) يمكنه أن ينتمي إلى أكثر من نوع (type) من الـ models عبر ارتباط واحد. فمثلًا، قد يشترك منشور المدونة `Post` والمستخدم `User` في علاقة polymorphic مع model `Image`. يتيح لك استخدام علاقة One to One (Polymorphic) أن يكون لديك جدول واحد للصور الفريدة يمكن ربطها بالمنشورات والمستخدمين. لنفحص أولًا بنية الجداول:
 
 ```text
 posts
@@ -1090,12 +1090,12 @@ images
     imageable_id - integer
 ```
 
-لاحظ العمودين `imageable_id` و`imageable_type` في جدول `images`. يحتوي العمود `imageable_id` على قيمة معرّف (ID) المنشور أو المستخدم، بينما يحتوي العمود `imageable_type` على اسم صنف النموذج الأب. يستخدم Eloquent العمود `imageable_type` لتحديد «نوع» النموذج الأب الذي سيُرجَع عند الوصول إلى علاقة `imageable`. وفي هذه الحالة سيحتوي العمود على `App\Models\Post` أو `App\Models\User`.
+لاحظ العمودين `imageable_id` و`imageable_type` في جدول `images`. يحتوي العمود `imageable_id` على قيمة معرّف (ID) المنشور أو المستخدم، بينما يحتوي العمود `imageable_type` على اسم صنف (class) الـ model الأب (parent). يستخدم Eloquent العمود `imageable_type` لتحديد «نوع» الـ model الأب الذي سيُرجَع عند الوصول إلى علاقة `imageable`. وفي هذه الحالة سيحتوي العمود على `App\Models\Post` أو `App\Models\User`.
 
 <a name="one-to-one-polymorphic-model-structure"></a>
-#### بنية النموذج
+#### بنية الـ model
 
-بعد ذلك، لنفحص تعريفات النماذج اللازمة لبناء هذه العلاقة:
+بعد ذلك، لنفحص تعريفات الـ models اللازمة لبناء هذه العلاقة (relationship):
 
 ```php
 <?php
@@ -1148,7 +1148,7 @@ class User extends Model
 <a name="one-to-one-polymorphic-retrieving-the-relationship"></a>
 #### جلب العلاقة
 
-بعد تعريف جدول قاعدة البيانات والنماذج، يمكنك الوصول إلى العلاقات عبر نماذجك. فمثلًا، لجلب صورة منشور ما، يمكننا الوصول إلى خاصية العلاقة الديناميكية `image`:
+بعد تعريف جدول قاعدة البيانات والـ models، يمكنك الوصول إلى العلاقات (relationship) عبر الـ models. فمثلًا، لجلب صورة منشور ما، يمكننا الوصول إلى خاصية (property) العلاقة الديناميكية `image`:
 
 ```php
 use App\Models\Post;
@@ -1158,7 +1158,7 @@ $post = Post::find(1);
 $image = $post->image;
 ```
 
-يمكنك جلب النموذج الأب للنموذج متعدد الأشكال بالوصول إلى اسم التابع الذي يستدعي `morphTo`. في هذه الحالة هو التابع `imageable` في نموذج `Image`. لذلك سنصل إلى هذا التابع كخاصية علاقة ديناميكية:
+يمكنك جلب الـ model الأب (parent) للـ polymorphic model بالوصول إلى اسم الدالة التي تستدعي `morphTo`. في هذه الحالة هي الدالة `imageable` في الـ model `Image`. لذلك سنصل إلى هذه الدالة كخاصية علاقة ديناميكية:
 
 ```php
 use App\Models\Image;
@@ -1168,12 +1168,12 @@ $image = Image::find(1);
 $imageable = $image->imageable;
 ```
 
-ستُرجع علاقة `imageable` في نموذج `Image` نسخة من `Post` أو `User`، بحسب نوع النموذج الذي يملك الصورة.
+ستُرجع علاقة `imageable` في الـ model `Image` نسخة (instance) من `Post` أو `User`، بحسب نوع (type) الـ model الذي يملك الصورة.
 
 <a name="morph-one-to-one-key-conventions"></a>
 #### أعراف المفاتيح
 
-عند الحاجة، يمكنك تحديد اسمَي عمودَي «id» و«type» اللذين يستخدمهما نموذجك الفرعي متعدد الأشكال. وإذا فعلت ذلك، فتأكد من تمرير اسم العلاقة دائمًا وسيطًا أول إلى التابع `morphTo`. عادةً ينبغي أن تطابق هذه القيمة اسم التابع، لذلك يمكنك استخدام الثابت `__FUNCTION__` في PHP:
+عند الحاجة، يمكنك تحديد اسمَي عمودَي «id» و«type» اللذين يستخدمهما الـ polymorphic model الابن (child). وإذا فعلت ذلك، فتأكد من تمرير اسم العلاقة (relationship) دائمًا وسيطًا (argument) أول إلى الدالة `morphTo`. عادةً ينبغي أن تطابق هذه القيمة اسم الدالة، لذلك يمكنك استخدام الثابت `__FUNCTION__` في PHP:
 
 ```php
 /**
@@ -1186,12 +1186,12 @@ public function imageable(): MorphTo
 ```
 
 <a name="one-to-many-polymorphic-relations"></a>
-### واحد إلى متعدد (متعددة الأشكال)
+### علاقة One to Many (Polymorphic)
 
 <a name="one-to-many-polymorphic-table-structure"></a>
 #### بنية الجداول
 
-علاقة واحد إلى متعدد متعددة الأشكال تشبه علاقة واحد إلى متعدد المعتادة؛ لكن النموذج الفرعي يمكنه أن ينتمي إلى أكثر من نوع من النماذج عبر ارتباط واحد. فمثلًا، تخيّل أن مستخدمي تطبيقك يستطيعون «التعليق» على المنشورات ومقاطع الفيديو. باستخدام العلاقات متعددة الأشكال، يمكنك استخدام جدول `comments` واحد يحتوي على تعليقات المنشورات ومقاطع الفيديو معًا. لنفحص أولًا بنية الجداول اللازمة لبناء هذه العلاقة:
+علاقة (relationship) One to Many (Polymorphic) تشبه علاقة One to Many المعتادة؛ لكن الـ model الابن (child) يمكنه أن ينتمي إلى أكثر من نوع (type) من الـ models عبر ارتباط واحد. فمثلًا، تخيّل أن مستخدمي تطبيقك يستطيعون «التعليق» على المنشورات ومقاطع الفيديو. باستخدام علاقات polymorphic، يمكنك استخدام جدول `comments` واحد يحتوي على تعليقات المنشورات ومقاطع الفيديو معًا. لنفحص أولًا بنية الجداول اللازمة لبناء هذه العلاقة:
 
 ```text
 posts
@@ -1212,9 +1212,9 @@ comments
 ```
 
 <a name="one-to-many-polymorphic-model-structure"></a>
-#### بنية النموذج
+#### بنية الـ model
 
-بعد ذلك، لنفحص تعريفات النماذج اللازمة لبناء هذه العلاقة:
+بعد ذلك، لنفحص تعريفات الـ models اللازمة لبناء هذه العلاقة (relationship):
 
 ```php
 <?php
@@ -1267,7 +1267,7 @@ class Video extends Model
 <a name="one-to-many-polymorphic-retrieving-the-relationship"></a>
 #### جلب العلاقة
 
-بعد تعريف جدول قاعدة البيانات والنماذج، يمكنك الوصول إلى العلاقات عبر خصائص العلاقات الديناميكية في نموذجك. فمثلًا، للوصول إلى جميع تعليقات منشور ما، يمكننا استخدام الخاصية الديناميكية `comments`:
+بعد تعريف جدول قاعدة البيانات والـ models، يمكنك الوصول إلى العلاقات (relationship) عبر خصائص (property) العلاقات الديناميكية في الـ models. فمثلًا، للوصول إلى جميع تعليقات منشور ما، يمكننا استخدام الخاصية الديناميكية `comments`:
 
 ```php
 use App\Models\Post;
@@ -1279,7 +1279,7 @@ foreach ($post->comments as $comment) {
 }
 ```
 
-يمكنك أيضًا جلب النموذج الأب لنموذج فرعي متعدد الأشكال بالوصول إلى اسم التابع الذي يستدعي `morphTo`. في هذه الحالة هو التابع `commentable` في نموذج `Comment`. لذلك سنصل إلى هذا التابع كخاصية علاقة ديناميكية للوصول إلى النموذج الأب للتعليق:
+يمكنك أيضًا جلب الـ model الأب (parent) للـ polymorphic model الابن (child) بالوصول إلى اسم الدالة التي تستدعي `morphTo`. في هذه الحالة هي الدالة `commentable` في الـ model `Comment`. لذلك سنصل إلى هذه الدالة كخاصية علاقة ديناميكية للوصول إلى الـ model الأب للتعليق:
 
 ```php
 use App\Models\Comment;
@@ -1289,12 +1289,12 @@ $comment = Comment::find(1);
 $commentable = $comment->commentable;
 ```
 
-ستُرجع علاقة `commentable` في نموذج `Comment` نسخة من `Post` أو `Video`، بحسب نوع النموذج الذي يكون أبًا للتعليق.
+ستُرجع علاقة `commentable` في الـ model `Comment` نسخة (instance) من `Post` أو `Video`، بحسب نوع (type) الـ model الذي يكون أبًا للتعليق.
 
 <a name="polymorphic-automatically-hydrating-parent-models-on-children"></a>
-#### تعبئة النماذج الأب تلقائيًا في النماذج الفرعية
+#### عمل hydrate تلقائي للـ models الأب في الـ models الابن
 
-حتى عند استخدام التحميل المبكر (eager loading) في Eloquent، قد تظهر مشكلة استعلامات «N + 1» إذا حاولت الوصول إلى النموذج الأب من نموذج فرعي أثناء التكرار على النماذج الفرعية:
+حتى عند استخدام الـ eager loading في Eloquent، قد تظهر مشكلة الـ queries «N + 1» إذا حاولت الوصول إلى الـ model الأب (parent) من model ابن (child) أثناء التكرار على الـ models الابن:
 
 ```php
 $posts = Post::with('comments')->get();
@@ -1306,9 +1306,9 @@ foreach ($posts as $post) {
 }
 ```
 
-في المثال أعلاه، ظهرت مشكلة استعلامات «N + 1» لأنه رغم تحميل التعليقات تحميلًا مبكرًا لكل نموذج `Post`، فإن Eloquent لا يعبّئ النموذج الأب `Post` تلقائيًا في كل نموذج `Comment` فرعي.
+في المثال أعلاه، ظهرت مشكلة الـ queries «N + 1» لأنه رغم تحميل التعليقات بأسلوب eager لكل model `Post`، فإن Eloquent لا يعمل hydrate للـ model الأب `Post` تلقائيًا في كل model `Comment` ابن.
 
-إذا أردت أن يعبّئ Eloquent النماذج الأب تلقائيًا في نماذجها الفرعية، يمكنك استدعاء التابع `chaperone` عند تعريف علاقة `morphMany`:
+إذا أردت أن يعمل Eloquent hydrate للـ models الأب تلقائيًا في الـ models الابن الخاصة بها، يمكنك استدعاء الدالة `chaperone` عند تعريف علاقة `morphMany`:
 
 ```php
 class Post extends Model
@@ -1323,7 +1323,7 @@ class Post extends Model
 }
 ```
 
-أو إذا أردت تفعيل التعبئة التلقائية للنموذج الأب وقت التنفيذ فقط، يمكنك استدعاء التابع `chaperone` عند التحميل المبكر للعلاقة:
+أو إذا أردت تفعيل عمل hydrate تلقائي للـ model الأب وقت التشغيل (runtime) فقط، يمكنك استدعاء الدالة `chaperone` عند تحميل العلاقة (relationship) بأسلوب eager:
 
 ```php
 use App\Models\Post;
@@ -1334,9 +1334,9 @@ $posts = Post::with([
 ```
 
 <a name="one-of-many-polymorphic-relations"></a>
-### واحد من متعدد (متعددة الأشكال)
+### علاقة One of Many (Polymorphic)
 
-أحيانًا يكون للنموذج نماذج مرتبطة كثيرة، لكنك تريد جلب النموذج المرتبط «الأحدث» أو «الأقدم» في العلاقة بسهولة. فمثلًا، قد يرتبط نموذج `User` بنماذج `Image` كثيرة، لكنك تريد تعريف طريقة مريحة للتعامل مع أحدث صورة رفعها المستخدم. يمكنك تحقيق ذلك باستخدام علاقة `morphOne` مع توابع `ofMany`:
+أحيانًا يكون للـ model عدة models مرتبطة، لكنك تريد جلب الـ model المرتبط «الأحدث» أو «الأقدم» في العلاقة (relationship) بسهولة. فمثلًا، قد يرتبط الـ model `User` بـ models `Image` كثيرة، لكنك تريد تعريف طريقة مريحة للتعامل مع أحدث صورة رفعها المستخدم. يمكنك تحقيق ذلك باستخدام علاقة `morphOne` مع دوال `ofMany`:
 
 ```php
 /**
@@ -1348,7 +1348,7 @@ public function latestImage(): MorphOne
 }
 ```
 
-وبالمثل، يمكنك تعريف تابع لجلب النموذج المرتبط «الأقدم»، أي الأول، في العلاقة:
+وبالمثل، يمكنك تعريف دالة لجلب الـ model المرتبط «الأقدم»، أي الأول، في العلاقة:
 
 ```php
 /**
@@ -1360,9 +1360,9 @@ public function oldestImage(): MorphOne
 }
 ```
 
-افتراضيًا، يجلب التابعان `latestOfMany` و`oldestOfMany` النموذج المرتبط الأحدث أو الأقدم بالاعتماد على المفتاح الأساسي للنموذج، ويجب أن يكون قابلًا للترتيب. لكنك قد ترغب أحيانًا في جلب نموذج واحد من علاقة أكبر باستخدام معيار ترتيب مختلف.
+افتراضيًا، تجلب الدالتان `latestOfMany` و`oldestOfMany` الـ model المرتبط الأحدث أو الأقدم بالاعتماد على المفتاح الأساسي (primary key) للـ model، ويجب أن يكون قابلًا للترتيب. لكنك قد ترغب أحيانًا في جلب model واحد من علاقة أكبر باستخدام معيار ترتيب مختلف.
 
-فمثلًا، باستخدام التابع `ofMany` يمكنك جلب صورة المستخدم الأكثر حصولًا على «الإعجابات». يقبل التابع `ofMany` العمود القابل للترتيب وسيطًا أول، والدالة التجميعية (`min` أو `max`) التي تُطبَّق عند الاستعلام عن النموذج المرتبط وسيطًا ثانيًا:
+فمثلًا، باستخدام الدالة `ofMany` يمكنك جلب صورة المستخدم الأكثر حصولًا على «الإعجابات». تقبل الدالة `ofMany` العمود القابل للترتيب وسيطًا (argument) أول، والدالة (function) التجميعية (`min` أو `max`) التي تُطبَّق عند عمل query عن الـ model المرتبط وسيطًا ثانيًا:
 
 ```php
 /**
@@ -1375,15 +1375,15 @@ public function bestImage(): MorphOne
 ```
 
 > [!NOTE]
-> يمكن بناء علاقات «واحد من متعدد» أكثر تقدمًا. لمزيد من المعلومات، راجع [توثيق has one of many](#advanced-has-one-of-many-relationships).
+> يمكن بناء علاقات «one of many» أكثر تقدمًا. لمزيد من المعلومات، راجع [توثيق has one of many](#advanced-has-one-of-many-relationships).
 
 <a name="many-to-many-polymorphic-relations"></a>
-### متعدد إلى متعدد (متعددة الأشكال)
+### علاقة Many to Many (Polymorphic)
 
 <a name="many-to-many-polymorphic-table-structure"></a>
 #### بنية الجداول
 
-علاقات متعدد إلى متعدد متعددة الأشكال أكثر تعقيدًا قليلًا من علاقتي «morph one» و«morph many». فمثلًا، قد يشترك نموذجا `Post` و`Video` في علاقة متعددة الأشكال مع نموذج `Tag`. يتيح لك استخدام علاقة متعدد إلى متعدد متعددة الأشكال في هذه الحالة أن يكون لتطبيقك جدول واحد للوسوم الفريدة يمكن ربطها بالمنشورات أو مقاطع الفيديو. لنفحص أولًا بنية الجداول اللازمة لبناء هذه العلاقة:
+علاقات (relationship) Many to Many (Polymorphic) أكثر تعقيدًا قليلًا من علاقتي «morph one» و«morph many». فمثلًا، قد يشترك الـ model `Post` والـ model `Video` في علاقة polymorphic مع model `Tag`. يتيح لك استخدام علاقة Many to Many (Polymorphic) في هذه الحالة أن يكون لتطبيقك جدول واحد للوسوم الفريدة يمكن ربطها بالمنشورات أو مقاطع الفيديو. لنفحص أولًا بنية الجداول اللازمة لبناء هذه العلاقة:
 
 ```text
 posts
@@ -1405,14 +1405,14 @@ taggables
 ```
 
 > [!NOTE]
-> قبل التعمق في علاقات متعدد إلى متعدد متعددة الأشكال، قد يفيدك الاطلاع على التوثيق الخاص بـ[علاقات متعدد إلى متعدد](#many-to-many) المعتادة.
+> قبل التعمق في علاقات Many to Many (Polymorphic)، قد يفيدك الاطلاع على التوثيق الخاص بـ[علاقات Many to Many](#many-to-many) المعتادة.
 
 <a name="many-to-many-polymorphic-model-structure"></a>
-#### بنية النموذج
+#### بنية الـ model
 
-والآن نحن جاهزون لتعريف العلاقات في النماذج. سيحتوي كل من نموذجي `Post` و`Video` على تابع `tags` يستدعي التابع `morphToMany` الذي يوفّره صنف نموذج Eloquent الأساسي.
+والآن نحن جاهزون لتعريف العلاقات (relationship) في الـ models. سيحتوي كل من الـ models `Post` و`Video` على دالة `tags` تستدعي الدالة `morphToMany` التي يوفّرها صنف (class) الـ Eloquent model الأساسي.
 
-يقبل التابع `morphToMany` اسم النموذج المرتبط و«اسم العلاقة». وبناءً على الاسم الذي أسندناه إلى الجدول الوسيط والمفاتيح التي يحتوي عليها، سنشير إلى العلاقة باسم «taggable»:
+تقبل الدالة `morphToMany` اسم الـ model المرتبط و«اسم العلاقة». وبناءً على الاسم الذي أسندناه إلى الجدول الوسيط والمفاتيح التي يحتوي عليها، سنشير إلى العلاقة باسم «taggable»:
 
 ```php
 <?php
@@ -1437,9 +1437,9 @@ class Post extends Model
 <a name="many-to-many-polymorphic-defining-the-inverse-of-the-relationship"></a>
 #### تعريف العلاقة العكسية
 
-بعد ذلك، في نموذج `Tag`، ينبغي أن تعرّف تابعًا لكل نموذج أب محتمل له. لذلك سنعرّف في هذا المثال تابعًا باسم `posts` وآخر باسم `videos`. ينبغي أن يُرجع كلا التابعين نتيجة التابع `morphedByMany`.
+بعد ذلك، في الـ model `Tag`، ينبغي أن تعرّف دالة لكل model أب (parent) محتمل له. لذلك سنعرّف في هذا المثال دالة باسم `posts` وأخرى باسم `videos`. ينبغي أن تُرجع كلتا الدالتين نتيجة الدالة `morphedByMany`.
 
-يقبل التابع `morphedByMany` اسم النموذج المرتبط و«اسم العلاقة». وبناءً على الاسم الذي أسندناه إلى الجدول الوسيط والمفاتيح التي يحتوي عليها، سنشير إلى العلاقة باسم «taggable»:
+تقبل الدالة `morphedByMany` اسم الـ model المرتبط و«اسم العلاقة» (relationship). وبناءً على الاسم الذي أسندناه إلى الجدول الوسيط والمفاتيح التي يحتوي عليها، سنشير إلى العلاقة باسم «taggable»:
 
 ```php
 <?php
@@ -1472,7 +1472,7 @@ class Tag extends Model
 <a name="many-to-many-polymorphic-retrieving-the-relationship"></a>
 #### جلب العلاقة
 
-بعد تعريف جدول قاعدة البيانات والنماذج، يمكنك الوصول إلى العلاقات عبر نماذجك. فمثلًا، للوصول إلى جميع وسوم منشور ما، يمكنك استخدام خاصية العلاقة الديناميكية `tags`:
+بعد تعريف جدول قاعدة البيانات والـ models، يمكنك الوصول إلى العلاقات (relationship) عبر الـ models. فمثلًا، للوصول إلى جميع وسوم منشور ما، يمكنك استخدام خاصية (property) العلاقة الديناميكية `tags`:
 
 ```php
 use App\Models\Post;
@@ -1484,7 +1484,7 @@ foreach ($post->tags as $tag) {
 }
 ```
 
-يمكنك جلب الأب في العلاقة متعددة الأشكال من النموذج الفرعي متعدد الأشكال بالوصول إلى اسم التابع الذي يستدعي `morphedByMany`. في هذه الحالة هو التابع `posts` أو التابع `videos` في نموذج `Tag`:
+يمكنك جلب الأب (parent) في علاقة polymorphic من الـ polymorphic model الابن (child) بالوصول إلى اسم الدالة التي تستدعي `morphedByMany`. في هذه الحالة هي الدالة `posts` أو الدالة `videos` في الـ model `Tag`:
 
 ```php
 use App\Models\Tag;
@@ -1501,11 +1501,11 @@ foreach ($tag->videos as $video) {
 ```
 
 <a name="custom-polymorphic-types"></a>
-### الأنواع المخصصة في العلاقات متعددة الأشكال
+### الأنواع المخصصة في علاقات Polymorphic
 
-افتراضيًا، يستخدم Laravel اسم الصنف الكامل (fully qualified class name) لتخزين «نوع» النموذج المرتبط. فمثلًا، في مثال علاقة واحد إلى متعدد أعلاه، حيث قد ينتمي نموذج `Comment` إلى نموذج `Post` أو `Video`، ستكون قيمة `commentable_type` الافتراضية إما `App\Models\Post` أو `App\Models\Video` على التوالي. لكنك قد ترغب في فصل هذه القيم عن البنية الداخلية لتطبيقك.
+افتراضيًا، يستخدم Laravel اسم الصنف الكامل (fully qualified class name) لتخزين «نوع» (type) الـ model المرتبط. فمثلًا، في مثال علاقة (relationship) One to Many أعلاه، حيث قد ينتمي الـ model `Comment` إلى model `Post` أو `Video`، ستكون قيمة `commentable_type` الافتراضية إما `App\Models\Post` أو `App\Models\Video` على التوالي. لكنك قد ترغب في فصل هذه القيم عن البنية الداخلية لتطبيقك.
 
-فمثلًا، بدلًا من استخدام أسماء النماذج كـ«نوع»، يمكننا استخدام سلاسل نصية بسيطة مثل `post` و`video`. وبذلك تبقى قيم عمود «النوع» في العلاقات متعددة الأشكال داخل قاعدة بياناتنا صالحة حتى لو أُعيدت تسمية النماذج:
+فمثلًا، بدلًا من استخدام أسماء الـ models كـ«نوع»، يمكننا استخدام سلاسل نصية (string) بسيطة مثل `post` و`video`. وبذلك تبقى قيم عمود «النوع» في علاقات polymorphic داخل قاعدة بياناتنا صالحة حتى لو أُعيدت تسمية الـ models:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -1516,9 +1516,9 @@ Relation::enforceMorphMap([
 ]);
 ```
 
-يمكنك استدعاء التابع `enforceMorphMap` في التابع `boot` ضمن الصنف `App\Providers\AppServiceProvider`، أو إنشاء مزوّد خدمة (service provider) منفصل إن شئت.
+يمكنك استدعاء الدالة `enforceMorphMap` في الدالة `boot` ضمن الصنف `App\Providers\AppServiceProvider`، أو إنشاء service provider منفصل إن شئت.
 
-يمكنك تحديد الاسم المستعار (alias) للنموذج في العلاقة متعددة الأشكال وقت التنفيذ باستخدام التابع `getMorphClass` في النموذج. وعلى العكس، يمكنك تحديد اسم الصنف الكامل المرتبط باسم مستعار باستخدام التابع `Relation::getMorphedModel`:
+يمكنك تحديد الاسم المستعار (alias) للـ model في علاقة polymorphic وقت التشغيل (runtime) باستخدام الدالة `getMorphClass` في الـ model. وعلى العكس، يمكنك تحديد اسم الصنف الكامل المرتبط باسم مستعار باستخدام الدالة `Relation::getMorphedModel`:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -1529,14 +1529,14 @@ $class = Relation::getMorphedModel($alias);
 ```
 
 > [!WARNING]
-> عند إضافة «خريطة الأنواع متعددة الأشكال» (morph map) إلى تطبيق قائم، يجب أن تحوّل كل قيمة ما زالت تحتوي على اسم صنف كامل في أعمدة `*_type` الخاصة بالعلاقات متعددة الأشكال في قاعدة بياناتك إلى الاسم المقابل لها في هذه الخريطة (map).
+> عند إضافة «خريطة أنواع polymorphic» (morph map) إلى تطبيق قائم، يجب أن تحوّل كل قيمة ما زالت تحتوي على اسم صنف كامل في أعمدة `*_type` الخاصة بعلاقات polymorphic في قاعدة بياناتك إلى الاسم المقابل لها في هذه الخريطة (map).
 
 <a name="dynamic-relationships"></a>
 ### العلاقات الديناميكية
 
-يمكنك استخدام التابع `resolveRelationUsing` لتعريف علاقات بين نماذج Eloquent وقت التنفيذ. ورغم أن ذلك لا يوصى به عادةً في تطوير التطبيقات المعتادة، فقد يكون مفيدًا أحيانًا عند تطوير حزم Laravel.
+يمكنك استخدام الدالة `resolveRelationUsing` لتعريف علاقات (relationship) بين Eloquent models وقت التشغيل (runtime). ورغم أن ذلك لا يوصى به عادةً في تطوير التطبيقات المعتادة، فقد يكون مفيدًا أحيانًا عند تطوير Laravel packages.
 
-يقبل التابع `resolveRelationUsing` اسم العلاقة المطلوب وسيطًا أول. أما الوسيط الثاني فينبغي أن يكون دالة مغلقة تقبل نسخة النموذج وتُرجع تعريف علاقة Eloquent صالحًا. وعادةً ينبغي إعداد العلاقات الديناميكية داخل التابع boot في [مزوّد الخدمة (service provider)](/docs/{{version}}/providers):
+تقبل الدالة `resolveRelationUsing` اسم العلاقة المطلوب وسيطًا (argument) أول. أما الوسيط الثاني فينبغي أن يكون closure يقبل نسخة (instance) الـ model ويُرجع تعريف علاقة Eloquent صالحًا. وعادةً ينبغي إعداد العلاقات الديناميكية داخل الدالة boot في [service provider](/docs/{{version}}/providers):
 
 ```php
 use App\Models\Order;
@@ -1548,14 +1548,14 @@ Order::resolveRelationUsing('customer', function (Order $orderModel) {
 ```
 
 > [!WARNING]
-> عند تعريف العلاقات الديناميكية، مرّر دائمًا وسائط صريحة لأسماء المفاتيح إلى توابع علاقات Eloquent.
+> عند تعريف العلاقات الديناميكية، مرّر دائمًا وسائط صريحة لأسماء المفاتيح إلى دوال الصنف (method) الخاصة بعلاقات Eloquent.
 
 <a name="querying-relations"></a>
-## الاستعلام عن العلاقات
+## عمل query عن العلاقات
 
-بما أن جميع علاقات Eloquent تُعرَّف عبر توابع، يمكنك استدعاء هذه التوابع للحصول على نسخة من العلاقة دون تنفيذ استعلام فعليًا لتحميل النماذج المرتبطة. بالإضافة إلى ذلك، تعمل جميع أنواع علاقات Eloquent أيضًا كـ[منشئات استعلامات](/docs/{{version}}/queries)، مما يتيح لك متابعة تسلسل القيود على استعلام العلاقة قبل تنفيذ استعلام SQL أخيرًا على قاعدة بياناتك.
+بما أن جميع علاقات (relationship) Eloquent تُعرَّف عبر دوال الصنف (method)، يمكنك استدعاء هذه الدوال للحصول على نسخة (instance) من العلاقة دون تنفيذ query فعليًا لتحميل الـ models المرتبطة. بالإضافة إلى ذلك، تعمل جميع أنواع علاقات Eloquent أيضًا كـ[query builders](/docs/{{version}}/queries)، مما يتيح لك متابعة تسلسل القيود (constraint) على الـ query الخاص بالعلاقة قبل تنفيذ SQL query أخيرًا على قاعدة بياناتك.
 
-فمثلًا، تخيّل تطبيق مدونة يرتبط فيه نموذج `User` بنماذج `Post` كثيرة:
+فمثلًا، تخيّل تطبيق مدونة يرتبط فيه الـ model `User` بـ models `Post` كثيرة:
 
 ```php
 <?php
@@ -1577,7 +1577,7 @@ class User extends Model
 }
 ```
 
-يمكنك الاستعلام عن علاقة `posts` وإضافة قيود أخرى إليها على النحو التالي:
+يمكنك عمل query عن علاقة `posts` وإضافة قيود أخرى إليها على النحو التالي:
 
 ```php
 use App\Models\User;
@@ -1587,12 +1587,12 @@ $user = User::find(1);
 $user->posts()->where('active', 1)->get();
 ```
 
-يمكنك استخدام أي من توابع [منشئ استعلامات](/docs/{{version}}/queries) Laravel على العلاقة، لذا احرص على استكشاف توثيق منشئ الاستعلامات للتعرف على جميع التوابع المتاحة لك.
+يمكنك استخدام أي من دوال [query builder](/docs/{{version}}/queries) Laravel على العلاقة، لذا احرص على استكشاف توثيق الـ query builder للتعرف على جميع الدوال المتاحة لك.
 
 <a name="chaining-orwhere-clauses-after-relationships"></a>
 #### تسلسل جمل `orWhere` بعد العلاقات
 
-كما يظهر في المثال أعلاه، يمكنك إضافة قيود أخرى إلى العلاقات عند الاستعلام عنها. لكن توخَّ الحذر عند تسلسل جمل `orWhere` على علاقة، لأن جمل `orWhere` ستُجمَّع منطقيًا في المستوى نفسه مع قيد العلاقة:
+كما يظهر في المثال أعلاه، يمكنك إضافة قيود (constraint) أخرى إلى العلاقات (relationship) عند عمل query عنها. لكن توخَّ الحذر عند تسلسل جمل `orWhere` على علاقة، لأن جمل `orWhere` ستُجمَّع منطقيًا في المستوى نفسه مع قيد العلاقة:
 
 ```php
 $user->posts()
@@ -1601,7 +1601,7 @@ $user->posts()
     ->get();
 ```
 
-سينتج المثال أعلاه استعلام SQL التالي. كما ترى، توجّه جملة `or` الاستعلام إلى إرجاع _أي_ منشور حصل على أكثر من 100 تصويت. ولم يعد الاستعلام مقيّدًا بمستخدم معيّن:
+سينتج المثال أعلاه الـ SQL query التالي. كما ترى، توجّه جملة `or` الـ query إلى إرجاع _أي_ منشور حصل على أكثر من 100 تصويت. ولم يعد الـ query مقيّدًا بمستخدم معيّن:
 
 ```sql
 select *
@@ -1622,7 +1622,7 @@ $user->posts()
     ->get();
 ```
 
-سينتج المثال أعلاه استعلام SQL التالي. لاحظ أن التجميع المنطقي جمّع القيود بالشكل الصحيح، وبقي الاستعلام مقيّدًا بمستخدم معيّن:
+سينتج المثال أعلاه الـ SQL query التالي. لاحظ أن التجميع المنطقي جمّع القيود بالشكل الصحيح، وبقي الـ query مقيّدًا بمستخدم معيّن:
 
 ```sql
 select *
@@ -1631,9 +1631,9 @@ where user_id = ? and (active = 1 or votes >= 100)
 ```
 
 <a name="relationship-methods-vs-dynamic-properties"></a>
-### توابع العلاقات مقابل الخصائص الديناميكية
+### دوال العلاقات مقابل الخصائص الديناميكية
 
-إذا لم تكن بحاجة إلى إضافة قيود أخرى إلى استعلام علاقة Eloquent، يمكنك الوصول إلى العلاقة كما لو كانت خاصية. فمثلًا، بمتابعة استخدام نموذجَي `User` و`Post` في أمثلتنا، يمكننا الوصول إلى جميع منشورات المستخدم على النحو التالي:
+إذا لم تكن بحاجة إلى إضافة قيود (constraint) أخرى إلى الـ query الخاص بعلاقة (relationship) Eloquent، يمكنك الوصول إلى العلاقة كما لو كانت خاصية (property). فمثلًا، بمتابعة استخدام الـ models `User` و`Post` في أمثلتنا، يمكننا الوصول إلى جميع منشورات المستخدم على النحو التالي:
 
 ```php
 use App\Models\User;
@@ -1645,12 +1645,12 @@ foreach ($user->posts as $post) {
 }
 ```
 
-تنفّذ خصائص العلاقات الديناميكية «تحميلًا كسولًا» (lazy loading)، أي أنها لا تحمّل بيانات علاقتها إلا عند الوصول إليها فعليًا. ولهذا السبب، يستخدم المطورون غالبًا [التحميل المبكر](#eager-loading) لتحميل العلاقات مسبقًا إذا كانوا يعلمون أنهم سيصلون إليها بعد تحميل النموذج. يقلّل التحميل المبكر بدرجة كبيرة عدد استعلامات SQL التي يجب تنفيذها لتحميل علاقات النموذج.
+تنفّذ خصائص العلاقات الديناميكية «lazy loading»، أي أنها لا تحمّل بيانات علاقتها إلا عند الوصول إليها فعليًا. ولهذا السبب، يستخدم المطورون غالبًا [الـ eager loading](#eager-loading) لتحميل العلاقات مسبقًا إذا كانوا يعلمون أنهم سيصلون إليها بعد تحميل الـ model. يقلّل الـ eager loading بدرجة كبيرة عدد الـ SQL queries التي يجب تنفيذها لتحميل علاقات الـ model.
 
 <a name="querying-relationship-existence"></a>
-### الاستعلام عن وجود العلاقة
+### عمل query عن وجود العلاقة
 
-عند جلب سجلات النماذج، قد ترغب في تقييد النتائج بناءً على وجود علاقة. فمثلًا، تخيّل أنك تريد جلب جميع منشورات المدونة التي لها تعليق واحد على الأقل. لتحقيق ذلك، يمكنك تمرير اسم العلاقة إلى التابعين `has` و`orHas`:
+عند جلب سجلات الـ models، قد ترغب في تقييد النتائج بناءً على وجود علاقة (relationship). فمثلًا، تخيّل أنك تريد جلب جميع منشورات المدونة التي لها تعليق واحد على الأقل. لتحقيق ذلك، يمكنك تمرير اسم العلاقة إلى الدالتين `has` و`orHas`:
 
 ```php
 use App\Models\Post;
@@ -1659,21 +1659,21 @@ use App\Models\Post;
 $posts = Post::has('comments')->get();
 ```
 
-يمكنك أيضًا تحديد معامل مقارنة (operator) وقيمة عدد لتخصيص الاستعلام أكثر:
+يمكنك أيضًا تحديد معامل مقارنة (operator) وقيمة عدد لتخصيص الـ query أكثر:
 
 ```php
 // Retrieve all posts that have three or more comments...
 $posts = Post::has('comments', '>=', 3)->get();
 ```
 
-يمكن بناء جمل `has` متداخلة باستخدام صيغة النقاط (dot notation). فمثلًا، يمكنك جلب جميع المنشورات التي لها تعليق واحد على الأقل يحتوي بدوره على صورة واحدة على الأقل:
+يمكن بناء جمل `has` متداخلة (nested) باستخدام صيغة النقاط (dot notation). فمثلًا، يمكنك جلب جميع المنشورات التي لها تعليق واحد على الأقل يحتوي بدوره على صورة واحدة على الأقل:
 
 ```php
 // Retrieve posts that have at least one comment with images...
 $posts = Post::has('comments.images')->get();
 ```
 
-إذا احتجت إلى قدرة أكبر، يمكنك استخدام التابعين `whereHas` و`orWhereHas` لتعريف قيود استعلام إضافية على استعلامات `has`، مثل فحص محتوى التعليق:
+إذا احتجت إلى قدرة أكبر، يمكنك استخدام الدالتين `whereHas` و`orWhereHas` لتعريف قيود (constraint) إضافية على الـ queries `has`، مثل فحص محتوى التعليق:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1690,18 +1690,18 @@ $posts = Post::whereHas('comments', function (Builder $query) {
 ```
 
 > [!WARNING]
-> لا يدعم Eloquent حاليًا الاستعلام عن وجود العلاقات عبر قواعد بيانات مختلفة. يجب أن توجد العلاقات داخل قاعدة البيانات نفسها.
+> لا يدعم Eloquent حاليًا عمل query عن وجود العلاقات عبر قواعد بيانات مختلفة. يجب أن توجد العلاقات داخل قاعدة البيانات نفسها.
 
 <a name="many-to-many-relationship-existence-queries"></a>
-#### استعلامات وجود علاقات متعدد إلى متعدد
+#### الـ queries عن وجود علاقات Many to Many
 
-يمكن استخدام التابع `whereAttachedTo` للاستعلام عن النماذج المرتبطة بعلاقة متعدد إلى متعدد بنموذج أو بمجموعة نماذج:
+يمكن استخدام الدالة `whereAttachedTo` لعمل query عن الـ models المرتبطة بعلاقة (relationship) Many to Many بـ model أو بـ collection من الـ models:
 
 ```php
 $users = User::whereAttachedTo($role)->get();
 ```
 
-يمكنك أيضًا تمرير نسخة من [مجموعة](/docs/{{version}}/eloquent-collections) إلى التابع `whereAttachedTo`. عندها سيجلب Laravel النماذج المرتبطة بأي من النماذج الموجودة في المجموعة:
+يمكنك أيضًا تمرير نسخة (instance) من [collection](/docs/{{version}}/eloquent-collections) إلى الدالة `whereAttachedTo`. عندها سيجلب Laravel الـ models المرتبطة بأي من الـ models الموجودة في الـ collection:
 
 ```php
 $tags = Tag::whereLike('name', '%laravel%')->get();
@@ -1710,9 +1710,9 @@ $posts = Post::whereAttachedTo($tags)->get();
 ```
 
 <a name="inline-relationship-existence-queries"></a>
-#### استعلامات وجود العلاقة المضمّنة
+#### الـ queries المضمّنة عن وجود العلاقة
 
-إذا أردت الاستعلام عن وجود علاقة بشرط `where` واحد بسيط مرتبط باستعلام العلاقة، فقد تجد أن استخدام التوابع `whereRelation` و`orWhereRelation` و`whereMorphRelation` و`orWhereMorphRelation` أكثر راحة. فمثلًا، يمكننا الاستعلام عن جميع المنشورات التي لها تعليقات غير معتمدة:
+إذا أردت عمل query عن وجود علاقة (relationship) بشرط `where` واحد بسيط مرتبط بالـ query الخاص بالعلاقة، فقد تجد أن استخدام الدوال `whereRelation` و`orWhereRelation` و`whereMorphRelation` و`orWhereMorphRelation` أكثر راحة. فمثلًا، يمكننا عمل query عن جميع المنشورات التي لها تعليقات غير معتمدة:
 
 ```php
 use App\Models\Post;
@@ -1728,16 +1728,16 @@ $posts = Post::whereRelation(
 )->get();
 ```
 
-على خلاف التابع `where` في منشئ الاستعلامات، عند حذف معامل المقارنة (operator) قد تفسّر التوابع `whereRelation` و`orWhereRelation` و`whereDoesntHaveRelation` و`orWhereDoesntHaveRelation` و`whereMorphRelation` و`orWhereMorphRelation` و`whereMorphDoesntHaveRelation` و`orWhereMorphDoesntHaveRelation` قيمةً مثل `<>` على أنها معامل المقارنة. وعندما تأتي القيمة من مدخلات المستخدم، يجب أن تحدّد معامل المقارنة صراحةً دائمًا:
+على خلاف الدالة `where` في الـ query builder، عند حذف معامل المقارنة قد تفسّر الدوال `whereRelation` و`orWhereRelation` و`whereDoesntHaveRelation` و`orWhereDoesntHaveRelation` و`whereMorphRelation` و`orWhereMorphRelation` و`whereMorphDoesntHaveRelation` و`orWhereMorphDoesntHaveRelation` قيمةً مثل `<>` على أنها معامل المقارنة. وعندما تأتي القيمة من مدخلات المستخدم، يجب أن تحدّد معامل المقارنة صراحةً دائمًا:
 
 ```php
 $posts = Post::whereRelation('comments', 'author_id', '=', $request->input('author'))->get();
 ```
 
 <a name="querying-relationship-absence"></a>
-### الاستعلام عن غياب العلاقة
+### عمل query عن غياب العلاقة
 
-عند جلب سجلات النماذج، قد ترغب في تقييد النتائج بناءً على غياب علاقة. فمثلًا، تخيّل أنك تريد جلب جميع منشورات المدونة التي **ليس** لها أي تعليقات. لتحقيق ذلك، يمكنك تمرير اسم العلاقة إلى التابعين `doesntHave` و`orDoesntHave`:
+عند جلب سجلات الـ models، قد ترغب في تقييد النتائج بناءً على غياب علاقة (relationship). فمثلًا، تخيّل أنك تريد جلب جميع منشورات المدونة التي **ليس** لها أي تعليقات. لتحقيق ذلك، يمكنك تمرير اسم العلاقة إلى الدالتين `doesntHave` و`orDoesntHave`:
 
 ```php
 use App\Models\Post;
@@ -1745,7 +1745,7 @@ use App\Models\Post;
 $posts = Post::doesntHave('comments')->get();
 ```
 
-إذا احتجت إلى قدرة أكبر، يمكنك استخدام التابعين `whereDoesntHave` و`orWhereDoesntHave` لإضافة قيود استعلام أخرى على استعلامات `doesntHave`، مثل فحص محتوى التعليق:
+إذا احتجت إلى قدرة أكبر، يمكنك استخدام الدالتين `whereDoesntHave` و`orWhereDoesntHave` لإضافة قيود (constraint) أخرى على الـ queries `doesntHave`، مثل فحص محتوى التعليق:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1755,7 +1755,7 @@ $posts = Post::whereDoesntHave('comments', function (Builder $query) {
 })->get();
 ```
 
-يمكنك استخدام صيغة النقاط لتنفيذ استعلام على علاقة متداخلة. فمثلًا، سيجلب الاستعلام التالي جميع المنشورات التي ليس لها تعليقات، بالإضافة إلى المنشورات التي لها تعليقات لا يعود أي منها إلى مستخدمين محظورين:
+يمكنك استخدام صيغة النقاط (dot notation) لتنفيذ query على علاقة متداخلة (nested). فمثلًا، سيجلب الـ query التالي جميع المنشورات التي ليس لها تعليقات، بالإضافة إلى المنشورات التي لها تعليقات لا يعود أي منها إلى مستخدمين محظورين:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1766,9 +1766,9 @@ $posts = Post::whereDoesntHave('comments.author', function (Builder $query) {
 ```
 
 <a name="querying-morph-to-relationships"></a>
-### الاستعلام عن علاقات Morph To
+### عمل query عن علاقات Morph To
 
-للاستعلام عن وجود علاقات «morph to»، يمكنك استخدام التابعين `whereHasMorph` و`whereDoesntHaveMorph`. يقبل هذان التابعان اسم العلاقة وسيطًا أول. بعد ذلك يقبلان أسماء النماذج المرتبطة التي تريد تضمينها في الاستعلام. وأخيرًا، يمكنك تمرير دالة مغلقة تخصّص استعلام العلاقة:
+لعمل query عن وجود علاقات (relationship) «morph to»، يمكنك استخدام الدالتين `whereHasMorph` و`whereDoesntHaveMorph`. تقبل هاتان الدالتان اسم العلاقة وسيطًا (argument) أول. بعد ذلك تقبلان أسماء الـ models المرتبطة التي تريد تضمينها في الـ query. وأخيرًا، يمكنك تمرير closure يخصّص الـ query الخاص بالعلاقة:
 
 ```php
 use App\Models\Comment;
@@ -1795,7 +1795,7 @@ $comments = Comment::whereDoesntHaveMorph(
 )->get();
 ```
 
-قد تحتاج أحيانًا إلى إضافة قيود استعلام بناءً على «نوع» النموذج المرتبط متعدد الأشكال. يمكن أن تستقبل الدالة المغلقة المُمرَّرة إلى التابع `whereHasMorph` القيمة `$type` وسيطًا ثانيًا. يتيح لك هذا الوسيط فحص «نوع» الاستعلام الجاري بناؤه:
+قد تحتاج أحيانًا إلى إضافة قيود (constraint) على الـ query بناءً على «نوع» (type) الـ polymorphic model المرتبط. يمكن أن يستقبل الـ closure المُمرَّر إلى الدالة `whereHasMorph` القيمة `$type` وسيطًا ثانيًا. يتيح لك هذا الوسيط فحص «نوع» الـ query الجاري بناؤه:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1811,7 +1811,7 @@ $comments = Comment::whereHasMorph(
 )->get();
 ```
 
-قد ترغب أحيانًا في الاستعلام عن أبناء الأب في علاقة «morph to». يمكنك تحقيق ذلك باستخدام التابعين `whereMorphedTo` و`whereNotMorphedTo`، اللذين يحدّدان تلقائيًا تعيين نوع morph المناسب للنموذج المعطى. يقبل هذان التابعان اسم علاقة `morphTo` وسيطًا أول والنموذج الأب المرتبط وسيطًا ثانيًا:
+قد ترغب أحيانًا في عمل query عن أبناء (child) الأب (parent) في علاقة «morph to». يمكنك تحقيق ذلك باستخدام الدالتين `whereMorphedTo` و`whereNotMorphedTo`، اللتين تحدّدان تلقائيًا تعيين نوع morph المناسب للـ model المعطى. تقبل هاتان الدالتان اسم علاقة `morphTo` وسيطًا أول والـ model الأب المرتبط وسيطًا ثانيًا:
 
 ```php
 $comments = Comment::whereMorphedTo('commentable', $post)
@@ -1820,9 +1820,9 @@ $comments = Comment::whereMorphedTo('commentable', $post)
 ```
 
 <a name="querying-all-morph-to-related-models"></a>
-#### الاستعلام عن جميع النماذج المرتبطة
+#### عمل query عن جميع الـ models المرتبطة
 
-بدلًا من تمرير مصفوفة بالنماذج المحتملة متعددة الأشكال، يمكنك تمرير `*` محرفًا بديلًا (wildcard). سيوجّه ذلك Laravel إلى جلب جميع الأنواع المحتملة متعددة الأشكال من قاعدة البيانات. سينفّذ Laravel استعلامًا إضافيًا لإتمام هذه العملية:
+بدلًا من تمرير مصفوفة (array) بالـ polymorphic models المحتملة، يمكنك تمرير `*` محرفًا بديلًا (wildcard). سيوجّه ذلك Laravel إلى جلب جميع أنواع (type) polymorphic المحتملة من قاعدة البيانات. سينفّذ Laravel query إضافيًا لإتمام هذه العملية:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1833,12 +1833,12 @@ $comments = Comment::whereHasMorph('commentable', '*', function (Builder $query)
 ```
 
 <a name="aggregating-related-models"></a>
-## تجميع بيانات النماذج المرتبطة
+## تجميع بيانات الـ models المرتبطة
 
 <a name="counting-related-models"></a>
-### عدّ النماذج المرتبطة
+### عدّ الـ models المرتبطة
 
-قد ترغب أحيانًا في عدّ النماذج المرتبطة بعلاقة معيّنة دون تحميل النماذج فعليًا. لتحقيق ذلك، يمكنك استخدام التابع `withCount`. سيضيف التابع `withCount` سمة `{relation}_count` إلى النماذج الناتجة:
+قد ترغب أحيانًا في عدّ الـ models المرتبطة بعلاقة (relationship) معيّنة دون تحميل الـ models فعليًا. لتحقيق ذلك، يمكنك استخدام الدالة `withCount`. ستضيف الدالة `withCount` سمة `{relation}_count` إلى الـ models الناتجة:
 
 ```php
 use App\Models\Post;
@@ -1850,7 +1850,7 @@ foreach ($posts as $post) {
 }
 ```
 
-بتمرير مصفوفة إلى التابع `withCount`، يمكنك إضافة «عدّادات» لعدة علاقات، وكذلك إضافة قيود أخرى إلى الاستعلامات:
+بتمرير مصفوفة (array) إلى الدالة `withCount`، يمكنك إضافة «عدّادات» لعدة علاقات، وكذلك إضافة قيود (constraint) أخرى إلى الـ queries:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1882,7 +1882,7 @@ echo $posts[0]->pending_comments_count;
 <a name="deferred-count-loading"></a>
 #### التحميل المؤجل للعدّ
 
-باستخدام التابع `loadCount` يمكنك تحميل عدّ علاقة بعد أن يكون النموذج الأب قد جُلب بالفعل:
+باستخدام الدالة `loadCount` يمكنك تحميل عدّ علاقة (relationship) بعد أن يكون الـ model الأب (parent) قد جُلب بالفعل:
 
 ```php
 $book = Book::first();
@@ -1890,7 +1890,7 @@ $book = Book::first();
 $book->loadCount('genres');
 ```
 
-إذا احتجت إلى ضبط قيود استعلام إضافية على استعلام العدّ، يمكنك تمرير مصفوفة مفاتيحها هي العلاقات التي تريد عدّها. ينبغي أن تكون قيم المصفوفة دوالّ مغلقة تستقبل نسخة منشئ الاستعلامات:
+إذا احتجت إلى ضبط قيود (constraint) إضافية على الـ query الخاص بالعدّ، يمكنك تمرير مصفوفة (array) مفاتيحها هي العلاقات التي تريد عدّها. ينبغي أن تكون قيم المصفوفة closures تستقبل نسخة (instance) من الـ query builder:
 
 ```php
 $book->loadCount(['reviews' => function (Builder $query) {
@@ -1901,7 +1901,7 @@ $book->loadCount(['reviews' => function (Builder $query) {
 <a name="relationship-counting-and-custom-select-statements"></a>
 #### عدّ العلاقات وجمل select المخصصة
 
-إذا كنت تجمع بين `withCount` وجملة `select`، فتأكد من استدعاء `withCount` بعد التابع `select`:
+إذا كنت تجمع بين `withCount` وجملة `select`، فتأكد من استدعاء `withCount` بعد الدالة `select`:
 
 ```php
 $posts = Post::select(['title', 'body'])
@@ -1912,7 +1912,7 @@ $posts = Post::select(['title', 'body'])
 <a name="other-aggregate-functions"></a>
 ### دوال التجميع الأخرى
 
-بالإضافة إلى التابع `withCount`، يوفّر Eloquent التوابع `withMin` و`withMax` و`withAvg` و`withSum` و`withExists`. ستضيف هذه التوابع سمة `{relation}_{function}_{column}` إلى النماذج الناتجة:
+بالإضافة إلى الدالة `withCount`، يوفّر Eloquent الدوال `withMin` و`withMax` و`withAvg` و`withSum` و`withExists`. ستضيف هذه الدوال سمة `{relation}_{function}_{column}` إلى الـ models الناتجة:
 
 ```php
 use App\Models\Post;
@@ -1924,7 +1924,7 @@ foreach ($posts as $post) {
 }
 ```
 
-إذا أردت الوصول إلى نتيجة دالة التجميع باسم آخر، يمكنك تحديد اسم مستعار خاص بك:
+إذا أردت الوصول إلى نتيجة دالة (function) التجميع باسم آخر، يمكنك تحديد اسم مستعار (alias) خاص بك:
 
 ```php
 $posts = Post::withSum('comments as total_comments', 'votes')->get();
@@ -1934,7 +1934,7 @@ foreach ($posts as $post) {
 }
 ```
 
-وكما في التابع `loadCount`، تتوفر أيضًا نسخ مؤجلة من هذه التوابع. يمكن تنفيذ عمليات التجميع الإضافية هذه على نماذج Eloquent التي جُلبت بالفعل:
+وكما في الدالة `loadCount`، تتوفر أيضًا نسخ مؤجلة من هذه الدوال. يمكن تنفيذ عمليات التجميع الإضافية هذه على الـ Eloquent models التي جُلبت بالفعل:
 
 ```php
 $post = Post::first();
@@ -1942,7 +1942,7 @@ $post = Post::first();
 $post->loadSum('comments', 'votes');
 ```
 
-إذا كنت تستخدم توابع التجميع هذه مع جملة `select`، فتأكد من استدعاء توابع التجميع بعد التابع `select`:
+إذا كنت تستخدم دوال التجميع هذه مع جملة `select`، فتأكد من استدعاء دوال التجميع بعد الدالة `select`:
 
 ```php
 $posts = Post::select(['title', 'body'])
@@ -1951,13 +1951,13 @@ $posts = Post::select(['title', 'body'])
 ```
 
 <a name="counting-related-models-on-morph-to-relationships"></a>
-### عدّ النماذج المرتبطة في علاقات Morph To
+### عدّ الـ models المرتبطة في علاقات Morph To
 
-إذا أردت تحميل علاقة «morph to» تحميلًا مبكرًا، مع أعداد النماذج المرتبطة بالكيانات المختلفة التي قد تُرجعها تلك العلاقة، يمكنك استخدام التابع `with` مع التابع `morphWithCount` الخاص بعلاقة `morphTo`.
+إذا أردت تحميل علاقة (relationship) «morph to» بأسلوب eager، مع أعداد الـ models المرتبطة بالكيانات المختلفة التي قد تُرجعها تلك العلاقة، يمكنك استخدام الدالة `with` مع الدالة `morphWithCount` الخاصة بعلاقة `morphTo`.
 
-في هذا المثال، لنفترض أن نموذجي `Photo` و`Post` يمكنهما إنشاء نماذج `ActivityFeed`. ولنفترض أن نموذج `ActivityFeed` يعرّف علاقة «morph to» باسم `parentable` تتيح لنا جلب النموذج الأب `Photo` أو `Post` لنسخة `ActivityFeed` معيّنة. بالإضافة إلى ذلك، لنفترض أن نماذج `Photo` «لها نماذج `Tag` كثيرة» (has many) وأن نماذج `Post` «لها نماذج `Comment` كثيرة».
+في هذا المثال، لنفترض أن الـ models `Photo` و`Post` يمكنها إنشاء models `ActivityFeed`. ولنفترض أن الـ model `ActivityFeed` يعرّف علاقة «morph to» باسم `parentable` تتيح لنا جلب الـ model الأب (parent) `Photo` أو `Post` لنسخة `ActivityFeed` معيّنة. بالإضافة إلى ذلك، لنفترض أن الـ models `Photo` «لها models `Tag` كثيرة» (has many) وأن الـ models `Post` «لها models `Comment` كثيرة».
 
-والآن، لنفترض أننا نريد جلب نسخ `ActivityFeed` وتحميل النماذج الأب `parentable` لكل نسخة `ActivityFeed` تحميلًا مبكرًا. وبالإضافة إلى ذلك، نريد جلب عدد الوسوم المرتبطة بكل صورة أب وعدد التعليقات المرتبطة بكل منشور أب:
+والآن، لنفترض أننا نريد جلب نسخ `ActivityFeed` وتحميل الـ models الأب `parentable` لكل نسخة `ActivityFeed` بأسلوب eager. وبالإضافة إلى ذلك، نريد جلب عدد الوسوم المرتبطة بكل صورة أب وعدد التعليقات المرتبطة بكل منشور أب:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -1974,7 +1974,7 @@ $activities = ActivityFeed::with([
 <a name="morph-to-deferred-count-loading"></a>
 #### التحميل المؤجل للعدّ
 
-لنفترض أننا جلبنا بالفعل مجموعة من نماذج `ActivityFeed` ونريد الآن تحميل أعداد العلاقات المتداخلة للنماذج `parentable` المختلفة المرتبطة بهذه الخلاصات. يمكنك استخدام التابع `loadMorphCount` لتحقيق ذلك:
+لنفترض أننا جلبنا بالفعل مجموعة من الـ models `ActivityFeed` ونريد الآن تحميل أعداد العلاقات (relationship) المتداخلة (nested) للـ models `parentable` المختلفة المرتبطة بهذه الخلاصات. يمكنك استخدام الدالة `loadMorphCount` لتحقيق ذلك:
 
 ```php
 $activities = ActivityFeed::with('parentable')->get();
@@ -1986,9 +1986,9 @@ $activities->loadMorphCount('parentable', [
 ```
 
 <a name="eager-loading"></a>
-## التحميل المبكر
+## الـ eager loading
 
-عند الوصول إلى علاقات Eloquent كخصائص، تُحمَّل النماذج المرتبطة «تحميلًا كسولًا» (lazy loading). وهذا يعني أن بيانات العلاقة لا تُحمَّل فعليًا حتى تصل إلى الخاصية لأول مرة. لكن يستطيع Eloquent تحميل العلاقات «تحميلًا مبكرًا» (eager loading) وقت الاستعلام عن النموذج الأب. يخفف التحميل المبكر من مشكلة استعلامات «N + 1». لتوضيح مشكلة N + 1، لنأخذ نموذج `Book` الذي «ينتمي إلى» (belongs to) نموذج `Author`:
+عند الوصول إلى علاقات (relationship) Eloquent كخصائص (property)، تُحمَّل الـ models المرتبطة بأسلوب lazy. وهذا يعني أن بيانات العلاقة لا تُحمَّل فعليًا حتى تصل إلى الخاصية لأول مرة. لكن يستطيع Eloquent تحميل العلاقات بأسلوب eager وقت عمل query عن الـ model الأب (parent). يخفف الـ eager loading من مشكلة الـ queries «N + 1». لتوضيح مشكلة N + 1، لنأخذ model `Book` الذي «ينتمي إلى» (belongs to) model `Author`:
 
 ```php
 <?php
@@ -2022,9 +2022,9 @@ foreach ($books as $book) {
 }
 ```
 
-ستنفّذ هذه الحلقة استعلامًا واحدًا لجلب جميع الكتب في جدول قاعدة البيانات، ثم استعلامًا آخر لكل كتاب لجلب مؤلفه. لذلك إذا كان لدينا 25 كتابًا، فستنفّذ الشيفرة أعلاه 26 استعلامًا: استعلام واحد لجلب الكتب نفسها، و25 استعلامًا إضافيًا لجلب مؤلف كل كتاب.
+ستنفّذ هذه الحلقة query واحدًا لجلب جميع الكتب في جدول قاعدة البيانات، ثم query آخر لكل كتاب لجلب مؤلفه. لذلك إذا كان لدينا 25 كتابًا، فستنفّذ الشيفرة أعلاه 26 queries: query واحد لجلب الكتب نفسها، و25 queries إضافية لجلب مؤلف كل كتاب.
 
-لحسن الحظ، يمكننا استخدام التحميل المبكر لتقليص هذه العملية إلى استعلامين فقط. عند بناء الاستعلام، يمكنك تحديد العلاقات التي ينبغي تحميلها تحميلًا مبكرًا باستخدام التابع `with`:
+لحسن الحظ، يمكننا استخدام الـ eager loading لتقليص هذه العملية إلى اثنين فقط من الـ queries. عند بناء الـ query، يمكنك تحديد العلاقات التي ينبغي تحميلها بأسلوب eager باستخدام الدالة `with`:
 
 ```php
 $books = Book::with('author')->get();
@@ -2034,7 +2034,7 @@ foreach ($books as $book) {
 }
 ```
 
-في هذه العملية سيُنفَّذ استعلامان فقط: استعلام واحد لجلب جميع الكتب، واستعلام واحد لجلب جميع مؤلفي هذه الكتب:
+في هذه العملية سيُنفَّذ اثنان فقط من الـ queries: query واحد لجلب جميع الكتب، وآخر لجلب جميع مؤلفي هذه الكتب:
 
 ```sql
 select * from books
@@ -2043,24 +2043,24 @@ select * from authors where id in (1, 2, 3, 4, 5, ...)
 ```
 
 <a name="eager-loading-multiple-relationships"></a>
-#### التحميل المبكر لعدة علاقات
+#### الـ eager loading لعدة علاقات
 
-قد تحتاج أحيانًا إلى تحميل عدة علاقات مختلفة تحميلًا مبكرًا. لفعل ذلك، مرّر مصفوفة بالعلاقات إلى التابع `with`:
+قد تحتاج أحيانًا إلى تحميل عدة علاقات (relationship) مختلفة بأسلوب eager. لفعل ذلك، مرّر مصفوفة (array) بالعلاقات إلى الدالة `with`:
 
 ```php
 $books = Book::with(['author', 'publisher'])->get();
 ```
 
 <a name="nested-eager-loading"></a>
-#### التحميل المبكر المتداخل
+#### الـ eager loading المتداخل
 
-لتحميل علاقات العلاقة تحميلًا مبكرًا، يمكنك استخدام صيغة النقاط. فمثلًا، لنحمّل تحميلًا مبكرًا جميع مؤلفي الكتب وجميع جهات الاتصال الشخصية لكل مؤلف:
+لتحميل علاقات العلاقة (relationship) بأسلوب eager، يمكنك استخدام صياغة النقاط (syntax). فمثلًا، لنحمّل بأسلوب eager جميع مؤلفي الكتب وجميع جهات الاتصال الشخصية لكل مؤلف:
 
 ```php
 $books = Book::with('author.contacts')->get();
 ```
 
-أو يمكنك تحديد العلاقات المتداخلة المحمّلة تحميلًا مبكرًا بتمرير مصفوفة متداخلة إلى التابع `with`، وهو ما قد يكون مريحًا عند التحميل المبكر لعدة علاقات متداخلة:
+أو يمكنك تحديد العلاقات المتداخلة (nested) المحمّلة بأسلوب eager بتمرير مصفوفة (array) متداخلة إلى الدالة `with`، وهو ما قد يكون مريحًا عند الـ eager loading لعدة علاقات متداخلة:
 
 ```php
 $books = Book::with([
@@ -2072,9 +2072,9 @@ $books = Book::with([
 ```
 
 <a name="nested-eager-loading-morphto-relationships"></a>
-#### التحميل المبكر المتداخل لعلاقات `morphTo`
+#### الـ eager loading المتداخل لعلاقات `morphTo`
 
-إذا أردت تحميل علاقة `morphTo` تحميلًا مبكرًا، مع العلاقات المتداخلة في الكيانات المختلفة التي قد تُرجعها تلك العلاقة، يمكنك استخدام التابع `with` مع التابع `morphWith` الخاص بعلاقة `morphTo`. ولتوضيح هذا التابع، لنأخذ النموذج التالي:
+إذا أردت تحميل علاقة `morphTo` بأسلوب eager، مع العلاقات (relationship) المتداخلة (nested) في الكيانات المختلفة التي قد تُرجعها تلك العلاقة، يمكنك استخدام الدالة `with` مع الدالة `morphWith` الخاصة بعلاقة `morphTo`. ولتوضيح هذه الدالة، لنأخذ الـ model التالي:
 
 ```php
 <?php
@@ -2094,9 +2094,9 @@ class ActivityFeed extends Model
 }
 ```
 
-في هذا المثال، لنفترض أن نماذج `Event` و`Photo` و`Post` يمكنها إنشاء نماذج `ActivityFeed`. ولنفترض أيضًا أن نماذج `Event` تنتمي إلى نموذج `Calendar`، وأن نماذج `Photo` مرتبطة بنماذج `Tag`، وأن نماذج `Post` تنتمي إلى نموذج `Author`.
+في هذا المثال، لنفترض أن الـ models `Event` و`Photo` و`Post` يمكنها إنشاء models `ActivityFeed`. ولنفترض أيضًا أن الـ models `Event` تنتمي إلى الـ model `Calendar`، وأن الـ models `Photo` مرتبطة بـ models `Tag`، وأن الـ models `Post` تنتمي إلى الـ model `Author`.
 
-باستخدام تعريفات النماذج والعلاقات هذه، يمكننا جلب نسخ نموذج `ActivityFeed` وتحميل جميع نماذج `parentable` وعلاقاتها المتداخلة تحميلًا مبكرًا:
+باستخدام تعريفات الـ models والعلاقات هذه، يمكننا جلب نسخ (instance) الـ model `ActivityFeed` وتحميل جميع الـ models `parentable` وعلاقاتها المتداخلة بأسلوب eager:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -2112,9 +2112,9 @@ $activities = ActivityFeed::query()
 ```
 
 <a name="eager-loading-specific-columns"></a>
-#### التحميل المبكر لأعمدة محددة
+#### الـ eager loading لأعمدة محددة
 
-قد لا تحتاج دائمًا إلى كل الأعمدة من العلاقات التي تجلبها. لهذا السبب يتيح لك Eloquent تحديد أعمدة العلاقة التي تريد جلبها:
+قد لا تحتاج دائمًا إلى كل الأعمدة من العلاقات (relationship) التي تجلبها. لهذا السبب يتيح لك Eloquent تحديد أعمدة العلاقة التي تريد جلبها:
 
 ```php
 $books = Book::with('author:id,name,book_id')->get();
@@ -2124,9 +2124,9 @@ $books = Book::with('author:id,name,book_id')->get();
 > عند استخدام هذه الميزة، ينبغي أن تضمّن دائمًا العمود `id` وأي أعمدة مفاتيح أجنبية ذات صلة في قائمة الأعمدة التي تريد جلبها.
 
 <a name="eager-loading-by-default"></a>
-#### التحميل المبكر افتراضيًا
+#### الـ eager loading افتراضيًا
 
-أحيانًا قد ترغب في تحميل بعض العلاقات دائمًا عند جلب نموذج. لتحقيق ذلك، يمكنك تعريف الخاصية `$with` في النموذج:
+أحيانًا قد ترغب في تحميل بعض العلاقات (relationship) دائمًا عند جلب model. لتحقيق ذلك، يمكنك تعريف الخاصية `$with` في الـ model:
 
 ```php
 <?php
@@ -2163,22 +2163,22 @@ class Book extends Model
 }
 ```
 
-إذا أردت إزالة عنصر من الخاصية `$with` في استعلام واحد، يمكنك استخدام التابع `without`:
+إذا أردت إزالة عنصر من الخاصية `$with` في query واحد، يمكنك استخدام الدالة `without`:
 
 ```php
 $books = Book::without('author')->get();
 ```
 
-وإذا أردت تجاوز جميع العناصر الموجودة في الخاصية `$with` في استعلام واحد، يمكنك استخدام التابع `withOnly`:
+وإذا أردت تجاوز (override) جميع العناصر الموجودة في الخاصية `$with` في query واحد، يمكنك استخدام الدالة `withOnly`:
 
 ```php
 $books = Book::withOnly('genre')->get();
 ```
 
 <a name="constraining-eager-loads"></a>
-### تقييد التحميل المبكر
+### تقييد الـ eager loading
 
-قد ترغب أحيانًا في تحميل علاقة تحميلًا مبكرًا مع تحديد شروط استعلام إضافية لاستعلام التحميل المبكر. يمكنك تحقيق ذلك بتمرير مصفوفة من العلاقات إلى التابع `with`، حيث يكون مفتاح المصفوفة اسم علاقة وقيمتها دالة مغلقة تضيف قيودًا إضافية إلى استعلام التحميل المبكر:
+قد ترغب أحيانًا في تحميل علاقة (relationship) بأسلوب eager مع تحديد شروط إضافية للـ query الخاص بالـ eager loading. يمكنك تحقيق ذلك بتمرير مصفوفة (array) من العلاقات إلى الدالة `with`، حيث يكون مفتاح المصفوفة اسم علاقة وقيمتها closure يضيف قيودًا (constraint) إضافية إلى الـ query الخاص بالـ eager loading:
 
 ```php
 use App\Models\User;
@@ -2188,7 +2188,7 @@ $users = User::with(['posts' => function ($query) {
 }])->get();
 ```
 
-في هذا المثال، لن يحمّل Eloquent تحميلًا مبكرًا سوى المنشورات التي يحتوي العمود `title` فيها على كلمة `code`. يمكنك استدعاء توابع أخرى من [منشئ الاستعلامات](/docs/{{version}}/queries) لتخصيص عملية التحميل المبكر أكثر:
+في هذا المثال، لن يحمّل Eloquent بأسلوب eager سوى المنشورات التي يحتوي العمود `title` فيها على كلمة `code`. يمكنك استدعاء دوال الصنف (method) الأخرى من [الـ query builder](/docs/{{version}}/queries) لتخصيص عملية الـ eager loading أكثر:
 
 ```php
 $users = User::with(['posts' => function ($query) {
@@ -2197,9 +2197,9 @@ $users = User::with(['posts' => function ($query) {
 ```
 
 <a name="constraining-eager-loading-of-morph-to-relationships"></a>
-#### تقييد التحميل المبكر لعلاقات `morphTo`
+#### تقييد الـ eager loading لعلاقات `morphTo`
 
-إذا كنت تحمّل علاقة `morphTo` تحميلًا مبكرًا، فسينفّذ Eloquent عدة استعلامات لجلب كل نوع من النماذج المرتبطة. يمكنك إضافة قيود أخرى إلى كل استعلام من هذه الاستعلامات باستخدام التابع `constrain` في علاقة `MorphTo`:
+إذا كنت تحمّل علاقة `morphTo` بأسلوب eager، فسينفّذ Eloquent عدة queries لجلب كل نوع (type) من الـ models المرتبطة. يمكنك إضافة قيود (constraint) أخرى إلى كل query من هذه الـ queries باستخدام الدالة `constrain` في علاقة `MorphTo`:
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -2216,12 +2216,12 @@ $comments = Comment::with(['commentable' => function (MorphTo $morphTo) {
 }])->get();
 ```
 
-في هذا المثال، لن يحمّل Eloquent تحميلًا مبكرًا سوى المنشورات غير المخفية ومقاطع الفيديو التي قيمة `type` فيها «educational».
+في هذا المثال، لن يحمّل Eloquent بأسلوب eager سوى المنشورات غير المخفية ومقاطع الفيديو التي قيمة `type` فيها «educational».
 
 <a name="constraining-eager-loads-with-relationship-existence"></a>
-#### تقييد التحميل المبكر مع التحقق من وجود العلاقة
+#### تقييد الـ eager loading مع التحقق من وجود العلاقة
 
-قد تجد نفسك أحيانًا بحاجة إلى التحقق من وجود علاقة مع تحميلها في الوقت نفسه بناءً على الشروط نفسها. فمثلًا، قد ترغب في ألا تجلب سوى نماذج `User` التي لها نماذج `Post` فرعية تطابق شرط استعلام معيّنًا، مع التحميل المبكر للمنشورات المطابقة. يمكنك تحقيق ذلك باستخدام التابع `withWhereHas`:
+قد تجد نفسك أحيانًا بحاجة إلى التحقق من وجود علاقة (relationship) مع تحميلها في الوقت نفسه بناءً على الشروط نفسها. فمثلًا، قد ترغب في ألا تجلب سوى models `User` التي لها models `Post` ابن (child) تطابق شرط query معيّنًا، مع تحميل المنشورات المطابقة بأسلوب eager. يمكنك تحقيق ذلك باستخدام الدالة `withWhereHas`:
 
 ```php
 use App\Models\User;
@@ -2232,9 +2232,9 @@ $users = User::withWhereHas('posts', function ($query) {
 ```
 
 <a name="lazy-eager-loading"></a>
-### التحميل المبكر الكسول
+### الـ lazy eager loading
 
-قد تحتاج أحيانًا إلى تحميل علاقة تحميلًا مبكرًا بعد أن يكون النموذج الأب قد جُلب بالفعل. فمثلًا، قد يفيدك ذلك إذا احتجت إلى أن تقرّر ديناميكيًا ما إذا كنت ستحمّل النماذج المرتبطة:
+قد تحتاج أحيانًا إلى تحميل علاقة (relationship) بأسلوب eager بعد أن يكون الـ model الأب (parent) قد جُلب بالفعل. فمثلًا، قد يفيدك ذلك إذا احتجت إلى أن تقرّر ديناميكيًا ما إذا كنت ستحمّل الـ models المرتبطة:
 
 ```php
 use App\Models\Book;
@@ -2246,7 +2246,7 @@ if ($condition) {
 }
 ```
 
-إذا احتجت إلى ضبط قيود استعلام إضافية على استعلام التحميل المبكر، يمكنك تمرير مصفوفة مفاتيحها هي العلاقات التي تريد تحميلها. ينبغي أن تكون قيم المصفوفة نسخًا من دوالّ مغلقة تستقبل نسخة الاستعلام:
+إذا احتجت إلى ضبط قيود (constraint) إضافية على الـ query الخاص بالـ eager loading، يمكنك تمرير مصفوفة (array) مفاتيحها هي العلاقات التي تريد تحميلها. ينبغي أن تكون قيم المصفوفة closures تستقبل نسخة (instance) الـ query:
 
 ```php
 $author->load(['books' => function ($query) {
@@ -2254,18 +2254,18 @@ $author->load(['books' => function ($query) {
 }]);
 ```
 
-ولتحميل علاقة فقط إذا لم تكن قد حُمّلت بعد، استخدم التابع `loadMissing`:
+ولتحميل علاقة فقط إذا لم تكن قد حُمّلت بعد، استخدم الدالة `loadMissing`:
 
 ```php
 $book->loadMissing('author');
 ```
 
 <a name="nested-lazy-eager-loading-morphto"></a>
-#### التحميل المبكر الكسول المتداخل و`morphTo`
+#### الـ lazy eager loading المتداخل و`morphTo`
 
-إذا أردت تحميل علاقة `morphTo` تحميلًا مبكرًا، مع العلاقات المتداخلة في الكيانات المختلفة التي قد تُرجعها تلك العلاقة، يمكنك استخدام التابع `loadMorph`.
+إذا أردت تحميل علاقة (relationship) `morphTo` بأسلوب eager، مع العلاقات المتداخلة (nested) في الكيانات المختلفة التي قد تُرجعها تلك العلاقة، يمكنك استخدام الدالة `loadMorph`.
 
-يقبل هذا التابع اسم علاقة `morphTo` وسيطًا أول، ومصفوفة من أزواج النموذج / العلاقة وسيطًا ثانيًا. ولتوضيح هذا التابع، لنأخذ النموذج التالي:
+تقبل هذه الدالة اسم علاقة `morphTo` وسيطًا (argument) أول، ومصفوفة (array) من أزواج الـ model / العلاقة وسيطًا ثانيًا. ولتوضيح هذه الدالة، لنأخذ الـ model التالي:
 
 ```php
 <?php
@@ -2285,9 +2285,9 @@ class ActivityFeed extends Model
 }
 ```
 
-في هذا المثال، لنفترض أن نماذج `Event` و`Photo` و`Post` يمكنها إنشاء نماذج `ActivityFeed`. ولنفترض أيضًا أن نماذج `Event` تنتمي إلى نموذج `Calendar`، وأن نماذج `Photo` مرتبطة بنماذج `Tag`، وأن نماذج `Post` تنتمي إلى نموذج `Author`.
+في هذا المثال، لنفترض أن الـ models `Event` و`Photo` و`Post` يمكنها إنشاء models `ActivityFeed`. ولنفترض أيضًا أن الـ models `Event` تنتمي إلى الـ model `Calendar`، وأن الـ models `Photo` مرتبطة بـ models `Tag`، وأن الـ models `Post` تنتمي إلى الـ model `Author`.
 
-باستخدام تعريفات النماذج والعلاقات هذه، يمكننا جلب نسخ نموذج `ActivityFeed` وتحميل جميع نماذج `parentable` وعلاقاتها المتداخلة تحميلًا مبكرًا:
+باستخدام تعريفات الـ models والعلاقات هذه، يمكننا جلب نسخ (instance) الـ model `ActivityFeed` وتحميل جميع الـ models `parentable` وعلاقاتها المتداخلة بأسلوب eager:
 
 ```php
 $activities = ActivityFeed::with('parentable')
@@ -2300,9 +2300,9 @@ $activities = ActivityFeed::with('parentable')
 ```
 
 <a name="automatic-eager-loading"></a>
-### التحميل المبكر التلقائي
+### الـ eager loading التلقائي
 
-في حالات كثيرة، يستطيع Laravel تحميل العلاقات التي تصل إليها تحميلًا مبكرًا بشكل تلقائي. لتفعيل التحميل المبكر التلقائي، ينبغي أن تستدعي التابع `Model::automaticallyEagerLoadRelationships` داخل التابع `boot` في `AppServiceProvider` الخاص بتطبيقك:
+في حالات كثيرة، يستطيع Laravel تحميل العلاقات (relationship) التي تصل إليها بأسلوب eager بشكل تلقائي. لتفعيل الـ eager loading التلقائي، ينبغي أن تستدعي الدالة `Model::automaticallyEagerLoadRelationships` داخل الدالة `boot` في `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -2332,9 +2332,9 @@ foreach ($users as $user) {
 }
 ```
 
-عادةً، تنفّذ الشيفرة أعلاه استعلامًا لكل مستخدم لجلب منشوراته، واستعلامًا لكل منشور لجلب تعليقاته. لكن عند تفعيل الميزة `automaticallyEagerLoadRelationships`، سيحمّل Laravel تلقائيًا [تحميلًا مبكرًا كسولًا](#lazy-eager-loading) منشورات جميع المستخدمين في مجموعة المستخدمين عند محاولتك الوصول إلى منشورات أي من المستخدمين المجلوبين. وبالمثل، عند محاولتك الوصول إلى تعليقات أي منشور مجلوب، ستُحمَّل التعليقات تحميلًا مبكرًا كسولًا لجميع المنشورات التي جُلبت في الأصل.
+عادةً، تنفّذ الشيفرة أعلاه query لكل مستخدم لجلب منشوراته، وآخر لكل منشور لجلب تعليقاته. لكن عند تفعيل الميزة `automaticallyEagerLoadRelationships`، سيحمّل Laravel تلقائيًا بأسلوب [lazy eager](#lazy-eager-loading) منشورات جميع المستخدمين في الـ collection الخاصة بالمستخدمين عند محاولتك الوصول إلى منشورات أي من المستخدمين المجلوبين. وبالمثل، عند محاولتك الوصول إلى تعليقات أي منشور مجلوب، ستُحمَّل التعليقات بأسلوب lazy eager لجميع المنشورات التي جُلبت في الأصل.
 
-إذا لم ترد تفعيل التحميل المبكر التلقائي على مستوى التطبيق كله، يمكنك مع ذلك تفعيل هذه الميزة لنسخة واحدة من مجموعة Eloquent باستدعاء التابع `withRelationshipAutoloading` على المجموعة:
+إذا لم ترد تفعيل الـ eager loading التلقائي على مستوى التطبيق كله، يمكنك مع ذلك تفعيل هذه الميزة لنسخة (instance) واحدة من Eloquent collection باستدعاء الدالة `withRelationshipAutoloading` على الـ collection:
 
 ```php
 $users = User::where('vip', true)->get();
@@ -2343,11 +2343,11 @@ return $users->withRelationshipAutoloading();
 ```
 
 <a name="preventing-lazy-loading"></a>
-### منع التحميل الكسول
+### منع الـ lazy loading
 
-كما ذُكر سابقًا، يمكن للتحميل المبكر للعلاقات أن يمنح تطبيقك فوائد كبيرة في الأداء. لذلك، إن أردت، يمكنك توجيه Laravel إلى منع التحميل الكسول للعلاقات دائمًا. لتحقيق ذلك، يمكنك استدعاء التابع `preventLazyLoading` الذي يوفّره صنف نموذج Eloquent الأساسي. عادةً ينبغي استدعاء هذا التابع داخل التابع `boot` في الصنف `AppServiceProvider` الخاص بتطبيقك.
+كما ذُكر سابقًا، يمكن للـ eager loading للعلاقات (relationship) أن يمنح تطبيقك فوائد كبيرة في الأداء. لذلك، إن أردت، يمكنك توجيه Laravel إلى منع الـ lazy loading للعلاقات دائمًا. لتحقيق ذلك، يمكنك استدعاء الدالة `preventLazyLoading` التي يوفّرها صنف (class) الـ Eloquent model الأساسي. عادةً ينبغي استدعاء هذه الدالة داخل الدالة `boot` في الصنف `AppServiceProvider` الخاص بتطبيقك.
 
-يقبل التابع `preventLazyLoading` وسيطًا منطقيًا اختياريًا يحدّد ما إذا كان ينبغي منع التحميل الكسول. فمثلًا، قد ترغب في تعطيل التحميل الكسول في البيئات غير الإنتاجية فقط، حتى تستمر بيئة الإنتاج لديك في العمل بصورة طبيعية حتى لو وُجدت علاقة محمّلة تحميلًا كسولًا عن طريق الخطأ في شيفرة الإنتاج:
+تقبل الدالة `preventLazyLoading` وسيطًا (argument) منطقيًا (boolean) اختياريًا يحدّد ما إذا كان ينبغي منع الـ lazy loading. فمثلًا، قد ترغب في تعطيل الـ lazy loading في البيئات غير الإنتاجية فقط، حتى تستمر بيئة الإنتاج لديك في العمل بصورة طبيعية حتى لو وُجدت علاقة محمّلة بأسلوب lazy عن طريق الخطأ في شيفرة الإنتاج:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -2361,9 +2361,9 @@ public function boot(): void
 }
 ```
 
-بعد منع التحميل الكسول، سيرمي Eloquent استثناء `Illuminate\Database\LazyLoadingViolationException` عندما يحاول تطبيقك تحميل أي علاقة Eloquent تحميلًا كسولًا.
+بعد منع الـ lazy loading، سيرمي Eloquent استثناء `Illuminate\Database\LazyLoadingViolationException` عندما يحاول تطبيقك تحميل أي علاقة Eloquent بأسلوب lazy.
 
-يمكنك تخصيص سلوك مخالفات التحميل الكسول باستخدام التابع `handleLazyLoadingViolationUsing`. فمثلًا، باستخدام هذا التابع يمكنك الاكتفاء بتسجيل مخالفات التحميل الكسول في السجل بدلًا من مقاطعة تنفيذ التطبيق بالاستثناءات:
+يمكنك تخصيص سلوك مخالفات الـ lazy loading باستخدام الدالة `handleLazyLoadingViolationUsing`. فمثلًا، باستخدام هذه الدالة يمكنك الاكتفاء بتسجيل مخالفات الـ lazy loading في السجل بدلًا من مقاطعة تنفيذ التطبيق بالاستثناءات (exception):
 
 ```php
 Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
@@ -2374,12 +2374,12 @@ Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation)
 ```
 
 <a name="inserting-and-updating-related-models"></a>
-## إدراج النماذج المرتبطة وتحديثها
+## إدراج الـ models المرتبطة وتحديثها
 
 <a name="the-save-method"></a>
-### التابع `save`
+### الدالة `save`
 
-يوفّر Eloquent توابع مريحة لإضافة نماذج جديدة إلى العلاقات. فمثلًا، قد تحتاج إلى إضافة تعليق جديد إلى منشور. بدلًا من ضبط السمة `post_id` يدويًا في نموذج `Comment`، يمكنك إدراج التعليق باستخدام التابع `save` في العلاقة:
+يوفّر Eloquent دوال الصنف (method) مريحة لإضافة models جديدة إلى العلاقات (relationship). فمثلًا، قد تحتاج إلى إضافة تعليق جديد إلى منشور. بدلًا من ضبط السمة `post_id` يدويًا في الـ model `Comment`، يمكنك إدراج التعليق باستخدام الدالة `save` في العلاقة:
 
 ```php
 use App\Models\Comment;
@@ -2392,9 +2392,9 @@ $post = Post::find(1);
 $post->comments()->save($comment);
 ```
 
-لاحظ أننا لم نصل إلى علاقة `comments` كخاصية ديناميكية. بل استدعينا التابع `comments` للحصول على نسخة من العلاقة. سيضيف التابع `save` قيمة `post_id` المناسبة تلقائيًا إلى نموذج `Comment` الجديد.
+لاحظ أننا لم نصل إلى علاقة `comments` كخاصية (property) ديناميكية. بل استدعينا الدالة `comments` للحصول على نسخة (instance) من العلاقة. ستضيف الدالة `save` قيمة `post_id` المناسبة تلقائيًا إلى الـ model `Comment` الجديد.
 
-إذا احتجت إلى حفظ عدة نماذج مرتبطة، يمكنك استخدام التابع `saveMany`:
+إذا احتجت إلى حفظ عدة models مرتبطة، يمكنك استخدام الدالة `saveMany`:
 
 ```php
 $post = Post::find(1);
@@ -2405,7 +2405,7 @@ $post->comments()->saveMany([
 ]);
 ```
 
-يحفظ التابعان `save` و`saveMany` نسخ النماذج المعطاة، لكنهما لا يضيفان النماذج المحفوظة حديثًا إلى أي علاقات موجودة في الذاكرة ومحمّلة بالفعل في النموذج الأب. إذا كنت تنوي الوصول إلى العلاقة بعد استخدام `save` أو `saveMany`، فقد ترغب في استخدام التابع `refresh` لإعادة تحميل النموذج وعلاقاته:
+تحفظ الدالتان `save` و`saveMany` نسخ الـ models المعطاة، لكنهما لا تضيفان الـ models المحفوظة حديثًا إلى أي علاقات موجودة في الذاكرة ومحمّلة بالفعل في الـ model الأب (parent). إذا كنت تنوي الوصول إلى العلاقة بعد استخدام `save` أو `saveMany`، فقد ترغب في استخدام الدالة `refresh` لإعادة تحميل الـ model وعلاقاته:
 
 ```php
 $post->comments()->save($comment);
@@ -2417,9 +2417,9 @@ $post->comments;
 ```
 
 <a name="the-push-method"></a>
-#### حفظ النماذج وعلاقاتها بشكل تعاودي
+#### حفظ الـ models وعلاقاتها بشكل تعاودي
 
-إذا أردت استخدام `save` لحفظ نموذجك وجميع العلاقات المرتبطة به، يمكنك استخدام التابع `push`. في هذا المثال، سيُحفظ نموذج `Post` مع تعليقاته ومؤلفي هذه التعليقات:
+إذا أردت استخدام `save` لحفظ الـ model وجميع العلاقات (relationship) المرتبطة به، يمكنك استخدام الدالة `push`. في هذا المثال، سيُحفظ الـ model `Post` مع تعليقاته ومؤلفي هذه التعليقات:
 
 ```php
 $post = Post::find(1);
@@ -2430,16 +2430,16 @@ $post->comments[0]->author->name = 'Author Name';
 $post->push();
 ```
 
-يمكن استخدام التابع `pushQuietly` لحفظ نموذج وعلاقاته المرتبطة دون إطلاق أي أحداث:
+يمكن استخدام الدالة `pushQuietly` لحفظ model وعلاقاته المرتبطة دون إطلاق أي أحداث (event):
 
 ```php
 $post->pushQuietly();
 ```
 
 <a name="the-create-method"></a>
-### التابع `create`
+### الدالة `create`
 
-بالإضافة إلى التابعين `save` و`saveMany`، يمكنك أيضًا استخدام التابع `create`، الذي يقبل مصفوفة من السمات وينشئ نموذجًا ويدرجه في قاعدة البيانات. الفرق بين `save` و`create` هو أن `save` يقبل نسخة كاملة من نموذج Eloquent، بينما يقبل `create` مصفوفة PHP عادية (`array`). وسيُرجع التابع `create` النموذج المنشأ حديثًا:
+بالإضافة إلى الدالتين `save` و`saveMany`، يمكنك أيضًا استخدام الدالة `create`، التي تقبل مصفوفة (array) من السمات (attribute) وتنشئ model وتدرجه في قاعدة البيانات. الفرق بين `save` و`create` هو أن `save` يقبل نسخة (instance) كاملة من Eloquent model، بينما يقبل `create` مصفوفة PHP عادية (`array`). وستُرجع الدالة `create` الـ model المنشأ حديثًا:
 
 ```php
 use App\Models\Post;
@@ -2451,7 +2451,7 @@ $comment = $post->comments()->create([
 ]);
 ```
 
-يمكنك استخدام التابع `createMany` لإنشاء عدة نماذج مرتبطة:
+يمكنك استخدام الدالة `createMany` لإنشاء عدة models مرتبطة:
 
 ```php
 $post = Post::find(1);
@@ -2462,7 +2462,7 @@ $post->comments()->createMany([
 ]);
 ```
 
-يمكن استخدام التابعين `createQuietly` و`createManyQuietly` لإنشاء نموذج أو أكثر دون إطلاق أي أحداث:
+يمكن استخدام الدالتين `createQuietly` و`createManyQuietly` لإنشاء model أو أكثر دون إطلاق أي أحداث (event):
 
 ```php
 $user = User::find(1);
@@ -2477,15 +2477,15 @@ $user->posts()->createManyQuietly([
 ]);
 ```
 
-يمكنك أيضًا استخدام التوابع `findOrNew` و`firstOrNew` و`firstOrCreate` و`updateOrCreate` لـ[إنشاء النماذج وتحديثها في العلاقات](/docs/{{version}}/eloquent#upserts).
+يمكنك أيضًا استخدام الدوال `findOrNew` و`firstOrNew` و`firstOrCreate` و`updateOrCreate` لـ[إنشاء الـ models وتحديثها في العلاقات (relationship)](/docs/{{version}}/eloquent#upserts).
 
 > [!NOTE]
-> قبل استخدام التابع `create`، احرص على مراجعة توثيق [الإسناد الجماعي (mass assignment)](/docs/{{version}}/eloquent#mass-assignment).
+> قبل استخدام الدالة `create`، احرص على مراجعة توثيق [الـ mass assignment](/docs/{{version}}/eloquent#mass-assignment).
 
 <a name="updating-belongs-to-relationships"></a>
-### علاقات الانتماء (Belongs To)
+### علاقات Belongs To
 
-إذا أردت إسناد نموذج فرعي إلى نموذج أب جديد، يمكنك استخدام التابع `associate`. في هذا المثال، يعرّف نموذج `User` علاقة `belongsTo` مع نموذج `Account`. سيضبط التابع `associate` المفتاح الأجنبي في النموذج الفرعي:
+إذا أردت إسناد model ابن (child) إلى model أب (parent) جديد، يمكنك استخدام الدالة `associate`. في هذا المثال، يعرّف الـ model `User` علاقة `belongsTo` مع الـ model `Account`. ستضبط الدالة `associate` المفتاح الأجنبي (foreign key) في الـ model الابن:
 
 ```php
 use App\Models\Account;
@@ -2497,7 +2497,7 @@ $user->account()->associate($account);
 $user->save();
 ```
 
-ولإزالة النموذج الأب من نموذج فرعي، يمكنك استخدام التابع `dissociate`. سيضبط هذا التابع المفتاح الأجنبي للعلاقة على `null`:
+ولإزالة الـ model الأب من model ابن، يمكنك استخدام الدالة `dissociate`. ستضبط هذه الدالة المفتاح الأجنبي للعلاقة (relationship) على `null`:
 
 ```php
 $user->account()->dissociate();
@@ -2506,12 +2506,12 @@ $user->save();
 ```
 
 <a name="updating-many-to-many-relationships"></a>
-### علاقات متعدد إلى متعدد
+### علاقات Many to Many
 
 <a name="attaching-detaching"></a>
 #### الإرفاق / الفصل
 
-يوفّر Eloquent أيضًا توابع تجعل التعامل مع علاقات متعدد إلى متعدد أكثر راحة. فمثلًا، لنتخيل أن للمستخدم أدوارًا كثيرة وأن للدور مستخدمين كثيرين. يمكنك استخدام التابع `attach` لإرفاق دور بمستخدم عبر إدراج سجل في الجدول الوسيط للعلاقة:
+يوفّر Eloquent أيضًا دوال الصنف (method) تجعل التعامل مع علاقات (relationship) Many to Many أكثر راحة. فمثلًا، لنتخيل أن للمستخدم أدوارًا كثيرة وأن للدور مستخدمين كثيرين. يمكنك استخدام الدالة `attach` لإرفاق دور بمستخدم عبر إدراج سجل في الجدول الوسيط للعلاقة:
 
 ```php
 use App\Models\User;
@@ -2521,13 +2521,13 @@ $user = User::find(1);
 $user->roles()->attach($roleId);
 ```
 
-عند إرفاق علاقة بنموذج، يمكنك أيضًا تمرير مصفوفة ببيانات إضافية تُدرج في الجدول الوسيط:
+عند إرفاق علاقة بـ model، يمكنك أيضًا تمرير مصفوفة (array) ببيانات إضافية تُدرج في الجدول الوسيط:
 
 ```php
 $user->roles()->attach($roleId, ['expires' => $expires]);
 ```
 
-قد يلزم أحيانًا إزالة دور من مستخدم. لإزالة سجل علاقة متعدد إلى متعدد، استخدم التابع `detach`. سيحذف التابع `detach` السجل المناسب من الجدول الوسيط؛ لكن النموذجين كليهما يبقيان في قاعدة البيانات:
+قد يلزم أحيانًا إزالة دور من مستخدم. لإزالة سجل علاقة Many to Many، استخدم الدالة `detach`. ستحذف الدالة `detach` السجل المناسب من الجدول الوسيط؛ لكن كلا الـ models تبقى في قاعدة البيانات:
 
 ```php
 // Detach a single role from the user...
@@ -2537,7 +2537,7 @@ $user->roles()->detach($roleId);
 $user->roles()->detach();
 ```
 
-ولتسهيل الأمر، يقبل التابعان `attach` و`detach` أيضًا مصفوفات من المعرّفات كمدخلات:
+ولتسهيل الأمر، تقبل الدالتان `attach` و`detach` أيضًا مصفوفات من المعرّفات كمدخلات:
 
 ```php
 $user = User::find(1);
@@ -2553,7 +2553,7 @@ $user->roles()->attach([
 <a name="syncing-associations"></a>
 #### مزامنة الارتباطات
 
-يمكنك أيضًا استخدام التابع `sync` لبناء ارتباطات متعدد إلى متعدد. يقبل التابع `sync` مصفوفة من المعرّفات تُوضع في الجدول الوسيط. وأي معرّفات غير موجودة في المصفوفة المعطاة ستُزال من الجدول الوسيط. لذلك، بعد اكتمال هذه العملية، لن توجد في الجدول الوسيط سوى المعرّفات الموجودة في المصفوفة المعطاة:
+يمكنك أيضًا استخدام الدالة `sync` لبناء ارتباطات Many to Many. تقبل الدالة `sync` مصفوفة (array) من المعرّفات تُوضع في الجدول الوسيط. وأي معرّفات غير موجودة في المصفوفة المعطاة ستُزال من الجدول الوسيط. لذلك، بعد اكتمال هذه العملية، لن توجد في الجدول الوسيط سوى المعرّفات الموجودة في المصفوفة المعطاة:
 
 ```php
 $user->roles()->sync([1, 2, 3]);
@@ -2565,13 +2565,13 @@ $user->roles()->sync([1, 2, 3]);
 $user->roles()->sync([1 => ['expires' => true], 2, 3]);
 ```
 
-إذا أردت إدراج قيم الجدول الوسيط نفسها مع كل معرّف نموذج في المزامنة، يمكنك استخدام التابع `syncWithPivotValues`:
+إذا أردت إدراج قيم الجدول الوسيط نفسها مع كل معرّف model في المزامنة، يمكنك استخدام الدالة `syncWithPivotValues`:
 
 ```php
 $user->roles()->syncWithPivotValues([1, 2, 3], ['active' => true]);
 ```
 
-إذا لم ترد فصل المعرّفات الموجودة التي لا ترد في المصفوفة المعطاة، يمكنك استخدام التابع `syncWithoutDetaching`:
+إذا لم ترد فصل المعرّفات الموجودة التي لا ترد في المصفوفة المعطاة، يمكنك استخدام الدالة `syncWithoutDetaching`:
 
 ```php
 $user->roles()->syncWithoutDetaching([1, 2, 3]);
@@ -2580,7 +2580,7 @@ $user->roles()->syncWithoutDetaching([1, 2, 3]);
 <a name="toggling-associations"></a>
 #### تبديل الارتباطات
 
-توفّر علاقة متعدد إلى متعدد أيضًا التابع `toggle` الذي «يبدّل» حالة الإرفاق لمعرّفات النماذج المرتبطة المعطاة. فإذا كان المعرّف المعطى مرفقًا حاليًا، فسيُفصل. وبالمثل، إذا كان مفصولًا حاليًا، فسيُرفق:
+توفّر علاقة (relationship) Many to Many أيضًا الدالة `toggle` التي «تبدّل» حالة الإرفاق لمعرّفات الـ models المرتبطة المعطاة. فإذا كان المعرّف المعطى مرفقًا حاليًا، فسيُفصل. وبالمثل، إذا كان مفصولًا حاليًا، فسيُرفق:
 
 ```php
 $user->roles()->toggle([1, 2, 3]);
@@ -2596,9 +2596,9 @@ $user->roles()->toggle([
 ```
 
 <a name="transactional-pivot-operations"></a>
-#### عمليات pivot ضمن معاملة
+#### عمليات pivot ضمن transaction
 
-لكل عملية من عمليات pivot المذكورة أعلاه نسخة `OrFail` (وهي `attachOrFail` و`detachOrFail` و`syncOrFail` و`syncWithoutDetachingOrFail` و`toggleOrFail`) تغلّف العملية داخل معاملة (transaction) في قاعدة البيانات، بحيث يُتراجَع تلقائيًا (rollback) عن جميع التغييرات إذا رُمي استثناء:
+لكل عملية من عمليات pivot المذكورة أعلاه نسخة `OrFail` (وهي `attachOrFail` و`detachOrFail` و`syncOrFail` و`syncWithoutDetachingOrFail` و`toggleOrFail`) تغلّف العملية داخل transaction في قاعدة البيانات، بحيث يُتراجَع تلقائيًا (rollback) عن جميع التغييرات إذا رُمي استثناء (exception):
 
 ```php
 $user->roles()->attachOrFail([1, 2, 3]);
@@ -2609,7 +2609,7 @@ $user->roles()->syncOrFail([1, 2, 3]);
 <a name="updating-a-record-on-the-intermediate-table"></a>
 #### تحديث سجل في الجدول الوسيط
 
-إذا احتجت إلى تحديث صف موجود في الجدول الوسيط لعلاقتك، يمكنك استخدام التابع `updateExistingPivot`. يقبل هذا التابع المفتاح الأجنبي للسجل الوسيط ومصفوفة بالسمات المراد تحديثها:
+إذا احتجت إلى تحديث صف موجود في الجدول الوسيط لعلاقتك (relationship)، يمكنك استخدام الدالة `updateExistingPivot`. تقبل هذه الدالة المفتاح الأجنبي (foreign key) للسجل الوسيط ومصفوفة (array) بالسمات (attribute) المراد تحديثها:
 
 ```php
 $user = User::find(1);
@@ -2620,11 +2620,11 @@ $user->roles()->updateExistingPivot($roleId, [
 ```
 
 <a name="touching-parent-timestamps"></a>
-## تحديث الطوابع الزمنية للنماذج الأب
+## تحديث الطوابع الزمنية للـ models الأب
 
-عندما يعرّف نموذج علاقة `belongsTo` أو `belongsToMany` مع نموذج آخر، مثل `Comment` الذي ينتمي إلى `Post`، يكون من المفيد أحيانًا تحديث الطابع الزمني للنموذج الأب عند تحديث النموذج الفرعي.
+عندما يعرّف model علاقة `belongsTo` أو `belongsToMany` مع model آخر، مثل `Comment` الذي ينتمي إلى `Post`، يكون من المفيد أحيانًا تحديث الطابع الزمني للـ model الأب (parent) عند تحديث الـ model الابن (child).
 
-فمثلًا، عند تحديث نموذج `Comment`، قد ترغب في «تحديث» (touch) الطابع الزمني `updated_at` للنموذج `Post` المالك تلقائيًا ليصبح التاريخ والوقت الحاليين. لتحقيق ذلك، يمكنك استخدام سمة PHP باسم `Touches` في نموذجك الفرعي، تحدّد فيها أسماء العلاقات التي ينبغي تحديث طوابعها الزمنية `updated_at` عند تحديث النموذج الفرعي:
+فمثلًا، عند تحديث الـ model `Comment`، قد ترغب في «تحديث» (touch) الطابع الزمني `updated_at` للـ model `Post` المالك تلقائيًا ليصبح التاريخ والوقت الحاليين. لتحقيق ذلك، يمكنك استخدام سمة (attribute) PHP باسم `Touches` في الـ model الابن، تحدّد فيها أسماء العلاقات (relationship) التي ينبغي تحديث طوابعها الزمنية `updated_at` عند تحديث الـ model الابن:
 
 ```php
 <?php
@@ -2649,4 +2649,4 @@ class Comment extends Model
 ```
 
 > [!WARNING]
-> لن تُحدَّث الطوابع الزمنية للنماذج الأب إلا إذا حُدِّث النموذج الفرعي باستخدام التابع `save` في Eloquent.
+> لن تُحدَّث الطوابع الزمنية للـ models الأب إلا إذا حُدِّث الـ model الابن باستخدام الدالة `save` في Eloquent.

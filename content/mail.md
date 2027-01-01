@@ -2,32 +2,32 @@
 
 - [مقدمة](#introduction)
     - [الإعدادات](#configuration)
-    - [المتطلبات المسبقة للمشغّل / وسيلة النقل](#driver-prerequisites)
-    - [إعدادات التبديل عند الفشل (Failover)](#failover-configuration)
-    - [إعدادات التوزيع الدوري (Round Robin)](#round-robin-configuration)
-- [إنشاء أصناف البريد (Mailables)](#generating-mailables)
-- [كتابة أصناف البريد](#writing-mailables)
+    - [المتطلبات المسبقة للـ driver / وسيلة النقل](#driver-prerequisites)
+    - [إعدادات الـ failover](#failover-configuration)
+    - [إعدادات التوزيع الدوري](#round-robin-configuration)
+- [إنشاء الـ mailables](#generating-mailables)
+- [كتابة الـ mailables](#writing-mailables)
     - [تحديد المرسِل](#configuring-the-sender)
-    - [تحديد العرض (View)](#configuring-the-view)
-    - [بيانات العرض](#view-data)
+    - [تحديد الـ view](#configuring-the-view)
+    - [بيانات الـ view](#view-data)
     - [المرفقات](#attachments)
     - [المرفقات المضمَّنة](#inline-attachments)
     - [الكائنات القابلة للإرفاق](#attachable-objects)
-    - [الترويسات](#headers)
-    - [الوسوم والبيانات الوصفية](#tags-and-metadata)
+    - [الـ headers](#headers)
+    - [الوسوم والـ metadata](#tags-and-metadata)
     - [تخصيص رسالة Symfony](#customizing-the-symfony-message)
-- [أصناف البريد بصيغة Markdown](#markdown-mailables)
-    - [إنشاء أصناف بريد بصيغة Markdown](#generating-markdown-mailables)
+- [الـ mailables بصيغة Markdown](#markdown-mailables)
+    - [إنشاء mailables بصيغة Markdown](#generating-markdown-mailables)
     - [كتابة رسائل Markdown](#writing-markdown-messages)
-    - [تخصيص المكوّنات](#customizing-the-components)
+    - [تخصيص الـ components](#customizing-the-components)
 - [إرسال البريد](#sending-mail)
-    - [وضع البريد في قائمة الانتظار](#queueing-mail)
-- [تصيير أصناف البريد](#rendering-mailables)
-    - [معاينة أصناف البريد في المتصفح](#previewing-mailables-in-the-browser)
-- [ترجمة أصناف البريد](#localizing-mailables)
+    - [وضع البريد في الـ queue](#queueing-mail)
+- [عمل render للـ mailables](#rendering-mailables)
+    - [معاينة الـ mailables في المتصفح](#previewing-mailables-in-the-browser)
+- [توطين الـ mailables](#localizing-mailables)
 - [الاختبار](#testing-mailables)
-    - [اختبار محتوى أصناف البريد](#testing-mailable-content)
-    - [اختبار إرسال أصناف البريد](#testing-mailable-sending)
+    - [اختبار محتوى الـ mailables](#testing-mailable-content)
+    - [اختبار إرسال الـ mailables](#testing-mailable-sending)
 - [البريد والتطوير المحلي](#mail-and-local-development)
 - [الأحداث](#events)
 - [وسائل النقل المخصصة](#custom-transports)
@@ -36,24 +36,24 @@
 <a name="introduction"></a>
 ## مقدمة
 
-ليس من الضروري أن يكون إرسال البريد الإلكتروني معقدًا. يوفّر Laravel واجهة برمجية نظيفة وبسيطة للبريد الإلكتروني، مبنية على مكوّن [Symfony Mailer](https://symfony.com/doc/current/mailer.html) الشائع. ويوفّر Laravel وSymfony Mailer مشغّلات (drivers) لإرسال البريد عبر SMTP وCloudflare وMailgun وPostmark وResend وAmazon SES و`sendmail`، مما يتيح لك البدء سريعًا في إرسال البريد عبر خدمة محلية أو سحابية من اختيارك.
+ليس من الضروري أن يكون إرسال البريد الإلكتروني معقدًا. يوفّر Laravel API نظيفًا وبسيطًا للبريد الإلكتروني، مبنيًا على الـ component [Symfony Mailer](https://symfony.com/doc/current/mailer.html) الشائع. ويوفّر Laravel وSymfony Mailer عدة drivers لإرسال البريد عبر SMTP وCloudflare وMailgun وPostmark وResend وAmazon SES و`sendmail`، مما يتيح لك البدء سريعًا في إرسال البريد عبر خدمة محلية أو سحابية من اختيارك.
 
 <a name="configuration"></a>
 ### الإعدادات
 
 يمكن ضبط خدمات البريد الإلكتروني في Laravel عبر ملف الإعدادات `config/mail.php` الخاص بتطبيقك. ويمكن لكل مرسِل بريد (mailer) مضبوط في هذا الملف أن يكون له إعداداته الخاصة، بل ووسيلة نقل (transport) خاصة به أيضًا، مما يتيح لتطبيقك استخدام خدمات بريد مختلفة لإرسال رسائل معينة. فعلى سبيل المثال، قد يستخدم تطبيقك Postmark لإرسال الرسائل التعاملية (transactional)، بينما يستخدم Amazon SES لإرسال الرسائل الجماعية.
 
-ستجد في ملف إعدادات `mail` مصفوفة الإعدادات `mailers`. تحتوي هذه المصفوفة على مدخل إعدادات نموذجي لكل من مشغّلات / وسائل نقل البريد الرئيسية التي يدعمها Laravel، بينما تحدد قيمة الإعدادات `default` مرسِل البريد الذي سيُستخدم افتراضيًا عندما يحتاج تطبيقك إلى إرسال رسالة بريد.
+ستجد في ملف إعدادات `mail` مصفوفة (array) الإعدادات `mailers`. تحتوي هذه المصفوفة على مدخل إعدادات نموذجي لكل من الـ drivers / وسائل نقل البريد الرئيسية التي يدعمها Laravel، بينما تحدد قيمة الإعدادات `default` مرسِل البريد الذي سيُستخدم افتراضيًا عندما يحتاج تطبيقك إلى إرسال رسالة بريد.
 
 <a name="driver-prerequisites"></a>
-### المتطلبات المسبقة للمشغّل / وسيلة النقل
+### المتطلبات المسبقة للـ driver / وسيلة النقل
 
-غالبًا ما تكون المشغّلات المعتمدة على واجهات API، مثل Mailgun وPostmark وResend، أبسط وأسرع من إرسال البريد عبر خوادم SMTP. وننصح باستخدام أحد هذه المشغّلات كلما أمكن.
+غالبًا ما تكون الـ drivers المعتمدة على الـ APIs، مثل Mailgun وPostmark وResend، أبسط وأسرع من إرسال البريد عبر خوادم (server) SMTP. وننصح باستخدام أحد هذه الـ drivers كلما أمكن.
 
 <a name="cloudflare-driver"></a>
-#### مشغّل Cloudflare
+#### الـ driver الخاص بـ Cloudflare
 
-لاستخدام مشغّل Cloudflare، ثبّت عميل HTTP الخاص بـSymfony عبر Composer:
+لاستخدام الـ driver الخاص بـ Cloudflare، ثبّت عميل (client) HTTP الخاص بـ Symfony عبر Composer:
 
 ```shell
 composer require symfony/http-client
@@ -65,7 +65,7 @@ composer require symfony/http-client
 'default' => env('MAIL_MAILER', 'cloudflare'),
 ```
 
-ثانيًا، أضف مصفوفة الإعدادات التالية إلى مصفوفة `mailers`:
+ثانيًا، أضف مصفوفة (array) الإعدادات التالية إلى مصفوفة `mailers`:
 
 ```php
 'cloudflare' => [
@@ -83,9 +83,9 @@ composer require symfony/http-client
 ```
 
 <a name="mailgun-driver"></a>
-#### مشغّل Mailgun
+#### الـ driver الخاص بـ Mailgun
 
-لاستخدام مشغّل Mailgun، ثبّت وسيلة نقل Mailgun Mailer الخاصة بـSymfony عبر Composer:
+لاستخدام الـ driver الخاص بـ Mailgun، ثبّت وسيلة نقل Mailgun Mailer الخاصة بـ Symfony عبر Composer:
 
 ```shell
 composer require symfony/mailgun-mailer symfony/http-client
@@ -97,7 +97,7 @@ composer require symfony/mailgun-mailer symfony/http-client
 'default' => env('MAIL_MAILER', 'mailgun'),
 ```
 
-ثانيًا، أضف مصفوفة الإعدادات التالية إلى مصفوفة `mailers`:
+ثانيًا، أضف مصفوفة (array) الإعدادات التالية إلى مصفوفة `mailers`:
 
 ```php
 'mailgun' => [
@@ -119,7 +119,7 @@ composer require symfony/mailgun-mailer symfony/http-client
 ],
 ```
 
-إذا كنت لا تستخدم [منطقة Mailgun](https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview#mailgun-regions) الخاصة بالولايات المتحدة، فيمكنك تعريف نقطة النهاية الخاصة بمنطقتك في ملف الإعدادات `services`:
+إذا كنت لا تستخدم [منطقة Mailgun](https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview#mailgun-regions) الخاصة بالولايات المتحدة، فيمكنك تعريف الـ endpoint الخاص بمنطقتك في ملف الإعدادات `services`:
 
 ```php
 'mailgun' => [
@@ -131,9 +131,9 @@ composer require symfony/mailgun-mailer symfony/http-client
 ```
 
 <a name="postmark-driver"></a>
-#### مشغّل Postmark
+#### الـ driver الخاص بـ Postmark
 
-لاستخدام مشغّل [Postmark](https://postmarkapp.com/)، ثبّت وسيلة نقل Postmark Mailer الخاصة بـSymfony عبر Composer:
+لاستخدام الـ driver الخاص بـ [Postmark](https://postmarkapp.com/)، ثبّت وسيلة نقل Postmark Mailer الخاصة بـ Symfony عبر Composer:
 
 ```shell
 composer require symfony/postmark-mailer symfony/http-client
@@ -147,7 +147,7 @@ composer require symfony/postmark-mailer symfony/http-client
 ],
 ```
 
-إذا أردت تحديد مجرى الرسائل (message stream) في Postmark الذي ينبغي أن يستخدمه مرسِل بريد معين، فيمكنك إضافة خيار الإعدادات `message_stream_id` إلى مصفوفة إعدادات ذلك المرسِل. ويمكنك العثور على هذه المصفوفة في ملف الإعدادات `config/mail.php` الخاص بتطبيقك:
+إذا أردت تحديد الـ message stream في Postmark الذي ينبغي أن يستخدمه مرسِل بريد معين، فيمكنك إضافة خيار الإعدادات `message_stream_id` إلى مصفوفة (array) إعدادات ذلك المرسِل. ويمكنك العثور على هذه المصفوفة في ملف الإعدادات `config/mail.php` الخاص بتطبيقك:
 
 ```php
 'postmark' => [
@@ -159,12 +159,12 @@ composer require symfony/postmark-mailer symfony/http-client
 ],
 ```
 
-وبهذه الطريقة يمكنك أيضًا إعداد عدة مرسِلات بريد Postmark بمجاري رسائل مختلفة.
+وبهذه الطريقة يمكنك أيضًا إعداد عدة مرسِلات بريد Postmark بـ message streams مختلفة.
 
 <a name="resend-driver"></a>
-#### مشغّل Resend
+#### الـ driver الخاص بـ Resend
 
-لاستخدام مشغّل [Resend](https://resend.com/)، ثبّت حزمة PHP SDK الخاصة بـResend عبر Composer:
+لاستخدام الـ driver الخاص بـ [Resend](https://resend.com/)، ثبّت PHP SDK الخاص بـ Resend عبر Composer:
 
 ```shell
 composer require resend/resend-php
@@ -179,9 +179,9 @@ composer require resend/resend-php
 ```
 
 <a name="ses-driver"></a>
-#### مشغّل SES
+#### الـ driver الخاص بـ SES
 
-لاستخدام مشغّل Amazon SES يجب أولًا تثبيت Amazon AWS SDK for PHP. ويمكنك تثبيت هذه المكتبة عبر مدير الحزم Composer:
+لاستخدام الـ driver الخاص بـ Amazon SES يجب أولًا تثبيت Amazon AWS SDK for PHP. ويمكنك تثبيت هذه المكتبة عبر مدير الـ packages Composer:
 
 ```shell
 composer require aws/aws-sdk-php
@@ -197,7 +197,7 @@ composer require aws/aws-sdk-php
 ],
 ```
 
-لاستخدام [بيانات الاعتماد المؤقتة](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html) في AWS عبر رمز جلسة (session token)، يمكنك إضافة المفتاح `token` إلى إعدادات SES في تطبيقك:
+لاستخدام [بيانات الاعتماد المؤقتة](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html) في AWS عبر session token، يمكنك إضافة المفتاح `token` إلى إعدادات SES في تطبيقك:
 
 ```php
 'ses' => [
@@ -208,7 +208,7 @@ composer require aws/aws-sdk-php
 ],
 ```
 
-وللتعامل مع [ميزات إدارة الاشتراكات](https://docs.aws.amazon.com/ses/latest/dg/sending-email-subscription-management.html) في SES، يمكنك إرجاع الترويسة `X-Ses-List-Management-Options` ضمن المصفوفة التي يُرجعها التابع [headers](#headers) في رسالة البريد:
+وللتعامل مع [ميزات إدارة الاشتراكات](https://docs.aws.amazon.com/ses/latest/dg/sending-email-subscription-management.html) في SES، يمكنك إرجاع الـ header `X-Ses-List-Management-Options` ضمن المصفوفة (array) التي تُرجعها الدالة [headers](#headers) في رسالة البريد:
 
 ```php
 /**
@@ -224,7 +224,7 @@ public function headers(): Headers
 }
 ```
 
-ولإرسال بريد عبر [مستأجر (tenant)](https://docs.aws.amazon.com/ses/latest/dg/tenants.html) في SES، يمكنك إرجاع الترويسة `X-Ses-Tenant-Name` من التابع `headers`. وسيمرّر Laravel قيمة الترويسة إلى SES على هيئة الخيار `TenantName` عند إرسال الرسالة:
+ولإرسال بريد عبر [مستأجر (tenant)](https://docs.aws.amazon.com/ses/latest/dg/tenants.html) في SES، يمكنك إرجاع الـ header `X-Ses-Tenant-Name` من الدالة `headers`. وسيمرّر Laravel قيمة الـ header إلى SES على هيئة الخيار `TenantName` عند إرسال الرسالة:
 
 ```php
 public function headers(): Headers
@@ -237,7 +237,7 @@ public function headers(): Headers
 }
 ```
 
-وإذا أردت تعريف [خيارات إضافية](https://docs.aws.amazon.com/aws-sdk-php/v3/api/api-sesv2-2019-09-27.html#sendemail) ينبغي أن يمرّرها Laravel إلى التابع `SendEmail` في AWS SDK عند إرسال البريد، فيمكنك تعريف مصفوفة `options` ضمن إعدادات `ses`:
+وإذا أردت تعريف [خيارات إضافية](https://docs.aws.amazon.com/aws-sdk-php/v3/api/api-sesv2-2019-09-27.html#sendemail) ينبغي أن يمرّرها Laravel إلى الدالة `SendEmail` في AWS SDK عند إرسال البريد، فيمكنك تعريف مصفوفة `options` ضمن إعدادات `ses`:
 
 ```php
 'ses' => [
@@ -254,11 +254,11 @@ public function headers(): Headers
 ```
 
 <a name="failover-configuration"></a>
-### إعدادات التبديل عند الفشل (Failover)
+### إعدادات الـ failover
 
-أحيانًا قد تتعطل خدمة خارجية ضبطتها لإرسال بريد تطبيقك. وفي هذه الحالات قد يكون من المفيد تعريف إعداد توصيل بريد احتياطي واحد أو أكثر يُستخدم عند تعطل مشغّل التوصيل الأساسي.
+أحيانًا قد تتعطل خدمة خارجية ضبطتها لإرسال بريد تطبيقك. وفي هذه الحالات قد يكون من المفيد تعريف إعداد توصيل بريد احتياطي واحد أو أكثر يُستخدم عند تعطل الـ driver الأساسي للتوصيل.
 
-ولتحقيق ذلك، عرّف في ملف إعدادات `mail` الخاص بتطبيقك مرسِل بريد يستخدم وسيلة النقل `failover`. ينبغي أن تحتوي مصفوفة إعدادات مرسِل البريد `failover` على مصفوفة `mailers` تحدد الترتيب الذي تُختار به مرسِلات البريد المضبوطة للتوصيل:
+ولتحقيق ذلك، عرّف في ملف إعدادات `mail` الخاص بتطبيقك مرسِل بريد يستخدم وسيلة النقل `failover`. ينبغي أن تحتوي مصفوفة (array) إعدادات مرسِل البريد `failover` على مصفوفة `mailers` تحدد الترتيب الذي تُختار به مرسِلات البريد المضبوطة للتوصيل:
 
 ```php
 'mailers' => [
@@ -276,16 +276,16 @@ public function headers(): Headers
 ],
 ```
 
-وبعد ضبط مرسِل بريد يستخدم وسيلة النقل `failover`، ستحتاج إلى تعيينه مرسِل البريد الافتراضي في ملف `.env` الخاص بتطبيقك للاستفادة من ميزة التبديل عند الفشل:
+وبعد ضبط مرسِل بريد يستخدم وسيلة النقل `failover`، ستحتاج إلى تعيينه مرسِل البريد الافتراضي في ملف `.env` الخاص بتطبيقك للاستفادة من ميزة الـ failover:
 
 ```ini
 MAIL_MAILER=failover
 ```
 
 <a name="round-robin-configuration"></a>
-### إعدادات التوزيع الدوري (Round Robin)
+### إعدادات التوزيع الدوري
 
-تتيح لك وسيلة النقل `roundrobin` توزيع عبء إرسال البريد على عدة مرسِلات. وللبدء، عرّف في ملف إعدادات `mail` الخاص بتطبيقك مرسِل بريد يستخدم وسيلة النقل `roundrobin`. ينبغي أن تحتوي مصفوفة إعدادات مرسِل البريد `roundrobin` على مصفوفة `mailers` تحدد مرسِلات البريد المضبوطة التي ينبغي استخدامها في التوصيل:
+تتيح لك وسيلة النقل `roundrobin` توزيع عبء إرسال البريد على عدة مرسِلات. وللبدء، عرّف في ملف إعدادات `mail` الخاص بتطبيقك مرسِل بريد يستخدم وسيلة النقل `roundrobin`. ينبغي أن تحتوي مصفوفة (array) إعدادات مرسِل البريد `roundrobin` على مصفوفة `mailers` تحدد مرسِلات البريد المضبوطة التي ينبغي استخدامها في التوصيل:
 
 ```php
 'mailers' => [
@@ -311,28 +311,28 @@ MAIL_MAILER=failover
 تختار وسيلة النقل الدورية مرسِل بريد عشوائيًا من قائمة المرسِلات المضبوطة، ثم تنتقل إلى المرسِل المتاح التالي مع كل رسالة لاحقة. وعلى عكس وسيلة النقل `failover` التي تساعد على تحقيق *[التوافر العالي (high availability)](https://en.wikipedia.org/wiki/High_availability)*، توفّر وسيلة النقل `roundrobin` *[موازنة الأحمال (load balancing)](https://en.wikipedia.org/wiki/Load_balancing_(computing))*.
 
 <a name="generating-mailables"></a>
-## إنشاء أصناف البريد (Mailables)
+## إنشاء الـ mailables
 
-عند بناء تطبيقات Laravel، يُمثَّل كل نوع من الرسائل التي يرسلها تطبيقك بصنف «بريد» (mailable). تُخزَّن هذه الأصناف في المجلد `app/Mail`. لا تقلق إن لم تجد هذا المجلد في تطبيقك، فسيُنشأ لك عند إنشاء أول صنف بريد باستخدام أمر Artisan المسمى `make:mail`:
+عند بناء تطبيقات Laravel، يُمثَّل كل نوع من الرسائل التي يرسلها تطبيقك بصنف (class) يسمى mailable. تُخزَّن هذه الأصناف في المجلد `app/Mail`. لا تقلق إن لم تجد هذا المجلد في تطبيقك، فسيُنشأ لك عند إنشاء أول mailable باستخدام أمر Artisan المسمى `make:mail`:
 
 ```shell
 php artisan make:mail OrderShipped
 ```
 
 <a name="writing-mailables"></a>
-## كتابة أصناف البريد
+## كتابة الـ mailables
 
-بعد إنشاء صنف البريد، افتحه لنستكشف محتوياته. يُضبط صنف البريد عبر عدة توابع، منها `envelope` و`content` و`attachments`.
+بعد إنشاء الـ mailable، افتحه لنستكشف محتوياته. يُضبط الـ mailable عبر عدة دوال للصنف (method)، منها `envelope` و`content` و`attachments`.
 
-يُرجع التابع `envelope` كائنًا من النوع `Illuminate\Mail\Mailables\Envelope` يحدد موضوع الرسالة، وأحيانًا مستلميها. ويُرجع التابع `content` كائنًا من النوع `Illuminate\Mail\Mailables\Content` يحدد [قالب Blade](/docs/{{version}}/blade) الذي سيُستخدم لتوليد محتوى الرسالة.
+تُرجع الدالة `envelope` كائنًا (object) من النوع `Illuminate\Mail\Mailables\Envelope` يحدد موضوع الرسالة، وأحيانًا مستلميها. وتُرجع الدالة `content` كائنًا من النوع `Illuminate\Mail\Mailables\Content` يحدد [الـ Blade template](/docs/{{version}}/blade) الذي سيُستخدم لتوليد محتوى الرسالة.
 
 <a name="configuring-the-sender"></a>
 ### تحديد المرسِل
 
 <a name="using-the-envelope"></a>
-#### استخدام الغلاف (Envelope)
+#### استخدام الغلاف
 
-لنبدأ باستكشاف تحديد مرسِل الرسالة، أي الجهة التي سيصل البريد «منها». هناك طريقتان لتحديد المرسِل. الأولى أن تحدد عنوان «from» في غلاف رسالتك:
+لنبدأ باستكشاف تحديد مرسِل الرسالة، أي الجهة التي سيصل البريد «منها». هناك طريقتان لتحديد المرسِل. الأولى أن تحدد عنوان «from» في غلاف (envelope) رسالتك:
 
 ```php
 use Illuminate\Mail\Mailables\Address;
@@ -365,7 +365,7 @@ return new Envelope(
 <a name="using-a-global-from-address"></a>
 #### استخدام عنوان `from` عام
 
-ومع ذلك، إذا كان تطبيقك يستخدم عنوان «from» نفسه في جميع رسائله، فقد تصبح إضافته إلى كل صنف بريد تنشئه أمرًا مرهقًا. وبدلًا من ذلك، يمكنك تحديد عنوان «from» عام في ملف الإعدادات `config/mail.php`. وسيُستخدم هذا العنوان إذا لم يُحدَّد عنوان «from» آخر داخل صنف البريد:
+ومع ذلك، إذا كان تطبيقك يستخدم عنوان «from» نفسه في جميع رسائله، فقد تصبح إضافته إلى كل mailable تنشئه أمرًا مرهقًا. وبدلًا من ذلك، يمكنك تحديد عنوان «from» عام في ملف الإعدادات `config/mail.php`. وسيُستخدم هذا العنوان إذا لم يُحدَّد عنوان «from» آخر داخل الـ mailable:
 
 ```php
 'from' => [
@@ -384,9 +384,9 @@ return new Envelope(
 ```
 
 <a name="configuring-the-view"></a>
-### تحديد العرض (View)
+### تحديد الـ view
 
-داخل التابع `content` في صنف البريد، يمكنك تعريف `view`، أي القالب الذي ينبغي استخدامه عند تصيير محتوى الرسالة. ولأن كل رسالة تستخدم عادةً [قالب Blade](/docs/{{version}}/blade) لتصيير محتواها، فإنك تحظى بكامل قوة محرك قوالب Blade وسهولته عند بناء HTML الخاص برسالتك:
+داخل الدالة `content` في الـ mailable، يمكنك تعريف `view`، أي الـ template الذي ينبغي استخدامه عند عمل render لمحتوى الرسالة. ولأن كل رسالة تستخدم عادةً [الـ Blade template](/docs/{{version}}/blade) لعمل render لمحتواها، فإنك تحظى بكامل قوة محرك الـ templates في Blade وسهولته عند بناء HTML الخاص برسالتك:
 
 ```php
 /**
@@ -401,12 +401,12 @@ public function content(): Content
 ```
 
 > [!NOTE]
-> قد ترغب في إنشاء مجلد `resources/views/mail` لاحتواء جميع قوالب رسائلك؛ لكنك حرّ في وضعها في أي مكان تشاء داخل المجلد `resources/views`.
+> قد ترغب في إنشاء مجلد `resources/views/mail` لاحتواء جميع الـ templates الخاصة برسائلك؛ لكنك حرّ في وضعها في أي مكان تشاء داخل المجلد `resources/views`.
 
 <a name="plain-text-emails"></a>
 #### رسائل النص العادي
 
-إذا أردت تعريف نسخة نصية عادية من رسالتك، فيمكنك تحديد قالب النص العادي عند إنشاء تعريف `Content` للرسالة. وكما هو الحال مع المعامل `view`، ينبغي أن يكون المعامل `text` اسم قالب سيُستخدم لتصيير محتوى الرسالة. ويمكنك تعريف نسخة HTML ونسخة نص عادي للرسالة معًا:
+إذا أردت تعريف نسخة نصية عادية من رسالتك، فيمكنك تحديد الـ template الخاص بالنص العادي عند إنشاء تعريف `Content` للرسالة. وكما هو الحال مع المعامل `view`، ينبغي أن يكون المعامل `text` اسم template سيُستخدم لعمل render لمحتوى الرسالة. ويمكنك تعريف نسخة HTML ونسخة نص عادي للرسالة معًا:
 
 ```php
 /**
@@ -421,7 +421,7 @@ public function content(): Content
 }
 ```
 
-ولمزيد من الوضوح، يمكن استخدام المعامل `html` اسمًا مستعارًا للمعامل `view`:
+ولمزيد من الوضوح، يمكن استخدام المعامل `html` اسمًا مستعارًا (alias) للمعامل `view`:
 
 ```php
 return new Content(
@@ -431,12 +431,12 @@ return new Content(
 ```
 
 <a name="view-data"></a>
-### بيانات العرض
+### بيانات الـ view
 
 <a name="via-public-properties"></a>
 #### عبر الخصائص العامة
 
-ستحتاج عادةً إلى تمرير بعض البيانات إلى العرض لتستخدمها عند تصيير HTML الرسالة. وهناك طريقتان لإتاحة البيانات للعرض. الأولى أن أي خاصية عامة (public) معرَّفة في صنف البريد ستُتاح تلقائيًا للعرض. فعلى سبيل المثال، يمكنك تمرير البيانات إلى الدالة البانية (constructor) لصنف البريد، ثم إسناد هذه البيانات إلى خصائص عامة معرَّفة في الصنف:
+ستحتاج عادةً إلى تمرير بعض البيانات إلى الـ view لتستخدمها عند عمل render لـ HTML الرسالة. وهناك طريقتان لإتاحة البيانات للـ view. الأولى أن أي خاصية (property) عامة (public) معرَّفة في الـ mailable ستُتاح تلقائيًا للـ view. فعلى سبيل المثال، يمكنك تمرير البيانات إلى الـ constructor الخاص بالـ mailable، ثم إسناد هذه البيانات إلى خصائص عامة معرَّفة في الصنف (class):
 
 ```php
 <?php
@@ -472,7 +472,7 @@ class OrderShipped extends Mailable
 }
 ```
 
-وبمجرد إسناد البيانات إلى خاصية عامة، ستكون متاحة تلقائيًا في العرض، فيمكنك الوصول إليها كما تصل إلى أي بيانات أخرى في قوالب Blade:
+وبمجرد إسناد البيانات إلى خاصية عامة، ستكون متاحة تلقائيًا في الـ view، فيمكنك الوصول إليها كما تصل إلى أي بيانات أخرى في الـ Blade templates:
 
 ```blade
 <div>
@@ -483,7 +483,7 @@ class OrderShipped extends Mailable
 <a name="via-the-with-parameter"></a>
 #### عبر المعامل `with`:
 
-إذا أردت تخصيص تنسيق بيانات رسالتك قبل إرسالها إلى القالب، فيمكنك تمرير بياناتك يدويًا إلى العرض عبر المعامل `with` في تعريف `Content`. وستظل تمرّر البيانات عادةً عبر الدالة البانية لصنف البريد؛ لكن ينبغي أن تسندها إلى خصائص `protected` أو `private` حتى لا تُتاح تلقائيًا للقالب:
+إذا أردت تخصيص تنسيق بيانات رسالتك قبل إرسالها إلى الـ template، فيمكنك تمرير بياناتك يدويًا إلى الـ view عبر المعامل `with` في تعريف `Content`. وستظل تمرّر البيانات عادةً عبر الـ constructor الخاص بالـ mailable؛ لكن ينبغي أن تسندها إلى خصائص (property) `protected` أو `private` حتى لا تُتاح تلقائيًا للـ template:
 
 ```php
 <?php
@@ -523,7 +523,7 @@ class OrderShipped extends Mailable
 }
 ```
 
-وبمجرد تمرير البيانات عبر المعامل `with`، ستكون متاحة تلقائيًا في العرض، فيمكنك الوصول إليها كما تصل إلى أي بيانات أخرى في قوالب Blade:
+وبمجرد تمرير البيانات عبر المعامل `with`، ستكون متاحة تلقائيًا في الـ view، فيمكنك الوصول إليها كما تصل إلى أي بيانات أخرى في الـ Blade templates:
 
 ```blade
 <div>
@@ -534,7 +534,7 @@ class OrderShipped extends Mailable
 <a name="attachments"></a>
 ### المرفقات
 
-لإضافة مرفقات إلى رسالة، أضفها إلى المصفوفة التي يُرجعها التابع `attachments` في الرسالة. أولًا، يمكنك إضافة مرفق بتمرير مسار ملف إلى التابع `fromPath` الذي يوفّره الصنف `Attachment`:
+لإضافة مرفقات إلى رسالة، أضفها إلى المصفوفة (array) التي تُرجعها الدالة `attachments` في الرسالة. أولًا، يمكنك إضافة مرفق بتمرير مسار ملف إلى الدالة `fromPath` التي يوفّرها الصنف `Attachment`:
 
 ```php
 use Illuminate\Mail\Mailables\Attachment;
@@ -552,7 +552,7 @@ public function attachments(): array
 }
 ```
 
-وعند إرفاق ملفات بالرسالة، يمكنك أيضًا تحديد اسم العرض و/أو نوع MIME للمرفق باستخدام التابعين `as` و`withMime`:
+وعند إرفاق ملفات بالرسالة، يمكنك أيضًا تحديد اسم العرض و/أو نوع MIME للمرفق باستخدام الدالتين `as` و`withMime`:
 
 ```php
 /**
@@ -571,9 +571,9 @@ public function attachments(): array
 ```
 
 <a name="attaching-files-from-disk"></a>
-#### إرفاق ملفات من قرص
+#### إرفاق ملفات من الـ disk
 
-إذا كنت قد خزّنت ملفًا على أحد [أقراص نظام الملفات](/docs/{{version}}/filesystem) لديك، فيمكنك إرفاقه بالرسالة باستخدام التابع `fromStorage`:
+إذا كنت قد خزّنت ملفًا على أحد [الـ disks الخاصة بنظام الملفات](/docs/{{version}}/filesystem) لديك، فيمكنك إرفاقه بالرسالة باستخدام الدالة `fromStorage`:
 
 ```php
 /**
@@ -607,7 +607,7 @@ public function attachments(): array
 }
 ```
 
-ويمكن استخدام التابع `fromStorageDisk` إذا احتجت إلى تحديد قرص تخزين غير القرص الافتراضي:
+ويمكن استخدام الدالة `fromStorageDisk` إذا احتجت إلى تحديد disk تخزين غير الـ disk الافتراضي:
 
 ```php
 /**
@@ -628,7 +628,7 @@ public function attachments(): array
 <a name="raw-data-attachments"></a>
 #### مرفقات البيانات الخام
 
-يمكن استخدام التابع `fromData` لإرفاق سلسلة بايتات خام على هيئة مرفق. فمثلًا، قد تستخدم هذا التابع إذا ولّدت ملف PDF في الذاكرة وأردت إرفاقه بالرسالة دون كتابته على القرص. يقبل التابع `fromData` دالة مغلقة (closure) تُرجع بايتات البيانات الخام، إضافةً إلى الاسم الذي ينبغي أن يُسند إلى المرفق:
+يمكن استخدام الدالة `fromData` لإرفاق سلسلة (string) بايتات خام على هيئة مرفق. فمثلًا، قد تستخدمها إذا ولّدت ملف PDF في الذاكرة وأردت إرفاقه بالرسالة دون كتابته على الـ disk. تقبل الدالة `fromData` closure يُرجع بايتات البيانات الخام، إضافةً إلى الاسم الذي ينبغي أن يُسند إلى المرفق:
 
 ```php
 /**
@@ -648,7 +648,7 @@ public function attachments(): array
 <a name="inline-attachments"></a>
 ### المرفقات المضمَّنة
 
-عادةً ما يكون تضمين الصور داخل الرسائل مرهقًا؛ لكن Laravel يوفّر طريقة مريحة لإرفاق الصور برسائلك. لتضمين صورة، استخدم التابع `embed` على المتغير `$message` داخل قالب رسالتك. يتيح Laravel المتغير `$message` تلقائيًا لجميع قوالب رسائلك، فلا داعي لتمريره يدويًا:
+عادةً ما يكون تضمين الصور داخل الرسائل مرهقًا؛ لكن Laravel يوفّر طريقة مريحة لإرفاق الصور برسائلك. لتضمين صورة، استخدم الدالة `embed` على المتغير `$message` داخل الـ template الخاص برسالتك. يتيح Laravel المتغير `$message` تلقائيًا لجميع الـ templates الخاصة برسائلك، فلا داعي لتمريره يدويًا:
 
 ```blade
 <body>
@@ -659,12 +659,12 @@ public function attachments(): array
 ```
 
 > [!WARNING]
-> المتغير `$message` غير متاح في قوالب رسائل النص العادي، لأن رسائل النص العادي لا تستخدم المرفقات المضمَّنة.
+> المتغير `$message` غير متاح في الـ templates الخاصة برسائل النص العادي، لأن رسائل النص العادي لا تستخدم المرفقات المضمَّنة.
 
 <a name="embedding-raw-data-attachments"></a>
 #### تضمين مرفقات البيانات الخام
 
-إذا كانت لديك سلسلة بيانات صورة خام وتريد تضمينها في قالب رسالة، فيمكنك استدعاء التابع `embedData` على المتغير `$message`. وعند استدعاء التابع `embedData`، ستحتاج إلى توفير اسم ملف يُسند إلى الصورة المضمَّنة:
+إذا كانت لديك سلسلة (string) بيانات صورة خام وتريد تضمينها في الـ template الخاص برسالة، فيمكنك استدعاء الدالة `embedData` على المتغير `$message`. وعند استدعاء الدالة `embedData`، ستحتاج إلى توفير اسم ملف يُسند إلى الصورة المضمَّنة:
 
 ```blade
 <body>
@@ -677,9 +677,9 @@ public function attachments(): array
 <a name="attachable-objects"></a>
 ### الكائنات القابلة للإرفاق
 
-غالبًا ما يكفي إرفاق الملفات بالرسائل عبر مسارات نصية بسيطة، لكن الكيانات القابلة للإرفاق في تطبيقك تُمثَّل في كثير من الحالات بأصناف. فمثلًا، إذا كان تطبيقك يرفق صورة برسالة، فقد يكون لديه أيضًا نموذج `Photo` يمثّل تلك الصورة. وفي هذه الحالة، أليس من المريح أن تمرّر النموذج `Photo` ببساطة إلى التابع `attach`؟ هذا ما تتيحه الكائنات القابلة للإرفاق.
+غالبًا ما يكفي إرفاق الملفات بالرسائل عبر مسارات نصية بسيطة، لكن الكيانات القابلة للإرفاق في تطبيقك تُمثَّل في كثير من الحالات بأصناف (class). فمثلًا، إذا كان تطبيقك يرفق صورة برسالة، فقد يكون لديه أيضًا model `Photo` يمثّل تلك الصورة. وفي هذه الحالة، أليس من المريح أن تمرّر الـ model `Photo` ببساطة إلى الدالة `attach`؟ هذا ما تتيحه الكائنات (object) القابلة للإرفاق.
 
-للبدء، نفّذ الواجهة `Illuminate\Contracts\Mail\Attachable` في الكائن الذي سيكون قابلًا للإرفاق بالرسائل. تفرض هذه الواجهة على صنفك تعريف تابع `toMailAttachment` يُرجع نسخة من `Illuminate\Mail\Attachment`:
+للبدء، نفّذ (implement) الواجهة `Illuminate\Contracts\Mail\Attachable` في الكائن الذي سيكون قابلًا للإرفاق بالرسائل. تفرض هذه الواجهة (interface) على صنفك تعريف دالة `toMailAttachment` تُرجع نسخة (instance) من `Illuminate\Mail\Attachment`:
 
 ```php
 <?php
@@ -702,7 +702,7 @@ class Photo extends Model implements Attachable
 }
 ```
 
-وبعد تعريف الكائن القابل للإرفاق، يمكنك إرجاع نسخة منه من التابع `attachments` عند بناء رسالة البريد:
+وبعد تعريف الكائن القابل للإرفاق، يمكنك إرجاع نسخة منه من الدالة `attachments` عند بناء رسالة البريد:
 
 ```php
 /**
@@ -716,7 +716,7 @@ public function attachments(): array
 }
 ```
 
-وبالطبع، قد تُخزَّن بيانات المرفقات على خدمة تخزين ملفات بعيدة مثل Amazon S3. لذلك يتيح لك Laravel أيضًا إنشاء نسخ مرفقات من بيانات مخزّنة على أحد [أقراص نظام الملفات](/docs/{{version}}/filesystem) في تطبيقك:
+وبالطبع، قد تُخزَّن بيانات المرفقات على خدمة تخزين ملفات بعيدة مثل Amazon S3. لذلك يتيح لك Laravel أيضًا إنشاء نسخ مرفقات من بيانات مخزّنة على أحد [الـ disks الخاصة بنظام الملفات](/docs/{{version}}/filesystem) في تطبيقك:
 
 ```php
 // Create an attachment from a file on your default disk...
@@ -726,13 +726,13 @@ return Attachment::fromStorage($this->path);
 return Attachment::fromStorageDisk('backblaze', $this->path);
 ```
 
-إضافةً إلى ذلك، يمكنك إنشاء نسخ مرفقات من بيانات موجودة لديك في الذاكرة. ولتحقيق ذلك، مرّر دالة مغلقة إلى التابع `fromData`. ينبغي أن تُرجع الدالة المغلقة البيانات الخام التي تمثّل المرفق:
+إضافةً إلى ذلك، يمكنك إنشاء نسخ مرفقات من بيانات موجودة لديك في الذاكرة. ولتحقيق ذلك، مرّر closure إلى الدالة `fromData`. ينبغي أن يُرجع الـ closure البيانات الخام التي تمثّل المرفق:
 
 ```php
 return Attachment::fromData(fn () => $this->content, 'Photo Name');
 ```
 
-ويوفّر Laravel أيضًا توابع إضافية يمكنك استخدامها لتخصيص مرفقاتك. فمثلًا، يمكنك استخدام التابعين `as` و`withMime` لتخصيص اسم الملف ونوع MIME الخاص به:
+ويوفّر Laravel أيضًا دوالًا إضافية للصنف (method) يمكنك استخدامها لتخصيص مرفقاتك. فمثلًا، يمكنك استخدام الدالتين `as` و`withMime` لتخصيص اسم الملف ونوع MIME الخاص به:
 
 ```php
 return Attachment::fromPath('/path/to/file')
@@ -741,11 +741,11 @@ return Attachment::fromPath('/path/to/file')
 ```
 
 <a name="headers"></a>
-### الترويسات
+### الـ headers
 
-قد تحتاج أحيانًا إلى إرفاق ترويسات إضافية بالرسالة الصادرة. فمثلًا، قد تحتاج إلى ضبط `Message-Id` مخصص أو أي ترويسات نصية أخرى.
+قد تحتاج أحيانًا إلى إرفاق headers إضافية بالرسالة الصادرة. فمثلًا، قد تحتاج إلى ضبط `Message-Id` مخصص أو أي headers نصية أخرى.
 
-ولتحقيق ذلك، عرّف التابع `headers` في صنف البريد. ينبغي أن يُرجع التابع `headers` نسخة من `Illuminate\Mail\Mailables\Headers`. يقبل هذا الصنف المعاملات `messageId` و`references` و`text`. وبالطبع يمكنك توفير المعاملات التي تحتاج إليها رسالتك فقط:
+ولتحقيق ذلك، عرّف الدالة `headers` في الـ mailable. ينبغي أن تُرجع الدالة `headers` نسخة (instance) من `Illuminate\Mail\Mailables\Headers`. يقبل هذا الصنف (class) المعاملات `messageId` و`references` و`text`. وبالطبع يمكنك توفير المعاملات (parameter) التي تحتاج إليها رسالتك فقط:
 
 ```php
 use Illuminate\Mail\Mailables\Headers;
@@ -766,9 +766,9 @@ public function headers(): Headers
 ```
 
 <a name="tags-and-metadata"></a>
-### الوسوم والبيانات الوصفية
+### الوسوم والـ metadata
 
-يدعم بعض مزوّدي البريد الإلكتروني من الأطراف الثالثة، مثل Mailgun وPostmark، «وسوم» (tags) و«بيانات وصفية» (metadata) للرسائل، ويمكن استخدامها لتجميع الرسائل التي يرسلها تطبيقك وتتبعها. يمكنك إضافة الوسوم والبيانات الوصفية إلى رسالة بريد عبر تعريف `Envelope`:
+يدعم بعض الـ providers للبريد الإلكتروني من الأطراف الثالثة، مثل Mailgun وPostmark، «وسوم» (tag) والـ metadata للرسائل، ويمكن استخدامها لتجميع الرسائل التي يرسلها تطبيقك وتتبعها. يمكنك إضافة الوسوم والـ metadata إلى رسالة بريد عبر تعريف `Envelope`:
 
 ```php
 use Illuminate\Mail\Mailables\Envelope;
@@ -790,14 +790,14 @@ public function envelope(): Envelope
 }
 ```
 
-إذا كان تطبيقك يستخدم مشغّل Mailgun، فيمكنك الرجوع إلى توثيق Mailgun لمزيد من المعلومات عن [الوسوم](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags) و[البيانات الوصفية](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages). وبالمثل يمكن الرجوع إلى توثيق Postmark لمزيد من المعلومات عن دعمه لـ[الوسوم](https://postmarkapp.com/blog/tags-support-for-smtp) و[البيانات الوصفية](https://postmarkapp.com/support/article/1125-custom-metadata-faq).
+إذا كان تطبيقك يستخدم الـ driver الخاص بـ Mailgun، فيمكنك الرجوع إلى توثيق Mailgun لمزيد من المعلومات عن [الوسوم](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags) و[الـ metadata](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages). وبالمثل يمكن الرجوع إلى توثيق Postmark لمزيد من المعلومات عن دعمه لـ[الوسوم](https://postmarkapp.com/blog/tags-support-for-smtp) و[الـ metadata](https://postmarkapp.com/support/article/1125-custom-metadata-faq).
 
-وإذا كان تطبيقك يستخدم Amazon SES لإرسال الرسائل، فينبغي أن تستخدم التابع `metadata` لإرفاق [«وسوم» SES](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html) بالرسالة.
+وإذا كان تطبيقك يستخدم Amazon SES لإرسال الرسائل، فينبغي أن تستخدم الدالة `metadata` لإرفاق [«وسوم» SES](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html) بالرسالة.
 
 <a name="customizing-the-symfony-message"></a>
 ### تخصيص رسالة Symfony
 
-تعتمد إمكانات البريد في Laravel على Symfony Mailer. ويتيح لك Laravel تسجيل دوال رد نداء (callbacks) مخصصة تُستدعى وتُمرَّر إليها نسخة رسالة Symfony قبل إرسال الرسالة. وهذا يمنحك فرصة لتخصيص الرسالة تخصيصًا عميقًا قبل إرسالها. ولتحقيق ذلك، عرّف المعامل `using` في تعريف `Envelope`:
+تعتمد إمكانات البريد في Laravel على Symfony Mailer. ويتيح لك Laravel تسجيل callbacks مخصصة تُستدعى وتُمرَّر إليها نسخة (instance) رسالة Symfony قبل إرسال الرسالة. وهذا يمنحك فرصة لتخصيص الرسالة تخصيصًا عميقًا قبل إرسالها. ولتحقيق ذلك، عرّف المعامل `using` في تعريف `Envelope`:
 
 ```php
 use Illuminate\Mail\Mailables\Envelope;
@@ -820,20 +820,20 @@ public function envelope(): Envelope
 ```
 
 <a name="markdown-mailables"></a>
-## أصناف البريد بصيغة Markdown
+## الـ mailables بصيغة Markdown
 
-تتيح لك رسائل البريد المكتوبة بصيغة Markdown الاستفادة من القوالب والمكوّنات الجاهزة الخاصة بـ[إشعارات البريد](/docs/{{version}}/notifications#mail-notifications) في أصناف البريد لديك. ولأن الرسائل تُكتب بصيغة Markdown، يستطيع Laravel تصيير قوالب HTML جميلة ومتجاوبة لها، مع توليد نسخة نصية عادية مقابلة لها تلقائيًا.
+تتيح لك رسائل الـ mailable المكتوبة بصيغة Markdown الاستفادة من الـ templates والـ components الجاهزة الخاصة بـ[إشعارات البريد](/docs/{{version}}/notifications#mail-notifications) في الـ mailables لديك. ولأن الرسائل تُكتب بصيغة Markdown، يستطيع Laravel عمل render لـ templates بصيغة HTML جميلة ومتجاوبة لها، مع توليد نسخة نصية عادية مقابلة لها تلقائيًا.
 
 <a name="generating-markdown-mailables"></a>
-### إنشاء أصناف بريد بصيغة Markdown
+### إنشاء mailables بصيغة Markdown
 
-لإنشاء صنف بريد مع قالب Markdown مقابل له، يمكنك استخدام الخيار `--markdown` مع أمر Artisan المسمى `make:mail`:
+لإنشاء mailable مع template بصيغة Markdown مقابل له، يمكنك استخدام الخيار `--markdown` مع أمر Artisan المسمى `make:mail`:
 
 ```shell
 php artisan make:mail OrderShipped --markdown=mail.orders.shipped
 ```
 
-ثم، عند ضبط تعريف `Content` لصنف البريد داخل التابع `content`، استخدم المعامل `markdown` بدلًا من المعامل `view`:
+ثم، عند ضبط تعريف `Content` للـ mailable داخل الدالة `content`، استخدم المعامل `markdown` بدلًا من المعامل `view`:
 
 ```php
 use Illuminate\Mail\Mailables\Content;
@@ -855,7 +855,7 @@ public function content(): Content
 <a name="writing-markdown-messages"></a>
 ### كتابة رسائل Markdown
 
-تستخدم أصناف البريد بصيغة Markdown مزيجًا من مكوّنات Blade وصياغة Markdown، مما يتيح لك بناء رسائل البريد بسهولة مع الاستفادة من مكوّنات واجهة البريد الجاهزة في Laravel:
+تستخدم الـ mailables بصيغة Markdown مزيجًا من الـ Blade components وصياغة (syntax) Markdown، مما يتيح لك بناء رسائل البريد بسهولة مع الاستفادة من الـ components الجاهزة لواجهة البريد في Laravel:
 
 ```blade
 <x-mail::message>
@@ -873,15 +873,15 @@ Thanks,<br>
 ```
 
 > [!NOTE]
-> لا تستخدم مسافات بادئة زائدة عند كتابة رسائل Markdown. فوفقًا لمعايير Markdown، ستصيّر محلّلات Markdown المحتوى ذا المسافات البادئة على أنه كتل شيفرة.
+> لا تستخدم مسافات بادئة زائدة عند كتابة رسائل Markdown. فوفقًا لمعايير Markdown، ستعرض محلّلات Markdown المحتوى ذا المسافات البادئة على أنه كتل شيفرة.
 
 > [!WARNING]
-> عبارات الإخراج `{{ }}` في Blade تهرّب محارف (escape) HTML لكنها لا تهرّب Markdown، لذلك ستُصيَّر صياغة Markdown الموجودة في البيانات التي يدخلها المستخدم، مثل الروابط والصور، داخل الرسالة. ولتهريب صياغة الروابط والصور، استدعِ `Illuminate\Mail\Markdown::withSecuredEncoding()` في التابع `boot` ضمن `AppServiceProvider`.
+> عبارات الإخراج `{{ }}` في Blade تهرّب محارف (escape) HTML لكنها لا تهرّب Markdown، لذلك ستُعرض صياغة Markdown الموجودة في البيانات التي يدخلها المستخدم، مثل الروابط والصور، داخل الرسالة. ولتهريب صياغة الروابط والصور، استدعِ `Illuminate\Mail\Markdown::withSecuredEncoding()` في الدالة `boot` ضمن `AppServiceProvider`.
 
 <a name="button-component"></a>
-#### مكوّن الزر
+#### الـ component الخاص بالزر
 
-يصيّر مكوّن الزر رابطًا على هيئة زر في المنتصف. يقبل المكوّن وسيطين، هما `url` و`color` الاختياري. الألوان المدعومة هي `primary` و`success` و`error`. ويمكنك إضافة ما تشاء من مكوّنات الأزرار إلى الرسالة:
+يعرض الـ component الخاص بالزر رابطًا على هيئة زر في المنتصف. يقبل الـ component وسيطين (argument)، هما `url` و`color` الاختياري. الألوان المدعومة هي `primary` و`success` و`error`. ويمكنك إضافة ما تشاء من الـ components الخاصة بالأزرار إلى الرسالة:
 
 ```blade
 <x-mail::button :url="$url" color="success">
@@ -890,9 +890,9 @@ View Order
 ```
 
 <a name="panel-component"></a>
-#### مكوّن اللوحة
+#### الـ component الخاص باللوحة
 
-يصيّر مكوّن اللوحة كتلة النص المعطاة داخل لوحة لون خلفيتها يختلف قليلًا عن بقية الرسالة. وهذا يتيح لك لفت الانتباه إلى كتلة نص معينة:
+يعرض الـ component الخاص باللوحة كتلة النص المعطاة داخل لوحة لون خلفيتها يختلف قليلًا عن بقية الرسالة. وهذا يتيح لك لفت الانتباه إلى كتلة نص معينة:
 
 ```blade
 <x-mail::panel>
@@ -901,9 +901,9 @@ This is the panel content.
 ```
 
 <a name="table-component"></a>
-#### مكوّن الجدول
+#### الـ component الخاص بالجدول
 
-يتيح لك مكوّن الجدول تحويل جدول Markdown إلى جدول HTML. يقبل المكوّن جدول Markdown بوصفه محتواه. وتُدعم محاذاة أعمدة الجدول باستخدام صياغة محاذاة جداول Markdown المعتادة:
+يتيح لك الـ component الخاص بالجدول تحويل جدول Markdown إلى جدول HTML. يقبل الـ component جدول Markdown بوصفه محتواه. وتُدعم محاذاة أعمدة الجدول باستخدام صياغة (syntax) محاذاة جداول Markdown المعتادة:
 
 ```blade
 <x-mail::table>
@@ -915,29 +915,29 @@ This is the panel content.
 ```
 
 <a name="customizing-the-components"></a>
-### تخصيص المكوّنات
+### تخصيص الـ components
 
-يمكنك تصدير جميع مكوّنات بريد Markdown إلى تطبيقك لتخصيصها. ولتصدير المكوّنات، استخدم أمر Artisan المسمى `vendor:publish` لنشر وسم الأصول `laravel-mail`:
+يمكنك تصدير جميع الـ components الخاصة ببريد Markdown إلى تطبيقك لتخصيصها. ولتصدير الـ components، استخدم أمر Artisan المسمى `vendor:publish` لنشر وسم الأصول `laravel-mail`:
 
 ```shell
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-سينشر هذا الأمر مكوّنات بريد Markdown في المجلد `resources/views/vendor/mail`. سيحتوي المجلد `mail` على مجلدين، `html` و`text`، يضم كل منهما التمثيل المناسب لكل مكوّن متاح. وأنت حرّ في تخصيص هذه المكوّنات كما تشاء.
+سينشر هذا الأمر الـ components الخاصة ببريد Markdown في المجلد `resources/views/vendor/mail`. سيحتوي المجلد `mail` على مجلدين، `html` و`text`، يضم كل منهما التمثيل المناسب لكل component متاح. وأنت حرّ في تخصيص هذه الـ components كما تشاء.
 
 <a name="customizing-the-css"></a>
 #### تخصيص CSS
 
-بعد تصدير المكوّنات، سيحتوي المجلد `resources/views/vendor/mail/html/themes` على ملف `default.css`. يمكنك تخصيص CSS في هذا الملف، وستتحول أنماطك تلقائيًا إلى أنماط CSS مضمَّنة (inline) داخل تمثيلات HTML لرسائل بريد Markdown.
+بعد تصدير الـ components، سيحتوي المجلد `resources/views/vendor/mail/html/themes` على ملف `default.css`. يمكنك تخصيص CSS في هذا الملف، وستتحول أنماطك تلقائيًا إلى أنماط CSS مضمَّنة (inline) داخل تمثيلات HTML لرسائل بريد Markdown.
 
-وإذا أردت بناء مظهر (theme) جديد بالكامل لمكوّنات Markdown في Laravel، فيمكنك وضع ملف CSS في المجلد `html/themes`. وبعد تسمية ملف CSS وحفظه، حدّث الخيار `theme` في ملف الإعدادات `config/mail.php` لتطبيقك ليطابق اسم مظهرك الجديد.
+وإذا أردت بناء مظهر (theme) جديد بالكامل للـ components الخاصة بـ Markdown في Laravel، فيمكنك وضع ملف CSS في المجلد `html/themes`. وبعد تسمية ملف CSS وحفظه، حدّث الخيار `theme` في ملف الإعدادات `config/mail.php` لتطبيقك ليطابق اسم مظهرك الجديد.
 
-ولتخصيص المظهر لصنف بريد بعينه، يمكنك ضبط الخاصية `$theme` في صنف البريد على اسم المظهر الذي ينبغي استخدامه عند إرسال ذلك الصنف.
+ولتخصيص المظهر لـ mailable بعينه، يمكنك ضبط الخاصية `$theme` في الـ mailable على اسم المظهر الذي ينبغي استخدامه عند إرسال ذلك الـ mailable.
 
 <a name="sending-mail"></a>
 ## إرسال البريد
 
-لإرسال رسالة، استخدم التابع `to` على [الواجهة الساكنة (facade)](/docs/{{version}}/facades) المسماة `Mail`. يقبل التابع `to` عنوان بريد إلكتروني، أو نسخة مستخدم، أو مجموعة (collection) من المستخدمين. وإذا مرّرت كائنًا أو مجموعة كائنات، فسيستخدم مرسِل البريد تلقائيًا الخاصيتين `email` و`name` فيها لتحديد مستلمي الرسالة، لذلك تأكد من وجود هاتين الخاصيتين في كائناتك. وبعد تحديد المستلمين، يمكنك تمرير نسخة من صنف البريد إلى التابع `send`:
+لإرسال رسالة، استخدم الدالة `to` على [الـ facade](/docs/{{version}}/facades) `Mail`. تقبل الدالة `to` عنوان بريد إلكتروني، أو نسخة (instance) مستخدم، أو collection من المستخدمين. وإذا مرّرت كائنًا (object) أو collection من الكائنات، فسيستخدم مرسِل البريد تلقائيًا الخاصيتين `email` و`name` فيها لتحديد مستلمي الرسالة، لذلك تأكد من وجود هاتين السمتين (attribute) في كائناتك. وبعد تحديد المستلمين، يمكنك تمرير نسخة من الـ mailable إلى الدالة `send`:
 
 ```php
 <?php
@@ -968,7 +968,7 @@ class OrderShipmentController extends Controller
 }
 ```
 
-ولست مقيّدًا بتحديد مستلمي «to» فقط عند إرسال رسالة. فيمكنك تحديد مستلمي «to» و«cc» و«bcc» بإلحاق استدعاءات التوابع الخاصة بها بعضها ببعض:
+ولست مقيّدًا بتحديد مستلمي «to» فقط عند إرسال رسالة. فيمكنك تحديد مستلمي «to» و«cc» و«bcc» بإلحاق استدعاءات دوال الصنف (method) الخاصة بها بعضها ببعض:
 
 ```php
 Mail::to($request->user())
@@ -980,7 +980,7 @@ Mail::to($request->user())
 <a name="looping-over-recipients"></a>
 #### التكرار على المستلمين
 
-قد تحتاج أحيانًا إلى إرسال صنف بريد إلى قائمة مستلمين بالمرور على مصفوفة من المستلمين / عناوين البريد. لكن بما أن التابع `to` يُلحق عناوين البريد بقائمة مستلمي صنف البريد، فإن كل دورة في الحلقة ستُرسل رسالة أخرى إلى كل المستلمين السابقين. لذلك ينبغي دائمًا إعادة إنشاء نسخة صنف البريد لكل مستلم:
+قد تحتاج أحيانًا إلى إرسال mailable إلى قائمة مستلمين بالمرور على مصفوفة (array) من المستلمين / عناوين البريد. لكن بما أن الدالة `to` تُلحق عناوين البريد بقائمة مستلمي الـ mailable، فإن كل دورة في الحلقة ستُرسل رسالة أخرى إلى كل المستلمين السابقين. لذلك ينبغي دائمًا إعادة إنشاء نسخة (instance) الـ mailable لكل مستلم:
 
 ```php
 foreach (['taylor@example.com', 'dries@example.com'] as $recipient) {
@@ -991,7 +991,7 @@ foreach (['taylor@example.com', 'dries@example.com'] as $recipient) {
 <a name="sending-mail-via-a-specific-mailer"></a>
 #### إرسال البريد عبر مرسِل بريد محدد
 
-يرسل Laravel البريد افتراضيًا باستخدام مرسِل البريد المضبوط على أنه المرسِل `default` في ملف إعدادات `mail` لتطبيقك. ومع ذلك، يمكنك استخدام التابع `mailer` لإرسال رسالة باستخدام إعدادات مرسِل بريد محدد:
+يرسل Laravel البريد افتراضيًا باستخدام مرسِل البريد المضبوط على أنه المرسِل `default` في ملف إعدادات `mail` لتطبيقك. ومع ذلك، يمكنك استخدام الدالة `mailer` لإرسال رسالة باستخدام إعدادات مرسِل بريد محدد:
 
 ```php
 Mail::mailer('postmark')
@@ -1000,12 +1000,12 @@ Mail::mailer('postmark')
 ```
 
 <a name="queueing-mail"></a>
-### وضع البريد في قائمة الانتظار
+### وضع البريد في الـ queue
 
 <a name="queueing-a-mail-message"></a>
-#### وضع رسالة بريد في قائمة الانتظار
+#### وضع رسالة بريد في الـ queue
 
-لأن إرسال رسائل البريد قد يؤثر سلبًا في زمن استجابة تطبيقك، يختار كثير من المطورين وضع الرسائل في قائمة الانتظار (queue) لإرسالها في الخلفية. ويسهّل Laravel ذلك عبر [واجهة قوائم الانتظار الموحّدة](/docs/{{version}}/queues) المضمَّنة فيه. ولوضع رسالة بريد في قائمة الانتظار، استخدم التابع `queue` على الواجهة الساكنة `Mail` بعد تحديد مستلمي الرسالة:
+لأن إرسال رسائل البريد قد يؤثر سلبًا في زمن استجابة تطبيقك، يختار كثير من المطورين وضع الرسائل في الـ queue لإرسالها في الخلفية. ويسهّل Laravel ذلك عبر [الـ queue API الموحّد](/docs/{{version}}/queues) المضمَّن فيه. ولوضع رسالة بريد في الـ queue، استخدم الدالة `queue` على الـ facade `Mail` بعد تحديد مستلمي الرسالة:
 
 ```php
 Mail::to($request->user())
@@ -1014,12 +1014,12 @@ Mail::to($request->user())
     ->queue(new OrderShipped($order));
 ```
 
-يتولى هذا التابع تلقائيًا دفع مهمة (job) إلى قائمة الانتظار بحيث تُرسل الرسالة في الخلفية. وستحتاج إلى [إعداد قوائم الانتظار](/docs/{{version}}/queues) قبل استخدام هذه الميزة.
+يتولى هذا الاستدعاء تلقائيًا دفع job إلى الـ queue بحيث تُرسل الرسالة في الخلفية. وستحتاج إلى [إعداد الـ queues](/docs/{{version}}/queues) قبل استخدام هذه الميزة.
 
 <a name="delayed-message-queueing"></a>
-#### تأخير وضع الرسالة في قائمة الانتظار
+#### تأخير وضع الرسالة في الـ queue
 
-إذا أردت تأخير توصيل رسالة موضوعة في قائمة الانتظار، فيمكنك استخدام التابع `later`. يقبل التابع `later` وسيطًا أول هو نسخة من `DateTime` تحدد موعد إرسال الرسالة:
+إذا أردت تأخير توصيل رسالة موضوعة في الـ queue، فيمكنك استخدام الدالة `later`. تقبل الدالة `later` وسيطًا (argument) أول هو نسخة (instance) من `DateTime` تحدد موعد إرسال الرسالة:
 
 ```php
 Mail::to($request->user())
@@ -1029,12 +1029,12 @@ Mail::to($request->user())
 ```
 
 > [!WARNING]
-> الحد الأقصى لمدة التأخير في خدمة قوائم الانتظار Amazon SQS هو 15 دقيقة.
+> الحد الأقصى لمدة التأخير في خدمة الـ queue Amazon SQS هو 15 دقيقة.
 
 <a name="pushing-to-specific-queues"></a>
-#### الدفع إلى قوائم انتظار محددة
+#### الدفع إلى queues محددة
 
-بما أن جميع أصناف البريد المنشأة بالأمر `make:mail` تستخدم السمة (trait) `Illuminate\Bus\Queueable`، يمكنك استدعاء التابعين `onQueue` و`onConnection` على أي نسخة من أصناف البريد، مما يتيح لك تحديد الاتصال واسم قائمة الانتظار للرسالة:
+بما أن جميع الـ mailables المنشأة بالأمر `make:mail` تستخدم الـ trait `Illuminate\Bus\Queueable`، يمكنك استدعاء الدالتين `onQueue` و`onConnection` على أي نسخة (instance) من الـ mailable، مما يتيح لك تحديد الاتصال واسم الـ queue للرسالة:
 
 ```php
 $message = (new OrderShipped($order))
@@ -1047,7 +1047,7 @@ Mail::to($request->user())
     ->queue($message);
 ```
 
-وبدلًا من ذلك، يمكنك تحديد الاتصال وقائمة الانتظار باستخدام سمتَي PHP (attributes) `Connection` و`Queue` على صنف البريد:
+وبدلًا من ذلك، يمكنك تحديد الاتصال والـ queue باستخدام سمتَي (attribute) PHP `Connection` و`Queue` على الـ mailable:
 
 ```php
 use Illuminate\Queue\Attributes\Connection;
@@ -1062,9 +1062,9 @@ class OrderShipped extends Mailable
 ```
 
 <a name="queueing-by-default"></a>
-#### وضع البريد في قائمة الانتظار افتراضيًا
+#### وضع البريد في الـ queue افتراضيًا
 
-إذا كانت لديك أصناف بريد تريد أن توضع دائمًا في قائمة الانتظار، فيمكنك تنفيذ العقد (contract) `ShouldQueue` في الصنف. وعندها، حتى لو استدعيت التابع `send` عند إرسال البريد، فسيظل صنف البريد يوضع في قائمة الانتظار لأنه ينفّذ العقد:
+إذا كانت لديك mailables تريد أن توضع دائمًا في الـ queue، فيمكنك تنفيذ (implement) الـ contract `ShouldQueue` في الصنف (class). وعندها، حتى لو استدعيت الدالة `send` عند إرسال البريد، فسيظل الـ mailable يوضع في الـ queue لأنه ينفّذ الـ contract:
 
 ```php
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -1076,11 +1076,11 @@ class OrderShipped extends Mailable implements ShouldQueue
 ```
 
 <a name="queued-mailables-and-database-transactions"></a>
-#### أصناف البريد الموضوعة في قائمة الانتظار ومعاملات قاعدة البيانات
+#### الـ mailables الموضوعة في الـ queue والـ transactions في قاعدة البيانات
 
-عندما تُرسَل أصناف بريد موضوعة في قائمة الانتظار داخل معاملات (transactions) قاعدة البيانات، فقد تعالجها قائمة الانتظار قبل اعتماد المعاملة (commit). وعندما يحدث ذلك، قد لا تنعكس بعد في قاعدة البيانات أي تحديثات أجريتها على النماذج أو سجلات قاعدة البيانات أثناء المعاملة. كما أن أي نماذج أو سجلات أُنشئت داخل المعاملة قد لا تكون موجودة في قاعدة البيانات. وإذا كان صنف البريد يعتمد على هذه النماذج، فقد تحدث أخطاء غير متوقعة عند معالجة المهمة التي ترسل صنف البريد الموضوع في قائمة الانتظار.
+عند عمل dispatch للـ mailables الموضوعة في الـ queue داخل transactions في قاعدة البيانات، فقد يعالجها الـ queue قبل اعتماد (commit) الـ transaction. وعندما يحدث ذلك، قد لا تنعكس بعد في قاعدة البيانات أي تحديثات أجريتها على الـ models أو سجلات قاعدة البيانات أثناء الـ transaction. كما أن أي models أو سجلات أُنشئت داخل الـ transaction قد لا تكون موجودة في قاعدة البيانات. وإذا كان الـ mailable يعتمد على هذه الـ models، فقد تحدث أخطاء غير متوقعة عند معالجة الـ job الذي يرسل الـ mailable الموضوع في الـ queue.
 
-وإذا كان خيار الإعدادات `after_commit` في اتصال قائمة الانتظار لديك مضبوطًا على `false`، فيمكنك مع ذلك الإشارة إلى أن صنف بريد معينًا موضوعًا في قائمة الانتظار ينبغي إرساله بعد اعتماد جميع معاملات قاعدة البيانات المفتوحة، وذلك باستدعاء التابع `afterCommit` عند إرسال الرسالة:
+وإذا كان خيار الإعدادات `after_commit` في اتصال الـ queue لديك مضبوطًا على `false`، فيمكنك مع ذلك الإشارة إلى أن mailable معينًا موضوعًا في الـ queue ينبغي عمل dispatch له بعد اعتماد جميع الـ transactions المفتوحة في قاعدة البيانات، وذلك باستدعاء الدالة `afterCommit` عند إرسال الرسالة:
 
 ```php
 Mail::to($request->user())->send(
@@ -1088,7 +1088,7 @@ Mail::to($request->user())->send(
 );
 ```
 
-وبدلًا من ذلك، يمكنك استدعاء التابع `afterCommit` من الدالة البانية لصنف البريد:
+وبدلًا من ذلك، يمكنك استدعاء الدالة `afterCommit` من الـ constructor الخاص بالـ mailable:
 
 ```php
 <?php
@@ -1115,12 +1115,12 @@ class OrderShipped extends Mailable implements ShouldQueue
 ```
 
 > [!NOTE]
-> لمعرفة المزيد عن كيفية معالجة هذه المشكلات، راجع التوثيق المتعلق بـ[المهام في قائمة الانتظار ومعاملات قاعدة البيانات](/docs/{{version}}/queues#jobs-and-database-transactions).
+> لمعرفة المزيد عن كيفية معالجة هذه المشكلات، راجع التوثيق المتعلق بـ[الـ jobs في الـ queue والـ transactions في قاعدة البيانات](/docs/{{version}}/queues#jobs-and-database-transactions).
 
 <a name="queued-email-failures"></a>
-#### فشل البريد الموضوع في قائمة الانتظار
+#### فشل البريد الموضوع في الـ queue
 
-عندما تفشل رسالة بريد موضوعة في قائمة الانتظار، سيُستدعى التابع `failed` في صنف البريد إذا كان معرَّفًا. وتُمرَّر إلى التابع `failed` نسخة `Throwable` التي تسببت في الفشل:
+عندما تفشل رسالة بريد موضوعة في الـ queue، ستُستدعى الدالة `failed` في الـ mailable إذا كانت معرَّفة. وتُمرَّر إلى الدالة `failed` نسخة `Throwable` التي تسببت في الفشل:
 
 ```php
 <?php
@@ -1147,9 +1147,9 @@ class OrderDelayed extends Mailable implements ShouldQueue
 ```
 
 <a name="rendering-mailables"></a>
-## تصيير أصناف البريد
+## عمل render للـ mailables
 
-قد ترغب أحيانًا في الحصول على محتوى HTML لصنف بريد دون إرساله. ولتحقيق ذلك، يمكنك استدعاء التابع `render` في صنف البريد. يُرجع هذا التابع محتوى HTML الناتج من صنف البريد على هيئة سلسلة نصية:
+قد ترغب أحيانًا في الحصول على محتوى HTML لـ mailable دون إرساله. ولتحقيق ذلك، يمكنك استدعاء الدالة `render` في الـ mailable. يُرجع هذا الاستدعاء محتوى HTML الناتج من الـ mailable على هيئة سلسلة نصية (string):
 
 ```php
 use App\Mail\InvoicePaid;
@@ -1161,9 +1161,9 @@ return (new InvoicePaid($invoice))->render();
 ```
 
 <a name="previewing-mailables-in-the-browser"></a>
-### معاينة أصناف البريد في المتصفح
+### معاينة الـ mailables في المتصفح
 
-عند تصميم قالب صنف بريد، من المريح معاينته سريعًا في المتصفح كما تعاين أي قالب Blade عادي. ولهذا السبب يتيح لك Laravel إرجاع أي صنف بريد مباشرةً من دالة مغلقة في مسار (route) أو من متحكّم (controller). وعند إرجاع صنف بريد، يُصيَّر ويُعرض في المتصفح، مما يتيح لك معاينة تصميمه بسرعة دون الحاجة إلى إرساله إلى عنوان بريد حقيقي:
+عند تصميم الـ template الخاص بـ mailable، من المريح معاينة الـ mailable سريعًا في المتصفح بعد عمل render له، كما تعاين أي Blade template عادي. ولهذا السبب يتيح لك Laravel إرجاع أي mailable مباشرةً من closure في route أو من controller. وعند إرجاع mailable، يعمل Laravel render له ويعرضه في المتصفح، مما يتيح لك معاينة تصميمه بسرعة دون الحاجة إلى إرساله إلى عنوان بريد حقيقي:
 
 ```php
 Route::get('/mailable', function () {
@@ -1174,11 +1174,11 @@ Route::get('/mailable', function () {
 ```
 
 <a name="localizing-mailables"></a>
-## ترجمة أصناف البريد
+## توطين الـ mailables
 
-يتيح لك Laravel إرسال أصناف البريد بلغة محلية (locale) غير اللغة المحلية الحالية للطلب، بل ويتذكر هذه اللغة حتى لو وُضع البريد في قائمة الانتظار.
+يتيح لك Laravel إرسال الـ mailables بلغة محلية (locale) غير اللغة المحلية الحالية للطلب (request)، بل ويتذكر هذه اللغة حتى لو وُضع البريد في الـ queue.
 
-ولتحقيق ذلك، توفّر الواجهة الساكنة `Mail` التابع `locale` لضبط اللغة المطلوبة. سيتحول التطبيق إلى هذه اللغة المحلية عند معالجة قالب صنف البريد، ثم يعود إلى اللغة السابقة عند اكتمال المعالجة:
+ولتحقيق ذلك، يوفّر الـ facade `Mail` الدالة `locale` لضبط اللغة المطلوبة. سيتحول التطبيق إلى هذه اللغة المحلية عند معالجة الـ template الخاص بالـ mailable، ثم يعود إلى اللغة السابقة عند اكتمال المعالجة:
 
 ```php
 Mail::to($request->user())->locale('es')->send(
@@ -1189,7 +1189,7 @@ Mail::to($request->user())->locale('es')->send(
 <a name="user-preferred-locales"></a>
 #### اللغات المحلية المفضلة للمستخدمين
 
-تخزّن بعض التطبيقات اللغة المحلية المفضلة لكل مستخدم. وبتنفيذ العقد `HasLocalePreference` في نموذج واحد أو أكثر من نماذجك، يمكنك توجيه Laravel إلى استخدام هذه اللغة المخزّنة عند إرسال البريد:
+تخزّن بعض التطبيقات اللغة المحلية (locale) المفضلة لكل مستخدم. وبتنفيذ (implement) الـ contract `HasLocalePreference` في model واحد أو أكثر من الـ models لديك، يمكنك توجيه Laravel إلى استخدام هذه اللغة المخزّنة عند إرسال البريد:
 
 ```php
 use Illuminate\Contracts\Translation\HasLocalePreference;
@@ -1206,7 +1206,7 @@ class User extends Model implements HasLocalePreference
 }
 ```
 
-وبعد تنفيذ الواجهة، سيستخدم Laravel اللغة المفضلة تلقائيًا عند إرسال أصناف البريد والإشعارات إلى النموذج. لذلك لا حاجة إلى استدعاء التابع `locale` عند استخدام هذه الواجهة:
+وبعد تنفيذ الواجهة (interface)، سيستخدم Laravel اللغة المفضلة تلقائيًا عند إرسال الـ mailables والإشعارات إلى الـ model. لذلك لا حاجة إلى استدعاء الدالة `locale` عند استخدام هذه الواجهة:
 
 ```php
 Mail::to($request->user())->send(new OrderShipped($order));
@@ -1216,9 +1216,9 @@ Mail::to($request->user())->send(new OrderShipped($order));
 ## الاختبار
 
 <a name="testing-mailable-content"></a>
-### اختبار محتوى أصناف البريد
+### اختبار محتوى الـ mailables
 
-يوفّر Laravel عددًا من التوابع لفحص بنية صنف البريد. كما يوفّر عدة توابع مريحة لاختبار أن صنف البريد يحتوي على المحتوى الذي تتوقعه:
+يوفّر Laravel عددًا من دوال الصنف (method) لفحص بنية الـ mailable. كما يوفّر عدة دوال مريحة لاختبار أن الـ mailable يحتوي على المحتوى الذي تتوقعه:
 
 ```php tab=Pest
 use App\Mail\InvoicePaid;
@@ -1289,14 +1289,14 @@ public function test_mailable_content(): void
 }
 ```
 
-وكما تتوقع، تتأكد تأكيدات «HTML» من أن نسخة HTML من صنف البريد تحتوي على سلسلة نصية معينة، بينما تتأكد تأكيدات «النص» من أن النسخة النصية العادية تحتوي عليها.
+وكما تتوقع، تتأكد الـ assertions «HTML» من أن نسخة HTML من الـ mailable تحتوي على سلسلة نصية (string) معينة، بينما تتأكد الـ assertions «النص» من أن النسخة النصية العادية تحتوي عليها.
 
 <a name="testing-mailable-sending"></a>
-### اختبار إرسال أصناف البريد
+### اختبار إرسال الـ mailables
 
-نقترح أن تختبر محتوى أصناف البريد بمعزل عن اختباراتك التي تتأكد من أن صنف بريد معينًا «أُرسل» إلى مستخدم محدد. فعادةً لا يتعلق محتوى أصناف البريد بالشيفرة التي تختبرها، ويكفي أن تتأكد من أنه طُلب من Laravel إرسال صنف البريد المعني.
+نقترح أن تختبر محتوى الـ mailables بمعزل عن اختباراتك التي تتأكد من أن mailable معينًا «أُرسل» إلى مستخدم محدد. فعادةً لا يتعلق محتوى الـ mailables بالشيفرة التي تختبرها، ويكفي أن تتأكد من أنه طُلب من Laravel إرسال الـ mailable المعني.
 
-يمكنك استخدام التابع `fake` في الواجهة الساكنة `Mail` لمنع إرسال البريد. وبعد استدعاء `fake`، يمكنك التأكد من أنه طُلب إرسال أصناف البريد إلى المستخدمين، بل وفحص البيانات التي تلقّتها هذه الأصناف:
+يمكنك استخدام الدالة `fake` في الـ facade `Mail` لمنع إرسال البريد. وبعد استدعاء `fake`، يمكنك التأكد من أنه طُلب إرسال الـ mailables إلى المستخدمين، بل وفحص البيانات التي تلقّتها هذه الـ mailables:
 
 ```php tab=Pest
 <?php
@@ -1385,7 +1385,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-وإذا كنت تضع أصناف البريد في قائمة الانتظار لتوصيلها في الخلفية، فينبغي أن تستخدم التابع `assertQueued` بدلًا من `assertSent`:
+وإذا كنت تضع الـ mailables في الـ queue لتوصيلها في الخلفية، فينبغي أن تستخدم الدالة `assertQueued` بدلًا من `assertSent`:
 
 ```php
 Mail::assertQueued(OrderShipped::class);
@@ -1395,13 +1395,13 @@ Mail::assertNothingQueued();
 Mail::assertQueuedCount(3);
 ```
 
-ويمكنك أيضًا التأكد من العدد الإجمالي لأصناف البريد التي أُرسلت أو وُضعت في قائمة الانتظار باستخدام التابع `assertOutgoingCount`:
+ويمكنك أيضًا التأكد من العدد الإجمالي للـ mailables التي أُرسلت أو وُضعت في الـ queue باستخدام الدالة `assertOutgoingCount`:
 
 ```php
 Mail::assertOutgoingCount(3);
 ```
 
-يمكنك تمرير دالة مغلقة إلى التابع `assertSent` أو `assertNotSent` أو `assertQueued` أو `assertNotQueued` للتأكد من إرسال صنف بريد يجتاز «اختبار صحة» (truth test) معينًا. وإذا أُرسل صنف بريد واحد على الأقل يجتاز اختبار الصحة المعطى، فسينجح التأكيد:
+يمكنك تمرير closure إلى الدالة `assertSent` أو `assertNotSent` أو `assertQueued` أو `assertNotQueued` للتأكد من إرسال mailable يجتاز «اختبار صحة» (truth test) معينًا. وإذا أُرسل mailable واحد على الأقل يجتاز اختبار الصحة المعطى، فسينجح الـ assertion:
 
 ```php
 Mail::assertSent(function (OrderShipped $mail) use ($order) {
@@ -1409,7 +1409,7 @@ Mail::assertSent(function (OrderShipped $mail) use ($order) {
 });
 ```
 
-وعند استدعاء توابع التأكيد في الواجهة الساكنة `Mail`، تتيح نسخة صنف البريد التي تقبلها الدالة المغلقة المعطاة توابع مفيدة لفحص الصنف:
+وعند استدعاء دوال الصنف (method) الخاصة بالـ assertions في الـ facade `Mail`، تتيح نسخة (instance) الـ mailable التي يقبلها الـ closure المعطى دوالًا مفيدة لفحص الـ mailable:
 
 ```php
 Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($user) {
@@ -1424,7 +1424,7 @@ Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($user) 
 });
 ```
 
-وتتضمن نسخة صنف البريد أيضًا عدة توابع مفيدة لفحص مرفقاته:
+وتتضمن نسخة الـ mailable أيضًا عدة دوال مفيدة لفحص مرفقاته:
 
 ```php
 use Illuminate\Mail\Mailables\Attachment;
@@ -1450,7 +1450,7 @@ Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($pdfDat
 });
 ```
 
-ربما لاحظت وجود تابعين للتأكد من عدم إرسال البريد، هما `assertNotSent` و`assertNotQueued`. وقد ترغب أحيانًا في التأكد من عدم إرسال أي بريد **أو** وضعه في قائمة الانتظار. ولتحقيق ذلك، يمكنك استخدام التابعين `assertNothingOutgoing` و`assertNotOutgoing`:
+ربما لاحظت وجود دالتين للتأكد من عدم إرسال البريد، هما `assertNotSent` و`assertNotQueued`. وقد ترغب أحيانًا في التأكد من عدم إرسال أي بريد **أو** وضعه في الـ queue. ولتحقيق ذلك، يمكنك استخدام الدالتين `assertNothingOutgoing` و`assertNotOutgoing`:
 
 ```php
 Mail::assertNothingOutgoing();
@@ -1466,21 +1466,21 @@ Mail::assertNotOutgoing(function (OrderShipped $mail) use ($order) {
 عند تطوير تطبيق يرسل بريدًا إلكترونيًا، فمن المرجح أنك لا تريد إرسال رسائل فعلية إلى عناوين بريد حقيقية. ويوفّر Laravel عدة طرق «لتعطيل» الإرسال الفعلي للبريد أثناء التطوير المحلي.
 
 <a name="log-driver"></a>
-#### مشغّل السجل (Log)
+#### الـ driver الخاص بالسجل
 
-بدلًا من إرسال رسائلك، سيكتب مشغّل البريد `log` جميع الرسائل في ملفات السجل لديك لتفحصها. وعادةً لا يُستخدم هذا المشغّل إلا أثناء التطوير المحلي. ولمزيد من المعلومات عن إعداد تطبيقك لكل بيئة، راجع [توثيق الإعدادات](/docs/{{version}}/configuration#environment-configuration).
+بدلًا من إرسال رسائلك، سيكتب الـ driver `log` الخاص بالبريد جميع الرسائل في ملفات السجل لديك لتفحصها. وعادةً لا يُستخدم هذا الـ driver إلا أثناء التطوير المحلي. ولمزيد من المعلومات عن إعداد تطبيقك لكل بيئة، راجع [توثيق الإعدادات](/docs/{{version}}/configuration#environment-configuration).
 
 <a name="mailtrap"></a>
 #### HELO / Mailtrap Email Sandbox / Mailpit
 
-وبدلًا من ذلك، يمكنك استخدام خدمة مثل [HELO](https://usehelo.com) أو [Mailtrap Email Sandbox](https://mailtrap.io/email-sandbox/) مع المشغّل `smtp` لإرسال رسائلك إلى صندوق بريد «وهمي» تعرضها فيه عبر عميل بريد حقيقي. وميزة هذا الأسلوب أنه يتيح لك فحص الرسائل النهائية فعليًا في عارض الرسائل الخاص بـMailtrap Email Sandbox.
+وبدلًا من ذلك، يمكنك استخدام خدمة مثل [HELO](https://usehelo.com) أو [Mailtrap Email Sandbox](https://mailtrap.io/email-sandbox/) مع الـ driver `smtp` لإرسال رسائلك إلى صندوق بريد «وهمي» تعرضها فيه عبر عميل (client) بريد حقيقي. وميزة هذا الأسلوب أنه يتيح لك فحص الرسائل النهائية فعليًا في عارض الرسائل الخاص بـ Mailtrap Email Sandbox.
 
 وإذا كنت تستخدم [Laravel Sail](/docs/{{version}}/sail)، فيمكنك معاينة رسائلك باستخدام [Mailpit](https://github.com/axllent/mailpit). وعندما يكون Sail قيد التشغيل، يمكنك الوصول إلى واجهة Mailpit على العنوان: `http://localhost:8025`.
 
 <a name="using-a-global-to-address"></a>
 #### استخدام عنوان `to` عام
 
-وأخيرًا، يمكنك تحديد عنوان «to» عام باستدعاء التابع `alwaysTo` الذي توفره الواجهة الساكنة `Mail`. وعادةً ينبغي استدعاء هذا التابع من التابع `boot` في أحد مزوّدي الخدمات (service providers) في تطبيقك:
+وأخيرًا، يمكنك تحديد عنوان «to» عام باستدعاء الدالة `alwaysTo` التي يوفّرها الـ facade `Mail`. وعادةً ينبغي استدعاؤها من الدالة `boot` في أحد الـ service providers في تطبيقك:
 
 ```php
 use Illuminate\Support\Facades\Mail;
@@ -1496,12 +1496,12 @@ public function boot(): void
 }
 ```
 
-وعند استخدام التابع `alwaysTo`، تُحذف أي عناوين «cc» أو «bcc» إضافية في رسائل البريد.
+وعند استخدام الدالة `alwaysTo`، تُحذف أي عناوين «cc» أو «bcc» إضافية في رسائل البريد.
 
 <a name="events"></a>
 ## الأحداث
 
-يطلق Laravel حدثين أثناء إرسال رسائل البريد. يُطلق الحدث `MessageSending` قبل إرسال الرسالة، بينما يُطلق الحدث `MessageSent` بعد إرسالها. تذكّر أن هذين الحدثين يُطلقان عند *إرسال* البريد، لا عند وضعه في قائمة الانتظار. ويمكنك إنشاء [مستمعين للأحداث](/docs/{{version}}/events) لهذين الحدثين داخل تطبيقك:
+يعمل Laravel dispatch لحدثين (event) أثناء إرسال رسائل البريد. يعمل dispatch للحدث `MessageSending` قبل إرسال الرسالة، بينما يعمل dispatch للحدث `MessageSent` بعد إرسالها. تذكّر أن Laravel يعمل dispatch لهذين الحدثين عند *إرسال* البريد، لا عند وضعه في الـ queue. ويمكنك إنشاء [الـ listeners الخاصة بالأحداث](/docs/{{version}}/events) لهذين الحدثين داخل تطبيقك:
 
 ```php
 use Illuminate\Mail\Events\MessageSending;
@@ -1522,7 +1522,7 @@ class LogMessage
 <a name="custom-transports"></a>
 ## وسائل النقل المخصصة
 
-يتضمن Laravel مجموعة متنوعة من وسائل نقل البريد؛ لكنك قد ترغب في كتابة وسائل نقل خاصة بك لتوصيل البريد عبر خدمات أخرى لا يدعمها Laravel مباشرةً. للبدء، عرّف صنفًا يوسّع الصنف `Symfony\Component\Mailer\Transport\AbstractTransport`. ثم نفّذ التابعين `doSend` و`__toString` في وسيلة النقل لديك:
+يتضمن Laravel مجموعة متنوعة من وسائل نقل البريد؛ لكنك قد ترغب في كتابة وسائل نقل خاصة بك لتوصيل البريد عبر خدمات أخرى لا يدعمها Laravel مباشرةً. للبدء، عرّف صنفًا (class) يوسّع الصنف `Symfony\Component\Mailer\Transport\AbstractTransport`. ثم نفّذ (implement) الدالتين `doSend` و`__toString` في وسيلة النقل لديك:
 
 ```php
 <?php
@@ -1573,7 +1573,7 @@ class MailchimpTransport extends AbstractTransport
 }
 ```
 
-وبعد تعريف وسيلة النقل المخصصة، يمكنك تسجيلها عبر التابع `extend` الذي توفره الواجهة الساكنة `Mail`. وعادةً ينبغي فعل ذلك داخل التابع `boot` في `AppServiceProvider` لتطبيقك. سيُمرَّر الوسيط `$config` إلى الدالة المغلقة المعطاة للتابع `extend`، وسيحتوي على مصفوفة الإعدادات المعرَّفة لمرسِل البريد في ملف الإعدادات `config/mail.php` لتطبيقك:
+وبعد تعريف وسيلة النقل المخصصة، يمكنك تسجيلها عبر الدالة `extend` التي يوفّرها الـ facade `Mail`. وعادةً ينبغي فعل ذلك داخل الدالة `boot` في `AppServiceProvider` لتطبيقك. سيُمرَّر الوسيط `$config` إلى الـ closure المعطى للدالة `extend`، وسيحتوي على مصفوفة (array) الإعدادات المعرَّفة لمرسِل البريد في ملف الإعدادات `config/mail.php` لتطبيقك:
 
 ```php
 use App\Mail\MailchimpTransport;
@@ -1608,13 +1608,13 @@ public function boot(): void
 <a name="additional-symfony-transports"></a>
 ### وسائل نقل Symfony الإضافية
 
-يدعم Laravel بعض وسائل نقل البريد التي تصونها Symfony، مثل Mailgun وPostmark. ومع ذلك، قد ترغب في توسيع Laravel بدعم وسائل نقل أخرى تصونها Symfony. ويمكنك فعل ذلك بطلب حزمة Symfony mailer اللازمة عبر Composer، وتسجيل وسيلة النقل في Laravel. فمثلًا، يمكنك تثبيت Symfony mailer الخاص بـ«Brevo» (المعروفة سابقًا باسم «Sendinblue») وتسجيله:
+يدعم Laravel بعض وسائل نقل البريد التي تصونها Symfony، مثل Mailgun وPostmark. ومع ذلك، قد ترغب في توسيع Laravel بدعم وسائل نقل أخرى تصونها Symfony. ويمكنك فعل ذلك بطلب Symfony mailer اللازم عبر Composer، وتسجيل وسيلة النقل في Laravel. فمثلًا، يمكنك تثبيت Symfony mailer الخاص بـ«Brevo» (المعروفة سابقًا باسم «Sendinblue») وتسجيله:
 
 ```shell
 composer require symfony/brevo-mailer symfony/http-client
 ```
 
-وبعد تثبيت حزمة Brevo mailer، يمكنك إضافة مدخل لبيانات اعتماد Brevo API إلى ملف إعدادات `services` في تطبيقك:
+وبعد تثبيت الـ Brevo mailer package، يمكنك إضافة مدخل لبيانات اعتماد Brevo API إلى ملف إعدادات `services` في تطبيقك:
 
 ```php
 'brevo' => [
@@ -1622,7 +1622,7 @@ composer require symfony/brevo-mailer symfony/http-client
 ],
 ```
 
-بعد ذلك، يمكنك استخدام التابع `extend` في الواجهة الساكنة `Mail` لتسجيل وسيلة النقل في Laravel. وعادةً ينبغي فعل ذلك داخل التابع `boot` في أحد مزوّدي الخدمات:
+بعد ذلك، يمكنك استخدام الدالة `extend` في الـ facade `Mail` لتسجيل وسيلة النقل في Laravel. وعادةً ينبغي فعل ذلك داخل الدالة `boot` في أحد الـ service providers:
 
 ```php
 use Illuminate\Support\Facades\Mail;

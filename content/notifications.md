@@ -3,35 +3,35 @@
 - [مقدمة](#introduction)
 - [إنشاء الإشعارات](#generating-notifications)
 - [إرسال الإشعارات](#sending-notifications)
-    - [استخدام السمة (trait) Notifiable](#using-the-notifiable-trait)
-    - [استخدام الواجهة الساكنة Notification](#using-the-notification-facade)
-    - [تحديد قنوات التسليم](#specifying-delivery-channels)
-    - [وضع الإشعارات في قائمة الانتظار](#queueing-notifications)
+    - [استخدام الـ trait Notifiable](#using-the-notifiable-trait)
+    - [استخدام الـ facade Notification](#using-the-notification-facade)
+    - [تحديد الـ delivery channels](#specifying-delivery-channels)
+    - [وضع الإشعارات في الـ queue](#queueing-notifications)
     - [الإشعارات عند الطلب](#on-demand-notifications)
 - [إشعارات البريد](#mail-notifications)
     - [تنسيق رسائل البريد](#formatting-mail-messages)
     - [تخصيص المرسِل](#customizing-the-sender)
     - [تخصيص المستلِم](#customizing-the-recipient)
     - [تخصيص الموضوع](#customizing-the-subject)
-    - [تخصيص مرسِل البريد (Mailer)](#customizing-the-mailer)
-    - [تخصيص القوالب](#customizing-the-templates)
+    - [تخصيص مرسِل البريد](#customizing-the-mailer)
+    - [تخصيص الـ templates](#customizing-the-templates)
     - [المرفقات](#mail-attachments)
-    - [إضافة الوسوم والبيانات الوصفية](#adding-tags-metadata)
+    - [إضافة الوسوم والـ metadata](#adding-tags-metadata)
     - [تخصيص رسالة Symfony](#customizing-the-symfony-message)
-    - [استخدام أصناف البريد (Mailables)](#using-mailables)
+    - [استخدام الـ mailables](#using-mailables)
     - [معاينة إشعارات البريد](#previewing-mail-notifications)
 - [إشعارات بريد Markdown](#markdown-mail-notifications)
     - [إنشاء الرسالة](#generating-the-message)
     - [كتابة الرسالة](#writing-the-message)
-    - [تخصيص المكوّنات](#customizing-the-components)
+    - [تخصيص الـ components](#customizing-the-components)
 - [إشعارات قاعدة البيانات](#database-notifications)
     - [المتطلبات المسبقة](#database-prerequisites)
     - [تنسيق إشعارات قاعدة البيانات](#formatting-database-notifications)
     - [الوصول إلى الإشعارات](#accessing-the-notifications)
     - [وسم الإشعارات بأنها مقروءة](#marking-notifications-as-read)
-- [إشعارات البث](#broadcast-notifications)
+- [إشعارات الـ broadcast](#broadcast-notifications)
     - [المتطلبات المسبقة](#broadcast-prerequisites)
-    - [تنسيق إشعارات البث](#formatting-broadcast-notifications)
+    - [تنسيق إشعارات الـ broadcast](#formatting-broadcast-notifications)
     - [الاستماع إلى الإشعارات](#listening-for-notifications)
 - [إشعارات الرسائل النصية القصيرة](#sms-notifications)
     - [المتطلبات المسبقة](#sms-prerequisites)
@@ -45,36 +45,36 @@
     - [التفاعلية في Slack](#slack-interactivity)
     - [توجيه إشعارات Slack](#routing-slack-notifications)
     - [إشعار مساحات عمل Slack الخارجية](#notifying-external-slack-workspaces)
-- [ترجمة الإشعارات](#localizing-notifications)
+- [توطين الإشعارات](#localizing-notifications)
 - [الاختبار](#testing)
 - [أحداث الإشعارات](#notification-events)
-- [القنوات المخصصة](#custom-channels)
+- [الـ channels المخصصة](#custom-channels)
 
 <a name="introduction"></a>
 ## مقدمة
 
-إضافة إلى دعم [إرسال البريد الإلكتروني](/docs/{{version}}/mail)، يدعم Laravel إرسال الإشعارات عبر مجموعة متنوعة من قنوات التسليم، منها البريد الإلكتروني والرسائل النصية القصيرة (SMS) عبر [Vonage](https://www.vonage.com/communications-apis/) (المعروفة سابقًا باسم Nexmo)، و[Slack](https://slack.com). كما أنشأ المجتمع مجموعة متنوعة من [قنوات الإشعارات](https://laravel-notification-channels.com/about/#suggesting-a-new-channel) لإرسال الإشعارات عبر عشرات القنوات المختلفة. ويمكن أيضًا تخزين الإشعارات في قاعدة بيانات لعرضها في واجهة الويب الخاصة بتطبيقك.
+إضافة إلى دعم [إرسال البريد الإلكتروني](/docs/{{version}}/mail)، يدعم Laravel إرسال الإشعارات عبر مجموعة متنوعة من الـ delivery channels، منها البريد الإلكتروني والرسائل النصية القصيرة (SMS) عبر [Vonage](https://www.vonage.com/communications-apis/) (المعروفة سابقًا باسم Nexmo)، و[Slack](https://slack.com). كما أنشأ المجتمع مجموعة متنوعة من [الـ notification channels](https://laravel-notification-channels.com/about/#suggesting-a-new-channel) لإرسال الإشعارات عبر عشرات الـ channels المختلفة. ويمكن أيضًا تخزين الإشعارات في قاعدة بيانات لعرضها في واجهة الويب الخاصة بتطبيقك.
 
-ينبغي عادةً أن تكون الإشعارات رسائل إعلامية قصيرة تخبر المستخدمين بشيء حدث في تطبيقك. فمثلًا، إذا كنت تبني تطبيق فوترة، فقد ترسل إلى المستخدمين إشعار «تم دفع الفاتورة» عبر قناتي البريد الإلكتروني والرسائل النصية القصيرة.
+ينبغي عادةً أن تكون الإشعارات رسائل إعلامية قصيرة تخبر المستخدمين بشيء حدث في تطبيقك. فمثلًا، إذا كنت تبني تطبيق فوترة، فقد ترسل إلى المستخدمين إشعار «تم دفع الفاتورة» عبر الـ channels الخاصة بالبريد الإلكتروني والرسائل النصية القصيرة.
 
 <a name="generating-notifications"></a>
 ## إنشاء الإشعارات
 
-في Laravel، يُمثَّل كل إشعار بصنف واحد يُخزَّن عادةً في المجلد `app/Notifications`. لا تقلق إن لم تجد هذا المجلد في تطبيقك، فسيُنشأ لك عند تشغيل أمر Artisan `make:notification`:
+في Laravel، يُمثَّل كل إشعار بصنف (class) واحد يُخزَّن عادةً في المجلد `app/Notifications`. لا تقلق إن لم تجد هذا المجلد في تطبيقك، فسيُنشأ لك عند تشغيل أمر Artisan `make:notification`:
 
 ```shell
 php artisan make:notification InvoicePaid
 ```
 
-سيضع هذا الأمر صنف إشعار جديدًا في المجلد `app/Notifications`. يحتوي كل صنف إشعار على التابع `via` وعدد متغير من توابع بناء الرسائل، مثل `toMail` أو `toDatabase`، التي تحوّل الإشعار إلى رسالة مصمَّمة لتلك القناة بعينها.
+سيضع هذا الأمر صنف إشعار جديدًا في المجلد `app/Notifications`. يحتوي كل صنف إشعار على الدالة `via` وعدد متغير من دوال (method) بناء الرسائل، مثل `toMail` أو `toDatabase`، التي تحوّل الإشعار إلى رسالة مصمَّمة لذلك الـ channel بعينه.
 
 <a name="sending-notifications"></a>
 ## إرسال الإشعارات
 
 <a name="using-the-notifiable-trait"></a>
-### استخدام السمة (trait) Notifiable
+### استخدام الـ trait Notifiable
 
-يمكن إرسال الإشعارات بطريقتين: باستخدام التابع `notify` من السمة (trait) `Notifiable`، أو باستخدام [الواجهة الساكنة](/docs/{{version}}/facades) (facade) `Notification`. السمة `Notifiable` مضمّنة افتراضيًا في النموذج `App\Models\User` في تطبيقك:
+يمكن إرسال الإشعارات بطريقتين: باستخدام الدالة `notify` من الـ trait `Notifiable`، أو باستخدام [الـ facade](/docs/{{version}}/facades) `Notification`. الـ trait `Notifiable` مضمّن افتراضيًا في الـ model `App\Models\User` في تطبيقك:
 
 ```php
 <?php
@@ -90,7 +90,7 @@ class User extends Authenticatable
 }
 ```
 
-يتوقع التابع `notify` الذي توفّره هذه السمة (trait) أن يستقبل نسخة من إشعار:
+تتوقع الدالة `notify` التي يوفّرها هذا الـ trait أن تستقبل نسخة (instance) من إشعار:
 
 ```php
 use App\Notifications\InvoicePaid;
@@ -99,12 +99,12 @@ $user->notify(new InvoicePaid($invoice));
 ```
 
 > [!NOTE]
-> تذكّر أنه يمكنك استخدام السمة (trait) `Notifiable` في أي نموذج من نماذجك، فلست مقيَّدًا بتضمينها في النموذج `User` فقط.
+> تذكّر أنه يمكنك استخدام الـ trait `Notifiable` في أي من الـ models لديك، فلست مقيَّدًا بتضمينه في الـ model `User` فقط.
 
 <a name="using-the-notification-facade"></a>
-### استخدام الواجهة الساكنة Notification
+### استخدام الـ facade Notification
 
-بدلًا من ذلك، يمكنك إرسال الإشعارات عبر [الواجهة الساكنة](/docs/{{version}}/facades) `Notification`. وهذا الأسلوب مفيد عندما تحتاج إلى إرسال إشعار إلى عدة كيانات قابلة للإشعار، مثل مجموعة (collection) من المستخدمين. لإرسال الإشعارات عبر الواجهة الساكنة، مرّر جميع الكيانات القابلة للإشعار ونسخة الإشعار إلى التابع `send`:
+بدلًا من ذلك، يمكنك إرسال الإشعارات عبر [الـ facade](/docs/{{version}}/facades) `Notification`. وهذا الأسلوب مفيد عندما تحتاج إلى إرسال إشعار إلى عدة كيانات قابلة للإشعار، مثل collection من المستخدمين. لإرسال الإشعارات عبر الـ facade، مرّر جميع الكيانات القابلة للإشعار ونسخة (instance) الإشعار إلى الدالة `send`:
 
 ```php
 use Illuminate\Support\Facades\Notification;
@@ -112,21 +112,21 @@ use Illuminate\Support\Facades\Notification;
 Notification::send($users, new InvoicePaid($invoice));
 ```
 
-يمكنك أيضًا إرسال الإشعارات فورًا باستخدام التابع `sendNow`. سيرسل هذا التابع الإشعار فورًا حتى لو كان الإشعار ينفّذ (implement) الواجهة `ShouldQueue`:
+يمكنك أيضًا إرسال الإشعارات فورًا باستخدام الدالة `sendNow`. سترسل هذه الدالة الإشعار فورًا حتى لو كان الإشعار ينفّذ (implement) الواجهة (interface) `ShouldQueue`:
 
 ```php
 Notification::sendNow($developers, new DeploymentCompleted($deployment));
 ```
 
 <a name="specifying-delivery-channels"></a>
-### تحديد قنوات التسليم
+### تحديد الـ delivery channels
 
-يحتوي كل صنف إشعار على التابع `via` الذي يحدد القنوات التي سيُسلَّم الإشعار عبرها. يمكن إرسال الإشعارات عبر القنوات `mail` و`database` و`broadcast` و`vonage` و`slack`.
+يحتوي كل صنف (class) إشعار على الدالة `via` التي تحدد الـ channels التي سيُسلَّم الإشعار عبرها. يمكن إرسال الإشعارات عبر الـ channels `mail` و`database` و`broadcast` و`vonage` و`slack`.
 
 > [!NOTE]
-> إذا أردت استخدام قنوات تسليم أخرى مثل Telegram أو Pusher، فاطّلع على [موقع Laravel Notification Channels](http://laravel-notification-channels.com) الذي يديره المجتمع.
+> إذا أردت استخدام delivery channels أخرى مثل Telegram أو Pusher، فاطّلع على [موقع Laravel Notification Channels](http://laravel-notification-channels.com) الذي يديره المجتمع.
 
-يستقبل التابع `via` نسخة `$notifiable`، وهي نسخة من الصنف الذي يُرسَل إليه الإشعار. يمكنك استخدام `$notifiable` لتحديد القنوات التي يجب تسليم الإشعار عبرها:
+تستقبل الدالة `via` نسخة (instance) `$notifiable`، وهي نسخة من الصنف الذي يُرسَل إليه الإشعار. يمكنك استخدام `$notifiable` لتحديد الـ channels التي يجب تسليم الإشعار عبرها:
 
 ```php
 /**
@@ -141,12 +141,12 @@ public function via(object $notifiable): array
 ```
 
 <a name="queueing-notifications"></a>
-### وضع الإشعارات في قائمة الانتظار
+### وضع الإشعارات في الـ queue
 
 > [!WARNING]
-> قبل وضع الإشعارات في قائمة الانتظار، يجب أن تضبط قائمة الانتظار (queue) و[تشغّل عاملًا](/docs/{{version}}/queues#running-the-queue-worker) (worker).
+> قبل وضع الإشعارات في الـ queue، يجب أن تضبط الـ queue و[تشغّل worker](/docs/{{version}}/queues#running-the-queue-worker).
 
-قد يستغرق إرسال الإشعارات وقتًا، خصوصًا إذا احتاجت القناة إلى استدعاء API خارجي لتسليم الإشعار. ولتسريع زمن استجابة تطبيقك، اجعل إشعارك يُوضع في قائمة الانتظار بإضافة الواجهة `ShouldQueue` والسمة (trait) `Queueable` إلى صنفك. الواجهة والسمة مستوردتان بالفعل في جميع الإشعارات المنشأة بالأمر `make:notification`، لذا يمكنك إضافتهما إلى صنف الإشعار مباشرة:
+قد يستغرق إرسال الإشعارات وقتًا، خصوصًا إذا احتاج الـ channel إلى استدعاء API خارجي لتسليم الإشعار. ولتسريع زمن استجابة (response) تطبيقك، اجعل إشعارك يُوضع في الـ queue بإضافة الواجهة (interface) `ShouldQueue` والـ trait `Queueable` إلى صنفك (class). الواجهة والـ trait مستوردان بالفعل في جميع الإشعارات المنشأة بالأمر `make:notification`، لذا يمكنك إضافتهما إلى صنف الإشعار مباشرة:
 
 ```php
 <?php
@@ -165,18 +165,18 @@ class InvoicePaid extends Notification implements ShouldQueue
 }
 ```
 
-بعد إضافة الواجهة `ShouldQueue` إلى إشعارك، يمكنك إرسال الإشعار كالمعتاد. سيكتشف Laravel وجود الواجهة `ShouldQueue` في الصنف ويضع تسليم الإشعار في قائمة الانتظار تلقائيًا:
+بعد إضافة الواجهة `ShouldQueue` إلى إشعارك، يمكنك إرسال الإشعار كالمعتاد. سيكتشف Laravel وجود الواجهة `ShouldQueue` في الصنف ويضع تسليم الإشعار في الـ queue تلقائيًا:
 
 ```php
 $user->notify(new InvoicePaid($invoice));
 ```
 
-عند وضع الإشعارات في قائمة الانتظار، تُنشأ مهمة (job) لكل توليفة من مستلم وقناة. فمثلًا، إذا كان لإشعارك ثلاثة مستلمين وقناتان، فستُرسَل ست مهام إلى قائمة الانتظار.
+عند وضع الإشعارات في الـ queue، يُنشأ job لكل توليفة من مستلم وchannel. فمثلًا، إذا كان لإشعارك ثلاثة مستلمين واثنان من الـ channels، فسيُعمل dispatch لست jobs إلى الـ queue.
 
 <a name="delaying-notifications"></a>
 #### تأخير الإشعارات
 
-إذا أردت تأخير تسليم الإشعار، يمكنك إلحاق استدعاء التابع `delay` بإنشاء نسخة الإشعار:
+إذا أردت تأخير تسليم الإشعار، يمكنك إلحاق استدعاء الدالة `delay` بإنشاء نسخة (instance) الإشعار:
 
 ```php
 $delay = now()->plus(minutes: 10);
@@ -184,7 +184,7 @@ $delay = now()->plus(minutes: 10);
 $user->notify((new InvoicePaid($invoice))->delay($delay));
 ```
 
-يمكنك تمرير مصفوفة إلى التابع `delay` لتحديد مدة التأخير لقنوات معينة:
+يمكنك تمرير مصفوفة (array) إلى الدالة `delay` لتحديد مدة التأخير لـ channels معيّنة:
 
 ```php
 $user->notify((new InvoicePaid($invoice))->delay([
@@ -193,7 +193,7 @@ $user->notify((new InvoicePaid($invoice))->delay([
 ]));
 ```
 
-بدلًا من ذلك، يمكنك تعريف التابع `withDelay` في صنف الإشعار نفسه. يجب أن يُرجع التابع `withDelay` مصفوفة بأسماء القنوات وقيم التأخير:
+بدلًا من ذلك، يمكنك تعريف الدالة `withDelay` في صنف (class) الإشعار نفسه. يجب أن تُرجع الدالة `withDelay` مصفوفة بأسماء الـ channels وقيم التأخير:
 
 ```php
 /**
@@ -211,12 +211,12 @@ public function withDelay(object $notifiable): array
 ```
 
 > [!WARNING]
-> الحد الأقصى لمدة التأخير في خدمة قوائم الانتظار Amazon SQS هو 15 دقيقة.
+> الحد الأقصى لمدة التأخير في خدمة الـ queue الخاصة بـ Amazon SQS هو 15 دقيقة.
 
 <a name="customizing-the-notification-queue-connection"></a>
-#### تخصيص اتصال قائمة الانتظار للإشعار
+#### تخصيص اتصال الـ queue للإشعار
 
-افتراضيًا، تُوضع الإشعارات في قائمة الانتظار عبر اتصال (connection) قائمة الانتظار الافتراضي في تطبيقك. وإذا أردت تحديد اتصال مختلف لإشعار معيّن، يمكنك استدعاء التابع `onConnection` من الدالة البانية (constructor) للإشعار:
+افتراضيًا، تُوضع الإشعارات في الـ queue عبر اتصال الـ queue الافتراضي في تطبيقك. وإذا أردت تحديد اتصال مختلف لإشعار معيّن، يمكنك استدعاء الدالة `onConnection` من الـ constructor الخاص بالإشعار:
 
 ```php
 <?php
@@ -241,7 +241,7 @@ class InvoicePaid extends Notification implements ShouldQueue
 }
 ```
 
-أو، إذا أردت تحديد اتصال قائمة انتظار معيّن لكل قناة إشعار يدعمها الإشعار، يمكنك تعريف التابع `viaConnections` في إشعارك. يجب أن يُرجع هذا التابع مصفوفة من أزواج: اسم القناة / اسم اتصال قائمة الانتظار:
+أو، إذا أردت تحديد اتصال queue معيّن لكل notification channel يدعمه الإشعار، يمكنك تعريف الدالة `viaConnections` في إشعارك. يجب أن تُرجع هذه الدالة مصفوفة (array) من أزواج: اسم الـ channel / اسم اتصال الـ queue:
 
 ```php
 /**
@@ -259,9 +259,9 @@ public function viaConnections(): array
 ```
 
 <a name="customizing-notification-channel-queues"></a>
-#### تخصيص قوائم الانتظار لقنوات الإشعار
+#### تخصيص الـ queues للـ notification channels
 
-إذا أردت تحديد قائمة انتظار معيّنة لكل قناة إشعار يدعمها الإشعار، يمكنك تعريف التابع `viaQueues` في إشعارك. يجب أن يُرجع هذا التابع مصفوفة من أزواج: اسم القناة / اسم قائمة الانتظار:
+إذا أردت تحديد queue معيّن لكل notification channel يدعمه الإشعار، يمكنك تعريف الدالة `viaQueues` في إشعارك. يجب أن تُرجع هذه الدالة مصفوفة (array) من أزواج: اسم الـ channel / اسم الـ queue:
 
 ```php
 /**
@@ -279,9 +279,9 @@ public function viaQueues(): array
 ```
 
 <a name="customizing-queued-notification-job-properties"></a>
-#### تخصيص سمات مهمة الإشعار في قائمة الانتظار
+#### تخصيص سمات الـ job الخاص بالإشعار في الـ queue
 
-يمكنك تخصيص سلوك المهمة الأساسية الموضوعة في قائمة الانتظار بتعريف سمات PHP (attributes) الخاصة بقائمة الانتظار في صنف الإشعار. وترث المهمة التي ترسل الإشعار هذه السمات:
+يمكنك تخصيص سلوك الـ job الأساسي في الـ queue بتعريف سمات PHP (attribute) الخاصة بالـ queue في صنف (class) الإشعار. وسيرث الـ job الذي يرسل الإشعار هذه السمات:
 
 ```php
 <?php
@@ -308,7 +308,7 @@ class InvoicePaid extends Notification implements ShouldQueue
 }
 ```
 
-وإذا أردت ضمان خصوصية بيانات الإشعار الموضوع في قائمة الانتظار وسلامتها عبر [التشفير](/docs/{{version}}/encryption)، فأضف الواجهة `ShouldBeEncrypted` إلى صنف الإشعار:
+وإذا أردت ضمان خصوصية بيانات الإشعار في الـ queue وسلامتها عبر [التشفير](/docs/{{version}}/encryption) (encryption)، فأضف الواجهة (interface) `ShouldBeEncrypted` إلى صنف الإشعار:
 
 ```php
 <?php
@@ -328,7 +328,7 @@ class InvoicePaid extends Notification implements ShouldQueue, ShouldBeEncrypted
 }
 ```
 
-وإضافة إلى تعريف هذه السمات مباشرة في صنف الإشعار، يمكنك أيضًا تعريف سمة PHP `RetryFor`، أو تعريف التابعين `backoff` و`retryUntil` لتحديد استراتيجية التراجع (backoff) ومهلة إعادة المحاولة لمهمة الإشعار الموضوعة في قائمة الانتظار:
+وإضافة إلى تعريف هذه السمات مباشرة في صنف الإشعار، يمكنك أيضًا تعريف سمة PHP `RetryFor`، أو تعريف الدالتين `backoff` و`retryUntil` لتحديد استراتيجية الـ backoff والـ timeout الخاص بإعادة المحاولة للـ job الخاص بالإشعار في الـ queue:
 
 ```php
 use DateTime;
@@ -351,12 +351,12 @@ public function retryUntil(): DateTime
 ```
 
 > [!NOTE]
-> لمزيد من المعلومات عن سمات المهام وتوابعها هذه، راجع التوثيق الخاص بـ[المهام في قائمة الانتظار](/docs/{{version}}/queues#max-job-attempts-and-timeout).
+> لمزيد من المعلومات عن سمات الـ jobs ودوالها هذه، راجع التوثيق الخاص بـ[الـ jobs في الـ queue](/docs/{{version}}/queues#max-job-attempts-and-timeout).
 
 <a name="queued-notification-middleware"></a>
-#### البرمجيات الوسيطة للإشعارات في قائمة الانتظار
+#### الـ middleware للإشعارات في الـ queue
 
-يمكن للإشعارات الموضوعة في قائمة الانتظار تعريف برمجيات وسيطة (middleware) [تمامًا مثل المهام في قائمة الانتظار](/docs/{{version}}/queues#job-middleware). للبدء، عرّف التابع `middleware` في صنف الإشعار. سيستقبل التابع `middleware` المتغيرين `$notifiable` و`$channel`، مما يتيح لك تخصيص البرمجيات الوسيطة المُرجَعة بحسب وجهة الإشعار:
+يمكن للإشعارات في الـ queue تعريف middleware [تمامًا مثل الـ jobs في الـ queue](/docs/{{version}}/queues#job-middleware). للبدء، عرّف الدالة `middleware` في صنف (class) الإشعار. ستستقبل الدالة `middleware` المتغيرين (variable) `$notifiable` و`$channel`، مما يتيح لك تخصيص الـ middleware المُرجَعة بحسب وجهة الإشعار:
 
 ```php
 use Illuminate\Queue\Middleware\RateLimited;
@@ -377,11 +377,11 @@ public function middleware(object $notifiable, string $channel)
 ```
 
 <a name="queued-notifications-and-database-transactions"></a>
-#### الإشعارات في قائمة الانتظار ومعاملات قاعدة البيانات
+#### الإشعارات في الـ queue والـ database transactions
 
-عندما تُرسَل الإشعارات إلى قائمة الانتظار داخل معاملات قاعدة البيانات (database transactions)، قد تعالجها قائمة الانتظار قبل اعتماد المعاملة (commit). وفي هذه الحالة، قد لا تنعكس بعد في قاعدة البيانات أي تحديثات أجريتها على النماذج أو السجلات أثناء المعاملة. وقد لا تكون النماذج أو السجلات المنشأة داخل المعاملة موجودة في قاعدة البيانات أصلًا. وإذا كان إشعارك يعتمد على هذه النماذج، فقد تحدث أخطاء غير متوقعة عند معالجة المهمة التي ترسل الإشعار.
+عندما يُعمل dispatch للإشعارات في الـ queue داخل الـ database transactions، قد يعالجها الـ queue قبل اعتماد (commit) الـ database transaction. وفي هذه الحالة، قد لا تنعكس بعد في قاعدة البيانات أي تحديثات أجريتها على الـ models أو السجلات أثناء الـ database transaction. وقد لا تكون الـ models أو السجلات المنشأة داخل الـ transaction موجودة في قاعدة البيانات أصلًا. وإذا كان إشعارك يعتمد على هذه الـ models، فقد تحدث أخطاء غير متوقعة عند معالجة الـ job الذي يرسل الإشعار.
 
-إذا كان خيار الإعدادات `after_commit` في اتصال قائمة الانتظار لديك مضبوطًا على `false`، فلا يزال بإمكانك الإشارة إلى أن إشعارًا معيّنًا يجب إرساله بعد اعتماد جميع معاملات قاعدة البيانات المفتوحة (commit)، وذلك باستدعاء التابع `afterCommit` عند إرسال الإشعار:
+إذا كان خيار الإعدادات `after_commit` في اتصال الـ queue لديك مضبوطًا على `false`، فلا يزال بإمكانك الإشارة إلى أن إشعارًا معيّنًا يجب أن يُعمل له dispatch بعد اعتماد جميع الـ database transactions المفتوحة، وذلك باستدعاء الدالة `afterCommit` عند إرسال الإشعار:
 
 ```php
 use App\Notifications\InvoicePaid;
@@ -389,7 +389,7 @@ use App\Notifications\InvoicePaid;
 $user->notify((new InvoicePaid($invoice))->afterCommit());
 ```
 
-بدلًا من ذلك، يمكنك استدعاء التابع `afterCommit` من الدالة البانية للإشعار:
+بدلًا من ذلك، يمكنك استدعاء الدالة `afterCommit` من الـ constructor الخاص بالإشعار:
 
 ```php
 <?php
@@ -415,14 +415,14 @@ class InvoicePaid extends Notification implements ShouldQueue
 ```
 
 > [!NOTE]
-> لمعرفة المزيد عن كيفية معالجة هذه المشكلات، راجع التوثيق الخاص بـ[المهام في قائمة الانتظار ومعاملات قاعدة البيانات](/docs/{{version}}/queues#jobs-and-database-transactions).
+> لمعرفة المزيد عن كيفية معالجة هذه المشكلات، راجع التوثيق الخاص بـ[الـ jobs في الـ queue والـ database transactions](/docs/{{version}}/queues#jobs-and-database-transactions).
 
 <a name="determining-if-the-queued-notification-should-be-sent"></a>
-#### تحديد ما إذا كان يجب إرسال الإشعار الموضوع في قائمة الانتظار
+#### تحديد ما إذا كان يجب إرسال الإشعار الموضوع في الـ queue
 
-بعد إرسال إشعار إلى قائمة الانتظار للمعالجة في الخلفية، يلتقطه عادةً عامل قائمة الانتظار ويرسله إلى مستلمه المقصود.
+بعد أن يُعمل dispatch للإشعار إلى الـ queue للمعالجة في الخلفية، يلتقطه عادةً الـ queue worker ويرسله إلى مستلمه المقصود.
 
-ومع ذلك، إذا أردت اتخاذ القرار النهائي بشأن إرسال الإشعار بعد أن يعالجه عامل قائمة الانتظار، يمكنك تعريف التابع `shouldSend` في صنف الإشعار. إذا أرجع هذا التابع `false`، فلن يُرسَل الإشعار:
+ومع ذلك، إذا أردت اتخاذ القرار النهائي بشأن إرسال الإشعار بعد أن يعالجه الـ queue worker، يمكنك تعريف الدالة `shouldSend` في صنف (class) الإشعار. إذا أرجعت هذه الدالة `false`، فلن يُرسَل الإشعار:
 
 ```php
 /**
@@ -437,7 +437,7 @@ public function shouldSend(object $notifiable, string $channel): bool
 <a name="after-sending-notifications"></a>
 #### بعد إرسال الإشعارات
 
-إذا أردت تنفيذ شيفرة بعد إرسال الإشعار، يمكنك تعريف التابع `afterSending` في صنف الإشعار. سيستقبل هذا التابع الكيان القابل للإشعار، واسم القناة، والاستجابة الواردة من القناة:
+إذا أردت تنفيذ شيفرة بعد إرسال الإشعار، يمكنك تعريف الدالة `afterSending` في صنف (class) الإشعار. ستستقبل هذه الدالة الكيان القابل للإشعار، واسم الـ channel، والاستجابة (response) الواردة من الـ channel:
 
 ```php
 /**
@@ -452,7 +452,7 @@ public function afterSending(object $notifiable, string $channel, mixed $respons
 <a name="on-demand-notifications"></a>
 ### الإشعارات عند الطلب
 
-قد تحتاج أحيانًا إلى إرسال إشعار إلى شخص غير مخزَّن بوصفه «مستخدمًا» في تطبيقك. باستخدام التابع `route` في الواجهة الساكنة `Notification`، يمكنك تحديد معلومات توجيه مخصصة للإشعار قبل إرساله:
+قد تحتاج أحيانًا إلى إرسال إشعار إلى شخص غير مخزَّن بوصفه «مستخدمًا» في تطبيقك. باستخدام الدالة `route` في الـ facade `Notification`، يمكنك تحديد معلومات توجيه مخصصة للإشعار قبل إرساله:
 
 ```php
 use Illuminate\Broadcasting\Channel;
@@ -465,7 +465,7 @@ Notification::route('mail', 'taylor@example.com')
     ->notify(new InvoicePaid($invoice));
 ```
 
-وإذا أردت تحديد اسم المستلم عند إرسال إشعار عند الطلب إلى المسار `mail`، فيمكنك تمرير مصفوفة يكون فيها عنوان البريد الإلكتروني هو المفتاح والاسم هو القيمة في العنصر الأول من المصفوفة:
+وإذا أردت تحديد اسم المستلم عند إرسال إشعار عند الطلب إلى الـ route `mail`، فيمكنك تمرير مصفوفة (array) يكون فيها عنوان البريد الإلكتروني هو المفتاح والاسم هو القيمة في العنصر الأول من المصفوفة:
 
 ```php
 Notification::route('mail', [
@@ -473,7 +473,7 @@ Notification::route('mail', [
 ])->notify(new InvoicePaid($invoice));
 ```
 
-باستخدام التابع `routes`، يمكنك تحديد معلومات توجيه مخصصة لعدة قنوات إشعار دفعة واحدة:
+باستخدام الدالة `routes`، يمكنك تحديد معلومات توجيه مخصصة لعدة notification channels دفعة واحدة:
 
 ```php
 Notification::routes([
@@ -488,9 +488,9 @@ Notification::routes([
 <a name="formatting-mail-messages"></a>
 ### تنسيق رسائل البريد
 
-إذا كان الإشعار يدعم الإرسال بريدًا إلكترونيًا، فعليك تعريف التابع `toMail` في صنف الإشعار. سيستقبل هذا التابع كيانًا قابلًا للإشعار `$notifiable` ويجب أن يُرجع نسخة من `Illuminate\Notifications\Messages\MailMessage`.
+إذا كان الإشعار يدعم الإرسال بريدًا إلكترونيًا، فعليك تعريف الدالة `toMail` في صنف (class) الإشعار. ستستقبل هذه الدالة كيانًا قابلًا للإشعار `$notifiable` ويجب أن تُرجع نسخة (instance) من `Illuminate\Notifications\Messages\MailMessage`.
 
-يحتوي الصنف `MailMessage` على بضعة توابع بسيطة تساعدك على بناء رسائل بريد المعاملات (transactional). يمكن أن تحتوي رسائل البريد على أسطر نصية إضافة إلى «دعوة إلى اتخاذ إجراء» (call to action). لنلقِ نظرة على مثال للتابع `toMail`:
+يحتوي الصنف `MailMessage` على بضع دوال (method) بسيطة تساعدك على بناء رسائل بريد المعاملات (transactional). يمكن أن تحتوي رسائل البريد على أسطر نصية إضافة إلى «دعوة إلى اتخاذ إجراء» (call to action). لنلقِ نظرة على مثال للدالة `toMail`:
 
 ```php
 /**
@@ -510,9 +510,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 > [!NOTE]
-> لاحظ أننا نستخدم `$this->invoice->id` في التابع `toMail`. يمكنك تمرير أي بيانات يحتاجها إشعارك لتوليد رسالته إلى الدالة البانية للإشعار.
+> لاحظ أننا نستخدم `$this->invoice->id` في الدالة `toMail`. يمكنك تمرير أي بيانات يحتاجها إشعارك لتوليد رسالته إلى الـ constructor الخاص بالإشعار.
 
-في هذا المثال، نسجّل تحية، وسطرًا نصيًا، ودعوة إلى اتخاذ إجراء، ثم سطرًا نصيًا آخر. تجعل هذه التوابع التي يوفّرها الكائن `MailMessage` تنسيق رسائل البريد الصغيرة الخاصة بالمعاملات بسيطًا وسريعًا. ثم تحوّل قناة البريد مكوّنات الرسالة إلى قالب بريد HTML جميل ومتجاوب، مع نسخة نصية بسيطة مقابلة. وفيما يلي مثال لبريد أنشأته القناة `mail`:
+في هذا المثال، نسجّل تحية، وسطرًا نصيًا، ودعوة إلى اتخاذ إجراء، ثم سطرًا نصيًا آخر. تجعل هذه الدوال التي يوفّرها الكائن (object) `MailMessage` تنسيق رسائل البريد الصغيرة الخاصة بالمعاملات بسيطًا وسريعًا. ثم يحوّل الـ mail channel الـ message components إلى template بريد HTML جميل ومتجاوب، مع نسخة نصية بسيطة مقابلة. وفيما يلي مثال لبريد أنشأه الـ channel `mail`:
 
 <img src="https://laravel.com/img/docs/notification-example-2.png">
 
@@ -522,7 +522,7 @@ public function toMail(object $notifiable): MailMessage
 <a name="error-messages"></a>
 #### رسائل الخطأ
 
-تُعلم بعض الإشعارات المستخدمين بحدوث أخطاء، مثل فشل دفع فاتورة. يمكنك الإشارة إلى أن رسالة البريد تتعلق بخطأ باستدعاء التابع `error` عند بناء الرسالة. وعند استخدام التابع `error` في رسالة بريد، سيكون زر دعوة اتخاذ الإجراء أحمر بدلًا من أسود:
+تُعلم بعض الإشعارات المستخدمين بحدوث أخطاء، مثل فشل دفع فاتورة. يمكنك الإشارة إلى أن رسالة البريد تتعلق بخطأ باستدعاء الدالة `error` عند بناء الرسالة. وعند استخدام الدالة `error` في رسالة بريد، سيكون زر دعوة اتخاذ الإجراء أحمر بدلًا من أسود:
 
 ```php
 /**
@@ -540,7 +540,7 @@ public function toMail(object $notifiable): MailMessage
 <a name="other-mail-notification-formatting-options"></a>
 #### خيارات أخرى لتنسيق إشعارات البريد
 
-بدلًا من تعريف «أسطر» النص في صنف الإشعار، يمكنك استخدام التابع `view` لتحديد قالب مخصص يُستخدم لتصيير (render) بريد الإشعار:
+بدلًا من تعريف «أسطر» النص في صنف (class) الإشعار، يمكنك استخدام الدالة `view` لتحديد template مخصص يُستخدم لعمل render لبريد الإشعار:
 
 ```php
 /**
@@ -554,7 +554,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-يمكنك تحديد عرض نصي بسيط لرسالة البريد بتمرير اسم العرض بوصفه العنصر الثاني في مصفوفة تُعطى إلى التابع `view`:
+يمكنك تحديد view نصي بسيط لرسالة البريد بتمرير اسم الـ view بوصفه العنصر الثاني في مصفوفة (array) تُعطى إلى الدالة `view`:
 
 ```php
 /**
@@ -569,7 +569,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-أو، إذا لم يكن لرسالتك سوى عرض نصي بسيط، فيمكنك استخدام التابع `text`:
+أو، إذا لم يكن لرسالتك سوى view نصي بسيط، فيمكنك استخدام الدالة `text`:
 
 ```php
 /**
@@ -586,7 +586,7 @@ public function toMail(object $notifiable): MailMessage
 <a name="customizing-the-sender"></a>
 ### تخصيص المرسِل
 
-افتراضيًا، يُعرَّف عنوان مرسِل البريد (from) في ملف الإعدادات `config/mail.php`. ومع ذلك، يمكنك تحديد عنوان المرسِل لإشعار معيّن باستخدام التابع `from`:
+افتراضيًا، يُعرَّف عنوان مرسِل البريد (from) في ملف الإعدادات `config/mail.php`. ومع ذلك، يمكنك تحديد عنوان المرسِل لإشعار معيّن باستخدام الدالة `from`:
 
 ```php
 /**
@@ -603,7 +603,7 @@ public function toMail(object $notifiable): MailMessage
 <a name="customizing-the-recipient"></a>
 ### تخصيص المستلِم
 
-عند إرسال الإشعارات عبر القناة `mail`، يبحث نظام الإشعارات تلقائيًا عن الخاصية `email` في الكيان القابل للإشعار. يمكنك تخصيص عنوان البريد المستخدم لتسليم الإشعار بتعريف التابع `routeNotificationForMail` في الكيان القابل للإشعار:
+عند إرسال الإشعارات عبر الـ channel `mail`، يبحث نظام الإشعارات تلقائيًا عن الخاصية (property) `email` في الكيان القابل للإشعار. يمكنك تخصيص عنوان البريد المستخدم لتسليم الإشعار بتعريف الدالة `routeNotificationForMail` في الكيان القابل للإشعار:
 
 ```php
 <?php
@@ -637,7 +637,7 @@ class User extends Authenticatable
 <a name="customizing-the-subject"></a>
 ### تخصيص الموضوع
 
-افتراضيًا، يكون موضوع البريد هو اسم صنف الإشعار بصيغة «Title Case» (أول حرف من كل كلمة كبير). فإذا كان اسم صنف إشعارك `InvoicePaid`، فسيكون موضوع البريد `Invoice Paid`. وإذا أردت تحديد موضوع مختلف للرسالة، يمكنك استدعاء التابع `subject` عند بناء الرسالة:
+افتراضيًا، يكون موضوع البريد هو اسم صنف (class) الإشعار بصيغة «Title Case» (أول حرف من كل كلمة كبير). فإذا كان اسم صنف إشعارك `InvoicePaid`، فسيكون موضوع البريد `Invoice Paid`. وإذا أردت تحديد موضوع مختلف للرسالة، يمكنك استدعاء الدالة `subject` عند بناء الرسالة:
 
 ```php
 /**
@@ -652,9 +652,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="customizing-the-mailer"></a>
-### تخصيص مرسِل البريد (Mailer)
+### تخصيص مرسِل البريد
 
-افتراضيًا، يُرسَل إشعار البريد باستخدام مرسِل البريد الافتراضي المعرَّف في ملف الإعدادات `config/mail.php`. ومع ذلك، يمكنك تحديد مرسِل بريد مختلف وقت التشغيل باستدعاء التابع `mailer` عند بناء الرسالة:
+افتراضيًا، يُرسَل إشعار البريد باستخدام مرسِل البريد (mailer) الافتراضي المعرَّف في ملف الإعدادات `config/mail.php`. ومع ذلك، يمكنك تحديد مرسِل بريد مختلف وقت التشغيل (runtime) باستدعاء الدالة `mailer` عند بناء الرسالة:
 
 ```php
 /**
@@ -669,9 +669,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="customizing-the-templates"></a>
-### تخصيص القوالب
+### تخصيص الـ templates
 
-يمكنك تعديل قالب HTML والقالب النصي البسيط اللذين تستخدمهما إشعارات البريد بنشر موارد حزمة الإشعارات. بعد تشغيل هذا الأمر، ستجد قوالب إشعارات البريد في المجلد `resources/views/vendor/notifications`:
+يمكنك تعديل الـ templates الخاصة بـ HTML والنص البسيط التي تستخدمها إشعارات البريد بنشر موارد الـ package الخاص بالإشعارات. بعد تشغيل هذا الأمر، ستجد الـ templates الخاصة بإشعارات البريد في المجلد `resources/views/vendor/notifications`:
 
 ```shell
 php artisan vendor:publish --tag=laravel-notifications
@@ -680,7 +680,7 @@ php artisan vendor:publish --tag=laravel-notifications
 <a name="mail-attachments"></a>
 ### المرفقات
 
-لإضافة مرفقات إلى إشعار بريد، استخدم التابع `attach` أثناء بناء الرسالة. يقبل التابع `attach` المسار المطلق للملف وسيطًا أول:
+لإضافة مرفقات إلى إشعار بريد، استخدم الدالة `attach` أثناء بناء الرسالة. تقبل الدالة `attach` المسار المطلق للملف وسيطًا (argument) أول:
 
 ```php
 /**
@@ -695,9 +695,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 > [!NOTE]
-> يقبل التابع `attach` الذي توفّره رسائل بريد الإشعارات أيضًا [الكائنات القابلة للإرفاق](/docs/{{version}}/mail#attachable-objects). راجع [توثيق الكائنات القابلة للإرفاق](/docs/{{version}}/mail#attachable-objects) الشامل لمعرفة المزيد.
+> تقبل الدالة `attach` التي توفّرها رسائل بريد الإشعارات أيضًا [الكائنات (object) القابلة للإرفاق](/docs/{{version}}/mail#attachable-objects). راجع [توثيق الكائنات القابلة للإرفاق](/docs/{{version}}/mail#attachable-objects) الشامل لمعرفة المزيد.
 
-عند إرفاق ملفات برسالة، يمكنك أيضًا تحديد اسم العرض و/أو نوع MIME بتمرير `array` وسيطًا ثانيًا إلى التابع `attach`:
+عند إرفاق ملفات برسالة، يمكنك أيضًا تحديد اسم العرض و/أو نوع MIME بتمرير `array` وسيطًا ثانيًا إلى الدالة `attach`:
 
 ```php
 /**
@@ -714,7 +714,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-وعند الحاجة، يمكن إرفاق عدة ملفات برسالة باستخدام التابع `attachMany`:
+وعند الحاجة، يمكن إرفاق عدة ملفات برسالة باستخدام الدالة `attachMany`:
 
 ```php
 /**
@@ -734,7 +734,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-يمكنك استخدام التابع `attachFromStorageDisk` لإرفاق ملف موجود على [قرص نظام ملفات](/docs/{{version}}/filesystem) (disk) معيّن. يقبل هذا التابع اسم القرص ومسار الملف عليه:
+يمكنك استخدام الدالة `attachFromStorageDisk` لإرفاق ملف موجود على [filesystem disk](/docs/{{version}}/filesystem) معيّن. تقبل هذه الدالة اسم الـ disk ومسار الملف عليه:
 
 ```php
 use App\Mail\InvoicePaid as InvoicePaidMailable;
@@ -755,7 +755,7 @@ public function toMail(object $notifiable): Mailable
 <a name="raw-data-attachments"></a>
 #### مرفقات البيانات الخام
 
-يمكن استخدام التابع `attachData` لإرفاق سلسلة بايتات خام بوصفها مرفقًا. وعند استدعاء التابع `attachData`، عليك تحديد اسم الملف الذي سيُسند إلى المرفق:
+يمكن استخدام الدالة `attachData` لإرفاق سلسلة (string) بايتات خام بوصفها مرفقًا. وعند استدعاء الدالة `attachData`، عليك تحديد اسم الملف الذي سيُسند إلى المرفق:
 
 ```php
 /**
@@ -772,9 +772,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="adding-tags-metadata"></a>
-### إضافة الوسوم والبيانات الوصفية
+### إضافة الوسوم والـ metadata
 
-يدعم بعض مزوّدي البريد الإلكتروني الخارجيين، مثل Mailgun وPostmark، «وسوم» (tags) و«بيانات وصفية» (metadata) للرسائل، يمكن استخدامها لتجميع الرسائل التي يرسلها تطبيقك وتتبّعها. يمكنك إضافة الوسوم والبيانات الوصفية إلى رسالة بريد عبر التابعين `tag` و`metadata`:
+يدعم بعض الـ providers الخارجية للبريد الإلكتروني، مثل Mailgun وPostmark، «وسوم» (tag) و«metadata» للرسائل، يمكن استخدامها لتجميع الرسائل التي يرسلها تطبيقك وتتبّعها. يمكنك إضافة الوسوم والـ metadata إلى رسالة بريد عبر الدالتين `tag` و`metadata`:
 
 ```php
 /**
@@ -789,14 +789,14 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-إذا كان تطبيقك يستخدم مشغّل (driver) Mailgun، فيمكنك مراجعة توثيق Mailgun لمعرفة المزيد عن [الوسوم](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags) و[البيانات الوصفية](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages). وبالمثل، يمكن مراجعة توثيق Postmark لمعرفة المزيد عن دعمه [للوسوم](https://postmarkapp.com/blog/tags-support-for-smtp) و[البيانات الوصفية](https://postmarkapp.com/support/article/1125-custom-metadata-faq).
+إذا كان تطبيقك يستخدم الـ Mailgun driver، فيمكنك مراجعة توثيق Mailgun لمعرفة المزيد عن [الوسوم](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags) و[الـ metadata](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages). وبالمثل، يمكن مراجعة توثيق Postmark لمعرفة المزيد عن دعمه [للوسوم](https://postmarkapp.com/blog/tags-support-for-smtp) و[الـ metadata](https://postmarkapp.com/support/article/1125-custom-metadata-faq).
 
-وإذا كان تطبيقك يستخدم Amazon SES لإرسال البريد، فعليك استخدام التابع `metadata` لإرفاق [«وسوم» SES](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html) بالرسالة.
+وإذا كان تطبيقك يستخدم Amazon SES لإرسال البريد، فعليك استخدام الدالة `metadata` لإرفاق [«وسوم» SES](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html) بالرسالة.
 
 <a name="customizing-the-symfony-message"></a>
 ### تخصيص رسالة Symfony
 
-يتيح لك التابع `withSymfonyMessage` في الصنف `MailMessage` تسجيل دالة مغلقة (closure) ستُستدعى مع نسخة رسالة Symfony قبل إرسال الرسالة. وهذا يمنحك فرصة لتخصيص الرسالة تخصيصًا عميقًا قبل تسليمها:
+تتيح لك الدالة `withSymfonyMessage` في الصنف (class) `MailMessage` تسجيل closure سيُستدعى مع نسخة (instance) رسالة Symfony قبل إرسال الرسالة. وهذا يمنحك فرصة لتخصيص الرسالة تخصيصًا عميقًا قبل تسليمها:
 
 ```php
 use Symfony\Component\Mime\Email;
@@ -816,9 +816,9 @@ public function toMail(object $notifiable): MailMessage
 ```
 
 <a name="using-mailables"></a>
-### استخدام أصناف البريد (Mailables)
+### استخدام الـ mailables
 
-عند الحاجة، يمكنك إرجاع [كائن بريد (mailable)](/docs/{{version}}/mail) كامل من التابع `toMail` في إشعارك. وعند إرجاع `Mailable` بدلًا من `MailMessage`، عليك تحديد مستلم الرسالة باستخدام التابع `to` في كائن البريد:
+عند الحاجة، يمكنك إرجاع [كائن (object) mailable](/docs/{{version}}/mail) كامل من الدالة `toMail` في إشعارك. وعند إرجاع `Mailable` بدلًا من `MailMessage`، عليك تحديد مستلم الرسالة باستخدام الدالة `to` في كائن الـ mailable:
 
 ```php
 use App\Mail\InvoicePaid as InvoicePaidMailable;
@@ -835,9 +835,9 @@ public function toMail(object $notifiable): Mailable
 ```
 
 <a name="mailables-and-on-demand-notifications"></a>
-#### أصناف البريد والإشعارات عند الطلب
+#### الـ mailables والإشعارات عند الطلب
 
-إذا كنت ترسل [إشعارًا عند الطلب](#on-demand-notifications)، فستكون النسخة `$notifiable` المعطاة إلى التابع `toMail` نسخة من `Illuminate\Notifications\AnonymousNotifiable`، التي توفّر التابع `routeNotificationFor` الذي يمكن استخدامه لجلب عنوان البريد الذي يجب إرسال الإشعار عند الطلب إليه:
+إذا كنت ترسل [إشعارًا عند الطلب](#on-demand-notifications)، فستكون النسخة (instance) `$notifiable` المعطاة إلى الدالة `toMail` نسخة من `Illuminate\Notifications\AnonymousNotifiable`، التي توفّر الدالة `routeNotificationFor` التي يمكن استخدامها لجلب عنوان البريد الذي يجب إرسال الإشعار عند الطلب إليه:
 
 ```php
 use App\Mail\InvoicePaid as InvoicePaidMailable;
@@ -861,7 +861,7 @@ public function toMail(object $notifiable): Mailable
 <a name="previewing-mail-notifications"></a>
 ### معاينة إشعارات البريد
 
-عند تصميم قالب إشعار بريد، من المريح أن تعاين بسرعة رسالة البريد المصيَّرة في متصفحك كما تفعل مع قالب Blade عادي. ولهذا يتيح لك Laravel إرجاع أي رسالة بريد يولّدها إشعار بريد مباشرةً من دالة مغلقة (closure) في مسار أو من متحكّم. وعند إرجاع `MailMessage`، ستُصيَّر الرسالة وتُعرض في المتصفح، مما يتيح لك معاينة تصميمها بسرعة دون الحاجة إلى إرسالها إلى عنوان بريد فعلي:
+عند تصميم template إشعار بريد، من المريح أن تعاين بسرعة رسالة البريد بعد عمل render لها في متصفحك كما تفعل مع الـ Blade template العادي. ولهذا يتيح لك Laravel إرجاع أي رسالة بريد يولّدها إشعار بريد مباشرةً من closure في route أو من controller. وعند إرجاع `MailMessage`، سيُعمل render للرسالة وستُعرض في المتصفح، مما يتيح لك معاينة تصميمها بسرعة دون الحاجة إلى إرسالها إلى عنوان بريد فعلي:
 
 ```php
 use App\Models\Invoice;
@@ -878,18 +878,18 @@ Route::get('/notification', function () {
 <a name="markdown-mail-notifications"></a>
 ## إشعارات بريد Markdown
 
-تتيح لك إشعارات بريد Markdown الاستفادة من القوالب الجاهزة لإشعارات البريد، مع منحك حرية أكبر في كتابة رسائل أطول ومخصصة. ولأن الرسائل تُكتب بصيغة Markdown، يستطيع Laravel تصيير قوالب HTML جميلة ومتجاوبة لها، مع توليد نسخة نصية بسيطة مقابلة تلقائيًا.
+تتيح لك إشعارات بريد Markdown الاستفادة من الـ templates الجاهزة لإشعارات البريد، مع منحك حرية أكبر في كتابة رسائل أطول ومخصصة. ولأن الرسائل تُكتب بصيغة Markdown، يستطيع Laravel عمل render لـ templates HTML جميلة ومتجاوبة لها، مع توليد نسخة نصية بسيطة مقابلة تلقائيًا.
 
 <a name="generating-the-message"></a>
 ### إنشاء الرسالة
 
-لإنشاء إشعار مع قالب Markdown مقابل له، يمكنك استخدام الخيار `--markdown` مع أمر Artisan `make:notification`:
+لإنشاء إشعار مع Markdown template مقابل له، يمكنك استخدام الخيار `--markdown` مع أمر Artisan `make:notification`:
 
 ```shell
 php artisan make:notification InvoicePaid --markdown=mail.invoice.paid
 ```
 
-كما في جميع إشعارات البريد الأخرى، يجب أن تعرّف الإشعارات التي تستخدم قوالب Markdown التابع `toMail` في صنف الإشعار. لكن بدلًا من استخدام التابعين `line` و`action` لبناء الإشعار، استخدم التابع `markdown` لتحديد اسم قالب Markdown الذي يجب استخدامه. ويمكن تمرير مصفوفة بالبيانات التي تريد إتاحتها للقالب وسيطًا ثانيًا للتابع:
+كما في جميع إشعارات البريد الأخرى، يجب أن تعرّف الإشعارات التي تستخدم الـ Markdown templates الدالة `toMail` في صنف (class) الإشعار. لكن بدلًا من استخدام الدالتين `line` و`action` لبناء الإشعار، استخدم الدالة `markdown` لتحديد اسم الـ Markdown template الذي يجب استخدامه. ويمكن تمرير مصفوفة (array) بالبيانات التي تريد إتاحتها للـ template وسيطًا (argument) ثانيًا للدالة:
 
 ```php
 /**
@@ -908,7 +908,7 @@ public function toMail(object $notifiable): MailMessage
 <a name="writing-the-message"></a>
 ### كتابة الرسالة
 
-تستخدم إشعارات بريد Markdown مزيجًا من مكوّنات Blade وصياغة Markdown، مما يتيح لك بناء الإشعارات بسهولة مع الاستفادة من مكوّنات الإشعارات الجاهزة في Laravel:
+تستخدم إشعارات بريد Markdown مزيجًا من الـ Blade components وصياغة (syntax) Markdown، مما يتيح لك بناء الإشعارات بسهولة مع الاستفادة من الـ notification components الجاهزة في Laravel:
 
 ```blade
 <x-mail::message>
@@ -926,12 +926,12 @@ Thanks,<br>
 ```
 
 > [!NOTE]
-> لا تستخدم إزاحة زائدة عند كتابة رسائل Markdown. وفقًا لمعايير Markdown، ستصيّر مفسّرات Markdown المحتوى المُزاح على أنه كتل شيفرة.
+> لا تستخدم إزاحة زائدة عند كتابة رسائل Markdown. وفقًا لمعايير Markdown، ستعرض مفسّرات Markdown المحتوى المُزاح على أنه كتل شيفرة.
 
 <a name="button-component"></a>
-#### مكوّن الزر
+#### الـ button component
 
-يصيّر مكوّن الزر رابطًا على شكل زر في المنتصف. يقبل المكوّن وسيطين: `url` و`color` الاختياري. الألوان المدعومة هي `primary` و`green` و`red`. يمكنك إضافة عدد ما تشاء من مكوّنات الأزرار إلى الإشعار:
+يعرض الـ button component رابطًا على شكل زر في المنتصف. يقبل الـ component وسيطين (argument): `url` و`color` الاختياري. الألوان المدعومة هي `primary` و`green` و`red`. يمكنك إضافة عدد ما تشاء من الـ button components إلى الإشعار:
 
 ```blade
 <x-mail::button :url="$url" color="green">
@@ -940,9 +940,9 @@ View Invoice
 ```
 
 <a name="panel-component"></a>
-#### مكوّن اللوحة
+#### الـ panel component
 
-يصيّر مكوّن اللوحة كتلة النص المعطاة داخل لوحة لون خلفيتها يختلف قليلًا عن بقية الإشعار. وهذا يتيح لك لفت الانتباه إلى كتلة نصية معينة:
+يعرض الـ panel component كتلة النص المعطاة داخل لوحة لون خلفيتها يختلف قليلًا عن بقية الإشعار. وهذا يتيح لك لفت الانتباه إلى كتلة نصية معينة:
 
 ```blade
 <x-mail::panel>
@@ -951,9 +951,9 @@ This is the panel content.
 ```
 
 <a name="table-component"></a>
-#### مكوّن الجدول
+#### الـ table component
 
-يتيح لك مكوّن الجدول تحويل جدول Markdown إلى جدول HTML. يقبل المكوّن جدول Markdown بوصفه محتواه. وتُدعم محاذاة أعمدة الجدول باستخدام صياغة محاذاة جداول Markdown الافتراضية:
+يتيح لك الـ table component تحويل جدول Markdown إلى جدول HTML. يقبل الـ component جدول Markdown بوصفه محتواه. وتُدعم محاذاة أعمدة الجدول باستخدام صياغة (syntax) محاذاة جداول Markdown الافتراضية:
 
 ```blade
 <x-mail::table>
@@ -965,24 +965,24 @@ This is the panel content.
 ```
 
 <a name="customizing-the-components"></a>
-### تخصيص المكوّنات
+### تخصيص الـ components
 
-يمكنك تصدير جميع مكوّنات إشعارات Markdown إلى تطبيقك لتخصيصها. لتصدير المكوّنات، استخدم أمر Artisan `vendor:publish` لنشر وسم الأصول `laravel-mail`:
+يمكنك تصدير جميع الـ components الخاصة بإشعارات Markdown إلى تطبيقك لتخصيصها. لتصدير الـ components، استخدم أمر Artisan `vendor:publish` لنشر وسم الأصول `laravel-mail`:
 
 ```shell
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-سينشر هذا الأمر مكوّنات بريد Markdown في المجلد `resources/views/vendor/mail`. سيحتوي المجلد `mail` على مجلدين: `html` و`text`، يضم كل منهما التمثيل الخاص به لكل مكوّن متاح. وأنت حر في تخصيص هذه المكوّنات كما تشاء.
+سينشر هذا الأمر الـ components الخاصة ببريد Markdown في المجلد `resources/views/vendor/mail`. سيحتوي المجلد `mail` على مجلدين: `html` و`text`، يضم كل منهما التمثيل الخاص به لكل component متاح. وأنت حر في تخصيص هذه الـ components كما تشاء.
 
 <a name="customizing-the-css"></a>
 #### تخصيص CSS
 
-بعد تصدير المكوّنات، سيحتوي المجلد `resources/views/vendor/mail/html/themes` على الملف `default.css`. يمكنك تخصيص CSS في هذا الملف، وستُضمَّن أنماطك تلقائيًا (in-lined) داخل تمثيلات HTML لإشعارات Markdown.
+بعد تصدير الـ components، سيحتوي المجلد `resources/views/vendor/mail/html/themes` على الملف `default.css`. يمكنك تخصيص CSS في هذا الملف، وستُضمَّن أنماطك تلقائيًا (in-lined) داخل تمثيلات HTML لإشعارات Markdown.
 
-وإذا أردت بناء مظهر (theme) جديد كليًا لمكوّنات Markdown في Laravel، فيمكنك وضع ملف CSS في المجلد `html/themes`. وبعد تسمية ملف CSS وحفظه، حدّث الخيار `theme` في ملف إعدادات `mail` ليطابق اسم مظهرك الجديد.
+وإذا أردت بناء مظهر (theme) جديد كليًا لـ Markdown components في Laravel، فيمكنك وضع ملف CSS في المجلد `html/themes`. وبعد تسمية ملف CSS وحفظه، حدّث الخيار `theme` في ملف إعدادات `mail` ليطابق اسم مظهرك الجديد.
 
-ولتخصيص المظهر لإشعار بعينه، يمكنك استدعاء التابع `theme` عند بناء رسالة بريد الإشعار. يقبل التابع `theme` اسم المظهر الذي يجب استخدامه عند إرسال الإشعار:
+ولتخصيص المظهر لإشعار بعينه، يمكنك استدعاء الدالة `theme` عند بناء رسالة بريد الإشعار. تقبل الدالة `theme` اسم المظهر الذي يجب استخدامه عند إرسال الإشعار:
 
 ```php
 /**
@@ -1003,9 +1003,9 @@ public function toMail(object $notifiable): MailMessage
 <a name="database-prerequisites"></a>
 ### المتطلبات المسبقة
 
-تخزّن قناة الإشعارات `database` معلومات الإشعار في جدول بقاعدة البيانات. سيحتوي هذا الجدول على معلومات مثل نوع الإشعار، إضافة إلى بنية بيانات JSON تصف الإشعار.
+يخزّن الـ channel `database` معلومات الإشعار في جدول بقاعدة البيانات. سيحتوي هذا الجدول على معلومات مثل نوع الإشعار، إضافة إلى بنية بيانات JSON تصف الإشعار.
 
-يمكنك الاستعلام من الجدول لعرض الإشعارات في واجهة المستخدم الخاصة بتطبيقك. لكن قبل ذلك، عليك إنشاء جدول في قاعدة البيانات لحفظ إشعاراتك. يمكنك استخدام الأمر `make:notifications-table` لتوليد [تهجير](/docs/{{version}}/migrations) (migration) بمخطط الجدول المناسب:
+يمكنك تنفيذ query على الجدول لعرض الإشعارات في واجهة المستخدم الخاصة بتطبيقك. لكن قبل ذلك، عليك إنشاء جدول في قاعدة البيانات لحفظ إشعاراتك. يمكنك استخدام الأمر `make:notifications-table` لتوليد [migration](/docs/{{version}}/migrations) بالـ schema المناسب للجدول:
 
 ```shell
 php artisan make:notifications-table
@@ -1014,12 +1014,12 @@ php artisan migrate
 ```
 
 > [!NOTE]
-> إذا كانت نماذجك القابلة للإشعار تستخدم [مفاتيح أساسية من نوع UUID أو ULID](/docs/{{version}}/eloquent#uuid-and-ulid-keys)، فعليك استبدال التابع `morphs` بالتابع [uuidMorphs](/docs/{{version}}/migrations#column-method-uuidMorphs) أو [ulidMorphs](/docs/{{version}}/migrations#column-method-ulidMorphs) في تهجير جدول الإشعارات.
+> إذا كانت الـ models القابلة للإشعار لديك تستخدم [مفاتيح أساسية (primary key) من نوع UUID أو ULID](/docs/{{version}}/eloquent#uuid-and-ulid-keys)، فعليك استبدال الدالة `morphs` بالدالة [uuidMorphs](/docs/{{version}}/migrations#column-method-uuidMorphs) أو [ulidMorphs](/docs/{{version}}/migrations#column-method-ulidMorphs) في الـ migration الخاص بجدول الإشعارات.
 
 <a name="formatting-database-notifications"></a>
 ### تنسيق إشعارات قاعدة البيانات
 
-إذا كان الإشعار يدعم التخزين في جدول بقاعدة البيانات، فعليك تعريف التابع `toDatabase` أو `toArray` في صنف الإشعار. سيستقبل هذا التابع كيانًا قابلًا للإشعار `$notifiable` ويجب أن يُرجع مصفوفة PHP عادية. ستُرمَّز المصفوفة المُرجَعة بصيغة JSON وتُخزَّن في العمود `data` من جدول `notifications`. لنلقِ نظرة على مثال للتابع `toArray`:
+إذا كان الإشعار يدعم التخزين في جدول بقاعدة البيانات، فعليك تعريف الدالة `toDatabase` أو `toArray` في صنف (class) الإشعار. ستستقبل هذه الدالة كيانًا قابلًا للإشعار `$notifiable` ويجب أن تُرجع مصفوفة (array) PHP عادية. ستُرمَّز المصفوفة المُرجَعة بصيغة JSON وتُخزَّن في العمود `data` من جدول `notifications`. لنلقِ نظرة على مثال للدالة `toArray`:
 
 ```php
 /**
@@ -1036,7 +1036,7 @@ public function toArray(object $notifiable): array
 }
 ```
 
-عند تخزين إشعار في قاعدة بيانات تطبيقك، يُضبط العمود `type` افتراضيًا على اسم صنف الإشعار، ويكون العمود `read_at` بقيمة `null`. ومع ذلك، يمكنك تخصيص هذا السلوك بتعريف التابعين `databaseType` و`initialDatabaseReadAtValue` في صنف الإشعار:
+عند تخزين إشعار في قاعدة بيانات تطبيقك، يُضبط العمود `type` افتراضيًا على اسم صنف الإشعار، ويكون العمود `read_at` بقيمة `null`. ومع ذلك، يمكنك تخصيص هذا السلوك بتعريف الدالتين `databaseType` و`initialDatabaseReadAtValue` في صنف الإشعار:
 
 ```php
 use Illuminate\Support\Carbon;
@@ -1061,12 +1061,12 @@ public function initialDatabaseReadAtValue(): ?Carbon
 <a name="todatabase-vs-toarray"></a>
 #### `toDatabase` مقابل `toArray`
 
-تستخدم القناة `broadcast` التابع `toArray` أيضًا لتحديد البيانات التي ستُبث إلى واجهتك الأمامية العاملة بـJavaScript. وإذا أردت تمثيلين مختلفين للمصفوفة للقناتين `database` و`broadcast`، فعرّف التابع `toDatabase` بدلًا من التابع `toArray`.
+يستخدم الـ channel `broadcast` الدالة `toArray` أيضًا لتحديد البيانات التي سيُعمل لها broadcast إلى الـ frontend العامل بـ JavaScript. وإذا أردت تمثيلين مختلفين للمصفوفة (array) للـ channels `database` و`broadcast`، فعرّف الدالة `toDatabase` بدلًا من الدالة `toArray`.
 
 <a name="accessing-the-notifications"></a>
 ### الوصول إلى الإشعارات
 
-بعد تخزين الإشعارات في قاعدة البيانات، تحتاج إلى طريقة مريحة للوصول إليها من كياناتك القابلة للإشعار. تتضمن السمة (trait) `Illuminate\Notifications\Notifiable`، المضمّنة في النموذج الافتراضي `App\Models\User` في Laravel، [علاقة Eloquent](/docs/{{version}}/eloquent-relationships) باسم `notifications` تُرجع إشعارات الكيان. ولجلب الإشعارات، يمكنك الوصول إلى هذا التابع كما تصل إلى أي علاقة Eloquent أخرى. افتراضيًا، تُرتَّب الإشعارات بحسب الطابع الزمني `created_at`، وتأتي أحدث الإشعارات في بداية المجموعة:
+بعد تخزين الإشعارات في قاعدة البيانات، تحتاج إلى طريقة مريحة للوصول إليها من كياناتك القابلة للإشعار. يتضمن الـ trait `Illuminate\Notifications\Notifiable`، المضمّن في الـ model الافتراضي `App\Models\User` في Laravel، [علاقة (relationship) Eloquent](/docs/{{version}}/eloquent-relationships) باسم `notifications` تُرجع إشعارات الكيان. ولجلب الإشعارات، يمكنك الوصول إلى هذه الدالة كما تصل إلى أي علاقة Eloquent أخرى. افتراضيًا، تُرتَّب الإشعارات بحسب الطابع الزمني `created_at`، وتأتي أحدث الإشعارات في بداية الـ collection:
 
 ```php
 $user = App\Models\User::find(1);
@@ -1076,7 +1076,7 @@ foreach ($user->notifications as $notification) {
 }
 ```
 
-وإذا أردت جلب الإشعارات «غير المقروءة» فقط، يمكنك استخدام العلاقة `unreadNotifications`. وهنا أيضًا تُرتَّب هذه الإشعارات بحسب الطابع الزمني `created_at`، وتأتي أحدث الإشعارات في بداية المجموعة:
+وإذا أردت جلب الإشعارات «غير المقروءة» فقط، يمكنك استخدام العلاقة `unreadNotifications`. وهنا أيضًا تُرتَّب هذه الإشعارات بحسب الطابع الزمني `created_at`، وتأتي أحدث الإشعارات في بداية الـ collection:
 
 ```php
 $user = App\Models\User::find(1);
@@ -1097,12 +1097,12 @@ foreach ($user->readNotifications as $notification) {
 ```
 
 > [!NOTE]
-> للوصول إلى إشعاراتك من عميل JavaScript، عليك تعريف متحكّم إشعارات في تطبيقك يُرجع إشعارات كيان قابل للإشعار، مثل المستخدم الحالي. ويمكنك بعد ذلك إرسال طلب HTTP إلى رابط URL لذلك المتحكّم من عميل JavaScript.
+> للوصول إلى إشعاراتك من عميل (client) JavaScript، عليك تعريف controller للإشعارات في تطبيقك يُرجع إشعارات كيان قابل للإشعار، مثل المستخدم الحالي. ويمكنك بعد ذلك إرسال طلب (request) HTTP إلى رابط URL لذلك الـ controller من عميل JavaScript.
 
 <a name="marking-notifications-as-read"></a>
 ### وسم الإشعارات بأنها مقروءة
 
-عادةً ما تريد وسم الإشعار بأنه «مقروء» عندما يطّلع عليه المستخدم. توفّر السمة (trait) `Illuminate\Notifications\Notifiable` التابع `markAsRead`، الذي يحدّث العمود `read_at` في سجل الإشعار بقاعدة البيانات:
+عادةً ما تريد وسم الإشعار بأنه «مقروء» عندما يطّلع عليه المستخدم. يوفّر الـ trait `Illuminate\Notifications\Notifiable` الدالة `markAsRead`، التي تحدّث العمود `read_at` في سجل الإشعار بقاعدة البيانات:
 
 ```php
 $user = App\Models\User::find(1);
@@ -1112,13 +1112,13 @@ foreach ($user->unreadNotifications as $notification) {
 }
 ```
 
-ومع ذلك، بدلًا من المرور على كل إشعار بحلقة تكرارية، يمكنك استخدام التابع `markAsRead` مباشرة على مجموعة من الإشعارات:
+ومع ذلك، بدلًا من المرور على كل إشعار بحلقة تكرارية، يمكنك استخدام الدالة `markAsRead` مباشرة على collection من الإشعارات:
 
 ```php
 $user->unreadNotifications->markAsRead();
 ```
 
-ويمكنك أيضًا استخدام استعلام تحديث جماعي لوسم جميع الإشعارات بأنها مقروءة دون جلبها من قاعدة البيانات:
+ويمكنك أيضًا استخدام query تحديث جماعي لوسم جميع الإشعارات بأنها مقروءة دون جلبها من قاعدة البيانات:
 
 ```php
 $user = App\Models\User::find(1);
@@ -1126,24 +1126,24 @@ $user = App\Models\User::find(1);
 $user->unreadNotifications()->update(['read_at' => now()]);
 ```
 
-ويمكنك حذف الإشعارات بالتابع `delete` لإزالتها من الجدول تمامًا:
+ويمكنك حذف الإشعارات بالدالة `delete` لإزالتها من الجدول تمامًا:
 
 ```php
 $user->notifications()->delete();
 ```
 
 <a name="broadcast-notifications"></a>
-## إشعارات البث
+## إشعارات الـ broadcast
 
 <a name="broadcast-prerequisites"></a>
 ### المتطلبات المسبقة
 
-قبل بث الإشعارات، عليك ضبط خدمات [بث الأحداث](/docs/{{version}}/broadcasting) (event broadcasting) في Laravel والإلمام بها. يوفّر بث الأحداث طريقة للتفاعل مع أحداث Laravel الجارية على الخادم من واجهتك الأمامية العاملة بـJavaScript.
+قبل عمل broadcast للإشعارات، عليك ضبط خدمات [الـ event broadcasting](/docs/{{version}}/broadcasting) في Laravel والإلمام بها. يوفّر الـ event broadcasting طريقة للتفاعل مع أحداث (event) Laravel الجارية على الخادم (server) من الـ frontend العامل بـ JavaScript.
 
 <a name="formatting-broadcast-notifications"></a>
-### تنسيق إشعارات البث
+### تنسيق إشعارات الـ broadcast
 
-تبثّ القناة `broadcast` الإشعارات باستخدام خدمات [بث الأحداث](/docs/{{version}}/broadcasting) في Laravel، مما يتيح لواجهتك الأمامية العاملة بـJavaScript التقاط الإشعارات فور حدوثها. وإذا كان الإشعار يدعم البث، يمكنك تعريف التابع `toBroadcast` في صنف الإشعار. سيستقبل هذا التابع كيانًا قابلًا للإشعار `$notifiable` ويجب أن يُرجع نسخة من `BroadcastMessage`. وإذا لم يكن التابع `toBroadcast` موجودًا، فسيُستخدم التابع `toArray` لجمع البيانات التي يجب بثها. ستُرمَّز البيانات المُرجَعة بصيغة JSON وتُبثّ إلى واجهتك الأمامية العاملة بـJavaScript. لنلقِ نظرة على مثال للتابع `toBroadcast`:
+يقوم الـ channel `broadcast` بعمل broadcast للإشعارات باستخدام خدمات [الـ event broadcasting](/docs/{{version}}/broadcasting) في Laravel، مما يتيح للـ frontend العامل بـ JavaScript التقاط الإشعارات فور حدوثها. وإذا كان الإشعار يدعم الـ broadcasting، يمكنك تعريف الدالة `toBroadcast` في صنف (class) الإشعار. ستستقبل هذه الدالة كيانًا قابلًا للإشعار `$notifiable` ويجب أن تُرجع نسخة (instance) من `BroadcastMessage`. وإذا لم تكن الدالة `toBroadcast` موجودة، فستُستخدم الدالة `toArray` لجمع البيانات التي يجب عمل broadcast لها. ستُرمَّز البيانات المُرجَعة بصيغة JSON وسيُعمل لها broadcast إلى الـ frontend العامل بـ JavaScript. لنلقِ نظرة على مثال للدالة `toBroadcast`:
 
 ```php
 use Illuminate\Notifications\Messages\BroadcastMessage;
@@ -1161,9 +1161,9 @@ public function toBroadcast(object $notifiable): BroadcastMessage
 ```
 
 <a name="broadcast-queue-configuration"></a>
-#### إعدادات قائمة الانتظار للبث
+#### إعدادات الـ queue الخاصة بالـ broadcast
 
-تُوضع جميع إشعارات البث في قائمة الانتظار قبل بثها. وإذا أردت ضبط اتصال قائمة الانتظار أو اسم القائمة التي تُوضع فيها عملية البث، يمكنك استخدام التابعين `onConnection` و`onQueue` في `BroadcastMessage`:
+تُوضع جميع إشعارات الـ broadcast في الـ queue قبل عمل broadcast لها. وإذا أردت ضبط اتصال الـ queue أو اسم الـ queue الذي تُوضع فيه عملية الـ broadcast، يمكنك استخدام الدالتين `onConnection` و`onQueue` في `BroadcastMessage`:
 
 ```php
 return (new BroadcastMessage($data))
@@ -1174,7 +1174,7 @@ return (new BroadcastMessage($data))
 <a name="customizing-the-notification-type"></a>
 #### تخصيص نوع الإشعار
 
-إضافة إلى البيانات التي تحددها، يحتوي كل إشعار بث على الحقل `type` الذي يضم الاسم الكامل لصنف الإشعار. وإذا أردت تخصيص `type` الإشعار، يمكنك تعريف التابع `broadcastType` في صنف الإشعار:
+إضافة إلى البيانات التي تحددها، يحتوي كل إشعار من إشعارات الـ broadcast على الحقل `type` الذي يضم الاسم الكامل لصنف (class) الإشعار. وإذا أردت تخصيص `type` الإشعار، يمكنك تعريف الدالة `broadcastType` في صنف الإشعار:
 
 ```php
 /**
@@ -1189,7 +1189,7 @@ public function broadcastType(): string
 <a name="listening-for-notifications"></a>
 ### الاستماع إلى الإشعارات
 
-تُبثّ الإشعارات على قناة خاصة (private) صيغة اسمها `{notifiable}.{id}`. فإذا كنت ترسل إشعارًا إلى نسخة من `App\Models\User` معرّفها `1`، فسيُبثّ الإشعار على القناة الخاصة `App.Models.User.1`. وعند استخدام [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation)، يمكنك بسهولة الاستماع إلى الإشعارات على قناة ما باستخدام التابع `notification`:
+يعمل Laravel broadcast للإشعارات على private channel صيغة اسمها `{notifiable}.{id}`. فإذا كنت ترسل إشعارًا إلى نسخة (instance) من `App\Models\User` معرّفها `1`، فسيعمل Laravel broadcast للإشعار على الـ private channel `App.Models.User.1`. وعند استخدام [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation)، يمكنك بسهولة الاستماع إلى الإشعارات على channel ما باستخدام الدالة `notification`:
 
 ```js
 Echo.private('App.Models.User.' + userId)
@@ -1201,7 +1201,7 @@ Echo.private('App.Models.User.' + userId)
 <a name="using-react-or-vue"></a>
 #### استخدام React أو Vue أو Svelte
 
-يتضمن Laravel Echo خطّافات (hooks) لـReact وVue وSvelte تجعل الاستماع إلى الإشعارات سهلًا. للبدء، استدعِ الخطّاف `useEchoNotification` المستخدم للاستماع إلى الإشعارات. سيغادر الخطّاف `useEchoNotification` القنوات تلقائيًا عند إزالة المكوّن (component) المستهلِك له من الصفحة:
+يتضمن Laravel Echo hooks لـ React وVue وSvelte تجعل الاستماع إلى الإشعارات سهلًا. للبدء، استدعِ الـ hook `useEchoNotification` المستخدم للاستماع إلى الإشعارات. سيغادر الـ hook `useEchoNotification` الـ channels تلقائيًا عند إزالة الـ component المستهلِك له من الصفحة:
 
 ```js tab=React
 import { useEchoNotification } from "@laravel/echo-react";
@@ -1240,7 +1240,7 @@ useEchoNotification(
 </script>
 ```
 
-افتراضيًا، يستمع الخطّاف إلى جميع الإشعارات. ولتحديد أنواع الإشعارات التي تريد الاستماع إليها، يمكنك تمرير سلسلة نصية أو مصفوفة من الأنواع إلى `useEchoNotification`:
+افتراضيًا، يستمع الـ hook إلى جميع الإشعارات. ولتحديد أنواع (type) الإشعارات التي تريد الاستماع إليها، يمكنك تمرير سلسلة نصية (string) أو مصفوفة (array) من الأنواع إلى `useEchoNotification`:
 
 ```js tab=React
 import { useEchoNotification } from "@laravel/echo-react";
@@ -1282,7 +1282,7 @@ useEchoNotification(
 </script>
 ```
 
-ويمكنك أيضًا تحديد شكل بيانات حمولة (payload) الإشعار، مما يوفّر أمانًا أكبر في الأنواع وراحة أكبر في التحرير:
+ويمكنك أيضًا تحديد شكل بيانات الـ payload الخاصة بالإشعار، مما يوفّر أمانًا أكبر في الأنواع وراحة أكبر في التحرير:
 
 ```ts
 type InvoicePaidNotification = {
@@ -1302,9 +1302,9 @@ useEchoNotification<InvoicePaidNotification>(
 ```
 
 <a name="customizing-the-notification-channel"></a>
-#### تخصيص قناة الإشعار
+#### تخصيص الـ notification channel
 
-إذا أردت تخصيص القناة التي تُبثّ عليها إشعارات البث الخاصة بكيان ما، يمكنك تعريف التابع `receivesBroadcastNotificationsOn` في الكيان القابل للإشعار:
+إذا أردت تخصيص الـ channel الذي تُرسَل عبره إشعارات الـ broadcast الخاصة بكيان ما، يمكنك تعريف الدالة `receivesBroadcastNotificationsOn` في الكيان القابل للإشعار:
 
 ```php
 <?php
@@ -1335,13 +1335,13 @@ class User extends Authenticatable
 <a name="sms-prerequisites"></a>
 ### المتطلبات المسبقة
 
-يعتمد إرسال إشعارات الرسائل النصية القصيرة في Laravel على [Vonage](https://www.vonage.com/) (المعروفة سابقًا باسم Nexmo). وقبل أن تتمكن من إرسال الإشعارات عبر Vonage، عليك تثبيت الحزمتين `laravel/vonage-notification-channel` و`guzzlehttp/guzzle`:
+يعتمد إرسال إشعارات الرسائل النصية القصيرة في Laravel على [Vonage](https://www.vonage.com/) (المعروفة سابقًا باسم Nexmo). وقبل أن تتمكن من إرسال الإشعارات عبر Vonage، عليك تثبيت الـ packages `laravel/vonage-notification-channel` و`guzzlehttp/guzzle`:
 
 ```shell
 composer require laravel/vonage-notification-channel guzzlehttp/guzzle
 ```
 
-تتضمن الحزمة [ملف إعدادات](https://github.com/laravel/vonage-notification-channel/blob/3.x/config/vonage.php). ومع ذلك، لا يلزمك تصدير ملف الإعدادات هذا إلى تطبيقك. يمكنك ببساطة استخدام متغيرَي البيئة `VONAGE_KEY` و`VONAGE_SECRET` لتحديد مفتاحَي Vonage العام والسري.
+يتضمن الـ package [ملف إعدادات](https://github.com/laravel/vonage-notification-channel/blob/3.x/config/vonage.php). ومع ذلك، لا يلزمك تصدير ملف الإعدادات هذا إلى تطبيقك. يمكنك ببساطة استخدام متغيرَي البيئة (environment variable) `VONAGE_KEY` و`VONAGE_SECRET` لتحديد مفتاحَي Vonage العام والسري.
 
 وبعد تحديد المفتاحين، عليك ضبط متغير البيئة `VONAGE_SMS_FROM` الذي يحدد رقم الهاتف الذي سترسَل منه رسائلك النصية القصيرة افتراضيًا. يمكنك توليد رقم الهاتف هذا من لوحة تحكم Vonage:
 
@@ -1352,7 +1352,7 @@ VONAGE_SMS_FROM=15556666666
 <a name="formatting-sms-notifications"></a>
 ### تنسيق إشعارات الرسائل النصية القصيرة
 
-إذا كان الإشعار يدعم الإرسال رسالةً نصية قصيرة، فعليك تعريف التابع `toVonage` في صنف الإشعار. سيستقبل هذا التابع كيانًا قابلًا للإشعار `$notifiable` ويجب أن يُرجع نسخة من `Illuminate\Notifications\Messages\VonageMessage`:
+إذا كان الإشعار يدعم الإرسال رسالةً نصية قصيرة، فعليك تعريف الدالة `toVonage` في صنف (class) الإشعار. ستستقبل هذه الدالة كيانًا قابلًا للإشعار `$notifiable` ويجب أن تُرجع نسخة (instance) من `Illuminate\Notifications\Messages\VonageMessage`:
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1370,7 +1370,7 @@ public function toVonage(object $notifiable): VonageMessage
 <a name="unicode-content"></a>
 #### محتوى Unicode
 
-إذا كانت رسالتك النصية ستحتوي على محارف Unicode، فعليك استدعاء التابع `unicode` عند إنشاء نسخة `VonageMessage`:
+إذا كانت رسالتك النصية ستحتوي على محارف Unicode، فعليك استدعاء الدالة `unicode` عند إنشاء نسخة (instance) `VonageMessage`:
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1389,7 +1389,7 @@ public function toVonage(object $notifiable): VonageMessage
 <a name="customizing-the-from-number"></a>
 ### تخصيص رقم المرسِل «From»
 
-إذا أردت إرسال بعض الإشعارات من رقم هاتف مختلف عن الرقم المحدد في متغير البيئة `VONAGE_SMS_FROM`، يمكنك استدعاء التابع `from` على نسخة `VonageMessage`:
+إذا أردت إرسال بعض الإشعارات من رقم هاتف مختلف عن الرقم المحدد في متغير البيئة (environment variable) `VONAGE_SMS_FROM`، يمكنك استدعاء الدالة `from` على نسخة (instance) `VonageMessage`:
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1408,7 +1408,7 @@ public function toVonage(object $notifiable): VonageMessage
 <a name="adding-a-client-reference"></a>
 ### إضافة مرجع العميل
 
-إذا أردت تتبّع التكاليف لكل مستخدم أو فريق أو عميل، يمكنك إضافة «مرجع عميل» (client reference) إلى الإشعار. ستتيح لك Vonage توليد تقارير باستخدام مرجع العميل هذا لتفهم بصورة أفضل استخدام عميل معيّن للرسائل النصية القصيرة. يمكن أن يكون مرجع العميل أي سلسلة نصية لا يتجاوز طولها 40 محرفًا:
+إذا أردت تتبّع التكاليف لكل مستخدم أو فريق أو عميل، يمكنك إضافة «مرجع عميل» (client reference) إلى الإشعار. ستتيح لك Vonage توليد تقارير باستخدام مرجع العميل هذا لتفهم بصورة أفضل استخدام عميل معيّن للرسائل النصية القصيرة. يمكن أن يكون مرجع العميل أي سلسلة نصية (string) لا يتجاوز طولها 40 محرفًا:
 
 ```php
 use Illuminate\Notifications\Messages\VonageMessage;
@@ -1427,7 +1427,7 @@ public function toVonage(object $notifiable): VonageMessage
 <a name="routing-sms-notifications"></a>
 ### توجيه إشعارات الرسائل النصية القصيرة
 
-لتوجيه إشعارات Vonage إلى رقم الهاتف الصحيح، عرّف التابع `routeNotificationForVonage` في كيانك القابل للإشعار:
+لتوجيه إشعارات Vonage إلى رقم الهاتف الصحيح، عرّف الدالة `routeNotificationForVonage` في كيانك القابل للإشعار:
 
 ```php
 <?php
@@ -1458,7 +1458,7 @@ class User extends Authenticatable
 <a name="slack-prerequisites"></a>
 ### المتطلبات المسبقة
 
-قبل إرسال إشعارات Slack، عليك تثبيت قناة إشعارات Slack عبر Composer:
+قبل إرسال إشعارات Slack، عليك تثبيت الـ Slack notification channel عبر Composer:
 
 ```shell
 composer require laravel/slack-notification-channel
@@ -1466,9 +1466,9 @@ composer require laravel/slack-notification-channel
 
 وإضافة إلى ذلك، يجب أن تنشئ [تطبيق Slack](https://api.slack.com/apps?new_app=1) (Slack App) لمساحة عمل Slack الخاصة بك.
 
-إذا كنت تحتاج فقط إلى إرسال الإشعارات إلى مساحة عمل Slack نفسها التي أُنشئ فيها التطبيق، فتأكد من أن تطبيقك يملك النطاقات (scopes) التالية: `chat:write` و`chat:write.public` و`chat:write.customize`. يمكن إضافة هذه النطاقات من تبويب إدارة التطبيق «OAuth & Permissions» داخل Slack.
+إذا كنت تحتاج فقط إلى إرسال الإشعارات إلى مساحة عمل Slack نفسها التي أُنشئ فيها التطبيق، فتأكد من أن تطبيقك يملك الـ scopes التالية: `chat:write` و`chat:write.public` و`chat:write.customize`. يمكن إضافة هذه الـ scopes من تبويب إدارة التطبيق «OAuth & Permissions» داخل Slack.
 
-بعد ذلك، انسخ «Bot User OAuth Token» الخاص بالتطبيق وضعه داخل مصفوفة الإعدادات `slack` في ملف الإعدادات `services.php` في تطبيقك. يمكنك إيجاد هذا الرمز في تبويب «OAuth & Permissions» داخل Slack:
+بعد ذلك، انسخ «Bot User OAuth Token» الخاص بالتطبيق وضعه داخل مصفوفة (array) الإعدادات `slack` في ملف الإعدادات `services.php` في تطبيقك. يمكنك إيجاد هذا الـ token في تبويب «OAuth & Permissions» داخل Slack:
 
 ```php
 'slack' => [
@@ -1482,12 +1482,12 @@ composer require laravel/slack-notification-channel
 <a name="slack-app-distribution"></a>
 #### توزيع التطبيق
 
-إذا كان تطبيقك سيرسل إشعارات إلى مساحات عمل Slack خارجية يملكها مستخدمو تطبيقك، فعليك «توزيع» تطبيقك عبر Slack. يمكن إدارة توزيع التطبيق من تبويب «Manage Distribution» الخاص بتطبيقك داخل Slack. وبعد توزيع تطبيقك، يمكنك استخدام [Socialite](/docs/{{version}}/socialite) [للحصول على رموز بوت Slack](/docs/{{version}}/socialite#slack-bot-scopes) نيابةً عن مستخدمي تطبيقك.
+إذا كان تطبيقك سيرسل إشعارات إلى مساحات عمل Slack خارجية يملكها مستخدمو تطبيقك، فعليك «توزيع» تطبيقك عبر Slack. يمكن إدارة توزيع التطبيق من تبويب «Manage Distribution» الخاص بتطبيقك داخل Slack. وبعد توزيع تطبيقك، يمكنك استخدام [Socialite](/docs/{{version}}/socialite) [للحصول على Slack Bot tokens](/docs/{{version}}/socialite#slack-bot-scopes) نيابةً عن مستخدمي تطبيقك.
 
 <a name="formatting-slack-notifications"></a>
 ### تنسيق إشعارات Slack
 
-إذا كان الإشعار يدعم الإرسال على شكل رسالة Slack، فعليك تعريف التابع `toSlack` في صنف الإشعار. سيستقبل هذا التابع كيانًا قابلًا للإشعار `$notifiable` ويجب أن يُرجع نسخة من `Illuminate\Notifications\Slack\SlackMessage`. يمكنك بناء إشعارات غنية باستخدام [واجهة Block Kit API في Slack](https://api.slack.com/block-kit). يمكن معاينة المثال التالي في [منشئ Block Kit من Slack](https://app.slack.com/block-kit-builder/T01KWS6K23Z#%7B%22blocks%22:%5B%7B%22type%22:%22header%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Invoice%20Paid%22%7D%7D,%7B%22type%22:%22context%22,%22elements%22:%5B%7B%22type%22:%22plain_text%22,%22text%22:%22Customer%20%231234%22%7D%5D%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22An%20invoice%20has%20been%20paid.%22%7D,%22fields%22:%5B%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20No:*%5Cn1000%22%7D,%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20Recipient:*%5Cntaylor@laravel.com%22%7D%5D%7D,%7B%22type%22:%22divider%22%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Congratulations!%22%7D%7D%5D%7D):
+إذا كان الإشعار يدعم الإرسال على شكل رسالة Slack، فعليك تعريف الدالة `toSlack` في صنف (class) الإشعار. ستستقبل هذه الدالة كيانًا قابلًا للإشعار `$notifiable` ويجب أن تُرجع نسخة (instance) من `Illuminate\Notifications\Slack\SlackMessage`. يمكنك بناء إشعارات غنية باستخدام [الـ Block Kit API في Slack](https://api.slack.com/block-kit). يمكن معاينة المثال التالي في [منشئ Block Kit من Slack](https://app.slack.com/block-kit-builder/T01KWS6K23Z#%7B%22blocks%22:%5B%7B%22type%22:%22header%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Invoice%20Paid%22%7D%7D,%7B%22type%22:%22context%22,%22elements%22:%5B%7B%22type%22:%22plain_text%22,%22text%22:%22Customer%20%231234%22%7D%5D%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22An%20invoice%20has%20been%20paid.%22%7D,%22fields%22:%5B%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20No:*%5Cn1000%22%7D,%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20Recipient:*%5Cntaylor@laravel.com%22%7D%5D%7D,%7B%22type%22:%22divider%22%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Congratulations!%22%7D%7D%5D%7D):
 
 ```php
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ContextBlock;
@@ -1518,9 +1518,9 @@ public function toSlack(object $notifiable): SlackMessage
 ```
 
 <a name="using-slacks-block-kit-builder-template"></a>
-#### استخدام قالب منشئ Block Kit من Slack
+#### استخدام الـ template الخاص بمنشئ Block Kit من Slack
 
-بدلًا من استخدام توابع بناء الرسائل السلسة (fluent) لإنشاء رسالة Block Kit، يمكنك تمرير حمولة JSON الخام التي يولّدها منشئ Block Kit من Slack إلى التابع `usingBlockKitTemplate`:
+بدلًا من استخدام دوال بناء الرسائل السلسة (fluent) لإنشاء رسالة Block Kit، يمكنك تمرير الـ payload الخام بصيغة JSON الذي يولّده منشئ Block Kit من Slack إلى الدالة `usingBlockKitTemplate`:
 
 ```php
 use Illuminate\Notifications\Slack\SlackMessage;
@@ -1562,7 +1562,7 @@ public function toSlack(object $notifiable): SlackMessage
 
 يوفّر نظام إشعارات Block Kit في Slack ميزات قوية [للتعامل مع تفاعل المستخدم](https://api.slack.com/interactivity/handling). للاستفادة من هذه الميزات، يجب تفعيل «Interactivity» في تطبيق Slack الخاص بك وضبط «Request URL» يشير إلى رابط URL يقدّمه تطبيقك. يمكن إدارة هذه الإعدادات من تبويب إدارة التطبيق «Interactivity & Shortcuts» داخل Slack.
 
-في المثال التالي، الذي يستخدم التابع `actionsBlock`، سترسل Slack طلب `POST` إلى «Request URL» الخاص بك بحمولة تتضمن مستخدم Slack الذي نقر الزر، ومعرّف الزر المنقور، وغير ذلك. ويمكن لتطبيقك بعدها تحديد الإجراء الذي يجب اتخاذه بناءً على الحمولة. كما يجب أن [تتحقق من أن الطلب](https://api.slack.com/authentication/verifying-requests-from-slack) صادر فعلًا من Slack:
+في المثال التالي، الذي يستخدم الدالة `actionsBlock`، سترسل Slack طلب (request) `POST` إلى «Request URL» الخاص بك بـ payload يتضمن مستخدم Slack الذي نقر الزر، ومعرّف الزر المنقور، وغير ذلك. ويمكن لتطبيقك بعدها تحديد الإجراء الذي يجب اتخاذه بناءً على الـ payload. كما يجب أن [تتحقق من أن الطلب](https://api.slack.com/authentication/verifying-requests-from-slack) صادر فعلًا من Slack:
 
 ```php
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ActionsBlock;
@@ -1597,7 +1597,7 @@ public function toSlack(object $notifiable): SlackMessage
 <a name="slack-confirmation-modals"></a>
 #### نوافذ التأكيد المنبثقة
 
-إذا أردت إلزام المستخدمين بتأكيد إجراء ما قبل تنفيذه، يمكنك استدعاء التابع `confirm` عند تعريف الزر. يقبل التابع `confirm` رسالة ودالة مغلقة (closure) تستقبل نسخة `ConfirmObject`:
+إذا أردت إلزام المستخدمين بتأكيد إجراء ما قبل تنفيذه، يمكنك استدعاء الدالة `confirm` عند تعريف الزر. تقبل الدالة `confirm` رسالة وclosure يستقبل نسخة (instance) `ConfirmObject`:
 
 ```php
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ActionsBlock;
@@ -1637,7 +1637,7 @@ public function toSlack(object $notifiable): SlackMessage
 <a name="inspecting-slack-blocks"></a>
 #### فحص كتل Slack
 
-إذا أردت أن تفحص بسرعة الكتل (blocks) التي تبنيها، يمكنك استدعاء التابع `dd` على نسخة `SlackMessage`. سيولّد التابع `dd` رابط URL إلى [منشئ Block Kit](https://app.slack.com/block-kit-builder/) في Slack ويطبعه، وهو يعرض معاينة للحمولة والإشعار في متصفحك. ويمكنك تمرير `true` إلى التابع `dd` لطباعة الحمولة الخام:
+إذا أردت أن تفحص بسرعة الكتل (blocks) التي تبنيها، يمكنك استدعاء الدالة `dd` على نسخة (instance) `SlackMessage`. ستولّد الدالة `dd` رابط URL إلى [منشئ Block Kit](https://app.slack.com/block-kit-builder/) في Slack وتطبعه، وهو يعرض معاينة للـ payload والإشعار في متصفحك. ويمكنك تمرير `true` إلى الدالة `dd` لطباعة الـ payload الخام:
 
 ```php
 return (new SlackMessage)
@@ -1649,13 +1649,13 @@ return (new SlackMessage)
 <a name="routing-slack-notifications"></a>
 ### توجيه إشعارات Slack
 
-لتوجيه إشعارات Slack إلى فريق Slack والقناة المناسبين، عرّف التابع `routeNotificationForSlack` في نموذجك القابل للإشعار. يمكن لهذا التابع إرجاع إحدى ثلاث قيم:
+لتوجيه إشعارات Slack إلى فريق Slack والـ channel المناسبين، عرّف الدالة `routeNotificationForSlack` في الـ model القابل للإشعار لديك. يمكن لهذه الدالة إرجاع إحدى ثلاث قيم:
 
-- `null`: وتعني إحالة التوجيه إلى القناة المضبوطة في الإشعار نفسه. يمكنك استخدام التابع `to` عند بناء `SlackMessage` لضبط القناة داخل الإشعار.
-- سلسلة نصية تحدد قناة Slack التي سيُرسَل إليها الإشعار، مثل `#support-channel`.
-- نسخة من `SlackRoute`، تتيح لك تحديد رمز OAuth واسم القناة، مثل `SlackRoute::make($this->slack_channel, $this->slack_token)`. يجب استخدام هذه الطريقة لإرسال الإشعارات إلى مساحات العمل الخارجية.
+- `null`: وتعني إحالة التوجيه إلى الـ channel المضبوط في الإشعار نفسه. يمكنك استخدام الدالة `to` عند بناء `SlackMessage` لضبط الـ channel داخل الإشعار.
+- سلسلة نصية (string) تحدد الـ Slack channel الذي سيُرسَل إليه الإشعار، مثل `#support-channel`.
+- نسخة (instance) من `SlackRoute`، تتيح لك تحديد OAuth token واسم الـ channel، مثل `SlackRoute::make($this->slack_channel, $this->slack_token)`. يجب استخدام هذه الطريقة لإرسال الإشعارات إلى مساحات العمل الخارجية.
 
-فمثلًا، إرجاع `#support-channel` من التابع `routeNotificationForSlack` سيرسل الإشعار إلى القناة `#support-channel` في مساحة العمل المرتبطة بـ«Bot User OAuth Token» الموجود في ملف الإعدادات `services.php` في تطبيقك:
+فمثلًا، إرجاع `#support-channel` من الدالة `routeNotificationForSlack` سيرسل الإشعار إلى الـ channel `#support-channel` في مساحة العمل المرتبطة بـ«Bot User OAuth Token» الموجود في ملف الإعدادات `services.php` في تطبيقك:
 
 ```php
 <?php
@@ -1686,9 +1686,9 @@ class User extends Authenticatable
 > [!NOTE]
 > قبل إرسال الإشعارات إلى مساحات عمل Slack الخارجية، يجب [توزيع](#slack-app-distribution) تطبيق Slack الخاص بك.
 
-بالطبع، ستحتاج كثيرًا إلى إرسال الإشعارات إلى مساحات عمل Slack التي يملكها مستخدمو تطبيقك. ولفعل ذلك، عليك أولًا الحصول على رمز Slack OAuth للمستخدم. لحسن الحظ، يتضمن [Laravel Socialite](/docs/{{version}}/socialite) مشغّل (driver) Slack الذي يتيح لك مصادقة مستخدمي تطبيقك مع Slack بسهولة و[الحصول على رمز بوت](/docs/{{version}}/socialite#slack-bot-scopes).
+بالطبع، ستحتاج كثيرًا إلى إرسال الإشعارات إلى مساحات عمل Slack التي يملكها مستخدمو تطبيقك. ولفعل ذلك، عليك أولًا الحصول على Slack OAuth token للمستخدم. لحسن الحظ، يتضمن [Laravel Socialite](/docs/{{version}}/socialite) driver خاصًا بـ Slack يتيح لك مصادقة (authentication) مستخدمي تطبيقك مع Slack بسهولة و[الحصول على bot token](/docs/{{version}}/socialite#slack-bot-scopes).
 
-وبعد الحصول على رمز البوت وتخزينه في قاعدة بيانات تطبيقك، يمكنك استخدام التابع `SlackRoute::make` لتوجيه الإشعار إلى مساحة عمل المستخدم. وإضافة إلى ذلك، سيحتاج تطبيقك على الأرجح إلى إتاحة الفرصة للمستخدم لتحديد القناة التي يجب إرسال الإشعارات إليها:
+وبعد الحصول على الـ bot token وتخزينه في قاعدة بيانات تطبيقك، يمكنك استخدام الدالة `SlackRoute::make` لتوجيه الإشعار إلى مساحة عمل المستخدم. وإضافة إلى ذلك، سيحتاج تطبيقك على الأرجح إلى إتاحة الفرصة للمستخدم لتحديد الـ channel الذي يجب إرسال الإشعارات إليه:
 
 ```php
 <?php
@@ -1715,17 +1715,17 @@ class User extends Authenticatable
 ```
 
 <a name="localizing-notifications"></a>
-## ترجمة الإشعارات
+## توطين الإشعارات
 
-يتيح لك Laravel إرسال الإشعارات بلغة محلية (locale) مختلفة عن اللغة المحلية الحالية لطلب HTTP، بل ويتذكر هذه اللغة إذا وُضع الإشعار في قائمة الانتظار.
+يتيح لك Laravel إرسال الإشعارات بلغة محلية (locale) مختلفة عن اللغة المحلية الحالية لطلب (request) HTTP، بل ويتذكر هذه اللغة إذا وُضع الإشعار في الـ queue.
 
-ولتحقيق ذلك، يوفّر الصنف `Illuminate\Notifications\Notification` التابع `locale` لضبط اللغة المطلوبة. سيتحول التطبيق إلى هذه اللغة أثناء معالجة الإشعار، ثم يعود إلى اللغة السابقة عند اكتمال المعالجة:
+ولتحقيق ذلك، يوفّر الصنف (class) `Illuminate\Notifications\Notification` الدالة `locale` لضبط اللغة المطلوبة. سيتحول التطبيق إلى هذه اللغة أثناء معالجة الإشعار، ثم يعود إلى اللغة السابقة عند اكتمال المعالجة:
 
 ```php
 $user->notify((new InvoicePaid($invoice))->locale('es'));
 ```
 
-ويمكن أيضًا ترجمة إشعارات عدة كيانات قابلة للإشعار عبر الواجهة الساكنة `Notification`:
+ويمكن أيضًا تحقيق التوطين (localization) لإشعارات عدة كيانات قابلة للإشعار عبر الـ facade `Notification`:
 
 ```php
 Notification::locale('es')->send(
@@ -1736,7 +1736,7 @@ Notification::locale('es')->send(
 <a name="user-preferred-locales"></a>
 #### اللغات المحلية المفضلة للمستخدمين
 
-تخزّن التطبيقات أحيانًا اللغة المفضلة لكل مستخدم. بتنفيذ العقد `HasLocalePreference` في نموذجك القابل للإشعار، يمكنك توجيه Laravel إلى استخدام هذه اللغة المخزّنة عند إرسال الإشعار:
+تخزّن التطبيقات أحيانًا اللغة المفضلة لكل مستخدم. بتنفيذ (implement) الـ contract `HasLocalePreference` في الـ model القابل للإشعار لديك، يمكنك توجيه Laravel إلى استخدام هذه اللغة المخزّنة عند إرسال الإشعار:
 
 ```php
 use Illuminate\Contracts\Translation\HasLocalePreference;
@@ -1753,7 +1753,7 @@ class User extends Model implements HasLocalePreference
 }
 ```
 
-وبعد تنفيذ الواجهة، سيستخدم Laravel اللغة المفضلة تلقائيًا عند إرسال الإشعارات وأصناف البريد إلى النموذج. ولذلك لا حاجة إلى استدعاء التابع `locale` عند استخدام هذه الواجهة:
+وبعد تنفيذ الواجهة (interface)، سيستخدم Laravel اللغة المفضلة تلقائيًا عند إرسال الإشعارات والـ mailables إلى الـ model. ولذلك لا حاجة إلى استدعاء الدالة `locale` عند استخدام هذه الواجهة:
 
 ```php
 $user->notify(new InvoicePaid($invoice));
@@ -1762,9 +1762,9 @@ $user->notify(new InvoicePaid($invoice));
 <a name="testing"></a>
 ## الاختبار
 
-يمكنك استخدام التابع `fake` في الواجهة الساكنة `Notification` لمنع إرسال الإشعارات. فعادةً لا يتعلق إرسال الإشعارات بالشيفرة التي تختبرها فعلًا. وفي الغالب يكفي أن تتأكد ببساطة من أن Laravel أُمر بإرسال إشعار معيّن.
+يمكنك استخدام الدالة `fake` في الـ facade `Notification` لمنع إرسال الإشعارات. فعادةً لا يتعلق إرسال الإشعارات بالشيفرة التي تختبرها فعلًا. وفي الغالب يكفي أن تتأكد ببساطة من أن Laravel أُمر بإرسال إشعار معيّن.
 
-بعد استدعاء التابع `fake` في الواجهة الساكنة `Notification`، يمكنك التأكد من صدور الأمر بإرسال الإشعارات إلى المستخدمين، بل وفحص البيانات التي استقبلتها الإشعارات:
+بعد استدعاء الدالة `fake` في الـ facade `Notification`، يمكنك التأكد من صدور الأمر بإرسال الإشعارات إلى المستخدمين، بل وفحص البيانات التي استقبلتها الإشعارات:
 
 ```php tab=Pest
 <?php
@@ -1843,7 +1843,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-يمكنك تمرير دالة مغلقة إلى التابع `assertSentTo` أو `assertNotSentTo` للتأكد من إرسال إشعار يجتاز «اختبار صحة» (truth test) معيّنًا. وإذا أُرسل إشعار واحد على الأقل يجتاز اختبار الصحة المعطى، فسينجح التأكيد:
+يمكنك تمرير closure إلى الدالة `assertSentTo` أو `assertNotSentTo` للتأكد من إرسال إشعار يجتاز «اختبار صحة» (truth test) معيّنًا. وإذا أُرسل إشعار واحد على الأقل يجتاز اختبار الصحة المعطى، فسينجح الـ assertion:
 
 ```php
 Notification::assertSentTo(
@@ -1854,25 +1854,25 @@ Notification::assertSentTo(
 );
 ```
 
-وبدلًا من ذلك، يمكنك تمرير مصفوفة بقيم الخصائص المتوقعة وسيطًا ثالثًا إلى `assertSentTo` أو `assertNotSentTo`:
+وبدلًا من ذلك، يمكنك تمرير مصفوفة (array) بقيم الخصائص (property) المتوقعة وسيطًا (argument) ثالثًا إلى `assertSentTo` أو `assertNotSentTo`:
 
 ```php
 Notification::assertSentTo($user, OrderShipped::class, ['order' => $order]);
 ```
 
-يجب أن تتطابق جميع الخصائص المحددة. تُقارَن القيم بالمساواة الصارمة، بينما تُقارَن نماذج Eloquent باستخدام تابعها `is`. ويمكنك أيضًا تمرير مصفوفة بقيم الخصائص المتوقعة وسيطًا ثانيًا إلى `assertSentOnDemand`.
+يجب أن تتطابق جميع الخصائص المحددة. تُقارَن القيم بالمساواة الصارمة، بينما تُقارَن الـ models في Eloquent باستخدام دالتها `is`. ويمكنك أيضًا تمرير مصفوفة بقيم الخصائص المتوقعة وسيطًا ثانيًا إلى `assertSentOnDemand`.
 
 <a name="testing-on-demand-notifications"></a>
 #### الإشعارات عند الطلب
 
-إذا كانت الشيفرة التي تختبرها ترسل [إشعارات عند الطلب](#on-demand-notifications)، فيمكنك اختبار إرسال الإشعار عند الطلب عبر التابع `assertSentOnDemand`:
+إذا كانت الشيفرة التي تختبرها ترسل [إشعارات عند الطلب](#on-demand-notifications)، فيمكنك اختبار إرسال الإشعار عند الطلب عبر الدالة `assertSentOnDemand`:
 
 ```php
 Notification::assertSentOnDemand(OrderShipped::class);
 Notification::assertSentOnDemandOnce(OrderShipped::class);
 ```
 
-بتمرير دالة مغلقة وسيطًا ثانيًا إلى التابع `assertSentOnDemand`، يمكنك معرفة ما إذا كان الإشعار عند الطلب قد أُرسل إلى عنوان «المسار» الصحيح:
+بتمرير closure وسيطًا (argument) ثانيًا إلى الدالة `assertSentOnDemand`، يمكنك معرفة ما إذا كان الإشعار عند الطلب قد أُرسل إلى عنوان الـ route الصحيح:
 
 ```php
 Notification::assertSentOnDemand(
@@ -1889,7 +1889,7 @@ Notification::assertSentOnDemand(
 <a name="notification-sending-event"></a>
 #### حدث بدء إرسال الإشعار
 
-عند بدء إرسال إشعار، يطلق نظام الإشعارات الحدث `Illuminate\Notifications\Events\NotificationSending`. ويحتوي هذا الحدث على الكيان «القابل للإشعار» ونسخة الإشعار نفسها. يمكنك إنشاء [مستمعي أحداث](/docs/{{version}}/events) لهذا الحدث داخل تطبيقك:
+عند بدء إرسال إشعار، يعمل نظام الإشعارات dispatch للحدث (event) `Illuminate\Notifications\Events\NotificationSending`. ويحتوي هذا الحدث على الكيان «القابل للإشعار» ونسخة (instance) الإشعار نفسها. يمكنك إنشاء [الـ event listeners](/docs/{{version}}/events) لهذا الحدث داخل تطبيقك:
 
 ```php
 use Illuminate\Notifications\Events\NotificationSending;
@@ -1906,7 +1906,7 @@ class CheckNotificationStatus
 }
 ```
 
-لن يُرسَل الإشعار إذا أرجع مستمع الحدث `NotificationSending` القيمة `false` من تابعه `handle`:
+لن يُرسَل الإشعار إذا أرجع الـ event listener الخاص بالحدث `NotificationSending` القيمة `false` من دالته `handle`:
 
 ```php
 /**
@@ -1918,7 +1918,7 @@ public function handle(NotificationSending $event): bool
 }
 ```
 
-داخل مستمع الحدث، يمكنك الوصول إلى الخصائص `notifiable` و`notification` و`channel` في الحدث لمعرفة المزيد عن مستلم الإشعار أو عن الإشعار نفسه:
+داخل الـ event listener، يمكنك الوصول إلى الخصائص (property) `notifiable` و`notification` و`channel` في الحدث لمعرفة المزيد عن مستلم الإشعار أو عن الإشعار نفسه:
 
 ```php
 /**
@@ -1935,7 +1935,7 @@ public function handle(NotificationSending $event): void
 <a name="notification-sent-event"></a>
 #### حدث اكتمال إرسال الإشعار
 
-بعد إرسال إشعار، يطلق نظام الإشعارات [الحدث](/docs/{{version}}/events) `Illuminate\Notifications\Events\NotificationSent`. ويحتوي هذا الحدث على الكيان «القابل للإشعار» ونسخة الإشعار نفسها. يمكنك إنشاء [مستمعي أحداث](/docs/{{version}}/events) لهذا الحدث داخل تطبيقك:
+بعد إرسال إشعار، يعمل نظام الإشعارات dispatch لـ[الحدث](/docs/{{version}}/events) (event) `Illuminate\Notifications\Events\NotificationSent`. ويحتوي هذا الحدث على الكيان «القابل للإشعار» ونسخة (instance) الإشعار نفسها. يمكنك إنشاء [الـ event listeners](/docs/{{version}}/events) لهذا الحدث داخل تطبيقك:
 
 ```php
 use Illuminate\Notifications\Events\NotificationSent;
@@ -1952,7 +1952,7 @@ class LogNotification
 }
 ```
 
-داخل مستمع الحدث، يمكنك الوصول إلى الخصائص `notifiable` و`notification` و`channel` و`response` في الحدث لمعرفة المزيد عن مستلم الإشعار أو عن الإشعار نفسه:
+داخل الـ event listener، يمكنك الوصول إلى الخصائص (property) `notifiable` و`notification` و`channel` و`response` في الحدث لمعرفة المزيد عن مستلم الإشعار أو عن الإشعار نفسه:
 
 ```php
 /**
@@ -1968,11 +1968,11 @@ public function handle(NotificationSent $event): void
 ```
 
 <a name="custom-channels"></a>
-## القنوات المخصصة
+## الـ channels المخصصة
 
-يأتي Laravel مع عدد قليل من قنوات الإشعارات، لكنك قد ترغب في كتابة مشغّلات (drivers) خاصة بك لتسليم الإشعارات عبر قنوات أخرى. وLaravel يجعل ذلك بسيطًا. للبدء، عرّف صنفًا يحتوي على التابع `send`. يجب أن يستقبل التابع وسيطين: `$notifiable` و`$notification`.
+يأتي Laravel مع عدد قليل من الـ notification channels، لكنك قد ترغب في كتابة drivers خاصة بك لتسليم الإشعارات عبر channels أخرى. وLaravel يجعل ذلك بسيطًا. للبدء، عرّف صنفًا (class) يحتوي على الدالة `send`. يجب أن تستقبل الدالة وسيطين (argument): `$notifiable` و`$notification`.
 
-داخل التابع `send`، يمكنك استدعاء توابع الإشعار لجلب كائن رسالة تفهمه قناتك، ثم إرسال الإشعار إلى النسخة `$notifiable` بالطريقة التي تراها:
+داخل الدالة `send`، يمكنك استدعاء دوال (method) الإشعار لجلب كائن (object) رسالة يفهمه الـ channel، ثم إرسال الإشعار إلى النسخة (instance) `$notifiable` بالطريقة التي تراها:
 
 ```php
 <?php
@@ -1995,7 +1995,7 @@ class VoiceChannel
 }
 ```
 
-بعد تعريف صنف قناة الإشعارات، يمكنك إرجاع اسم الصنف من التابع `via` في أي من إشعاراتك. في هذا المثال، يمكن للتابع `toVoice` في إشعارك أن يُرجع أي كائن تختاره لتمثيل الرسائل الصوتية. فمثلًا، يمكنك تعريف صنفك `VoiceMessage` لتمثيل هذه الرسائل:
+بعد تعريف صنف الـ notification channel، يمكنك إرجاع اسم الصنف من الدالة `via` في أي من إشعاراتك. في هذا المثال، يمكن للدالة `toVoice` في إشعارك أن تُرجع أي كائن تختاره لتمثيل الرسائل الصوتية. فمثلًا، يمكنك تعريف صنفك `VoiceMessage` لتمثيل هذه الرسائل:
 
 ```php
 <?php

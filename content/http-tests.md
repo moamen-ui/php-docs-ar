@@ -2,26 +2,26 @@
 
 - [مقدمة](#introduction)
 - [إرسال الطلبات](#making-requests)
-    - [تخصيص ترويسات الطلب](#customizing-request-headers)
-    - [ملفات تعريف الارتباط](#cookies)
-    - [الجلسة / المصادقة](#session-and-authentication)
+    - [تخصيص الـ headers الخاصة بالطلب](#customizing-request-headers)
+    - [الـ cookies](#cookies)
+    - [الـ session / المصادقة](#session-and-authentication)
     - [تصحيح أخطاء الاستجابات](#debugging-responses)
     - [معالجة الاستثناءات](#exception-handling)
-- [اختبار واجهات JSON البرمجية](#testing-json-apis)
+- [اختبار JSON APIs](#testing-json-apis)
     - [اختبار JSON بأسلوب سلس](#fluent-json-testing)
 - [اختبار رفع الملفات](#testing-file-uploads)
-- [اختبار العروض](#testing-views)
-    - [تصيير Blade والمكوّنات](#rendering-blade-and-components)
-- [تخزين المسارات مؤقتًا](#caching-routes)
-- [التأكيدات المتاحة](#available-assertions)
-    - [تأكيدات الاستجابة](#response-assertions)
-    - [تأكيدات المصادقة](#authentication-assertions)
-    - [تأكيدات التحقق من الصحة](#validation-assertions)
+- [اختبار الـ views](#testing-views)
+    - [عمل render لـ Blade والـ components](#rendering-blade-and-components)
+- [حفظ الـ routes في الـ cache](#caching-routes)
+- [الـ assertions المتاحة](#available-assertions)
+    - [الـ assertions الخاصة بالاستجابة](#response-assertions)
+    - [الـ assertions الخاصة بالمصادقة](#authentication-assertions)
+    - [الـ assertions الخاصة بالتحقق](#validation-assertions)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يوفّر Laravel واجهة برمجية سلسة (fluent) جدًا لإرسال طلبات HTTP إلى تطبيقك وفحص الاستجابات. فمثلًا، ألقِ نظرة على اختبار الميزة (feature test) المعرّف أدناه:
+يوفّر Laravel API سلسًا (fluent) جدًا لإرسال طلبات (request) HTTP إلى تطبيقك وفحص الاستجابات (response). فمثلًا، ألقِ نظرة على اختبار الميزة (feature test) المعرّف أدناه:
 
 ```php tab=Pest
 <?php
@@ -54,14 +54,14 @@ class ExampleTest extends TestCase
 }
 ```
 
-يرسل التابع `get` طلب `GET` إلى التطبيق، بينما يتأكد التابع `assertStatus` من أن الاستجابة المُرجَعة ينبغي أن تحمل رمز حالة HTTP المعطى. وإضافة إلى هذا التأكيد البسيط، يحتوي Laravel أيضًا على مجموعة متنوعة من التأكيدات (assertions) لفحص ترويسات الاستجابة ومحتواها وبنية JSON وغير ذلك.
+ترسل الدالة `get` طلب `GET` إلى التطبيق، بينما تتأكد الدالة `assertStatus` من أن الاستجابة المُرجَعة ينبغي أن تحمل رمز حالة HTTP المعطى. وإضافة إلى هذا الـ assertion البسيط، يحتوي Laravel أيضًا على مجموعة متنوعة من الـ assertions لفحص الـ headers الخاصة بالاستجابة ومحتواها وبنية JSON وغير ذلك.
 
 <a name="making-requests"></a>
 ## إرسال الطلبات
 
-لإرسال طلب إلى تطبيقك، يمكنك استدعاء أحد التوابع `get` أو `post` أو `put` أو `patch` أو `delete` داخل اختبارك. لا ترسل هذه التوابع في الحقيقة طلب HTTP «حقيقيًا» إلى تطبيقك، بل يُحاكى طلب الشبكة بأكمله داخليًا.
+لإرسال طلب (request) إلى تطبيقك، يمكنك استدعاء إحدى الدوال `get` أو `post` أو `put` أو `patch` أو `delete` داخل اختبارك. لا ترسل هذه الدوال في الحقيقة طلب HTTP «حقيقيًا» إلى تطبيقك، بل يُحاكى طلب الشبكة بأكمله داخليًا.
 
-وبدلًا من إرجاع نسخة من `Illuminate\Http\Response`، تُرجع توابع طلبات الاختبار نسخة من `Illuminate\Testing\TestResponse`، التي توفّر [مجموعة متنوعة من التأكيدات المفيدة](#available-assertions) تتيح لك فحص استجابات تطبيقك:
+وبدلًا من إرجاع نسخة (instance) من `Illuminate\Http\Response`، تُرجع دوال طلبات الاختبار نسخة من `Illuminate\Testing\TestResponse`، التي توفّر [مجموعة متنوعة من الـ assertions المفيدة](#available-assertions) تتيح لك فحص استجابات (response) تطبيقك:
 
 ```php tab=Pest
 <?php
@@ -94,15 +94,15 @@ class ExampleTest extends TestCase
 }
 ```
 
-وعمومًا، ينبغي أن يرسل كل اختبار من اختباراتك طلبًا واحدًا فقط إلى تطبيقك. فقد يحدث سلوك غير متوقع إذا نُفّذت عدة طلبات داخل تابع اختبار واحد.
+وعمومًا، ينبغي أن يرسل كل اختبار من اختباراتك طلبًا واحدًا فقط إلى تطبيقك. فقد يحدث سلوك غير متوقع إذا نُفّذت عدة طلبات داخل دالة اختبار واحدة.
 
 > [!NOTE]
-> لتسهيل العمل، تُعطَّل البرمجية الوسيطة (middleware) الخاصة بـCSRF تلقائيًا عند تشغيل الاختبارات.
+> لتسهيل العمل، يُعطَّل الـ middleware الخاص بـ CSRF تلقائيًا عند تشغيل الاختبارات.
 
 <a name="customizing-request-headers"></a>
-### تخصيص ترويسات الطلب
+### تخصيص الـ headers الخاصة بالطلب
 
-يمكنك استخدام التابع `withHeaders` لتخصيص ترويسات الطلب قبل إرساله إلى التطبيق. يتيح لك هذا التابع إضافة أي ترويسات مخصصة تريدها إلى الطلب:
+يمكنك استخدام الدالة `withHeaders` لتخصيص الـ headers الخاصة بالطلب (request) قبل إرساله إلى التطبيق. تتيح لك هذه الدالة إضافة أي headers مخصصة تريدها إلى الطلب:
 
 ```php tab=Pest
 <?php
@@ -140,9 +140,9 @@ class ExampleTest extends TestCase
 ```
 
 <a name="cookies"></a>
-### ملفات تعريف الارتباط
+### الـ cookies
 
-يمكنك استخدام التابع `withCookie` أو التابع `withCookies` لتعيين قيم ملفات تعريف الارتباط (cookies) قبل إرسال الطلب. يقبل التابع `withCookie` اسم ملف تعريف الارتباط وقيمته وسيطين، بينما يقبل التابع `withCookies` مصفوفة من أزواج الاسم / القيمة:
+يمكنك استخدام الدالة `withCookie` أو الدالة `withCookies` لتعيين قيم الـ cookies قبل إرسال الطلب (request). تقبل الدالة `withCookie` اسم الـ cookie وقيمته وسيطين (argument)، بينما تقبل الدالة `withCookies` مصفوفة (array) من أزواج الاسم / القيمة:
 
 ```php tab=Pest
 <?php
@@ -183,9 +183,9 @@ class ExampleTest extends TestCase
 ```
 
 <a name="session-and-authentication"></a>
-### الجلسة / المصادقة
+### الـ session / المصادقة
 
-يوفّر Laravel عدة توابع مساعدة للتعامل مع الجلسة (session) أثناء اختبارات HTTP. أولًا، يمكنك ضبط بيانات الجلسة على مصفوفة معطاة باستخدام التابع `withSession`. وهذا مفيد لملء الجلسة بالبيانات قبل إرسال طلب إلى تطبيقك:
+يوفّر Laravel عدة helpers للتعامل مع الـ session أثناء اختبارات HTTP. أولًا، يمكنك ضبط بيانات الـ session على مصفوفة (array) معطاة باستخدام الدالة `withSession`. وهذا مفيد لملء الـ session بالبيانات قبل إرسال طلب (request) إلى تطبيقك:
 
 ```php tab=Pest
 <?php
@@ -215,7 +215,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-تُستخدم جلسة Laravel عادةً للحفاظ على حالة المستخدم المصادَق عليه حاليًا. لذلك يوفّر التابع المساعد `actingAs` طريقة بسيطة لمصادقة مستخدم معيّن بوصفه المستخدم الحالي. فمثلًا، يمكننا استخدام [مصنع نماذج (model factory)](/docs/{{version}}/eloquent-factories) لتوليد مستخدم ومصادقته:
+يُستخدم الـ session في Laravel عادةً للحفاظ على حالة (state) المستخدم المصادَق عليه حاليًا. لذلك يوفّر الـ helper `actingAs` طريقة بسيطة لمصادقة (authentication) مستخدم معيّن بوصفه المستخدم الحالي. فمثلًا، يمكننا استخدام [الـ model factory](/docs/{{version}}/eloquent-factories) لتوليد مستخدم ومصادقته:
 
 ```php tab=Pest
 <?php
@@ -256,13 +256,13 @@ class ExampleTest extends TestCase
 }
 ```
 
-ويمكنك أيضًا تحديد الحارس (guard) الذي ينبغي استخدامه لمصادقة المستخدم المعطى بتمرير اسم الحارس وسيطًا ثانيًا إلى التابع `actingAs`. وسيصبح الحارس الممرَّر إلى التابع `actingAs` أيضًا هو الحارس الافتراضي طوال مدة الاختبار:
+ويمكنك أيضًا تحديد الـ guard الذي ينبغي استخدامه لمصادقة المستخدم المعطى بتمرير اسم الـ guard وسيطًا (argument) ثانيًا إلى الدالة `actingAs`. وسيصبح الـ guard الممرَّر إلى الدالة `actingAs` أيضًا هو الـ guard الافتراضي طوال مدة الاختبار:
 
 ```php
 $this->actingAs($user, 'web');
 ```
 
-وإذا أردت التأكد من أن الطلب غير مصادَق عليه، فيمكنك استخدام التابع `actingAsGuest`:
+وإذا أردت التأكد من أن الطلب غير مصادَق عليه، فيمكنك استخدام الدالة `actingAsGuest`:
 
 ```php
 $this->actingAsGuest();
@@ -271,7 +271,7 @@ $this->actingAsGuest();
 <a name="debugging-responses"></a>
 ### تصحيح أخطاء الاستجابات
 
-بعد إرسال طلب اختبار إلى تطبيقك، يمكن استخدام التوابع `dump` و`dumpHeaders` و`dumpSession` لفحص محتويات الاستجابة وتصحيح أخطائها:
+بعد إرسال طلب (request) اختبار إلى تطبيقك، يمكن استخدام الدوال `dump` و`dumpHeaders` و`dumpSession` لفحص محتويات الاستجابة (response) وتصحيح أخطائها:
 
 ```php tab=Pest
 <?php
@@ -308,7 +308,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-وبدلًا من ذلك، يمكنك استخدام التوابع `dd` و`ddHeaders` و`ddBody` و`ddJson` و`ddSession` لعرض معلومات عن الاستجابة ثم إيقاف التنفيذ:
+وبدلًا من ذلك، يمكنك استخدام الدوال `dd` و`ddHeaders` و`ddBody` و`ddJson` و`ddSession` لعرض معلومات عن الاستجابة ثم إيقاف التنفيذ:
 
 ```php tab=Pest
 <?php
@@ -352,7 +352,7 @@ class ExampleTest extends TestCase
 <a name="exception-handling"></a>
 ### معالجة الاستثناءات
 
-قد تحتاج أحيانًا إلى اختبار أن تطبيقك يرمي استثناءً معيّنًا. ولتحقيق ذلك، يمكنك استخدام «بديل وهمي» (fake) لمعالج الاستثناءات عبر الواجهة الساكنة (facade) `Exceptions`. وبعد إحلال البديل الوهمي محل معالج الاستثناءات، يمكنك استخدام التابعين `assertReported` و`assertNotReported` لإجراء تأكيدات على الاستثناءات التي رُميت أثناء الطلب:
+قد تحتاج أحيانًا إلى اختبار أن تطبيقك يرمي استثناءً (exception) معيّنًا. ولتحقيق ذلك، يمكنك عمل fake لمعالج الاستثناءات عبر الـ facade `Exceptions`. وبعد عمل fake لمعالج الاستثناءات، يمكنك استخدام الدالتين `assertReported` و`assertNotReported` لإجراء assertions على الاستثناءات التي رُميت أثناء الطلب (request):
 
 ```php tab=Pest
 <?php
@@ -406,7 +406,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-يمكن استخدام التابعين `assertNotReported` و`assertNothingReported` للتأكد من أن استثناءً معيّنًا لم يُرمَ أثناء الطلب، أو من أنه لم يُرمَ أي استثناء:
+يمكن استخدام الدالتين `assertNotReported` و`assertNothingReported` للتأكد من أن استثناءً معيّنًا لم يُرمَ أثناء الطلب، أو من أنه لم يُرمَ أي استثناء:
 
 ```php
 Exceptions::assertNotReported(InvalidOrderException::class);
@@ -414,19 +414,19 @@ Exceptions::assertNotReported(InvalidOrderException::class);
 Exceptions::assertNothingReported();
 ```
 
-ويمكنك تعطيل معالجة الاستثناءات كليًا لطلب معيّن باستدعاء التابع `withoutExceptionHandling` قبل إرسال طلبك:
+ويمكنك تعطيل معالجة الاستثناءات كليًا لطلب معيّن باستدعاء الدالة `withoutExceptionHandling` قبل إرسال طلبك:
 
 ```php
 $response = $this->withoutExceptionHandling()->get('/');
 ```
 
-وإضافة إلى ذلك، إذا أردت التأكد من أن تطبيقك لا يستخدم ميزات أصبحت مهملة (deprecated) في لغة PHP أو في المكتبات التي يستخدمها تطبيقك، فيمكنك استدعاء التابع `withoutDeprecationHandling` قبل إرسال طلبك. وعند تعطيل معالجة الميزات المهملة، تُحوَّل تحذيرات الإهمال إلى استثناءات، فيفشل اختبارك:
+وإضافة إلى ذلك، إذا أردت التأكد من أن تطبيقك لا يستخدم ميزات أصبحت مهملة (deprecated) في لغة PHP أو في المكتبات التي يستخدمها تطبيقك، فيمكنك استدعاء الدالة `withoutDeprecationHandling` قبل إرسال طلبك. وعند تعطيل معالجة الميزات المهملة، تُحوَّل تحذيرات الإهمال إلى استثناءات، فيفشل اختبارك:
 
 ```php
 $response = $this->withoutDeprecationHandling()->get('/');
 ```
 
-يمكن استخدام التابع `assertThrows` للتأكد من أن الشيفرة داخل دالة مغلقة (closure) معطاة ترمي استثناءً من النوع المحدد:
+يمكن استخدام الدالة `assertThrows` للتأكد من أن الشيفرة داخل closure معطى ترمي استثناءً من النوع (type) المحدد:
 
 ```php
 $this->assertThrows(
@@ -435,7 +435,7 @@ $this->assertThrows(
 );
 ```
 
-وإذا أردت فحص الاستثناء المرمي وإجراء تأكيدات عليه، فيمكنك تمرير دالة مغلقة وسيطًا ثانيًا إلى التابع `assertThrows`:
+وإذا أردت فحص الاستثناء المرمي وإجراء assertions عليه، فيمكنك تمرير closure وسيطًا (argument) ثانيًا إلى الدالة `assertThrows`:
 
 ```php
 $this->assertThrows(
@@ -444,16 +444,16 @@ $this->assertThrows(
 );
 ```
 
-يمكن استخدام التابع `assertDoesntThrow` للتأكد من أن الشيفرة داخل دالة مغلقة معطاة لا ترمي أي استثناء:
+يمكن استخدام الدالة `assertDoesntThrow` للتأكد من أن الشيفرة داخل closure معطى لا ترمي أي استثناء:
 
 ```php
 $this->assertDoesntThrow(fn () => (new ProcessOrder)->execute());
 ```
 
 <a name="testing-json-apis"></a>
-## اختبار واجهات JSON البرمجية
+## اختبار JSON APIs
 
-يوفّر Laravel أيضًا عدة توابع مساعدة لاختبار واجهات JSON البرمجية واستجاباتها. فمثلًا، يمكن استخدام التوابع `json` و`getJson` و`postJson` و`putJson` و`patchJson` و`deleteJson` و`optionsJson` لإرسال طلبات JSON بأفعال HTTP مختلفة. كما يمكنك بسهولة تمرير البيانات والترويسات إلى هذه التوابع. ولنبدأ بكتابة اختبار يرسل طلب `POST` إلى `/api/user` ويتأكد من أن بيانات JSON المتوقعة قد أُرجعت:
+يوفّر Laravel أيضًا عدة helpers لاختبار الـ JSON APIs واستجاباتها (response). فمثلًا، يمكن استخدام الدوال `json` و`getJson` و`postJson` و`putJson` و`patchJson` و`deleteJson` و`optionsJson` لإرسال طلبات (request) JSON بطرق HTTP (HTTP method) مختلفة. كما يمكنك بسهولة تمرير البيانات والـ headers إلى هذه الدوال. ولنبدأ بكتابة اختبار يرسل طلب `POST` إلى `/api/user` ويتأكد من أن بيانات JSON المتوقعة قد أُرجعت:
 
 ```php tab=Pest
 <?php
@@ -494,7 +494,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-وإضافة إلى ذلك، يمكن الوصول إلى بيانات استجابة JSON كأنها متغيرات مصفوفة على الاستجابة، مما يسهّل عليك فحص القيم الفردية المُرجَعة داخل استجابة JSON:
+وإضافة إلى ذلك، يمكن الوصول إلى بيانات استجابة JSON كأنها متغيرات (variable) مصفوفة (array) على الاستجابة، مما يسهّل عليك فحص القيم الفردية المُرجَعة داخل استجابة JSON:
 
 ```php tab=Pest
 expect($response['created'])->toBeTrue();
@@ -505,12 +505,12 @@ $this->assertTrue($response['created']);
 ```
 
 > [!NOTE]
-> يحوّل التابع `assertJson` الاستجابة إلى مصفوفة ليتحقق من وجود المصفوفة المعطاة داخل استجابة JSON التي أرجعها التطبيق. وبذلك، إذا كانت هناك خصائص أخرى في استجابة JSON، فسيظل هذا الاختبار ينجح ما دام المقطع المعطى موجودًا.
+> تحوّل الدالة `assertJson` الاستجابة إلى مصفوفة ليتحقق من وجود المصفوفة المعطاة داخل استجابة JSON التي أرجعها التطبيق. وبذلك، إذا كانت هناك خصائص (property) أخرى في استجابة JSON، فسيظل هذا الاختبار ينجح ما دام المقطع المعطى موجودًا.
 
 <a name="verifying-exact-match"></a>
 #### التأكد من تطابق JSON تطابقًا تامًا
 
-كما ذُكر سابقًا، يمكن استخدام التابع `assertJson` للتأكد من وجود مقطع من JSON داخل استجابة JSON. وإذا أردت التحقق من أن مصفوفة معطاة **تطابق تمامًا** JSON الذي أرجعه تطبيقك، فينبغي أن تستخدم التابع `assertExactJson`:
+كما ذُكر سابقًا، يمكن استخدام الدالة `assertJson` للتأكد من وجود مقطع من JSON داخل استجابة (response) JSON. وإذا أردت التحقق من أن مصفوفة (array) معطاة **تطابق تمامًا** JSON الذي أرجعه تطبيقك، فينبغي أن تستخدم الدالة `assertExactJson`:
 
 ```php tab=Pest
 <?php
@@ -554,7 +554,7 @@ class ExampleTest extends TestCase
 <a name="verifying-json-paths"></a>
 #### التأكد من مسارات JSON
 
-إذا أردت التحقق من أن استجابة JSON تحتوي على البيانات المعطاة عند مسار محدد، فينبغي أن تستخدم التابع `assertJsonPath`:
+إذا أردت التحقق من أن استجابة (response) JSON تحتوي على البيانات المعطاة عند مسار محدد، فينبغي أن تستخدم الدالة `assertJsonPath`:
 
 ```php tab=Pest
 <?php
@@ -591,13 +591,13 @@ class ExampleTest extends TestCase
 }
 ```
 
-يقبل التابع `assertJsonPath` أيضًا دالة مغلقة، يمكن استخدامها لتحدّد ديناميكيًا ما إذا كان ينبغي أن ينجح التأكيد:
+تقبل الدالة `assertJsonPath` أيضًا closure، يمكن استخدامه ليحدّد ديناميكيًا ما إذا كان ينبغي أن ينجح الـ assertion:
 
 ```php
 $response->assertJsonPath('team.owner.name', fn (string $name) => strlen($name) >= 3);
 ```
 
-وإذا احتجت إلى التأكد من عدة مسارات JSON دفعة واحدة، فيمكنك استخدام التابع `assertJsonPaths`. ويمكن أن تكون القيمة المتوقعة لكل مسار دالة مغلقة أيضًا:
+وإذا احتجت إلى التأكد من عدة مسارات JSON دفعة واحدة، فيمكنك استخدام الدالة `assertJsonPaths`. ويمكن أن تكون القيمة المتوقعة لكل مسار closure أيضًا:
 
 ```php
 $response->assertJsonPaths([
@@ -607,7 +607,7 @@ $response->assertJsonPaths([
 ]);
 ```
 
-ويمكنك استخدام التابع `assertJsonMissingPaths` للتأكد من غياب عدة مسارات JSON من الاستجابة:
+ويمكنك استخدام الدالة `assertJsonMissingPaths` للتأكد من غياب عدة مسارات JSON من الاستجابة:
 
 ```php
 $response->assertJsonMissingPaths([
@@ -619,7 +619,7 @@ $response->assertJsonMissingPaths([
 <a name="fluent-json-testing"></a>
 ### اختبار JSON بأسلوب سلس
 
-يقدّم Laravel أيضًا طريقة أنيقة لاختبار استجابات JSON في تطبيقك بأسلوب سلس (fluent). للبدء، مرّر دالة مغلقة إلى التابع `assertJson`. ستُستدعى هذه الدالة وتُمرَّر إليها نسخة من `Illuminate\Testing\Fluent\AssertableJson` يمكن استخدامها لإجراء تأكيدات على JSON الذي أرجعه تطبيقك. يمكن استخدام التابع `where` لإجراء تأكيدات على سمة معيّنة في JSON، بينما يمكن استخدام التابع `missing` للتأكد من غياب سمة معيّنة من JSON:
+يقدّم Laravel أيضًا طريقة أنيقة لاختبار استجابات (response) JSON في تطبيقك بأسلوب سلس (fluent). للبدء، مرّر closure إلى الدالة `assertJson`. سيُستدعى هذا الـ closure وتُمرَّر إليه نسخة (instance) من `Illuminate\Testing\Fluent\AssertableJson` يمكن استخدامها لإجراء assertions على JSON الذي أرجعه تطبيقك. يمكن استخدام الدالة `where` لإجراء assertions على سمة (attribute) معيّنة في JSON، بينما يمكن استخدام الدالة `missing` للتأكد من غياب سمة معيّنة من JSON:
 
 ```php tab=Pest
 use Illuminate\Testing\Fluent\AssertableJson;
@@ -661,18 +661,18 @@ public function test_fluent_json(): void
 }
 ```
 
-#### فهم التابع `etc`
+#### فهم الدالة `etc`
 
-في المثال أعلاه، ربما لاحظت أننا استدعينا التابع `etc` في نهاية سلسلة التأكيدات. يُعلم هذا التابع Laravel بأنه قد توجد سمات أخرى في كائن JSON. وإذا لم يُستخدم التابع `etc`، فسيفشل الاختبار إذا وُجدت في كائن JSON سمات أخرى لم تُجرِ عليها تأكيدات.
+في المثال أعلاه، ربما لاحظت أننا استدعينا الدالة `etc` في نهاية سلسلة الـ assertions. تُعلم هذه الدالة Laravel بأنه قد توجد سمات (attribute) أخرى في كائن (object) JSON. وإذا لم تُستخدم الدالة `etc`، فسيفشل الاختبار إذا وُجدت في كائن JSON سمات أخرى لم تُجرِ عليها assertions.
 
-والغاية من هذا السلوك حمايتك من كشف معلومات حساسة في استجابات JSON دون قصد، بإجبارك إما على إجراء تأكيد صريح على السمة، وإما على السماح صراحةً بسمات إضافية عبر التابع `etc`.
+والغاية من هذا السلوك حمايتك من كشف معلومات حساسة في استجابات (response) JSON دون قصد، بإجبارك إما على إجراء assertion صريح على السمة، وإما على السماح صراحةً بسمات إضافية عبر الدالة `etc`.
 
-ومع ذلك، ينبغي أن تعلم أن عدم تضمين التابع `etc` في سلسلة التأكيدات لا يضمن عدم إضافة سمات أخرى إلى المصفوفات المتداخلة داخل كائن JSON. فالتابع `etc` يضمن فقط عدم وجود سمات إضافية عند مستوى التداخل الذي يُستدعى فيه التابع `etc`.
+ومع ذلك، ينبغي أن تعلم أن عدم تضمين الدالة `etc` في سلسلة الـ assertions لا يضمن عدم إضافة سمات أخرى إلى المصفوفات (array) المتداخلة (nested) داخل كائن JSON. فالدالة `etc` تضمن فقط عدم وجود سمات إضافية عند مستوى التداخل الذي تُستدعى فيه الدالة `etc`.
 
 <a name="asserting-json-attribute-presence-and-absence"></a>
 #### التأكد من وجود السمات / غيابها
 
-للتأكد من وجود سمة أو غيابها، يمكنك استخدام التابعين `has` و`missing`:
+للتأكد من وجود سمة (attribute) أو غيابها، يمكنك استخدام الدالتين `has` و`missing`:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -681,7 +681,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-وإضافة إلى ذلك، يتيح التابعان `hasAll` و`missingAll` التأكد من وجود عدة سمات أو غيابها في وقت واحد:
+وإضافة إلى ذلك، تتيح الدالتان `hasAll` و`missingAll` التأكد من وجود عدة سمات أو غيابها في وقت واحد:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -690,7 +690,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-ويمكنك استخدام التابع `hasAny` لتحديد ما إذا كانت سمة واحدة على الأقل من قائمة معطاة موجودة:
+ويمكنك استخدام الدالة `hasAny` لتحديد ما إذا كانت سمة واحدة على الأقل من قائمة معطاة موجودة:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -702,7 +702,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 <a name="asserting-against-json-collections"></a>
 #### التأكد من مجموعات JSON
 
-كثيرًا ما يُرجع مسارك استجابة JSON تحتوي على عدة عناصر، مثل عدة مستخدمين:
+كثيرًا ما يُرجع الـ route في تطبيقك استجابة (response) JSON تحتوي على عدة عناصر، مثل عدة مستخدمين:
 
 ```php
 Route::get('/users', function () {
@@ -710,7 +710,7 @@ Route::get('/users', function () {
 });
 ```
 
-في هذه الحالات، يمكننا استخدام التابع `has` من كائن JSON السلس لإجراء تأكيدات على المستخدمين الموجودين في الاستجابة. فمثلًا، لنتأكد من أن استجابة JSON تحتوي على ثلاثة مستخدمين. بعد ذلك سنجري بعض التأكيدات على المستخدم الأول في المجموعة باستخدام التابع `first`. يقبل التابع `first` دالة مغلقة تتلقى كائن JSON آخر قابلًا للتأكيد، يمكننا استخدامه لإجراء تأكيدات على الكائن الأول في مجموعة JSON:
+في هذه الحالات، يمكننا استخدام الدالة `has` من كائن (object) JSON السلس لإجراء assertions على المستخدمين الموجودين في الاستجابة. فمثلًا، لنتأكد من أن استجابة JSON تحتوي على ثلاثة مستخدمين. بعد ذلك سنجري بعض الـ assertions على المستخدم الأول في المجموعة باستخدام الدالة `first`. تقبل الدالة `first` closure يتلقى سلسلة JSON نصية (string) أخرى يمكن إجراء assertions عليها، يمكننا استخدامها لإجراء assertions على الكائن الأول في مجموعة JSON:
 
 ```php
 $response
@@ -726,7 +726,7 @@ $response
     );
 ```
 
-وإذا أردت إجراء التأكيدات نفسها على كل عنصر في مجموعة JSON، فيمكنك استخدام التابع `each`:
+وإذا أردت إجراء الـ assertions نفسها على كل عنصر في مجموعة JSON، فيمكنك استخدام الدالة `each`:
 
 ```php
 $response
@@ -743,9 +743,9 @@ $response
 ```
 
 <a name="scoping-json-collection-assertions"></a>
-#### تحديد نطاق تأكيدات مجموعات JSON
+#### تحديد نطاق الـ assertions الخاصة بمجموعات JSON
 
-أحيانًا تُرجع مسارات تطبيقك مجموعات JSON مسندة إلى مفاتيح مسمّاة:
+أحيانًا تُرجع الـ routes في تطبيقك مجموعات JSON مسندة إلى مفاتيح مسمّاة:
 
 ```php
 Route::get('/users', function () {
@@ -756,7 +756,7 @@ Route::get('/users', function () {
 });
 ```
 
-عند اختبار هذه المسارات، يمكنك استخدام التابع `has` للتأكد من عدد العناصر في المجموعة. وإضافة إلى ذلك، يمكنك استخدام التابع `has` لتحديد نطاق سلسلة من التأكيدات:
+عند اختبار هذه الـ routes، يمكنك استخدام الدالة `has` للتأكد من عدد العناصر في المجموعة. وإضافة إلى ذلك، يمكنك استخدام الدالة `has` لتحديد نطاق سلسلة من الـ assertions:
 
 ```php
 $response
@@ -773,7 +773,7 @@ $response
     );
 ```
 
-ومع ذلك، وبدلًا من استدعاء التابع `has` مرتين منفصلتين للتأكد من المجموعة `users`، يمكنك إجراء استدعاء واحد تمرّر فيه دالة مغلقة معاملًا ثالثًا. وعند ذلك ستُستدعى الدالة المغلقة تلقائيًا ويُحدَّد نطاقها بالعنصر الأول في المجموعة:
+ومع ذلك، وبدلًا من استدعاء الدالة `has` مرتين منفصلتين للتأكد من المجموعة `users`، يمكنك إجراء استدعاء واحد تمرّر فيه closure معاملًا (parameter) ثالثًا. وعند ذلك سيُستدعى الـ closure تلقائيًا ويُحدَّد نطاقه بالعنصر الأول في المجموعة:
 
 ```php
 $response
@@ -792,7 +792,7 @@ $response
 <a name="asserting-json-types"></a>
 #### التأكد من أنواع JSON
 
-قد ترغب فقط في التأكد من أن الخصائص في استجابة JSON من نوع معيّن. يوفّر الصنف `Illuminate\Testing\Fluent\AssertableJson` التابعين `whereType` و`whereAllType` لهذا الغرض بالتحديد:
+قد ترغب فقط في التأكد من أن الخصائص (property) في استجابة (response) JSON من نوع (type) معيّن. يوفّر الصنف `Illuminate\Testing\Fluent\AssertableJson` الدالتين `whereType` و`whereAllType` لهذا الغرض بالتحديد:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -804,7 +804,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-يمكنك تحديد عدة أنواع باستخدام المحرف `|`، أو بتمرير مصفوفة من الأنواع معاملًا ثانيًا إلى التابع `whereType`. وسينجح التأكيد إذا كانت قيمة الاستجابة من أي من الأنواع المدرجة:
+يمكنك تحديد عدة أنواع باستخدام المحرف `|`، أو بتمرير مصفوفة (array) من الأنواع معاملًا (parameter) ثانيًا إلى الدالة `whereType`. وسينجح الـ assertion إذا كانت قيمة الاستجابة من أي من الأنواع المدرجة:
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -813,12 +813,12 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-يتعرّف التابعان `whereType` و`whereAllType` على الأنواع التالية: `string` و`integer` و`double` و`boolean` و`array` و`null`.
+تتعرّف الدالتان `whereType` و`whereAllType` على الأنواع التالية: `string` و`integer` و`double` و`boolean` و`array` و`null`.
 
 <a name="testing-file-uploads"></a>
 ## اختبار رفع الملفات
 
-يوفّر الصنف `Illuminate\Http\UploadedFile` التابع `fake` الذي يمكن استخدامه لتوليد ملفات أو صور وهمية للاختبار. وهذا، مع التابع `fake` في الواجهة الساكنة `Storage`، يبسّط اختبار رفع الملفات كثيرًا. فمثلًا، يمكنك الجمع بين هاتين الميزتين لاختبار نموذج HTML (form) لرفع صورة شخصية بسهولة:
+يوفّر الصنف `Illuminate\Http\UploadedFile` الدالة `fake` التي يمكن استخدامها لتوليد ملفات أو صور وهمية للاختبار. وهذا، مع الدالة `fake` في الـ facade `Storage`، يبسّط اختبار رفع الملفات كثيرًا. فمثلًا، يمكنك الجمع بين هاتين الميزتين لاختبار نموذج HTML لرفع صورة شخصية بسهولة:
 
 ```php tab=Pest
 <?php
@@ -865,7 +865,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-وإذا أردت التأكد من أن ملفًا معيّنًا غير موجود، فيمكنك استخدام التابع `assertMissing` الذي توفّره الواجهة الساكنة `Storage`:
+وإذا أردت التأكد من أن ملفًا معيّنًا غير موجود، فيمكنك استخدام الدالة `assertMissing` التي يوفّرها الـ facade `Storage`:
 
 ```php
 Storage::fake('avatars');
@@ -878,19 +878,19 @@ Storage::disk('avatars')->assertMissing('missing.jpg');
 <a name="fake-file-customization"></a>
 #### تخصيص الملفات الوهمية
 
-عند إنشاء الملفات باستخدام التابع `fake` الذي يوفّره الصنف `UploadedFile`، يمكنك تحديد عرض الصورة وارتفاعها وحجمها (بالكيلوبايت) لاختبار قواعد التحقق من الصحة في تطبيقك على نحو أفضل:
+عند إنشاء الملفات باستخدام الدالة `fake` التي يوفّرها الصنف `UploadedFile`، يمكنك تحديد عرض الصورة وارتفاعها وحجمها (بالكيلوبايت) لاختبار قواعد تحقق (validation rule) في تطبيقك على نحو أفضل:
 
 ```php
 UploadedFile::fake()->image('avatar.jpg', $width, $height)->size(100);
 ```
 
-وإضافة إلى إنشاء الصور، يمكنك إنشاء ملفات من أي نوع آخر باستخدام التابع `create`:
+وإضافة إلى إنشاء الصور، يمكنك إنشاء ملفات من أي نوع آخر باستخدام الدالة `create`:
 
 ```php
 UploadedFile::fake()->create('document.pdf', $sizeInKilobytes);
 ```
 
-وعند الحاجة، يمكنك تمرير الوسيط `$mimeType` إلى التابع لتحديد نوع MIME الذي ينبغي أن يُرجعه الملف تحديدًا صريحًا:
+وعند الحاجة، يمكنك تمرير الوسيط `$mimeType` إلى الدالة لتحديد نوع MIME الذي ينبغي أن يُرجعه الملف تحديدًا صريحًا:
 
 ```php
 UploadedFile::fake()->create(
@@ -899,9 +899,9 @@ UploadedFile::fake()->create(
 ```
 
 <a name="testing-views"></a>
-## اختبار العروض
+## اختبار الـ views
 
-يتيح لك Laravel أيضًا تصيير (render) عرض دون إرسال طلب HTTP محاكى إلى التطبيق. ولتحقيق ذلك، يمكنك استدعاء التابع `view` داخل اختبارك. يقبل التابع `view` اسم العرض ومصفوفة اختيارية من البيانات. ويُرجع التابع نسخة من `Illuminate\Testing\TestView`، التي توفّر عدة توابع لإجراء تأكيدات على محتويات العرض بسهولة:
+يتيح لك Laravel أيضًا عمل render للـ view دون إرسال طلب (request) HTTP محاكى إلى التطبيق. ولتحقيق ذلك، يمكنك استدعاء الدالة `view` داخل اختبارك. تقبل الدالة `view` اسم الـ view ومصفوفة (array) اختيارية من البيانات. وتُرجع الدالة نسخة (instance) من `Illuminate\Testing\TestView`، التي توفّر عدة دوال لإجراء assertions على محتويات الـ view بسهولة:
 
 ```php tab=Pest
 <?php
@@ -931,9 +931,9 @@ class ExampleTest extends TestCase
 }
 ```
 
-يوفّر الصنف `TestView` توابع التأكيد التالية: `assertSee` و`assertSeeHtml` و`assertSeeHtmlInOrder` و`assertSeeInOrder` و`assertSeeText` و`assertSeeTextInOrder` و`assertDontSee` و`assertDontSeeHtml` و`assertDontSeeText`.
+يوفّر الصنف `TestView` دوال الـ assertion التالية: `assertSee` و`assertSeeHtml` و`assertSeeHtmlInOrder` و`assertSeeInOrder` و`assertSeeText` و`assertSeeTextInOrder` و`assertDontSee` و`assertDontSeeHtml` و`assertDontSeeText`.
 
-وعند الحاجة، يمكنك الحصول على محتويات العرض الخام المصيَّرة بتحويل نسخة `TestView` إلى سلسلة نصية:
+وعند الحاجة، يمكنك الحصول على محتويات الـ view الخام بعد عمل render لها بتحويل نسخة `TestView` إلى سلسلة نصية (string):
 
 ```php
 $contents = (string) $this->view('welcome');
@@ -942,7 +942,7 @@ $contents = (string) $this->view('welcome');
 <a name="sharing-errors"></a>
 #### مشاركة الأخطاء
 
-قد تعتمد بعض العروض على أخطاء مشتركة في [حقيبة الأخطاء العامة (error bag) التي يوفّرها Laravel](/docs/{{version}}/validation#quick-displaying-the-validation-errors). ولملء حقيبة الأخطاء برسائل الخطأ، يمكنك استخدام التابع `withViewErrors`:
+قد تعتمد بعض الـ views على أخطاء مشتركة في [الـ error bag العام الذي يوفّره Laravel](/docs/{{version}}/validation#quick-displaying-the-validation-errors). ولعمل hydrate للـ error bag برسائل الخطأ، يمكنك استخدام الدالة `withViewErrors`:
 
 ```php
 $view = $this->withViewErrors([
@@ -953,9 +953,9 @@ $view->assertSee('Please provide a valid name.');
 ```
 
 <a name="rendering-blade-and-components"></a>
-### تصيير Blade والمكوّنات
+### عمل render لـ Blade والـ components
 
-عند الضرورة، يمكنك استخدام التابع `blade` لتقييم سلسلة [Blade](/docs/{{version}}/blade) خام وتصييرها. وكما هو الحال مع التابع `view`، يُرجع التابع `blade` نسخة من `Illuminate\Testing\TestView`:
+عند الضرورة، يمكنك استخدام الدالة `blade` لتقييم سلسلة نصية (string) [Blade](/docs/{{version}}/blade) خام وعمل render لها. وكما هو الحال مع الدالة `view`، تُرجع الدالة `blade` نسخة (instance) من `Illuminate\Testing\TestView`:
 
 ```php
 $view = $this->blade(
@@ -966,7 +966,7 @@ $view = $this->blade(
 $view->assertSee('Taylor');
 ```
 
-ويمكنك استخدام التابع `component` لتقييم [مكوّن Blade](/docs/{{version}}/blade#components) وتصييره. يُرجع التابع `component` نسخة من `Illuminate\Testing\TestComponent`:
+ويمكنك استخدام الدالة `component` لتقييم [الـ Blade component](/docs/{{version}}/blade#components) وعمل render له. تُرجع الدالة `component` نسخة من `Illuminate\Testing\TestComponent`:
 
 ```php
 $view = $this->component(Profile::class, ['name' => 'Taylor']);
@@ -975,9 +975,9 @@ $view->assertSee('Taylor');
 ```
 
 <a name="caching-routes"></a>
-## تخزين المسارات مؤقتًا
+## حفظ الـ routes في الـ cache
 
-قبل تشغيل كل اختبار، يهيّئ Laravel نسخة جديدة من التطبيق، بما في ذلك جمع جميع المسارات المعرّفة. وإذا كان في تطبيقاتك ملفات مسارات كثيرة، فقد ترغب في إضافة السمة (trait) `Illuminate\Foundation\Testing\WithCachedRoutes` إلى أصناف الاختبار لديك. في الاختبارات التي تستخدم هذه السمة (trait)، تُبنى المسارات مرة واحدة وتُخزَّن في الذاكرة، أي أن عملية جمع المسارات تُنفَّذ مرة واحدة فقط لجميع اختبارات مجموعتك:
+قبل تشغيل كل اختبار، يهيّئ Laravel نسخة (instance) جديدة من التطبيق، بما في ذلك جمع جميع الـ routes المعرّفة. وإذا كان في تطبيقاتك ملفات routes كثيرة، فقد ترغب في إضافة الـ trait `Illuminate\Foundation\Testing\WithCachedRoutes` إلى أصناف (class) الاختبار لديك. في الاختبارات التي تستخدم هذا الـ trait، تُبنى الـ routes مرة واحدة وتُخزَّن في الذاكرة، أي أن عملية جمع الـ routes تُنفَّذ مرة واحدة فقط لجميع اختبارات الـ test suite:
 
 ```php tab=Pest
 <?php
@@ -1020,12 +1020,12 @@ class BasicTest extends TestCase
 ```
 
 <a name="available-assertions"></a>
-## التأكيدات المتاحة
+## الـ assertions المتاحة
 
 <a name="response-assertions"></a>
-### تأكيدات الاستجابة
+### الـ assertions الخاصة بالاستجابة
 
-يوفّر الصنف `Illuminate\Testing\TestResponse` في Laravel مجموعة متنوعة من توابع التأكيد المخصصة التي يمكنك استخدامها عند اختبار تطبيقك. ويمكن الوصول إلى هذه التأكيدات على الاستجابة التي تُرجعها توابع الاختبار `json` و`get` و`post` و`put` و`delete`:
+يوفّر الصنف `Illuminate\Testing\TestResponse` في Laravel مجموعة متنوعة من دوال الـ assertion المخصصة التي يمكنك استخدامها عند اختبار تطبيقك. ويمكن الوصول إلى هذه الـ assertions على الاستجابة (response) التي تُرجعها دوال الاختبار `json` و`get` و`post` و`put` و`delete`:
 
 <style>
     .collection-method-list > p {
@@ -1137,7 +1137,7 @@ class BasicTest extends TestCase
 <a name="assert-accepted"></a>
 #### assertAccepted
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP للقبول (202):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP للقبول (202):
 
 ```php
 $response->assertAccepted();
@@ -1146,7 +1146,7 @@ $response->assertAccepted();
 <a name="assert-bad-request"></a>
 #### assertBadRequest
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP للطلب الخاطئ (400):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP للطلب (request) الخاطئ (400):
 
 ```php
 $response->assertBadRequest();
@@ -1155,7 +1155,7 @@ $response->assertBadRequest();
 <a name="assert-client-error"></a>
 #### assertClientError
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP لخطأ من جهة العميل (>= 400 و< 500):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP لخطأ من جهة العميل (client) (>= 400 و< 500):
 
 ```php
 $response->assertClientError();
@@ -1164,7 +1164,7 @@ $response->assertClientError();
 <a name="assert-conflict"></a>
 #### assertConflict
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP للتعارض (409):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP للتعارض (409):
 
 ```php
 $response->assertConflict();
@@ -1173,7 +1173,7 @@ $response->assertConflict();
 <a name="assert-cookie"></a>
 #### assertCookie
 
-التأكد من أن الاستجابة تحتوي على ملف تعريف الارتباط المعطى:
+التأكد من أن الاستجابة (response) تحتوي على الـ cookie المعطى:
 
 ```php
 $response->assertCookie($cookieName, $value = null);
@@ -1182,7 +1182,7 @@ $response->assertCookie($cookieName, $value = null);
 <a name="assert-cookie-expired"></a>
 #### assertCookieExpired
 
-التأكد من أن الاستجابة تحتوي على ملف تعريف الارتباط المعطى وأنه منتهي الصلاحية:
+التأكد من أن الاستجابة (response) تحتوي على الـ cookie المعطى وأنه منتهي الصلاحية:
 
 ```php
 $response->assertCookieExpired($cookieName);
@@ -1191,7 +1191,7 @@ $response->assertCookieExpired($cookieName);
 <a name="assert-cookie-not-expired"></a>
 #### assertCookieNotExpired
 
-التأكد من أن الاستجابة تحتوي على ملف تعريف الارتباط المعطى وأنه غير منتهي الصلاحية:
+التأكد من أن الاستجابة (response) تحتوي على الـ cookie المعطى وأنه غير منتهي الصلاحية:
 
 ```php
 $response->assertCookieNotExpired($cookieName);
@@ -1200,7 +1200,7 @@ $response->assertCookieNotExpired($cookieName);
 <a name="assert-cookie-missing"></a>
 #### assertCookieMissing
 
-التأكد من أن الاستجابة لا تحتوي على ملف تعريف الارتباط المعطى:
+التأكد من أن الاستجابة (response) لا تحتوي على الـ cookie المعطى:
 
 ```php
 $response->assertCookieMissing($cookieName);
@@ -1209,7 +1209,7 @@ $response->assertCookieMissing($cookieName);
 <a name="assert-created"></a>
 #### assertCreated
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP 201:
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP 201:
 
 ```php
 $response->assertCreated();
@@ -1218,7 +1218,7 @@ $response->assertCreated();
 <a name="assert-dont-see"></a>
 #### assertDontSee
 
-التأكد من أن السلسلة النصية المعطاة غير موجودة ضمن الاستجابة التي أرجعها التطبيق. يهرّب هذا التأكيد المحارف (escape) في السلسلة المعطاة تلقائيًا ما لم تمرّر وسيطًا ثانيًا بالقيمة `false`:
+التأكد من أن السلسلة النصية (string) المعطاة غير موجودة ضمن الاستجابة (response) التي أرجعها التطبيق. يهرّب هذا الـ assertion المحارف (escape) في السلسلة المعطاة تلقائيًا ما لم تمرّر وسيطًا (argument) ثانيًا بالقيمة `false`:
 
 ```php
 $response->assertDontSee($value, $escape = true);
@@ -1227,7 +1227,7 @@ $response->assertDontSee($value, $escape = true);
 <a name="assert-dont-see-html"></a>
 #### assertDontSeeHtml
 
-التأكد من أن سلسلة HTML المعطاة غير موجودة ضمن الاستجابة التي أرجعها التطبيق. هذا التأكيد اسم مستعار للتأكيد `assertDontSee` مع ضبط وسيط التهريب على `false`:
+التأكد من أن سلسلة (string) HTML المعطاة غير موجودة ضمن الاستجابة (response) التي أرجعها التطبيق. هذا الـ assertion اسم مستعار (alias) للدالة `assertDontSee` مع ضبط وسيط (argument) التهريب (escape) على `false`:
 
 ```php
 $response->assertDontSeeHtml($value);
@@ -1236,7 +1236,7 @@ $response->assertDontSeeHtml($value);
 <a name="assert-dont-see-text"></a>
 #### assertDontSeeText
 
-التأكد من أن السلسلة النصية المعطاة غير موجودة ضمن نص الاستجابة. يهرّب هذا التأكيد المحارف في السلسلة المعطاة تلقائيًا ما لم تمرّر وسيطًا ثانيًا بالقيمة `false`. وسيمرّر هذا التابع محتوى الاستجابة إلى دالة PHP المسمّاة `strip_tags` قبل إجراء التأكيد:
+التأكد من أن السلسلة النصية (string) المعطاة غير موجودة ضمن نص الاستجابة (response). يهرّب هذا الـ assertion المحارف (escape) في السلسلة المعطاة تلقائيًا ما لم تمرّر وسيطًا (argument) ثانيًا بالقيمة `false`. وستمرّر هذه الدالة محتوى الاستجابة إلى دالة (function) PHP المسمّاة `strip_tags` قبل إجراء الـ assertion:
 
 ```php
 $response->assertDontSeeText($value, $escape = true);
@@ -1245,7 +1245,7 @@ $response->assertDontSeeText($value, $escape = true);
 <a name="assert-download"></a>
 #### assertDownload
 
-التأكد من أن الاستجابة «تنزيل» (download). ويعني هذا عادةً أن المسار المستدعى الذي أرجع الاستجابة أرجع استجابة `Response::download` أو `BinaryFileResponse` أو `Storage::download`:
+التأكد من أن الاستجابة (response) «تنزيل» (download). ويعني هذا عادةً أن الـ route المستدعى الذي أرجع الاستجابة أرجع استجابة `Response::download` أو `BinaryFileResponse` أو `Storage::download`:
 
 ```php
 $response->assertDownload();
@@ -1260,7 +1260,7 @@ $response->assertDownload('image.jpg');
 <a name="assert-exact-json"></a>
 #### assertExactJson
 
-التأكد من أن الاستجابة تطابق تمامًا بيانات JSON المعطاة:
+التأكد من أن الاستجابة (response) تطابق تمامًا بيانات JSON المعطاة:
 
 ```php
 $response->assertExactJson(array $data);
@@ -1269,18 +1269,18 @@ $response->assertExactJson(array $data);
 <a name="assert-exact-json-structure"></a>
 #### assertExactJsonStructure
 
-التأكد من أن الاستجابة تطابق تمامًا بنية JSON المعطاة:
+التأكد من أن الاستجابة (response) تطابق تمامًا بنية JSON المعطاة:
 
 ```php
 $response->assertExactJsonStructure(array $data);
 ```
 
-هذا التابع صيغة أكثر صرامة من [assertJsonStructure](#assert-json-structure). وعلى خلاف `assertJsonStructure`، سيفشل هذا التابع إذا احتوت الاستجابة على أي مفاتيح غير مدرجة صراحةً في بنية JSON المتوقعة.
+هذه الدالة صيغة أكثر صرامة من [assertJsonStructure](#assert-json-structure). وعلى خلاف `assertJsonStructure`، ستفشل هذه الدالة إذا احتوت الاستجابة على أي مفاتيح غير مدرجة صراحةً في بنية JSON المتوقعة.
 
 <a name="assert-failed-dependency"></a>
 #### assertFailedDependency
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP لفشل التبعية (424):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP لفشل الـ dependency (424):
 
 ```php
 $response->assertFailedDependency();
@@ -1289,7 +1289,7 @@ $response->assertFailedDependency();
 <a name="assert-forbidden"></a>
 #### assertForbidden
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP للوصول المحظور (403):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP للوصول المحظور (403):
 
 ```php
 $response->assertForbidden();
@@ -1298,7 +1298,7 @@ $response->assertForbidden();
 <a name="assert-found"></a>
 #### assertFound
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP «عُثر عليه» (302):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP «عُثر عليه» (302):
 
 ```php
 $response->assertFound();
@@ -1307,7 +1307,7 @@ $response->assertFound();
 <a name="assert-gone"></a>
 #### assertGone
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP للمورد المحذوف نهائيًا (410):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP للمورد المحذوف نهائيًا (410):
 
 ```php
 $response->assertGone();
@@ -1316,7 +1316,7 @@ $response->assertGone();
 <a name="assert-header"></a>
 #### assertHeader
 
-التأكد من أن الترويسة والقيمة المعطاتين موجودتان في الاستجابة:
+التأكد من وجود الـ header والقيمة المعطيين في الاستجابة (response):
 
 ```php
 $response->assertHeader($headerName, $value = null);
@@ -1325,7 +1325,7 @@ $response->assertHeader($headerName, $value = null);
 <a name="assert-header-contains"></a>
 #### assertHeaderContains
 
-التأكد من أن الترويسة المعطاة تحتوي على قيمة جزئية (substring) معطاة:
+التأكد من أن الـ header المعطى يحتوي على قيمة جزئية (substring) معطاة:
 
 ```php
 $response->assertHeaderContains($headerName, $value);
@@ -1334,7 +1334,7 @@ $response->assertHeaderContains($headerName, $value);
 <a name="assert-header-missing"></a>
 #### assertHeaderMissing
 
-التأكد من أن الترويسة المعطاة غير موجودة في الاستجابة:
+التأكد من أن الـ header المعطى غير موجود في الاستجابة (response):
 
 ```php
 $response->assertHeaderMissing($headerName);
@@ -1343,7 +1343,7 @@ $response->assertHeaderMissing($headerName);
 <a name="assert-internal-server-error"></a>
 #### assertInternalServerError
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP «خطأ داخلي في الخادم» (500):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP «خطأ داخلي في الخادم (server)» (500):
 
 ```php
 $response->assertInternalServerError();
@@ -1352,18 +1352,18 @@ $response->assertInternalServerError();
 <a name="assert-json"></a>
 #### assertJson
 
-التأكد من أن الاستجابة تحتوي على بيانات JSON المعطاة:
+التأكد من أن الاستجابة (response) تحتوي على بيانات JSON المعطاة:
 
 ```php
 $response->assertJson(array $data, $strict = false);
 ```
 
-يحوّل التابع `assertJson` الاستجابة إلى مصفوفة ليتحقق من وجود المصفوفة المعطاة داخل استجابة JSON التي أرجعها التطبيق. وبذلك، إذا كانت هناك خصائص أخرى في استجابة JSON، فسيظل هذا الاختبار ينجح ما دام المقطع المعطى موجودًا.
+تحوّل الدالة `assertJson` الاستجابة إلى مصفوفة (array) لتتحقق من وجود المصفوفة المعطاة داخل استجابة JSON التي أرجعها التطبيق. وبذلك، إذا كانت هناك خصائص (property) أخرى في استجابة JSON، فسيظل هذا الاختبار ينجح ما دام المقطع المعطى موجودًا.
 
 <a name="assert-json-count"></a>
 #### assertJsonCount
 
-التأكد من أن JSON الاستجابة يحتوي عند المفتاح المعطى على مصفوفة بعدد العناصر المتوقع:
+التأكد من أن JSON الاستجابة (response) يحتوي عند المفتاح المعطى على مصفوفة (array) بعدد العناصر المتوقع:
 
 ```php
 $response->assertJsonCount($count, $key = null);
@@ -1372,7 +1372,7 @@ $response->assertJsonCount($count, $key = null);
 <a name="assert-json-fragment"></a>
 #### assertJsonFragment
 
-التأكد من أن الاستجابة تحتوي على بيانات JSON المعطاة في أي موضع منها:
+التأكد من أن الاستجابة (response) تحتوي على بيانات JSON المعطاة في أي موضع منها:
 
 ```php
 Route::get('/users', function () {
@@ -1391,7 +1391,7 @@ $response->assertJsonFragment(['name' => 'Taylor Otwell']);
 <a name="assert-json-is-array"></a>
 #### assertJsonIsArray
 
-التأكد من أن JSON الاستجابة مصفوفة:
+التأكد من أن JSON الاستجابة (response) مصفوفة (array):
 
 ```php
 $response->assertJsonIsArray();
@@ -1400,7 +1400,7 @@ $response->assertJsonIsArray();
 <a name="assert-json-is-object"></a>
 #### assertJsonIsObject
 
-التأكد من أن JSON الاستجابة كائن:
+التأكد من أن JSON الاستجابة (response) كائن (object):
 
 ```php
 $response->assertJsonIsObject();
@@ -1409,7 +1409,7 @@ $response->assertJsonIsObject();
 <a name="assert-json-missing"></a>
 #### assertJsonMissing
 
-التأكد من أن الاستجابة لا تحتوي على بيانات JSON المعطاة:
+التأكد من أن الاستجابة (response) لا تحتوي على بيانات JSON المعطاة:
 
 ```php
 $response->assertJsonMissing(array $data);
@@ -1418,7 +1418,7 @@ $response->assertJsonMissing(array $data);
 <a name="assert-json-missing-exact"></a>
 #### assertJsonMissingExact
 
-التأكد من أن الاستجابة لا تحتوي على بيانات JSON المعطاة بتطابق تام:
+التأكد من أن الاستجابة (response) لا تحتوي على بيانات JSON المعطاة بتطابق تام:
 
 ```php
 $response->assertJsonMissingExact(array $data);
@@ -1427,19 +1427,19 @@ $response->assertJsonMissingExact(array $data);
 <a name="assert-json-missing-validation-errors"></a>
 #### assertJsonMissingValidationErrors
 
-التأكد من أن الاستجابة لا تحتوي على أخطاء تحقق من الصحة بصيغة JSON للمفاتيح المعطاة:
+التأكد من أن الاستجابة (response) لا تحتوي على أخطاء تحقق (validation) بصيغة JSON للمفاتيح المعطاة:
 
 ```php
 $response->assertJsonMissingValidationErrors($keys);
 ```
 
 > [!NOTE]
-> يمكن استخدام التابع الأعمّ [assertValid](#assert-valid) للتأكد من أن الاستجابة لا تحتوي على أخطاء تحقق من الصحة أُرجعت بصيغة JSON، **ومن** أنه لم تُخزَّن أي أخطاء بوصفها بيانات ومضة (flash) في الجلسة.
+> يمكن استخدام الدالة الأعمّ [assertValid](#assert-valid) للتأكد من أن الاستجابة لا تحتوي على أخطاء تحقق أُرجعت بصيغة JSON، **ومن** أنه لم تُخزَّن أي أخطاء في الـ session بوصفها flash data.
 
 <a name="assert-json-path"></a>
 #### assertJsonPath
 
-التأكد من أن الاستجابة تحتوي على البيانات المعطاة عند المسار المحدد:
+التأكد من أن الاستجابة (response) تحتوي على البيانات المعطاة عند المسار المحدد:
 
 ```php
 $response->assertJsonPath($path, $expectedValue);
@@ -1455,7 +1455,7 @@ $response->assertJsonPath($path, $expectedValue);
 }
 ```
 
-فيمكنك التأكد من أن الخاصية `name` في الكائن `user` تطابق قيمة معطاة على النحو التالي:
+فيمكنك التأكد من أن الخاصية (property) `name` في الكائن `user` تطابق قيمة معطاة على النحو التالي:
 
 ```php
 $response->assertJsonPath('user.name', 'Steve Schoger');
@@ -1464,7 +1464,7 @@ $response->assertJsonPath('user.name', 'Steve Schoger');
 <a name="assert-json-paths"></a>
 #### assertJsonPaths
 
-التأكد من أن الاستجابة تحتوي على البيانات المعطاة عند المسارات المحددة:
+التأكد من أن الاستجابة (response) تحتوي على البيانات المعطاة عند المسارات المحددة:
 
 ```php
 $response->assertJsonPaths(array $paths);
@@ -1482,7 +1482,7 @@ $response->assertJsonPaths([
 <a name="assert-json-missing-path"></a>
 #### assertJsonMissingPath
 
-التأكد من أن الاستجابة لا تحتوي على المسار المعطى:
+التأكد من أن الاستجابة (response) لا تحتوي على المسار المعطى:
 
 ```php
 $response->assertJsonMissingPath($path);
@@ -1498,7 +1498,7 @@ $response->assertJsonMissingPath($path);
 }
 ```
 
-فيمكنك التأكد من أنها لا تحتوي على الخاصية `email` في الكائن `user`:
+فيمكنك التأكد من أنها لا تحتوي على الخاصية (property) `email` في الكائن `user`:
 
 ```php
 $response->assertJsonMissingPath('user.email');
@@ -1507,7 +1507,7 @@ $response->assertJsonMissingPath('user.email');
 <a name="assert-json-missing-paths"></a>
 #### assertJsonMissingPaths
 
-التأكد من أن الاستجابة لا تحتوي على المسارات المعطاة:
+التأكد من أن الاستجابة (response) لا تحتوي على المسارات المعطاة:
 
 ```php
 $response->assertJsonMissingPaths($paths);
@@ -1525,7 +1525,7 @@ $response->assertJsonMissingPaths([
 <a name="assert-json-structure"></a>
 #### assertJsonStructure
 
-التأكد من أن الاستجابة تحمل بنية JSON معطاة:
+التأكد من أن الاستجابة (response) تحمل بنية JSON معطاة:
 
 ```php
 $response->assertJsonStructure(array $structure);
@@ -1551,7 +1551,7 @@ $response->assertJsonStructure([
 ]);
 ```
 
-أحيانًا قد تحتوي استجابات JSON التي يُرجعها تطبيقك على مصفوفات من الكائنات:
+أحيانًا قد تحتوي استجابات JSON التي يُرجعها تطبيقك على مصفوفات (array) من الكائنات (object):
 
 ```json
 {
@@ -1587,19 +1587,19 @@ $response->assertJsonStructure([
 <a name="assert-json-validation-errors"></a>
 #### assertJsonValidationErrors
 
-التأكد من أن الاستجابة تحتوي على أخطاء التحقق من الصحة بصيغة JSON المعطاة للمفاتيح المعطاة. ينبغي استخدام هذا التابع عند التأكد من استجابات تُرجَع فيها أخطاء التحقق من الصحة ببنية JSON بدلًا من تخزينها بوصفها بيانات ومضة في الجلسة:
+التأكد من أن الاستجابة (response) تحتوي على أخطاء التحقق (validation) بصيغة JSON المعطاة للمفاتيح المعطاة. ينبغي استخدام هذه الدالة عند التأكد من استجابات تُرجَع فيها أخطاء التحقق ببنية JSON بدلًا من تخزينها في الـ session بوصفها flash data:
 
 ```php
 $response->assertJsonValidationErrors(array $data, $responseKey = 'errors');
 ```
 
 > [!NOTE]
-> يمكن استخدام التابع الأعمّ [assertInvalid](#assert-invalid) للتأكد من أن الاستجابة تحتوي على أخطاء تحقق من الصحة أُرجعت بصيغة JSON **أو** من أن أخطاء خُزّنت بوصفها بيانات ومضة في الجلسة.
+> يمكن استخدام الدالة الأعمّ [assertInvalid](#assert-invalid) للتأكد من أن الاستجابة تحتوي على أخطاء تحقق أُرجعت بصيغة JSON **أو** من أن أخطاء خُزّنت في الـ session بوصفها flash data.
 
 <a name="assert-json-validation-error-for"></a>
 #### assertJsonValidationErrorFor
 
-التأكد من أن الاستجابة تحتوي على أي أخطاء تحقق من الصحة بصيغة JSON للمفتاح المعطى:
+التأكد من أن الاستجابة (response) تحتوي على أي أخطاء تحقق (validation) بصيغة JSON للمفتاح المعطى:
 
 ```php
 $response->assertJsonValidationErrorFor(string $key, $responseKey = 'errors');
@@ -1608,7 +1608,7 @@ $response->assertJsonValidationErrorFor(string $key, $responseKey = 'errors');
 <a name="assert-method-not-allowed"></a>
 #### assertMethodNotAllowed
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP لفعل HTTP غير المسموح به (405):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP لطريقة HTTP (HTTP method) غير المسموح بها (405):
 
 ```php
 $response->assertMethodNotAllowed();
@@ -1617,7 +1617,7 @@ $response->assertMethodNotAllowed();
 <a name="assert-moved-permanently"></a>
 #### assertMovedPermanently
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP للنقل الدائم (301):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP للنقل الدائم (301):
 
 ```php
 $response->assertMovedPermanently();
@@ -1626,7 +1626,7 @@ $response->assertMovedPermanently();
 <a name="assert-location"></a>
 #### assertLocation
 
-التأكد من أن الاستجابة تحتوي على قيمة URI المعطاة في الترويسة `Location`:
+التأكد من أن الاستجابة (response) تحتوي على قيمة الـ URI المعطاة في الـ header `Location`:
 
 ```php
 $response->assertLocation($uri);
@@ -1635,7 +1635,7 @@ $response->assertLocation($uri);
 <a name="assert-content"></a>
 #### assertContent
 
-التأكد من أن السلسلة النصية المعطاة تطابق محتوى الاستجابة:
+التأكد من أن السلسلة النصية (string) المعطاة تطابق محتوى الاستجابة (response):
 
 ```php
 $response->assertContent($value);
@@ -1644,7 +1644,7 @@ $response->assertContent($value);
 <a name="assert-no-content"></a>
 #### assertNoContent
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP المعطى ولا تحتوي على محتوى:
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP المعطى ولا تحتوي على محتوى:
 
 ```php
 $response->assertNoContent($status = 204);
@@ -1653,7 +1653,7 @@ $response->assertNoContent($status = 204);
 <a name="assert-streamed"></a>
 #### assertStreamed
 
-التأكد من أن الاستجابة كانت استجابة متدفقة (streamed):
+التأكد من أن الاستجابة (response) كانت استجابة streaming:
 
 ```php
 $response->assertStreamed();
@@ -1662,7 +1662,7 @@ $response->assertStreamed();
 <a name="assert-not-streamed"></a>
 #### assertNotStreamed
 
-التأكد من أن الاستجابة لم تكن استجابة متدفقة:
+التأكد من أن الاستجابة (response) لم تكن استجابة streaming:
 
 ```php
 $response->assertNotStreamed();
@@ -1671,7 +1671,7 @@ $response->assertNotStreamed();
 <a name="assert-streamed-content"></a>
 #### assertStreamedContent
 
-التأكد من أن السلسلة النصية المعطاة تطابق محتوى الاستجابة المتدفقة:
+التأكد من أن السلسلة النصية (string) المعطاة تطابق محتوى الاستجابة (response) المُرسَلة بأسلوب streaming:
 
 ```php
 $response->assertStreamedContent($value);
@@ -1680,7 +1680,7 @@ $response->assertStreamedContent($value);
 <a name="assert-streamed-json-content"></a>
 #### assertStreamedJsonContent
 
-التأكد من أن البيانات المعطاة تطابق محتوى استجابة JSON المتدفقة:
+التأكد من أن البيانات المعطاة تطابق محتوى استجابة (response) JSON المُرسَلة بأسلوب streaming:
 
 ```php
 $response->assertStreamedJsonContent($value);
@@ -1689,7 +1689,7 @@ $response->assertStreamedJsonContent($value);
 <a name="assert-not-found"></a>
 #### assertNotFound
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP لعدم العثور (404):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP لعدم العثور (404):
 
 ```php
 $response->assertNotFound();
@@ -1698,7 +1698,7 @@ $response->assertNotFound();
 <a name="assert-ok"></a>
 #### assertOk
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP 200:
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP 200:
 
 ```php
 $response->assertOk();
@@ -1707,7 +1707,7 @@ $response->assertOk();
 <a name="assert-payment-required"></a>
 #### assertPaymentRequired
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP للدفع المطلوب (402):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP للدفع المطلوب (402):
 
 ```php
 $response->assertPaymentRequired();
@@ -1716,7 +1716,7 @@ $response->assertPaymentRequired();
 <a name="assert-plain-cookie"></a>
 #### assertPlainCookie
 
-التأكد من أن الاستجابة تحتوي على ملف تعريف الارتباط المعطى غير المشفّر:
+التأكد من أن الاستجابة (response) تحتوي على الـ cookie المعطى غير المشفّر:
 
 ```php
 $response->assertPlainCookie($cookieName, $value = null);
@@ -1725,7 +1725,7 @@ $response->assertPlainCookie($cookieName, $value = null);
 <a name="assert-redirect"></a>
 #### assertRedirect
 
-التأكد من أن الاستجابة إعادة توجيه إلى URI المعطى:
+التأكد من أن الاستجابة (response) تعمل redirect إلى الـ URI المعطى:
 
 ```php
 $response->assertRedirect($uri = null);
@@ -1734,7 +1734,7 @@ $response->assertRedirect($uri = null);
 <a name="assert-redirect-back"></a>
 #### assertRedirectBack
 
-التأكد من أن الاستجابة تعيد التوجيه إلى الصفحة السابقة:
+التأكد من أن الاستجابة (response) تعمل redirect إلى الصفحة السابقة:
 
 ```php
 $response->assertRedirectBack();
@@ -1743,7 +1743,7 @@ $response->assertRedirectBack();
 <a name="assert-redirect-back-with-errors"></a>
 #### assertRedirectBackWithErrors
 
-التأكد من أن الاستجابة تعيد التوجيه إلى الصفحة السابقة وأن [الجلسة تحتوي على الأخطاء المعطاة](#assert-session-has-errors):
+التأكد من أن الاستجابة (response) تعمل redirect إلى الصفحة السابقة وأن [الـ session يحتوي على الأخطاء المعطاة](#assert-session-has-errors):
 
 ```php
 $response->assertRedirectBackWithErrors(
@@ -1754,7 +1754,7 @@ $response->assertRedirectBackWithErrors(
 <a name="assert-redirect-back-without-errors"></a>
 #### assertRedirectBackWithoutErrors
 
-التأكد من أن الاستجابة تعيد التوجيه إلى الصفحة السابقة وأن الجلسة لا تحتوي على أي رسائل خطأ:
+التأكد من أن الاستجابة (response) تعمل redirect إلى الصفحة السابقة وأن الـ session لا يحتوي على أي رسائل خطأ:
 
 ```php
 $response->assertRedirectBackWithoutErrors();
@@ -1763,7 +1763,7 @@ $response->assertRedirectBackWithoutErrors();
 <a name="assert-redirect-contains"></a>
 #### assertRedirectContains
 
-التأكد من أن الاستجابة تعيد التوجيه إلى URI يحتوي على السلسلة النصية المعطاة:
+التأكد من أن الاستجابة (response) تعمل redirect إلى URI يحتوي على السلسلة النصية (string) المعطاة:
 
 ```php
 $response->assertRedirectContains($string);
@@ -1772,7 +1772,7 @@ $response->assertRedirectContains($string);
 <a name="assert-redirect-to-action"></a>
 #### assertRedirectToAction
 
-التأكد من أن الاستجابة إعادة توجيه إلى [إجراء المتحكّم (controller action)](/docs/{{version}}/controllers) المعطى:
+التأكد من أن الاستجابة (response) تعمل redirect إلى [الـ controller action](/docs/{{version}}/controllers) المعطى:
 
 ```php
 $response->assertRedirectToAction($name, parameters: []);
@@ -1781,7 +1781,7 @@ $response->assertRedirectToAction($name, parameters: []);
 <a name="assert-redirect-to-route"></a>
 #### assertRedirectToRoute
 
-التأكد من أن الاستجابة إعادة توجيه إلى [المسار المسمّى (named route)](/docs/{{version}}/routing#named-routes) المعطى:
+التأكد من أن الاستجابة (response) تعمل redirect إلى [الـ named route](/docs/{{version}}/routing#named-routes) المعطى:
 
 ```php
 $response->assertRedirectToRoute($name, $parameters = []);
@@ -1790,7 +1790,7 @@ $response->assertRedirectToRoute($name, $parameters = []);
 <a name="assert-redirect-to-signed-route"></a>
 #### assertRedirectToSignedRoute
 
-التأكد من أن الاستجابة إعادة توجيه إلى [المسار الموقّع (signed route)](/docs/{{version}}/urls#signed-urls) المعطى:
+التأكد من أن الاستجابة (response) تعمل redirect إلى [الـ signed route](/docs/{{version}}/urls#signed-urls) المعطى:
 
 ```php
 $response->assertRedirectToSignedRoute($name = null, $parameters = []);
@@ -1799,7 +1799,7 @@ $response->assertRedirectToSignedRoute($name = null, $parameters = []);
 <a name="assert-request-timeout"></a>
 #### assertRequestTimeout
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP لانتهاء مهلة الطلب (408):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP لانتهاء مهلة الطلب (request) (408):
 
 ```php
 $response->assertRequestTimeout();
@@ -1808,7 +1808,7 @@ $response->assertRequestTimeout();
 <a name="assert-see"></a>
 #### assertSee
 
-التأكد من أن السلسلة النصية المعطاة موجودة ضمن الاستجابة. يهرّب هذا التأكيد المحارف في السلسلة المعطاة تلقائيًا ما لم تمرّر وسيطًا ثانيًا بالقيمة `false`:
+التأكد من أن السلسلة النصية (string) المعطاة موجودة ضمن الاستجابة (response). يهرّب هذا الـ assertion المحارف (escape) في السلسلة المعطاة تلقائيًا ما لم تمرّر وسيطًا (argument) ثانيًا بالقيمة `false`:
 
 ```php
 $response->assertSee($value, $escape = true);
@@ -1817,7 +1817,7 @@ $response->assertSee($value, $escape = true);
 <a name="assert-see-html"></a>
 #### assertSeeHtml
 
-التأكد من أن سلسلة HTML المعطاة أو مصفوفة سلاسل HTML موجودة ضمن الاستجابة. هذا التأكيد اسم مستعار للتأكيد `assertSee` مع ضبط وسيط التهريب على `false`:
+التأكد من أن سلسلة (string) HTML المعطاة أو مصفوفة (array) من سلاسل HTML موجودة ضمن الاستجابة (response). هذا الـ assertion اسم مستعار (alias) للدالة `assertSee` مع ضبط وسيط (argument) التهريب (escape) على `false`:
 
 ```php
 $response->assertSeeHtml($value);
@@ -1826,7 +1826,7 @@ $response->assertSeeHtml($value);
 <a name="assert-see-html-in-order"></a>
 #### assertSeeHtmlInOrder
 
-التأكد من أن سلاسل HTML المعطاة موجودة ضمن الاستجابة بالترتيب نفسه. هذا التأكيد اسم مستعار للتأكيد `assertSeeInOrder` مع ضبط وسيط التهريب على `false`:
+التأكد من أن سلاسل HTML (string) المعطاة موجودة ضمن الاستجابة (response) بالترتيب نفسه. هذا الـ assertion اسم مستعار (alias) للدالة `assertSeeInOrder` مع ضبط وسيط (argument) التهريب (escape) على `false`:
 
 ```php
 $response->assertSeeHtmlInOrder(array $values);
@@ -1835,7 +1835,7 @@ $response->assertSeeHtmlInOrder(array $values);
 <a name="assert-see-in-order"></a>
 #### assertSeeInOrder
 
-التأكد من أن السلاسل النصية المعطاة موجودة ضمن الاستجابة بالترتيب نفسه. يهرّب هذا التأكيد المحارف في السلاسل المعطاة تلقائيًا ما لم تمرّر وسيطًا ثانيًا بالقيمة `false`:
+التأكد من أن السلاسل النصية (string) المعطاة موجودة ضمن الاستجابة (response) بالترتيب نفسه. يهرّب هذا الـ assertion المحارف (escape) في السلاسل المعطاة تلقائيًا ما لم تمرّر وسيطًا (argument) ثانيًا بالقيمة `false`:
 
 ```php
 $response->assertSeeInOrder(array $values, $escape = true);
@@ -1844,7 +1844,7 @@ $response->assertSeeInOrder(array $values, $escape = true);
 <a name="assert-see-text"></a>
 #### assertSeeText
 
-التأكد من أن السلسلة النصية المعطاة موجودة ضمن نص الاستجابة. يهرّب هذا التأكيد المحارف في السلسلة المعطاة تلقائيًا ما لم تمرّر وسيطًا ثانيًا بالقيمة `false`. وسيُمرَّر محتوى الاستجابة إلى دالة PHP المسمّاة `strip_tags` قبل إجراء التأكيد:
+التأكد من أن السلسلة النصية (string) المعطاة موجودة ضمن نص الاستجابة (response). يهرّب هذا الـ assertion المحارف (escape) في السلسلة المعطاة تلقائيًا ما لم تمرّر وسيطًا (argument) ثانيًا بالقيمة `false`. وستمرّر هذه الدالة محتوى الاستجابة إلى دالة (function) PHP المسمّاة `strip_tags` قبل إجراء الـ assertion:
 
 ```php
 $response->assertSeeText($value, $escape = true);
@@ -1853,7 +1853,7 @@ $response->assertSeeText($value, $escape = true);
 <a name="assert-see-text-in-order"></a>
 #### assertSeeTextInOrder
 
-التأكد من أن السلاسل النصية المعطاة موجودة ضمن نص الاستجابة بالترتيب نفسه. يهرّب هذا التأكيد المحارف في السلاسل المعطاة تلقائيًا ما لم تمرّر وسيطًا ثانيًا بالقيمة `false`. وسيُمرَّر محتوى الاستجابة إلى دالة PHP المسمّاة `strip_tags` قبل إجراء التأكيد:
+التأكد من أن السلاسل النصية (string) المعطاة موجودة ضمن نص الاستجابة (response) بالترتيب نفسه. يهرّب هذا الـ assertion المحارف (escape) في السلاسل المعطاة تلقائيًا ما لم تمرّر وسيطًا (argument) ثانيًا بالقيمة `false`. وستمرّر هذه الدالة محتوى الاستجابة إلى دالة (function) PHP المسمّاة `strip_tags` قبل إجراء الـ assertion:
 
 ```php
 $response->assertSeeTextInOrder(array $values, $escape = true);
@@ -1862,7 +1862,7 @@ $response->assertSeeTextInOrder(array $values, $escape = true);
 <a name="assert-server-error"></a>
 #### assertServerError
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP لخطأ من جهة الخادم (>= 500 و< 600):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP لخطأ من جهة الخادم (server) (>= 500 و< 600):
 
 ```php
 $response->assertServerError();
@@ -1871,7 +1871,7 @@ $response->assertServerError();
 <a name="assert-service-unavailable"></a>
 #### assertServiceUnavailable
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP «الخدمة غير متاحة» (503):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP «الخدمة غير متاحة» (503):
 
 ```php
 $response->assertServiceUnavailable();
@@ -1880,13 +1880,13 @@ $response->assertServiceUnavailable();
 <a name="assert-session-has"></a>
 #### assertSessionHas
 
-التأكد من أن الجلسة تحتوي على جزء البيانات المعطى:
+التأكد من أن الـ session يحتوي على جزء البيانات المعطى:
 
 ```php
 $response->assertSessionHas($key, $value = null);
 ```
 
-وعند الحاجة، يمكن تمرير دالة مغلقة وسيطًا ثانيًا إلى التابع `assertSessionHas`. وسينجح التأكيد إذا أرجعت الدالة المغلقة القيمة `true`:
+وعند الحاجة، يمكن تمرير closure وسيطًا (argument) ثانيًا إلى الدالة `assertSessionHas`. وسينجح الـ assertion إذا أرجع الـ closure القيمة `true`:
 
 ```php
 $response->assertSessionHas($key, function (User $value) {
@@ -1897,13 +1897,13 @@ $response->assertSessionHas($key, function (User $value) {
 <a name="assert-session-has-input"></a>
 #### assertSessionHasInput
 
-التأكد من أن الجلسة تحتوي على قيمة معطاة في [مصفوفة المدخلات المخزّنة بوصفها بيانات ومضة (flashed input)](/docs/{{version}}/responses#redirecting-with-flashed-session-data):
+التأكد من أن الـ session يحتوي على قيمة معطاة في [مصفوفة (array) المدخلات المخزّنة بوصفها flash data](/docs/{{version}}/responses#redirecting-with-flashed-session-data):
 
 ```php
 $response->assertSessionHasInput($key, $value = null);
 ```
 
-وعند الحاجة، يمكن تمرير دالة مغلقة وسيطًا ثانيًا إلى التابع `assertSessionHasInput`. وسينجح التأكيد إذا أرجعت الدالة المغلقة القيمة `true`:
+وعند الحاجة، يمكن تمرير closure وسيطًا (argument) ثانيًا إلى الدالة `assertSessionHasInput`. وسينجح الـ assertion إذا أرجع الـ closure القيمة `true`:
 
 ```php
 use Illuminate\Support\Facades\Crypt;
@@ -1916,13 +1916,13 @@ $response->assertSessionHasInput($key, function (string $value) {
 <a name="assert-session-has-all"></a>
 #### assertSessionHasAll
 
-التأكد من أن الجلسة تحتوي على مصفوفة معطاة من أزواج المفتاح / القيمة:
+التأكد من أن الـ session يحتوي على مصفوفة (array) معطاة من أزواج المفتاح / القيمة:
 
 ```php
 $response->assertSessionHasAll(array $data);
 ```
 
-فمثلًا، إذا كانت جلسة تطبيقك تحتوي على المفتاحين `name` و`status`، فيمكنك التأكد من وجودهما ومن أن لهما القيمتين المحددتين على النحو التالي:
+فمثلًا، إذا كان الـ session في تطبيقك يحتوي على المفتاحين `name` و`status`، فيمكنك التأكد من وجودهما ومن أن لهما القيمتين المحددتين على النحو التالي:
 
 ```php
 $response->assertSessionHasAll([
@@ -1934,7 +1934,7 @@ $response->assertSessionHasAll([
 <a name="assert-session-has-errors"></a>
 #### assertSessionHasErrors
 
-التأكد من أن الجلسة تحتوي على خطأ للمفاتيح `$keys` المعطاة. وإذا كانت `$keys` مصفوفة ترابطية، فالتأكد من أن الجلسة تحتوي على رسالة خطأ محددة (القيمة) لكل حقل (المفتاح). ينبغي استخدام هذا التابع عند اختبار المسارات التي تخزّن أخطاء التحقق من الصحة في الجلسة بوصفها بيانات ومضة بدلًا من إرجاعها ببنية JSON:
+التأكد من أن الـ session يحتوي على خطأ للمفاتيح `$keys` المعطاة. وإذا كانت `$keys` مصفوفة ترابطية (associative array)، فالتأكد من أن الـ session يحتوي على رسالة خطأ محددة (القيمة) لكل حقل (المفتاح). ينبغي استخدام هذه الدالة عند اختبار الـ routes التي تخزّن أخطاء التحقق (validation) في الـ session بوصفها flash data بدلًا من إرجاعها ببنية JSON:
 
 ```php
 $response->assertSessionHasErrors(
@@ -1942,7 +1942,7 @@ $response->assertSessionHasErrors(
 );
 ```
 
-فمثلًا، للتأكد من أن الحقلين `name` و`email` لهما رسائل أخطاء تحقق من الصحة خُزّنت في الجلسة بوصفها بيانات ومضة، يمكنك استدعاء التابع `assertSessionHasErrors` على النحو التالي:
+فمثلًا، للتأكد من أن الحقلين `name` و`email` لهما رسائل أخطاء تحقق خُزّنت في الـ session بوصفها flash data، يمكنك استدعاء الدالة `assertSessionHasErrors` على النحو التالي:
 
 ```php
 $response->assertSessionHasErrors(['name', 'email']);
@@ -1957,12 +1957,12 @@ $response->assertSessionHasErrors([
 ```
 
 > [!NOTE]
-> يمكن استخدام التابع الأعمّ [assertInvalid](#assert-invalid) للتأكد من أن الاستجابة تحتوي على أخطاء تحقق من الصحة أُرجعت بصيغة JSON **أو** من أن أخطاء خُزّنت بوصفها بيانات ومضة في الجلسة.
+> يمكن استخدام الدالة الأعمّ [assertInvalid](#assert-invalid) للتأكد من أن الاستجابة (response) تحتوي على أخطاء تحقق أُرجعت بصيغة JSON **أو** من أن أخطاء خُزّنت في الـ session بوصفها flash data.
 
 <a name="assert-session-has-errors-in"></a>
 #### assertSessionHasErrorsIn
 
-التأكد من أن الجلسة تحتوي على خطأ للمفاتيح `$keys` المعطاة داخل [حقيبة أخطاء (error bag)](/docs/{{version}}/validation#named-error-bags) محددة. وإذا كانت `$keys` مصفوفة ترابطية، فالتأكد من أن الجلسة تحتوي على رسالة خطأ محددة (القيمة) لكل حقل (المفتاح) داخل حقيبة الأخطاء:
+التأكد من أن الـ session يحتوي على خطأ للمفاتيح `$keys` المعطاة داخل [الـ error bag](/docs/{{version}}/validation#named-error-bags) المحدد. وإذا كانت `$keys` مصفوفة ترابطية (associative array)، فالتأكد من أن الـ session يحتوي على رسالة خطأ محددة (القيمة) لكل حقل (المفتاح) داخل الـ error bag:
 
 ```php
 $response->assertSessionHasErrorsIn($errorBag, $keys = [], $format = null);
@@ -1971,7 +1971,7 @@ $response->assertSessionHasErrorsIn($errorBag, $keys = [], $format = null);
 <a name="assert-session-has-no-errors"></a>
 #### assertSessionHasNoErrors
 
-التأكد من أن الجلسة لا تحتوي على أي أخطاء تحقق من الصحة:
+التأكد من أن الـ session لا يحتوي على أي أخطاء تحقق (validation):
 
 ```php
 $response->assertSessionHasNoErrors();
@@ -1980,19 +1980,19 @@ $response->assertSessionHasNoErrors();
 <a name="assert-session-doesnt-have-errors"></a>
 #### assertSessionDoesntHaveErrors
 
-التأكد من أن الجلسة لا تحتوي على أخطاء تحقق من الصحة للمفاتيح المعطاة:
+التأكد من أن الـ session لا يحتوي على أخطاء تحقق (validation) للمفاتيح المعطاة:
 
 ```php
 $response->assertSessionDoesntHaveErrors($keys = [], $format = null, $errorBag = 'default');
 ```
 
 > [!NOTE]
-> يمكن استخدام التابع الأعمّ [assertValid](#assert-valid) للتأكد من أن الاستجابة لا تحتوي على أخطاء تحقق من الصحة أُرجعت بصيغة JSON، **ومن** أنه لم تُخزَّن أي أخطاء بوصفها بيانات ومضة في الجلسة.
+> يمكن استخدام الدالة الأعمّ [assertValid](#assert-valid) للتأكد من أن الاستجابة (response) لا تحتوي على أخطاء تحقق أُرجعت بصيغة JSON، **ومن** أنه لم تُخزَّن أي أخطاء في الـ session بوصفها flash data.
 
 <a name="assert-session-missing"></a>
 #### assertSessionMissing
 
-التأكد من أن الجلسة لا تحتوي على المفتاح المعطى:
+التأكد من أن الـ session لا يحتوي على المفتاح المعطى:
 
 ```php
 $response->assertSessionMissing($key);
@@ -2001,7 +2001,7 @@ $response->assertSessionMissing($key);
 <a name="assert-session-missing-input"></a>
 #### assertSessionMissingInput
 
-التأكد من أن الجلسة تخلو من مفتاح المدخلات المعطى في مصفوفة المدخلات المخزّنة بوصفها بيانات ومضة:
+التأكد من أن الـ session يخلو من مفتاح المدخلات المعطى في مصفوفة (array) المدخلات المخزّنة بوصفها flash data:
 
 ```php
 $response->assertSessionMissingInput($key);
@@ -2010,7 +2010,7 @@ $response->assertSessionMissingInput($key);
 <a name="assert-status"></a>
 #### assertStatus
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP معطى:
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP معطى:
 
 ```php
 $response->assertStatus($code);
@@ -2019,7 +2019,7 @@ $response->assertStatus($code);
 <a name="assert-successful"></a>
 #### assertSuccessful
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP للنجاح (>= 200 و< 300):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP للنجاح (>= 200 و< 300):
 
 ```php
 $response->assertSuccessful();
@@ -2028,7 +2028,7 @@ $response->assertSuccessful();
 <a name="assert-too-many-requests"></a>
 #### assertTooManyRequests
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP لكثرة الطلبات (429):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP لكثرة الطلبات (request) (429):
 
 ```php
 $response->assertTooManyRequests();
@@ -2037,7 +2037,7 @@ $response->assertTooManyRequests();
 <a name="assert-unauthorized"></a>
 #### assertUnauthorized
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP للوصول غير المصرّح به (401):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP للوصول غير المصرّح به (401):
 
 ```php
 $response->assertUnauthorized();
@@ -2046,7 +2046,7 @@ $response->assertUnauthorized();
 <a name="assert-unprocessable"></a>
 #### assertUnprocessable
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP للكيان الذي تتعذّر معالجته (422):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP للكيان الذي تتعذّر معالجته (422):
 
 ```php
 $response->assertUnprocessable();
@@ -2055,7 +2055,7 @@ $response->assertUnprocessable();
 <a name="assert-unsupported-media-type"></a>
 #### assertUnsupportedMediaType
 
-التأكد من أن الاستجابة تحمل رمز حالة HTTP لنوع ملفات الوسائط (media) غير المدعوم (415):
+التأكد من أن الاستجابة (response) تحمل رمز حالة HTTP لنوع ملفات الوسائط (media) غير المدعوم (415):
 
 ```php
 $response->assertUnsupportedMediaType();
@@ -2064,7 +2064,7 @@ $response->assertUnsupportedMediaType();
 <a name="assert-valid"></a>
 #### assertValid
 
-التأكد من أن الاستجابة لا تحتوي على أخطاء تحقق من الصحة للمفاتيح المعطاة. يمكن استخدام هذا التابع للتأكد من استجابات تُرجَع فيها أخطاء التحقق من الصحة ببنية JSON، أو تُخزَّن فيها بوصفها بيانات ومضة في الجلسة:
+التأكد من أن الاستجابة (response) لا تحتوي على أخطاء تحقق (validation) للمفاتيح المعطاة. يمكن استخدام هذه الدالة للتأكد من استجابات تُرجَع فيها أخطاء التحقق ببنية JSON، أو تُخزَّن فيها في الـ session بوصفها flash data:
 
 ```php
 // Assert that no validation errors are present...
@@ -2077,7 +2077,7 @@ $response->assertValid(['name', 'email']);
 <a name="assert-invalid"></a>
 #### assertInvalid
 
-التأكد من أن الاستجابة تحتوي على أخطاء تحقق من الصحة للمفاتيح المعطاة. يمكن استخدام هذا التابع للتأكد من استجابات تُرجَع فيها أخطاء التحقق من الصحة ببنية JSON، أو تُخزَّن فيها بوصفها بيانات ومضة في الجلسة:
+التأكد من أن الاستجابة (response) تحتوي على أخطاء تحقق (validation) للمفاتيح المعطاة. يمكن استخدام هذه الدالة للتأكد من استجابات تُرجَع فيها أخطاء التحقق ببنية JSON، أو تُخزَّن فيها في الـ session بوصفها flash data:
 
 ```php
 $response->assertInvalid(['name', 'email']);
@@ -2092,7 +2092,7 @@ $response->assertInvalid([
 ]);
 ```
 
-وإذا أردت التأكد من أن الحقول المعطاة هي الحقول الوحيدة التي بها أخطاء تحقق من الصحة، فيمكنك استخدام التابع `assertOnlyInvalid`:
+وإذا أردت التأكد من أن الحقول المعطاة هي الحقول الوحيدة التي بها أخطاء تحقق، فيمكنك استخدام الدالة `assertOnlyInvalid`:
 
 ```php
 $response->assertOnlyInvalid(['name', 'email']);
@@ -2101,13 +2101,13 @@ $response->assertOnlyInvalid(['name', 'email']);
 <a name="assert-view-has"></a>
 #### assertViewHas
 
-التأكد من أن عرض الاستجابة يحتوي على جزء البيانات المعطى:
+التأكد من أن الـ view في الاستجابة (response) يحتوي على جزء البيانات المعطى:
 
 ```php
 $response->assertViewHas($key, $value = null);
 ```
 
-يتيح لك تمرير دالة مغلقة وسيطًا ثانيًا إلى التابع `assertViewHas` فحص جزء معيّن من بيانات العرض وإجراء تأكيدات عليه:
+يتيح لك تمرير closure وسيطًا (argument) ثانيًا إلى الدالة `assertViewHas` فحص جزء معيّن من بيانات الـ view وإجراء assertions عليه:
 
 ```php
 $response->assertViewHas('user', function (User $user) {
@@ -2115,7 +2115,7 @@ $response->assertViewHas('user', function (User $user) {
 });
 ```
 
-وإضافة إلى ذلك، يمكن الوصول إلى بيانات العرض كأنها متغيرات مصفوفة على الاستجابة، مما يتيح لك فحصها بسهولة:
+وإضافة إلى ذلك، يمكن الوصول إلى بيانات الـ view كأنها متغيرات (variable) مصفوفة (array) على الاستجابة، مما يتيح لك فحصها بسهولة:
 
 ```php tab=Pest
 expect($response['name'])->toBe('Taylor');
@@ -2128,13 +2128,13 @@ $this->assertEquals('Taylor', $response['name']);
 <a name="assert-view-has-all"></a>
 #### assertViewHasAll
 
-التأكد من أن عرض الاستجابة يحتوي على قائمة بيانات معطاة:
+التأكد من أن الـ view في الاستجابة (response) يحتوي على قائمة بيانات معطاة:
 
 ```php
 $response->assertViewHasAll(array $data);
 ```
 
-يمكن استخدام هذا التابع للتأكد فقط من أن العرض يحتوي على بيانات تطابق المفاتيح المعطاة:
+يمكن استخدام هذه الدالة للتأكد فقط من أن الـ view يحتوي على بيانات تطابق المفاتيح المعطاة:
 
 ```php
 $response->assertViewHasAll([
@@ -2143,7 +2143,7 @@ $response->assertViewHasAll([
 ]);
 ```
 
-أو يمكنك التأكد من أن بيانات العرض موجودة وأن لها قيمًا محددة:
+أو يمكنك التأكد من أن بيانات الـ view موجودة وأن لها قيمًا محددة:
 
 ```php
 $response->assertViewHasAll([
@@ -2155,7 +2155,7 @@ $response->assertViewHasAll([
 <a name="assert-view-is"></a>
 #### assertViewIs
 
-التأكد من أن المسار أرجع العرض المعطى:
+التأكد من أن الـ route أرجع الـ view المعطى:
 
 ```php
 $response->assertViewIs($value);
@@ -2164,16 +2164,16 @@ $response->assertViewIs($value);
 <a name="assert-view-missing"></a>
 #### assertViewMissing
 
-التأكد من أن مفتاح البيانات المعطى لم يُتَح للعرض الذي أرجعته استجابة التطبيق:
+التأكد من أن مفتاح البيانات المعطى لم يُتَح للـ view الذي أرجعته استجابة (response) التطبيق:
 
 ```php
 $response->assertViewMissing($key);
 ```
 
 <a name="authentication-assertions"></a>
-### تأكيدات المصادقة
+### الـ assertions الخاصة بالمصادقة
 
-يوفّر Laravel أيضًا مجموعة متنوعة من التأكيدات المتعلقة بالمصادقة التي يمكنك استخدامها في اختبارات الميزات في تطبيقك. لاحظ أن هذه التوابع تُستدعى على صنف الاختبار نفسه، وليس على نسخة `Illuminate\Testing\TestResponse` التي تُرجعها توابع مثل `get` و`post`.
+يوفّر Laravel أيضًا مجموعة متنوعة من الـ assertions المتعلقة بالمصادقة (authentication) التي يمكنك استخدامها في اختبارات الميزات (feature test) في تطبيقك. لاحظ أن هذه الدوال تُستدعى على صنف (class) الاختبار نفسه، وليس على نسخة (instance) من `Illuminate\Testing\TestResponse` التي تُرجعها دوال مثل `get` و`post`.
 
 <a name="assert-authenticated"></a>
 #### assertAuthenticated
@@ -2203,14 +2203,14 @@ $this->assertAuthenticatedAs($user, $guard = null);
 ```
 
 <a name="validation-assertions"></a>
-## تأكيدات التحقق من الصحة
+## الـ assertions الخاصة بالتحقق
 
-يوفّر Laravel تأكيدين أساسيين متعلقين بالتحقق من الصحة يمكنك استخدامهما للتأكد من أن البيانات المقدَّمة في طلبك كانت صحيحة أو غير صحيحة.
+يوفّر Laravel اثنين من الـ assertions الأساسية المتعلقة بالتحقق (validation) يمكنك استخدامهما للتأكد من أن البيانات المقدَّمة في طلبك (request) كانت صحيحة أو غير صحيحة.
 
 <a name="validation-assert-valid"></a>
 #### assertValid
 
-التأكد من أن الاستجابة لا تحتوي على أخطاء تحقق من الصحة للمفاتيح المعطاة. يمكن استخدام هذا التابع للتأكد من استجابات تُرجَع فيها أخطاء التحقق من الصحة ببنية JSON، أو تُخزَّن فيها بوصفها بيانات ومضة في الجلسة:
+التأكد من أن الاستجابة (response) لا تحتوي على أخطاء تحقق (validation) للمفاتيح المعطاة. يمكن استخدام هذه الدالة للتأكد من استجابات تُرجَع فيها أخطاء التحقق ببنية JSON، أو تُخزَّن فيها في الـ session بوصفها flash data:
 
 ```php
 // Assert that no validation errors are present...
@@ -2223,7 +2223,7 @@ $response->assertValid(['name', 'email']);
 <a name="validation-assert-invalid"></a>
 #### assertInvalid
 
-التأكد من أن الاستجابة تحتوي على أخطاء تحقق من الصحة للمفاتيح المعطاة. يمكن استخدام هذا التابع للتأكد من استجابات تُرجَع فيها أخطاء التحقق من الصحة ببنية JSON، أو تُخزَّن فيها بوصفها بيانات ومضة في الجلسة:
+التأكد من أن الاستجابة (response) تحتوي على أخطاء تحقق (validation) للمفاتيح المعطاة. يمكن استخدام هذه الدالة للتأكد من استجابات تُرجَع فيها أخطاء التحقق ببنية JSON، أو تُخزَّن فيها في الـ session بوصفها flash data:
 
 ```php
 $response->assertInvalid(['name', 'email']);

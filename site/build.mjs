@@ -36,7 +36,14 @@ for (const line of menu.source.split('\n').filter((l) => l.trim())) {
   } else if (link) sections.push({ title: link[2], href: link[3] })
   else problems.push(`documentation.md: a line I do not understand: ${line}`)
 }
-const all = [...pages.values()]
+// The page «المصطلحات» belongs to this translation: laravel.com does not have it, so it is not in documentation.md.
+{
+  const page = { key: 'glossary', own: true, section: sections[0], label: 'المصطلحات', url: '/docs/glossary/', href: `${BASE}/docs/glossary/` }
+  if (pages.has(page.key)) problems.push('the original has a page "glossary" now: rename ours')
+  pages.set(page.key, page)
+  page.section.links.push({ text: page.label, page })
+}
+const all = sections.flatMap((s) => (s.links ?? []).map((l) => l.page)).filter((p, i, l) => l.indexOf(p) === i)
 for (const page of all) {
   const { english, source } = read(page.key)
   page.english = english
@@ -86,7 +93,7 @@ ${text}
 </article>
 <nav class="steps" aria-label="الصفحة السابقة والتالية">${step(all[i - 1], 'prev', 'السابق')}${step(all[i + 1], 'next', 'التالي')}</nav>`
   return [page, {
-    title: page.title, description: page.description, path: page.url, original: `${ORIGINAL}/${page.key}`, sidebar: sidebar(page), body,
+    title: page.title, description: page.description, path: page.url, original: page.own ? ORIGINAL : `${ORIGINAL}/${page.key}`, sidebar: sidebar(page), body,
     toc: toc && `<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div${lang}>${toc}</div></nav>`,
   }]
 })

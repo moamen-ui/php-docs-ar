@@ -1,8 +1,8 @@
 # Eloquent: البداية
 
 - [مقدمة](#introduction)
-- [إنشاء أصناف النماذج](#generating-model-classes)
-- [اصطلاحات نماذج Eloquent](#eloquent-model-conventions)
+- [إنشاء أصناف الـ models](#generating-model-classes)
+- [اصطلاحات الـ Eloquent models](#eloquent-model-conventions)
     - [أسماء الجداول](#table-names)
     - [المفاتيح الأساسية](#primary-keys)
     - [مفاتيح UUID وULID](#uuid-and-ulid-keys)
@@ -11,60 +11,60 @@
     - [القيم الافتراضية للسمات](#default-attribute-values)
     - [تحديث السمات بعد الكتابة](#refreshing-attributes-after-writes)
     - [إعداد صرامة Eloquent](#configuring-eloquent-strictness)
-- [جلب النماذج](#retrieving-models)
-    - [المجموعات](#collections)
-    - [تقسيم النتائج إلى دفعات](#chunking-results)
-    - [المعالجة على دفعات باستخدام المجموعات الكسولة](#chunking-using-lazy-collections)
-    - [المؤشرات](#cursors)
-    - [الاستعلامات الفرعية المتقدمة](#advanced-subqueries)
-- [جلب نموذج واحد / القيم التجميعية](#retrieving-single-models)
-    - [جلب النماذج أو إنشاؤها](#retrieving-or-creating-models)
+- [جلب الـ models](#retrieving-models)
+    - [الـ collections](#collections)
+    - [تقسيم النتائج إلى chunks](#chunking-results)
+    - [المعالجة بالـ chunks باستخدام الـ lazy collections](#chunking-using-lazy-collections)
+    - [الـ cursors](#cursors)
+    - [الـ subqueries المتقدمة](#advanced-subqueries)
+- [جلب model واحد / القيم التجميعية](#retrieving-single-models)
+    - [جلب الـ models أو إنشاؤها](#retrieving-or-creating-models)
     - [جلب القيم التجميعية](#retrieving-aggregates)
-- [إدراج النماذج وتحديثها](#inserting-and-updating-models)
+- [إدراج الـ models وتحديثها](#inserting-and-updating-models)
     - [الإدراج](#inserts)
     - [التحديث](#updates)
-    - [الإسناد الجماعي](#mass-assignment)
-    - [الإدراج أو التحديث (Upserts)](#upserts)
-- [حذف النماذج](#deleting-models)
-    - [الحذف الناعم](#soft-deleting)
-    - [الاستعلام عن النماذج المحذوفة حذفًا ناعمًا](#querying-soft-deleted-models)
-- [تقليم النماذج](#pruning-models)
-- [نسخ النماذج](#replicating-models)
-- [نطاقات الاستعلام](#query-scopes)
-    - [النطاقات العامة](#global-scopes)
-    - [النطاقات المحلية](#local-scopes)
+    - [الـ mass assignment](#mass-assignment)
+    - [الإدراج أو التحديث](#upserts)
+- [حذف الـ models](#deleting-models)
+    - [الـ soft delete](#soft-deleting)
+    - [تنفيذ الـ queries على الـ models المحذوفة بأسلوب soft delete](#querying-soft-deleted-models)
+- [الـ pruning للـ models](#pruning-models)
+- [نسخ الـ models](#replicating-models)
+- [الـ query scopes](#query-scopes)
+    - [الـ global scopes](#global-scopes)
+    - [الـ local scopes](#local-scopes)
     - [السمات المعلّقة](#pending-attributes)
-    - [دوال رد النداء بعد الاستعلام](#after-query-callbacks)
-- [مقارنة النماذج](#comparing-models)
+    - [الـ callbacks بعد الـ query](#after-query-callbacks)
+- [مقارنة الـ models](#comparing-models)
 - [الأحداث](#events)
-    - [استخدام الدوال المغلقة](#events-using-closures)
-    - [المراقبون](#observers)
+    - [استخدام الـ closures](#events-using-closures)
+    - [الـ observers](#observers)
     - [كتم الأحداث](#muting-events)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يتضمن Laravel أداة Eloquent، وهي مُعيِّن كائني علائقي (object-relational mapper أو ORM) يجعل التعامل مع قاعدة بياناتك أمرًا ممتعًا. عند استخدام Eloquent، يكون لكل جدول في قاعدة البيانات «نموذج» (Model) مقابل يُستخدم للتعامل مع ذلك الجدول. وبالإضافة إلى جلب السجلات من جدول قاعدة البيانات، تتيح لك نماذج Eloquent إدراج السجلات في الجدول وتحديثها وحذفها.
+يتضمن Laravel أداة Eloquent، وهي مُعيِّن كائني علائقي (object-relational mapper أو ORM) يجعل التعامل مع قاعدة بياناتك أمرًا ممتعًا. عند استخدام Eloquent، يكون لكل جدول في قاعدة البيانات «Model» مقابل يُستخدم للتعامل مع ذلك الجدول. وبالإضافة إلى جلب السجلات من جدول قاعدة البيانات، تتيح لك الـ Eloquent models إدراج السجلات في الجدول وتحديثها وحذفها.
 
 > [!NOTE]
 > قبل البدء، تأكد من إعداد اتصال بقاعدة البيانات في ملف الإعدادات `config/database.php` في تطبيقك. لمزيد من المعلومات عن إعداد قاعدة بياناتك، راجع [توثيق إعدادات قاعدة البيانات](/docs/{{version}}/database#configuration).
 
 <a name="generating-model-classes"></a>
-## إنشاء أصناف النماذج
+## إنشاء أصناف الـ models
 
-للبدء، لننشئ نموذج Eloquent. تُوضع النماذج عادةً في المجلد `app\Models` وتوسّع الصنف `Illuminate\Database\Eloquent\Model`. يمكنك استخدام [أمر Artisan](/docs/{{version}}/artisan) المسمى `make:model` لإنشاء نموذج جديد:
+للبدء، لننشئ Eloquent model. تُوضع الـ models عادةً في المجلد `app\Models` وتوسّع الصنف `Illuminate\Database\Eloquent\Model`. يمكنك استخدام [أمر Artisan](/docs/{{version}}/artisan) المسمى `make:model` لإنشاء model جديد:
 
 ```shell
 php artisan make:model Flight
 ```
 
-وإذا أردت إنشاء [تهجير لقاعدة البيانات](/docs/{{version}}/migrations) (migration) عند إنشاء النموذج، فيمكنك استخدام الخيار `--migration` أو `-m`:
+وإذا أردت إنشاء [migration لقاعدة البيانات](/docs/{{version}}/migrations) عند إنشاء الـ model، فيمكنك استخدام الخيار `--migration` أو `-m`:
 
 ```shell
 php artisan make:model Flight --migration
 ```
 
-يمكنك إنشاء أنواع أخرى متعددة من الأصناف عند إنشاء النموذج، مثل المصانع (factories) والباذرات (seeders) والسياسات (policies) والمتحكّمات (controllers) وطلبات النماذج (form requests). كما يمكن الجمع بين هذه الخيارات لإنشاء عدة أصناف دفعة واحدة:
+يمكنك إنشاء أنواع أخرى متعددة من الأصناف (class) عند إنشاء الـ model، مثل الـ factories والـ seeders والـ policies والـ controllers والـ form requests. كما يمكن الجمع بين هذه الخيارات لإنشاء عدة أصناف دفعة واحدة:
 
 ```shell
 # Generate a model and a FlightFactory class...
@@ -99,18 +99,18 @@ php artisan make:model Member -p
 ```
 
 <a name="inspecting-models"></a>
-#### فحص النماذج
+#### فحص الـ models
 
-قد يصعب أحيانًا تحديد جميع سمات النموذج وعلاقاته المتاحة بمجرد تصفّح شيفرته. وبدلًا من ذلك، جرّب أمر Artisan المسمى `model:show`، الذي يقدّم نظرة عامة مريحة على جميع سمات النموذج وعلاقاته:
+قد يصعب أحيانًا تحديد جميع سمات (attribute) الـ model وعلاقاته (relationship) المتاحة بمجرد تصفّح شيفرته. وبدلًا من ذلك، جرّب أمر Artisan المسمى `model:show`، الذي يقدّم نظرة عامة مريحة على جميع سمات الـ model وعلاقاته:
 
 ```shell
 php artisan model:show Flight
 ```
 
 <a name="eloquent-model-conventions"></a>
-## اصطلاحات نماذج Eloquent
+## اصطلاحات الـ Eloquent models
 
-تُوضع النماذج التي ينشئها الأمر `make:model` في المجلد `app/Models`. لنتفحّص صنف نموذج أساسيًا ونناقش بعض اصطلاحات Eloquent الأساسية:
+تُوضع الـ models التي ينشئها الأمر `make:model` في المجلد `app/Models`. لنتفحّص صنف (class) model أساسيًا ونناقش بعض اصطلاحات Eloquent الأساسية:
 
 ```php
 <?php
@@ -128,9 +128,9 @@ class Flight extends Model
 <a name="table-names"></a>
 ### أسماء الجداول
 
-بعد إلقاء نظرة على المثال أعلاه، ربما لاحظت أننا لم نخبر Eloquent بأي جدول في قاعدة البيانات يقابل النموذج `Flight`. بحسب الاصطلاح، يُستخدم اسم الصنف بصيغة «snake case» وبصيغة الجمع اسمًا للجدول ما لم يُحدَّد اسم آخر صراحةً. وهكذا، في هذه الحالة، سيفترض Eloquent أن النموذج `Flight` يخزّن سجلاته في الجدول `flights`، بينما يخزّن النموذج `AirTrafficController` سجلاته في الجدول `air_traffic_controllers`.
+بعد إلقاء نظرة على المثال أعلاه، ربما لاحظت أننا لم نخبر Eloquent بأي جدول في قاعدة البيانات يقابل الـ model `Flight`. بحسب الاصطلاح، يُستخدم اسم الصنف (class) بصيغة «snake case» وبصيغة الجمع اسمًا للجدول ما لم يُحدَّد اسم آخر صراحةً. وهكذا، في هذه الحالة، سيفترض Eloquent أن الـ model `Flight` يخزّن سجلاته في الجدول `flights`، بينما يخزّن الـ model `AirTrafficController` سجلاته في الجدول `air_traffic_controllers`.
 
-وإذا كان جدول قاعدة البيانات المقابل لنموذجك لا يتبع هذا الاصطلاح، فيمكنك تحديد اسم جدول النموذج يدويًا باستخدام سمة PHP (attribute) `Table`:
+وإذا كان جدول قاعدة البيانات المقابل للـ model لا يتبع هذا الاصطلاح، فيمكنك تحديد اسم جدول الـ model يدويًا باستخدام سمة PHP (attribute) `Table`:
 
 ```php
 <?php
@@ -151,7 +151,7 @@ class Flight extends Model
 <a name="primary-keys"></a>
 ### المفاتيح الأساسية
 
-سيفترض Eloquent أيضًا أن الجدول المقابل لكل نموذج يحتوي على عمود مفتاح أساسي اسمه `id`. وعند الحاجة، يمكنك تحديد عمود مختلف ليكون المفتاح الأساسي للنموذج باستخدام الوسيط `key` في السمة `Table`:
+سيفترض Eloquent أيضًا أن الجدول المقابل لكل model يحتوي على عمود مفتاح أساسي (primary key) اسمه `id`. وعند الحاجة، يمكنك تحديد عمود مختلف ليكون المفتاح الأساسي للـ model باستخدام الوسيط `key` في السمة `Table`:
 
 ```php
 <?php
@@ -168,7 +168,7 @@ class Flight extends Model
 }
 ```
 
-بالإضافة إلى ذلك، يفترض Eloquent أن المفتاح الأساسي قيمة عددية صحيحة متزايدة، مما يعني أن Eloquent سيحوّل المفتاح الأساسي تلقائيًا إلى عدد صحيح. وإذا أردت استخدام مفتاح أساسي غير متزايد أو غير رقمي، فعليك تحديد الوسيطين `keyType` و`incrementing` في السمة `Table`:
+بالإضافة إلى ذلك، يفترض Eloquent أن المفتاح الأساسي قيمة عددية صحيحة (integer) متزايدة، مما يعني أن Eloquent سيحوّل المفتاح الأساسي تلقائيًا إلى عدد صحيح. وإذا أردت استخدام مفتاح أساسي غير متزايد أو غير رقمي، فعليك تحديد الوسيطين `keyType` و`incrementing` في السمة `Table`:
 
 ```php
 <?php
@@ -205,14 +205,14 @@ class Flight extends Model
 <a name="composite-primary-keys"></a>
 #### المفاتيح الأساسية «المركّبة»
 
-يتطلب Eloquent أن يكون لكل نموذج «معرّف» (ID) واحد على الأقل يحدّده بصورة فريدة ويمكن أن يكون مفتاحه الأساسي. ولا تدعم نماذج Eloquent المفاتيح الأساسية «المركّبة». ومع ذلك، يمكنك إضافة فهارس فريدة متعددة الأعمدة إلى جداول قاعدة بياناتك، إضافةً إلى المفتاح الأساسي الذي يحدّد كل سجل بصورة فريدة.
+يتطلب Eloquent أن يكون لكل model «معرّف» (ID) واحد على الأقل يحدّده بصورة فريدة ويمكن أن يكون مفتاحه الأساسي (primary key). ولا تدعم الـ Eloquent models المفاتيح الأساسية «المركّبة». ومع ذلك، يمكنك إضافة فهارس (index) فريدة متعددة الأعمدة إلى جداول قاعدة بياناتك، إضافةً إلى المفتاح الأساسي الذي يحدّد كل سجل بصورة فريدة.
 
 <a name="uuid-and-ulid-keys"></a>
 ### مفاتيح UUID وULID
 
-بدلًا من استخدام أعداد صحيحة متزايدة تلقائيًا مفاتيحَ أساسية لنماذج Eloquent، يمكنك اختيار استخدام UUID. معرّفات UUID هي معرّفات أبجدية رقمية فريدة عالميًا، طول كل منها 36 محرفًا.
+بدلًا من استخدام أعداد صحيحة (integer) متزايدة تلقائيًا مفاتيحَ أساسية (primary key) للـ Eloquent models، يمكنك اختيار استخدام UUID. معرّفات UUID هي معرّفات أبجدية رقمية فريدة عالميًا، طول كل منها 36 محرفًا.
 
-إذا أردت أن يستخدم النموذج مفتاح UUID بدلًا من مفتاح عددي صحيح متزايد تلقائيًا، فيمكنك استخدام السمة (trait) `Illuminate\Database\Eloquent\Concerns\HasUuids` في النموذج. وبالطبع، يجب أن تتأكد من أن للنموذج [عمود مفتاح أساسي مكافئًا لـUUID](/docs/{{version}}/migrations#column-method-uuid):
+إذا أردت أن يستخدم الـ model مفتاح UUID بدلًا من مفتاح عددي صحيح متزايد تلقائيًا، فيمكنك استخدام الـ trait `Illuminate\Database\Eloquent\Concerns\HasUuids` في الـ model. وبالطبع، يجب أن تتأكد من أن للـ model [عمود مفتاح أساسي مكافئًا لـ UUID](/docs/{{version}}/migrations#column-method-uuid):
 
 ```php
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -230,9 +230,9 @@ $article = Article::create(['title' => 'Traveling to Europe']);
 $article->id; // "018f2b5c-6a7f-7b12-9d6f-2f8a4e0c9c11"
 ```
 
-افتراضيًا، تنشئ السمة (trait) `HasUuids` معرّفات [UUIDv7](/docs/{{version}}/strings#method-str-uuid7) لنماذجك. وهذه المعرّفات أكثر كفاءة في التخزين المفهرس في قاعدة البيانات لأنه يمكن ترتيبها معجميًا.
+افتراضيًا، ينشئ الـ trait `HasUuids` معرّفات [UUIDv7](/docs/{{version}}/strings#method-str-uuid7) للـ models. وهذه المعرّفات أكثر كفاءة في التخزين المفهرس في قاعدة البيانات لأنه يمكن ترتيبها معجميًا.
 
-يمكنك تجاوز (override) عملية إنشاء UUID لنموذج معيّن بتعريف التابع `newUniqueId` في النموذج. وبالإضافة إلى ذلك، يمكنك تحديد الأعمدة التي ينبغي أن تحصل على UUID بتعريف التابع `uniqueIds` في النموذج:
+يمكنك تجاوز (override) عملية إنشاء UUID لـ model معيّن بتعريف الدالة `newUniqueId` في الـ model. وبالإضافة إلى ذلك، يمكنك تحديد الأعمدة التي ينبغي أن تحصل على UUID بتعريف الدالة `uniqueIds` في الـ model:
 
 ```php
 use Ramsey\Uuid\Uuid;
@@ -256,7 +256,7 @@ public function uniqueIds(): array
 }
 ```
 
-وإن شئت، يمكنك اختيار استخدام معرّفات «ULID» بدلًا من UUID. تشبه معرّفات ULID معرّفات UUID، لكن طول كل منها 26 محرفًا فقط. وكما في معرّفات UUID المرتّبة، يمكن ترتيب معرّفات ULID معجميًا لفهرسة فعّالة في قاعدة البيانات. ولاستخدام ULID، ينبغي أن تستخدم السمة (trait) `Illuminate\Database\Eloquent\Concerns\HasUlids` في نموذجك. كما ينبغي أن تتأكد من أن للنموذج [عمود مفتاح أساسي مكافئًا لـULID](/docs/{{version}}/migrations#column-method-ulid):
+وإن شئت، يمكنك اختيار استخدام معرّفات «ULID» بدلًا من UUID. تشبه معرّفات ULID معرّفات UUID، لكن طول كل منها 26 محرفًا فقط. وكما في معرّفات UUID المرتّبة، يمكن ترتيب معرّفات ULID معجميًا لفهرسة فعّالة في قاعدة البيانات. ولاستخدام ULID، ينبغي أن تستخدم الـ trait `Illuminate\Database\Eloquent\Concerns\HasUlids` في الـ model. كما ينبغي أن تتأكد من أن للـ model [عمود مفتاح أساسي مكافئًا لـ ULID](/docs/{{version}}/migrations#column-method-ulid):
 
 ```php
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -277,7 +277,7 @@ $article->id; // "01gd4d3tgrrfqeda94gdbtdk5c"
 <a name="timestamps"></a>
 ### الطوابع الزمنية
 
-افتراضيًا، يتوقع Eloquent وجود العمودين `created_at` و`updated_at` في جدول قاعدة البيانات المقابل لنموذجك. وسيضبط Eloquent قيمتي هذين العمودين تلقائيًا عند إنشاء النماذج أو تحديثها. وإذا كنت لا تريد أن يديرهما Eloquent تلقائيًا، فيمكنك ضبط `timestamps` على `false` في السمة `Table` الخاصة بنموذجك:
+افتراضيًا، يتوقع Eloquent وجود العمودين `created_at` و`updated_at` في جدول قاعدة البيانات المقابل للـ model. وسيضبط Eloquent قيمتي هذين العمودين تلقائيًا عند إنشاء الـ models أو تحديثها. وإذا كنت لا تريد أن يديرهما Eloquent تلقائيًا، فيمكنك ضبط `timestamps` على `false` في السمة `Table` الخاصة بالـ model:
 
 ```php
 <?php
@@ -311,7 +311,7 @@ class Flight extends Model
 }
 ```
 
-وإذا أردت تخصيص صيغة الطوابع الزمنية في نموذجك، فيمكنك استخدام الوسيط `dateFormat` في السمة `Table`. ويحدد هذا كيفية تخزين سمات التاريخ في قاعدة البيانات:
+وإذا أردت تخصيص صيغة الطوابع الزمنية في الـ model، فيمكنك استخدام الوسيط `dateFormat` في السمة `Table`. ويحدد هذا كيفية تخزين سمات (attribute) التاريخ في قاعدة البيانات:
 
 ```php
 <?php
@@ -345,7 +345,7 @@ class Flight extends Model
 }
 ```
 
-وإذا أردت تخصيص أسماء الأعمدة المستخدمة لتخزين الطوابع الزمنية، فيمكنك تعريف الثابتين `CREATED_AT` و`UPDATED_AT` في نموذجك:
+وإذا أردت تخصيص أسماء الأعمدة المستخدمة لتخزين الطوابع الزمنية، فيمكنك تعريف الثابتين `CREATED_AT` و`UPDATED_AT` في الـ model:
 
 ```php
 <?php
@@ -368,7 +368,7 @@ class Flight extends Model
 }
 ```
 
-وإذا أردت تنفيذ عمليات على النموذج دون تعديل طابعه الزمني `updated_at`، فيمكنك العمل على النموذج داخل دالة مغلقة (closure) تُمرَّر إلى التابع `withoutTimestamps`:
+وإذا أردت تنفيذ عمليات على الـ model دون تعديل طابعه الزمني `updated_at`، فيمكنك العمل على الـ model داخل closure يُمرَّر إلى الدالة `withoutTimestamps`:
 
 ```php
 Model::withoutTimestamps(fn () => $post->increment('reads'));
@@ -377,7 +377,7 @@ Model::withoutTimestamps(fn () => $post->increment('reads'));
 <a name="database-connections"></a>
 ### اتصالات قاعدة البيانات
 
-افتراضيًا، تستخدم جميع نماذج Eloquent اتصال قاعدة البيانات الافتراضي المُعدّ لتطبيقك. وإذا أردت تحديد اتصال مختلف يُستخدم عند التعامل مع نموذج معيّن، فيمكنك استخدام السمة `Connection`:
+افتراضيًا، تستخدم جميع الـ Eloquent models اتصال قاعدة البيانات الافتراضي المُعدّ لتطبيقك. وإذا أردت تحديد اتصال مختلف يُستخدم عند التعامل مع model معيّن، فيمكنك استخدام السمة `Connection`:
 
 ```php
 <?php
@@ -397,7 +397,7 @@ class Flight extends Model
 <a name="default-attribute-values"></a>
 ### القيم الافتراضية للسمات
 
-افتراضيًا، لا تحتوي نسخة النموذج المُنشأة حديثًا على أي قيم للسمات. وإذا أردت تعريف قيم افتراضية لبعض سمات نموذجك، فيمكنك تعريف الخاصية `$attributes` في نموذجك. ويجب أن تكون قيم السمات الموضوعة في المصفوفة `$attributes` بصيغتها الخام «القابلة للتخزين»، كما لو أنها قُرئت للتو من قاعدة البيانات:
+افتراضيًا، لا تحتوي نسخة (instance) الـ model المُنشأة حديثًا على أي قيم للسمات (attribute). وإذا أردت تعريف قيم افتراضية لبعض سمات الـ model، فيمكنك تعريف الخاصية `$attributes` في الـ model. ويجب أن تكون قيم السمات الموضوعة في المصفوفة `$attributes` بصيغتها الخام «القابلة للتخزين»، كما لو أنها قُرئت للتو من قاعدة البيانات:
 
 ```php
 <?php
@@ -423,7 +423,7 @@ class Flight extends Model
 <a name="refreshing-attributes-after-writes"></a>
 ### تحديث السمات بعد الكتابة
 
-إذا كانت قاعدة بياناتك تحتوي على أعمدة مولَّدة (generated columns)، فيمكنك إعداد Eloquent لتحديث سمات معيّنة بعد إدراج النموذج أو تحديثه. ولفعل ذلك، عرّف السمة `Refreshes` في نموذجك:
+إذا كانت قاعدة بياناتك تحتوي على أعمدة مولَّدة (generated columns)، فيمكنك إعداد Eloquent لتحديث سمات (attribute) معيّنة بعد إدراج الـ model أو تحديثه. ولفعل ذلك، عرّف السمة `Refreshes` في الـ model:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Refreshes;
@@ -435,20 +435,20 @@ class User extends Model
 }
 ```
 
-ويمكنك تحديد عدة سمات في مصفوفة:
+ويمكنك تحديد عدة سمات في مصفوفة (array):
 
 ```php
 #[Refreshes(['name', 'slug'])]
 ```
 
-وبعد كتابة النموذج، ستُحدَّث السمات المحددة في هذا الإعداد بقيمها من قاعدة البيانات.
+وبعد كتابة الـ model، ستُحدَّث السمات المحددة في هذا الإعداد بقيمها من قاعدة البيانات.
 
 <a name="configuring-eloquent-strictness"></a>
 ### إعداد صرامة Eloquent
 
-يوفّر Laravel عدة توابع تتيح لك ضبط سلوك Eloquent و«صرامته» في مواقف متنوعة.
+يوفّر Laravel عدة دوال (method) تتيح لك ضبط سلوك Eloquent و«صرامته» في مواقف متنوعة.
 
-أولًا، يقبل التابع `preventLazyLoading` وسيطًا منطقيًا (boolean) اختياريًا يحدد ما إذا كان ينبغي منع التحميل الكسول (lazy loading). فعلى سبيل المثال، قد ترغب في تعطيل التحميل الكسول في البيئات غير الإنتاجية فقط، ليستمر عمل بيئة الإنتاج لديك بصورة طبيعية حتى لو وُجدت علاقة محمّلة تحميلًا كسولًا عن طريق الخطأ في شيفرة الإنتاج. وعادةً ينبغي استدعاء هذا التابع في التابع `boot` في `AppServiceProvider` الخاص بتطبيقك:
+أولًا، تقبل الدالة `preventLazyLoading` وسيطًا (argument) منطقيًا (boolean) اختياريًا يحدد ما إذا كان ينبغي منع الـ lazy loading. فعلى سبيل المثال، قد ترغب في تعطيل الـ lazy loading في البيئات غير الإنتاجية فقط، ليستمر عمل بيئة الإنتاج لديك بصورة طبيعية حتى لو وُجدت علاقة (relationship) محمّلة بأسلوب lazy عن طريق الخطأ في شيفرة الإنتاج. وعادةً ينبغي استدعاء هذه الدالة في الدالة `boot` في `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -462,16 +462,16 @@ public function boot(): void
 }
 ```
 
-كما يمكنك توجيه Laravel إلى رمي استثناء عند محاولة تعبئة سمة غير قابلة للتعبئة، وذلك باستدعاء التابع `preventSilentlyDiscardingAttributes`. وقد يساعد هذا في تجنّب الأخطاء غير المتوقعة أثناء التطوير المحلي عند محاولة ضبط سمة لم تُضف إلى مصفوفة `fillable` الخاصة بالنموذج:
+كما يمكنك توجيه Laravel إلى رمي استثناء (exception) عند محاولة تعبئة سمة (attribute) غير قابلة للتعبئة، وذلك باستدعاء الدالة `preventSilentlyDiscardingAttributes`. وقد يساعد هذا في تجنّب الأخطاء غير المتوقعة أثناء التطوير المحلي عند محاولة ضبط سمة لم تُضف إلى مصفوفة `fillable` الخاصة بالـ model:
 
 ```php
 Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
 ```
 
 <a name="retrieving-models"></a>
-## جلب النماذج
+## جلب الـ models
 
-بعد أن تنشئ نموذجًا و[جدول قاعدة البيانات المرتبط به](/docs/{{version}}/migrations#generating-migrations)، تصبح جاهزًا لبدء جلب البيانات من قاعدة بياناتك. يمكنك اعتبار كل نموذج Eloquent [منشئ استعلامات (query builder)](/docs/{{version}}/queries) قويًا يتيح لك الاستعلام بأسلوب سلس (fluent) عن جدول قاعدة البيانات المرتبط بالنموذج. وسيجلب التابع `all` في النموذج جميع السجلات من الجدول المرتبط به:
+بعد أن تنشئ model و[جدول قاعدة البيانات المرتبط به](/docs/{{version}}/migrations#generating-migrations)، تصبح جاهزًا لبدء جلب البيانات من قاعدة بياناتك. يمكنك اعتبار كل Eloquent model [query builder](/docs/{{version}}/queries) قويًا يتيح لك تنفيذ query بأسلوب سلس (fluent) على جدول قاعدة البيانات المرتبط بالـ model. وستجلب الدالة `all` في الـ model جميع السجلات من الجدول المرتبط به:
 
 ```php
 use App\Models\Flight;
@@ -482,9 +482,9 @@ foreach (Flight::all() as $flight) {
 ```
 
 <a name="building-queries"></a>
-#### بناء الاستعلامات
+#### بناء الـ queries
 
-يُرجع التابع `all` في Eloquent جميع النتائج الموجودة في جدول النموذج. ومع ذلك، بما أن كل نموذج Eloquent يعمل بوصفه [منشئ استعلامات](/docs/{{version}}/queries)، فيمكنك إضافة قيود إضافية إلى الاستعلامات ثم استدعاء التابع `get` لجلب النتائج:
+تُرجع الدالة `all` في Eloquent جميع النتائج الموجودة في جدول الـ model. ومع ذلك، بما أن كل Eloquent model يعمل بوصفه [query builder](/docs/{{version}}/queries)، فيمكنك إضافة قيود (constraint) إضافية إلى الـ queries ثم استدعاء الدالة `get` لجلب النتائج:
 
 ```php
 $flights = Flight::where('active', 1)
@@ -494,12 +494,12 @@ $flights = Flight::where('active', 1)
 ```
 
 > [!NOTE]
-> بما أن نماذج Eloquent هي منشئات استعلامات، فعليك مراجعة جميع التوابع التي يوفّرها [منشئ الاستعلامات](/docs/{{version}}/queries) في Laravel. ويمكنك استخدام أي منها عند كتابة استعلامات Eloquent.
+> بما أن الـ Eloquent models هي query builders، فعليك مراجعة جميع الدوال (method) التي يوفّرها [query builder](/docs/{{version}}/queries) في Laravel. ويمكنك استخدام أي منها عند كتابة Eloquent queries.
 
 <a name="refreshing-models"></a>
-#### تحديث النماذج
+#### تحديث الـ models
 
-إذا كانت لديك نسخة من نموذج Eloquent جُلبت من قاعدة البيانات، فيمكنك «تحديث» النموذج باستخدام التابعين `fresh` و`refresh`. يعيد التابع `fresh` جلب النموذج من قاعدة البيانات، ولا تتأثر نسخة النموذج الموجودة:
+إذا كانت لديك نسخة (instance) من Eloquent model جُلبت من قاعدة البيانات، فيمكنك «تحديث» الـ model باستخدام الدالتين `fresh` و`refresh`. تعيد الدالة `fresh` جلب الـ model من قاعدة البيانات، ولا تتأثر نسخة الـ model الموجودة:
 
 ```php
 $flight = Flight::where('number', 'FR 900')->first();
@@ -507,7 +507,7 @@ $flight = Flight::where('number', 'FR 900')->first();
 $freshFlight = $flight->fresh();
 ```
 
-أما التابع `refresh` فيعيد تعبئة (re-hydrate) النموذج الموجود بالبيانات الحديثة من قاعدة البيانات. وبالإضافة إلى ذلك، تُحدَّث أيضًا جميع علاقاته المحمّلة:
+أما الدالة `refresh` فتعيد عمل hydrate للـ model الموجود بالبيانات الحديثة من قاعدة البيانات. وبالإضافة إلى ذلك، تُحدَّث أيضًا جميع علاقاته (relationship) المحمّلة:
 
 ```php
 $flight = Flight::where('number', 'FR 900')->first();
@@ -519,7 +519,7 @@ $flight->refresh();
 $flight->number; // "FR 900"
 ```
 
-وإذا احتجت إلى تحديث نموذج والحصول على قفل تشاؤمي (pessimistic lock) داخل معاملة (transaction)، فيمكنك استخدام التابع `refreshForUpdate`. يعيد هذا التابع تحميل النموذج باستخدام القفل `FOR UPDATE`:
+وإذا احتجت إلى تحديث model والحصول على قفل تشاؤمي (pessimistic lock) داخل transaction، فيمكنك استخدام الدالة `refreshForUpdate`. تعيد هذه الدالة تحميل الـ model باستخدام القفل `FOR UPDATE`:
 
 ```php
 DB::transaction(function () use ($flight) {
@@ -530,11 +530,11 @@ DB::transaction(function () use ($flight) {
 ```
 
 <a name="collections"></a>
-### المجموعات
+### الـ collections
 
-كما رأينا، تجلب توابع Eloquent مثل `all` و`get` عدة سجلات من قاعدة البيانات. ومع ذلك، لا تُرجع هذه التوابع مصفوفة PHP عادية، بل تُرجع نسخة من `Illuminate\Database\Eloquent\Collection`.
+كما رأينا، تجلب دوال Eloquent مثل `all` و`get` عدة سجلات من قاعدة البيانات. ومع ذلك، لا تُرجع هذه الدوال مصفوفة (array) PHP عادية، بل تُرجع نسخة (instance) من `Illuminate\Database\Eloquent\Collection`.
 
-يوسّع الصنف `Collection` في Eloquent الصنف الأساسي `Illuminate\Support\Collection` في Laravel، الذي يوفّر [مجموعة متنوعة من التوابع المفيدة](/docs/{{version}}/collections#available-methods) للتعامل مع مجموعات البيانات (collections). فعلى سبيل المثال، يمكن استخدام التابع `reject` لإزالة نماذج من المجموعة بناءً على نتائج دالة مغلقة تُستدعى:
+يوسّع الصنف `Collection` في Eloquent الصنف الأساسي `Illuminate\Support\Collection` في Laravel، الذي يوفّر [مجموعة متنوعة من دوال (method) مفيدة](/docs/{{version}}/collections#available-methods) للتعامل مع الـ collections. فعلى سبيل المثال، يمكن استخدام الدالة `reject` لإزالة models من الـ collection بناءً على نتائج closure يُستدعى:
 
 ```php
 $flights = Flight::where('destination', 'Paris')->get();
@@ -544,9 +544,9 @@ $flights = $flights->reject(function (Flight $flight) {
 });
 ```
 
-وبالإضافة إلى التوابع التي يوفّرها صنف المجموعة الأساسي في Laravel، يوفّر صنف مجموعة Eloquent [بضعة توابع إضافية](/docs/{{version}}/eloquent-collections#available-methods) مخصصة للتعامل مع مجموعات نماذج Eloquent.
+وبالإضافة إلى الدوال التي يوفّرها صنف (class) الـ collection الأساسي في Laravel، يوفّر صنف الـ collection في Eloquent [بضع دوال إضافية](/docs/{{version}}/eloquent-collections#available-methods) مخصصة للتعامل مع الـ collections الخاصة بالـ Eloquent models.
 
-بما أن جميع مجموعات Laravel تنفّذ واجهات التكرار (iterable) في PHP، فيمكنك المرور على المجموعات بحلقة كما لو كانت مصفوفة:
+بما أن جميع الـ collections في Laravel تنفّذ (implement) واجهات (interface) iterable في PHP، فيمكنك المرور على الـ collections بحلقة كما لو كانت مصفوفة:
 
 ```php
 foreach ($flights as $flight) {
@@ -555,11 +555,11 @@ foreach ($flights as $flight) {
 ```
 
 <a name="chunking-results"></a>
-### تقسيم النتائج إلى دفعات
+### تقسيم النتائج إلى chunks
 
-قد تنفد ذاكرة تطبيقك إذا حاولت تحميل عشرات الآلاف من سجلات Eloquent عبر التابع `all` أو `get`. وبدلًا من استخدام هذين التابعين، يمكن استخدام التابع `chunk` لمعالجة أعداد كبيرة من النماذج بكفاءة أكبر.
+قد تنفد ذاكرة تطبيقك إذا حاولت تحميل عشرات الآلاف من سجلات Eloquent عبر الدالة `all` أو `get`. وبدلًا من استخدام هاتين الدالتين، يمكن استخدام الدالة `chunk` لمعالجة أعداد كبيرة من الـ models بكفاءة أكبر.
 
-يجلب التابع `chunk` مجموعة فرعية من نماذج Eloquent ويمرّرها إلى دالة مغلقة لمعالجتها. وبما أن دفعة (chunk) النماذج الحالية فقط هي التي تُجلب في كل مرة، فإن التابع `chunk` يقلّل استهلاك الذاكرة كثيرًا عند العمل مع عدد كبير من النماذج:
+تجلب الدالة `chunk` مجموعة فرعية من Eloquent models وتمرّرها إلى closure لمعالجتها. وبما أن الـ chunk الحالي من الـ models فقط هو الذي يُجلب في كل مرة، فإن الدالة `chunk` تقلّل استهلاك الذاكرة كثيرًا عند العمل مع عدد كبير من الـ models:
 
 ```php
 use App\Models\Flight;
@@ -572,9 +572,9 @@ Flight::chunk(200, function (Collection $flights) {
 });
 ```
 
-الوسيط الأول الممرَّر إلى التابع `chunk` هو عدد السجلات التي تريد استلامها في كل «دفعة». وتُستدعى الدالة المغلقة الممرَّرة وسيطًا ثانيًا لكل دفعة تُجلب من قاعدة البيانات. وسيُنفَّذ استعلام على قاعدة البيانات لجلب كل دفعة من السجلات تُمرَّر إلى الدالة المغلقة.
+الوسيط (argument) الأول الممرَّر إلى الدالة `chunk` هو عدد السجلات التي تريد استلامها في كل «chunk». ويُستدعى الـ closure الممرَّر وسيطًا ثانيًا لكل chunk يُجلب من قاعدة البيانات. وسيُنفَّذ query على قاعدة البيانات لجلب كل chunk من السجلات يُمرَّر إلى الـ closure.
 
-وإذا كنت تصفّي نتائج التابع `chunk` بناءً على عمود ستحدّثه أيضًا أثناء المرور على النتائج، فعليك استخدام التابع `chunkById`. فاستخدام التابع `chunk` في هذه الحالات قد يؤدي إلى نتائج غير متوقعة وغير متسقة. وخلف الكواليس، يجلب التابع `chunkById` دائمًا النماذج التي يكون عمود `id` فيها أكبر من قيمته في آخر نموذج من الدفعة السابقة:
+وإذا كنت تصفّي نتائج الدالة `chunk` بناءً على عمود ستحدّثه أيضًا أثناء المرور على النتائج، فعليك استخدام الدالة `chunkById`. فاستخدام الدالة `chunk` في هذه الحالات قد يؤدي إلى نتائج غير متوقعة وغير متسقة. وخلف الكواليس، تجلب الدالة `chunkById` دائمًا الـ models التي يكون عمود `id` فيها أكبر من قيمته في آخر model من الـ chunk السابق:
 
 ```php
 Flight::where('departed', true)
@@ -583,7 +583,7 @@ Flight::where('departed', true)
     }, column: 'id');
 ```
 
-وبما أن التابعين `chunkById` و`lazyById` يضيفان شروط «where» الخاصة بهما إلى الاستعلام المنفَّذ، فعليك عادةً [تجميع شروطك منطقيًا](/docs/{{version}}/queries#logical-grouping) داخل دالة مغلقة:
+وبما أن الدالتين `chunkById` و`lazyById` تضيفان شروط «where» الخاصة بهما إلى الـ query المنفَّذ، فعليك عادةً [تجميع شروطك منطقيًا](/docs/{{version}}/queries#logical-grouping) داخل closure:
 
 ```php
 Flight::where(function ($query) {
@@ -597,9 +597,9 @@ Flight::where(function ($query) {
 ```
 
 <a name="chunking-using-lazy-collections"></a>
-### المعالجة على دفعات باستخدام المجموعات الكسولة
+### المعالجة بالـ chunks باستخدام الـ lazy collections
 
-يعمل التابع `lazy` بصورة مشابهة [للتابع `chunk`](#chunking-results) من حيث إنه ينفّذ الاستعلام على دفعات خلف الكواليس. لكن بدلًا من تمرير كل دفعة كما هي إلى دالة رد نداء، يُرجع التابع `lazy` [مجموعة كسولة (LazyCollection)](/docs/{{version}}/collections#lazy-collections) مسطّحة من نماذج Eloquent، مما يتيح لك التعامل مع النتائج كدفق (stream) واحد:
+تعمل الدالة `lazy` بصورة مشابهة [للدالة `chunk`](#chunking-results) من حيث إنها تنفّذ الـ query على chunks خلف الكواليس. لكن بدلًا من تمرير كل chunk كما هو إلى callback، تُرجع الدالة `lazy` [LazyCollection](/docs/{{version}}/collections#lazy-collections) مسطّحًا من Eloquent models، مما يتيح لك التعامل مع النتائج بوصفها stream واحدًا:
 
 ```php
 use App\Models\Flight;
@@ -609,7 +609,7 @@ foreach (Flight::lazy() as $flight) {
 }
 ```
 
-وإذا كنت تصفّي نتائج التابع `lazy` بناءً على عمود ستحدّثه أيضًا أثناء المرور على النتائج، فعليك استخدام التابع `lazyById`. وخلف الكواليس، يجلب التابع `lazyById` دائمًا النماذج التي يكون عمود `id` فيها أكبر من قيمته في آخر نموذج من الدفعة السابقة:
+وإذا كنت تصفّي نتائج الدالة `lazy` بناءً على عمود ستحدّثه أيضًا أثناء المرور على النتائج، فعليك استخدام الدالة `lazyById`. وخلف الكواليس، تجلب الدالة `lazyById` دائمًا الـ models التي يكون عمود `id` فيها أكبر من قيمته في آخر model من الـ chunk السابق:
 
 ```php
 Flight::where('departed', true)
@@ -617,19 +617,19 @@ Flight::where('departed', true)
     ->each->update(['departed' => false]);
 ```
 
-ويمكنك تصفية النتائج بحسب الترتيب التنازلي للعمود `id` باستخدام التابع `lazyByIdDesc`.
+ويمكنك تصفية النتائج بحسب الترتيب التنازلي للعمود `id` باستخدام الدالة `lazyByIdDesc`.
 
 <a name="cursors"></a>
-### المؤشرات
+### الـ cursors
 
-على غرار التابع `lazy`، يمكن استخدام التابع `cursor` لتقليل استهلاك تطبيقك للذاكرة كثيرًا عند المرور على عشرات الآلاف من سجلات نماذج Eloquent.
+على غرار الدالة `lazy`، يمكن استخدام الدالة `cursor` لتقليل استهلاك تطبيقك للذاكرة كثيرًا عند المرور على عشرات الآلاف من سجلات الـ Eloquent models.
 
-ينفّذ التابع `cursor` استعلامًا واحدًا فقط على قاعدة البيانات؛ لكن نماذج Eloquent المفردة لا تُعبَّأ (hydrate) إلا عند المرور عليها فعليًا. ولذلك لا يُحتفظ في الذاكرة إلا بنموذج Eloquent واحد في أي لحظة أثناء المرور على المؤشر (cursor).
+تنفّذ الدالة `cursor` query واحدًا فقط على قاعدة البيانات؛ لكن لا يُعمل hydrate للـ Eloquent models المفردة إلا عند المرور عليها فعليًا. ولذلك لا يُحتفظ في الذاكرة إلا بـ Eloquent model واحد في أي لحظة أثناء المرور على الـ cursor.
 
 > [!WARNING]
-> بما أن التابع `cursor` لا يحتفظ في الذاكرة إلا بنموذج Eloquent واحد في كل مرة، فلا يمكنه تحميل العلاقات تحميلًا مبكرًا (eager loading). وإذا كنت بحاجة إلى ذلك، ففكّر في استخدام [التابع `lazy`](#chunking-using-lazy-collections) بدلًا منه.
+> بما أن الدالة `cursor` لا تحتفظ في الذاكرة إلا بـ Eloquent model واحد في كل مرة، فلا يمكنها تحميل العلاقات (relationship) بأسلوب eager. وإذا كنت بحاجة إلى ذلك، ففكّر في استخدام [الدالة `lazy`](#chunking-using-lazy-collections) بدلًا منها.
 
-وخلف الكواليس، يستخدم التابع `cursor` [المولِّدات (generators)](https://www.php.net/manual/en/language.generators.overview.php) في PHP لتنفيذ هذه الوظيفة:
+وخلف الكواليس، تستخدم الدالة `cursor` [الـ generators](https://www.php.net/manual/en/language.generators.overview.php) في PHP لتنفيذ هذه الوظيفة:
 
 ```php
 use App\Models\Flight;
@@ -639,7 +639,7 @@ foreach (Flight::where('destination', 'Zurich')->cursor() as $flight) {
 }
 ```
 
-يُرجع `cursor` نسخة من `Illuminate\Support\LazyCollection`. وتتيح لك [المجموعات الكسولة](/docs/{{version}}/collections#lazy-collections) استخدام كثير من توابع المجموعات المتاحة في مجموعات Laravel العادية، مع تحميل نموذج واحد فقط في الذاكرة في كل مرة:
+يُرجع `cursor` نسخة (instance) من `Illuminate\Support\LazyCollection`. وتتيح لك [الـ lazy collections](/docs/{{version}}/collections#lazy-collections) استخدام كثير من دوال (method) الـ collections المتاحة في الـ collections العادية في Laravel، مع تحميل model واحد فقط في الذاكرة في كل مرة:
 
 ```php
 use App\Models\User;
@@ -653,17 +653,17 @@ foreach ($users as $user) {
 }
 ```
 
-ورغم أن التابع `cursor` يستهلك ذاكرة أقل بكثير من الاستعلام العادي (إذ لا يحتفظ إلا بنموذج Eloquent واحد في الذاكرة في كل مرة)، فإن الذاكرة قد تنفد في النهاية. ويعود ذلك إلى [أن مشغّل PDO في PHP يخزّن داخليًا جميع نتائج الاستعلام الخام في مخزنه المؤقت](https://www.php.net/manual/en/mysqlinfo.concepts.buffering.php). وإذا كنت تتعامل مع عدد كبير جدًا من سجلات Eloquent، ففكّر في استخدام [التابع `lazy`](#chunking-using-lazy-collections) بدلًا منه.
+ورغم أن الدالة `cursor` تستهلك ذاكرة أقل بكثير من الـ query العادي (إذ لا تحتفظ إلا بـ Eloquent model واحد في الذاكرة في كل مرة)، فإن الذاكرة قد تنفد في النهاية. ويعود ذلك إلى [أن الـ PDO driver في PHP يخزّن داخليًا جميع نتائج الـ query الخام في الـ buffer الخاص به](https://www.php.net/manual/en/mysqlinfo.concepts.buffering.php). وإذا كنت تتعامل مع عدد كبير جدًا من سجلات Eloquent، ففكّر في استخدام [الدالة `lazy`](#chunking-using-lazy-collections) بدلًا منها.
 
 <a name="advanced-subqueries"></a>
-### الاستعلامات الفرعية المتقدمة
+### الـ subqueries المتقدمة
 
 <a name="subquery-selects"></a>
-#### الاختيار بالاستعلامات الفرعية
+#### الاختيار بالـ subqueries
 
-يوفّر Eloquent أيضًا دعمًا متقدمًا للاستعلامات الفرعية (subqueries)، مما يتيح لك جلب معلومات من جداول مرتبطة في استعلام واحد. فعلى سبيل المثال، لنفترض أن لدينا جدولًا للوجهات `destinations` وجدولًا للرحلات `flights` إلى هذه الوجهات. يحتوي جدول `flights` على العمود `arrived_at` الذي يحدد وقت وصول الرحلة إلى الوجهة.
+يوفّر Eloquent أيضًا دعمًا متقدمًا للـ subqueries، مما يتيح لك جلب معلومات من جداول مرتبطة في query واحد. فعلى سبيل المثال، لنفترض أن لدينا جدولًا للوجهات `destinations` وجدولًا للرحلات `flights` إلى هذه الوجهات. يحتوي جدول `flights` على العمود `arrived_at` الذي يحدد وقت وصول الرحلة إلى الوجهة.
 
-وباستخدام إمكانات الاستعلامات الفرعية المتاحة في التابعين `select` و`addSelect` في منشئ الاستعلامات، يمكننا اختيار جميع الوجهات `destinations` مع اسم آخر رحلة وصلت إلى كل وجهة، وذلك في استعلام واحد:
+وباستخدام إمكانات الـ subqueries المتاحة في الدالتين `select` و`addSelect` في الـ query builder، يمكننا اختيار جميع الوجهات `destinations` مع اسم آخر رحلة وصلت إلى كل وجهة، وذلك في query واحد:
 
 ```php
 use App\Models\Destination;
@@ -677,9 +677,9 @@ return Destination::addSelect(['last_flight' => Flight::select('name')
 ```
 
 <a name="subquery-ordering"></a>
-#### الترتيب بالاستعلامات الفرعية
+#### الترتيب بالـ subqueries
 
-وبالإضافة إلى ذلك، تدعم الدالة `orderBy` الخاصة بمنشئ الاستعلامات استخدام الاستعلامات الفرعية. وبمواصلة استخدام مثال الرحلات، يمكننا استخدام هذه الإمكانية لترتيب جميع الوجهات بحسب وقت وصول آخر رحلة إلى كل وجهة. ومرة أخرى، يمكن فعل ذلك بتنفيذ استعلام واحد على قاعدة البيانات:
+وبالإضافة إلى ذلك، تدعم الدالة `orderBy` الخاصة بالـ query builder استخدام الـ subqueries. وبمواصلة استخدام مثال الرحلات، يمكننا استخدام هذه الإمكانية لترتيب جميع الوجهات بحسب وقت وصول آخر رحلة إلى كل وجهة. ومرة أخرى، يمكن فعل ذلك بتنفيذ query واحد على قاعدة البيانات:
 
 ```php
 return Destination::orderByDesc(
@@ -691,9 +691,9 @@ return Destination::orderByDesc(
 ```
 
 <a name="retrieving-single-models"></a>
-## جلب نموذج واحد / القيم التجميعية
+## جلب model واحد / القيم التجميعية
 
-بالإضافة إلى جلب جميع السجلات المطابقة لاستعلام معيّن، يمكنك أيضًا جلب سجلات مفردة باستخدام التابع `find` أو `first` أو `firstWhere`. وبدلًا من إرجاع مجموعة من النماذج، تُرجع هذه التوابع نسخة نموذج واحدة:
+بالإضافة إلى جلب جميع السجلات المطابقة لـ query معيّن، يمكنك أيضًا جلب سجلات مفردة باستخدام الدالة `find` أو `first` أو `firstWhere`. وبدلًا من إرجاع collection من الـ models، تُرجع هذه الدوال نسخة (instance) model واحدة:
 
 ```php
 use App\Models\Flight;
@@ -708,7 +708,7 @@ $flight = Flight::where('active', 1)->first();
 $flight = Flight::firstWhere('active', 1);
 ```
 
-قد ترغب أحيانًا في تنفيذ إجراء آخر إذا لم تُوجد نتائج. يُرجع التابعان `findOr` و`firstOr` نسخة نموذج واحدة، أو ينفّذان الدالة المغلقة المعطاة إذا لم تُوجد نتائج. وتُعدّ القيمة التي تُرجعها الدالة المغلقة نتيجة التابع:
+قد ترغب أحيانًا في تنفيذ إجراء آخر إذا لم تُوجد نتائج. تُرجع الدالتان `findOr` و`firstOr` نسخة model واحدة، أو تنفّذان الـ closure المعطى إذا لم تُوجد نتائج. وتُعدّ القيمة التي يُرجعها الـ closure نتيجة الدالة:
 
 ```php
 $flight = Flight::findOr(1, function () {
@@ -723,19 +723,19 @@ $flight = Flight::where('legs', '>', 3)->firstOr(function () {
 <a name="retrieving-single-column-values"></a>
 #### جلب قيم عمود واحد
 
-إذا كنت لا تحتاج إلى نموذج كامل، فيمكنك جلب قيمة عمود واحد من أول نموذج يطابق الاستعلام باستخدام التابع `value`. وإذا لم يُوجد نموذج مطابق، تُرجع القيمة `null`:
+إذا كنت لا تحتاج إلى model كامل، فيمكنك جلب قيمة عمود واحد من أول model يطابق الـ query باستخدام الدالة `value`. وإذا لم يُوجد model مطابق، تُرجع القيمة `null`:
 
 ```php
 $name = Flight::where('active', 1)->value('name');
 ```
 
-يتصرّف التابع `valueOrFail` مثل `value`؛ لكن إذا لم تُوجد نتيجة، فسيُرمى الاستثناء `Illuminate\Database\Eloquent\ModelNotFoundException`:
+تتصرّف الدالة `valueOrFail` مثل `value`؛ لكن إذا لم تُوجد نتيجة، فسيُرمى الاستثناء `Illuminate\Database\Eloquent\ModelNotFoundException`:
 
 ```php
 $name = Flight::where('active', 1)->valueOrFail('name');
 ```
 
-يجلب التابع `soleValue` قيمة العمود فقط إذا طابق الاستعلام نموذجًا واحدًا بالضبط. وإذا لم تُوجد نتيجة، فسيُرمى الاستثناء `Illuminate\Database\Eloquent\ModelNotFoundException`. وإذا طابق أكثر من نموذج واحد، فسيُرمى الاستثناء `Illuminate\Database\MultipleRecordsFoundException`:
+تجلب الدالة `soleValue` قيمة العمود فقط إذا طابق الـ query model واحدًا بالضبط. وإذا لم تُوجد نتيجة، فسيُرمى الاستثناء `Illuminate\Database\Eloquent\ModelNotFoundException`. وإذا طابق أكثر من model واحد، فسيُرمى الاستثناء `Illuminate\Database\MultipleRecordsFoundException`:
 
 ```php
 $name = Flight::where('number', 'FR 900')->soleValue('name');
@@ -744,7 +744,7 @@ $name = Flight::where('number', 'FR 900')->soleValue('name');
 <a name="not-found-exceptions"></a>
 #### استثناءات عدم العثور
 
-قد ترغب أحيانًا في رمي استثناء إذا لم يُعثر على نموذج. وهذا مفيد خصوصًا في المسارات (routes) أو المتحكّمات. يجلب التابعان `findOrFail` و`firstOrFail` أول نتيجة للاستعلام؛ لكن إذا لم تُوجد نتيجة، فسيُرمى الاستثناء `Illuminate\Database\Eloquent\ModelNotFoundException`:
+قد ترغب أحيانًا في رمي استثناء (exception) إذا لم يُعثر على model. وهذا مفيد خصوصًا في الـ routes أو الـ controllers. تجلب الدالتان `findOrFail` و`firstOrFail` أول نتيجة للـ query؛ لكن إذا لم تُوجد نتيجة، فسيُرمى الاستثناء `Illuminate\Database\Eloquent\ModelNotFoundException`:
 
 ```php
 $flight = Flight::findOrFail(1);
@@ -752,7 +752,7 @@ $flight = Flight::findOrFail(1);
 $flight = Flight::where('legs', '>', 3)->firstOrFail();
 ```
 
-وإذا لم يُلتقط الاستثناء `ModelNotFoundException`، فستُرسل استجابة HTTP برمز 404 تلقائيًا إلى العميل:
+وإذا لم يُلتقط الاستثناء `ModelNotFoundException`، فستُرسل استجابة (response) HTTP برمز 404 تلقائيًا إلى العميل (client):
 
 ```php
 use App\Models\Flight;
@@ -763,11 +763,11 @@ Route::get('/api/flights/{id}', function (string $id) {
 ```
 
 <a name="retrieving-or-creating-models"></a>
-### جلب النماذج أو إنشاؤها
+### جلب الـ models أو إنشاؤها
 
-يحاول التابع `firstOrCreate` إيجاد سجل في قاعدة البيانات باستخدام أزواج العمود / القيمة المعطاة. وإذا تعذّر العثور على النموذج في قاعدة البيانات، فسيُدرج سجل بالسمات الناتجة عن دمج مصفوفة الوسيط الأول مع مصفوفة الوسيط الثاني الاختيارية.
+تحاول الدالة `firstOrCreate` إيجاد سجل في قاعدة البيانات باستخدام أزواج العمود / القيمة المعطاة. وإذا تعذّر العثور على الـ model في قاعدة البيانات، فسيُدرج سجل بالسمات (attribute) الناتجة عن دمج مصفوفة (array) الوسيط (argument) الأول مع مصفوفة الوسيط الثاني الاختيارية.
 
-ويحاول التابع `firstOrNew`، مثل `firstOrCreate`، إيجاد سجل في قاعدة البيانات يطابق السمات المعطاة. لكن إذا لم يُعثر على نموذج، فستُرجع نسخة نموذج جديدة. لاحظ أن النموذج الذي يُرجعه `firstOrNew` لم يُحفظ بعد في قاعدة البيانات. وعليك استدعاء التابع `save` يدويًا لحفظه:
+وتحاول الدالة `firstOrNew`، مثل `firstOrCreate`، إيجاد سجل في قاعدة البيانات يطابق السمات المعطاة. لكن إذا لم يُعثر على model، فستُرجع نسخة (instance) جديدة من الـ model. لاحظ أن الـ model الذي يُرجعه `firstOrNew` لم يُحفظ بعد في قاعدة البيانات. وعليك استدعاء الدالة `save` يدويًا لحفظه:
 
 ```php
 use App\Models\Flight;
@@ -798,7 +798,7 @@ $flight = Flight::firstOrNew(
 <a name="retrieving-aggregates"></a>
 ### جلب القيم التجميعية
 
-عند التعامل مع نماذج Eloquent، يمكنك أيضًا استخدام التوابع `count` و`sum` و`max` وغيرها من [التوابع التجميعية](/docs/{{version}}/queries#aggregates) التي يوفّرها [منشئ الاستعلامات](/docs/{{version}}/queries) في Laravel. وكما تتوقع، تُرجع هذه التوابع قيمة مفردة (scalar) بدلًا من نسخة نموذج Eloquent:
+عند التعامل مع Eloquent models، يمكنك أيضًا استخدام الدوال `count` و`sum` و`max` وغيرها من [الدوال التجميعية](/docs/{{version}}/queries#aggregates) التي يوفّرها [query builder](/docs/{{version}}/queries) في Laravel. وكما تتوقع، تُرجع هذه الدوال قيمة مفردة (scalar) بدلًا من نسخة (instance) Eloquent model:
 
 ```php
 $count = Flight::where('active', 1)->count();
@@ -807,12 +807,12 @@ $max = Flight::where('active', 1)->max('price');
 ```
 
 <a name="inserting-and-updating-models"></a>
-## إدراج النماذج وتحديثها
+## إدراج الـ models وتحديثها
 
 <a name="inserts"></a>
 ### الإدراج
 
-بالطبع، عند استخدام Eloquent، لا نحتاج فقط إلى جلب النماذج من قاعدة البيانات، بل نحتاج أيضًا إلى إدراج سجلات جديدة. ولحسن الحظ، يجعل Eloquent ذلك بسيطًا. لإدراج سجل جديد في قاعدة البيانات، ينبغي أن تنشئ نسخة نموذج جديدة وتضبط السمات عليها. ثم استدعِ التابع `save` على نسخة النموذج:
+بالطبع، عند استخدام Eloquent، لا نحتاج فقط إلى جلب الـ models من قاعدة البيانات، بل نحتاج أيضًا إلى إدراج سجلات جديدة. ولحسن الحظ، يجعل Eloquent ذلك بسيطًا. لإدراج سجل جديد في قاعدة البيانات، ينبغي أن تنشئ نسخة (instance) جديدة من الـ model وتضبط السمات (attribute) عليها. ثم استدعِ الدالة `save` على نسخة الـ model:
 
 ```php
 <?php
@@ -843,15 +843,15 @@ class FlightController extends Controller
 }
 ```
 
-في هذا المثال، نسند الحقل `name` من طلب HTTP الوارد إلى السمة `name` في نسخة النموذج `App\Models\Flight`. وعندما نستدعي التابع `save`، سيُدرج سجل في قاعدة البيانات. وتُضبط الطوابع الزمنية `created_at` و`updated_at` للنموذج تلقائيًا عند استدعاء التابع `save`، فلا حاجة إلى ضبطها يدويًا.
+في هذا المثال، نسند الحقل `name` من طلب (request) HTTP الوارد إلى السمة `name` في نسخة الـ model `App\Models\Flight`. وعندما نستدعي الدالة `save`، سيُدرج سجل في قاعدة البيانات. وتُضبط الطوابع الزمنية `created_at` و`updated_at` للـ model تلقائيًا عند استدعاء الدالة `save`، فلا حاجة إلى ضبطها يدويًا.
 
-وإذا أردت حفظ النموذج داخل معاملة في قاعدة البيانات، فيمكنك استخدام التابع `saveOrFail`. وإذا رُمي استثناء أثناء الحفظ، فسيجري التراجع عن المعاملة (rollback) تلقائيًا:
+وإذا أردت حفظ الـ model داخل transaction في قاعدة البيانات، فيمكنك استخدام الدالة `saveOrFail`. وإذا رُمي استثناء (exception) أثناء الحفظ، فسيجري التراجع (rollback) عن الـ transaction تلقائيًا:
 
 ```php
 $flight->saveOrFail();
 ```
 
-أو يمكنك استخدام التابع `create` لـ«حفظ» نموذج جديد بعبارة PHP واحدة. وسيُرجع لك التابع `create` نسخة النموذج المُدرجة:
+أو يمكنك استخدام الدالة `create` لـ«حفظ» model جديد بعبارة PHP واحدة. وستُرجع لك الدالة `create` نسخة الـ model المُدرجة:
 
 ```php
 use App\Models\Flight;
@@ -861,12 +861,12 @@ $flight = Flight::create([
 ]);
 ```
 
-لكن قبل استخدام التابع `create`، ستحتاج إلى تحديد السمة `Fillable` أو `Guarded` في صنف نموذجك. وهاتان السمتان مطلوبتان لأن جميع نماذج Eloquent محمية افتراضيًا من ثغرات الإسناد الجماعي (mass assignment). لمعرفة المزيد عن الإسناد الجماعي، راجع [توثيق الإسناد الجماعي](#mass-assignment).
+لكن قبل استخدام الدالة `create`، ستحتاج إلى تحديد السمة `Fillable` أو `Guarded` في صنف (class) الـ model. وهاتان السمتان مطلوبتان لأن جميع الـ Eloquent models محمية افتراضيًا من ثغرات الـ mass assignment. لمعرفة المزيد عن الـ mass assignment، راجع [توثيق الـ mass assignment](#mass-assignment).
 
 <a name="updates"></a>
 ### التحديث
 
-يمكن أيضًا استخدام التابع `save` لتحديث النماذج الموجودة أصلًا في قاعدة البيانات. لتحديث نموذج، ينبغي أن تجلبه وتضبط أي سمات تريد تحديثها. ثم استدعِ التابع `save` الخاص بالنموذج. ومرة أخرى، يُحدَّث الطابع الزمني `updated_at` تلقائيًا، فلا حاجة إلى ضبط قيمته يدويًا:
+يمكن أيضًا استخدام الدالة `save` لتحديث الـ models الموجودة أصلًا في قاعدة البيانات. لتحديث model، ينبغي أن تجلبه وتضبط أي سمات (attribute) تريد تحديثها. ثم استدعِ الدالة `save` الخاصة بالـ model. ومرة أخرى، يُحدَّث الطابع الزمني `updated_at` تلقائيًا، فلا حاجة إلى ضبط قيمته يدويًا:
 
 ```php
 use App\Models\Flight;
@@ -878,15 +878,15 @@ $flight->name = 'Paris to London';
 $flight->save();
 ```
 
-وإذا أردت تحديث النموذج داخل معاملة في قاعدة البيانات، فيمكنك استخدام التابع `updateOrFail`. وإذا رُمي استثناء أثناء التحديث، فسيجري التراجع عن المعاملة تلقائيًا:
+وإذا أردت تحديث الـ model داخل transaction في قاعدة البيانات، فيمكنك استخدام الدالة `updateOrFail`. وإذا رُمي استثناء (exception) أثناء التحديث، فسيجري التراجع (rollback) عن الـ transaction تلقائيًا:
 
 ```php
 $flight->updateOrFail(['name' => 'Paris to London']);
 ```
 
-قد تحتاج أحيانًا إلى تحديث نموذج موجود، أو إنشاء نموذج جديد إذا لم يوجد نموذج مطابق. وكما في التابع `firstOrCreate`، يحفظ التابع `updateOrCreate` النموذج، فلا حاجة إلى استدعاء التابع `save` يدويًا.
+قد تحتاج أحيانًا إلى تحديث model موجود، أو إنشاء model جديد إذا لم يوجد model مطابق. وكما في الدالة `firstOrCreate`، تحفظ الدالة `updateOrCreate` الـ model، فلا حاجة إلى استدعاء الدالة `save` يدويًا.
 
-في المثال أدناه، إذا وُجدت رحلة موقع `departure` فيها هو `Oakland` وموقع `destination` فيها هو `San Diego`، فسيُحدَّث العمودان `price` و`discounted` فيها. وإذا لم توجد رحلة كهذه، فستُنشأ رحلة جديدة بالسمات الناتجة عن دمج مصفوفة الوسيط الأول مع مصفوفة الوسيط الثاني:
+في المثال أدناه، إذا وُجدت رحلة موقع `departure` فيها هو `Oakland` وموقع `destination` فيها هو `San Diego`، فسيُحدَّث العمودان `price` و`discounted` فيها. وإذا لم توجد رحلة كهذه، فستُنشأ رحلة جديدة بالسمات الناتجة عن دمج مصفوفة (array) الوسيط (argument) الأول مع مصفوفة الوسيط الثاني:
 
 ```php
 $flight = Flight::updateOrCreate(
@@ -895,7 +895,7 @@ $flight = Flight::updateOrCreate(
 );
 ```
 
-عند استخدام توابع مثل `firstOrCreate` أو `updateOrCreate`، قد لا تعرف ما إذا أُنشئ نموذج جديد أم حُدّث نموذج موجود. تدل الخاصية `wasRecentlyCreated` على ما إذا كان النموذج قد أُنشئ خلال دورة حياته الحالية:
+عند استخدام دوال مثل `firstOrCreate` أو `updateOrCreate`، قد لا تعرف ما إذا أُنشئ model جديد أم حُدّث model موجود. تدل الخاصية `wasRecentlyCreated` على ما إذا كان الـ model قد أُنشئ خلال دورة حياته (lifecycle) الحالية:
 
 ```php
 $flight = Flight::updateOrCreate(
@@ -910,7 +910,7 @@ if ($flight->wasRecentlyCreated) {
 <a name="mass-updates"></a>
 #### التحديثات الجماعية
 
-يمكن أيضًا تنفيذ التحديثات على النماذج التي تطابق استعلامًا معيّنًا. في هذا المثال، ستوسَم جميع الرحلات التي حالتها `active` ووجهتها `destination` هي `San Diego` بأنها متأخرة:
+يمكن أيضًا تنفيذ التحديثات على الـ models التي تطابق query معيّنًا. في هذا المثال، ستوسَم جميع الرحلات التي حالتها `active` ووجهتها `destination` هي `San Diego` بأنها متأخرة:
 
 ```php
 Flight::where('active', 1)
@@ -918,17 +918,17 @@ Flight::where('active', 1)
     ->update(['delayed' => 1]);
 ```
 
-يتوقع التابع `update` مصفوفة من أزواج العمود والقيمة تمثّل الأعمدة التي ينبغي تحديثها. ويُرجع التابع `update` عدد الصفوف المتأثرة.
+تتوقع الدالة `update` مصفوفة (array) من أزواج العمود والقيمة تمثّل الأعمدة التي ينبغي تحديثها. وتُرجع الدالة `update` عدد الصفوف المتأثرة.
 
 > [!WARNING]
-> عند إجراء تحديث جماعي عبر Eloquent، لا تُطلق أحداث النموذج `saving` و`saved` و`updating` و`updated` للنماذج المحدَّثة. ويعود ذلك إلى أن النماذج لا تُجلب فعليًا عند إجراء التحديث الجماعي.
+> عند إجراء تحديث جماعي عبر Eloquent، لا يُعمل dispatch لأحداث (event) الـ model `saving` و`saved` و`updating` و`updated` للـ models المحدَّثة. ويعود ذلك إلى أن الـ models لا تُجلب فعليًا عند إجراء التحديث الجماعي.
 
 <a name="examining-attribute-changes"></a>
 #### فحص تغيّرات السمات
 
-يوفّر Eloquent التوابع `isDirty` و`isClean` و`wasChanged` لفحص الحالة الداخلية لنموذجك ومعرفة كيف تغيّرت سماته منذ جُلب النموذج أول مرة.
+يوفّر Eloquent الدوال `isDirty` و`isClean` و`wasChanged` لفحص الحالة (state) الداخلية للـ model ومعرفة كيف تغيّرت سماته (attribute) منذ جُلب الـ model أول مرة.
 
-يحدد التابع `isDirty` ما إذا كانت أي من سمات النموذج قد تغيّرت منذ جُلب النموذج. ويمكنك تمرير اسم سمة معيّنة أو مصفوفة من السمات إلى التابع `isDirty` لمعرفة ما إذا كانت أي من السمات «متسخة» (dirty). أما التابع `isClean` فيحدد ما إذا بقيت سمة دون تغيير منذ جُلب النموذج. ويقبل هذا التابع أيضًا وسيط سمة اختياريًا:
+تحدد الدالة `isDirty` ما إذا كانت أي من سمات الـ model قد تغيّرت منذ جُلب الـ model. ويمكنك تمرير اسم سمة معيّنة أو مصفوفة (array) من السمات إلى الدالة `isDirty` لمعرفة ما إذا كانت أي من السمات «متسخة» (dirty). أما الدالة `isClean` فتحدد ما إذا بقيت سمة دون تغيير منذ جُلب الـ model. وتقبل هذه الدالة أيضًا وسيط (argument) سمة اختياريًا:
 
 ```php
 use App\Models\User;
@@ -957,7 +957,7 @@ $user->isDirty(); // false
 $user->isClean(); // true
 ```
 
-يحدد التابع `wasChanged` ما إذا تغيّرت أي سمات عند آخر حفظ للنموذج ضمن دورة الطلب الحالية. وعند الحاجة، يمكنك تمرير اسم سمة لمعرفة ما إذا تغيّرت سمة معيّنة:
+تحدد الدالة `wasChanged` ما إذا تغيّرت أي سمات عند آخر حفظ للـ model ضمن دورة الطلب (request) الحالية. وعند الحاجة، يمكنك تمرير اسم سمة لمعرفة ما إذا تغيّرت سمة معيّنة:
 
 ```php
 $user = User::create([
@@ -977,7 +977,7 @@ $user->wasChanged('first_name'); // false
 $user->wasChanged(['first_name', 'title']); // true
 ```
 
-يُرجع التابع `getOriginal` مصفوفة تحتوي على السمات الأصلية للنموذج بصرف النظر عن أي تغييرات طرأت عليه منذ جُلب. وعند الحاجة، يمكنك تمرير اسم سمة معيّنة للحصول على القيمة الأصلية لتلك السمة:
+تُرجع الدالة `getOriginal` مصفوفة تحتوي على السمات الأصلية للـ model بصرف النظر عن أي تغييرات طرأت عليه منذ جُلب. وعند الحاجة، يمكنك تمرير اسم سمة معيّنة للحصول على القيمة الأصلية لتلك السمة:
 
 ```php
 $user = User::find(1);
@@ -992,7 +992,7 @@ $user->getOriginal('name'); // John
 $user->getOriginal(); // Array of original attributes...
 ```
 
-يُرجع التابع `getChanges` مصفوفة تحتوي على السمات التي تغيّرت عند آخر حفظ للنموذج، بينما يُرجع التابع `getPrevious` مصفوفة تحتوي على القيم الأصلية للسمات قبل آخر حفظ للنموذج:
+تُرجع الدالة `getChanges` مصفوفة تحتوي على السمات التي تغيّرت عند آخر حفظ للـ model، بينما تُرجع الدالة `getPrevious` مصفوفة تحتوي على القيم الأصلية للسمات قبل آخر حفظ للـ model:
 
 ```php
 $user = User::find(1);
@@ -1025,9 +1025,9 @@ $user->getPrevious();
 ```
 
 <a name="mass-assignment"></a>
-### الإسناد الجماعي
+### الـ mass assignment
 
-يمكنك استخدام التابع `create` لـ«حفظ» نموذج جديد بعبارة PHP واحدة. وسيُرجع لك التابع نسخة النموذج المُدرجة:
+يمكنك استخدام الدالة `create` لـ«حفظ» model جديد بعبارة PHP واحدة. وستُرجع لك الدالة نسخة (instance) الـ model المُدرجة:
 
 ```php
 use App\Models\Flight;
@@ -1037,11 +1037,11 @@ $flight = Flight::create([
 ]);
 ```
 
-لكن قبل استخدام التابع `create`، ستحتاج إلى تحديد السمة `Fillable` أو `Guarded` في صنف نموذجك. وهاتان السمتان مطلوبتان لأن جميع نماذج Eloquent محمية افتراضيًا من ثغرات الإسناد الجماعي.
+لكن قبل استخدام الدالة `create`، ستحتاج إلى تحديد السمة `Fillable` أو `Guarded` في صنف (class) الـ model. وهاتان السمتان مطلوبتان لأن جميع الـ Eloquent models محمية افتراضيًا من ثغرات الـ mass assignment.
 
-تحدث ثغرة الإسناد الجماعي عندما يمرّر المستخدم حقلًا غير متوقع في طلب HTTP، فيغيّر هذا الحقل عمودًا في قاعدة بياناتك لم تكن تتوقع تغييره. فعلى سبيل المثال، قد يرسل مستخدم خبيث المعامل `is_admin` عبر طلب HTTP، فيُمرَّر إلى التابع `create` في نموذجك، مما يتيح للمستخدم رفع صلاحياته ليصبح مديرًا.
+تحدث ثغرة الـ mass assignment عندما يمرّر المستخدم حقلًا غير متوقع في طلب (request) HTTP، فيغيّر هذا الحقل عمودًا في قاعدة بياناتك لم تكن تتوقع تغييره. فعلى سبيل المثال، قد يرسل مستخدم خبيث المعامل `is_admin` عبر طلب HTTP، فيُمرَّر إلى الدالة `create` في الـ model، مما يتيح للمستخدم رفع صلاحياته ليصبح مديرًا.
 
-لذلك، للبدء، ينبغي أن تحدد سمات النموذج التي تريد جعلها قابلة للإسناد الجماعي. ويمكنك فعل ذلك باستخدام السمة `Fillable` في النموذج. فعلى سبيل المثال، لنجعل السمة `name` في النموذج `Flight` قابلة للإسناد الجماعي:
+لذلك، للبدء، ينبغي أن تحدد سمات (attribute) الـ model التي تريد جعلها قابلة للـ mass assignment. ويمكنك فعل ذلك باستخدام السمة `Fillable` في الـ model. فعلى سبيل المثال، لنجعل السمة `name` في الـ model `Flight` قابلة للـ mass assignment:
 
 ```php
 <?php
@@ -1058,22 +1058,22 @@ class Flight extends Model
 }
 ```
 
-بعد أن تحدد السمات القابلة للإسناد الجماعي، يمكنك استخدام التابع `create` لإدراج سجل جديد في قاعدة البيانات. ويُرجع التابع `create` نسخة النموذج المُنشأة حديثًا:
+بعد أن تحدد السمات القابلة للـ mass assignment، يمكنك استخدام الدالة `create` لإدراج سجل جديد في قاعدة البيانات. وتُرجع الدالة `create` نسخة الـ model المُنشأة حديثًا:
 
 ```php
 $flight = Flight::create(['name' => 'London to Paris']);
 ```
 
-وإذا كانت لديك نسخة نموذج بالفعل، فيمكنك استخدام التابع `fill` لتعبئتها بمصفوفة من السمات:
+وإذا كانت لديك نسخة من الـ model بالفعل، فيمكنك استخدام الدالة `fill` لتعبئتها بمصفوفة (array) من السمات:
 
 ```php
 $flight->fill(['name' => 'Amsterdam to Frankfurt']);
 ```
 
 <a name="mass-assignment-json-columns"></a>
-#### الإسناد الجماعي وأعمدة JSON
+#### الـ mass assignment وأعمدة JSON
 
-عند إسناد قيم إلى أعمدة JSON، يجب تحديد المفتاح القابل للإسناد الجماعي لكل عمود في السمة `Fillable` الخاصة بنموذجك. ولأسباب أمنية، لا يدعم Laravel تحديث سمات JSON المتداخلة عند استخدام السمة `Guarded`:
+عند إسناد قيم إلى أعمدة JSON، يجب تحديد المفتاح القابل للـ mass assignment لكل عمود في السمة `Fillable` الخاصة بالـ model. ولأسباب أمنية، لا يدعم Laravel تحديث سمات (attribute) JSON المتداخلة (nested) عند استخدام السمة `Guarded`:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -1086,9 +1086,9 @@ class Flight extends Model
 ```
 
 <a name="allowing-mass-assignment"></a>
-#### السماح بالإسناد الجماعي
+#### السماح بالـ mass assignment
 
-إذا أردت جعل جميع سماتك قابلة للإسناد الجماعي، فيمكنك استخدام السمة `Unguarded` في نموذجك. وإذا اخترت رفع الحماية عن نموذجك، فعليك الحرص بوجه خاص على أن تبني يدويًا في كل مرة المصفوفات الممرَّرة إلى توابع Eloquent التالية: `fill` و`create` و`update`:
+إذا أردت جعل جميع سماتك (attribute) قابلة للـ mass assignment، فيمكنك استخدام السمة `Unguarded` في الـ model. وإذا اخترت رفع الحماية عن الـ model، فعليك الحرص بوجه خاص على أن تبني يدويًا في كل مرة المصفوفات (array) الممرَّرة إلى دوال Eloquent التالية: `fill` و`create` و`update`:
 
 ```php
 <?php
@@ -1106,11 +1106,11 @@ class Flight extends Model
 ```
 
 <a name="mass-assignment-exceptions"></a>
-#### استثناءات الإسناد الجماعي
+#### استثناءات الـ mass assignment
 
-افتراضيًا، تُتجاهل بصمت السمات غير المضمّنة في السمة `Fillable` عند تنفيذ عمليات الإسناد الجماعي. وهذا سلوك متوقع في بيئة الإنتاج؛ لكنه قد يسبب لبسًا أثناء التطوير المحلي حول سبب عدم سريان تغييرات النموذج.
+افتراضيًا، تُتجاهل بصمت السمات (attribute) غير المضمّنة في السمة `Fillable` عند تنفيذ عمليات الـ mass assignment. وهذا سلوك متوقع في بيئة الإنتاج؛ لكنه قد يسبب لبسًا أثناء التطوير المحلي حول سبب عدم سريان تغييرات الـ model.
 
-وإن شئت، يمكنك توجيه Laravel إلى رمي استثناء عند محاولة تعبئة سمة غير قابلة للتعبئة، وذلك باستدعاء التابع `preventSilentlyDiscardingAttributes`. وعادةً ينبغي استدعاء هذا التابع في التابع `boot` في الصنف `AppServiceProvider` الخاص بتطبيقك:
+وإن شئت، يمكنك توجيه Laravel إلى رمي استثناء (exception) عند محاولة تعبئة سمة غير قابلة للتعبئة، وذلك باستدعاء الدالة `preventSilentlyDiscardingAttributes`. وعادةً ينبغي استدعاء هذه الدالة في الدالة `boot` في الصنف `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -1125,9 +1125,9 @@ public function boot(): void
 ```
 
 <a name="upserts"></a>
-### الإدراج أو التحديث (Upserts)
+### الإدراج أو التحديث
 
-يمكن استخدام التابع `upsert` في Eloquent لتحديث السجلات أو إنشائها في عملية واحدة ذرّية (atomic). يتكون الوسيط الأول للتابع من القيم المراد إدراجها أو تحديثها، بينما يسرد الوسيط الثاني العمود أو الأعمدة التي تحدّد السجلات بصورة فريدة في الجدول المرتبط. أما الوسيط الثالث والأخير فهو مصفوفة بالأعمدة التي ينبغي تحديثها إذا كان سجل مطابق موجودًا في قاعدة البيانات. وسيضبط التابع `upsert` الطابعين الزمنيين `created_at` و`updated_at` تلقائيًا إذا كانت الطوابع الزمنية مفعّلة في النموذج:
+يمكن استخدام الدالة `upsert` في Eloquent لتحديث السجلات أو إنشائها في عملية واحدة ذرّية (atomic). يتكون الوسيط (argument) الأول للدالة من القيم المراد إدراجها أو تحديثها، بينما يسرد الوسيط الثاني العمود أو الأعمدة التي تحدّد السجلات بصورة فريدة في الجدول المرتبط. أما الوسيط الثالث والأخير فهو مصفوفة (array) بالأعمدة التي ينبغي تحديثها إذا كان سجل مطابق موجودًا في قاعدة البيانات. وستضبط الدالة `upsert` الطابعين الزمنيين `created_at` و`updated_at` تلقائيًا إذا كانت الطوابع الزمنية مفعّلة في الـ model:
 
 ```php
 Flight::upsert([
@@ -1137,12 +1137,12 @@ Flight::upsert([
 ```
 
 > [!WARNING]
-> تتطلب جميع قواعد البيانات، باستثناء SQL Server، أن يكون للأعمدة في الوسيط الثاني للتابع `upsert` فهرس «أساسي» (primary) أو «فريد» (unique). وبالإضافة إلى ذلك، يتجاهل مشغّلا قاعدتي البيانات MariaDB وMySQL الوسيط الثاني للتابع `upsert` ويستخدمان دائمًا الفهارس «الأساسية» و«الفريدة» في الجدول لاكتشاف السجلات الموجودة.
+> تتطلب جميع قواعد البيانات، باستثناء SQL Server، أن يكون للأعمدة في الوسيط الثاني للدالة `upsert` فهرس (index) «أساسي» (primary) أو «فريد» (unique). وبالإضافة إلى ذلك، تتجاهل الـ drivers الخاصة بقاعدتي البيانات MariaDB وMySQL الوسيط الثاني للدالة `upsert` وتستخدم دائمًا الفهارس «الأساسية» و«الفريدة» في الجدول لاكتشاف السجلات الموجودة.
 
 <a name="deleting-models"></a>
-## حذف النماذج
+## حذف الـ models
 
-لحذف نموذج، يمكنك استدعاء التابع `delete` على نسخة النموذج:
+لحذف model، يمكنك استدعاء الدالة `delete` على نسخة (instance) الـ model:
 
 ```php
 use App\Models\Flight;
@@ -1152,16 +1152,16 @@ $flight = Flight::find(1);
 $flight->delete();
 ```
 
-وإذا أردت حذف النموذج داخل معاملة في قاعدة البيانات، فيمكنك استخدام التابع `deleteOrFail`. وإذا رُمي استثناء أثناء الحذف، فسيجري التراجع عن المعاملة تلقائيًا:
+وإذا أردت حذف الـ model داخل transaction في قاعدة البيانات، فيمكنك استخدام الدالة `deleteOrFail`. وإذا رُمي استثناء (exception) أثناء الحذف، فسيجري التراجع (rollback) عن الـ transaction تلقائيًا:
 
 ```php
 $flight->deleteOrFail();
 ```
 
 <a name="deleting-an-existing-model-by-its-primary-key"></a>
-#### حذف نموذج موجود بمفتاحه الأساسي
+#### حذف model موجود بمفتاحه الأساسي
 
-في المثال أعلاه، نجلب النموذج من قاعدة البيانات قبل استدعاء التابع `delete`. لكن إذا كنت تعرف المفتاح الأساسي للنموذج، فيمكنك حذفه دون جلبه صراحةً باستدعاء التابع `destroy`. وبالإضافة إلى قبول مفتاح أساسي واحد، يقبل التابع `destroy` عدة مفاتيح أساسية، أو مصفوفة من المفاتيح الأساسية، أو [مجموعة (collection)](/docs/{{version}}/collections) من المفاتيح الأساسية:
+في المثال أعلاه، نجلب الـ model من قاعدة البيانات قبل استدعاء الدالة `delete`. لكن إذا كنت تعرف المفتاح الأساسي (primary key) للـ model، فيمكنك حذفه دون جلبه صراحةً باستدعاء الدالة `destroy`. وبالإضافة إلى قبول مفتاح أساسي واحد، تقبل الدالة `destroy` عدة مفاتيح أساسية، أو مصفوفة (array) من المفاتيح الأساسية، أو [collection](/docs/{{version}}/collections) من المفاتيح الأساسية:
 
 ```php
 Flight::destroy(1);
@@ -1173,37 +1173,37 @@ Flight::destroy([1, 2, 3]);
 Flight::destroy(collect([1, 2, 3]));
 ```
 
-وإذا كنت تستخدم [النماذج ذات الحذف الناعم](#soft-deleting)، فيمكنك حذف النماذج نهائيًا عبر التابع `forceDestroy`:
+وإذا كنت تستخدم [الـ models ذات الـ soft delete](#soft-deleting)، فيمكنك حذف الـ models نهائيًا عبر الدالة `forceDestroy`:
 
 ```php
 Flight::forceDestroy(1);
 ```
 
 > [!NOTE]
-> يحمّل التابع `destroy` كل نموذج على حدة ويستدعي التابع `delete` ليُطلَق الحدثان `deleting` و`deleted` بصورة صحيحة لكل نموذج.
+> تحمّل الدالة `destroy` كل model على حدة وتستدعي الدالة `delete` ليُعمل dispatch للحدثين `deleting` و`deleted` بصورة صحيحة لكل model.
 
 <a name="deleting-models-using-queries"></a>
-#### حذف النماذج باستخدام الاستعلامات
+#### حذف الـ models باستخدام الـ queries
 
-بالطبع، يمكنك بناء استعلام Eloquent لحذف جميع النماذج التي تطابق معايير استعلامك. في هذا المثال، سنحذف جميع الرحلات الموسومة بأنها غير نشطة. وكما في التحديثات الجماعية، لا تُطلق عمليات الحذف الجماعي أحداث النموذج للنماذج المحذوفة:
+بالطبع، يمكنك بناء Eloquent query لحذف جميع الـ models التي تطابق معايير الـ query. في هذا المثال، سنحذف جميع الرحلات الموسومة بأنها غير نشطة. وكما في التحديثات الجماعية، لا تعمل عمليات الحذف الجماعي dispatch لأحداث (event) الـ model للـ models المحذوفة:
 
 ```php
 $deleted = Flight::where('active', 0)->delete();
 ```
 
-ولحذف جميع النماذج في جدول، ينبغي أن تنفّذ استعلامًا دون إضافة أي شروط:
+ولحذف جميع الـ models في جدول، ينبغي أن تنفّذ query دون إضافة أي شروط:
 
 ```php
 $deleted = Flight::query()->delete();
 ```
 
 > [!WARNING]
-> عند تنفيذ عبارة حذف جماعي عبر Eloquent، لا تُطلق أحداث النموذج `deleting` و`deleted` للنماذج المحذوفة. ويعود ذلك إلى أن النماذج لا تُجلب فعليًا عند تنفيذ عبارة الحذف.
+> عند تنفيذ عبارة حذف جماعي عبر Eloquent، لا يُعمل dispatch لأحداث الـ model `deleting` و`deleted` للـ models المحذوفة. ويعود ذلك إلى أن الـ models لا تُجلب فعليًا عند تنفيذ عبارة الحذف.
 
 <a name="soft-deleting"></a>
-### الحذف الناعم
+### الـ soft delete
 
-بالإضافة إلى إزالة السجلات فعليًا من قاعدة بياناتك، يمكن لـEloquent أيضًا تطبيق «الحذف الناعم» (soft delete) على النماذج. عند حذف النماذج حذفًا ناعمًا، لا تُزال فعليًا من قاعدة بياناتك. وبدلًا من ذلك، تُضبط السمة `deleted_at` في النموذج لتدل على تاريخ ووقت «حذف» النموذج. ولتفعيل الحذف الناعم لنموذج، أضف السمة (trait) `Illuminate\Database\Eloquent\SoftDeletes` إلى النموذج:
+بالإضافة إلى إزالة السجلات فعليًا من قاعدة بياناتك، يمكن لـ Eloquent أيضًا تنفيذ «soft delete» على الـ models. عند عمل soft delete للـ models، لا تُزال فعليًا من قاعدة بياناتك. وبدلًا من ذلك، تُضبط السمة `deleted_at` في الـ model لتدل على تاريخ ووقت «حذف» الـ model. ولتفعيل الـ soft delete لـ model، أضف الـ trait `Illuminate\Database\Eloquent\SoftDeletes` إلى الـ model:
 
 ```php
 <?php
@@ -1220,9 +1220,9 @@ class Flight extends Model
 ```
 
 > [!NOTE]
-> تحوّل السمة (trait) `SoftDeletes` نوع السمة `deleted_at` تلقائيًا إلى نسخة `DateTime` / `Carbon`.
+> يحوّل الـ trait `SoftDeletes` نوع السمة `deleted_at` تلقائيًا إلى نسخة `DateTime` / `Carbon`.
 
-وينبغي أيضًا أن تضيف العمود `deleted_at` إلى جدول قاعدة بياناتك. ويحتوي [منشئ المخططات](/docs/{{version}}/migrations) (schema builder) في Laravel على تابع مساعد لإنشاء هذا العمود:
+وينبغي أيضًا أن تضيف العمود `deleted_at` إلى جدول قاعدة بياناتك. ويحتوي [الـ schema builder](/docs/{{version}}/migrations) في Laravel على دالة مساعدة لإنشاء هذا العمود:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1237,9 +1237,9 @@ Schema::table('flights', function (Blueprint $table) {
 });
 ```
 
-الآن، عندما تستدعي التابع `delete` على النموذج، سيُضبط العمود `deleted_at` على التاريخ والوقت الحاليين. لكن سجل النموذج في قاعدة البيانات سيبقى في الجدول. وعند الاستعلام عن نموذج يستخدم الحذف الناعم، تُستبعد النماذج المحذوفة حذفًا ناعمًا تلقائيًا من جميع نتائج الاستعلام.
+الآن، عندما تستدعي الدالة `delete` على الـ model، سيُضبط العمود `deleted_at` على التاريخ والوقت الحاليين. لكن سجل الـ model في قاعدة البيانات سيبقى في الجدول. وعند تنفيذ query على model يستخدم الـ soft delete، تُستبعد الـ models المحذوفة بأسلوب soft delete تلقائيًا من جميع نتائج الـ query.
 
-ولمعرفة ما إذا كانت نسخة نموذج معيّنة قد حُذفت حذفًا ناعمًا، يمكنك استخدام التابع `trashed`:
+ولمعرفة ما إذا كانت نسخة (instance) من model معيّن قد حُذفت بأسلوب soft delete، يمكنك استخدام الدالة `trashed`:
 
 ```php
 if ($flight->trashed()) {
@@ -1248,15 +1248,15 @@ if ($flight->trashed()) {
 ```
 
 <a name="restoring-soft-deleted-models"></a>
-#### استعادة النماذج المحذوفة حذفًا ناعمًا
+#### استعادة الـ models المحذوفة بأسلوب soft delete
 
-قد ترغب أحيانًا في «إلغاء حذف» نموذج محذوف حذفًا ناعمًا. لاستعادة نموذج محذوف حذفًا ناعمًا، يمكنك استدعاء التابع `restore` على نسخة النموذج. وسيضبط التابع `restore` العمود `deleted_at` في النموذج على `null`:
+قد ترغب أحيانًا في «إلغاء حذف» model محذوف بأسلوب soft delete. لاستعادة model محذوف بأسلوب soft delete، يمكنك استدعاء الدالة `restore` على نسخة (instance) الـ model. وستضبط الدالة `restore` العمود `deleted_at` في الـ model على `null`:
 
 ```php
 $flight->restore();
 ```
 
-ويمكنك أيضًا استخدام التابع `restore` في استعلام لاستعادة عدة نماذج. ومرة أخرى، كما في غيرها من العمليات «الجماعية»، لن يطلق هذا أي أحداث نموذج للنماذج المستعادة:
+ويمكنك أيضًا استخدام الدالة `restore` في query لاستعادة عدة models. ومرة أخرى، كما في غيرها من العمليات «الجماعية»، لن يعمل هذا dispatch لأي أحداث (event) خاصة بالـ models المستعادة:
 
 ```php
 Flight::withTrashed()
@@ -1264,34 +1264,34 @@ Flight::withTrashed()
     ->restore();
 ```
 
-ويمكن أيضًا استخدام التابع `restore` عند بناء استعلامات [العلاقات](/docs/{{version}}/eloquent-relationships):
+ويمكن أيضًا استخدام الدالة `restore` عند بناء queries [العلاقات (relationship)](/docs/{{version}}/eloquent-relationships):
 
 ```php
 $flight->history()->restore();
 ```
 
 <a name="permanently-deleting-models"></a>
-#### حذف النماذج نهائيًا
+#### حذف الـ models نهائيًا
 
-قد تحتاج أحيانًا إلى إزالة نموذج من قاعدة بياناتك إزالة حقيقية. يمكنك استخدام التابع `forceDelete` لإزالة نموذج محذوف حذفًا ناعمًا نهائيًا من جدول قاعدة البيانات:
+قد تحتاج أحيانًا إلى إزالة model من قاعدة بياناتك إزالة حقيقية. يمكنك استخدام الدالة `forceDelete` لإزالة model محذوف بأسلوب soft delete نهائيًا من جدول قاعدة البيانات:
 
 ```php
 $flight->forceDelete();
 ```
 
-ويمكنك أيضًا استخدام التابع `forceDelete` عند بناء استعلامات علاقات Eloquent:
+ويمكنك أيضًا استخدام الدالة `forceDelete` عند بناء queries علاقات (relationship) Eloquent:
 
 ```php
 $flight->history()->forceDelete();
 ```
 
 <a name="querying-soft-deleted-models"></a>
-### الاستعلام عن النماذج المحذوفة حذفًا ناعمًا
+### تنفيذ الـ queries على الـ models المحذوفة بأسلوب soft delete
 
 <a name="including-soft-deleted-models"></a>
-#### تضمين النماذج المحذوفة حذفًا ناعمًا
+#### تضمين الـ models المحذوفة بأسلوب soft delete
 
-كما ذُكر أعلاه، تُستبعد النماذج المحذوفة حذفًا ناعمًا تلقائيًا من نتائج الاستعلام. لكن يمكنك إجبار الاستعلام على تضمين هذه النماذج في نتائجه باستدعاء التابع `withTrashed` على الاستعلام:
+كما ذُكر أعلاه، تُستبعد الـ models المحذوفة بأسلوب soft delete تلقائيًا من نتائج الـ query. لكن يمكنك إجبار الـ query على تضمين هذه الـ models في نتائجه باستدعاء الدالة `withTrashed` على الـ query:
 
 ```php
 use App\Models\Flight;
@@ -1301,16 +1301,16 @@ $flights = Flight::withTrashed()
     ->get();
 ```
 
-ويمكن أيضًا استدعاء التابع `withTrashed` عند بناء استعلام [علاقة](/docs/{{version}}/eloquent-relationships):
+ويمكن أيضًا استدعاء الدالة `withTrashed` عند بناء query [علاقة (relationship)](/docs/{{version}}/eloquent-relationships):
 
 ```php
 $flight->history()->withTrashed()->get();
 ```
 
 <a name="retrieving-only-soft-deleted-models"></a>
-#### جلب النماذج المحذوفة حذفًا ناعمًا فقط
+#### جلب الـ models المحذوفة بأسلوب soft delete فقط
 
-يجلب التابع `onlyTrashed` النماذج المحذوفة حذفًا ناعمًا **فقط**:
+تجلب الدالة `onlyTrashed` الـ models المحذوفة بأسلوب soft delete **فقط**:
 
 ```php
 $flights = Flight::onlyTrashed()
@@ -1319,9 +1319,9 @@ $flights = Flight::onlyTrashed()
 ```
 
 <a name="pruning-models"></a>
-## تقليم النماذج
+## الـ pruning للـ models
 
-قد ترغب أحيانًا في أن تحذف دوريًا النماذج التي لم تعد مطلوبة. ولتحقيق ذلك، يمكنك إضافة السمة (trait) `Illuminate\Database\Eloquent\Prunable` أو `Illuminate\Database\Eloquent\MassPrunable` إلى النماذج التي تريد تقليمها (pruning) دوريًا. وبعد إضافة إحدى السمتين إلى النموذج، نفّذ (implement) التابع `prunable` الذي يُرجع منشئ استعلامات Eloquent يحدد النماذج التي لم تعد مطلوبة:
+قد ترغب أحيانًا في أن تحذف دوريًا الـ models التي لم تعد مطلوبة. ولتحقيق ذلك، يمكنك إضافة الـ trait `Illuminate\Database\Eloquent\Prunable` أو `Illuminate\Database\Eloquent\MassPrunable` إلى الـ models التي تريد عمل pruning لها دوريًا. وبعد إضافة أحد الـ traits إلى الـ model، نفّذ (implement) الدالة `prunable` التي تُرجع Eloquent query builder يحدد الـ models التي لم تعد مطلوبة:
 
 ```php
 <?php
@@ -1346,7 +1346,7 @@ class Flight extends Model
 }
 ```
 
-وعند وسم النماذج بالسمة (trait) `Prunable`، يمكنك أيضًا تعريف التابع `pruning` في النموذج. يُستدعى هذا التابع قبل حذف النموذج. وقد يكون هذا التابع مفيدًا لحذف أي موارد إضافية مرتبطة بالنموذج، مثل الملفات المخزّنة، قبل إزالة النموذج نهائيًا من قاعدة البيانات:
+وعند وسم الـ models بالـ trait `Prunable`، يمكنك أيضًا تعريف الدالة `pruning` في الـ model. تُستدعى هذه الدالة قبل حذف الـ model. وقد تكون هذه الدالة مفيدة لحذف أي موارد إضافية مرتبطة بالـ model، مثل الملفات المخزّنة، قبل إزالة الـ model نهائيًا من قاعدة البيانات:
 
 ```php
 /**
@@ -1358,7 +1358,7 @@ protected function pruning(): void
 }
 ```
 
-بعد إعداد نموذجك القابل للتقليم، ينبغي أن تجدول أمر Artisan المسمى `model:prune` في ملف `routes/console.php` في تطبيقك. ويمكنك اختيار الفاصل الزمني المناسب لتشغيل هذا الأمر:
+بعد إعداد الـ prunable model، ينبغي أن تجدول أمر Artisan المسمى `model:prune` في ملف `routes/console.php` في تطبيقك. ويمكنك اختيار الفاصل الزمني المناسب لتشغيل هذا الأمر:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -1366,7 +1366,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('model:prune')->daily();
 ```
 
-وخلف الكواليس، يكتشف الأمر `model:prune` تلقائيًا النماذج «القابلة للتقليم» (Prunable) في المجلد `app/Models` في تطبيقك. وإذا كانت نماذجك في مكان آخر، فيمكنك استخدام الخيار `--model` لتحديد أسماء أصناف النماذج:
+وخلف الكواليس، يكتشف الأمر `model:prune` تلقائيًا الـ models «Prunable» في المجلد `app/Models` في تطبيقك. وإذا كانت الـ models في مكان آخر، فيمكنك استخدام الخيار `--model` لتحديد أسماء أصناف (class) الـ models:
 
 ```php
 Schedule::command('model:prune', [
@@ -1374,7 +1374,7 @@ Schedule::command('model:prune', [
 ])->daily();
 ```
 
-وإذا أردت استثناء نماذج معيّنة من التقليم مع تقليم جميع النماذج الأخرى المكتشفة، فيمكنك استخدام الخيار `--except`:
+وإذا أردت استثناء models معيّنة من الـ pruning مع عمل pruning لجميع الـ models الأخرى المكتشفة، فيمكنك استخدام الخيار `--except`:
 
 ```php
 Schedule::command('model:prune', [
@@ -1382,19 +1382,19 @@ Schedule::command('model:prune', [
 ])->daily();
 ```
 
-ويمكنك اختبار استعلام `prunable` بتنفيذ الأمر `model:prune` مع الخيار `--pretend`. وفي هذا الوضع، يكتفي الأمر `model:prune` بالإبلاغ عن عدد السجلات التي كانت ستُقلَّم لو نُفّذ الأمر فعليًا:
+ويمكنك اختبار الـ query `prunable` بتنفيذ الأمر `model:prune` مع الخيار `--pretend`. وفي هذا الوضع، يكتفي الأمر `model:prune` بالإبلاغ عن عدد السجلات التي كان سيُعمل pruning لها لو نُفّذ الأمر فعليًا:
 
 ```shell
 php artisan model:prune --pretend
 ```
 
 > [!WARNING]
-> ستُحذف النماذج ذات الحذف الناعم حذفًا نهائيًا (`forceDelete`) إذا طابقت استعلام التقليم.
+> ستُحذف الـ models ذات الـ soft delete حذفًا نهائيًا (`forceDelete`) إذا طابقت query الـ pruning.
 
 <a name="mass-pruning"></a>
-#### التقليم الجماعي
+#### الـ mass pruning
 
-عندما تُوسم النماذج بالسمة (trait) `Illuminate\Database\Eloquent\MassPrunable`، تُحذف النماذج من قاعدة البيانات باستخدام استعلامات حذف جماعي. ولذلك لن يُستدعى التابع `pruning`، ولن تُطلق أحداث النموذج `deleting` و`deleted`. ويعود ذلك إلى أن النماذج لا تُجلب فعليًا قبل الحذف، مما يجعل عملية التقليم أكثر كفاءة بكثير:
+عندما تُوسم الـ models بالـ trait `Illuminate\Database\Eloquent\MassPrunable`، تُحذف الـ models من قاعدة البيانات باستخدام queries حذف جماعي. ولذلك لن تُستدعى الدالة `pruning`، ولن يُعمل dispatch لأحداث (event) الـ model `deleting` و`deleted`. ويعود ذلك إلى أن الـ models لا تُجلب فعليًا قبل الحذف، مما يجعل عملية الـ pruning أكثر كفاءة بكثير:
 
 ```php
 <?php
@@ -1420,9 +1420,9 @@ class Flight extends Model
 ```
 
 <a name="replicating-models"></a>
-## نسخ النماذج
+## نسخ الـ models
 
-يمكنك إنشاء نسخة مكرّرة غير محفوظة من نسخة نموذج موجودة باستخدام التابع `replicate`. وهذا التابع مفيد خصوصًا عندما تكون لديك نسخ نماذج تشترك في كثير من السمات نفسها:
+يمكنك إنشاء نسخة مكرّرة غير محفوظة من نسخة (instance) model موجودة باستخدام الدالة `replicate`. وهذه الدالة مفيدة خصوصًا عندما تكون لديك نسخ models تشترك في كثير من السمات (attribute) نفسها:
 
 ```php
 use App\Models\Address;
@@ -1442,7 +1442,7 @@ $billing = $shipping->replicate()->fill([
 $billing->save();
 ```
 
-ولاستبعاد سمة واحدة أو أكثر من النسخ إلى النموذج الجديد، يمكنك تمرير مصفوفة إلى التابع `replicate`:
+ولاستبعاد سمة واحدة أو أكثر من النسخ إلى الـ model الجديد، يمكنك تمرير مصفوفة (array) إلى الدالة `replicate`:
 
 ```php
 $flight = Flight::create([
@@ -1459,26 +1459,26 @@ $flight = $flight->replicate([
 ```
 
 <a name="query-scopes"></a>
-## نطاقات الاستعلام
+## الـ query scopes
 
 <a name="global-scopes"></a>
-### النطاقات العامة
+### الـ global scopes
 
-تتيح لك النطاقات العامة (global scopes) إضافة قيود إلى جميع الاستعلامات الخاصة بنموذج معيّن. وتستخدم وظيفة [الحذف الناعم](#soft-deleting) في Laravel نفسه نطاقات عامة لجلب النماذج «غير المحذوفة» فقط من قاعدة البيانات. وقد توفّر لك كتابة نطاقاتك العامة طريقة مريحة وسهلة لضمان أن كل استعلام عن نموذج معيّن يحصل على قيود محددة.
+تتيح لك الـ global scopes إضافة قيود (constraint) إلى جميع الـ queries الخاصة بـ model معيّن. وتستخدم وظيفة [الـ soft delete](#soft-deleting) في Laravel نفسه global scopes لجلب الـ models «غير المحذوفة» فقط من قاعدة البيانات. وقد توفّر لك كتابة global scopes الخاصة بك طريقة مريحة وسهلة لضمان أن كل query عن model معيّن يحصل على قيود محددة.
 
 <a name="generating-scopes"></a>
-#### إنشاء النطاقات
+#### إنشاء الـ scopes
 
-لإنشاء نطاق عام جديد، يمكنك استدعاء أمر Artisan المسمى `make:scope`، الذي سيضع النطاق المُنشأ في المجلد `app/Models/Scopes` في تطبيقك:
+لإنشاء global scope جديد، يمكنك استدعاء أمر Artisan المسمى `make:scope`، الذي سيضع الـ scope المُنشأ في المجلد `app/Models/Scopes` في تطبيقك:
 
 ```shell
 php artisan make:scope AncientScope
 ```
 
 <a name="writing-global-scopes"></a>
-#### كتابة النطاقات العامة
+#### كتابة الـ global scopes
 
-كتابة نطاق عام أمر بسيط. أولًا، استخدم الأمر `make:scope` لإنشاء صنف ينفّذ الواجهة `Illuminate\Database\Eloquent\Scope`. وتتطلب الواجهة `Scope` أن تنفّذ تابعًا واحدًا هو `apply`. ويمكن للتابع `apply` إضافة قيود `where` أو أنواع أخرى من العبارات إلى الاستعلام حسب الحاجة:
+كتابة global scope أمر بسيط. أولًا، استخدم الأمر `make:scope` لإنشاء صنف (class) ينفّذ (implement) الواجهة `Illuminate\Database\Eloquent\Scope`. وتتطلب الواجهة `Scope` أن تنفّذ دالة واحدة هي `apply`. ويمكن للدالة `apply` إضافة قيود `where` أو أنواع أخرى من العبارات إلى الـ query حسب الحاجة:
 
 ```php
 <?php
@@ -1502,12 +1502,12 @@ class AncientScope implements Scope
 ```
 
 > [!NOTE]
-> إذا كان نطاقك العام يضيف أعمدة إلى عبارة select في الاستعلام، فينبغي أن تستخدم التابع `addSelect` بدلًا من `select`. وهذا يمنع الاستبدال غير المقصود لعبارة select الموجودة في الاستعلام.
+> إذا كان الـ global scope يضيف أعمدة إلى عبارة select في الـ query، فينبغي أن تستخدم الدالة `addSelect` بدلًا من `select`. وهذا يمنع الاستبدال غير المقصود لعبارة select الموجودة في الـ query.
 
 <a name="applying-global-scopes"></a>
-#### تطبيق النطاقات العامة
+#### تطبيق الـ global scopes
 
-لإسناد نطاق عام إلى نموذج، يمكنك ببساطة وضع السمة `ScopedBy` على النموذج:
+لإسناد global scope إلى model، يمكنك ببساطة وضع السمة `ScopedBy` على الـ model:
 
 ```php
 <?php
@@ -1524,7 +1524,7 @@ class User extends Model
 }
 ```
 
-أو يمكنك تسجيل النطاق العام يدويًا بتجاوز التابع `booted` في النموذج واستدعاء التابع `addGlobalScope` الخاص به. ويقبل التابع `addGlobalScope` نسخة من نطاقك وسيطًا وحيدًا:
+أو يمكنك تسجيل الـ global scope يدويًا بتجاوز (override) الدالة `booted` في الـ model واستدعاء الدالة `addGlobalScope` الخاصة به. وتقبل الدالة `addGlobalScope` نسخة (instance) من الـ scope وسيطًا (argument) وحيدًا:
 
 ```php
 <?php
@@ -1546,16 +1546,16 @@ class User extends Model
 }
 ```
 
-بعد إضافة النطاق في المثال أعلاه إلى النموذج `App\Models\User`، سينفّذ استدعاء التابع `User::all()` استعلام SQL التالي:
+بعد إضافة الـ scope في المثال أعلاه إلى الـ model `App\Models\User`، سينفّذ استدعاء الدالة `User::all()` الـ SQL query التالي:
 
 ```sql
 select * from `users` where `created_at` < 0021-02-18 00:00:00
 ```
 
 <a name="anonymous-global-scopes"></a>
-#### النطاقات العامة المجهولة
+#### الـ anonymous global scopes
 
-يتيح لك Eloquent أيضًا تعريف النطاقات العامة باستخدام الدوال المغلقة، وهذا مفيد خصوصًا للنطاقات البسيطة التي لا تستدعي صنفًا مستقلًا خاصًا بها. وعند تعريف نطاق عام باستخدام دالة مغلقة، ينبغي أن تمرّر اسم نطاق من اختيارك وسيطًا أول إلى التابع `addGlobalScope`:
+يتيح لك Eloquent أيضًا تعريف الـ global scopes باستخدام الـ closures، وهذا مفيد خصوصًا للـ scopes البسيطة التي لا تستدعي صنفًا (class) مستقلًا خاصًا بها. وعند تعريف global scope باستخدام closure، ينبغي أن تمرّر اسم scope من اختيارك وسيطًا (argument) أول إلى الدالة `addGlobalScope`:
 
 ```php
 <?php
@@ -1580,21 +1580,21 @@ class User extends Model
 ```
 
 <a name="removing-global-scopes"></a>
-#### إزالة النطاقات العامة
+#### إزالة الـ global scopes
 
-إذا أردت إزالة نطاق عام من استعلام معيّن، فيمكنك استخدام التابع `withoutGlobalScope`. ويقبل هذا التابع اسم صنف النطاق العام وسيطًا وحيدًا:
+إذا أردت إزالة global scope من query معيّن، فيمكنك استخدام الدالة `withoutGlobalScope`. وتقبل هذه الدالة اسم صنف (class) الـ global scope وسيطًا (argument) وحيدًا:
 
 ```php
 User::withoutGlobalScope(AncientScope::class)->get();
 ```
 
-أو، إذا عرّفت النطاق العام باستخدام دالة مغلقة، فينبغي أن تمرّر الاسم النصي الذي أسندته إلى النطاق العام:
+أو، إذا عرّفت الـ global scope باستخدام closure، فينبغي أن تمرّر الاسم النصي (string) الذي أسندته إلى الـ global scope:
 
 ```php
 User::withoutGlobalScope('ancient')->get();
 ```
 
-وإذا أردت إزالة عدة نطاقات عامة من الاستعلام أو حتى جميعها، فيمكنك استخدام التابعين `withoutGlobalScopes` و`withoutGlobalScopesExcept`:
+وإذا أردت إزالة عدة global scopes من الـ query أو حتى جميعها، فيمكنك استخدام الدالتين `withoutGlobalScopes` و`withoutGlobalScopesExcept`:
 
 ```php
 // Remove all of the global scopes...
@@ -1612,11 +1612,11 @@ User::withoutGlobalScopesExcept([
 ```
 
 <a name="local-scopes"></a>
-### النطاقات المحلية
+### الـ local scopes
 
-تتيح لك النطاقات المحلية (local scopes) تعريف مجموعات مشتركة من قيود الاستعلام يمكنك إعادة استخدامها بسهولة في أنحاء تطبيقك. فعلى سبيل المثال، قد تحتاج كثيرًا إلى جلب جميع المستخدمين الذين يُعدّون «مشهورين». ولتعريف نطاق، أضف السمة `Scope` إلى تابع في نموذج Eloquent.
+تتيح لك الـ local scopes تعريف مجموعات مشتركة من قيود (constraint) الـ query يمكنك إعادة استخدامها بسهولة في أنحاء تطبيقك. فعلى سبيل المثال، قد تحتاج كثيرًا إلى جلب جميع المستخدمين الذين يُعدّون «مشهورين». ولتعريف scope، أضف السمة `Scope` إلى دالة (method) في Eloquent model.
 
-ينبغي أن تُرجع النطاقات دائمًا نسخة منشئ الاستعلامات نفسها أو `void`:
+ينبغي أن تُرجع الـ scopes دائمًا نسخة (instance) الـ query builder نفسها أو `void`:
 
 ```php
 <?php
@@ -1650,9 +1650,9 @@ class User extends Model
 ```
 
 <a name="utilizing-a-local-scope"></a>
-#### استخدام نطاق محلي
+#### استخدام local scope
 
-بعد تعريف النطاق، يمكنك استدعاء توابع النطاق عند الاستعلام عن النموذج. بل يمكنك أيضًا استدعاء عدة نطاقات بالتسلسل:
+بعد تعريف الـ scope، يمكنك استدعاء دوال (method) الـ scope عند تنفيذ query على الـ model. بل يمكنك أيضًا استدعاء عدة scopes بالتسلسل:
 
 ```php
 use App\Models\User;
@@ -1660,7 +1660,7 @@ use App\Models\User;
 $users = User::popular()->active()->orderBy('created_at')->get();
 ```
 
-وقد يتطلب الجمع بين عدة نطاقات لنموذج Eloquent عبر معامل العملية `or` (operator) في الاستعلام استخدام دوال مغلقة للحصول على [التجميع المنطقي](/docs/{{version}}/queries#logical-grouping) الصحيح:
+وقد يتطلب الجمع بين عدة scopes لـ Eloquent model عبر معامل العملية `or` (operator) في الـ query استخدام closures للحصول على [التجميع المنطقي](/docs/{{version}}/queries#logical-grouping) الصحيح:
 
 ```php
 $users = User::popular()->orWhere(function (Builder $query) {
@@ -1668,16 +1668,16 @@ $users = User::popular()->orWhere(function (Builder $query) {
 })->get();
 ```
 
-لكن بما أن ذلك قد يكون مرهقًا، يوفّر Laravel التابع `orWhere` «عالي الرتبة» (higher order) الذي يتيح لك ربط النطاقات معًا بتسلسل سلس دون استخدام دوال مغلقة:
+لكن بما أن ذلك قد يكون مرهقًا، يوفّر Laravel الدالة `orWhere` «عالية الرتبة» (higher order) التي تتيح لك ربط الـ scopes معًا بتسلسل سلس دون استخدام closures:
 
 ```php
 $users = User::popular()->orWhere->active()->get();
 ```
 
 <a name="dynamic-scopes"></a>
-#### النطاقات الديناميكية
+#### الـ dynamic scopes
 
-قد ترغب أحيانًا في تعريف نطاق يقبل معاملات. للبدء، أضف معاملاتك الإضافية إلى توقيع تابع النطاق. وينبغي تعريف معاملات النطاق بعد المعامل `$query`:
+قد ترغب أحيانًا في تعريف scope يقبل معاملات (parameter). للبدء، أضف معاملاتك الإضافية إلى توقيع دالة (method) الـ scope. وينبغي تعريف معاملات الـ scope بعد المعامل `$query`:
 
 ```php
 <?php
@@ -1701,18 +1701,18 @@ class User extends Model
 }
 ```
 
-وبعد إضافة الوسائط المتوقعة إلى توقيع تابع النطاق، يمكنك تمرير الوسائط عند استدعاء النطاق:
+وبعد إضافة الوسائط (argument) المتوقعة إلى توقيع دالة الـ scope، يمكنك تمرير الوسائط عند استدعاء الـ scope:
 
 ```php
 $users = User::ofType('admin')->get();
 ```
 
-ينبغي أن تكون توابع النطاق المعرَّفة بالسمة (attribute) محمية (`protected`). وعند استدعاء نطاق معرَّف بالسمة من داخل صنف النموذج، استدعِ النطاق عبر نسخة من منشئ الاستعلامات، مثل `static::query()->ofType('admin')`، لضمان مرور الاستدعاء عبر معالجة النطاقات في Eloquent.
+ينبغي أن تكون دوال الـ scope المعرَّفة بالسمة (attribute) محمية (`protected`). وعند استدعاء scope معرَّف بالسمة من داخل صنف (class) الـ model، استدعِ الـ scope عبر نسخة (instance) من الـ query builder، مثل `static::query()->ofType('admin')`، لضمان مرور الاستدعاء عبر معالجة الـ scopes في Eloquent.
 
 <a name="pending-attributes"></a>
 ### السمات المعلّقة
 
-إذا أردت استخدام النطاقات لإنشاء نماذج لها السمات نفسها المستخدمة لتقييد النطاق، فيمكنك استخدام التابع `withAttributes` عند بناء استعلام النطاق:
+إذا أردت استخدام الـ scopes لإنشاء models لها السمات (attribute) نفسها المستخدمة لتقييد الـ scope، فيمكنك استخدام الدالة `withAttributes` عند بناء query الـ scope:
 
 ```php
 <?php
@@ -1738,7 +1738,7 @@ class Post extends Model
 }
 ```
 
-يضيف التابع `withAttributes` شروط `where` إلى الاستعلام باستخدام السمات المعطاة، كما يضيف السمات المعطاة إلى أي نماذج تُنشأ عبر النطاق:
+تضيف الدالة `withAttributes` شروط `where` إلى الـ query باستخدام السمات المعطاة، كما تضيف السمات المعطاة إلى أي models تُنشأ عبر الـ scope:
 
 ```php
 $draft = Post::draft()->create(['title' => 'In Progress']);
@@ -1746,7 +1746,7 @@ $draft = Post::draft()->create(['title' => 'In Progress']);
 $draft->hidden; // true
 ```
 
-ولتوجيه التابع `withAttributes` إلى عدم إضافة شروط `where` إلى الاستعلام، يمكنك ضبط الوسيط `asConditions` على `false`:
+ولتوجيه الدالة `withAttributes` إلى عدم إضافة شروط `where` إلى الـ query، يمكنك ضبط الوسيط `asConditions` على `false`:
 
 ```php
 $query->withAttributes([
@@ -1755,9 +1755,9 @@ $query->withAttributes([
 ```
 
 <a name="after-query-callbacks"></a>
-### دوال رد النداء بعد الاستعلام
+### الـ callbacks بعد الـ query
 
-يتيح لك التابع `afterQuery` تسجيل دالة مغلقة تُستدعى بعد تنفيذ الاستعلام وتُمرَّر إليها نتائجه. وهذا مفيد خصوصًا داخل [النطاقات المحلية](#local-scopes)، إذ يتيح للنطاق تعديل النماذج التي يجلبها:
+تتيح لك الدالة `afterQuery` تسجيل closure يُستدعى بعد تنفيذ الـ query وتُمرَّر إليه نتائجه. وهذا مفيد خصوصًا داخل [الـ local scopes](#local-scopes)، إذ يتيح للـ scope تعديل الـ models التي يجلبها:
 
 ```php
 #[Scope]
@@ -1771,9 +1771,9 @@ protected function matching(Builder $query, string $term): void
 ```
 
 <a name="comparing-models"></a>
-## مقارنة النماذج
+## مقارنة الـ models
 
-قد تحتاج أحيانًا إلى تحديد ما إذا كان نموذجان «متطابقين» أم لا. يمكن استخدام التابعين `is` و`isNot` للتحقق سريعًا مما إذا كان للنموذجين المفتاح الأساسي نفسه والجدول نفسه واتصال قاعدة البيانات نفسه:
+قد تحتاج أحيانًا إلى تحديد ما إذا كان اثنان من الـ models «متطابقين» أم لا. يمكن استخدام الدالتين `is` و`isNot` للتحقق سريعًا مما إذا كان لكلا الـ models المفتاح الأساسي (primary key) نفسه والجدول نفسه واتصال قاعدة البيانات نفسه:
 
 ```php
 if ($post->is($anotherPost)) {
@@ -1785,7 +1785,7 @@ if ($post->isNot($anotherPost)) {
 }
 ```
 
-والتابعان `is` و`isNot` متاحان أيضًا عند استخدام [العلاقات](/docs/{{version}}/eloquent-relationships) `belongsTo` و`hasOne` و`morphTo` و`morphOne`. وهذا التابع مفيد خصوصًا عندما تريد مقارنة نموذج مرتبط دون إصدار استعلام لجلب ذلك النموذج:
+والدالتان `is` و`isNot` متاحتان أيضًا عند استخدام [العلاقات (relationship)](/docs/{{version}}/eloquent-relationships) `belongsTo` و`hasOne` و`morphTo` و`morphOne`. وهذه الدالة مفيدة خصوصًا عندما تريد مقارنة model مرتبط دون إصدار query لجلب ذلك الـ model:
 
 ```php
 if ($post->author()->is($user)) {
@@ -1797,13 +1797,13 @@ if ($post->author()->is($user)) {
 ## الأحداث
 
 > [!NOTE]
-> هل تريد بثّ أحداث Eloquent مباشرةً إلى تطبيق جهة العميل؟ اطّلع على [بثّ أحداث النماذج](/docs/{{version}}/broadcasting#model-broadcasting) في Laravel.
+> هل تريد عمل broadcast لأحداث (event) Eloquent مباشرةً إلى تطبيق جهة العميل (client)؟ اطّلع على [الـ model event broadcasting](/docs/{{version}}/broadcasting#model-broadcasting) في Laravel.
 
-تُطلق نماذج Eloquent عدة أحداث، مما يتيح لك التدخّل في اللحظات التالية من دورة حياة النموذج: `retrieved` و`creating` و`created` و`updating` و`updated` و`saving` و`saved` و`deleting` و`deleted` و`trashed` و`forceDeleting` و`forceDeleted` و`restoring` و`restored` و`replicating`.
+تعمل الـ Eloquent models dispatch لعدة أحداث، مما يتيح لك التدخّل في اللحظات التالية من دورة حياة (lifecycle) الـ model: `retrieved` و`creating` و`created` و`updating` و`updated` و`saving` و`saved` و`deleting` و`deleted` و`trashed` و`forceDeleting` و`forceDeleted` و`restoring` و`restored` و`replicating`.
 
-يُطلَق الحدث `retrieved` عند جلب نموذج موجود من قاعدة البيانات. وعند حفظ نموذج جديد لأول مرة، يُطلَق الحدثان `creating` و`created`. ويُطلَق الحدثان `updating` / `updated` عند تعديل نموذج موجود واستدعاء التابع `save`. ويُطلَق الحدثان `saving` / `saved` عند إنشاء نموذج أو تحديثه، حتى لو لم تتغير سمات النموذج. وتُطلَق الأحداث التي تنتهي أسماؤها بـ`-ing` قبل حفظ أي تغييرات على النموذج، بينما تُطلَق الأحداث التي تنتهي بـ`-ed` بعد حفظ التغييرات على النموذج.
+يُعمل dispatch للحدث `retrieved` عند جلب model موجود من قاعدة البيانات. وعند حفظ model جديد لأول مرة، يُعمل dispatch للحدثين `creating` و`created`. ويُعمل dispatch للحدثين `updating` / `updated` عند تعديل model موجود واستدعاء الدالة `save`. ويُعمل dispatch للحدثين `saving` / `saved` عند إنشاء model أو تحديثه، حتى لو لم تتغير سمات (attribute) الـ model. ويُعمل dispatch للأحداث التي تنتهي أسماؤها بـ`-ing` قبل حفظ أي تغييرات على الـ model، بينما يُعمل dispatch للأحداث التي تنتهي بـ`-ed` بعد حفظ التغييرات على الـ model.
 
-لبدء الاستماع إلى أحداث النموذج، عرّف الخاصية `$dispatchesEvents` في نموذج Eloquent الخاص بك. تربط هذه الخاصية نقاطًا مختلفة من دورة حياة نموذج Eloquent بـ[أصناف الأحداث](/docs/{{version}}/events) الخاصة بك. وينبغي أن يكون كل صنف من أصناف أحداث النموذج مهيّأً لاستقبال نسخة من النموذج المتأثر عبر الدالة البانية (constructor):
+لبدء الاستماع إلى أحداث الـ model، عرّف الخاصية `$dispatchesEvents` في Eloquent model الخاص بك. تربط هذه الخاصية (property) نقاطًا مختلفة من دورة حياة Eloquent model بـ[أصناف (class) الأحداث](/docs/{{version}}/events) الخاصة بك. وينبغي أن يكون كل صنف من أصناف أحداث الـ model مهيّأً لاستقبال نسخة (instance) من الـ model المتأثر عبر الـ constructor:
 
 ```php
 <?php
@@ -1831,15 +1831,15 @@ class User extends Authenticatable
 }
 ```
 
-بعد تعريف أحداث Eloquent وربطها، يمكنك استخدام [المستمعين إلى الأحداث](/docs/{{version}}/events#defining-listeners) لمعالجتها.
+بعد تعريف أحداث Eloquent وربطها، يمكنك استخدام [الـ event listeners](/docs/{{version}}/events#defining-listeners) لمعالجتها.
 
 > [!WARNING]
-> عند إصدار استعلام تحديث جماعي أو حذف جماعي عبر Eloquent، لا تُطلق أحداث النموذج `saved` و`updated` و`deleting` و`deleted` للنماذج المتأثرة. ويعود ذلك إلى أن النماذج لا تُجلب فعليًا عند تنفيذ عمليات التحديث أو الحذف الجماعي.
+> عند إصدار query تحديث جماعي أو حذف جماعي عبر Eloquent، لا يُعمل dispatch لأحداث الـ model `saved` و`updated` و`deleting` و`deleted` للـ models المتأثرة. ويعود ذلك إلى أن الـ models لا تُجلب فعليًا عند تنفيذ عمليات التحديث أو الحذف الجماعي.
 
 <a name="events-using-closures"></a>
-### استخدام الدوال المغلقة
+### استخدام الـ closures
 
-بدلًا من استخدام أصناف أحداث مخصصة، يمكنك تسجيل دوال مغلقة تُنفَّذ عند إطلاق أحداث النموذج المختلفة. وعادةً ينبغي تسجيل هذه الدوال المغلقة في التابع `booted` في نموذجك:
+بدلًا من استخدام أصناف (class) أحداث (event) مخصصة، يمكنك تسجيل closures تُنفَّذ عند عمل dispatch لأحداث الـ model المختلفة. وعادةً ينبغي تسجيل هذه الـ closures في الدالة `booted` في الـ model:
 
 ```php
 <?php
@@ -1862,7 +1862,7 @@ class User extends Model
 }
 ```
 
-وعند الحاجة، يمكنك استخدام [مستمعات الأحداث المجهولة القابلة للإضافة إلى قائمة الانتظار](/docs/{{version}}/events#queueable-anonymous-event-listeners) عند تسجيل أحداث النموذج. وهذا يوجّه Laravel إلى تنفيذ مستمع حدث النموذج في الخلفية باستخدام [قائمة الانتظار (queue)](/docs/{{version}}/queues) في تطبيقك:
+وعند الحاجة، يمكنك استخدام [الـ queueable anonymous event listeners](/docs/{{version}}/events#queueable-anonymous-event-listeners) عند تسجيل أحداث الـ model. وهذا يوجّه Laravel إلى تنفيذ الـ listener الخاص بحدث الـ model في الخلفية باستخدام [الـ queue](/docs/{{version}}/queues) في تطبيقك:
 
 ```php
 use function Illuminate\Events\queueable;
@@ -1873,18 +1873,18 @@ static::created(queueable(function (User $user) {
 ```
 
 <a name="observers"></a>
-### المراقبون
+### الـ observers
 
 <a name="defining-observers"></a>
-#### تعريف المراقبين
+#### تعريف الـ observers
 
-إذا كنت تستمع إلى أحداث كثيرة في نموذج معيّن، فيمكنك استخدام المراقبين (observers) لتجميع جميع مستمعيك في صنف واحد. وتحمل توابع أصناف المراقبين أسماء تطابق أحداث Eloquent التي تريد الاستماع إليها. ويستقبل كل تابع من هذه التوابع النموذج المتأثر وسيطًا وحيدًا. وأسهل طريقة لإنشاء صنف مراقب جديد هي أمر Artisan المسمى `make:observer`:
+إذا كنت تستمع إلى أحداث (event) كثيرة في model معيّن، فيمكنك استخدام الـ observers لتجميع جميع الـ listeners في صنف (class) واحد. وتحمل دوال (method) أصناف الـ observers أسماء تطابق أحداث Eloquent التي تريد الاستماع إليها. وتستقبل كل دالة من هذه الدوال الـ model المتأثر وسيطًا (argument) وحيدًا. وأسهل طريقة لإنشاء صنف observer جديد هي أمر Artisan المسمى `make:observer`:
 
 ```shell
 php artisan make:observer UserObserver --model=User
 ```
 
-سيضع هذا الأمر المراقب الجديد في المجلد `app/Observers`. وإذا لم يكن هذا المجلد موجودًا، فسينشئه Artisan لك. وسيبدو مراقبك الجديد كما يلي:
+سيضع هذا الأمر الـ observer الجديد في المجلد `app/Observers`. وإذا لم يكن هذا المجلد موجودًا، فسينشئه Artisan لك. وسيبدو الـ observer الجديد كما يلي:
 
 ```php
 <?php
@@ -1937,7 +1937,7 @@ class UserObserver
 }
 ```
 
-لتسجيل مراقب، يمكنك وضع السمة `ObservedBy` على النموذج المقابل:
+لتسجيل observer، يمكنك وضع السمة `ObservedBy` على الـ model المقابل:
 
 ```php
 use App\Observers\UserObserver;
@@ -1950,7 +1950,7 @@ class User extends Authenticatable
 }
 ```
 
-أو يمكنك تسجيل مراقب يدويًا باستدعاء التابع `observe` على النموذج الذي تريد مراقبته. ويمكنك تسجيل المراقبين في التابع `boot` في الصنف `AppServiceProvider` في تطبيقك:
+أو يمكنك تسجيل observer يدويًا باستدعاء الدالة `observe` على الـ model الذي تريد مراقبته. ويمكنك تسجيل الـ observers في الدالة `boot` في الصنف `AppServiceProvider` في تطبيقك:
 
 ```php
 use App\Models\User;
@@ -1966,12 +1966,12 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> هناك أحداث إضافية يمكن للمراقب الاستماع إليها، مثل `saving` و`retrieved`. وتُشرح هذه الأحداث في توثيق [الأحداث](#events).
+> هناك أحداث إضافية يمكن للـ observer الاستماع إليها، مثل `saving` و`retrieved`. وتُشرح هذه الأحداث في توثيق [الأحداث](#events).
 
 <a name="observers-and-database-transactions"></a>
-#### المراقبون ومعاملات قاعدة البيانات
+#### الـ observers والـ transactions في قاعدة البيانات
 
-عندما تُنشأ النماذج داخل معاملة في قاعدة البيانات، قد ترغب في توجيه مراقب إلى ألا ينفّذ معالجات أحداثه إلا بعد اعتماد (commit) معاملة قاعدة البيانات. ويمكنك تحقيق ذلك بتنفيذ الواجهة `ShouldHandleEventsAfterCommit` في مراقبك. وإذا لم تكن هناك معاملة قاعدة بيانات جارية، فستُنفَّذ معالجات الأحداث فورًا:
+عندما تُنشأ الـ models داخل transaction في قاعدة البيانات، قد ترغب في توجيه observer إلى ألا ينفّذ معالجات الحدث (event handler) إلا بعد اعتماد (commit) الـ transaction. ويمكنك تحقيق ذلك بتنفيذ (implement) الواجهة `ShouldHandleEventsAfterCommit` في الـ observer. وإذا لم يكن هناك transaction جارٍ في قاعدة البيانات، فستُنفَّذ معالجات الحدث فورًا:
 
 ```php
 <?php
@@ -1996,7 +1996,7 @@ class UserObserver implements ShouldHandleEventsAfterCommit
 <a name="muting-events"></a>
 ### كتم الأحداث
 
-قد تحتاج أحيانًا إلى أن «تكتم» مؤقتًا جميع الأحداث التي يطلقها نموذج. ويمكنك فعل ذلك باستخدام التابع `withoutEvents`. يقبل التابع `withoutEvents` دالة مغلقة وسيطًا وحيدًا. وأي شيفرة تُنفَّذ داخل هذه الدالة المغلقة لن تطلق أحداث النموذج، وأي قيمة تُرجعها الدالة المغلقة سيُرجعها التابع `withoutEvents`:
+قد تحتاج أحيانًا إلى أن «تكتم» مؤقتًا جميع الأحداث (event) التي يُطلقها model. ويمكنك فعل ذلك باستخدام الدالة `withoutEvents`. تقبل الدالة `withoutEvents` closure وسيطًا (argument) وحيدًا. وأي شيفرة تُنفَّذ داخل هذا الـ closure لن تعمل dispatch لأحداث الـ model، وأي قيمة يُرجعها الـ closure ستُرجعها الدالة `withoutEvents`:
 
 ```php
 use App\Models\User;
@@ -2009,9 +2009,9 @@ $user = User::withoutEvents(function () {
 ```
 
 <a name="saving-a-single-model-without-events"></a>
-#### حفظ نموذج واحد دون أحداث
+#### حفظ model واحد دون أحداث
 
-قد ترغب أحيانًا في «حفظ» نموذج معيّن دون إطلاق أي أحداث. ويمكنك فعل ذلك باستخدام التابع `saveQuietly`:
+قد ترغب أحيانًا في «حفظ» model معيّن دون عمل dispatch لأي أحداث (event). ويمكنك فعل ذلك باستخدام الدالة `saveQuietly`:
 
 ```php
 $user = User::findOrFail(1);
@@ -2021,7 +2021,7 @@ $user->name = 'Victoria Faith';
 $user->saveQuietly();
 ```
 
-ويمكنك أيضًا «تحديث» نموذج معيّن و«حذفه» و«حذفه حذفًا ناعمًا» و«استعادته» و«نسخه» دون إطلاق أي أحداث:
+ويمكنك أيضًا «تحديث» model معيّن و«حذفه» و«عمل soft delete له» و«استعادته» و«نسخه» دون عمل dispatch لأي أحداث:
 
 ```php
 $user->deleteQuietly();

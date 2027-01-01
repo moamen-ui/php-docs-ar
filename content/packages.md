@@ -1,17 +1,17 @@
-# تطوير الحزم
+# تطوير الـ packages
 
 - [مقدمة](#introduction)
-    - [إنشاء حزمة](#creating-a-package)
-    - [ملاحظة حول الواجهات الساكنة](#a-note-on-facades)
-- [اكتشاف الحزم](#package-discovery)
-- [مزوّدو الخدمات](#service-providers)
+    - [إنشاء package](#creating-a-package)
+    - [ملاحظة حول الـ facades](#a-note-on-facades)
+- [اكتشاف الـ packages](#package-discovery)
+- [الـ service providers](#service-providers)
 - [الموارد](#resources)
     - [الإعدادات](#configuration)
-    - [المسارات](#routes)
-    - [التهجيرات](#migrations)
+    - [الـ routes](#routes)
+    - [الـ migrations](#migrations)
     - [ملفات اللغة](#language-files)
-    - [العروض](#views)
-    - [مكوّنات العروض](#view-components)
+    - [الـ views](#views)
+    - [الـ view components](#view-components)
     - [أمر Artisan المسمّى «about»](#about-artisan-command)
 - [الأوامر](#commands)
     - [أوامر التحسين](#optimize-commands)
@@ -22,32 +22,32 @@
 <a name="introduction"></a>
 ## مقدمة
 
-الحزم (packages) هي الوسيلة الأساسية لإضافة الوظائف إلى Laravel. وقد تكون الحزمة أي شيء، من أداة ممتازة للتعامل مع التواريخ مثل [Carbon](https://github.com/briannesbitt/Carbon)، إلى حزمة تتيح ربط الملفات بنماذج Eloquent مثل [Laravel Media Library](https://github.com/spatie/laravel-medialibrary) من Spatie.
+الـ packages هي الوسيلة الأساسية لإضافة الوظائف إلى Laravel. وقد يكون الـ package أي شيء، من أداة ممتازة للتعامل مع التواريخ مثل [Carbon](https://github.com/briannesbitt/Carbon)، إلى package يتيح ربط الملفات بالـ models في Eloquent مثل [Laravel Media Library](https://github.com/spatie/laravel-medialibrary) من Spatie.
 
-هناك أنواع مختلفة من الحزم. بعضها مستقل، أي أنه يعمل مع أي إطار عمل PHP. وتُعدّ Carbon وPest مثالين على الحزم المستقلة. ويمكن استخدام أي من هذه الحزم مع Laravel بإضافتها إلى المتطلبات في ملف `composer.json`.
+هناك أنواع مختلفة من الـ packages. بعضها مستقل، أي أنه يعمل مع أي إطار عمل (framework) PHP. وتُعدّ Carbon وPest مثالين على الـ packages المستقلة. ويمكن استخدام أي من هذه الـ packages مع Laravel بإضافتها إلى المتطلبات في ملف `composer.json`.
 
-وفي المقابل، هناك حزم مخصصة للاستخدام مع Laravel تحديدًا. قد تحتوي هذه الحزم على مسارات (routes) ومتحكّمات (controllers) وعروض (views) وإعدادات مخصصة لتحسين تطبيق Laravel. يتناول هذا الدليل بصورة أساسية تطوير الحزم الخاصة بـLaravel.
+وفي المقابل، هناك packages مخصصة للاستخدام مع Laravel تحديدًا. قد تحتوي هذه الـ packages على routes وcontrollers وviews وإعدادات مخصصة لتحسين تطبيق Laravel. يتناول هذا الدليل بصورة أساسية تطوير الـ packages الخاصة بـ Laravel.
 
 <a name="creating-a-package"></a>
-### إنشاء حزمة
+### إنشاء package
 
-أسهل طريقة لبدء بناء حزمة Laravel جديدة هي استخدام [الهيكل الرسمي لحزم Laravel (package skeleton)](https://github.com/laravel/package-skeleton). يوفّر هذا الهيكل كل ما تحتاجه لبناء حزمة Laravel، بما في ذلك مزوّد خدمة (service provider)، والاختبار عبر Pest، والتحليل الساكن عبر Larastan، وتنسيق الشيفرة عبر Pint، وتطبيق workbench لتطوير الحزمة وتجربتها من البداية إلى النهاية. يمكنك إنشاء حزمة جديدة باستخدام الأمر `package` من [أداة تثبيت Laravel (Laravel installer CLI)](/docs/{{version}}/installation#creating-a-laravel-project):
+أسهل طريقة لبدء بناء package جديد في Laravel هي استخدام [الهيكل الرسمي لـ package في Laravel (package skeleton)](https://github.com/laravel/package-skeleton). يوفّر هذا الهيكل كل ما تحتاجه لبناء package في Laravel، بما في ذلك الـ service provider، والاختبار عبر Pest، والتحليل الساكن عبر Larastan، وتنسيق الشيفرة عبر Pint، وتطبيق workbench لتطوير الـ package وتجربته من البداية إلى النهاية. يمكنك إنشاء package جديد باستخدام الأمر `package` من [Laravel installer CLI](/docs/{{version}}/installation#creating-a-laravel-project):
 
 ```shell
 laravel package my-package
 ```
 
-سيعمل سكربت إعداد تفاعلي على تخصيص الهيكل لحزمتك، فيضبط مساحة الأسماء (namespace) ومزوّد الخدمة، ويضيف فقط الميزات التي تحتاجها، مثل ملفات الإعدادات والمسارات والعروض والترجمات والتهجيرات (migrations) والأصول والأوامر والواجهة الساكنة (facade).
+سيعمل سكربت إعداد تفاعلي على تخصيص الهيكل للـ package، فيضبط مساحة الأسماء (namespace) والـ service provider، ويضيف فقط الميزات التي تحتاجها، مثل ملفات الإعدادات والـ routes والـ views والترجمات والـ migrations والأصول والأوامر والـ facade.
 
 <a name="a-note-on-facades"></a>
-### ملاحظة حول الواجهات الساكنة
+### ملاحظة حول الـ facades
 
-عند كتابة تطبيق Laravel، لا يهمّ عمومًا ما إذا كنت تستخدم العقود (contracts) أو الواجهات الساكنة (facades)، فكلاهما يوفّر المستوى نفسه تقريبًا من قابلية الاختبار. أما عند كتابة الحزم، فلن تتوفر لحزمتك عادةً جميع دوال Laravel المساعدة الخاصة بالاختبار. وإذا أردت أن تكتب اختبارات حزمتك كما لو كانت الحزمة مثبّتة داخل تطبيق Laravel عادي، فيمكنك استخدام حزمة [Orchestral Testbench](https://github.com/orchestral/testbench).
+عند كتابة تطبيق Laravel، لا يهمّ عمومًا ما إذا كنت تستخدم الـ contracts أو الـ facades، فكلاهما يوفّر المستوى نفسه تقريبًا من قابلية الاختبار. أما عند كتابة الـ packages، فلن تتوفر للـ package عادةً جميع الـ helpers الخاصة بالاختبار في Laravel. وإذا أردت أن تكتب اختبارات الـ package كما لو كان مثبّتًا داخل تطبيق Laravel عادي، فيمكنك استخدام الـ package [Orchestral Testbench](https://github.com/orchestral/testbench).
 
 <a name="package-discovery"></a>
-## اكتشاف الحزم
+## اكتشاف الـ packages
 
-يحتوي الملف `bootstrap/providers.php` في تطبيق Laravel على قائمة مزوّدي الخدمات التي ينبغي أن يحمّلها Laravel. لكن بدلًا من مطالبة المستخدمين بإضافة مزوّد الخدمة الخاص بك إلى القائمة يدويًا، يمكنك تعريف المزوّد في القسم `extra` من ملف `composer.json` الخاص بحزمتك ليحمّله Laravel تلقائيًا. وإضافة إلى مزوّدي الخدمات، يمكنك أيضًا إدراج أي [واجهات ساكنة](/docs/{{version}}/facades) تريد تسجيلها:
+يحتوي الملف `bootstrap/providers.php` في تطبيق Laravel على قائمة الـ service providers التي ينبغي أن يحمّلها Laravel. لكن بدلًا من مطالبة المستخدمين بإضافة الـ service provider إلى القائمة يدويًا، يمكنك تعريف الـ provider في القسم `extra` من ملف `composer.json` الخاص بالـ package ليحمّله Laravel تلقائيًا. وإضافة إلى الـ service providers، يمكنك أيضًا إدراج أي [facades](/docs/{{version}}/facades) تريد تسجيلها:
 
 ```json
 "extra": {
@@ -62,12 +62,12 @@ laravel package my-package
 },
 ```
 
-بعد إعداد حزمتك للاكتشاف التلقائي، سيسجّل Laravel مزوّدي الخدمات والواجهات الساكنة الخاصة بها تلقائيًا عند تثبيتها، مما يوفّر لمستخدمي حزمتك تجربة تثبيت مريحة.
+بعد إعداد الـ package للاكتشاف التلقائي، سيسجّل Laravel الـ service providers والـ facades الخاصة به تلقائيًا عند تثبيته، مما يوفّر لمستخدمي الـ package تجربة تثبيت مريحة.
 
 <a name="opting-out-of-package-discovery"></a>
-#### إيقاف اكتشاف الحزم
+#### إيقاف اكتشاف الـ packages
 
-إذا كنت مستخدمًا لحزمة وتريد تعطيل اكتشافها التلقائي، فيمكنك إدراج اسم الحزمة في القسم `extra` من ملف `composer.json` الخاص بتطبيقك:
+إذا كنت مستخدمًا لـ package وتريد تعطيل اكتشافه التلقائي، فيمكنك إدراج اسم الـ package في القسم `extra` من ملف `composer.json` الخاص بتطبيقك:
 
 ```json
 "extra": {
@@ -79,7 +79,7 @@ laravel package my-package
 },
 ```
 
-ويمكنك تعطيل الاكتشاف التلقائي لجميع الحزم باستخدام المحرف `*` داخل التوجيه `dont-discover` في تطبيقك:
+ويمكنك تعطيل الاكتشاف التلقائي لجميع الـ packages باستخدام المحرف `*` داخل الـ directive `dont-discover` في تطبيقك:
 
 ```json
 "extra": {
@@ -92,11 +92,11 @@ laravel package my-package
 ```
 
 <a name="service-providers"></a>
-## مزوّدو الخدمات
+## الـ service providers
 
-[مزوّدو الخدمات](/docs/{{version}}/providers) هم نقطة الربط بين حزمتك وLaravel. ويتولى مزوّد الخدمة ربط الأشياء في [حاوية الخدمات (service container)](/docs/{{version}}/container) الخاصة بـLaravel، وإبلاغ Laravel بمكان تحميل موارد الحزمة مثل العروض والإعدادات وملفات اللغة.
+[الـ service providers](/docs/{{version}}/providers) هي نقطة الربط بين الـ package وLaravel. ويتولى الـ service provider ربط الأشياء في [الـ service container](/docs/{{version}}/container) الخاص بـ Laravel، وإبلاغ Laravel بمكان تحميل موارد الـ package مثل الـ views والإعدادات وملفات اللغة.
 
-يوسّع مزوّد الخدمة الصنف `Illuminate\Support\ServiceProvider` ويحتوي على تابعين هما `register` و`boot`. يوجد الصنف الأساسي `ServiceProvider` في حزمة Composer المسمّاة `illuminate/support`، التي ينبغي أن تضيفها إلى تبعيات حزمتك. وللمزيد حول بنية مزوّدي الخدمات والغاية منهم، راجع [توثيقهم](/docs/{{version}}/providers).
+يوسّع الـ service provider الصنف (class) `Illuminate\Support\ServiceProvider` ويحتوي على الدالتين `register` و`boot`. يوجد الصنف الأساسي `ServiceProvider` في الـ package المسمّى `illuminate/support` من Composer، الذي ينبغي أن تضيفه إلى الـ dependencies الخاصة بالـ package. وللمزيد حول بنية الـ service providers والغاية منها، راجع [توثيقها](/docs/{{version}}/providers).
 
 <a name="resources"></a>
 ## الموارد
@@ -104,7 +104,7 @@ laravel package my-package
 <a name="configuration"></a>
 ### الإعدادات
 
-ستحتاج عادةً إلى نشر ملف إعدادات حزمتك إلى المجلد `config` في التطبيق. يتيح هذا لمستخدمي حزمتك تجاوز خيارات الإعدادات الافتراضية بسهولة. ولكي يصبح ممكنًا نشر ملفات الإعدادات، استدعِ التابع `publishes` من التابع `boot` في مزوّد الخدمة:
+ستحتاج عادةً إلى نشر ملف إعدادات الـ package إلى المجلد `config` في التطبيق. يتيح هذا لمستخدمي الـ package تجاوز (override) خيارات الإعدادات الافتراضية بسهولة. ولكي يصبح ممكنًا نشر ملفات الإعدادات، استدعِ الدالة `publishes` من الدالة `boot` في الـ service provider:
 
 ```php
 /**
@@ -118,21 +118,21 @@ public function boot(): void
 }
 ```
 
-الآن، عندما ينفّذ مستخدمو حزمتك الأمر `vendor:publish` من Laravel، سيُنسخ ملفك إلى موقع النشر المحدد. وبعد نشر الإعدادات، يمكن الوصول إلى قيمها مثل أي ملف إعدادات آخر:
+الآن، عندما ينفّذ مستخدمو الـ package الأمر `vendor:publish` من Laravel، سيُنسخ ملفك إلى موقع النشر المحدد. وبعد نشر الإعدادات، يمكن الوصول إلى قيمها مثل أي ملف إعدادات آخر:
 
 ```php
 $value = config('courier.option');
 ```
 
 > [!WARNING]
-> يجب ألا تعرّف دوالًا مغلقة (closures) في ملفات الإعدادات، إذ لا يمكن تسلسلها (serialize) على نحو صحيح عندما ينفّذ المستخدمون أمر Artisan المسمّى `config:cache`.
+> يجب ألا تعرّف closures في ملفات الإعدادات، إذ لا يمكن عمل serialization لها على نحو صحيح عندما ينفّذ المستخدمون أمر Artisan المسمّى `config:cache`.
 
 <a name="default-package-configuration"></a>
-#### الإعدادات الافتراضية للحزمة
+#### الإعدادات الافتراضية للـ package
 
-يمكنك أيضًا دمج ملف إعدادات حزمتك مع النسخة المنشورة في التطبيق. يتيح هذا لمستخدميك تعريف الخيارات التي يريدون تجاوزها فقط في النسخة المنشورة من ملف الإعدادات. ولدمج قيم ملف الإعدادات، استخدم التابع `mergeConfigFrom` داخل التابع `register` في مزوّد الخدمة.
+يمكنك أيضًا دمج ملف إعدادات الـ package مع النسخة المنشورة في التطبيق. يتيح هذا لمستخدميك تعريف الخيارات التي يريدون تجاوزها (override) فقط في النسخة المنشورة من ملف الإعدادات. ولدمج قيم ملف الإعدادات، استخدم الدالة `mergeConfigFrom` داخل الدالة `register` في الـ service provider.
 
-يقبل التابع `mergeConfigFrom` مسار ملف إعدادات حزمتك وسيطًا أول، واسم نسخة التطبيق من ملف الإعدادات وسيطًا ثانيًا:
+تقبل الدالة `mergeConfigFrom` مسار ملف إعدادات الـ package وسيطًا (argument) أول، واسم نسخة التطبيق من ملف الإعدادات وسيطًا ثانيًا:
 
 ```php
 /**
@@ -147,12 +147,12 @@ public function register(): void
 ```
 
 > [!WARNING]
-> يدمج هذا التابع المستوى الأول فقط من مصفوفة الإعدادات. وإذا عرّف مستخدموك جزءًا فقط من مصفوفة إعدادات متعددة الأبعاد، فلن تُدمج الخيارات الناقصة.
+> تدمج هذه الدالة المستوى الأول فقط من مصفوفة (array) الإعدادات. وإذا عرّف مستخدموك جزءًا فقط من مصفوفة إعدادات متعددة الأبعاد، فلن تُدمج الخيارات الناقصة.
 
 <a name="routes"></a>
-### المسارات
+### الـ routes
 
-إذا كانت حزمتك تحتوي على مسارات، فيمكنك تحميلها باستخدام التابع `loadRoutesFrom`. يحدد هذا التابع تلقائيًا ما إذا كانت مسارات التطبيق مخزّنة مؤقتًا، ولن يحمّل ملف مساراتك إذا كانت المسارات قد خُزّنت مؤقتًا بالفعل:
+إذا كان الـ package يحتوي على routes، فيمكنك تحميلها باستخدام الدالة `loadRoutesFrom`. تحدد هذه الدالة تلقائيًا ما إذا كانت الـ routes الخاصة بالتطبيق محفوظة في الـ cache، ولن تحمّل ملف الـ routes إذا كانت الـ routes قد حُفظت في الـ cache بالفعل:
 
 ```php
 /**
@@ -165,9 +165,9 @@ public function boot(): void
 ```
 
 <a name="migrations"></a>
-### التهجيرات
+### الـ migrations
 
-إذا كانت حزمتك تحتوي على [تهجيرات قاعدة البيانات](/docs/{{version}}/migrations)، فيمكنك استخدام التابع `publishesMigrations` لإبلاغ Laravel بأن المجلد أو الملف المعطى يحتوي على تهجيرات. وعندما ينشر Laravel التهجيرات، سيحدّث تلقائيًا الطابع الزمني (timestamp) في أسماء ملفاتها ليعكس التاريخ والوقت الحاليين:
+إذا كان الـ package يحتوي على [الـ migrations الخاصة بقاعدة البيانات](/docs/{{version}}/migrations)، فيمكنك استخدام الدالة `publishesMigrations` لإبلاغ Laravel بأن المجلد أو الملف المعطى يحتوي على migrations. وعندما ينشر Laravel الـ migrations، سيحدّث تلقائيًا الطابع الزمني (timestamp) في أسماء ملفاتها ليعكس التاريخ والوقت الحاليين:
 
 ```php
 /**
@@ -184,7 +184,7 @@ public function boot(): void
 <a name="language-files"></a>
 ### ملفات اللغة
 
-إذا كانت حزمتك تحتوي على [ملفات لغة](/docs/{{version}}/localization)، فيمكنك استخدام التابع `loadTranslationsFrom` لإبلاغ Laravel بكيفية تحميلها. فمثلًا، إذا كان اسم حزمتك `courier`، فأضف الشيفرة التالية إلى التابع `boot` في مزوّد الخدمة:
+إذا كان الـ package يحتوي على [ملفات لغة](/docs/{{version}}/localization)، فيمكنك استخدام الدالة `loadTranslationsFrom` لإبلاغ Laravel بكيفية تحميلها. فمثلًا، إذا كان اسم الـ package هو `courier`، فأضف الشيفرة التالية إلى الدالة `boot` في الـ service provider:
 
 ```php
 /**
@@ -196,13 +196,13 @@ public function boot(): void
 }
 ```
 
-يُشار إلى نصوص ترجمة الحزمة باستخدام الصيغة `package::file.line`. وهكذا يمكنك تحميل النص `welcome` من حزمة `courier` من الملف `messages` على النحو التالي:
+يُشار إلى نصوص ترجمة الـ package باستخدام الصياغة `package::file.line`. وهكذا يمكنك تحميل النص `welcome` من الـ package `courier` من الملف `messages` على النحو التالي:
 
 ```php
 echo trans('courier::messages.welcome');
 ```
 
-يمكنك تسجيل ملفات ترجمة JSON لحزمتك باستخدام التابع `loadJsonTranslationsFrom`. يقبل هذا التابع مسار المجلد الذي يحتوي على ملفات ترجمة JSON الخاصة بحزمتك:
+يمكنك تسجيل ملفات ترجمة JSON للـ package باستخدام الدالة `loadJsonTranslationsFrom`. تقبل هذه الدالة مسار المجلد الذي يحتوي على ملفات ترجمة JSON الخاصة بالـ package:
 
 ```php
 /**
@@ -217,7 +217,7 @@ public function boot(): void
 <a name="publishing-language-files"></a>
 #### نشر ملفات اللغة
 
-إذا أردت نشر ملفات لغة حزمتك إلى المجلد `lang/vendor` في التطبيق، فيمكنك استخدام التابع `publishes` في مزوّد الخدمة. يقبل التابع `publishes` مصفوفة من مسارات الحزمة ومواقع النشر المطلوبة لها. فمثلًا، لنشر ملفات اللغة الخاصة بحزمة `courier`، يمكنك فعل التالي:
+إذا أردت نشر ملفات لغة الـ package إلى المجلد `lang/vendor` في التطبيق، فيمكنك استخدام الدالة `publishes` في الـ service provider. تقبل الدالة `publishes` مصفوفة (array) من مسارات الـ package ومواقع النشر المطلوبة لها. فمثلًا، لنشر ملفات اللغة الخاصة بالـ package `courier`، يمكنك فعل التالي:
 
 ```php
 /**
@@ -233,12 +233,12 @@ public function boot(): void
 }
 ```
 
-الآن، عندما ينفّذ مستخدمو حزمتك أمر Artisan المسمّى `vendor:publish` من Laravel، ستُنشر ملفات لغة حزمتك إلى موقع النشر المحدد.
+الآن، عندما ينفّذ مستخدمو الـ package أمر Artisan المسمّى `vendor:publish` من Laravel، ستُنشر ملفات لغة الـ package إلى موقع النشر المحدد.
 
 <a name="views"></a>
-### العروض
+### الـ views
 
-لتسجيل [عروض (views)](/docs/{{version}}/views) حزمتك في Laravel، عليك إبلاغ Laravel بمكان وجودها. يمكنك فعل ذلك باستخدام التابع `loadViewsFrom` في مزوّد الخدمة. يقبل هذا التابع وسيطين: مسار قوالب العروض، واسم حزمتك. فمثلًا، إذا كان اسم حزمتك `courier`، فأضف ما يلي إلى التابع `boot` في مزوّد الخدمة:
+لتسجيل [الـ views](/docs/{{version}}/views) الخاصة بالـ package في Laravel، عليك إبلاغ Laravel بمكان وجودها. يمكنك فعل ذلك باستخدام الدالة `loadViewsFrom` في الـ service provider. تقبل هذه الدالة وسيطين (argument): مسار الـ view templates، واسم الـ package. فمثلًا، إذا كان اسم الـ package هو `courier`، فأضف ما يلي إلى الدالة `boot` في الـ service provider:
 
 ```php
 /**
@@ -250,7 +250,7 @@ public function boot(): void
 }
 ```
 
-يُشار إلى عروض الحزمة باستخدام الصيغة `package::view`. وهكذا، بعد تسجيل مسار العروض في مزوّد الخدمة، يمكنك تحميل العرض `dashboard` من حزمة `courier` على النحو التالي:
+يُشار إلى الـ views الخاصة بالـ package باستخدام الصياغة `package::view`. وهكذا، بعد تسجيل مسار الـ views في الـ service provider، يمكنك تحميل الـ view `dashboard` من الـ package `courier` على النحو التالي:
 
 ```php
 Route::get('/dashboard', function () {
@@ -259,14 +259,14 @@ Route::get('/dashboard', function () {
 ```
 
 <a name="overriding-package-views"></a>
-#### تجاوز عروض الحزمة
+#### تجاوز الـ views الخاصة بالـ package
 
-عند استخدام التابع `loadViewsFrom`، يسجّل Laravel في الواقع موقعين لعروضك: المجلد `resources/views/vendor` في التطبيق، والمجلد الذي تحدده. فبأخذ حزمة `courier` مثالًا، سيتحقق Laravel أولًا مما إذا كان المطوّر قد وضع نسخة مخصصة من العرض في المجلد `resources/views/vendor/courier`. ثم، إن لم يكن العرض قد خُصّص، سيبحث Laravel في مجلد عروض الحزمة الذي حدّدته في استدعاء `loadViewsFrom`. وهذا يسهّل على مستخدمي الحزمة تخصيص عروضها أو تجاوزها.
+عند استخدام الدالة `loadViewsFrom`، يسجّل Laravel في الواقع موقعين للـ views: المجلد `resources/views/vendor` في التطبيق، والمجلد الذي تحدده. فبأخذ الـ package `courier` مثالًا، سيتحقق Laravel أولًا مما إذا كان المطوّر قد وضع نسخة مخصصة من الـ view في المجلد `resources/views/vendor/courier`. ثم، إن لم يكن الـ view قد خُصّص، سيبحث Laravel في مجلد الـ views الخاص بالـ package الذي حدّدته في استدعاء `loadViewsFrom`. وهذا يسهّل على مستخدمي الـ package تخصيص الـ views الخاصة به أو تجاوزها (override).
 
 <a name="publishing-views"></a>
-#### نشر العروض
+#### نشر الـ views
 
-إذا أردت إتاحة عروضك للنشر إلى المجلد `resources/views/vendor` في التطبيق، فيمكنك استخدام التابع `publishes` في مزوّد الخدمة. يقبل التابع `publishes` مصفوفة من مسارات عروض الحزمة ومواقع النشر المطلوبة لها:
+إذا أردت إتاحة الـ views للنشر إلى المجلد `resources/views/vendor` في التطبيق، فيمكنك استخدام الدالة `publishes` في الـ service provider. تقبل الدالة `publishes` مصفوفة (array) من مسارات الـ views الخاصة بالـ package ومواقع النشر المطلوبة لها:
 
 ```php
 /**
@@ -282,12 +282,12 @@ public function boot(): void
 }
 ```
 
-الآن، عندما ينفّذ مستخدمو حزمتك أمر Artisan المسمّى `vendor:publish` من Laravel، ستُنسخ عروض حزمتك إلى موقع النشر المحدد.
+الآن، عندما ينفّذ مستخدمو الـ package أمر Artisan المسمّى `vendor:publish` من Laravel، ستُنسخ الـ views الخاصة بالـ package إلى موقع النشر المحدد.
 
 <a name="view-components"></a>
-### مكوّنات العروض
+### الـ view components
 
-إذا كنت تبني حزمة تستخدم مكوّنات (components) Blade، أو تضع المكوّنات في مجلدات غير تقليدية، فعليك تسجيل صنف المكوّن واسمه المستعار كوسم HTML يدويًا ليعرف Laravel مكان العثور على المكوّن. وينبغي عادةً تسجيل مكوّناتك في التابع `boot` في مزوّد خدمة حزمتك:
+إذا كنت تبني package يستخدم الـ Blade components، أو تضع الـ components في مجلدات غير تقليدية، فعليك تسجيل صنف (class) الـ component واسمه المستعار (alias) كوسم HTML يدويًا ليعرف Laravel مكان العثور على الـ component. وينبغي عادةً تسجيل الـ components في الدالة `boot` في الـ service provider الخاص بالـ package:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -302,16 +302,16 @@ public function boot(): void
 }
 ```
 
-بعد تسجيل المكوّن، يمكن تصييره (render) باستخدام اسمه المستعار كوسم:
+بعد تسجيل الـ component، يمكن عمل render له باستخدام اسمه المستعار كوسم:
 
 ```blade
 <x-package-alert/>
 ```
 
 <a name="autoloading-package-components"></a>
-#### التحميل التلقائي لمكوّنات الحزم
+#### التحميل التلقائي للـ components الخاصة بالـ packages
 
-وبدلًا من ذلك، يمكنك استخدام التابع `componentNamespace` لتحميل أصناف المكوّنات تلقائيًا وفق اصطلاح التسمية. فمثلًا، قد تحتوي حزمة `Nightshade` على المكوّنين `Calendar` و`ColorPicker` الموجودين في مساحة الأسماء `Nightshade\Views\Components`:
+وبدلًا من ذلك، يمكنك استخدام الدالة `componentNamespace` لتحميل أصناف (class) الـ components تلقائيًا وفق اصطلاح التسمية. فمثلًا، قد يحتوي الـ package `Nightshade` على الـ components `Calendar` و`ColorPicker` الموجودة في مساحة الأسماء `Nightshade\Views\Components`:
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -325,19 +325,19 @@ public function boot(): void
 }
 ```
 
-سيتيح هذا استخدام مكوّنات الحزمة عبر مساحة أسماء المزوّد (vendor) باستخدام الصيغة `package-name::`:
+سيتيح هذا استخدام الـ components الخاصة بالـ package عبر مساحة الأسماء (namespace) الخاصة بالـ vendor باستخدام الصياغة `package-name::`:
 
 ```blade
 <x-nightshade::calendar />
 <x-nightshade::color-picker />
 ```
 
-سيكتشف Blade تلقائيًا الصنف المرتبط بهذا المكوّن عبر تحويل اسم المكوّن إلى صيغة PascalCase. كما تُدعم المجلدات الفرعية باستخدام صيغة النقاط (dot notation).
+سيكتشف Blade تلقائيًا الصنف المرتبط بهذا الـ component عبر تحويل اسم الـ component إلى صيغة PascalCase. كما تُدعم المجلدات الفرعية باستخدام صيغة النقاط (dot notation).
 
 <a name="anonymous-components"></a>
-#### المكوّنات المجهولة
+#### الـ components المجهولة
 
-إذا كانت حزمتك تحتوي على مكوّنات مجهولة (anonymous components)، فيجب وضعها داخل مجلد `components` في مجلد «views» الخاص بحزمتك (كما يحدّده [التابع loadViewsFrom](#views)). عندها يمكنك تصييرها بإضافة مساحة أسماء عروض الحزمة بادئةً لاسم المكوّن:
+إذا كان الـ package يحتوي على components مجهولة (anonymous)، فيجب وضعها داخل مجلد `components` في مجلد «views» الخاص بالـ package (كما تحدّده [الدالة loadViewsFrom](#views)). عندها يمكنك عمل render لها بإضافة مساحة أسماء (namespace) الـ views الخاصة بالـ package بادئةً لاسم الـ component:
 
 ```blade
 <x-courier::alert />
@@ -346,7 +346,7 @@ public function boot(): void
 <a name="about-artisan-command"></a>
 ### أمر Artisan المسمّى «about»
 
-يوفّر أمر Artisan المضمّن `about` ملخصًا لبيئة التطبيق وإعداداته. ويمكن للحزم إدراج معلومات إضافية في مخرجات هذا الأمر عبر الصنف `AboutCommand`. وتُضاف هذه المعلومات عادةً من التابع `boot` في مزوّد خدمة حزمتك:
+يوفّر أمر Artisan المضمّن `about` ملخصًا لبيئة التطبيق وإعداداته. ويمكن للـ packages إدراج معلومات إضافية في مخرجات هذا الأمر عبر الصنف `AboutCommand`. وتُضاف هذه المعلومات عادةً من الدالة `boot` في الـ service provider الخاص بالـ package:
 
 ```php
 use Illuminate\Foundation\Console\AboutCommand;
@@ -363,7 +363,7 @@ public function boot(): void
 <a name="commands"></a>
 ## الأوامر
 
-لتسجيل أوامر Artisan الخاصة بحزمتك في Laravel، يمكنك استخدام التابع `commands`. يتوقع هذا التابع مصفوفة من أسماء أصناف الأوامر. وبعد تسجيل الأوامر، يمكنك تنفيذها باستخدام [واجهة Artisan لسطر الأوامر](/docs/{{version}}/artisan):
+لتسجيل أوامر Artisan الخاصة بالـ package في Laravel، يمكنك استخدام الدالة `commands`. تتوقع هذه الدالة مصفوفة (array) من أسماء أصناف (class) الأوامر. وبعد تسجيل الأوامر، يمكنك تنفيذها باستخدام [Artisan CLI](/docs/{{version}}/artisan):
 
 ```php
 use Courier\Console\Commands\InstallCommand;
@@ -386,7 +386,7 @@ public function boot(): void
 <a name="optimize-commands"></a>
 ### أوامر التحسين
 
-يخزّن [أمر التحسين (optimize)](/docs/{{version}}/deployment#optimization) في Laravel إعدادات التطبيق وأحداثه ومساراته وعروضه مؤقتًا. وباستخدام التابع `optimizes` يمكنك تسجيل أوامر Artisan الخاصة بحزمتك التي ينبغي استدعاؤها عند تنفيذ الأمرين `optimize` و`optimize:clear`:
+يحفظ [أمر التحسين (optimize)](/docs/{{version}}/deployment#optimization) في Laravel إعدادات التطبيق والأحداث (event) والـ routes والـ views الخاصة به في الـ cache. وباستخدام الدالة `optimizes` يمكنك تسجيل أوامر Artisan الخاصة بالـ package التي ينبغي استدعاؤها عند تنفيذ الأمرين `optimize` و`optimize:clear`:
 
 ```php
 /**
@@ -406,7 +406,7 @@ public function boot(): void
 <a name="reload-commands"></a>
 ### أوامر إعادة التحميل
 
-ينهي [أمر إعادة التحميل (reload)](/docs/{{version}}/deployment#reloading-services) في Laravel أي خدمات قيد التشغيل ليعيد مراقب العمليات في النظام تشغيلها تلقائيًا. وباستخدام التابع `reloads` يمكنك تسجيل أوامر Artisan الخاصة بحزمتك التي ينبغي استدعاؤها عند تنفيذ الأمر `reload`:
+ينهي [أمر إعادة التحميل (reload)](/docs/{{version}}/deployment#reloading-services) في Laravel أي خدمات قيد التشغيل ليعيد مراقب العمليات في النظام تشغيلها تلقائيًا. وباستخدام الدالة `reloads` يمكنك تسجيل أوامر Artisan الخاصة بالـ package التي ينبغي استدعاؤها عند تنفيذ الأمر `reload`:
 
 ```php
 /**
@@ -423,7 +423,7 @@ public function boot(): void
 <a name="public-assets"></a>
 ## الأصول العامة
 
-قد تحتوي حزمتك على أصول (assets) مثل JavaScript وCSS والصور. ولنشر هذه الأصول إلى المجلد `public` في التطبيق، استخدم التابع `publishes` في مزوّد الخدمة. وفي هذا المثال سنضيف أيضًا وسم مجموعة أصول باسم `public`، يمكن استخدامه لنشر مجموعات الأصول المترابطة بسهولة:
+قد يحتوي الـ package على أصول (asset) مثل JavaScript وCSS والصور. ولنشر هذه الأصول إلى المجلد `public` في التطبيق، استخدم الدالة `publishes` في الـ service provider. وفي هذا المثال سنضيف أيضًا وسم مجموعة أصول باسم `public`، يمكن استخدامه لنشر مجموعات الأصول المترابطة بسهولة:
 
 ```php
 /**
@@ -437,7 +437,7 @@ public function boot(): void
 }
 ```
 
-الآن، عندما ينفّذ مستخدمو حزمتك الأمر `vendor:publish`، ستُنسخ أصولك إلى موقع النشر المحدد. ولأن المستخدمين سيحتاجون عادةً إلى الكتابة فوق الأصول في كل مرة تُحدَّث فيها الحزمة، يمكنهم استخدام الراية (flag) `--force`:
+الآن، عندما ينفّذ مستخدمو الـ package الأمر `vendor:publish`، ستُنسخ أصولك إلى موقع النشر المحدد. ولأن المستخدمين سيحتاجون عادةً إلى الكتابة فوق الأصول في كل مرة يُحدَّث فيها الـ package، يمكنهم استخدام خيار سطر الأوامر `--force`:
 
 ```shell
 php artisan vendor:publish --tag=public --force
@@ -446,7 +446,7 @@ php artisan vendor:publish --tag=public --force
 <a name="publishing-file-groups"></a>
 ## نشر مجموعات الملفات
 
-قد ترغب في نشر مجموعات من أصول الحزمة ومواردها، كلٌّ على حدة. فمثلًا، قد تريد السماح لمستخدميك بنشر ملفات إعدادات حزمتك دون إجبارهم على نشر أصولها. ويمكنك فعل ذلك بـ«وسمها» (tagging) عند استدعاء التابع `publishes` من مزوّد خدمة الحزمة. فمثلًا، لنستخدم الوسوم لتعريف مجموعتي نشر لحزمة `courier` (هما `courier-config` و`courier-migrations`) في التابع `boot` في مزوّد خدمة الحزمة:
+قد ترغب في نشر مجموعات من أصول الـ package ومواردها، كلٌّ على حدة. فمثلًا، قد تريد السماح لمستخدميك بنشر ملفات إعدادات الـ package دون إجبارهم على نشر أصوله. ويمكنك فعل ذلك بـ«وسمها» (tagging) عند استدعاء الدالة `publishes` من الـ service provider الخاص بالـ package. فمثلًا، لنستخدم الوسوم لتعريف مجموعتي نشر للـ package `courier` (هما `courier-config` و`courier-migrations`) في الدالة `boot` في الـ service provider الخاص بالـ package:
 
 ```php
 /**
@@ -470,7 +470,7 @@ public function boot(): void
 php artisan vendor:publish --tag=courier-config
 ```
 
-ويمكن لمستخدميك أيضًا نشر جميع الملفات القابلة للنشر التي يعرّفها مزوّد خدمة حزمتك باستخدام الراية `--provider`:
+ويمكن لمستخدميك أيضًا نشر جميع الملفات القابلة للنشر التي يعرّفها الـ service provider الخاص بالـ package باستخدام خيار سطر الأوامر `--provider`:
 
 ```shell
 php artisan vendor:publish --provider="Your\Package\ServiceProvider"

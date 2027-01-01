@@ -1,24 +1,24 @@
 # الدوال المساعدة
 
 - [مقدمة](#introduction)
-- [التوابع المتاحة](#available-methods)
+- [الدوال المتاحة](#available-methods)
 - [أدوات أخرى](#other-utilities)
-    - [قياس الأداء (Benchmarking)](#benchmarking)
+    - [Benchmarking](#benchmarking)
     - [التواريخ والوقت](#dates)
     - [الدوال المؤجلة](#deferred-functions)
-    - [اليانصيب (Lottery)](#lottery)
-    - [خط المعالجة (Pipeline)](#pipeline)
-    - [الانتظار (Sleep)](#sleep)
+    - [Lottery](#lottery)
+    - [Pipeline](#pipeline)
+    - [Sleep](#sleep)
     - [Timebox](#timebox)
     - [URI](#uri)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يتضمن Laravel مجموعة متنوعة من دوال PHP المساعدة (helper) العامة. يستخدم الإطار نفسه كثيرًا من هذه الدوال، ومع ذلك يمكنك استخدامها في تطبيقاتك الخاصة إذا وجدتها مناسبة.
+يتضمن Laravel مجموعة متنوعة من دوال (function) PHP المساعدة العامة. يستخدم الإطار نفسه كثيرًا من هذه الدوال، ومع ذلك يمكنك استخدامها في تطبيقاتك الخاصة إذا وجدتها مناسبة.
 
 <a name="available-methods"></a>
-## التوابع المتاحة
+## الدوال المتاحة
 
 <style>
     .collection-method-list > p {
@@ -133,7 +133,7 @@
 </div>
 
 <a name="paths-method-list"></a>
-### المسارات (Paths)
+### المسارات
 
 <div class="collection-method-list" markdown="1">
 
@@ -149,7 +149,7 @@
 </div>
 
 <a name="urls-method-list"></a>
-### الروابط
+### الـ URLs
 
 <div class="collection-method-list" markdown="1">
 
@@ -238,7 +238,7 @@
 <a name="method-array-accessible"></a>
 #### `Arr::accessible()` {.collection-method .first-collection-method}
 
-يحدد التابع `Arr::accessible` ما إذا كانت القيمة المعطاة قابلة للوصول بوصفها مصفوفة:
+تحدد الدالة `Arr::accessible` ما إذا كانت القيمة المعطاة قابلة للوصول بوصفها مصفوفة (array):
 
 ```php
 use Illuminate\Support\Arr;
@@ -264,7 +264,7 @@ $isAccessible = Arr::accessible(new stdClass);
 <a name="method-array-add"></a>
 #### `Arr::add()` {.collection-method}
 
-يضيف التابع `Arr::add` زوج مفتاح / قيمة إلى المصفوفة إذا لم يكن المفتاح المعطى موجودًا فيها أو كانت قيمته `null`:
+تضيف الدالة `Arr::add` زوج مفتاح / قيمة إلى المصفوفة (array) إذا لم يكن المفتاح المعطى موجودًا فيها أو كانت قيمته `null`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -281,7 +281,7 @@ $array = Arr::add(['name' => 'Desk', 'price' => null], 'price', 100);
 <a name="method-array-array"></a>
 #### `Arr::array()` {.collection-method}
 
-يجلب التابع `Arr::array` قيمة من مصفوفة متداخلة بعمق باستخدام صيغة النقاط (dot notation) تمامًا كما يفعل [Arr::get()](#method-array-get)، لكنه يرمي `InvalidArgumentException` إذا لم تكن القيمة المطلوبة من النوع `array`:
+تجلب الدالة `Arr::array` قيمة من مصفوفة (array) متداخلة (nested) بعمق باستخدام صيغة النقاط (dot notation) تمامًا كما تفعل [Arr::get()](#method-array-get)، لكنها ترمي `InvalidArgumentException` إذا لم تكن القيمة المطلوبة من النوع `array`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -300,7 +300,7 @@ $value = Arr::array($array, 'name');
 <a name="method-array-boolean"></a>
 #### `Arr::boolean()` {.collection-method}
 
-يجلب التابع `Arr::boolean` قيمة من مصفوفة متداخلة بعمق باستخدام صيغة النقاط تمامًا كما يفعل [Arr::get()](#method-array-get)، لكنه يرمي `InvalidArgumentException` إذا لم تكن القيمة المطلوبة من النوع `boolean`:
+تجلب الدالة `Arr::boolean` قيمة من مصفوفة (array) متداخلة (nested) بعمق باستخدام صيغة النقاط (dot notation) تمامًا كما تفعل [Arr::get()](#method-array-get)، لكنها ترمي `InvalidArgumentException` إذا لم تكن القيمة المطلوبة من النوع `boolean`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -320,7 +320,7 @@ $value = Arr::boolean($array, 'name');
 <a name="method-array-collapse"></a>
 #### `Arr::collapse()` {.collection-method}
 
-يدمج التابع `Arr::collapse` مصفوفة من المصفوفات أو المجموعات (collections) في مصفوفة واحدة:
+تدمج الدالة `Arr::collapse` مصفوفة (array) من المصفوفات أو الـ collections في مصفوفة واحدة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -333,7 +333,7 @@ $array = Arr::collapse([[1, 2, 3], [4, 5, 6], [7, 8, 9]]);
 <a name="method-array-crossjoin"></a>
 #### `Arr::crossJoin()` {.collection-method}
 
-ينفّذ التابع `Arr::crossJoin` ضمًّا متقاطعًا للمصفوفات المعطاة، فيُرجع جداءً ديكارتيًا يضم جميع التبديلات الممكنة:
+تنفّذ الدالة `Arr::crossJoin` ضمًّا متقاطعًا للمصفوفات (array) المعطاة، فتُرجع جداءً ديكارتيًا يضم جميع التبديلات الممكنة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -368,7 +368,7 @@ $matrix = Arr::crossJoin([1, 2], ['a', 'b'], ['I', 'II']);
 <a name="method-array-divide"></a>
 #### `Arr::divide()` {.collection-method}
 
-يُرجع التابع `Arr::divide` مصفوفتين: إحداهما تحتوي على مفاتيح المصفوفة المعطاة والأخرى على قيمها:
+تُرجع الدالة `Arr::divide` مصفوفتين (array): إحداهما تحتوي على مفاتيح المصفوفة المعطاة والأخرى على قيمها:
 
 ```php
 use Illuminate\Support\Arr;
@@ -383,7 +383,7 @@ use Illuminate\Support\Arr;
 <a name="method-array-dot"></a>
 #### `Arr::dot()` {.collection-method}
 
-يسطّح التابع `Arr::dot` مصفوفة متعددة الأبعاد إلى مصفوفة من مستوى واحد تستخدم صيغة النقاط للدلالة على العمق:
+تسطّح الدالة `Arr::dot` مصفوفة (array) متعددة الأبعاد إلى مصفوفة من مستوى واحد تستخدم صيغة النقاط (dot notation) للدلالة على العمق:
 
 ```php
 use Illuminate\Support\Arr;
@@ -398,7 +398,7 @@ $flattened = Arr::dot($array);
 <a name="method-array-every"></a>
 #### `Arr::every()` {.collection-method}
 
-يتحقق التابع `Arr::every` من أن جميع قيم المصفوفة تجتاز اختبار صحة معيّنًا:
+تتحقق الدالة `Arr::every` من أن جميع قيم المصفوفة (array) تجتاز اختبار صحة معيّنًا:
 
 ```php
 use Illuminate\Support\Arr;
@@ -417,7 +417,7 @@ Arr::every($array, fn ($i) => $i > 2);
 <a name="method-array-except"></a>
 #### `Arr::except()` {.collection-method}
 
-يزيل التابع `Arr::except` أزواج المفتاح / القيمة المعطاة من المصفوفة:
+تزيل الدالة `Arr::except` أزواج المفتاح / القيمة المعطاة من المصفوفة (array):
 
 ```php
 use Illuminate\Support\Arr;
@@ -432,7 +432,7 @@ $filtered = Arr::except($array, ['price']);
 <a name="method-array-except-values"></a>
 #### `Arr::exceptValues()` {.collection-method}
 
-يزيل التابع `Arr::exceptValues` القيم المحددة من المصفوفة:
+تزيل الدالة `Arr::exceptValues` القيم المحددة من المصفوفة (array):
 
 ```php
 use Illuminate\Support\Arr;
@@ -444,7 +444,7 @@ $filtered = Arr::exceptValues($array, ['foo', 'baz']);
 // ['bar', 'qux']
 ```
 
-يمكنك أيضًا تمرير `true` إلى الوسيط `strict` لاستخدام مقارنة صارمة للأنواع عند التصفية:
+يمكنك أيضًا تمرير `true` إلى الوسيط `strict` لاستخدام مقارنة صارمة للأنواع (type) عند التصفية:
 
 ```php
 use Illuminate\Support\Arr;
@@ -459,7 +459,7 @@ $filtered = Arr::exceptValues($array, [1, 2], strict: true);
 <a name="method-array-exists"></a>
 #### `Arr::exists()` {.collection-method}
 
-يتحقق التابع `Arr::exists` من وجود المفتاح المعطى في المصفوفة المقدّمة:
+تتحقق الدالة `Arr::exists` من وجود المفتاح المعطى في المصفوفة (array) المقدّمة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -478,7 +478,7 @@ $exists = Arr::exists($array, 'salary');
 <a name="method-array-first"></a>
 #### `Arr::first()` {.collection-method}
 
-يُرجع التابع `Arr::first` أول عنصر في المصفوفة يجتاز اختبار صحة معيّنًا:
+تُرجع الدالة `Arr::first` أول عنصر في المصفوفة (array) يجتاز اختبار صحة معيّنًا:
 
 ```php
 use Illuminate\Support\Arr;
@@ -492,7 +492,7 @@ $first = Arr::first($array, function (int $value, int $key) {
 // 200
 ```
 
-يمكنك أيضًا تمرير قيمة افتراضية وسيطًا ثالثًا إلى التابع. تُرجَع هذه القيمة إذا لم تجتز أي قيمة اختبار الصحة:
+يمكنك أيضًا تمرير قيمة افتراضية معاملًا (parameter) ثالثًا إلى الدالة. تُرجَع هذه القيمة إذا لم تجتز أي قيمة اختبار الصحة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -503,7 +503,7 @@ $first = Arr::first($array, $callback, $default);
 <a name="method-array-flatten"></a>
 #### `Arr::flatten()` {.collection-method}
 
-يسطّح التابع `Arr::flatten` مصفوفة متعددة الأبعاد إلى مصفوفة من مستوى واحد:
+تسطّح الدالة `Arr::flatten` مصفوفة (array) متعددة الأبعاد إلى مصفوفة من مستوى واحد:
 
 ```php
 use Illuminate\Support\Arr;
@@ -518,7 +518,7 @@ $flattened = Arr::flatten($array);
 <a name="method-array-float"></a>
 #### `Arr::float()` {.collection-method}
 
-يجلب التابع `Arr::float` قيمة من مصفوفة متداخلة بعمق باستخدام صيغة النقاط تمامًا كما يفعل [Arr::get()](#method-array-get)، لكنه يرمي `InvalidArgumentException` إذا لم تكن القيمة المطلوبة من النوع `float`:
+تجلب الدالة `Arr::float` قيمة من مصفوفة (array) متداخلة (nested) بعمق باستخدام صيغة النقاط (dot notation) تمامًا كما تفعل [Arr::get()](#method-array-get)، لكنها ترمي `InvalidArgumentException` إذا لم تكن القيمة المطلوبة من النوع `float`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -537,7 +537,7 @@ $value = Arr::float($array, 'name');
 <a name="method-array-forget"></a>
 #### `Arr::forget()` {.collection-method}
 
-يزيل التابع `Arr::forget` زوج مفتاح / قيمة معيّنًا من مصفوفة متداخلة بعمق باستخدام صيغة النقاط:
+تزيل الدالة `Arr::forget` زوج مفتاح / قيمة معيّنًا من مصفوفة (array) متداخلة (nested) بعمق باستخدام صيغة النقاط (dot notation):
 
 ```php
 use Illuminate\Support\Arr;
@@ -552,7 +552,7 @@ Arr::forget($array, 'products.desk');
 <a name="method-array-from"></a>
 #### `Arr::from()` {.collection-method}
 
-يحوّل التابع `Arr::from` أنواعًا متعددة من المدخلات إلى مصفوفة PHP عادية. يدعم مجموعة من أنواع المدخلات، منها المصفوفات والكائنات وعدة واجهات (interfaces) شائعة في Laravel مثل `Arrayable` و`Enumerable` و`Jsonable` و`JsonSerializable`. ويتعامل كذلك مع نسخ `Traversable` و`WeakMap`:
+تحوّل الدالة `Arr::from` أنواعًا (type) متعددة من المدخلات إلى مصفوفة (array) PHP عادية. تدعم مجموعة من أنواع المدخلات، منها المصفوفات والكائنات (object) وعدة واجهات (interface) شائعة في Laravel مثل `Arrayable` و`Enumerable` و`Jsonable` و`JsonSerializable`. وتتعامل كذلك مع نسخ `Traversable` و`WeakMap`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -573,7 +573,7 @@ Arr::from(new TestJsonableObject); // ['foo' => 'bar']
 <a name="method-array-get"></a>
 #### `Arr::get()` {.collection-method}
 
-يجلب التابع `Arr::get` قيمة من مصفوفة متداخلة بعمق باستخدام صيغة النقاط:
+تجلب الدالة `Arr::get` قيمة من مصفوفة (array) متداخلة (nested) بعمق باستخدام صيغة النقاط (dot notation):
 
 ```php
 use Illuminate\Support\Arr;
@@ -585,7 +585,7 @@ $price = Arr::get($array, 'products.desk.price');
 // 100
 ```
 
-يقبل التابع `Arr::get` أيضًا قيمة افتراضية تُرجَع إذا لم يكن المفتاح المحدد موجودًا في المصفوفة:
+تقبل الدالة `Arr::get` أيضًا قيمة افتراضية تُرجَع إذا لم يكن المفتاح المحدد موجودًا في المصفوفة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -598,7 +598,7 @@ $discount = Arr::get($array, 'products.desk.discount', 0);
 <a name="method-array-has"></a>
 #### `Arr::has()` {.collection-method}
 
-يتحقق التابع `Arr::has` من وجود عنصر معيّن أو عدة عناصر في المصفوفة باستخدام صيغة النقاط:
+تتحقق الدالة `Arr::has` من وجود عنصر معيّن أو عدة عناصر في المصفوفة (array) باستخدام صيغة النقاط (dot notation):
 
 ```php
 use Illuminate\Support\Arr;
@@ -617,7 +617,7 @@ $contains = Arr::has($array, ['product.price', 'product.discount']);
 <a name="method-array-hasall"></a>
 #### `Arr::hasAll()` {.collection-method}
 
-يحدد التابع `Arr::hasAll` ما إذا كانت جميع المفاتيح المحددة موجودة في المصفوفة المعطاة باستخدام صيغة النقاط:
+تحدد الدالة `Arr::hasAll` ما إذا كانت جميع المفاتيح المحددة موجودة في المصفوفة (array) المعطاة باستخدام صيغة النقاط (dot notation):
 
 ```php
 use Illuminate\Support\Arr;
@@ -632,7 +632,7 @@ Arr::hasAll($array, ['name', 'IDE']); // false
 <a name="method-array-hasany"></a>
 #### `Arr::hasAny()` {.collection-method}
 
-يتحقق التابع `Arr::hasAny` من وجود أي عنصر من مجموعة معطاة في المصفوفة باستخدام صيغة النقاط:
+تتحقق الدالة `Arr::hasAny` من وجود أي عنصر من مجموعة معطاة في المصفوفة (array) باستخدام صيغة النقاط (dot notation):
 
 ```php
 use Illuminate\Support\Arr;
@@ -655,7 +655,7 @@ $contains = Arr::hasAny($array, ['category', 'product.discount']);
 <a name="method-array-integer"></a>
 #### `Arr::integer()` {.collection-method}
 
-يجلب التابع `Arr::integer` قيمة من مصفوفة متداخلة بعمق باستخدام صيغة النقاط تمامًا كما يفعل [Arr::get()](#method-array-get)، لكنه يرمي `InvalidArgumentException` إذا لم تكن القيمة المطلوبة من النوع `int`:
+تجلب الدالة `Arr::integer` قيمة من مصفوفة (array) متداخلة (nested) بعمق باستخدام صيغة النقاط (dot notation) تمامًا كما تفعل [Arr::get()](#method-array-get)، لكنها ترمي `InvalidArgumentException` إذا لم تكن القيمة المطلوبة من النوع `int`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -674,7 +674,7 @@ $value = Arr::integer($array, 'name');
 <a name="method-array-isassoc"></a>
 #### `Arr::isAssoc()` {.collection-method}
 
-يُرجع التابع `Arr::isAssoc` القيمة `true` إذا كانت المصفوفة المعطاة مصفوفة ترابطية (associative). تُعدّ المصفوفة ترابطية إذا لم تكن مفاتيحها أعدادًا متسلسلة تبدأ من الصفر:
+تُرجع الدالة `Arr::isAssoc` القيمة `true` إذا كانت المصفوفة (array) المعطاة مصفوفة ترابطية (associative array). تُعدّ المصفوفة ترابطية إذا لم تكن مفاتيحها أعدادًا متسلسلة تبدأ من الصفر:
 
 ```php
 use Illuminate\Support\Arr;
@@ -691,7 +691,7 @@ $isAssoc = Arr::isAssoc([1, 2, 3]);
 <a name="method-array-islist"></a>
 #### `Arr::isList()` {.collection-method}
 
-يُرجع التابع `Arr::isList` القيمة `true` إذا كانت مفاتيح المصفوفة المعطاة أعدادًا صحيحة متسلسلة تبدأ من الصفر:
+تُرجع الدالة `Arr::isList` القيمة `true` إذا كانت مفاتيح المصفوفة (array) المعطاة أعدادًا صحيحة (integer) متسلسلة تبدأ من الصفر:
 
 ```php
 use Illuminate\Support\Arr;
@@ -708,7 +708,7 @@ $isList = Arr::isList(['product' => ['name' => 'Desk', 'price' => 100]]);
 <a name="method-array-join"></a>
 #### `Arr::join()` {.collection-method}
 
-يضم التابع `Arr::join` عناصر المصفوفة بسلسلة نصية. وباستخدام الوسيط الثالث للتابع يمكنك أيضًا تحديد السلسلة الفاصلة التي تسبق العنصر الأخير في المصفوفة:
+تضم الدالة `Arr::join` عناصر المصفوفة (array) بسلسلة نصية (string). وباستخدام الوسيط (argument) الثالث للدالة يمكنك أيضًا تحديد السلسلة الفاصلة التي تسبق العنصر الأخير في المصفوفة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -727,7 +727,7 @@ $joined = Arr::join($array, ', ', ', and ');
 <a name="method-array-keyby"></a>
 #### `Arr::keyBy()` {.collection-method}
 
-يفهرس التابع `Arr::keyBy` المصفوفة بالمفتاح المعطى. وإذا كان لعدة عناصر المفتاح نفسه، فلن يظهر في المصفوفة الجديدة سوى العنصر الأخير:
+تفهرس الدالة `Arr::keyBy` المصفوفة (array) بالمفتاح المعطى. وإذا كان لعدة عناصر المفتاح نفسه، فلن يظهر في المصفوفة الجديدة سوى العنصر الأخير:
 
 ```php
 use Illuminate\Support\Arr;
@@ -750,7 +750,7 @@ $keyed = Arr::keyBy($array, 'product_id');
 <a name="method-array-last"></a>
 #### `Arr::last()` {.collection-method}
 
-يُرجع التابع `Arr::last` آخر عنصر في المصفوفة يجتاز اختبار صحة معيّنًا:
+تُرجع الدالة `Arr::last` آخر عنصر في المصفوفة (array) يجتاز اختبار صحة معيّنًا:
 
 ```php
 use Illuminate\Support\Arr;
@@ -764,7 +764,7 @@ $last = Arr::last($array, function (int $value, int $key) {
 // 300
 ```
 
-يمكنك تمرير قيمة افتراضية وسيطًا ثالثًا إلى التابع. تُرجَع هذه القيمة إذا لم تجتز أي قيمة اختبار الصحة:
+يمكنك تمرير قيمة افتراضية وسيطًا (argument) ثالثًا إلى الدالة. تُرجَع هذه القيمة إذا لم تجتز أي قيمة اختبار الصحة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -775,7 +775,7 @@ $last = Arr::last($array, $callback, $default);
 <a name="method-array-map"></a>
 #### `Arr::map()` {.collection-method}
 
-يمرّ التابع `Arr::map` على عناصر المصفوفة ويمرّر كل قيمة ومفتاحها إلى دالة رد النداء (callback) المعطاة. وتُستبدل قيمة العنصر بالقيمة التي تُرجعها الدالة:
+تمرّ الدالة `Arr::map` على عناصر المصفوفة (array) وتمرّر كل قيمة ومفتاحها إلى الـ callback المعطى. وتُستبدل قيمة العنصر بالقيمة التي يُرجعها الـ callback:
 
 ```php
 use Illuminate\Support\Arr;
@@ -792,7 +792,7 @@ $mapped = Arr::map($array, function (string $value, string $key) {
 <a name="method-array-map-spread"></a>
 #### `Arr::mapSpread()` {.collection-method}
 
-يمرّ التابع `Arr::mapSpread` على المصفوفة ويمرّر قيم كل عنصر متداخل إلى الدالة المغلقة (closure) المعطاة. ويمكن للدالة المغلقة تعديل العنصر وإرجاعه، فتتكوّن بذلك مصفوفة جديدة من العناصر المعدّلة:
+تمرّ الدالة `Arr::mapSpread` على المصفوفة (array) وتمرّر قيم كل عنصر متداخل (nested) إلى الـ closure المعطى. ويمكن للـ closure تعديل العنصر وإرجاعه، فتتكوّن بذلك مصفوفة جديدة من العناصر المعدّلة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -817,7 +817,7 @@ $mapped = Arr::mapSpread($array, function (int $even, int $odd) {
 <a name="method-array-map-with-keys"></a>
 #### `Arr::mapWithKeys()` {.collection-method}
 
-يمرّ التابع `Arr::mapWithKeys` على المصفوفة ويمرّر كل قيمة إلى دالة رد النداء المعطاة. ويجب أن تُرجع الدالة مصفوفة ترابطية تحتوي على زوج مفتاح / قيمة واحد:
+تمرّ الدالة `Arr::mapWithKeys` على المصفوفة (array) وتمرّر كل قيمة إلى الـ callback المعطى. ويجب أن يُرجع الـ callback مصفوفة ترابطية (associative array) تحتوي على زوج مفتاح / قيمة واحد:
 
 ```php
 use Illuminate\Support\Arr;
@@ -850,7 +850,7 @@ $mapped = Arr::mapWithKeys($array, function (array $item, int $key) {
 <a name="method-array-only"></a>
 #### `Arr::only()` {.collection-method}
 
-يُرجع التابع `Arr::only` أزواج المفتاح / القيمة المحددة فقط من المصفوفة المعطاة:
+تُرجع الدالة `Arr::only` أزواج المفتاح / القيمة المحددة فقط من المصفوفة (array) المعطاة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -865,7 +865,7 @@ $slice = Arr::only($array, ['name', 'price']);
 <a name="method-array-only-values"></a>
 #### `Arr::onlyValues()` {.collection-method}
 
-يُرجع التابع `Arr::onlyValues` القيم المحددة فقط من المصفوفة:
+تُرجع الدالة `Arr::onlyValues` القيم المحددة فقط من المصفوفة (array):
 
 ```php
 use Illuminate\Support\Arr;
@@ -877,7 +877,7 @@ $filtered = Arr::onlyValues($array, ['foo', 'baz']);
 // ['foo', 'baz']
 ```
 
-يمكنك أيضًا تمرير `true` إلى الوسيط `strict` لاستخدام مقارنة صارمة للأنواع عند التصفية:
+يمكنك أيضًا تمرير `true` إلى الوسيط `strict` لاستخدام مقارنة صارمة للأنواع (type) عند التصفية:
 
 ```php
 use Illuminate\Support\Arr;
@@ -892,7 +892,7 @@ $filtered = Arr::onlyValues($array, [1, 2], strict: true);
 <a name="method-array-partition"></a>
 #### `Arr::partition()` {.collection-method}
 
-يمكن الجمع بين التابع `Arr::partition` وتفكيك المصفوفات (array destructuring) في PHP لفصل العناصر التي تجتاز اختبار صحة معيّنًا عن التي لا تجتازه:
+يمكن الجمع بين الدالة `Arr::partition` وتفكيك المصفوفات (array destructuring) في PHP لفصل العناصر التي تجتاز اختبار صحة معيّنًا عن التي لا تجتازه:
 
 ```php
 <?php
@@ -917,7 +917,7 @@ dump($equalOrAboveThree);
 <a name="method-array-pluck"></a>
 #### `Arr::pluck()` {.collection-method}
 
-يجلب التابع `Arr::pluck` جميع القيم المرتبطة بمفتاح معيّن من المصفوفة:
+تجلب الدالة `Arr::pluck` جميع القيم المرتبطة بمفتاح معيّن من المصفوفة (array):
 
 ```php
 use Illuminate\Support\Arr;
@@ -945,7 +945,7 @@ $names = Arr::pluck($array, 'developer.name', 'developer.id');
 <a name="method-array-prepend"></a>
 #### `Arr::prepend()` {.collection-method}
 
-يضع التابع `Arr::prepend` عنصرًا في بداية المصفوفة:
+تضع الدالة `Arr::prepend` عنصرًا في بداية المصفوفة (array):
 
 ```php
 use Illuminate\Support\Arr;
@@ -972,7 +972,7 @@ $array = Arr::prepend($array, 'Desk', 'name');
 <a name="method-array-prependkeyswith"></a>
 #### `Arr::prependKeysWith()` {.collection-method}
 
-يضيف التابع `Arr::prependKeysWith` البادئة المعطاة إلى بداية أسماء جميع مفاتيح المصفوفة الترابطية:
+تضيف الدالة `Arr::prependKeysWith` البادئة المعطاة إلى بداية أسماء جميع مفاتيح المصفوفة الترابطية (associative array):
 
 ```php
 use Illuminate\Support\Arr;
@@ -995,7 +995,7 @@ $keyed = Arr::prependKeysWith($array, 'product.');
 <a name="method-array-pull"></a>
 #### `Arr::pull()` {.collection-method}
 
-يُرجع التابع `Arr::pull` زوج مفتاح / قيمة من المصفوفة ويزيله منها:
+تُرجع الدالة `Arr::pull` زوج مفتاح / قيمة من المصفوفة (array) وتزيله منها:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1009,7 +1009,7 @@ $name = Arr::pull($array, 'name');
 // $array: ['price' => 100]
 ```
 
-يمكنك تمرير قيمة افتراضية وسيطًا ثالثًا إلى التابع. تُرجَع هذه القيمة إذا لم يكن المفتاح موجودًا:
+يمكنك تمرير قيمة افتراضية وسيطًا (argument) ثالثًا إلى الدالة. تُرجَع هذه القيمة إذا لم يكن المفتاح موجودًا:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1020,7 +1020,7 @@ $value = Arr::pull($array, $key, $default);
 <a name="method-array-push"></a>
 #### `Arr::push()` {.collection-method}
 
-يدفع التابع `Arr::push` عنصرًا إلى مصفوفة باستخدام صيغة النقاط. وإذا لم تكن هناك مصفوفة عند المفتاح المعطى، فستُنشأ:
+تدفع الدالة `Arr::push` عنصرًا إلى مصفوفة (array) باستخدام صيغة النقاط (dot notation). وإذا لم تكن هناك مصفوفة عند المفتاح المعطى، فستُنشأ:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1035,7 +1035,7 @@ Arr::push($array, 'office.furniture', 'Desk');
 <a name="method-array-query"></a>
 #### `Arr::query()` {.collection-method}
 
-يحوّل التابع `Arr::query` المصفوفة إلى سلسلة استعلام (query string):
+تحوّل الدالة `Arr::query` المصفوفة (array) إلى الـ query string:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1056,7 +1056,7 @@ Arr::query($array);
 <a name="method-array-random"></a>
 #### `Arr::random()` {.collection-method}
 
-يُرجع التابع `Arr::random` قيمة عشوائية من المصفوفة:
+تُرجع الدالة `Arr::random` قيمة عشوائية من المصفوفة (array):
 
 ```php
 use Illuminate\Support\Arr;
@@ -1068,7 +1068,7 @@ $random = Arr::random($array);
 // 4 - (retrieved randomly)
 ```
 
-ويمكنك أيضًا تحديد عدد العناصر المراد إرجاعها وسيطًا ثانيًا اختياريًا. لاحظ أن تمرير هذا الوسيط يُرجع مصفوفة حتى لو كنت تريد عنصرًا واحدًا فقط:
+ويمكنك أيضًا تحديد عدد العناصر المراد إرجاعها وسيطًا (argument) ثانيًا اختياريًا. لاحظ أن تمرير هذا الوسيط يُرجع مصفوفة حتى لو كنت تريد عنصرًا واحدًا فقط:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1081,7 +1081,7 @@ $items = Arr::random($array, 2);
 <a name="method-array-reject"></a>
 #### `Arr::reject()` {.collection-method}
 
-يزيل التابع `Arr::reject` عناصر من المصفوفة باستخدام الدالة المغلقة المعطاة:
+تزيل الدالة `Arr::reject` عناصر من المصفوفة (array) باستخدام الـ closure المعطى:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1098,7 +1098,7 @@ $filtered = Arr::reject($array, function (string|int $value, int $key) {
 <a name="method-array-select"></a>
 #### `Arr::select()` {.collection-method}
 
-يختار التابع `Arr::select` مصفوفة من القيم من داخل مصفوفة:
+تختار الدالة `Arr::select` مصفوفة (array) من القيم من داخل مصفوفة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1117,7 +1117,7 @@ Arr::select($array, ['name', 'price']);
 <a name="method-array-set"></a>
 #### `Arr::set()` {.collection-method}
 
-يضبط التابع `Arr::set` قيمة داخل مصفوفة متداخلة بعمق باستخدام صيغة النقاط:
+تضبط الدالة `Arr::set` قيمة داخل مصفوفة (array) متداخلة (nested) بعمق باستخدام صيغة النقاط (dot notation):
 
 ```php
 use Illuminate\Support\Arr;
@@ -1132,7 +1132,7 @@ Arr::set($array, 'products.desk.price', 200);
 <a name="method-array-shuffle"></a>
 #### `Arr::shuffle()` {.collection-method}
 
-يخلط التابع `Arr::shuffle` عناصر المصفوفة عشوائيًا:
+تخلط الدالة `Arr::shuffle` عناصر المصفوفة (array) عشوائيًا:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1145,7 +1145,7 @@ $array = Arr::shuffle([1, 2, 3, 4, 5]);
 <a name="method-array-sole"></a>
 #### `Arr::sole()` {.collection-method}
 
-يجلب التابع `Arr::sole` قيمة وحيدة من المصفوفة باستخدام الدالة المغلقة المعطاة. وإذا طابقت أكثر من قيمة في المصفوفة اختبار الصحة المعطى، فسيُرمى الاستثناء `Illuminate\Support\MultipleItemsFoundException`. وإذا لم تطابقه أي قيمة، فسيُرمى الاستثناء `Illuminate\Support\ItemNotFoundException`:
+تجلب الدالة `Arr::sole` قيمة وحيدة من المصفوفة (array) باستخدام الـ closure المعطى. وإذا طابقت أكثر من قيمة في المصفوفة اختبار الصحة المعطى، فسيُرمى الاستثناء (exception) `Illuminate\Support\MultipleItemsFoundException`. وإذا لم تطابقه أي قيمة، فسيُرمى الاستثناء `Illuminate\Support\ItemNotFoundException`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1160,7 +1160,7 @@ $value = Arr::sole($array, fn (string $value) => $value === 'Desk');
 <a name="method-array-some"></a>
 #### `Arr::some()` {.collection-method}
 
-يتحقق التابع `Arr::some` من أن قيمة واحدة على الأقل في المصفوفة تجتاز اختبار صحة معيّنًا:
+تتحقق الدالة `Arr::some` من أن قيمة واحدة على الأقل في المصفوفة (array) تجتاز اختبار صحة معيّنًا:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1175,7 +1175,7 @@ Arr::some($array, fn ($i) => $i > 2);
 <a name="method-array-sort"></a>
 #### `Arr::sort()` {.collection-method}
 
-يرتّب التابع `Arr::sort` المصفوفة حسب قيمها:
+ترتّب الدالة `Arr::sort` المصفوفة (array) حسب قيمها:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1187,7 +1187,7 @@ $sorted = Arr::sort($array);
 // ['Chair', 'Desk', 'Table']
 ```
 
-ويمكنك أيضًا ترتيب المصفوفة حسب نتائج دالة مغلقة معطاة:
+ويمكنك أيضًا ترتيب المصفوفة حسب نتائج الـ closure المعطى:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1214,7 +1214,7 @@ $sorted = array_values(Arr::sort($array, function (array $value) {
 <a name="method-array-sort-desc"></a>
 #### `Arr::sortDesc()` {.collection-method}
 
-يرتّب التابع `Arr::sortDesc` المصفوفة تنازليًا حسب قيمها:
+ترتّب الدالة `Arr::sortDesc` المصفوفة (array) تنازليًا حسب قيمها:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1226,7 +1226,7 @@ $sorted = Arr::sortDesc($array);
 // ['Table', 'Desk', 'Chair']
 ```
 
-ويمكنك أيضًا ترتيب المصفوفة حسب نتائج دالة مغلقة معطاة:
+ويمكنك أيضًا ترتيب المصفوفة حسب نتائج الـ closure المعطى:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1253,7 +1253,7 @@ $sorted = array_values(Arr::sortDesc($array, function (array $value) {
 <a name="method-array-sort-recursive"></a>
 #### `Arr::sortRecursive()` {.collection-method}
 
-يرتّب التابع `Arr::sortRecursive` المصفوفة بصورة تعاودية باستخدام الدالة `sort` للمصفوفات الفرعية المفهرسة بأعداد، والدالة `ksort` للمصفوفات الفرعية الترابطية:
+ترتّب الدالة `Arr::sortRecursive` المصفوفة (array) بصورة تعاودية باستخدام الدالة `sort` للمصفوفات الفرعية المفهرسة بأعداد، والدالة `ksort` للمصفوفات الفرعية الترابطية:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1275,7 +1275,7 @@ $sorted = Arr::sortRecursive($array);
 */
 ```
 
-وإذا أردت أن تُرتَّب النتائج تنازليًا، فيمكنك استخدام التابع `Arr::sortRecursiveDesc`.
+وإذا أردت أن تُرتَّب النتائج تنازليًا، فيمكنك استخدام الدالة `Arr::sortRecursiveDesc`.
 
 ```php
 $sorted = Arr::sortRecursiveDesc($array);
@@ -1284,7 +1284,7 @@ $sorted = Arr::sortRecursiveDesc($array);
 <a name="method-array-string"></a>
 #### `Arr::string()` {.collection-method}
 
-يجلب التابع `Arr::string` قيمة من مصفوفة متداخلة بعمق باستخدام صيغة النقاط تمامًا كما يفعل [Arr::get()](#method-array-get)، لكنه يرمي `InvalidArgumentException` إذا لم تكن القيمة المطلوبة من النوع `string`:
+تجلب الدالة `Arr::string` قيمة من مصفوفة (array) متداخلة (nested) بعمق باستخدام صيغة النقاط (dot notation) تمامًا كما تفعل [Arr::get()](#method-array-get)، لكنها ترمي `InvalidArgumentException` إذا لم تكن القيمة المطلوبة من النوع `string`:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1303,7 +1303,7 @@ $value = Arr::string($array, 'languages');
 <a name="method-array-take"></a>
 #### `Arr::take()` {.collection-method}
 
-يُرجع التابع `Arr::take` مصفوفة جديدة تحتوي على العدد المحدد من العناصر:
+تُرجع الدالة `Arr::take` مصفوفة (array) جديدة تحتوي على العدد المحدد من العناصر:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1315,7 +1315,7 @@ $chunk = Arr::take($array, 3);
 // [0, 1, 2]
 ```
 
-ويمكنك أيضًا تمرير عدد صحيح سالب لأخذ العدد المحدد من العناصر من نهاية المصفوفة:
+ويمكنك أيضًا تمرير عدد صحيح (integer) سالب لأخذ العدد المحدد من العناصر من نهاية المصفوفة:
 
 ```php
 $array = [0, 1, 2, 3, 4, 5];
@@ -1328,7 +1328,7 @@ $chunk = Arr::take($array, -2);
 <a name="method-array-to-css-classes"></a>
 #### `Arr::toCssClasses()` {.collection-method}
 
-يبني التابع `Arr::toCssClasses` سلسلة أصناف CSS بصورة مشروطة. يقبل التابع مصفوفة من الأصناف، يحتوي مفتاح العنصر فيها على الصنف أو الأصناف التي تريد إضافتها، وتكون قيمته تعبيرًا منطقيًا. وإذا كان مفتاح العنصر عددًا، فسيُضمَّن دائمًا في قائمة الأصناف المصيَّرة:
+تبني الدالة `Arr::toCssClasses` سلسلة نصية (string) من أصناف (class) CSS بصورة مشروطة. تقبل الدالة (function) مصفوفة (array) من الأصناف، يحتوي مفتاح العنصر فيها على الصنف أو الأصناف التي تريد إضافتها، وتكون قيمته تعبيرًا (expression) منطقيًا. وإذا كان مفتاح العنصر عددًا، فسيُضمَّن دائمًا في قائمة الأصناف المصيَّرة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1348,7 +1348,7 @@ $classes = Arr::toCssClasses($array);
 <a name="method-array-to-css-styles"></a>
 #### `Arr::toCssStyles()` {.collection-method}
 
-يبني التابع `Arr::toCssStyles` سلسلة أنماط CSS بصورة مشروطة. يقبل التابع مصفوفة من تصريحات CSS، يحتوي مفتاح العنصر فيها على تصريح CSS الذي تريد إضافته، وتكون قيمته تعبيرًا منطقيًا. وإذا كان مفتاح العنصر عددًا، فسيُضمَّن دائمًا في سلسلة أنماط CSS الناتجة:
+تبني الدالة `Arr::toCssStyles` سلسلة نصية (string) من أنماط CSS بصورة مشروطة. تقبل الدالة (function) مصفوفة (array) من تصريحات CSS، يحتوي مفتاح العنصر فيها على تصريح CSS الذي تريد إضافته، وتكون قيمته تعبيرًا (expression) منطقيًا. وإذا كان مفتاح العنصر عددًا، فسيُضمَّن دائمًا في سلسلة أنماط CSS النصية الناتجة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1364,12 +1364,12 @@ $classes = Arr::toCssStyles($array);
 */
 ```
 
-تعتمد على هذا التابع ميزة Laravel التي تتيح [دمج الأصناف مع حقيبة سمات مكوّن Blade](/docs/{{version}}/blade#conditionally-merge-classes)، وكذلك [توجيه Blade](/docs/{{version}}/blade#conditional-classes) المسمى `@class`.
+تعتمد على هذه الدالة ميزة Laravel التي تتيح [دمج الأصناف (class) مع حقيبة سمات (attribute) الـ Blade component](/docs/{{version}}/blade#conditionally-merge-classes)، وكذلك [الـ Blade directive](/docs/{{version}}/blade#conditional-classes) المسمى `@class`.
 
 <a name="method-array-undot"></a>
 #### `Arr::undot()` {.collection-method}
 
-يوسّع التابع `Arr::undot` مصفوفة أحادية البعد تستخدم صيغة النقاط إلى مصفوفة متعددة الأبعاد:
+توسّع الدالة `Arr::undot` مصفوفة (array) أحادية البعد تستخدم صيغة النقاط (dot notation) إلى مصفوفة متعددة الأبعاد:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1387,7 +1387,7 @@ $array = Arr::undot($array);
 <a name="method-array-where"></a>
 #### `Arr::where()` {.collection-method}
 
-يصفّي التابع `Arr::where` المصفوفة باستخدام الدالة المغلقة المعطاة:
+تصفّي الدالة `Arr::where` المصفوفة (array) باستخدام الـ closure المعطى:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1404,7 +1404,7 @@ $filtered = Arr::where($array, function (string|int $value, int $key) {
 <a name="method-array-where-not-null"></a>
 #### `Arr::whereNotNull()` {.collection-method}
 
-يزيل التابع `Arr::whereNotNull` جميع قيم `null` من المصفوفة المعطاة:
+تزيل الدالة `Arr::whereNotNull` جميع قيم `null` من المصفوفة (array) المعطاة:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1419,7 +1419,7 @@ $filtered = Arr::whereNotNull($array);
 <a name="method-array-wrap"></a>
 #### `Arr::wrap()` {.collection-method}
 
-يلفّ التابع `Arr::wrap` القيمة المعطاة داخل مصفوفة. وإذا كانت القيمة المعطاة مصفوفة أصلًا فستُرجَع دون تعديل:
+تلفّ الدالة `Arr::wrap` القيمة المعطاة داخل مصفوفة (array). وإذا كانت القيمة المعطاة مصفوفة أصلًا فستُرجَع دون تعديل:
 
 ```php
 use Illuminate\Support\Arr;
@@ -1444,7 +1444,7 @@ $array = Arr::wrap(null);
 <a name="method-data-fill"></a>
 #### `data_fill()` {.collection-method}
 
-تضبط الدالة `data_fill` قيمة مفقودة داخل مصفوفة أو كائن متداخل باستخدام صيغة النقاط:
+تضبط الدالة `data_fill` قيمة مفقودة داخل مصفوفة (array) أو كائن (object) متداخل (nested) باستخدام صيغة النقاط (dot notation):
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1458,7 +1458,7 @@ data_fill($data, 'products.desk.discount', 10);
 // ['products' => ['desk' => ['price' => 100, 'discount' => 10]]]
 ```
 
-تقبل هذه الدالة أيضًا علامات النجمة بوصفها محارف بديلة (wildcards) وتملأ الهدف وفقًا لذلك:
+تقبل هذه الدالة (function) أيضًا علامات النجمة بوصفها محارف بديلة (wildcard) وتملأ الهدف وفقًا لذلك:
 
 ```php
 $data = [
@@ -1483,7 +1483,7 @@ data_fill($data, 'products.*.price', 200);
 <a name="method-data-get"></a>
 #### `data_get()` {.collection-method}
 
-تجلب الدالة `data_get` قيمة من مصفوفة أو كائن متداخل باستخدام صيغة النقاط:
+تجلب الدالة `data_get` قيمة من مصفوفة (array) أو كائن (object) متداخل (nested) باستخدام صيغة النقاط (dot notation):
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1501,7 +1501,7 @@ $discount = data_get($data, 'products.desk.discount', 0);
 // 0
 ```
 
-وتقبل الدالة كذلك محارف بديلة على شكل علامات نجمة، يمكنها استهداف أي مفتاح في المصفوفة أو الكائن:
+وتقبل الدالة (function) كذلك محارف بديلة (wildcard) على شكل علامات نجمة، يمكنها استهداف أي مفتاح في المصفوفة أو الكائن:
 
 ```php
 $data = [
@@ -1532,7 +1532,7 @@ data_get($flight, 'segments.{first}.arrival');
 <a name="method-data-set"></a>
 #### `data_set()` {.collection-method}
 
-تضبط الدالة `data_set` قيمة داخل مصفوفة أو كائن متداخل باستخدام صيغة النقاط:
+تضبط الدالة `data_set` قيمة داخل مصفوفة (array) أو كائن (object) متداخل (nested) باستخدام صيغة النقاط (dot notation):
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1542,7 +1542,7 @@ data_set($data, 'products.desk.price', 200);
 // ['products' => ['desk' => ['price' => 200]]]
 ```
 
-تقبل هذه الدالة أيضًا محارف بديلة على شكل علامات نجمة وتضبط القيم على الهدف وفقًا لذلك:
+تقبل هذه الدالة (function) أيضًا محارف بديلة (wildcard) على شكل علامات نجمة وتضبط القيم على الهدف وفقًا لذلك:
 
 ```php
 $data = [
@@ -1564,7 +1564,7 @@ data_set($data, 'products.*.price', 200);
 */
 ```
 
-افتراضيًا تُستبدل أي قيم موجودة. وإذا أردت ضبط القيمة فقط عندما لا تكون موجودة، فيمكنك تمرير `false` وسيطًا رابعًا إلى الدالة:
+افتراضيًا تُستبدل أي قيم موجودة. وإذا أردت ضبط القيمة فقط عندما لا تكون موجودة، فيمكنك تمرير `false` وسيطًا (argument) رابعًا إلى الدالة:
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1577,7 +1577,7 @@ data_set($data, 'products.desk.price', 200, overwrite: false);
 <a name="method-data-forget"></a>
 #### `data_forget()` {.collection-method}
 
-تزيل الدالة `data_forget` قيمة من داخل مصفوفة أو كائن متداخل باستخدام صيغة النقاط:
+تزيل الدالة `data_forget` قيمة من داخل مصفوفة (array) أو كائن (object) متداخل (nested) باستخدام صيغة النقاط (dot notation):
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1587,7 +1587,7 @@ data_forget($data, 'products.desk.price');
 // ['products' => ['desk' => []]]
 ```
 
-تقبل هذه الدالة أيضًا محارف بديلة على شكل علامات نجمة وتزيل القيم من الهدف وفقًا لذلك:
+تقبل هذه الدالة (function) أيضًا محارف بديلة (wildcard) على شكل علامات نجمة وتزيل القيم من الهدف وفقًا لذلك:
 
 ```php
 $data = [
@@ -1612,7 +1612,7 @@ data_forget($data, 'products.*.price');
 <a name="method-head"></a>
 #### `head()` {.collection-method}
 
-تُرجع الدالة `head` أول عنصر في المصفوفة المعطاة. وإذا كانت المصفوفة فارغة، فستُرجَع القيمة `false`:
+تُرجع الدالة `head` أول عنصر في المصفوفة (array) المعطاة. وإذا كانت المصفوفة فارغة، فستُرجَع القيمة `false`:
 
 ```php
 $array = [100, 200, 300];
@@ -1625,7 +1625,7 @@ $first = head($array);
 <a name="method-last"></a>
 #### `last()` {.collection-method}
 
-تُرجع الدالة `last` آخر عنصر في المصفوفة المعطاة. وإذا كانت المصفوفة فارغة، فستُرجَع القيمة `false`:
+تُرجع الدالة `last` آخر عنصر في المصفوفة (array) المعطاة. وإذا كانت المصفوفة فارغة، فستُرجَع القيمة `false`:
 
 ```php
 $array = [100, 200, 300];
@@ -1641,7 +1641,7 @@ $last = last($array);
 <a name="method-number-abbreviate"></a>
 #### `Number::abbreviate()` {.collection-method}
 
-يُرجع التابع `Number::abbreviate` الصيغة المقروءة للإنسان للقيمة العددية المقدّمة، مع اختصار للوحدات:
+تُرجع الدالة `Number::abbreviate` الصيغة المقروءة للإنسان للقيمة العددية المقدّمة، مع اختصار للوحدات:
 
 ```php
 use Illuminate\Support\Number;
@@ -1662,7 +1662,7 @@ $number = Number::abbreviate(1230000, precision: 2);
 <a name="method-number-clamp"></a>
 #### `Number::clamp()` {.collection-method}
 
-يضمن التابع `Number::clamp` بقاء العدد المعطى ضمن نطاق محدد. فإذا كان العدد أقل من الحد الأدنى، تُرجَع قيمة الحد الأدنى. وإذا كان أكبر من الحد الأقصى، تُرجَع قيمة الحد الأقصى:
+تضمن الدالة `Number::clamp` بقاء العدد المعطى ضمن نطاق محدد. فإذا كان العدد أقل من الحد الأدنى، تُرجَع قيمة الحد الأدنى. وإذا كان أكبر من الحد الأقصى، تُرجَع قيمة الحد الأقصى:
 
 ```php
 use Illuminate\Support\Number;
@@ -1687,7 +1687,7 @@ $number = Number::clamp(20, min: 10, max: 100);
 <a name="method-number-currency"></a>
 #### `Number::currency()` {.collection-method}
 
-يُرجع التابع `Number::currency` تمثيل القيمة المعطاة بوصفها عملة، في صورة سلسلة نصية:
+تُرجع الدالة `Number::currency` تمثيل القيمة المعطاة بوصفها عملة، في صورة سلسلة نصية (string):
 
 ```php
 use Illuminate\Support\Number;
@@ -1712,7 +1712,7 @@ $currency = Number::currency(1000, in: 'EUR', locale: 'de', precision: 0);
 <a name="method-default-currency"></a>
 #### `Number::defaultCurrency()` {.collection-method}
 
-يُرجع التابع `Number::defaultCurrency` العملة الافتراضية التي يستخدمها الصنف `Number`:
+تُرجع الدالة `Number::defaultCurrency` العملة الافتراضية التي يستخدمها الصنف `Number`:
 
 ```php
 use Illuminate\Support\Number;
@@ -1725,7 +1725,7 @@ $currency = Number::defaultCurrency();
 <a name="method-default-locale"></a>
 #### `Number::defaultLocale()` {.collection-method}
 
-يُرجع التابع `Number::defaultLocale` اللغة المحلية (locale) الافتراضية التي يستخدمها الصنف `Number`:
+تُرجع الدالة `Number::defaultLocale` اللغة المحلية (locale) الافتراضية التي يستخدمها الصنف `Number`:
 
 ```php
 use Illuminate\Support\Number;
@@ -1738,7 +1738,7 @@ $locale = Number::defaultLocale();
 <a name="method-number-file-size"></a>
 #### `Number::fileSize()` {.collection-method}
 
-يُرجع التابع `Number::fileSize` تمثيل حجم الملف لقيمة البايتات المعطاة في صورة سلسلة نصية:
+تُرجع الدالة `Number::fileSize` تمثيل حجم الملف لقيمة البايتات المعطاة في صورة سلسلة نصية (string):
 
 ```php
 use Illuminate\Support\Number;
@@ -1759,7 +1759,7 @@ $size = Number::fileSize(1024, precision: 2);
 <a name="method-number-for-humans"></a>
 #### `Number::forHumans()` {.collection-method}
 
-يُرجع التابع `Number::forHumans` الصيغة المقروءة للإنسان للقيمة العددية المقدّمة:
+تُرجع الدالة `Number::forHumans` الصيغة المقروءة للإنسان للقيمة العددية المقدّمة:
 
 ```php
 use Illuminate\Support\Number;
@@ -1780,7 +1780,7 @@ $number = Number::forHumans(1230000, precision: 2);
 <a name="method-number-format"></a>
 #### `Number::format()` {.collection-method}
 
-ينسّق التابع `Number::format` العدد المعطى في سلسلة نصية خاصة باللغة المحلية:
+تنسّق الدالة `Number::format` العدد المعطى في سلسلة نصية (string) خاصة باللغة المحلية (locale):
 
 ```php
 use Illuminate\Support\Number;
@@ -1805,7 +1805,7 @@ $number = Number::format(100000, locale: 'de');
 <a name="method-number-ordinal"></a>
 #### `Number::ordinal()` {.collection-method}
 
-يُرجع التابع `Number::ordinal` التمثيل الترتيبي للعدد:
+تُرجع الدالة `Number::ordinal` التمثيل الترتيبي للعدد:
 
 ```php
 use Illuminate\Support\Number;
@@ -1826,7 +1826,7 @@ $number = Number::ordinal(21);
 <a name="method-number-pairs"></a>
 #### `Number::pairs()` {.collection-method}
 
-ينشئ التابع `Number::pairs` مصفوفة من أزواج الأعداد (نطاقات فرعية) استنادًا إلى نطاق محدد وقيمة خطوة. يفيد هذا التابع في تقسيم نطاق كبير من الأعداد إلى نطاقات فرعية أصغر يسهل التعامل معها، كما في التقسيم إلى صفحات أو تنفيذ المهام على دفعات. يُرجع التابع `pairs` مصفوفة من المصفوفات، تمثل كل مصفوفة داخلية زوجًا (نطاقًا فرعيًا) من الأعداد:
+تنشئ الدالة `Number::pairs` مصفوفة (array) من أزواج الأعداد (نطاقات فرعية) استنادًا إلى نطاق محدد وقيمة خطوة. تفيد هذه الدالة (function) في تقسيم نطاق كبير من الأعداد إلى نطاقات فرعية أصغر يسهل التعامل معها، كما في الـ pagination أو تنفيذ المهام في batches. تُرجع الدالة `pairs` مصفوفة من المصفوفات، تمثل كل مصفوفة داخلية زوجًا (نطاقًا فرعيًا) من الأعداد:
 
 ```php
 use Illuminate\Support\Number;
@@ -1843,7 +1843,7 @@ $result = Number::pairs(25, 10, offset: 0);
 <a name="method-number-parse"></a>
 #### `Number::parse()` {.collection-method}
 
-يحلّل التابع `Number::parse` سلسلة عددية مكتوبة وفق لغة محلية باستخدام `NumberFormatter` في PHP:
+تحلّل الدالة `Number::parse` سلسلة نصية (string) عددية مكتوبة وفق لغة محلية (locale) باستخدام `NumberFormatter` في PHP:
 
 ```php
 use Illuminate\Support\Number;
@@ -1860,7 +1860,7 @@ $result = Number::parse('10,123', locale: 'fr');
 <a name="method-number-parse-int"></a>
 #### `Number::parseInt()` {.collection-method}
 
-يحلّل التابع `Number::parseInt` سلسلة نصية إلى عدد صحيح وفق اللغة المحلية المحددة:
+تحلّل الدالة `Number::parseInt` سلسلة نصية (string) إلى عدد صحيح (integer) وفق اللغة المحلية (locale) المحددة:
 
 ```php
 use Illuminate\Support\Number;
@@ -1877,7 +1877,7 @@ $result = Number::parseInt('10,123', locale: 'fr');
 <a name="method-number-parse-float"></a>
 #### `Number::parseFloat()` {.collection-method}
 
-يحلّل التابع `Number::parseFloat` سلسلة نصية إلى عدد عشري (float) وفق اللغة المحلية المحددة:
+تحلّل الدالة `Number::parseFloat` سلسلة نصية (string) إلى عدد عشري (float) وفق اللغة المحلية (locale) المحددة:
 
 ```php
 use Illuminate\Support\Number;
@@ -1894,7 +1894,7 @@ $result = Number::parseFloat('10', locale: 'fr');
 <a name="method-number-percentage"></a>
 #### `Number::percentage()` {.collection-method}
 
-يُرجع التابع `Number::percentage` التمثيل المئوي للقيمة المعطاة في صورة سلسلة نصية:
+تُرجع الدالة `Number::percentage` التمثيل المئوي للقيمة المعطاة في صورة سلسلة نصية (string):
 
 ```php
 use Illuminate\Support\Number;
@@ -1919,7 +1919,7 @@ $percentage = Number::percentage(10, precision: 2, locale: 'de');
 <a name="method-number-spell"></a>
 #### `Number::spell()` {.collection-method}
 
-يحوّل التابع `Number::spell` العدد المعطى إلى سلسلة نصية من الكلمات:
+تحوّل الدالة `Number::spell` العدد المعطى إلى سلسلة نصية (string) من الكلمات:
 
 ```php
 use Illuminate\Support\Number;
@@ -1960,7 +1960,7 @@ $number = Number::spell(10, until: 10);
 <a name="method-number-spell-ordinal"></a>
 #### `Number::spellOrdinal()` {.collection-method}
 
-يُرجع التابع `Number::spellOrdinal` التمثيل الترتيبي للعدد في صورة سلسلة نصية من الكلمات:
+تُرجع الدالة `Number::spellOrdinal` التمثيل الترتيبي للعدد في صورة سلسلة نصية (string) من الكلمات:
 
 ```php
 use Illuminate\Support\Number;
@@ -1981,7 +1981,7 @@ $number = Number::spellOrdinal(21);
 <a name="method-number-trim"></a>
 #### `Number::trim()` {.collection-method}
 
-يزيل التابع `Number::trim` أي أصفار زائدة في آخر العدد المعطى بعد الفاصلة العشرية:
+تزيل الدالة `Number::trim` أي أصفار زائدة في آخر العدد المعطى بعد الفاصلة العشرية:
 
 ```php
 use Illuminate\Support\Number;
@@ -1998,7 +1998,7 @@ $number = Number::trim(12.30);
 <a name="method-number-use-locale"></a>
 #### `Number::useLocale()` {.collection-method}
 
-يضبط التابع `Number::useLocale` اللغة المحلية الافتراضية للأعداد على المستوى العام، مما يؤثر في طريقة تنسيق الأعداد والعملات عند الاستدعاءات اللاحقة لتوابع الصنف `Number`:
+تضبط الدالة `Number::useLocale` اللغة المحلية (locale) الافتراضية للأعداد على المستوى العام، مما يؤثر في طريقة تنسيق الأعداد والعملات عند الاستدعاءات اللاحقة لدوال الصنف `Number`:
 
 ```php
 use Illuminate\Support\Number;
@@ -2015,7 +2015,7 @@ public function boot(): void
 <a name="method-number-with-locale"></a>
 #### `Number::withLocale()` {.collection-method}
 
-ينفّذ التابع `Number::withLocale` الدالة المغلقة المعطاة باستخدام اللغة المحلية المحددة، ثم يستعيد اللغة المحلية الأصلية بعد انتهاء تنفيذ دالة رد النداء:
+تنفّذ الدالة `Number::withLocale` الـ closure المعطى باستخدام اللغة المحلية (locale) المحددة، ثم تستعيد اللغة المحلية الأصلية بعد انتهاء تنفيذ الـ callback:
 
 ```php
 use Illuminate\Support\Number;
@@ -2028,7 +2028,7 @@ $number = Number::withLocale('de', function () {
 <a name="method-number-use-currency"></a>
 #### `Number::useCurrency()` {.collection-method}
 
-يضبط التابع `Number::useCurrency` عملة الأعداد الافتراضية على المستوى العام، مما يؤثر في طريقة تنسيق العملة عند الاستدعاءات اللاحقة لتوابع الصنف `Number`:
+تضبط الدالة `Number::useCurrency` عملة الأعداد الافتراضية على المستوى العام، مما يؤثر في طريقة تنسيق العملة عند الاستدعاءات اللاحقة لدوال الصنف `Number`:
 
 ```php
 use Illuminate\Support\Number;
@@ -2045,7 +2045,7 @@ public function boot(): void
 <a name="method-number-with-currency"></a>
 #### `Number::withCurrency()` {.collection-method}
 
-ينفّذ التابع `Number::withCurrency` الدالة المغلقة المعطاة باستخدام العملة المحددة، ثم يستعيد العملة الأصلية بعد انتهاء تنفيذ دالة رد النداء:
+تنفّذ الدالة `Number::withCurrency` الـ closure المعطى باستخدام العملة المحددة، ثم تستعيد العملة الأصلية بعد انتهاء تنفيذ الـ callback:
 
 ```php
 use Illuminate\Support\Number;
@@ -2056,12 +2056,12 @@ $number = Number::withCurrency('GBP', function () {
 ```
 
 <a name="paths"></a>
-## المسارات (Paths)
+## المسارات
 
 <a name="method-app-path"></a>
 #### `app_path()` {.collection-method}
 
-تُرجع الدالة `app_path` المسار الكامل إلى مجلد `app` في تطبيقك. ويمكنك أيضًا استخدام الدالة `app_path` لتوليد مسار كامل إلى ملف بالنسبة إلى مجلد التطبيق:
+تُرجع الدالة `app_path` المسار (path) الكامل إلى مجلد `app` في تطبيقك. ويمكنك أيضًا استخدام الدالة `app_path` لتوليد مسار كامل إلى ملف بالنسبة إلى مجلد التطبيق:
 
 ```php
 $path = app_path();
@@ -2150,12 +2150,12 @@ $path = storage_path('app/file.txt');
 ```
 
 <a name="urls"></a>
-## الروابط
+## الـ URLs
 
 <a name="method-action"></a>
 #### `action()` {.collection-method}
 
-تولّد الدالة `action` رابط URL لإجراء المتحكّم (controller) المعطى:
+تولّد الدالة `action` رابط URL للـ action المعطى في الـ controller:
 
 ```php
 use App\Http\Controllers\HomeController;
@@ -2163,7 +2163,7 @@ use App\Http\Controllers\HomeController;
 $url = action([HomeController::class, 'index']);
 ```
 
-وإذا كان التابع يقبل معاملات المسار، فيمكنك تمريرها وسيطًا ثانيًا إلى التابع:
+وإذا كان الـ action يقبل route parameters، فيمكنك تمريرها وسيطًا (argument) ثانيًا إليه:
 
 ```php
 $url = action([UserController::class, 'profile'], ['id' => 1]);
@@ -2172,7 +2172,7 @@ $url = action([UserController::class, 'profile'], ['id' => 1]);
 <a name="method-asset"></a>
 #### `asset()` {.collection-method}
 
-تولّد الدالة `asset` رابط URL لأصل (asset) باستخدام بروتوكول الطلب الحالي (HTTP أو HTTPS):
+تولّد الدالة `asset` رابط URL لأصل (asset) باستخدام بروتوكول الطلب (request) الحالي (HTTP أو HTTPS):
 
 ```php
 $url = asset('img/photo.jpg');
@@ -2189,13 +2189,13 @@ $url = asset('img/photo.jpg'); // http://example.com/assets/img/photo.jpg
 <a name="method-route"></a>
 #### `route()` {.collection-method}
 
-تولّد الدالة `route` رابط URL لـ[مسار مسمّى](/docs/{{version}}/routing#named-routes) معطى:
+تولّد الدالة `route` رابط URL لـ [named route](/docs/{{version}}/routing#named-routes) معطى:
 
 ```php
 $url = route('route.name');
 ```
 
-وإذا كان المسار يقبل معاملات، فيمكنك تمريرها وسيطًا ثانيًا إلى الدالة:
+وإذا كان الـ route يقبل معاملات (parameter)، فيمكنك تمريرها وسيطًا (argument) ثانيًا إلى الدالة (function):
 
 ```php
 $url = route('route.name', ['id' => 1]);
@@ -2210,7 +2210,7 @@ $url = route('route.name', ['id' => 1], false);
 <a name="method-secure-asset"></a>
 #### `secure_asset()` {.collection-method}
 
-تولّد الدالة `secure_asset` رابط URL لأصل باستخدام HTTPS:
+تولّد الدالة `secure_asset` رابط URL لأصل (asset) باستخدام HTTPS:
 
 ```php
 $url = secure_asset('img/photo.jpg');
@@ -2219,7 +2219,7 @@ $url = secure_asset('img/photo.jpg');
 <a name="method-secure-url"></a>
 #### `secure_url()` {.collection-method}
 
-تولّد الدالة `secure_url` رابط HTTPS كاملًا إلى المسار (path) المعطى. ويمكن تمرير أجزاء إضافية من الرابط في الوسيط الثاني للدالة:
+تولّد الدالة `secure_url` رابط HTTPS كاملًا إلى المسار (path) المعطى. ويمكن تمرير أجزاء إضافية من الرابط في الوسيط (argument) الثاني للدالة (function):
 
 ```php
 $url = secure_url('user/profile');
@@ -2230,7 +2230,7 @@ $url = secure_url('user/profile', [1]);
 <a name="method-to-action"></a>
 #### `to_action()` {.collection-method}
 
-تولّد الدالة `to_action` [استجابة HTTP لإعادة التوجيه](/docs/{{version}}/responses#redirects) إلى إجراء متحكّم معطى:
+تولّد الدالة `to_action` [استجابة (response) HTTP للـ redirect](/docs/{{version}}/responses#redirects) إلى الـ action المعطى في الـ controller:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -2238,7 +2238,7 @@ use App\Http\Controllers\UserController;
 return to_action([UserController::class, 'show'], ['user' => 1]);
 ```
 
-وإذا لزم الأمر، يمكنك تمرير رمز حالة HTTP الذي يجب إسناده إلى إعادة التوجيه وأي ترويسات إضافية للاستجابة وسيطين ثالثًا ورابعًا إلى الدالة `to_action`:
+وإذا لزم الأمر، يمكنك تمرير رمز حالة HTTP الذي يجب إسناده إلى الـ redirect وأي headers إضافية للاستجابة وسيطين (argument) ثالثًا ورابعًا إلى الدالة `to_action`:
 
 ```php
 return to_action(
@@ -2252,13 +2252,13 @@ return to_action(
 <a name="method-to-route"></a>
 #### `to_route()` {.collection-method}
 
-تولّد الدالة `to_route` [استجابة HTTP لإعادة التوجيه](/docs/{{version}}/responses#redirects) إلى [مسار مسمّى](/docs/{{version}}/routing#named-routes) معطى:
+تولّد الدالة `to_route` [استجابة (response) HTTP للـ redirect](/docs/{{version}}/responses#redirects) إلى [named route](/docs/{{version}}/routing#named-routes) معطى:
 
 ```php
 return to_route('users.show', ['user' => 1]);
 ```
 
-وإذا لزم الأمر، يمكنك تمرير رمز حالة HTTP الذي يجب إسناده إلى إعادة التوجيه وأي ترويسات إضافية للاستجابة وسيطين ثالثًا ورابعًا إلى الدالة `to_route`:
+وإذا لزم الأمر، يمكنك تمرير رمز حالة HTTP الذي يجب إسناده إلى الـ redirect وأي headers إضافية للاستجابة وسيطين (argument) ثالثًا ورابعًا إلى الدالة `to_route`:
 
 ```php
 return to_route('users.show', ['user' => 1], 302, ['X-Framework' => 'Laravel']);
@@ -2267,7 +2267,7 @@ return to_route('users.show', ['user' => 1], 302, ['X-Framework' => 'Laravel']);
 <a name="method-uri"></a>
 #### `uri()` {.collection-method}
 
-تولّد الدالة `uri` [نسخة URI سلسة](#uri) لمعرّف URI المعطى:
+تولّد الدالة `uri` [نسخة (instance) URI سلسة (fluent)](#uri) لمعرّف URI المعطى:
 
 ```php
 $uri = uri('https://example.com')
@@ -2275,7 +2275,7 @@ $uri = uri('https://example.com')
     ->withQuery(['page' => 1]);
 ```
 
-وإذا مُرّرت إلى الدالة `uri` مصفوفة تحتوي على زوج من متحكّم وتابع قابل للاستدعاء، فستنشئ الدالة نسخة من `Uri` لمسار (path) التابع في المتحكّم:
+وإذا مُرّرت إلى الدالة `uri` مصفوفة (array) تحتوي على زوج من الـ controller ودالة الصنف (method) قابل للاستدعاء، فستنشئ الدالة (function) نسخة من `Uri` لمسار (path) دالة الصنف في الـ controller:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -2283,7 +2283,7 @@ use App\Http\Controllers\UserController;
 $uri = uri([UserController::class, 'show'], ['user' => $user]);
 ```
 
-وإذا كان المتحكّم قابلًا للاستدعاء (invokable)، فيمكنك ببساطة تمرير اسم صنف المتحكّم:
+وإذا كان الـ controller قابلًا للاستدعاء (invokable)، فيمكنك ببساطة تمرير اسم صنف (class) الـ controller:
 
 ```php
 use App\Http\Controllers\UserIndexController;
@@ -2291,7 +2291,7 @@ use App\Http\Controllers\UserIndexController;
 $uri = uri(UserIndexController::class);
 ```
 
-وإذا طابقت القيمة المعطاة للدالة `uri` اسم [مسار مسمّى](/docs/{{version}}/routing#named-routes)، فستُنشأ نسخة من `Uri` للمسار (path) الخاص به:
+وإذا طابقت القيمة المعطاة للدالة `uri` اسم [named route](/docs/{{version}}/routing#named-routes)، فستُنشأ نسخة من `Uri` لمسار الـ named route:
 
 ```php
 $uri = uri('users.show', ['user' => $user]);
@@ -2308,7 +2308,7 @@ $url = url('user/profile');
 $url = url('user/profile', [1]);
 ```
 
-وإذا لم يُمرَّر مسار (path)، فستُرجَع نسخة من `Illuminate\Routing\UrlGenerator`:
+وإذا لم يُمرَّر مسار، فستُرجَع نسخة (instance) من `Illuminate\Routing\UrlGenerator`:
 
 ```php
 $current = url()->current();
@@ -2318,7 +2318,7 @@ $full = url()->full();
 $previous = url()->previous();
 ```
 
-لمزيد من المعلومات عن العمل مع الدالة `url`، راجع [توثيق توليد الروابط](/docs/{{version}}/urls#generating-urls).
+لمزيد من المعلومات عن العمل مع الدالة `url`، راجع [توثيق توليد الـ URLs](/docs/{{version}}/urls#generating-urls).
 
 <a name="miscellaneous"></a>
 ## متنوعة
@@ -2326,13 +2326,13 @@ $previous = url()->previous();
 <a name="method-abort"></a>
 #### `abort()` {.collection-method}
 
-ترمي الدالة `abort` [استثناء HTTP](/docs/{{version}}/errors#http-exceptions) يصيّره [معالج الاستثناءات](/docs/{{version}}/errors#handling-exceptions):
+ترمي الدالة `abort` [استثناء (exception) HTTP](/docs/{{version}}/errors#http-exceptions) يعمل render له [معالج الاستثناءات](/docs/{{version}}/errors#handling-exceptions):
 
 ```php
 abort(403);
 ```
 
-ويمكنك أيضًا تحديد رسالة الاستثناء وترويسات استجابة HTTP مخصصة تُرسل إلى المتصفح:
+ويمكنك أيضًا تحديد رسالة الاستثناء وheaders مخصصة لاستجابة (response) HTTP تُرسل إلى المتصفح:
 
 ```php
 abort(403, 'Unauthorized.', $headers);
@@ -2341,35 +2341,35 @@ abort(403, 'Unauthorized.', $headers);
 <a name="method-abort-if"></a>
 #### `abort_if()` {.collection-method}
 
-ترمي الدالة `abort_if` استثناء HTTP إذا كانت نتيجة التعبير المنطقي المعطى `true`:
+ترمي الدالة `abort_if` استثناء (exception) HTTP إذا كانت نتيجة التعبير (expression) المنطقي المعطى `true`:
 
 ```php
 abort_if(! Auth::user()->isAdmin(), 403);
 ```
 
-وكما في الدالة `abort`، يمكنك أيضًا تمرير نص استجابة الاستثناء وسيطًا ثالثًا، ومصفوفة ترويسات استجابة مخصصة وسيطًا رابعًا إلى الدالة.
+وكما في الدالة `abort`، يمكنك أيضًا تمرير نص استجابة (response) الاستثناء وسيطًا (argument) ثالثًا، ومصفوفة (array) من headers مخصصة للاستجابة وسيطًا رابعًا إلى الدالة (function).
 
 <a name="method-abort-unless"></a>
 #### `abort_unless()` {.collection-method}
 
-ترمي الدالة `abort_unless` استثناء HTTP إذا كانت نتيجة التعبير المنطقي المعطى `false`:
+ترمي الدالة `abort_unless` استثناء (exception) HTTP إذا كانت نتيجة التعبير (expression) المنطقي المعطى `false`:
 
 ```php
 abort_unless(Auth::user()->isAdmin(), 403);
 ```
 
-وكما في الدالة `abort`، يمكنك أيضًا تمرير نص استجابة الاستثناء وسيطًا ثالثًا، ومصفوفة ترويسات استجابة مخصصة وسيطًا رابعًا إلى الدالة.
+وكما في الدالة `abort`، يمكنك أيضًا تمرير نص استجابة (response) الاستثناء وسيطًا (argument) ثالثًا، ومصفوفة (array) من headers مخصصة للاستجابة وسيطًا رابعًا إلى الدالة (function).
 
 <a name="method-app"></a>
 #### `app()` {.collection-method}
 
-تُرجع الدالة `app` نسخة [حاوية الخدمات (service container)](/docs/{{version}}/container):
+تُرجع الدالة `app` نسخة (instance) من [الـ service container](/docs/{{version}}/container):
 
 ```php
 $container = app();
 ```
 
-ويمكنك تمرير اسم صنف أو واجهة لاستخراجه من الحاوية:
+ويمكنك تمرير اسم صنف (class) أو واجهة (interface) لاستخراجه من الـ service container:
 
 ```php
 $api = app('HelpSpot\API');
@@ -2378,13 +2378,13 @@ $api = app('HelpSpot\API');
 <a name="method-auth"></a>
 #### `auth()` {.collection-method}
 
-تُرجع الدالة `auth` نسخة من [المصادِق](/docs/{{version}}/authentication). ويمكنك استخدامها بديلًا عن الواجهة الساكنة (facade) `Auth`:
+تُرجع الدالة `auth` نسخة (instance) من [المصادِق (authenticator)](/docs/{{version}}/authentication). ويمكنك استخدامها بديلًا عن الـ facade `Auth`:
 
 ```php
 $user = auth()->user();
 ```
 
-وإذا لزم الأمر، يمكنك تحديد نسخة الحارس (guard) التي تريد الوصول إليها:
+وإذا لزم الأمر، يمكنك تحديد نسخة من الـ guard التي تريد الوصول إليها:
 
 ```php
 $user = auth('admin')->user();
@@ -2393,7 +2393,7 @@ $user = auth('admin')->user();
 <a name="method-back"></a>
 #### `back()` {.collection-method}
 
-تولّد الدالة `back` [استجابة HTTP لإعادة التوجيه](/docs/{{version}}/responses#redirects) إلى الصفحة السابقة التي كان فيها المستخدم:
+تولّد الدالة `back` [استجابة (response) HTTP للـ redirect](/docs/{{version}}/responses#redirects) إلى الصفحة السابقة التي كان فيها المستخدم:
 
 ```php
 return back($status = 302, $headers = [], $fallback = '/');
@@ -2404,7 +2404,7 @@ return back();
 <a name="method-bcrypt"></a>
 #### `bcrypt()` {.collection-method}
 
-تجري الدالة `bcrypt` [تجزئة (hashing)](/docs/{{version}}/hashing) للقيمة المعطاة باستخدام Bcrypt. ويمكنك استخدام هذه الدالة بديلًا عن الواجهة الساكنة `Hash`:
+تعمل الدالة `bcrypt` [hash](/docs/{{version}}/hashing) للقيمة المعطاة باستخدام Bcrypt. ويمكنك استخدام هذه الدالة (function) بديلًا عن الـ facade `Hash`:
 
 ```php
 $password = bcrypt('my-secret-password');
@@ -2430,12 +2430,12 @@ blank(false);
 // false
 ```
 
-وللاطلاع على الدالة المعاكسة للدالة `blank`، راجع الدالة [filled](#method-filled).
+وللاطلاع على الدالة (function) المعاكسة للدالة `blank`، راجع الدالة [filled](#method-filled).
 
 <a name="method-broadcast"></a>
 #### `broadcast()` {.collection-method}
 
-[تبثّ](/docs/{{version}}/broadcasting) الدالة `broadcast` [الحدث](/docs/{{version}}/events) المعطى إلى مستمعيه:
+تعمل الدالة `broadcast` [broadcast](/docs/{{version}}/broadcasting) [للحدث (event)](/docs/{{version}}/events) المعطى إلى الـ listeners الخاصة به:
 
 ```php
 broadcast(new UserRegistered($user));
@@ -2446,7 +2446,7 @@ broadcast(new UserRegistered($user))->toOthers();
 <a name="method-broadcast-if"></a>
 #### `broadcast_if()` {.collection-method}
 
-[تبثّ](/docs/{{version}}/broadcasting) الدالة `broadcast_if` [الحدث](/docs/{{version}}/events) المعطى إلى مستمعيه إذا كانت نتيجة التعبير المنطقي المعطى `true`:
+تعمل الدالة `broadcast_if` [broadcast](/docs/{{version}}/broadcasting) [للحدث (event)](/docs/{{version}}/events) المعطى إلى الـ listeners الخاصة به إذا كانت نتيجة التعبير (expression) المنطقي المعطى `true`:
 
 ```php
 broadcast_if($user->isActive(), new UserRegistered($user));
@@ -2457,7 +2457,7 @@ broadcast_if($user->isActive(), new UserRegistered($user))->toOthers();
 <a name="method-broadcast-unless"></a>
 #### `broadcast_unless()` {.collection-method}
 
-[تبثّ](/docs/{{version}}/broadcasting) الدالة `broadcast_unless` [الحدث](/docs/{{version}}/events) المعطى إلى مستمعيه إذا كانت نتيجة التعبير المنطقي المعطى `false`:
+تعمل الدالة `broadcast_unless` [broadcast](/docs/{{version}}/broadcasting) [للحدث (event)](/docs/{{version}}/events) المعطى إلى الـ listeners الخاصة به إذا كانت نتيجة التعبير (expression) المنطقي المعطى `false`:
 
 ```php
 broadcast_unless($user->isBanned(), new UserRegistered($user));
@@ -2468,7 +2468,7 @@ broadcast_unless($user->isBanned(), new UserRegistered($user))->toOthers();
 <a name="method-cache"></a>
 #### `cache()` {.collection-method}
 
-يمكن استخدام الدالة `cache` لجلب القيم من [ذاكرة التخزين المؤقت](/docs/{{version}}/cache). وإذا لم يكن المفتاح المعطى موجودًا فيها، فستُرجَع قيمة افتراضية اختيارية:
+يمكن استخدام الدالة `cache` لجلب القيم من [الـ cache](/docs/{{version}}/cache). وإذا لم يكن المفتاح المعطى موجودًا فيه، فستُرجَع قيمة افتراضية اختيارية:
 
 ```php
 $value = cache('key');
@@ -2476,7 +2476,7 @@ $value = cache('key');
 $value = cache('key', 'default');
 ```
 
-ويمكنك إضافة عناصر إلى ذاكرة التخزين المؤقت بتمرير مصفوفة من أزواج المفتاح / القيمة إلى الدالة. كما يجب أن تمرر عدد الثواني أو المدة التي تُعدّ القيمة المخزنة خلالها صالحة:
+ويمكنك إضافة عناصر إلى الـ cache بتمرير مصفوفة (array) من أزواج المفتاح / القيمة إلى الدالة (function). كما يجب أن تمرر عدد الثواني أو المدة التي تُعدّ خلالها القيمة المحفوظة في الـ cache صالحة:
 
 ```php
 cache(['key' => 'value'], 300);
@@ -2487,7 +2487,7 @@ cache(['key' => 'value'], now()->plus(seconds: 10));
 <a name="method-class-uses-recursive"></a>
 #### `class_uses_recursive()` {.collection-method}
 
-تُرجع الدالة `class_uses_recursive` جميع السمات (traits) التي يستخدمها صنف، بما فيها السمات التي تستخدمها جميع أصنافه الأم:
+تُرجع الدالة `class_uses_recursive` جميع الـ traits التي يستخدمها صنف (class)، بما فيها الـ traits التي تستخدمها جميع أصنافه الأب (parent):
 
 ```php
 $traits = class_uses_recursive(App\Models\User::class);
@@ -2496,7 +2496,7 @@ $traits = class_uses_recursive(App\Models\User::class);
 <a name="method-collect"></a>
 #### `collect()` {.collection-method}
 
-تنشئ الدالة `collect` نسخة من [مجموعة](/docs/{{version}}/collections) من القيمة المعطاة:
+تنشئ الدالة `collect` نسخة (instance) من [الـ collection](/docs/{{version}}/collections) من القيمة المعطاة:
 
 ```php
 $collection = collect(['Taylor', 'Abigail']);
@@ -2505,7 +2505,7 @@ $collection = collect(['Taylor', 'Abigail']);
 <a name="method-config"></a>
 #### `config()` {.collection-method}
 
-تجلب الدالة `config` قيمة متغير من [الإعدادات](/docs/{{version}}/configuration). يمكن الوصول إلى قيم الإعدادات باستخدام صيغة النقاط، التي تتضمن اسم الملف والخيار الذي تريد الوصول إليه. ويمكنك أيضًا تمرير قيمة افتراضية تُرجَع إذا لم يكن خيار الإعدادات موجودًا:
+تجلب الدالة `config` قيمة متغير (variable) من [الإعدادات](/docs/{{version}}/configuration). يمكن الوصول إلى قيم الإعدادات باستخدام صيغة النقاط (dot notation)، التي تتضمن اسم الملف والخيار الذي تريد الوصول إليه. ويمكنك أيضًا تمرير قيمة افتراضية تُرجَع إذا لم يكن خيار الإعدادات موجودًا:
 
 ```php
 $value = config('app.timezone');
@@ -2513,7 +2513,7 @@ $value = config('app.timezone');
 $value = config('app.timezone', $default);
 ```
 
-ويمكنك ضبط متغيرات الإعدادات أثناء التشغيل بتمرير مصفوفة من أزواج المفتاح / القيمة. لكن لاحظ أن هذه الدالة تؤثر في قيمة الإعدادات للطلب الحالي فقط ولا تحدّث قيم إعداداتك الفعلية:
+ويمكنك ضبط متغيرات الإعدادات في وقت التشغيل (runtime) بتمرير مصفوفة (array) من أزواج المفتاح / القيمة. لكن لاحظ أن هذه الدالة (function) تؤثر في قيمة الإعدادات للطلب (request) الحالي فقط ولا تحدّث قيم إعداداتك الفعلية:
 
 ```php
 config(['app.debug' => true]);
@@ -2530,7 +2530,7 @@ $value = context('trace_id');
 $value = context('trace_id', $default);
 ```
 
-ويمكنك ضبط قيم السياق بتمرير مصفوفة من أزواج المفتاح / القيمة:
+ويمكنك ضبط قيم السياق بتمرير مصفوفة (array) من أزواج المفتاح / القيمة:
 
 ```php
 use Illuminate\Support\Str;
@@ -2541,7 +2541,7 @@ context(['trace_id' => Str::uuid()->toString()]);
 <a name="method-cookie"></a>
 #### `cookie()` {.collection-method}
 
-تنشئ الدالة `cookie` نسخة جديدة من [ملف تعريف الارتباط (cookie)](/docs/{{version}}/requests#cookies):
+تنشئ الدالة `cookie` نسخة (instance) جديدة من [الـ cookie](/docs/{{version}}/requests#cookies):
 
 ```php
 $cookie = cookie('name', 'value', $minutes);
@@ -2550,7 +2550,7 @@ $cookie = cookie('name', 'value', $minutes);
 <a name="method-csrf-field"></a>
 #### `csrf_field()` {.collection-method}
 
-تولّد الدالة `csrf_field` حقل إدخال HTML من النوع `hidden` يحتوي على قيمة رمز CSRF. ومثال ذلك باستخدام [صياغة Blade](/docs/{{version}}/blade):
+تولّد الدالة `csrf_field` حقل إدخال HTML من النوع `hidden` يحتوي على قيمة الـ CSRF token. ومثال ذلك باستخدام [صياغة (syntax) Blade](/docs/{{version}}/blade):
 
 ```blade
 {{ csrf_field() }}
@@ -2559,7 +2559,7 @@ $cookie = cookie('name', 'value', $minutes);
 <a name="method-csrf-token"></a>
 #### `csrf_token()` {.collection-method}
 
-تجلب الدالة `csrf_token` قيمة رمز CSRF الحالي:
+تجلب الدالة `csrf_token` قيمة الـ CSRF token الحالي:
 
 ```php
 $token = csrf_token();
@@ -2568,7 +2568,7 @@ $token = csrf_token();
 <a name="method-decrypt"></a>
 #### `decrypt()` {.collection-method}
 
-تفكّ الدالة `decrypt` [تشفير](/docs/{{version}}/encryption) القيمة المعطاة. ويمكنك استخدام هذه الدالة بديلًا عن الواجهة الساكنة `Crypt`:
+تفكّ الدالة `decrypt` [تشفير (encryption)](/docs/{{version}}/encryption) القيمة المعطاة. ويمكنك استخدام هذه الدالة (function) بديلًا عن الـ facade `Crypt`:
 
 ```php
 $password = decrypt($value);
@@ -2579,7 +2579,7 @@ $password = decrypt($value);
 <a name="method-dd"></a>
 #### `dd()` {.collection-method}
 
-تعرض الدالة `dd` محتوى المتغيرات المعطاة وتنهي تنفيذ السكربت:
+تعرض الدالة `dd` محتوى المتغيرات (variable) المعطاة وتنهي تنفيذ السكربت:
 
 ```php
 dd($value);
@@ -2587,12 +2587,12 @@ dd($value);
 dd($value1, $value2, $value3, ...);
 ```
 
-وإذا كنت لا تريد إيقاف تنفيذ السكربت، فاستخدم الدالة [dump](#method-dump) بدلًا منها.
+وإذا كنت لا تريد إيقاف تنفيذ السكربت، فاستخدم الدالة (function) [dump](#method-dump) بدلًا منها.
 
 <a name="method-dispatch"></a>
 #### `dispatch()` {.collection-method}
 
-ترسل الدالة `dispatch` [المهمة (job)](/docs/{{version}}/queues#creating-jobs) المعطاة إلى [قائمة انتظار المهام (job queue)](/docs/{{version}}/queues) في Laravel:
+تضع الدالة `dispatch` الـ [job](/docs/{{version}}/queues#creating-jobs) المعطى في [الـ job queue](/docs/{{version}}/queues) في Laravel:
 
 ```php
 dispatch(new App\Jobs\SendEmails);
@@ -2601,7 +2601,7 @@ dispatch(new App\Jobs\SendEmails);
 <a name="method-dispatch-sync"></a>
 #### `dispatch_sync()` {.collection-method}
 
-ترسل الدالة `dispatch_sync` المهمة المعطاة إلى قائمة الانتظار [المتزامنة (sync)](/docs/{{version}}/queues#synchronous-dispatching) لتُعالَج فورًا:
+تضع الدالة `dispatch_sync` الـ job المعطى في [الـ sync queue](/docs/{{version}}/queues#synchronous-dispatching) ليُعالَج فورًا:
 
 ```php
 dispatch_sync(new App\Jobs\SendEmails);
@@ -2610,7 +2610,7 @@ dispatch_sync(new App\Jobs\SendEmails);
 <a name="method-dump"></a>
 #### `dump()` {.collection-method}
 
-تعرض الدالة `dump` محتوى المتغيرات المعطاة:
+تعرض الدالة `dump` محتوى المتغيرات (variable) المعطاة:
 
 ```php
 dump($value);
@@ -2618,12 +2618,12 @@ dump($value);
 dump($value1, $value2, $value3, ...);
 ```
 
-وإذا أردت إيقاف تنفيذ السكربت بعد عرض المتغيرات، فاستخدم الدالة [dd](#method-dd) بدلًا منها.
+وإذا أردت إيقاف تنفيذ السكربت بعد عرض المتغيرات، فاستخدم الدالة (function) [dd](#method-dd) بدلًا منها.
 
 <a name="method-encrypt"></a>
 #### `encrypt()` {.collection-method}
 
-تجري الدالة `encrypt` [تشفيرًا](/docs/{{version}}/encryption) للقيمة المعطاة. ويمكنك استخدام هذه الدالة بديلًا عن الواجهة الساكنة `Crypt`:
+تجري الدالة `encrypt` [التشفير (encryption)](/docs/{{version}}/encryption) للقيمة المعطاة. ويمكنك استخدام هذه الدالة (function) بديلًا عن الـ facade `Crypt`:
 
 ```php
 $secret = encrypt('my-secret-value');
@@ -2634,7 +2634,7 @@ $secret = encrypt('my-secret-value');
 <a name="method-env"></a>
 #### `env()` {.collection-method}
 
-تجلب الدالة `env` قيمة [متغير بيئة](/docs/{{version}}/configuration#environment-configuration) أو تُرجع قيمة افتراضية:
+تجلب الدالة `env` قيمة [متغير البيئة (environment variable)](/docs/{{version}}/configuration#environment-configuration) أو تُرجع قيمة افتراضية:
 
 ```php
 $env = env('APP_ENV');
@@ -2643,12 +2643,12 @@ $env = env('APP_ENV', 'production');
 ```
 
 > [!WARNING]
-> إذا نفّذت الأمر `config:cache` أثناء عملية النشر، فتأكد من أنك تستدعي الدالة `env` من داخل ملفات الإعدادات فقط. فبعد تخزين الإعدادات مؤقتًا لا يُحمَّل ملف `.env`، وتُرجع جميع استدعاءات الدالة `env` متغيرات البيئة الخارجية، مثل متغيرات البيئة على مستوى الخادم أو النظام، أو `null`.
+> إذا نفّذت الأمر `config:cache` أثناء عملية النشر، فتأكد من أنك تستدعي الدالة `env` من داخل ملفات الإعدادات فقط. فبعد حفظ الإعدادات في الـ cache لا يُحمَّل ملف `.env`، وتُرجع جميع استدعاءات الدالة `env` متغيرات البيئة الخارجية، مثل متغيرات البيئة على مستوى الخادم (server) أو النظام، أو `null`.
 
 <a name="method-event"></a>
 #### `event()` {.collection-method}
 
-تطلق الدالة `event` [الحدث](/docs/{{version}}/events) المعطى إلى مستمعيه:
+تعمل الدالة `event` dispatch [للحدث (event)](/docs/{{version}}/events) المعطى إلى الـ listeners الخاصة به:
 
 ```php
 event(new UserRegistered($user));
@@ -2657,7 +2657,7 @@ event(new UserRegistered($user));
 <a name="method-fake"></a>
 #### `fake()` {.collection-method}
 
-تستخرج الدالة `fake` نسخة وحيدة (singleton) من [Faker](https://github.com/FakerPHP/Faker) من الحاوية، وهو ما يفيد في إنشاء بيانات وهمية في مصانع النماذج، وبذر قاعدة البيانات، والاختبارات، وإعداد نماذج أولية للعروض:
+تستخرج الدالة `fake` singleton خاصًا بـ [Faker](https://github.com/FakerPHP/Faker) من الـ service container، وهو ما يفيد في إنشاء بيانات وهمية في الـ model factories، والـ seeding لقاعدة البيانات، والاختبارات، وإعداد نماذج أولية للـ views:
 
 ```blade
 @for ($i = 0; $i < 10; $i++)
@@ -2671,7 +2671,7 @@ event(new UserRegistered($user));
 @endfor
 ```
 
-تستخدم الدالة `fake` افتراضيًا خيار الإعدادات `app.faker_locale` في ملف الإعدادات `config/app.php`. وعادةً يُضبط هذا الخيار عبر متغير البيئة `APP_FAKER_LOCALE`. ويمكنك أيضًا تحديد اللغة المحلية بتمريرها إلى الدالة `fake`. وتُستخرج لكل لغة محلية نسخة وحيدة مستقلة:
+تستخدم الدالة `fake` افتراضيًا خيار الإعدادات `app.faker_locale` في ملف الإعدادات `config/app.php`. وعادةً يُضبط هذا الخيار عبر متغير البيئة (environment variable) `APP_FAKER_LOCALE`. ويمكنك أيضًا تحديد اللغة المحلية (locale) بتمريرها إلى الدالة `fake`. وتستخرج كل لغة محلية singleton مستقلًا:
 
 ```php
 fake('nl_NL')->name();
@@ -2697,7 +2697,7 @@ filled(collect());
 // false
 ```
 
-وللاطلاع على الدالة المعاكسة للدالة `filled`، راجع الدالة [blank](#method-blank).
+وللاطلاع على الدالة (function) المعاكسة للدالة `filled`، راجع الدالة [blank](#method-blank).
 
 <a name="method-info"></a>
 #### `info()` {.collection-method}
@@ -2708,7 +2708,7 @@ filled(collect());
 info('Some helpful information!');
 ```
 
-ويمكن أيضًا تمرير مصفوفة من البيانات السياقية إلى الدالة:
+ويمكن أيضًا تمرير مصفوفة (array) من البيانات السياقية إلى الدالة (function):
 
 ```php
 info('User login attempt failed.', ['id' => $user->id]);
@@ -2717,7 +2717,7 @@ info('User login attempt failed.', ['id' => $user->id]);
 <a name="method-literal"></a>
 #### `literal()` {.collection-method}
 
-تنشئ الدالة `literal` نسخة جديدة من [stdClass](https://www.php.net/manual/en/class.stdclass.php) تكون الوسائط المسمّاة المعطاة خصائص لها:
+تنشئ الدالة `literal` نسخة (instance) جديدة من [stdClass](https://www.php.net/manual/en/class.stdclass.php) تكون الوسائط (argument) المسمّاة المعطاة خصائص (property) لها:
 
 ```php
 $obj = literal(
@@ -2738,13 +2738,13 @@ $obj->languages; // ['PHP', 'Ruby']
 logger('Debug message');
 ```
 
-ويمكن أيضًا تمرير مصفوفة من البيانات السياقية إلى الدالة:
+ويمكن أيضًا تمرير مصفوفة (array) من البيانات السياقية إلى الدالة (function):
 
 ```php
 logger('User has logged in.', ['id' => $user->id]);
 ```
 
-وتُرجَع نسخة من [المسجّل (logger)](/docs/{{version}}/logging) إذا لم تُمرَّر أي قيمة إلى الدالة:
+وتُرجَع نسخة (instance) من [المسجّل (logger)](/docs/{{version}}/logging) إذا لم تُمرَّر أي قيمة إلى الدالة:
 
 ```php
 logger()->error('You are not allowed here.');
@@ -2753,7 +2753,7 @@ logger()->error('You are not allowed here.');
 <a name="method-method-field"></a>
 #### `method_field()` {.collection-method}
 
-تولّد الدالة `method_field` حقل إدخال HTML من النوع `hidden` يحتوي على القيمة المنتحَلة (spoofed) لفعل HTTP الخاص بنموذج HTML. ومثال ذلك باستخدام [صياغة Blade](/docs/{{version}}/blade):
+تولّد الدالة `method_field` حقل إدخال HTML من النوع `hidden` يحتوي على القيمة المنتحَلة (spoofed) لطريقة HTTP (HTTP method) الخاصة بنموذج HTML. ومثال ذلك باستخدام [صياغة (syntax) Blade](/docs/{{version}}/blade):
 
 ```blade
 <form method="POST">
@@ -2764,7 +2764,7 @@ logger()->error('You are not allowed here.');
 <a name="method-now"></a>
 #### `now()` {.collection-method}
 
-تنشئ الدالة `now` نسخة جديدة من `Illuminate\Support\Carbon` للوقت الحالي:
+تنشئ الدالة `now` نسخة (instance) جديدة من `Illuminate\Support\Carbon` للوقت الحالي:
 
 ```php
 $now = now();
@@ -2773,7 +2773,7 @@ $now = now();
 <a name="method-old"></a>
 #### `old()` {.collection-method}
 
-[تجلب](/docs/{{version}}/requests#retrieving-input) الدالة `old` قيمة [مدخلات سابقة](/docs/{{version}}/requests#old-input) خُزّنت في الجلسة بوصفها بيانات ومضة (flash):
+[تجلب](/docs/{{version}}/requests#retrieving-input) الدالة `old` قيمة [مدخلات سابقة](/docs/{{version}}/requests#old-input) مخزّنة في الـ session بصفتها flash data:
 
 ```php
 $value = old('value');
@@ -2781,7 +2781,7 @@ $value = old('value');
 $value = old('value', 'default');
 ```
 
-ولأن «القيمة الافتراضية» الممرَّرة وسيطًا ثانيًا إلى الدالة `old` كثيرًا ما تكون سمة من سمات نموذج Eloquent، يتيح لك Laravel تمرير نموذج Eloquent كاملًا وسيطًا ثانيًا إلى الدالة `old`. وعندئذٍ يفترض Laravel أن الوسيط الأول الممرَّر إلى الدالة `old` هو اسم سمة Eloquent التي يجب اعتبارها «القيمة الافتراضية»:
+ولأن «القيمة الافتراضية» الممرَّرة وسيطًا (argument) ثانيًا إلى الدالة `old` كثيرًا ما تكون سمة (attribute) من سمات الـ Eloquent model، يتيح لك Laravel تمرير الـ Eloquent model كاملًا وسيطًا ثانيًا إلى الدالة `old`. وعندئذٍ يفترض Laravel أن الوسيط الأول الممرَّر إلى الدالة `old` هو اسم سمة الـ Eloquent model التي يجب اعتبارها «القيمة الافتراضية»:
 
 ```blade
 {{ old('name', $user->name) }}
@@ -2794,7 +2794,7 @@ $value = old('value', 'default');
 <a name="method-once"></a>
 #### `once()` {.collection-method}
 
-تنفّذ الدالة `once` دالة رد النداء المعطاة وتخزّن النتيجة مؤقتًا في الذاكرة طوال مدة الطلب. وأي استدعاءات لاحقة للدالة `once` بدالة رد النداء نفسها ستُرجع النتيجة المخزّنة سابقًا:
+تنفّذ الدالة `once` الـ callback المعطى وتحفظ النتيجة في الـ cache داخل الذاكرة طوال مدة الطلب (request). وأي استدعاءات لاحقة للدالة `once` بالـ callback نفسه ستُرجع النتيجة المحفوظة سابقًا في الـ cache:
 
 ```php
 function random(): int
@@ -2809,7 +2809,7 @@ random(); // 123 (cached result)
 random(); // 123 (cached result)
 ```
 
-وعندما تُنفَّذ الدالة `once` من داخل نسخة كائن، تكون النتيجة المخزّنة خاصة بتلك النسخة من الكائن:
+وعندما تُنفَّذ الدالة `once` من داخل نسخة (instance) من كائن (object)، تكون النتيجة المحفوظة في الـ cache خاصة بتلك النسخة من الكائن:
 
 ```php
 <?php
@@ -2835,7 +2835,7 @@ $secondService->all(); // (cached result)
 <a name="method-optional"></a>
 #### `optional()` {.collection-method}
 
-تقبل الدالة `optional` أي وسيط وتتيح لك الوصول إلى خصائص ذلك الكائن أو استدعاء توابعه. وإذا كان الكائن المعطى `null`، فستُرجع الخصائص والتوابع `null` بدلًا من التسبب في خطأ:
+تقبل الدالة `optional` أي وسيط (argument) وتتيح لك الوصول إلى خصائص (property) ذلك الكائن (object) أو استدعاء دوال الصنف (method) عليه. وإذا كان الكائن المعطى `null`، فستُرجع الخصائص ودوال الصنف `null` بدلًا من التسبب في خطأ:
 
 ```php
 return optional($user->address)->street;
@@ -2843,7 +2843,7 @@ return optional($user->address)->street;
 {!! old('name', optional($user)->name) !!}
 ```
 
-تقبل الدالة `optional` أيضًا دالة مغلقة وسيطًا ثانيًا. وتُستدعى الدالة المغلقة إذا لم تكن القيمة الممرَّرة وسيطًا أول هي `null`:
+تقبل الدالة `optional` أيضًا closure وسيطًا ثانيًا. ويُستدعى الـ closure إذا لم تكن القيمة الممرَّرة وسيطًا أول هي `null`:
 
 ```php
 return optional(User::find($id), function (User $user) {
@@ -2854,7 +2854,7 @@ return optional(User::find($id), function (User $user) {
 <a name="method-policy"></a>
 #### `policy()` {.collection-method}
 
-يجلب التابع `policy` نسخة من [السياسة (policy)](/docs/{{version}}/authorization#creating-policies) لصنف معطى:
+تجلب الدالة `policy` نسخة (instance) من [الـ policy](/docs/{{version}}/authorization#creating-policies) لصنف (class) معطى:
 
 ```php
 $policy = policy(App\Models\User::class);
@@ -2863,7 +2863,7 @@ $policy = policy(App\Models\User::class);
 <a name="method-redirect"></a>
 #### `redirect()` {.collection-method}
 
-تُرجع الدالة `redirect` [استجابة HTTP لإعادة التوجيه](/docs/{{version}}/responses#redirects)، أو تُرجع نسخة من الموجِّه (redirector) إذا استُدعيت دون وسائط:
+تُرجع الدالة `redirect` [استجابة (response) HTTP للـ redirect](/docs/{{version}}/responses#redirects)، أو تُرجع نسخة (instance) من الـ redirector إذا استُدعيت دون وسائط (argument):
 
 ```php
 return redirect($to = null, $status = 302, $headers = [], $secure = null);
@@ -2876,13 +2876,13 @@ return redirect()->route('route.name');
 <a name="method-report"></a>
 #### `report()` {.collection-method}
 
-تبلّغ الدالة `report` عن استثناء باستخدام [معالج الاستثناءات](/docs/{{version}}/errors#handling-exceptions):
+تبلّغ الدالة `report` عن استثناء (exception) باستخدام [معالج الاستثناءات](/docs/{{version}}/errors#handling-exceptions):
 
 ```php
 report($e);
 ```
 
-تقبل الدالة `report` أيضًا سلسلة نصية وسيطًا. وعند تمرير سلسلة نصية إليها، تنشئ الدالة استثناءً تكون السلسلة المعطاة رسالته:
+تقبل الدالة `report` أيضًا سلسلة نصية (string) وسيطًا (argument). وعند تمرير سلسلة نصية إليها، تنشئ الدالة (function) استثناءً تكون السلسلة المعطاة رسالته:
 
 ```php
 report('Something went wrong.');
@@ -2891,7 +2891,7 @@ report('Something went wrong.');
 <a name="method-report-if"></a>
 #### `report_if()` {.collection-method}
 
-تبلّغ الدالة `report_if` عن استثناء باستخدام [معالج الاستثناءات](/docs/{{version}}/errors#handling-exceptions) إذا كانت نتيجة التعبير المنطقي المعطى `true`:
+تبلّغ الدالة `report_if` عن استثناء (exception) باستخدام [معالج الاستثناءات](/docs/{{version}}/errors#handling-exceptions) إذا كانت نتيجة التعبير (expression) المنطقي المعطى `true`:
 
 ```php
 report_if($shouldReport, $e);
@@ -2902,7 +2902,7 @@ report_if($shouldReport, 'Something went wrong.');
 <a name="method-report-unless"></a>
 #### `report_unless()` {.collection-method}
 
-تبلّغ الدالة `report_unless` عن استثناء باستخدام [معالج الاستثناءات](/docs/{{version}}/errors#handling-exceptions) إذا كانت نتيجة التعبير المنطقي المعطى `false`:
+تبلّغ الدالة `report_unless` عن استثناء (exception) باستخدام [معالج الاستثناءات](/docs/{{version}}/errors#handling-exceptions) إذا كانت نتيجة التعبير (expression) المنطقي المعطى `false`:
 
 ```php
 report_unless($reportingDisabled, $e);
@@ -2913,7 +2913,7 @@ report_unless($reportingDisabled, 'Something went wrong.');
 <a name="method-request"></a>
 #### `request()` {.collection-method}
 
-تُرجع الدالة `request` نسخة [الطلب](/docs/{{version}}/requests) الحالي، أو تجلب قيمة حقل إدخال من الطلب الحالي:
+تُرجع الدالة `request` نسخة (instance) [الطلب (request)](/docs/{{version}}/requests) الحالي، أو تجلب قيمة حقل إدخال من الطلب الحالي:
 
 ```php
 $request = request();
@@ -2924,7 +2924,7 @@ $value = request('key', $default);
 <a name="method-rescue"></a>
 #### `rescue()` {.collection-method}
 
-تنفّذ الدالة `rescue` الدالة المغلقة المعطاة وتلتقط أي استثناءات تحدث أثناء تنفيذها. وتُرسل جميع الاستثناءات الملتقطة إلى [معالج الاستثناءات](/docs/{{version}}/errors#handling-exceptions)، لكن معالجة الطلب تستمر:
+تنفّذ الدالة `rescue` الـ closure المعطى وتلتقط أي استثناءات (exception) تحدث أثناء تنفيذها. وتُرسل جميع الاستثناءات الملتقطة إلى [معالج الاستثناءات](/docs/{{version}}/errors#handling-exceptions)، لكن معالجة الطلب (request) تستمر:
 
 ```php
 return rescue(function () {
@@ -2932,7 +2932,7 @@ return rescue(function () {
 });
 ```
 
-ويمكنك أيضًا تمرير وسيط ثانٍ إلى الدالة `rescue`. يكون هذا الوسيط القيمة «الافتراضية» التي تُرجَع إذا حدث استثناء أثناء تنفيذ الدالة المغلقة:
+ويمكنك أيضًا تمرير وسيط (argument) ثانٍ إلى الدالة `rescue`. يكون هذا الوسيط القيمة الافتراضية (default value) التي تُرجَع إذا حدث استثناء أثناء تنفيذ الـ closure:
 
 ```php
 return rescue(function () {
@@ -2959,7 +2959,7 @@ return rescue(function () {
 <a name="method-resolve"></a>
 #### `resolve()` {.collection-method}
 
-تستخرج الدالة `resolve` نسخة من الصنف أو الواجهة بالاسم المعطى باستخدام [حاوية الخدمات](/docs/{{version}}/container):
+تستخرج الدالة `resolve` نسخة (instance) من الصنف (class) أو الواجهة (interface) بالاسم المعطى باستخدام [الـ service container](/docs/{{version}}/container):
 
 ```php
 $api = resolve('HelpSpot\API');
@@ -2968,7 +2968,7 @@ $api = resolve('HelpSpot\API');
 <a name="method-response"></a>
 #### `response()` {.collection-method}
 
-تنشئ الدالة `response` نسخة من [الاستجابة](/docs/{{version}}/responses) أو تجلب نسخة من مصنع الاستجابات (response factory):
+تنشئ الدالة `response` نسخة (instance) من [الاستجابة (response)](/docs/{{version}}/responses) أو تجلب نسخة من الـ response factory:
 
 ```php
 return response('Hello World', 200, $headers);
@@ -2979,7 +2979,7 @@ return response()->json(['foo' => 'bar'], 200, $headers);
 <a name="method-retry"></a>
 #### `retry()` {.collection-method}
 
-تحاول الدالة `retry` تنفيذ دالة رد النداء المعطاة إلى أن يُبلَغ الحد الأقصى المحدد لعدد المحاولات. فإذا لم ترمِ دالة رد النداء استثناءً، فستُرجَع القيمة التي أرجعتها. وإذا رمت استثناءً، فستُعاد المحاولة تلقائيًا. وإذا تجاوز عدد المحاولات الحد الأقصى، فسيُرمى الاستثناء:
+تحاول الدالة `retry` تنفيذ الـ callback المعطى إلى أن يُبلَغ الحد الأقصى المحدد لعدد المحاولات. فإذا لم يرمِ الـ callback استثناءً (exception)، فستُرجَع القيمة التي أرجعها. وإذا رمى الـ callback استثناءً، فستُعاد المحاولة تلقائيًا. وإذا تجاوز عدد المحاولات الحد الأقصى، فسيُرمى الاستثناء:
 
 ```php
 return retry(5, function () {
@@ -2987,7 +2987,7 @@ return retry(5, function () {
 }, 100);
 ```
 
-كما تقبل مدة الانتظار نسخة من `CarbonInterval`:
+كما تقبل مدة الانتظار نسخة (instance) من `CarbonInterval`:
 
 ```php
 use function Illuminate\Support\seconds;
@@ -2997,7 +2997,7 @@ return retry(5, function () {
 }, seconds(5));
 ```
 
-وإذا أردت أن تحسب يدويًا مدة الانتظار بين المحاولات بالمللي ثانية، فيمكنك تمرير دالة مغلقة وسيطًا ثالثًا إلى الدالة `retry`:
+وإذا أردت أن تحسب يدويًا مدة الانتظار بين المحاولات بالمللي ثانية، فيمكنك تمرير closure وسيطًا (argument) ثالثًا إلى الدالة `retry`:
 
 ```php
 use Exception;
@@ -3009,7 +3009,7 @@ return retry(5, function () {
 });
 ```
 
-وللتسهيل، يمكنك تمرير مصفوفة وسيطًا أول إلى الدالة `retry`. تُستخدم هذه المصفوفة لتحديد مدة الانتظار بين المحاولات المتتالية بالمللي ثانية:
+وللتسهيل، يمكنك تمرير مصفوفة (array) وسيطًا أول إلى الدالة `retry`. تُستخدم هذه المصفوفة لتحديد مدة الانتظار بين المحاولات المتتالية بالمللي ثانية:
 
 ```php
 return retry([100, 200], function () {
@@ -3017,7 +3017,7 @@ return retry([100, 200], function () {
 });
 ```
 
-ولإعادة المحاولة في ظروف محددة فقط، يمكنك تمرير دالة مغلقة وسيطًا رابعًا إلى الدالة `retry`:
+ولإعادة المحاولة في ظروف محددة فقط، يمكنك تمرير closure وسيطًا رابعًا إلى الدالة `retry`:
 
 ```php
 use App\Exceptions\TemporaryException;
@@ -3033,19 +3033,19 @@ return retry(5, function () {
 <a name="method-session"></a>
 #### `session()` {.collection-method}
 
-يمكن استخدام الدالة `session` لجلب قيم [الجلسة](/docs/{{version}}/session) أو ضبطها:
+يمكن استخدام الدالة `session` لجلب قيم [الـ session](/docs/{{version}}/session) أو ضبطها:
 
 ```php
 $value = session('key');
 ```
 
-ويمكنك ضبط القيم بتمرير مصفوفة من أزواج المفتاح / القيمة إلى الدالة:
+ويمكنك ضبط القيم بتمرير مصفوفة (array) من أزواج المفتاح / القيمة إلى الدالة (function):
 
 ```php
 session(['chairs' => 7, 'instruments' => 3]);
 ```
 
-وتُرجَع نسخة مخزن الجلسة إذا لم تُمرَّر أي قيمة إلى الدالة:
+وتُرجَع نسخة (instance) من مخزن الـ session إذا لم تُمرَّر أي قيمة إلى الدالة:
 
 ```php
 $value = session()->get('key');
@@ -3056,7 +3056,7 @@ session()->put('key', $value);
 <a name="method-tap"></a>
 #### `tap()` {.collection-method}
 
-تقبل الدالة `tap` وسيطين: قيمة `$value` أيًا كانت، ودالة مغلقة. تُمرَّر القيمة `$value` إلى الدالة المغلقة ثم تُرجعها الدالة `tap`. أما القيمة التي تُرجعها الدالة المغلقة فلا أهمية لها:
+تقبل الدالة `tap` وسيطين (argument): قيمة `$value` أيًا كانت، وclosure. تُمرَّر القيمة `$value` إلى الـ closure ثم تُرجعها الدالة `tap`. أما القيمة التي يُرجعها الـ closure فلا أهمية لها:
 
 ```php
 $user = tap(User::first(), function (User $user) {
@@ -3066,7 +3066,7 @@ $user = tap(User::first(), function (User $user) {
 });
 ```
 
-وإذا لم تُمرَّر دالة مغلقة إلى الدالة `tap`، فيمكنك استدعاء أي تابع على القيمة `$value` المعطاة. وستكون القيمة التي يُرجعها التابع الذي تستدعيه هي `$value` دائمًا، بغض النظر عمّا يُرجعه التابع فعليًا في تعريفه. فعلى سبيل المثال، يُرجع التابع `update` في Eloquent عادةً عددًا صحيحًا. ومع ذلك يمكننا إجباره على إرجاع النموذج نفسه بتسلسل استدعاء `update` عبر الدالة `tap`:
+وإذا لم يُمرَّر closure إلى الدالة `tap`، فيمكنك استدعاء أي دالة صنف (method) على القيمة `$value` المعطاة. وستكون القيمة التي تُرجعها دالة الصنف التي تستدعيها هي `$value` دائمًا، بغض النظر عمّا تُرجعه فعليًا في تعريفها. فعلى سبيل المثال، تُرجع الدالة `update` في Eloquent عادةً عددًا صحيحًا (integer). ومع ذلك يمكننا إجبارها على إرجاع الـ model نفسه بتسلسل استدعاء `update` عبر الدالة `tap`:
 
 ```php
 $user = tap($user)->update([
@@ -3075,7 +3075,7 @@ $user = tap($user)->update([
 ]);
 ```
 
-ولإضافة التابع `tap` إلى صنف، يمكنك إضافة السمة (trait) `Illuminate\Support\Traits\Tappable` إلى الصنف. يقبل التابع `tap` في هذه السمة دالة مغلقة وسيطًا وحيدًا. وتُمرَّر نسخة الكائن نفسها إلى الدالة المغلقة ثم يُرجعها التابع `tap`:
+ولإضافة الدالة `tap` إلى صنف (class)، يمكنك إضافة الـ trait `Illuminate\Support\Traits\Tappable` إلى الصنف. تقبل الدالة `tap` في هذا الـ trait closure وسيطًا وحيدًا. وتُمرَّر نسخة (instance) الكائن (object) نفسها إلى الـ closure ثم تُرجعها الدالة `tap`:
 
 ```php
 return $user->tap(function (User $user) {
@@ -3086,7 +3086,7 @@ return $user->tap(function (User $user) {
 <a name="method-throw-if"></a>
 #### `throw_if()` {.collection-method}
 
-ترمي الدالة `throw_if` الاستثناء المعطى إذا كانت نتيجة التعبير المنطقي المعطى `true`:
+ترمي الدالة `throw_if` الاستثناء (exception) المعطى إذا كانت نتيجة التعبير (expression) المنطقي المعطى `true`:
 
 ```php
 throw_if(! Auth::user()->isAdmin(), AuthorizationException::class);
@@ -3101,7 +3101,7 @@ throw_if(
 <a name="method-throw-unless"></a>
 #### `throw_unless()` {.collection-method}
 
-ترمي الدالة `throw_unless` الاستثناء المعطى إذا كانت نتيجة التعبير المنطقي المعطى `false`:
+ترمي الدالة `throw_unless` الاستثناء (exception) المعطى إذا كانت نتيجة التعبير (expression) المنطقي المعطى `false`:
 
 ```php
 throw_unless(Auth::user()->isAdmin(), AuthorizationException::class);
@@ -3116,7 +3116,7 @@ throw_unless(
 <a name="method-today"></a>
 #### `today()` {.collection-method}
 
-تنشئ الدالة `today` نسخة جديدة من `Illuminate\Support\Carbon` للتاريخ الحالي:
+تنشئ الدالة `today` نسخة (instance) جديدة من `Illuminate\Support\Carbon` للتاريخ الحالي:
 
 ```php
 $today = today();
@@ -3125,7 +3125,7 @@ $today = today();
 <a name="method-trait-uses-recursive"></a>
 #### `trait_uses_recursive()` {.collection-method}
 
-تُرجع الدالة `trait_uses_recursive` جميع السمات (traits) التي تستخدمها سمة معينة:
+تُرجع الدالة `trait_uses_recursive` جميع الـ traits التي يستخدمها trait معيّن:
 
 ```php
 $traits = trait_uses_recursive(\Illuminate\Notifications\Notifiable::class);
@@ -3134,7 +3134,7 @@ $traits = trait_uses_recursive(\Illuminate\Notifications\Notifiable::class);
 <a name="method-transform"></a>
 #### `transform()` {.collection-method}
 
-تنفّذ الدالة `transform` دالة مغلقة على قيمة معطاة إذا لم تكن القيمة [فارغة (blank)](#method-blank)، ثم تُرجع القيمة التي أرجعتها الدالة المغلقة:
+تنفّذ الدالة `transform` closure على قيمة معطاة إذا لم تكن القيمة [فارغة (blank)](#method-blank)، ثم تُرجع القيمة التي أرجعها الـ closure:
 
 ```php
 $callback = function (int $value) {
@@ -3146,7 +3146,7 @@ $result = transform(5, $callback);
 // 10
 ```
 
-ويمكن تمرير قيمة افتراضية أو دالة مغلقة وسيطًا ثالثًا إلى الدالة. تُرجَع هذه القيمة إذا كانت القيمة المعطاة فارغة:
+ويمكن تمرير قيمة افتراضية أو closure وسيطًا (argument) ثالثًا إلى الدالة (function). تُرجَع هذه القيمة إذا كانت القيمة المعطاة فارغة:
 
 ```php
 $result = transform(null, $callback, 'The value is blank');
@@ -3157,7 +3157,7 @@ $result = transform(null, $callback, 'The value is blank');
 <a name="method-validator"></a>
 #### `validator()` {.collection-method}
 
-تنشئ الدالة `validator` نسخة جديدة من [المدقّق (validator)](/docs/{{version}}/validation) بالوسائط المعطاة. ويمكنك استخدامها بديلًا عن الواجهة الساكنة `Validator`:
+تنشئ الدالة `validator` نسخة (instance) جديدة من [الـ validator](/docs/{{version}}/validation) بالوسائط (argument) المعطاة. ويمكنك استخدامها بديلًا عن الـ facade `Validator`:
 
 ```php
 $validator = validator($data, $rules, $messages);
@@ -3166,7 +3166,7 @@ $validator = validator($data, $rules, $messages);
 <a name="method-value"></a>
 #### `value()` {.collection-method}
 
-تُرجع الدالة `value` القيمة التي أُعطيت لها. لكن إذا مرّرت دالة مغلقة إلى الدالة، فستُنفَّذ الدالة المغلقة وتُرجَع القيمة التي أرجعتها:
+تُرجع الدالة `value` القيمة التي أُعطيت لها. لكن إذا مرّرت closure إلى الدالة (function)، فسيُنفَّذ الـ closure وتُرجَع القيمة التي أرجعها:
 
 ```php
 $result = value(true);
@@ -3180,7 +3180,7 @@ $result = value(function () {
 // false
 ```
 
-ويمكن تمرير وسائط إضافية إلى الدالة `value`. فإذا كان الوسيط الأول دالة مغلقة، فستُمرَّر المعاملات الإضافية إلى الدالة المغلقة بوصفها وسائط، وإلا فستُتجاهَل:
+ويمكن تمرير وسائط (argument) إضافية إلى الدالة `value`. فإذا كان الوسيط الأول closure، فستُمرَّر المعاملات (parameter) الإضافية إلى الـ closure بوصفها وسائط، وإلا فستُتجاهَل:
 
 ```php
 $result = value(function (string $name) {
@@ -3193,7 +3193,7 @@ $result = value(function (string $name) {
 <a name="method-view"></a>
 #### `view()` {.collection-method}
 
-تجلب الدالة `view` نسخة من [العرض (view)](/docs/{{version}}/views):
+تجلب الدالة `view` نسخة (instance) من [الـ view](/docs/{{version}}/views):
 
 ```php
 return view('auth.login');
@@ -3202,7 +3202,7 @@ return view('auth.login');
 <a name="method-with"></a>
 #### `with()` {.collection-method}
 
-تُرجع الدالة `with` القيمة التي أُعطيت لها. وإذا مُرّرت دالة مغلقة وسيطًا ثانيًا إلى الدالة، فستُنفَّذ الدالة المغلقة وتُرجَع القيمة التي أرجعتها:
+تُرجع الدالة `with` القيمة التي أُعطيت لها. وإذا مُرّر closure وسيطًا (argument) ثانيًا إلى الدالة (function)، فسيُنفَّذ الـ closure وتُرجَع القيمة التي أرجعها:
 
 ```php
 $callback = function (mixed $value) {
@@ -3225,7 +3225,7 @@ $result = with(5, null);
 <a name="method-when"></a>
 #### `when()` {.collection-method}
 
-تُرجع الدالة `when` القيمة التي أُعطيت لها إذا كانت نتيجة الشرط المعطى `true`، وإلا فتُرجَع `null`. وإذا مُرّرت دالة مغلقة وسيطًا ثانيًا إلى الدالة، فستُنفَّذ الدالة المغلقة وتُرجَع القيمة التي أرجعتها:
+تُرجع الدالة `when` القيمة التي أُعطيت لها إذا كانت نتيجة الشرط المعطى `true`، وإلا فتُرجَع `null`. وإذا مُرّر closure وسيطًا (argument) ثانيًا إلى الدالة (function)، فسيُنفَّذ الـ closure وتُرجَع القيمة التي أرجعها:
 
 ```php
 $value = when(true, 'Hello World');
@@ -3233,7 +3233,7 @@ $value = when(true, 'Hello World');
 $value = when(true, fn () => 'Hello World');
 ```
 
-تفيد الدالة `when` أساسًا في تصيير سمات HTML بصورة مشروطة:
+تفيد الدالة `when` أساسًا في عمل render لسمات (attribute) HTML بصورة مشروطة:
 
 ```blade
 <div {!! when($condition, 'wire:poll="calculate"') !!}>
@@ -3245,9 +3245,9 @@ $value = when(true, fn () => 'Hello World');
 ## أدوات أخرى
 
 <a name="benchmarking"></a>
-### قياس الأداء (Benchmarking)
+### Benchmarking
 
-قد ترغب أحيانًا في اختبار أداء أجزاء معيّنة من تطبيقك بسرعة. في هذه الحالات يمكنك استخدام الصنف المساعد `Benchmark` لقياس عدد المللي ثانية التي تستغرقها دوال رد النداء المعطاة حتى تكتمل:
+قد ترغب أحيانًا في اختبار أداء أجزاء معيّنة من تطبيقك بسرعة. في هذه الحالات يمكنك استخدام الصنف (class) المساعد `Benchmark` لقياس عدد المللي ثانية التي تستغرقها الـ callbacks المعطاة حتى تكتمل:
 
 ```php
 <?php
@@ -3263,15 +3263,15 @@ Benchmark::dd([
 ]);
 ```
 
-تُنفَّذ دوال رد النداء المعطاة افتراضيًا مرة واحدة (تكرار واحد)، وتُعرض مدتها في المتصفح / سطر الأوامر.
+تُنفَّذ الـ callbacks المعطاة افتراضيًا مرة واحدة (تكرار واحد)، وتُعرض مدتها في المتصفح / الـ console.
 
-ولاستدعاء دالة رد نداء أكثر من مرة، يمكنك تحديد عدد التكرارات التي يجب أن تُستدعى فيها بتمريره وسيطًا ثانيًا إلى التابع. وعند تنفيذ دالة رد النداء أكثر من مرة، يُرجع الصنف `Benchmark` متوسط عدد المللي ثانية التي استغرقها تنفيذ الدالة عبر جميع التكرارات:
+ولاستدعاء callback أكثر من مرة، يمكنك تحديد عدد التكرارات التي يجب أن يُستدعى فيها الـ callback بتمريره وسيطًا (argument) ثانيًا إلى الدالة (function). وعند تنفيذ الـ callback أكثر من مرة، يُرجع الصنف `Benchmark` متوسط عدد المللي ثانية التي استغرقها تنفيذ الـ callback عبر جميع التكرارات:
 
 ```php
 Benchmark::dd(fn () => User::count(), iterations: 10); // 0.5 ms
 ```
 
-وقد ترغب أحيانًا في قياس أداء تنفيذ دالة رد نداء مع الحصول أيضًا على القيمة التي أرجعتها. يُرجع التابع `value` صفًّا (tuple) يحتوي على القيمة التي أرجعتها دالة رد النداء وعدد المللي ثانية التي استغرقها تنفيذها:
+وقد ترغب أحيانًا في قياس أداء تنفيذ الـ callback مع الحصول أيضًا على القيمة التي أرجعها. تُرجع الدالة `value` صفًّا (tuple) يحتوي على القيمة التي أرجعها الـ callback وعدد المللي ثانية التي استغرقها تنفيذ الـ callback:
 
 ```php
 [$count, $duration] = Benchmark::value(fn () => User::count());
@@ -3280,13 +3280,13 @@ Benchmark::dd(fn () => User::count(), iterations: 10); // 0.5 ms
 <a name="dates"></a>
 ### التواريخ والوقت
 
-يتضمن Laravel مكتبة [Carbon](https://carbon.nesbot.com/guide/getting-started/introduction.html)، وهي مكتبة قوية للتعامل مع التواريخ والوقت. ولإنشاء نسخة جديدة من `Carbon` يمكنك استدعاء الدالة `now`. وهذه الدالة متاحة في كل مكان داخل تطبيق Laravel:
+يتضمن Laravel مكتبة [Carbon](https://carbon.nesbot.com/guide/getting-started/introduction.html)، وهي مكتبة قوية للتعامل مع التواريخ والوقت. ولإنشاء نسخة (instance) جديدة من `Carbon` يمكنك استدعاء الدالة `now`. وهذه الدالة (function) متاحة في كل مكان داخل تطبيق Laravel:
 
 ```php
 $now = now();
 ```
 
-أو يمكنك إنشاء نسخة جديدة من `Carbon` باستخدام الصنف `Illuminate\Support\Carbon`:
+أو يمكنك إنشاء نسخة جديدة من `Carbon` باستخدام الصنف (class) `Illuminate\Support\Carbon`:
 
 ```php
 use Illuminate\Support\Carbon;
@@ -3294,7 +3294,7 @@ use Illuminate\Support\Carbon;
 $now = Carbon::now();
 ```
 
-كما يضيف Laravel إلى نسخ `Carbon` التابعين `plus` و`minus`، مما يتيح التعامل بسهولة مع تاريخ النسخة ووقتها:
+كما يضيف Laravel إلى نسخ `Carbon` الدالتين `plus` و`minus`، مما يتيح التعامل بسهولة مع تاريخ النسخة ووقتها:
 
 ```php
 return now()->plus(minutes: 5);
@@ -3311,7 +3311,7 @@ return now()->minus(weeks: 4);
 <a name="interval-functions"></a>
 #### دوال الفترات الزمنية
 
-يوفّر Laravel أيضًا الدوال `milliseconds` و`seconds` و`minutes` و`hours` و`days` و`weeks` و`months` و`years`، وهي تُرجع نسخًا من `CarbonInterval` التي توسّع الصنف [DateInterval](https://www.php.net/manual/en/class.dateinterval.php) في PHP. ويمكن استخدام هذه الدوال في أي مكان يقبل فيه Laravel نسخة من `DateInterval`:
+يوفّر Laravel أيضًا الدوال (function) `milliseconds` و`seconds` و`minutes` و`hours` و`days` و`weeks` و`months` و`years`، وهي تُرجع نسخًا (instance) من `CarbonInterval` التي توسّع الصنف (class) [DateInterval](https://www.php.net/manual/en/class.dateinterval.php) في PHP. ويمكن استخدام هذه الدوال في أي مكان يقبل فيه Laravel نسخة من `DateInterval`:
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -3324,9 +3324,9 @@ Cache::put('metrics', $metrics, minutes(10));
 <a name="deferred-functions"></a>
 ### الدوال المؤجلة
 
-تتيح [المهام في قائمة الانتظار](/docs/{{version}}/queues) في Laravel وضع المهام في قائمة انتظار لمعالجتها في الخلفية، لكن قد تكون لديك أحيانًا مهام بسيطة تريد تأجيلها دون إعداد عامل قائمة انتظار طويل التشغيل أو صيانته.
+تتيح لك [الـ jobs في الـ queue](/docs/{{version}}/queues) في Laravel وضع المهام في الـ queue لمعالجتها في الخلفية، لكن قد تكون لديك أحيانًا مهام بسيطة تريد تأجيلها دون إعداد queue worker طويل التشغيل أو صيانته.
 
-تتيح لك الدوال المؤجلة تأجيل تنفيذ دالة مغلقة إلى ما بعد إرسال استجابة HTTP إلى المستخدم، فيبقى تطبيقك سريعًا وسريع الاستجابة. ولتأجيل تنفيذ دالة مغلقة، مرّرها ببساطة إلى الدالة `Illuminate\Support\defer`:
+تتيح لك الدوال (function) المؤجلة تأجيل تنفيذ closure إلى ما بعد إرسال استجابة (response) HTTP إلى المستخدم، فيبدو تطبيقك سريعًا ومستجيبًا. ولتأجيل تنفيذ closure، مرّره ببساطة إلى الدالة `Illuminate\Support\defer`:
 
 ```php
 use App\Services\Metrics;
@@ -3343,19 +3343,19 @@ Route::post('/orders', function (Request $request) {
 });
 ```
 
-لا تُنفَّذ الدوال المؤجلة افتراضيًا إلا إذا اكتملت بنجاح استجابة HTTP أو أمر Artisan أو المهمة في قائمة الانتظار التي استُدعيت منها `Illuminate\Support\defer`. وهذا يعني أن الدوال المؤجلة لن تُنفَّذ إذا انتهى الطلب باستجابة HTTP من الفئة `4xx` أو `5xx`. وإذا أردت أن تُنفَّذ دالة مؤجلة دائمًا، فيمكنك تسلسل استدعاء التابع `always` على دالتك المؤجلة:
+لا تُنفَّذ الدوال المؤجلة افتراضيًا إلا إذا اكتملت بنجاح استجابة HTTP أو أمر Artisan أو الـ job في الـ queue الذي استُدعي منه `Illuminate\Support\defer`. وهذا يعني أن الدوال المؤجلة لن تُنفَّذ إذا انتهى طلب (request) باستجابة HTTP من الفئة `4xx` أو `5xx`. وإذا أردت أن تُنفَّذ دالة مؤجلة دائمًا، فيمكنك تسلسل استدعاء `always` على دالتك المؤجلة:
 
 ```php
 defer(fn () => Metrics::reportOrder($order))->always();
 ```
 
 > [!WARNING]
-> إذا كان [امتداد Swoole لـPHP](https://www.php.net/manual/en/book.swoole.php) مثبّتًا لديك، فقد تتعارض الدالة `defer` في Laravel مع الدالة العامة `defer` الخاصة بـSwoole، مما يؤدي إلى أخطاء في خادم الويب. تأكد من استدعاء الدالة المساعدة `defer` الخاصة بـLaravel بتحديد مساحة الأسماء (namespace) صراحةً: `use function Illuminate\Support\defer;`
+> إذا كان [امتداد Swoole لـ PHP](https://www.php.net/manual/en/book.swoole.php) مثبّتًا لديك، فقد تتعارض الدالة `defer` في Laravel مع الدالة العامة `defer` الخاصة بـ Swoole، مما يؤدي إلى أخطاء في خادم (server) الويب. تأكد من استدعاء الـ helper `defer` الخاص بـ Laravel بتحديد مساحة الأسماء (namespace) صراحةً: `use function Illuminate\Support\defer;`
 
 <a name="cancelling-deferred-functions"></a>
 #### إلغاء الدوال المؤجلة
 
-إذا احتجت إلى إلغاء دالة مؤجلة قبل تنفيذها، فيمكنك استخدام التابع `forget` لإلغاء الدالة باسمها. ولتسمية دالة مؤجلة، مرّر وسيطًا ثانيًا إلى الدالة `Illuminate\Support\defer`:
+إذا احتجت إلى إلغاء دالة (function) مؤجلة قبل تنفيذها، فيمكنك استخدام `forget` لإلغاء الدالة باسمها. ولتسمية دالة مؤجلة، مرّر وسيطًا (argument) ثانيًا إلى الدالة `Illuminate\Support\defer`:
 
 ```php
 defer(fn () => Metrics::report(), 'reportMetrics');
@@ -3366,7 +3366,7 @@ defer()->forget('reportMetrics');
 <a name="disabling-deferred-functions-in-tests"></a>
 #### تعطيل الدوال المؤجلة في الاختبارات
 
-قد يفيد تعطيل الدوال المؤجلة عند كتابة الاختبارات. يمكنك استدعاء `withoutDefer` في اختبارك لتوجيه Laravel إلى استدعاء جميع الدوال المؤجلة فورًا:
+قد يفيد تعطيل الدوال (function) المؤجلة عند كتابة الاختبارات. يمكنك استدعاء `withoutDefer` في اختبارك لتوجيه Laravel إلى استدعاء جميع الدوال المؤجلة فورًا:
 
 ```php tab=Pest
 test('without defer', function () {
@@ -3390,7 +3390,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-وإذا أردت تعطيل الدوال المؤجلة في جميع الاختبارات داخل صنف اختبار، فيمكنك استدعاء التابع `withoutDefer` من التابع `setUp` في الصنف الأساسي `TestCase`:
+وإذا أردت تعطيل الدوال المؤجلة في جميع الاختبارات داخل صنف اختبار، فيمكنك استدعاء `withoutDefer` من داخل `setUp` في الصنف (class) الأساسي `TestCase`:
 
 ```php
 <?php
@@ -3411,9 +3411,9 @@ abstract class TestCase extends BaseTestCase
 ```
 
 <a name="lottery"></a>
-### اليانصيب (Lottery)
+### Lottery
 
-يمكن استخدام صنف Lottery في Laravel لتنفيذ دوال رد النداء بناءً على مجموعة من الاحتمالات المعطاة. ويفيد ذلك خصوصًا عندما تريد تنفيذ الشيفرة لنسبة مئوية فقط من الطلبات الواردة:
+يمكن استخدام الصنف (class) Lottery في Laravel لتنفيذ الـ callbacks بناءً على مجموعة من الاحتمالات المعطاة. ويفيد ذلك خصوصًا عندما تريد تنفيذ الشيفرة لنسبة مئوية فقط من الطلبات (request) الواردة:
 
 ```php
 use Illuminate\Support\Lottery;
@@ -3424,7 +3424,7 @@ Lottery::odds(1, 20)
     ->choose();
 ```
 
-ويمكنك الجمع بين صنف Lottery وميزات Laravel الأخرى. فعلى سبيل المثال، قد تريد الإبلاغ عن نسبة صغيرة فقط من الاستعلامات البطيئة إلى معالج الاستثناءات. ولأن صنف Lottery قابل للاستدعاء (callable)، يمكننا تمرير نسخة منه إلى أي تابع يقبل قيمًا قابلة للاستدعاء:
+ويمكنك الجمع بين الصنف Lottery وميزات Laravel الأخرى. فعلى سبيل المثال، قد تريد الإبلاغ عن نسبة صغيرة فقط من queries بطيئة إلى معالج الاستثناءات (exception). ولأن الصنف Lottery قابل للاستدعاء (callable)، يمكننا تمرير نسخة (instance) منه إلى أي دالة صنف (method) تقبل قيمًا قابلة للاستدعاء:
 
 ```php
 use Carbon\CarbonInterval;
@@ -3440,7 +3440,7 @@ DB::whenQueryingForLongerThan(
 <a name="testing-lotteries"></a>
 #### اختبار Lottery
 
-يوفّر Laravel بعض التوابع البسيطة لاختبار استدعاءات Lottery في تطبيقك بسهولة:
+يوفّر Laravel بعض دوال الصنف (method) البسيطة لاختبار استدعاءات Lottery في تطبيقك بسهولة:
 
 ```php
 // Lottery will always win...
@@ -3457,9 +3457,9 @@ Lottery::determineResultsNormally();
 ```
 
 <a name="pipeline"></a>
-### خط المعالجة (Pipeline)
+### Pipeline
 
-توفّر الواجهة الساكنة `Pipeline` في Laravel طريقة مريحة لتمرير مُدخل معيّن عبر سلسلة من الأصناف القابلة للاستدعاء (invokable) أو الدوال المغلقة أو القيم القابلة للاستدعاء، بحيث تتاح لكل منها فرصة فحص المُدخل أو تعديله واستدعاء القيمة القابلة للاستدعاء التالية في خط المعالجة:
+يوفّر الـ facade `Pipeline` في Laravel طريقة مريحة لتمرير مُدخل معيّن عبر سلسلة من الأصناف (class) القابلة للاستدعاء (invokable) أو الـ closures أو القيم القابلة للاستدعاء، بحيث تتاح لكل منها فرصة فحص المُدخل أو تعديله واستدعاء القيمة القابلة للاستدعاء التالية في خط المعالجة:
 
 ```php
 use Closure;
@@ -3482,11 +3482,11 @@ $user = Pipeline::send($user)
     ->then(fn (User $user) => $user);
 ```
 
-كما ترى، يُعطى كل صنف قابل للاستدعاء أو دالة مغلقة في خط المعالجة المُدخل ودالة مغلقة `$next`. ويؤدي استدعاء الدالة المغلقة `$next` إلى استدعاء القيمة القابلة للاستدعاء التالية في خط المعالجة. وكما لاحظت على الأرجح، يشبه هذا كثيرًا [البرمجيات الوسيطة (middleware)](/docs/{{version}}/middleware).
+كما ترى، يُعطى كل صنف قابل للاستدعاء أو closure في خط المعالجة المُدخل وclosure مسمّى `$next`. ويؤدي استدعاء الـ closure `$next` إلى استدعاء القيمة القابلة للاستدعاء التالية في خط المعالجة. وكما لاحظت على الأرجح، يشبه هذا كثيرًا [الـ middleware](/docs/{{version}}/middleware).
 
-وعندما تستدعي آخر قيمة قابلة للاستدعاء في خط المعالجة الدالة المغلقة `$next`، تُستدعى القيمة القابلة للاستدعاء الممرَّرة إلى التابع `then`. وعادةً ما تُرجع هذه القيمة المُدخل المعطى ببساطة. وللتسهيل، إذا أردت ببساطة إرجاع المُدخل بعد معالجته، فيمكنك استخدام التابع `thenReturn`.
+وعندما تستدعي آخر قيمة قابلة للاستدعاء في خط المعالجة الـ closure `$next`، تُستدعى القيمة القابلة للاستدعاء الممرَّرة إلى الدالة `then`. وعادةً ما تُرجع هذه القيمة المُدخل المعطى ببساطة. وللتسهيل، إذا أردت ببساطة إرجاع المُدخل بعد معالجته، فيمكنك استخدام الدالة `thenReturn`.
 
-وبالطبع، كما ذُكر سابقًا، لست مقيّدًا بتمرير دوال مغلقة إلى خط المعالجة. يمكنك أيضًا تمرير أصناف قابلة للاستدعاء. وإذا مُرّر اسم صنف، فسيُنشأ الصنف عبر [حاوية الخدمات](/docs/{{version}}/container) في Laravel، مما يتيح حقن التبعيات في الصنف القابل للاستدعاء:
+وبالطبع، كما ذُكر سابقًا، لست مقيّدًا بتمرير الـ closures إلى خط المعالجة. يمكنك أيضًا تمرير أصناف قابلة للاستدعاء. وإذا مُرّر اسم صنف، فسيُنشأ الصنف عبر [الـ service container](/docs/{{version}}/container) في Laravel، مما يتيح حقن الـ dependencies في الصنف القابل للاستدعاء:
 
 ```php
 $user = Pipeline::send($user)
@@ -3498,7 +3498,7 @@ $user = Pipeline::send($user)
     ->thenReturn();
 ```
 
-ويمكن استدعاء التابع `withinTransaction` على خط المعالجة لتغليف جميع خطواته تلقائيًا داخل معاملة (transaction) واحدة في قاعدة البيانات:
+ويمكن استدعاء `withinTransaction` على خط المعالجة لتغليف جميع خطواته تلقائيًا داخل transaction واحد في قاعدة البيانات:
 
 ```php
 $user = Pipeline::send($user)
@@ -3512,9 +3512,9 @@ $user = Pipeline::send($user)
 ```
 
 <a name="sleep"></a>
-### الانتظار (Sleep)
+### Sleep
 
-الصنف `Sleep` في Laravel غلاف خفيف حول الدالتين الأصليتين `sleep` و`usleep` في PHP، يوفّر قابلية أكبر للاختبار، ويعرض في الوقت نفسه واجهة برمجية سهلة على المطوّر للتعامل مع الوقت:
+الصنف (class) `Sleep` في Laravel غلاف خفيف حول الدالتين (function) الأصليتين `sleep` و`usleep` في PHP، يوفّر قابلية أكبر للاختبار، ويعرض في الوقت نفسه API سهلًا على المطوّر للتعامل مع الوقت:
 
 ```php
 use Illuminate\Support\Sleep;
@@ -3528,7 +3528,7 @@ while ($waiting) {
 }
 ```
 
-يوفّر الصنف `Sleep` مجموعة متنوعة من التوابع التي تتيح لك التعامل مع وحدات زمنية مختلفة:
+يوفّر الصنف `Sleep` مجموعة متنوعة من دوال الصنف (method) التي تتيح لك التعامل مع وحدات زمنية مختلفة:
 
 ```php
 // Return a value after sleeping...
@@ -3559,7 +3559,7 @@ Sleep::sleep(2);
 Sleep::usleep(5000);
 ```
 
-ولدمج وحدات الوقت بسهولة، يمكنك استخدام التابع `and`:
+ولدمج وحدات الوقت بسهولة، يمكنك استخدام الدالة `and`:
 
 ```php
 Sleep::for(1)->second()->and(10)->milliseconds();
@@ -3568,7 +3568,7 @@ Sleep::for(1)->second()->and(10)->milliseconds();
 <a name="testing-sleep"></a>
 #### اختبار Sleep
 
-عند اختبار شيفرة تستخدم الصنف `Sleep` أو دوال الانتظار الأصلية في PHP، يتوقف تنفيذ اختبارك مؤقتًا. وكما تتوقع، يجعل هذا مجموعة اختباراتك أبطأ بكثير. فعلى سبيل المثال، تخيّل أنك تختبر الشيفرة التالية:
+عند اختبار شيفرة تستخدم الصنف (class) `Sleep` أو الدوال (function) الأصلية للانتظار في PHP، يتوقف تنفيذ اختبارك مؤقتًا. وكما تتوقع، يجعل هذا الـ test suite أبطأ بكثير. فعلى سبيل المثال، تخيّل أنك تختبر الشيفرة التالية:
 
 ```php
 $waiting = /* ... */;
@@ -3582,7 +3582,7 @@ while ($waiting) {
 }
 ```
 
-عادةً سيستغرق اختبار هذه الشيفرة ثانية واحدة _على الأقل_. لحسن الحظ، يتيح لنا الصنف `Sleep` استخدام بديل «وهمي» (fake) للانتظار حتى تبقى مجموعة اختباراتنا سريعة:
+عادةً سيستغرق اختبار هذه الشيفرة ثانية واحدة _على الأقل_. لحسن الحظ، يتيح لنا الصنف `Sleep` عمل fake للانتظار حتى يبقى الـ test suite سريعًا:
 
 ```php tab=Pest
 it('waits until ready', function () {
@@ -3601,9 +3601,9 @@ public function test_it_waits_until_ready()
 }
 ```
 
-وعند استخدام بديل وهمي للصنف `Sleep`، يُتجاوز التوقف الفعلي عن التنفيذ، مما يجعل الاختبار أسرع بكثير.
+وعند عمل fake للصنف `Sleep`، يُتجاوز التوقف الفعلي عن التنفيذ، مما يجعل الاختبار أسرع بكثير.
 
-وبعد استخدام بديل وهمي للصنف `Sleep`، يمكنك إجراء تأكيدات (assertions) على فترات «الانتظار» المتوقعة التي كان يجب أن تحدث. ولتوضيح ذلك، تخيّل أننا نختبر شيفرة توقف التنفيذ ثلاث مرات، تزداد مدة كل توقف بمقدار ثانية واحدة. وباستخدام التابع `assertSequence` يمكننا التأكد من أن شيفرتنا «انتظرت» المدة الصحيحة مع إبقاء اختبارنا سريعًا:
+وبعد عمل fake للصنف `Sleep`، يمكنك إجراء assertions على فترات «الانتظار» المتوقعة التي كان يجب أن تحدث. ولتوضيح ذلك، تخيّل أننا نختبر شيفرة توقف التنفيذ ثلاث مرات، تزداد مدة كل توقف بمقدار ثانية واحدة. وباستخدام `assertSequence` يمكننا التأكد من أن شيفرتنا «انتظرت» المدة الصحيحة مع إبقاء اختبارنا سريعًا:
 
 ```php tab=Pest
 it('checks if ready three times', function () {
@@ -3634,7 +3634,7 @@ public function test_it_checks_if_ready_three_times()
 }
 ```
 
-وبالطبع، يوفّر الصنف `Sleep` مجموعة متنوعة من التأكيدات الأخرى التي يمكنك استخدامها عند الاختبار:
+وبالطبع، يوفّر الصنف `Sleep` مجموعة متنوعة من الـ assertions الأخرى التي يمكنك استخدامها عند الاختبار:
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3655,7 +3655,7 @@ Sleep::assertNeverSlept();
 Sleep::assertInsomniac();
 ```
 
-وقد يفيد أحيانًا تنفيذ إجراء كلما حدث انتظار وهمي. ولتحقيق ذلك، يمكنك تمرير دالة رد نداء إلى التابع `whenFakingSleep`. في المثال التالي نستخدم [الدوال المساعدة للتحكم في الوقت](/docs/{{version}}/mocking#interacting-with-time) في Laravel لتقديم الوقت فورًا بمقدار مدة كل انتظار:
+وقد يفيد أحيانًا تنفيذ إجراء كلما حدث انتظار وهمي. ولتحقيق ذلك، يمكنك تمرير callback إلى الدالة `whenFakingSleep`. في المثال التالي نستخدم [الـ helpers الخاصة بالتلاعب بالوقت](/docs/{{version}}/mocking#interacting-with-time) في Laravel لتقديم الوقت فورًا بمقدار مدة كل انتظار:
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3670,7 +3670,7 @@ Sleep::whenFakingSleep(function (Duration $duration) {
 });
 ```
 
-ولأن تقديم الوقت حاجة شائعة، يقبل التابع `fake` الوسيط `syncWithCarbon` للإبقاء على Carbon متزامنًا عند الانتظار داخل الاختبار:
+ولأن تقديم الوقت حاجة شائعة، تقبل الدالة `fake` الوسيط (argument) `syncWithCarbon` للإبقاء على Carbon متزامنًا عند الانتظار داخل الاختبار:
 
 ```php
 Sleep::fake(syncWithCarbon: true);
@@ -3682,16 +3682,16 @@ Sleep::for(1)->second();
 $start->diffForHumans(); // 1 second ago
 ```
 
-يستخدم Laravel الصنف `Sleep` داخليًا كلما أوقف التنفيذ مؤقتًا. فعلى سبيل المثال، تستخدم الدالة المساعدة [retry](#method-retry) الصنف `Sleep` عند الانتظار، مما يحسّن قابلية الاختبار عند استخدامها.
+يستخدم Laravel الصنف `Sleep` داخليًا كلما أوقف التنفيذ مؤقتًا. فعلى سبيل المثال، تستخدم الـ helper [retry](#method-retry) الصنف `Sleep` عند الانتظار، مما يحسّن قابلية الاختبار عند استخدامه.
 
 <a name="timebox"></a>
 ### Timebox
 
-يضمن الصنف `Timebox` في Laravel أن تستغرق دالة رد النداء المعطاة دائمًا مدة ثابتة من الوقت لتنفيذها، حتى لو اكتمل تنفيذها الفعلي أبكر من ذلك. ويفيد هذا خصوصًا في العمليات التشفيرية وفحوص مصادقة المستخدمين، حيث قد يستغل المهاجمون التفاوت في زمن التنفيذ لاستنتاج معلومات حساسة.
+يضمن الصنف (class) `Timebox` في Laravel أن يستغرق الـ callback المعطى دائمًا مدة ثابتة من الوقت لتنفيذه، حتى لو اكتمل تنفيذه الفعلي أبكر من ذلك. ويفيد هذا خصوصًا في العمليات التشفيرية وفحوص المصادقة (authentication) للمستخدمين، حيث قد يستغل المهاجمون التفاوت في زمن التنفيذ لاستنتاج معلومات حساسة.
 
 وإذا تجاوز التنفيذ المدة الثابتة، فلا يكون لـ`Timebox` أي أثر. ويعود إلى المطوّر اختيار مدة ثابتة طويلة بما يكفي لتغطية أسوأ الحالات.
 
-يقبل التابع `call` دالة مغلقة وحدًّا زمنيًا بالميكروثانية، ثم ينفّذ الدالة المغلقة وينتظر حتى انقضاء الحد الزمني:
+تقبل الدالة `call` closure وحدًّا زمنيًا بالميكروثانية، ثم تنفّذ الـ closure وتنتظر حتى انقضاء الحد الزمني:
 
 ```php
 use Illuminate\Support\Timebox;
@@ -3701,14 +3701,14 @@ use Illuminate\Support\Timebox;
 }, microseconds: 10000);
 ```
 
-وإذا رُمي استثناء داخل الدالة المغلقة، فسيحترم هذا الصنف التأخير المحدد ويعيد رمي الاستثناء بعد انقضائه.
+وإذا رُمي استثناء (exception) داخل الـ closure، فسيحترم هذا الصنف التأخير المحدد ويعيد رمي الاستثناء بعد انقضائه.
 
 <a name="uri"></a>
 ### URI
 
-يوفّر الصنف `Uri` في Laravel واجهة مريحة وسلسة (fluent) لإنشاء معرّفات URI والتعامل معها. ويغلّف هذا الصنف الوظائف التي توفّرها حزمة League URI الأساسية، ويتكامل بسلاسة مع نظام التوجيه في Laravel.
+يوفّر الصنف (class) `Uri` في Laravel واجهة (interface) مريحة وسلسة (fluent) لإنشاء معرّفات URI والتعامل معها. ويغلّف هذا الصنف الوظائف التي يوفّرها الـ package League URI الأساسي، ويتكامل بسلاسة مع نظام الـ routing في Laravel.
 
-يمكنك إنشاء نسخة من `Uri` بسهولة باستخدام توابع ساكنة (static):
+يمكنك إنشاء نسخة (instance) من `Uri` بسهولة باستخدام دوال الصنف (method) الثابتة (static):
 
 ```php
 use App\Http\Controllers\UserController;
@@ -3745,7 +3745,7 @@ $uri = Uri::of('https://example.com')
 <a name="inspecting-uris"></a>
 #### فحص معرّفات URI
 
-يتيح لك الصنف `Uri` أيضًا فحص المكوّنات المختلفة لمعرّف URI الأساسي بسهولة:
+يتيح لك الصنف `Uri` أيضًا فحص الـ components المختلفة لمعرّف URI الأساسي بسهولة:
 
 ```php
 $origin = $uri->origin();
@@ -3760,33 +3760,33 @@ $fragment = $uri->fragment();
 ```
 
 <a name="manipulating-query-strings"></a>
-#### التعامل مع سلاسل الاستعلام
+#### التعامل مع الـ query string
 
-يوفّر الصنف `Uri` عدة توابع يمكن استخدامها للتعامل مع سلسلة الاستعلام (query string) في معرّف URI. يمكن استخدام التابع `withQuery` لدمج معاملات إضافية لسلسلة الاستعلام في سلسلة الاستعلام الحالية:
+يوفّر الصنف (class) `Uri` عدة دوال صنف (method) يمكن استخدامها للتعامل مع الـ query string الخاص بمعرّف URI. يمكن استخدام الدالة `withQuery` لدمج معاملات (parameter) إضافية للـ query string في الـ query string الحالي:
 
 ```php
 $uri = $uri->withQuery(['sort' => 'name']);
 ```
 
-ويمكن استخدام التابع `withQueryIfMissing` لدمج معاملات إضافية لسلسلة الاستعلام في سلسلة الاستعلام الحالية إذا لم تكن المفاتيح المعطاة موجودة فيها أصلًا:
+ويمكن استخدام `withQueryIfMissing` لدمج معاملات إضافية للـ query string في الـ query string الحالي إذا لم تكن المفاتيح المعطاة موجودة فيه أصلًا:
 
 ```php
 $uri = $uri->withQueryIfMissing(['page' => 1]);
 ```
 
-ويمكن استخدام التابع `replaceQuery` لاستبدال سلسلة الاستعلام الحالية بالكامل بسلسلة جديدة:
+ويمكن استخدام `replaceQuery` لاستبدال الـ query string الحالي بالكامل بـ query string جديد:
 
 ```php
 $uri = $uri->replaceQuery(['page' => 1]);
 ```
 
-ويمكن استخدام التابع `pushOntoQuery` لدفع معاملات إضافية إلى معامل في سلسلة الاستعلام قيمته مصفوفة:
+ويمكن استخدام `pushOntoQuery` لدفع معاملات إضافية إلى معامل في الـ query string قيمته مصفوفة (array):
 
 ```php
 $uri = $uri->pushOntoQuery('filter', ['active', 'pending']);
 ```
 
-ويمكن استخدام التابع `withoutQuery` لإزالة معاملات من سلسلة الاستعلام:
+ويمكن استخدام `withoutQuery` لإزالة معاملات من الـ query string:
 
 ```php
 $uri = $uri->withoutQuery(['page']);
@@ -3795,7 +3795,7 @@ $uri = $uri->withoutQuery(['page']);
 <a name="generating-responses-from-uris"></a>
 #### توليد الاستجابات من معرّفات URI
 
-يمكن استخدام التابع `redirect` لتوليد نسخة من `RedirectResponse` تشير إلى معرّف URI المعطى:
+يمكن استخدام `redirect` لتوليد نسخة (instance) من `RedirectResponse` تشير إلى معرّف URI المعطى:
 
 ```php
 $uri = Uri::of('https://example.com');
@@ -3803,7 +3803,7 @@ $uri = Uri::of('https://example.com');
 return $uri->redirect();
 ```
 
-أو يمكنك ببساطة إرجاع نسخة `Uri` من مسار أو إجراء متحكّم، فيولّد ذلك تلقائيًا استجابة إعادة توجيه إلى معرّف URI المُرجَع:
+أو يمكنك ببساطة إرجاع نسخة `Uri` من الـ route أو من الـ action الخاص بالـ controller، فيولّد ذلك تلقائيًا استجابة (response) للـ redirect إلى معرّف URI المُرجَع:
 
 ```php
 use Illuminate\Support\Facades\Route;

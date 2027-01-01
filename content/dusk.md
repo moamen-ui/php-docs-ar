@@ -13,13 +13,13 @@
     - [إنشاء المتصفحات](#creating-browsers)
     - [التنقل](#navigation)
     - [تغيير حجم نوافذ المتصفح](#resizing-browser-windows)
-    - [ماكروهات المتصفح](#browser-macros)
+    - [الـ macros في المتصفح](#browser-macros)
     - [المصادقة](#authentication)
-    - [ملفات تعريف الارتباط](#cookies)
+    - [الـ cookies](#cookies)
     - [تنفيذ JavaScript](#executing-javascript)
     - [التقاط لقطة شاشة](#taking-a-screenshot)
-    - [حفظ مخرجات وحدة التحكم على القرص](#storing-console-output-to-disk)
-    - [حفظ مصدر الصفحة على القرص](#storing-page-source-to-disk)
+    - [حفظ مخرجات الـ console على الـ disk](#storing-console-output-to-disk)
+    - [حفظ مصدر الصفحة على الـ disk](#storing-page-source-to-disk)
 - [التفاعل مع العناصر](#interacting-with-elements)
     - [محددات Dusk](#dusk-selectors)
     - [النصوص والقيم والسمات](#text-values-and-attributes)
@@ -34,16 +34,16 @@
     - [حصر نطاق المحددات](#scoping-selectors)
     - [انتظار العناصر](#waiting-for-elements)
     - [تمرير عنصر إلى منطقة العرض](#scrolling-an-element-into-view)
-- [التأكيدات المتاحة](#available-assertions)
+- [الـ assertions المتاحة](#available-assertions)
 - [الصفحات](#pages)
     - [إنشاء الصفحات](#generating-pages)
     - [إعداد الصفحات](#configuring-pages)
     - [الانتقال إلى الصفحات](#navigating-to-pages)
     - [المحددات المختصرة](#shorthand-selectors)
-    - [توابع الصفحة](#page-methods)
-- [المكوّنات](#components)
-    - [إنشاء المكوّنات](#generating-components)
-    - [استخدام المكوّنات](#using-components)
+    - [دوال الصفحة](#page-methods)
+- [الـ components](#components)
+    - [إنشاء الـ components](#generating-components)
+    - [استخدام الـ components](#using-components)
 - [التكامل المستمر](#continuous-integration)
     - [Heroku CI](#running-tests-on-heroku-ci)
     - [Travis CI](#running-tests-on-travis-ci)
@@ -54,29 +54,29 @@
 ## مقدمة
 
 > [!WARNING]
-> يتضمّن [Pest 4](https://pestphp.com/) الآن اختبار المتصفح الآلي، وهو يوفّر تحسينات كبيرة في الأداء وسهولة الاستخدام مقارنةً بـLaravel Dusk. لذا نوصي باستخدام Pest لاختبار المتصفح في المشاريع الجديدة.
+> يتضمّن [Pest 4](https://pestphp.com/) الآن اختبار المتصفح الآلي، وهو يوفّر تحسينات كبيرة في الأداء وسهولة الاستخدام مقارنةً بـ Laravel Dusk. لذا نوصي باستخدام Pest لاختبار المتصفح في المشاريع الجديدة.
 
-يوفّر [Laravel Dusk](https://github.com/laravel/dusk) واجهة برمجية معبّرة وسهلة الاستخدام لأتمتة المتصفح واختباره. افتراضيًا، لا يتطلب Dusk تثبيت JDK أو Selenium على جهازك المحلي. وبدلًا من ذلك، يستخدم Dusk نسخة مستقلة من [ChromeDriver](https://sites.google.com/chromium.org/driver). ومع ذلك، يمكنك استخدام أي مشغّل (driver) آخر متوافق مع Selenium إن شئت.
+يوفّر [Laravel Dusk](https://github.com/laravel/dusk) API معبّرًا وسهل الاستخدام لأتمتة المتصفح واختباره. افتراضيًا، لا يتطلب Dusk تثبيت JDK أو Selenium على جهازك المحلي. وبدلًا من ذلك، يستخدم Dusk نسخة مستقلة من [ChromeDriver](https://sites.google.com/chromium.org/driver). ومع ذلك، يمكنك استخدام أي driver آخر متوافق مع Selenium إن شئت.
 
 <a name="installation"></a>
 ## التثبيت
 
-للبدء، ثبّت [Google Chrome](https://www.google.com/chrome) وأضف التبعية `laravel/dusk` عبر Composer إلى مشروعك:
+للبدء، ثبّت [Google Chrome](https://www.google.com/chrome) وأضف الـ dependency `laravel/dusk` عبر Composer إلى مشروعك:
 
 ```shell
 composer require laravel/dusk --dev
 ```
 
 > [!WARNING]
-> إذا كنت تسجّل مزوّد خدمة Dusk (service provider) يدويًا، فيجب ألا تسجّله **أبدًا** في بيئة الإنتاج، لأن ذلك قد يتيح لأي مستخدم المصادقة في تطبيقك.
+> إذا كنت تسجّل الـ service provider الخاص بـ Dusk يدويًا، فيجب ألا تسجّله **أبدًا** في بيئة الإنتاج، لأن ذلك قد يتيح لأي مستخدم المصادقة (authentication) في تطبيقك.
 
-بعد تثبيت حزمة Dusk، نفّذ أمر Artisan `dusk:install`. سينشئ هذا الأمر المجلد `tests/Browser` واختبارًا تجريبيًا لـDusk، ويثبّت الملف التنفيذي لـChrome Driver المناسب لنظام التشغيل لديك:
+بعد تثبيت الـ package الخاص بـ Dusk، نفّذ أمر Artisan `dusk:install`. سينشئ هذا الأمر المجلد `tests/Browser` واختبارًا تجريبيًا لـ Dusk، ويثبّت الملف التنفيذي لـ Chrome Driver المناسب لنظام التشغيل لديك:
 
 ```shell
 php artisan dusk:install
 ```
 
-بعد ذلك، عيّن متغير البيئة `APP_URL` في ملف `.env` الخاص بتطبيقك. يجب أن تطابق قيمته رابط URL الذي تستخدمه للوصول إلى تطبيقك في المتصفح.
+بعد ذلك، عيّن متغير البيئة (environment variable) `APP_URL` في ملف `.env` الخاص بتطبيقك. يجب أن تطابق قيمته رابط URL الذي تستخدمه للوصول إلى تطبيقك في المتصفح.
 
 > [!NOTE]
 > إذا كنت تستخدم [Laravel Sail](/docs/{{version}}/sail) لإدارة بيئة التطوير المحلية، فراجع أيضًا توثيق Sail الخاص بـ[إعداد اختبارات Dusk وتشغيلها](/docs/{{version}}/sail#laravel-dusk).
@@ -106,9 +106,9 @@ php artisan dusk:chrome-driver --detect
 <a name="using-other-browsers"></a>
 ### استخدام متصفحات أخرى
 
-افتراضيًا، يستخدم Dusk متصفح Google Chrome ونسخة مستقلة من [ChromeDriver](https://sites.google.com/chromium.org/driver) لتشغيل اختبارات المتصفح. ومع ذلك، يمكنك تشغيل خادم Selenium خاص بك وتشغيل اختباراتك على أي متصفح تريده.
+افتراضيًا، يستخدم Dusk متصفح Google Chrome ونسخة مستقلة من [ChromeDriver](https://sites.google.com/chromium.org/driver) لتشغيل اختبارات المتصفح. ومع ذلك، يمكنك تشغيل خادم (server) Selenium خاص بك وتشغيل اختباراتك على أي متصفح تريده.
 
-للبدء، افتح الملف `tests/DuskTestCase.php`، وهو صنف الاختبار الأساسي لـDusk في تطبيقك. يمكنك داخل هذا الملف إزالة استدعاء التابع `startChromeDriver`. سيمنع ذلك Dusk من تشغيل ChromeDriver تلقائيًا:
+للبدء، افتح الملف `tests/DuskTestCase.php`، وهو صنف (class) الاختبار الأساسي لـ Dusk في تطبيقك. يمكنك داخل هذا الملف إزالة استدعاء الدالة `startChromeDriver`. سيمنع ذلك Dusk من تشغيل ChromeDriver تلقائيًا:
 
 ```php
 /**
@@ -122,7 +122,7 @@ public static function prepare(): void
 }
 ```
 
-بعد ذلك، يمكنك تعديل التابع `driver` ليتصل برابط URL والمنفذ اللذين تختارهما. كما يمكنك تعديل «القدرات المطلوبة» (desired capabilities) التي تُمرَّر إلى WebDriver:
+بعد ذلك، يمكنك تعديل الدالة `driver` ليتصل برابط URL والمنفذ اللذين تختارهما. كما يمكنك تعديل «القدرات المطلوبة» (desired capabilities) التي تُمرَّر إلى WebDriver:
 
 ```php
 use Facebook\WebDriver\Remote\RemoteWebDriver;
@@ -153,12 +153,12 @@ php artisan dusk:make LoginTest
 <a name="resetting-the-database-after-each-test"></a>
 ### إعادة ضبط قاعدة البيانات بعد كل اختبار
 
-تتفاعل معظم الاختبارات التي تكتبها مع صفحات تجلب البيانات من قاعدة بيانات تطبيقك؛ ومع ذلك، يجب ألا تستخدم اختبارات Dusk السمة (trait) `RefreshDatabase` أبدًا. تعتمد السمة `RefreshDatabase` على معاملات (transactions) قاعدة البيانات، وهذه لا تنطبق ولا تتوفر عبر طلبات HTTP. وبدلًا من ذلك، لديك خياران: السمة `DatabaseMigrations` والسمة `DatabaseTruncation`.
+تتفاعل معظم الاختبارات التي تكتبها مع صفحات تجلب البيانات من قاعدة بيانات تطبيقك؛ ومع ذلك، يجب ألا تستخدم اختبارات Dusk الـ trait `RefreshDatabase` أبدًا. يعتمد الـ trait `RefreshDatabase` على الـ transactions في قاعدة البيانات، وهذه لا تنطبق ولا تتوفر عبر طلبات (request) HTTP. وبدلًا من ذلك، لديك خياران: الـ trait `DatabaseMigrations` والـ trait `DatabaseTruncation`.
 
 <a name="reset-migrations"></a>
-#### استخدام تهجيرات قاعدة البيانات
+#### استخدام الـ migrations في قاعدة البيانات
 
-تشغّل السمة (trait) `DatabaseMigrations` تهجيرات (migrations) قاعدة بياناتك قبل كل اختبار. لكن حذف جداول قاعدة البيانات وإعادة إنشائها لكل اختبار أبطأ عادةً من تفريغ الجداول:
+يشغّل الـ trait `DatabaseMigrations` الـ migrations الخاصة بقاعدة بياناتك قبل كل اختبار. لكن حذف جداول قاعدة البيانات وإعادة إنشائها لكل اختبار أبطأ عادةً من تفريغ الجداول:
 
 ```php tab=Pest
 <?php
@@ -193,7 +193,7 @@ class ExampleTest extends DuskTestCase
 <a name="reset-truncation"></a>
 #### استخدام تفريغ قاعدة البيانات
 
-تشغّل السمة (trait) `DatabaseTruncation` تهجيرات قاعدة بياناتك في أول اختبار للتأكد من إنشاء جداولها بشكل صحيح. أما في الاختبارات اللاحقة، فتُفرَّغ جداول قاعدة البيانات فقط، مما يوفّر سرعة أكبر من إعادة تشغيل جميع التهجيرات:
+يشغّل الـ trait `DatabaseTruncation` الـ migrations الخاصة بقاعدة بياناتك في أول اختبار للتأكد من إنشاء جداولها بشكل صحيح. أما في الاختبارات اللاحقة، فتُفرَّغ جداول قاعدة البيانات فقط، مما يوفّر سرعة أكبر من إعادة تشغيل جميع الـ migrations:
 
 ```php tab=Pest
 <?php
@@ -223,10 +223,10 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-افتراضيًا، تفرّغ هذه السمة (trait) جميع الجداول باستثناء الجدول `migrations`. وإذا أردت تخصيص الجداول التي يجب تفريغها، فيمكنك تعريف الخاصية `$tablesToTruncate` في صنف الاختبار:
+افتراضيًا، يفرّغ هذا الـ trait جميع الجداول باستثناء الجدول `migrations`. وإذا أردت تخصيص الجداول التي يجب تفريغها، فيمكنك تعريف الخاصية `$tablesToTruncate` في صنف (class) الاختبار:
 
 > [!NOTE]
-> إذا كنت تستخدم Pest، فعرّف الخصائص أو التوابع في الصنف الأساسي `DuskTestCase` أو في أي صنف يرثه ملف الاختبار.
+> إذا كنت تستخدم Pest، فعرّف الخصائص (property) أو الدوال في الصنف الأساسي `DuskTestCase` أو في أي صنف يرثه ملف الاختبار.
 
 ```php
 /**
@@ -259,7 +259,7 @@ protected $exceptTables = ['users'];
 protected $connectionsToTruncate = ['mysql'];
 ```
 
-وإذا أردت تنفيذ شيفرة قبل تفريغ قاعدة البيانات أو بعده، فيمكنك تعريف التابع `beforeTruncatingDatabase` أو `afterTruncatingDatabase` في صنف الاختبار:
+وإذا أردت تنفيذ شيفرة قبل تفريغ قاعدة البيانات أو بعده، فيمكنك تعريف الدالة `beforeTruncatingDatabase` أو `afterTruncatingDatabase` في صنف الاختبار:
 
 ```php
 /**
@@ -294,7 +294,7 @@ php artisan dusk
 php artisan dusk:fails
 ```
 
-يقبل الأمر `dusk` أي وسيط يقبله عادةً مشغّل اختبارات Pest / PHPUnit، مثل تشغيل اختبارات [مجموعة](https://docs.phpunit.de/en/10.5/annotations.html#group) معينة فقط:
+يقبل الأمر `dusk` أي وسيط (argument) يقبله عادةً مشغّل اختبارات Pest / PHPUnit، مثل تشغيل اختبارات [مجموعة](https://docs.phpunit.de/en/10.5/annotations.html#group) معينة فقط:
 
 ```shell
 php artisan dusk --group=foo
@@ -320,7 +320,7 @@ public static function prepare(): void
 }
 ```
 
-بالإضافة إلى ذلك، إذا شغّلت ChromeDriver على منفذ غير 9515، فعدّل التابع `driver` في الصنف نفسه ليعكس المنفذ الصحيح:
+بالإضافة إلى ذلك، إذا شغّلت ChromeDriver على منفذ غير 9515، فعدّل الدالة `driver` في الصنف (class) نفسه ليعكس المنفذ الصحيح:
 
 ```php
 use Facebook\WebDriver\Remote\RemoteWebDriver;
@@ -349,7 +349,7 @@ protected function driver(): RemoteWebDriver
 <a name="creating-browsers"></a>
 ### إنشاء المتصفحات
 
-للبدء، لنكتب اختبارًا يتحقق من إمكانية تسجيل الدخول إلى تطبيقنا. بعد إنشاء الاختبار، يمكننا تعديله ليتنقل إلى صفحة تسجيل الدخول، ثم يدخل بعض بيانات الاعتماد، وينقر الزر «Login». لإنشاء نسخة متصفح، يمكنك استدعاء التابع `browse` من داخل اختبار Dusk:
+للبدء، لنكتب اختبارًا يتحقق من إمكانية تسجيل الدخول إلى تطبيقنا. بعد إنشاء الاختبار، يمكننا تعديله ليتنقل إلى صفحة تسجيل الدخول، ثم يدخل بعض بيانات الاعتماد، وينقر الزر «Login». لإنشاء نسخة (instance) متصفح، يمكنك استدعاء الدالة `browse` من داخل اختبار Dusk:
 
 ```php tab=Pest
 <?php
@@ -408,12 +408,12 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-كما ترى في المثال أعلاه، يقبل التابع `browse` دالة مغلقة (closure). سيمرّر Dusk نسخة المتصفح تلقائيًا إلى هذه الدالة، وهي الكائن الرئيسي الذي تتفاعل به مع تطبيقك وتجري عليه التأكيدات (assertions).
+كما ترى في المثال أعلاه، تقبل الدالة `browse` closure. سيمرّر Dusk نسخة المتصفح تلقائيًا إلى هذا الـ closure، وهي الكائن (object) الرئيسي الذي تتفاعل به مع تطبيقك وتجري عليه الـ assertions.
 
 <a name="creating-multiple-browsers"></a>
 #### إنشاء عدة متصفحات
 
-قد تحتاج أحيانًا إلى عدة متصفحات لتنفيذ اختبار ما بشكل صحيح. فمثلًا، قد تحتاج إلى عدة متصفحات لاختبار شاشة دردشة تتفاعل مع websockets. لإنشاء عدة متصفحات، أضف ببساطة مزيدًا من وسائط المتصفح إلى توقيع الدالة المغلقة الممرَّرة إلى التابع `browse`:
+قد تحتاج أحيانًا إلى عدة متصفحات لتنفيذ اختبار ما بشكل صحيح. فمثلًا، قد تحتاج إلى عدة متصفحات لاختبار شاشة دردشة تتفاعل مع websockets. لإنشاء عدة متصفحات، أضف ببساطة مزيدًا من وسائط (argument) المتصفح إلى توقيع الـ closure الممرَّر إلى الدالة `browse`:
 
 ```php
 $this->browse(function (Browser $first, Browser $second) {
@@ -435,19 +435,19 @@ $this->browse(function (Browser $first, Browser $second) {
 <a name="navigation"></a>
 ### التنقل
 
-يمكن استخدام التابع `visit` للانتقال إلى URI معين داخل تطبيقك:
+يمكن استخدام الدالة `visit` للانتقال إلى URI معين داخل تطبيقك:
 
 ```php
 $browser->visit('/login');
 ```
 
-يمكنك استخدام التابع `visitRoute` للانتقال إلى [مسار مسمّى](/docs/{{version}}/routing#named-routes):
+يمكنك استخدام الدالة `visitRoute` للانتقال إلى الـ [named route](/docs/{{version}}/routing#named-routes):
 
 ```php
 $browser->visitRoute($routeName, $parameters);
 ```
 
-يمكنك التنقل «للخلف» و«للأمام» باستخدام التابعين `back` و`forward`:
+يمكنك التنقل «للخلف» و«للأمام» باستخدام الدالتين `back` و`forward`:
 
 ```php
 $browser->back();
@@ -455,7 +455,7 @@ $browser->back();
 $browser->forward();
 ```
 
-ويمكنك استخدام التابع `refresh` لتحديث الصفحة:
+ويمكنك استخدام الدالة `refresh` لتحديث الصفحة:
 
 ```php
 $browser->refresh();
@@ -464,40 +464,40 @@ $browser->refresh();
 <a name="resizing-browser-windows"></a>
 ### تغيير حجم نوافذ المتصفح
 
-يمكنك استخدام التابع `resize` لضبط حجم نافذة المتصفح:
+يمكنك استخدام الدالة `resize` لضبط حجم نافذة المتصفح:
 
 ```php
 $browser->resize(1920, 1080);
 ```
 
-ويمكن استخدام التابع `maximize` لتكبير نافذة المتصفح إلى أقصى حجم:
+ويمكن استخدام الدالة `maximize` لتكبير نافذة المتصفح إلى أقصى حجم:
 
 ```php
 $browser->maximize();
 ```
 
-ويغيّر التابع `fitContent` حجم نافذة المتصفح ليطابق حجم محتواها:
+وتغيّر الدالة `fitContent` حجم نافذة المتصفح ليطابق حجم محتواها:
 
 ```php
 $browser->fitContent();
 ```
 
-عند فشل اختبار ما، سيغيّر Dusk حجم المتصفح تلقائيًا ليناسب المحتوى قبل التقاط لقطة الشاشة. ويمكنك تعطيل هذه الميزة باستدعاء التابع `disableFitOnFailure` داخل اختبارك:
+عند فشل اختبار ما، سيغيّر Dusk حجم المتصفح تلقائيًا ليناسب المحتوى قبل التقاط لقطة الشاشة. ويمكنك تعطيل هذه الميزة باستدعاء الدالة `disableFitOnFailure` داخل اختبارك:
 
 ```php
 $browser->disableFitOnFailure();
 ```
 
-يمكنك استخدام التابع `move` لنقل نافذة المتصفح إلى موضع مختلف على شاشتك:
+يمكنك استخدام الدالة `move` لنقل نافذة المتصفح إلى موضع مختلف على شاشتك:
 
 ```php
 $browser->move($x = 100, $y = 100);
 ```
 
 <a name="browser-macros"></a>
-### ماكروهات المتصفح
+### الـ macros في المتصفح
 
-إذا أردت تعريف تابع متصفح مخصص يمكنك إعادة استخدامه في اختبارات متنوعة، فيمكنك استخدام التابع `macro` في الصنف `Browser`. وعادةً يجب استدعاء هذا التابع من التابع `boot` في [مزوّد خدمة](/docs/{{version}}/providers):
+إذا أردت تعريف دالة (method) متصفح مخصصة يمكنك إعادة استخدامها في اختبارات متنوعة، فيمكنك استخدام الدالة `macro` في الصنف `Browser`. وعادةً يجب استدعاء هذه الدالة من الدالة `boot` في الـ [service provider](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -523,7 +523,7 @@ class DuskServiceProvider extends ServiceProvider
 }
 ```
 
-تقبل الدالة `macro` اسمًا وسيطًا أول ودالة مغلقة وسيطًا ثانيًا. ستُنفَّذ الدالة المغلقة الخاصة بالماكرو عند استدعاء الماكرو كتابع على نسخة من `Browser`:
+تقبل الدالة `macro` الاسم وسيطًا (argument) أول والـ closure وسيطًا ثانيًا. سيُنفَّذ الـ closure الخاص بالـ macro عند استدعاء الـ macro كدالة على نسخة (instance) من `Browser`:
 
 ```php
 $this->browse(function (Browser $browser) use ($user) {
@@ -536,7 +536,7 @@ $this->browse(function (Browser $browser) use ($user) {
 <a name="authentication"></a>
 ### المصادقة
 
-غالبًا ما ستختبر صفحات تتطلب المصادقة. يمكنك استخدام التابع `loginAs` في Dusk لتجنّب التفاعل مع شاشة تسجيل الدخول في تطبيقك في كل اختبار. يقبل التابع `loginAs` مفتاحًا أساسيًا مرتبطًا بنموذجك القابل للمصادقة، أو نسخة من هذا النموذج:
+غالبًا ما ستختبر صفحات تتطلب المصادقة (authentication). يمكنك استخدام الدالة `loginAs` في Dusk لتجنّب التفاعل مع شاشة تسجيل الدخول في تطبيقك في كل اختبار. تقبل الدالة `loginAs` مفتاحًا أساسيًا مرتبطًا بالـ model القابل للمصادقة، أو نسخة (instance) من هذا الـ model:
 
 ```php
 use App\Models\User;
@@ -549,12 +549,12 @@ $this->browse(function (Browser $browser) {
 ```
 
 > [!WARNING]
-> بعد استخدام التابع `loginAs`، ستبقى جلسة المستخدم محفوظة في جميع الاختبارات داخل الملف.
+> بعد استخدام الدالة `loginAs`، سيبقى الـ session الخاص بالمستخدم محفوظًا في جميع الاختبارات داخل الملف.
 
 <a name="cookies"></a>
-### ملفات تعريف الارتباط
+### الـ cookies
 
-يمكنك استخدام التابع `cookie` لجلب قيمة ملف تعريف ارتباط (cookie) مشفّر أو تعيينها. افتراضيًا، تكون جميع ملفات تعريف الارتباط التي ينشئها Laravel مشفّرة:
+يمكنك استخدام الدالة `cookie` لجلب قيمة cookie مشفّر أو تعيينها. افتراضيًا، تكون جميع الـ cookies التي ينشئها Laravel مشفّرة:
 
 ```php
 $browser->cookie('name');
@@ -562,7 +562,7 @@ $browser->cookie('name');
 $browser->cookie('name', 'Taylor');
 ```
 
-ويمكنك استخدام التابع `plainCookie` لجلب قيمة ملف تعريف ارتباط غير مشفّر أو تعيينها:
+ويمكنك استخدام الدالة `plainCookie` لجلب قيمة cookie غير مشفّر أو تعيينها:
 
 ```php
 $browser->plainCookie('name');
@@ -570,7 +570,7 @@ $browser->plainCookie('name');
 $browser->plainCookie('name', 'Taylor');
 ```
 
-ويمكنك استخدام التابع `deleteCookie` لحذف ملف تعريف الارتباط المحدد:
+ويمكنك استخدام الدالة `deleteCookie` لحذف الـ cookie المحدد:
 
 ```php
 $browser->deleteCookie('name');
@@ -579,7 +579,7 @@ $browser->deleteCookie('name');
 <a name="executing-javascript"></a>
 ### تنفيذ JavaScript
 
-يمكنك استخدام التابع `script` لتنفيذ أي عبارات JavaScript تريدها داخل المتصفح:
+يمكنك استخدام الدالة `script` لتنفيذ أي عبارات JavaScript تريدها داخل المتصفح:
 
 ```php
 $browser->script('document.documentElement.scrollTop = 0');
@@ -595,37 +595,37 @@ $output = $browser->script('return window.location.pathname');
 <a name="taking-a-screenshot"></a>
 ### التقاط لقطة شاشة
 
-يمكنك استخدام التابع `screenshot` لالتقاط لقطة شاشة وحفظها بالاسم المحدد. تُحفظ جميع لقطات الشاشة في المجلد `tests/Browser/screenshots`:
+يمكنك استخدام الدالة `screenshot` لالتقاط لقطة شاشة وحفظها بالاسم المحدد. تُحفظ جميع لقطات الشاشة في المجلد `tests/Browser/screenshots`:
 
 ```php
 $browser->screenshot('filename');
 ```
 
-يمكن استخدام التابع `responsiveScreenshots` لالتقاط سلسلة من لقطات الشاشة عند نقاط توقف (breakpoints) مختلفة:
+يمكن استخدام الدالة `responsiveScreenshots` لالتقاط سلسلة من لقطات الشاشة عند نقاط توقف (breakpoints) مختلفة:
 
 ```php
 $browser->responsiveScreenshots('filename');
 ```
 
-ويمكن استخدام التابع `screenshotElement` لالتقاط لقطة شاشة لعنصر محدد في الصفحة:
+ويمكن استخدام الدالة `screenshotElement` لالتقاط لقطة شاشة لعنصر محدد في الصفحة:
 
 ```php
 $browser->screenshotElement('#selector', 'filename');
 ```
 
 <a name="storing-console-output-to-disk"></a>
-### حفظ مخرجات وحدة التحكم على القرص
+### حفظ مخرجات الـ console على الـ disk
 
-يمكنك استخدام التابع `storeConsoleLog` لكتابة مخرجات وحدة تحكم المتصفح الحالي على القرص بالاسم المحدد. تُحفظ مخرجات وحدة التحكم في المجلد `tests/Browser/console`:
+يمكنك استخدام الدالة `storeConsoleLog` لكتابة مخرجات الـ console في المتصفح الحالي على الـ disk بالاسم المحدد. تُحفظ مخرجات الـ console في المجلد `tests/Browser/console`:
 
 ```php
 $browser->storeConsoleLog('filename');
 ```
 
 <a name="storing-page-source-to-disk"></a>
-### حفظ مصدر الصفحة على القرص
+### حفظ مصدر الصفحة على الـ disk
 
-يمكنك استخدام التابع `storeSource` لكتابة مصدر الصفحة الحالية على القرص بالاسم المحدد. يُحفظ مصدر الصفحة في المجلد `tests/Browser/source`:
+يمكنك استخدام الدالة `storeSource` لكتابة مصدر الصفحة الحالية على الـ disk بالاسم المحدد. يُحفظ مصدر الصفحة في المجلد `tests/Browser/source`:
 
 ```php
 $browser->storeSource('filename');
@@ -637,7 +637,7 @@ $browser->storeSource('filename');
 <a name="dusk-selectors"></a>
 ### محددات Dusk
 
-يُعدّ اختيار محددات CSS جيدة للتفاعل مع العناصر من أصعب أجزاء كتابة اختبارات Dusk. فمع مرور الوقت، قد تتسبب تغييرات الواجهة الأمامية في كسر اختباراتك إذا كانت تعتمد على محددات CSS مثل التالي:
+يُعدّ اختيار محددات CSS جيدة للتفاعل مع العناصر من أصعب أجزاء كتابة اختبارات Dusk. فمع مرور الوقت، قد تتسبب تغييرات الـ frontend في كسر اختباراتك إذا كانت تعتمد على محددات CSS مثل التالي:
 
 ```html
 // HTML...
@@ -665,7 +665,7 @@ $browser->click('.login-page .container div > button');
 $browser->click('@login-button');
 ```
 
-وإذا رغبت، يمكنك تخصيص سمة HTML التي يستخدمها محدد Dusk عبر التابع `selectorHtmlAttribute`. وعادةً يجب استدعاء هذا التابع من التابع `boot` في `AppServiceProvider` الخاص بتطبيقك:
+وإذا رغبت، يمكنك تخصيص سمة (attribute) HTML التي يستخدمها محدد Dusk عبر الدالة `selectorHtmlAttribute`. وعادةً يجب استدعاء هذه الدالة من الدالة `boot` في `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Laravel\Dusk\Dusk;
@@ -679,7 +679,7 @@ Dusk::selectorHtmlAttribute('data-dusk');
 <a name="retrieving-setting-values"></a>
 #### جلب القيم وتعيينها
 
-يوفّر Dusk عدة توابع للتفاعل مع القيمة الحالية للعناصر في الصفحة ونصها المعروض وسماتها. فمثلًا، للحصول على «قيمة» عنصر يطابق محدد CSS أو محدد Dusk معينًا، استخدم التابع `value`:
+يوفّر Dusk عدة دوال للتفاعل مع القيمة الحالية للعناصر في الصفحة ونصها المعروض وسماتها (attribute). فمثلًا، للحصول على «قيمة» عنصر يطابق محدد CSS أو محدد Dusk معينًا، استخدم الدالة `value`:
 
 ```php
 // Retrieve the value...
@@ -689,7 +689,7 @@ $value = $browser->value('selector');
 $browser->value('selector', 'value');
 ```
 
-ويمكنك استخدام التابع `inputValue` للحصول على «قيمة» عنصر إدخال له اسم حقل معين:
+ويمكنك استخدام الدالة `inputValue` للحصول على «قيمة» عنصر إدخال له اسم حقل معين:
 
 ```php
 $value = $browser->inputValue('field');
@@ -698,7 +698,7 @@ $value = $browser->inputValue('field');
 <a name="retrieving-text"></a>
 #### جلب النص
 
-يمكن استخدام التابع `text` لجلب النص المعروض لعنصر يطابق المحدد المعطى:
+يمكن استخدام الدالة `text` لجلب النص المعروض لعنصر يطابق المحدد المعطى:
 
 ```php
 $text = $browser->text('selector');
@@ -707,7 +707,7 @@ $text = $browser->text('selector');
 <a name="retrieving-attributes"></a>
 #### جلب السمات
 
-أخيرًا، يمكن استخدام التابع `attribute` لجلب قيمة سمة لعنصر يطابق المحدد المعطى:
+أخيرًا، يمكن استخدام الدالة `attribute` لجلب قيمة سمة (attribute) لعنصر يطابق المحدد المعطى:
 
 ```php
 $attribute = $browser->attribute('selector', 'value');
@@ -719,28 +719,28 @@ $attribute = $browser->attribute('selector', 'value');
 <a name="typing-values"></a>
 #### كتابة القيم
 
-يوفّر Dusk مجموعة متنوعة من التوابع للتفاعل مع النماذج (forms) وعناصر الإدخال. لنبدأ بمثال على كتابة نص في حقل إدخال:
+يوفّر Dusk مجموعة متنوعة من الدوال للتفاعل مع النماذج (forms) وعناصر الإدخال. لنبدأ بمثال على كتابة نص في حقل إدخال:
 
 ```php
 $browser->type('email', 'taylor@laravel.com');
 ```
 
-لاحظ أنه رغم أن التابع `type` يقبل محدد CSS عند الحاجة، فإننا لسنا ملزمين بتمريره إليه. فإذا لم يُمرَّر محدد CSS، سيبحث Dusk عن حقل `input` أو `textarea` يحمل السمة `name` المعطاة.
+لاحظ أنه رغم أن الدالة `type` تقبل محدد CSS عند الحاجة، فإننا لسنا ملزمين بتمريره إليه. فإذا لم يُمرَّر محدد CSS، سيبحث Dusk عن حقل `input` أو `textarea` يحمل السمة `name` المعطاة.
 
-لإلحاق نص بحقل دون مسح محتواه، يمكنك استخدام التابع `append`:
+لإلحاق نص بحقل دون مسح محتواه، يمكنك استخدام الدالة `append`:
 
 ```php
 $browser->type('tags', 'foo')
     ->append('tags', ', bar, baz');
 ```
 
-ويمكنك مسح قيمة حقل إدخال باستخدام التابع `clear`:
+ويمكنك مسح قيمة حقل إدخال باستخدام الدالة `clear`:
 
 ```php
 $browser->clear('email');
 ```
 
-ويمكنك أن تطلب من Dusk الكتابة ببطء باستخدام التابع `typeSlowly`. افتراضيًا، يتوقف Dusk 100 مللي ثانية بين كل ضغطة مفتاح وأخرى. ولتخصيص المدة بين الضغطات، مرّر عدد المللي ثانية المناسب وسيطًا ثالثًا إلى التابع:
+ويمكنك أن تطلب من Dusk الكتابة ببطء باستخدام الدالة `typeSlowly`. افتراضيًا، يتوقف Dusk 100 مللي ثانية بين كل ضغطة مفتاح وأخرى. ولتخصيص المدة بين الضغطات، مرّر عدد المللي ثانية المناسب وسيطًا (argument) ثالثًا إلى الدالة:
 
 ```php
 $browser->typeSlowly('mobile', '+1 (202) 555-5555');
@@ -748,7 +748,7 @@ $browser->typeSlowly('mobile', '+1 (202) 555-5555');
 $browser->typeSlowly('mobile', '+1 (202) 555-5555', 300);
 ```
 
-ويمكنك استخدام التابع `appendSlowly` لإلحاق النص ببطء:
+ويمكنك استخدام الدالة `appendSlowly` لإلحاق النص ببطء:
 
 ```php
 $browser->type('tags', 'foo')
@@ -758,19 +758,19 @@ $browser->type('tags', 'foo')
 <a name="dropdowns"></a>
 #### القوائم المنسدلة
 
-لاختيار قيمة متاحة في عنصر `select`، يمكنك استخدام التابع `select`. وكما هو الحال مع التابع `type`، لا يتطلب التابع `select` محدد CSS كاملًا. وعند تمرير قيمة إلى التابع `select`، يجب أن تمرّر قيمة الخيار الفعلية لا النص المعروض:
+لاختيار قيمة متاحة في عنصر `select`، يمكنك استخدام الدالة `select`. وكما هو الحال مع الدالة `type`، لا تتطلب الدالة `select` محدد CSS كاملًا. وعند تمرير قيمة إلى الدالة `select`، يجب أن تمرّر قيمة الخيار الفعلية لا النص المعروض:
 
 ```php
 $browser->select('size', 'Large');
 ```
 
-يمكنك اختيار خيار عشوائي بحذف الوسيط الثاني:
+يمكنك اختيار خيار عشوائي بحذف الوسيط (argument) الثاني:
 
 ```php
 $browser->select('size');
 ```
 
-وبتمرير مصفوفة وسيطًا ثانيًا إلى التابع `select`، يمكنك أن تطلب منه اختيار عدة خيارات:
+وبتمرير مصفوفة (array) وسيطًا ثانيًا إلى الدالة `select`، يمكنك أن تطلب منه اختيار عدة خيارات:
 
 ```php
 $browser->select('categories', ['Art', 'Music']);
@@ -779,13 +779,13 @@ $browser->select('categories', ['Art', 'Music']);
 <a name="checkboxes"></a>
 #### مربعات الاختيار
 
-لتحديد مربع اختيار (checkbox)، يمكنك استخدام التابع `check`. وكما في كثير من توابع الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن مربع اختيار له السمة `name` المطابقة:
+لتحديد مربع اختيار (checkbox)، يمكنك استخدام الدالة `check`. وكما في كثير من دوال الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن مربع اختيار له السمة `name` المطابقة:
 
 ```php
 $browser->check('terms');
 ```
 
-ويمكن استخدام التابع `uncheck` لإلغاء تحديد مربع الاختيار:
+ويمكن استخدام الدالة `uncheck` لإلغاء تحديد مربع الاختيار:
 
 ```php
 $browser->uncheck('terms');
@@ -794,7 +794,7 @@ $browser->uncheck('terms');
 <a name="radio-buttons"></a>
 #### أزرار الاختيار
 
-لاختيار أحد خيارات حقل `radio`، يمكنك استخدام التابع `radio`. وكما في كثير من توابع الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن حقل `radio` له السمتان `name` و`value` المطابقتان:
+لاختيار أحد خيارات حقل `radio`، يمكنك استخدام الدالة `radio`. وكما في كثير من دوال الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن حقل `radio` له السمتان `name` و`value` المطابقتان:
 
 ```php
 $browser->radio('size', 'large');
@@ -803,25 +803,25 @@ $browser->radio('size', 'large');
 <a name="attaching-files"></a>
 ### إرفاق الملفات
 
-يمكن استخدام التابع `attach` لإرفاق ملف بعنصر إدخال من نوع `file`. وكما في كثير من توابع الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن حقل `file` له السمة `name` المطابقة:
+يمكن استخدام الدالة `attach` لإرفاق ملف بعنصر إدخال من نوع `file`. وكما في كثير من دوال الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن حقل `file` له السمة `name` المطابقة:
 
 ```php
 $browser->attach('photo', __DIR__.'/photos/mountains.png');
 ```
 
 > [!WARNING]
-> تتطلب دالة الإرفاق تثبيت امتداد PHP المسمى `Zip` وتفعيله على خادمك.
+> تتطلب دالة (function) الإرفاق تثبيت امتداد PHP المسمى `Zip` وتفعيله على خادمك (server).
 
 <a name="pressing-buttons"></a>
 ### الضغط على الأزرار
 
-يمكن استخدام التابع `press` للنقر على عنصر زر في الصفحة. يمكن أن يكون الوسيط الممرَّر إلى التابع `press` النص المعروض على الزر أو محدد CSS / Dusk:
+يمكن استخدام الدالة `press` للنقر على عنصر زر في الصفحة. يمكن أن يكون الوسيط (argument) الممرَّر إلى الدالة `press` النص المعروض على الزر أو محدد CSS / Dusk:
 
 ```php
 $browser->press('Login');
 ```
 
-عند إرسال النماذج، تعطّل كثير من التطبيقات زر الإرسال بعد الضغط عليه ثم تعيد تفعيله عند اكتمال طلب HTTP الخاص بإرسال النموذج. وللضغط على زر ثم انتظار إعادة تفعيله، يمكنك استخدام التابع `pressAndWaitFor`:
+عند إرسال النماذج، تعطّل كثير من التطبيقات زر الإرسال بعد الضغط عليه ثم تعيد تفعيله عند اكتمال طلب (request) HTTP الخاص بإرسال النموذج. وللضغط على زر ثم انتظار إعادة تفعيله، يمكنك استخدام الدالة `pressAndWaitFor`:
 
 ```php
 // Press the button and wait a maximum of 5 seconds for it to be enabled...
@@ -834,13 +834,13 @@ $browser->pressAndWaitFor('Save', 1);
 <a name="clicking-links"></a>
 ### النقر على الروابط
 
-للنقر على رابط، يمكنك استخدام التابع `clickLink` في نسخة المتصفح. ينقر التابع `clickLink` على الرابط الذي يحمل النص المعروض المعطى:
+للنقر على رابط، يمكنك استخدام الدالة `clickLink` في نسخة (instance) المتصفح. تنقر الدالة `clickLink` على الرابط الذي يحمل النص المعروض المعطى:
 
 ```php
 $browser->clickLink($linkText);
 ```
 
-يمكنك استخدام التابع `seeLink` لمعرفة ما إذا كان رابط يحمل النص المعروض المعطى ظاهرًا في الصفحة:
+يمكنك استخدام الدالة `seeLink` لمعرفة ما إذا كان رابط يحمل النص المعروض المعطى ظاهرًا في الصفحة:
 
 ```php
 if ($browser->seeLink($linkText)) {
@@ -849,30 +849,30 @@ if ($browser->seeLink($linkText)) {
 ```
 
 > [!WARNING]
-> تتفاعل هذه التوابع مع jQuery. وإذا لم يكن jQuery متاحًا في الصفحة، فسيحقنه Dusk فيها تلقائيًا ليكون متاحًا طوال مدة الاختبار.
+> تتفاعل هذه الدوال مع jQuery. وإذا لم يكن jQuery متاحًا في الصفحة، فسيحقنه Dusk فيها تلقائيًا ليكون متاحًا طوال مدة الاختبار.
 
 <a name="using-the-keyboard"></a>
 ### استخدام لوحة المفاتيح
 
-يتيح لك التابع `keys` تمرير تسلسلات إدخال أكثر تعقيدًا إلى عنصر معين مما يسمح به التابع `type` عادةً. فمثلًا، يمكنك أن تطلب من Dusk إبقاء مفاتيح التعديل (modifier keys) مضغوطة أثناء إدخال القيم. في هذا المثال، سيبقى المفتاح `shift` مضغوطًا أثناء إدخال `taylor` في العنصر الذي يطابق المحدد المعطى. وبعد كتابة `taylor`، ستُكتب `swift` دون أي مفاتيح تعديل:
+تتيح لك الدالة `keys` تمرير تسلسلات إدخال أكثر تعقيدًا إلى عنصر معين مما تسمح به الدالة `type` عادةً. فمثلًا، يمكنك أن تطلب من Dusk إبقاء مفاتيح التعديل (modifier keys) مضغوطة أثناء إدخال القيم. في هذا المثال، سيبقى المفتاح `shift` مضغوطًا أثناء إدخال `taylor` في العنصر الذي يطابق المحدد المعطى. وبعد كتابة `taylor`، ستُكتب `swift` دون أي مفاتيح تعديل:
 
 ```php
 $browser->keys('selector', ['{shift}', 'taylor'], 'swift');
 ```
 
-ومن حالات الاستخدام القيّمة الأخرى للتابع `keys` إرسال تركيبة «اختصار لوحة مفاتيح» إلى محدد CSS الرئيسي في تطبيقك:
+ومن حالات الاستخدام القيّمة الأخرى للدالة `keys` إرسال تركيبة «اختصار لوحة مفاتيح» إلى محدد CSS الرئيسي في تطبيقك:
 
 ```php
 $browser->keys('.app', ['{command}', 'j']);
 ```
 
 > [!NOTE]
-> توضع جميع مفاتيح التعديل مثل `{command}` بين المحرفين `{}`، وتطابق الثوابت المعرّفة في الصنف `Facebook\WebDriver\WebDriverKeys`، ويمكنك [الاطلاع عليه في GitHub](https://github.com/php-webdriver/php-webdriver/blob/master/lib/WebDriverKeys.php).
+> توضع جميع مفاتيح التعديل مثل `{command}` بين المحرفين `{}`، وتطابق الثوابت (constant) المعرّفة في الصنف `Facebook\WebDriver\WebDriverKeys`، ويمكنك [الاطلاع عليه في GitHub](https://github.com/php-webdriver/php-webdriver/blob/master/lib/WebDriverKeys.php).
 
 <a name="fluent-keyboard-interactions"></a>
 #### تفاعلات لوحة المفاتيح السلسة
 
-يوفّر Dusk أيضًا التابع `withKeyboard`، الذي يتيح لك تنفيذ تفاعلات لوحة مفاتيح معقدة بأسلوب سلس (fluent) عبر الصنف `Laravel\Dusk\Keyboard`. يوفّر الصنف `Keyboard` التوابع `press` و`release` و`type` و`pause`:
+يوفّر Dusk أيضًا الدالة `withKeyboard`، التي تتيح لك تنفيذ تفاعلات لوحة مفاتيح معقدة بأسلوب سلس (fluent) عبر الصنف `Laravel\Dusk\Keyboard`. يوفّر الصنف `Keyboard` الدوال `press` و`release` و`type` و`pause`:
 
 ```php
 use Laravel\Dusk\Keyboard;
@@ -886,9 +886,9 @@ $browser->withKeyboard(function (Keyboard $keyboard) {
 ```
 
 <a name="keyboard-macros"></a>
-#### ماكروهات لوحة المفاتيح
+#### الـ macros في لوحة المفاتيح
 
-إذا أردت تعريف تفاعلات لوحة مفاتيح مخصصة يمكنك إعادة استخدامها بسهولة في مجموعة اختباراتك، فيمكنك استخدام التابع `macro` الذي يوفّره الصنف `Keyboard`. وعادةً يجب استدعاء هذا التابع من التابع `boot` في [مزوّد خدمة](/docs/{{version}}/providers):
+إذا أردت تعريف تفاعلات لوحة مفاتيح مخصصة يمكنك إعادة استخدامها بسهولة في الـ test suite، فيمكنك استخدام الدالة `macro` التي يوفّرها الصنف `Keyboard`. وعادةً يجب استدعاء هذه الدالة من الدالة `boot` في الـ [service provider](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -926,7 +926,7 @@ class DuskServiceProvider extends ServiceProvider
 }
 ```
 
-تقبل الدالة `macro` اسمًا وسيطًا أول ودالة مغلقة وسيطًا ثانيًا. ستُنفَّذ الدالة المغلقة الخاصة بالماكرو عند استدعاء الماكرو كتابع على نسخة من `Keyboard`:
+تقبل الدالة `macro` الاسم وسيطًا (argument) أول والـ closure وسيطًا ثانيًا. سيُنفَّذ الـ closure الخاص بالـ macro عند استدعاء الـ macro كدالة على نسخة (instance) من `Keyboard`:
 
 ```php
 $browser->click('@textarea')
@@ -941,25 +941,25 @@ $browser->click('@textarea')
 <a name="clicking-on-elements"></a>
 #### النقر على العناصر
 
-يمكن استخدام التابع `click` للنقر على عنصر يطابق محدد CSS أو Dusk المعطى:
+يمكن استخدام الدالة `click` للنقر على عنصر يطابق محدد CSS أو Dusk المعطى:
 
 ```php
 $browser->click('.selector');
 ```
 
-ويمكن استخدام التابع `clickAtXPath` للنقر على عنصر يطابق تعبير XPath المعطى:
+ويمكن استخدام الدالة `clickAtXPath` للنقر على عنصر يطابق تعبير (expression) XPath المعطى:
 
 ```php
 $browser->clickAtXPath('//div[@class = "selector"]');
 ```
 
-ويمكن استخدام التابع `clickAtPoint` للنقر على العنصر الأعلى عند زوج من الإحداثيات بالنسبة إلى المنطقة المرئية من المتصفح:
+ويمكن استخدام الدالة `clickAtPoint` للنقر على العنصر الأعلى عند زوج من الإحداثيات بالنسبة إلى المنطقة المرئية من المتصفح:
 
 ```php
 $browser->clickAtPoint($x = 0, $y = 0);
 ```
 
-ويمكن استخدام التابع `doubleClick` لمحاكاة النقر المزدوج بالفأرة:
+ويمكن استخدام الدالة `doubleClick` لمحاكاة النقر المزدوج بالفأرة:
 
 ```php
 $browser->doubleClick();
@@ -967,7 +967,7 @@ $browser->doubleClick();
 $browser->doubleClick('.selector');
 ```
 
-ويمكن استخدام التابع `rightClick` لمحاكاة النقر بزر الفأرة الأيمن:
+ويمكن استخدام الدالة `rightClick` لمحاكاة النقر بزر الفأرة الأيمن:
 
 ```php
 $browser->rightClick();
@@ -975,7 +975,7 @@ $browser->rightClick();
 $browser->rightClick('.selector');
 ```
 
-ويمكن استخدام التابع `clickAndHold` لمحاكاة النقر على زر الفأرة مع إبقائه مضغوطًا. واستدعاء التابع `releaseMouse` بعد ذلك يلغي هذا السلوك ويحرّر زر الفأرة:
+ويمكن استخدام الدالة `clickAndHold` لمحاكاة النقر على زر الفأرة مع إبقائه مضغوطًا. واستدعاء الدالة `releaseMouse` بعد ذلك يلغي هذا السلوك ويحرّر زر الفأرة:
 
 ```php
 $browser->clickAndHold('.selector');
@@ -985,7 +985,7 @@ $browser->clickAndHold()
     ->releaseMouse();
 ```
 
-ويمكن استخدام التابع `controlClick` لمحاكاة حدث `ctrl+click` داخل المتصفح:
+ويمكن استخدام الدالة `controlClick` لمحاكاة حدث `ctrl+click` داخل المتصفح:
 
 ```php
 $browser->controlClick();
@@ -993,7 +993,7 @@ $browser->controlClick();
 $browser->controlClick('.selector');
 ```
 
-ويمكن استخدام التابع `clickWhenVisible` أو `clickWhenEnabled` لانتظار جاهزية العنصر قبل النقر عليه مرة واحدة بالضبط:
+ويمكن استخدام الدالة `clickWhenVisible` أو `clickWhenEnabled` لانتظار جاهزية العنصر قبل النقر عليه مرة واحدة بالضبط:
 
 ```php
 $browser->clickWhenVisible('@save-button');
@@ -1003,7 +1003,7 @@ $browser->clickWhenEnabled('@submit-button');
 <a name="mouseover"></a>
 #### تمرير الفأرة فوق العنصر
 
-يمكن استخدام التابع `mouseover` عندما تحتاج إلى تحريك الفأرة فوق عنصر يطابق محدد CSS أو Dusk المعطى:
+يمكن استخدام الدالة `mouseover` عندما تحتاج إلى تحريك الفأرة فوق عنصر يطابق محدد CSS أو Dusk المعطى:
 
 ```php
 $browser->mouseover('.selector');
@@ -1012,7 +1012,7 @@ $browser->mouseover('.selector');
 <a name="drag-drop"></a>
 #### السحب والإفلات
 
-يمكن استخدام التابع `drag` لسحب عنصر يطابق المحدد المعطى إلى عنصر آخر:
+يمكن استخدام الدالة `drag` لسحب عنصر يطابق المحدد المعطى إلى عنصر آخر:
 
 ```php
 $browser->drag('.from-selector', '.to-selector');
@@ -1036,31 +1036,31 @@ $browser->dragOffset('.selector', $x = 10, $y = 10);
 <a name="javascript-dialogs"></a>
 ### مربعات حوار JavaScript
 
-يوفّر Dusk توابع متعددة للتفاعل مع مربعات حوار JavaScript. فمثلًا، يمكنك استخدام التابع `waitForDialog` لانتظار ظهور مربع حوار JavaScript. يقبل هذا التابع وسيطًا اختياريًا يحدد عدد الثواني التي يُنتظر فيها ظهور مربع الحوار:
+يوفّر Dusk دوال متعددة للتفاعل مع مربعات حوار JavaScript. فمثلًا، يمكنك استخدام الدالة `waitForDialog` لانتظار ظهور مربع حوار JavaScript. تقبل هذه الدالة وسيطًا (argument) اختياريًا يحدد عدد الثواني التي يُنتظر فيها ظهور مربع الحوار:
 
 ```php
 $browser->waitForDialog($seconds = null);
 ```
 
-ويمكن استخدام التابع `assertDialogOpened` للتأكد من ظهور مربع حوار يحتوي على الرسالة المعطاة:
+ويمكن استخدام الدالة `assertDialogOpened` للتأكد من ظهور مربع حوار يحتوي على الرسالة المعطاة:
 
 ```php
 $browser->assertDialogOpened('Dialog message');
 ```
 
-وإذا كان مربع حوار JavaScript يحتوي على حقل إدخال (prompt)، فيمكنك استخدام التابع `typeInDialog` لكتابة قيمة فيه:
+وإذا كان مربع حوار JavaScript يحتوي على prompt، فيمكنك استخدام الدالة `typeInDialog` لكتابة قيمة فيه:
 
 ```php
 $browser->typeInDialog('Hello World');
 ```
 
-ولإغلاق مربع حوار JavaScript مفتوح بالنقر على الزر «OK»، يمكنك استدعاء التابع `acceptDialog`:
+ولإغلاق مربع حوار JavaScript مفتوح بالنقر على الزر «OK»، يمكنك استدعاء الدالة `acceptDialog`:
 
 ```php
 $browser->acceptDialog();
 ```
 
-ولإغلاق مربع حوار JavaScript مفتوح بالنقر على الزر «Cancel»، يمكنك استدعاء التابع `dismissDialog`:
+ولإغلاق مربع حوار JavaScript مفتوح بالنقر على الزر «Cancel»، يمكنك استدعاء الدالة `dismissDialog`:
 
 ```php
 $browser->dismissDialog();
@@ -1069,7 +1069,7 @@ $browser->dismissDialog();
 <a name="interacting-with-iframes"></a>
 ### التفاعل مع الإطارات المضمّنة
 
-إذا احتجت إلى التفاعل مع عناصر داخل iframe، فيمكنك استخدام التابع `withinFrame`. ستنحصر جميع التفاعلات مع العناصر داخل الدالة المغلقة الممرَّرة إلى التابع `withinFrame` في سياق الإطار المحدد:
+إذا احتجت إلى التفاعل مع عناصر داخل iframe، فيمكنك استخدام الدالة `withinFrame`. ستنحصر جميع التفاعلات مع العناصر داخل الـ closure الممرَّر إلى الدالة `withinFrame` في سياق الإطار المحدد:
 
 ```php
 $browser->withinFrame('#credit-card-details', function ($browser) {
@@ -1083,7 +1083,7 @@ $browser->withinFrame('#credit-card-details', function ($browser) {
 <a name="scoping-selectors"></a>
 ### حصر نطاق المحددات
 
-قد ترغب أحيانًا في تنفيذ عدة عمليات مع حصر نطاقها جميعًا داخل محدد معين. فمثلًا، قد ترغب في التأكد من وجود نص معين داخل جدول فقط، ثم النقر على زر داخل هذا الجدول. يمكنك استخدام التابع `with` لتحقيق ذلك. ستنحصر جميع العمليات المنفَّذة داخل الدالة المغلقة الممرَّرة إلى التابع `with` في نطاق المحدد الأصلي:
+قد ترغب أحيانًا في تنفيذ عدة عمليات مع حصر نطاقها جميعًا داخل محدد معين. فمثلًا، قد ترغب في التأكد من وجود نص معين داخل جدول فقط، ثم النقر على زر داخل هذا الجدول. يمكنك استخدام الدالة `with` لتحقيق ذلك. ستنحصر جميع العمليات المنفَّذة داخل الـ closure الممرَّر إلى الدالة `with` في نطاق المحدد الأصلي:
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1092,7 +1092,7 @@ $browser->with('.table', function (Browser $table) {
 });
 ```
 
-وقد تحتاج أحيانًا إلى تنفيذ تأكيدات خارج النطاق الحالي. يمكنك استخدام التابعين `elsewhere` و`elsewhereWhenAvailable` لتحقيق ذلك:
+وقد تحتاج أحيانًا إلى تنفيذ assertions خارج النطاق الحالي. يمكنك استخدام الدالتين `elsewhere` و`elsewhereWhenAvailable` لتحقيق ذلك:
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1113,24 +1113,24 @@ $browser->with('.table', function (Browser $table) {
 <a name="waiting-for-elements"></a>
 ### انتظار العناصر
 
-عند اختبار التطبيقات التي تعتمد كثيرًا على JavaScript، يصبح من الضروري غالبًا «انتظار» توفّر عناصر أو بيانات معينة قبل متابعة الاختبار. يجعل Dusk ذلك سهلًا للغاية. فبمجموعة من التوابع، يمكنك انتظار ظهور العناصر في الصفحة، أو حتى انتظار أن تصبح نتيجة تعبير JavaScript معين `true`.
+عند اختبار التطبيقات التي تعتمد كثيرًا على JavaScript، يصبح من الضروري غالبًا «انتظار» توفّر عناصر أو بيانات معينة قبل متابعة الاختبار. يجعل Dusk ذلك سهلًا للغاية. فبمجموعة من الدوال، يمكنك انتظار ظهور العناصر في الصفحة، أو حتى انتظار أن تصبح نتيجة تعبير (expression) JavaScript معين `true`.
 
 <a name="waiting"></a>
 #### الانتظار
 
-إذا أردت فقط إيقاف الاختبار مؤقتًا لعدد معين من المللي ثانية، فاستخدم التابع `pause`:
+إذا أردت فقط إيقاف الاختبار مؤقتًا لعدد معين من المللي ثانية، فاستخدم الدالة `pause`:
 
 ```php
 $browser->pause(1000);
 ```
 
-وإذا أردت إيقاف الاختبار مؤقتًا فقط عندما يكون شرط معين `true`، فاستخدم التابع `pauseIf`:
+وإذا أردت إيقاف الاختبار مؤقتًا فقط عندما يكون شرط معين `true`، فاستخدم الدالة `pauseIf`:
 
 ```php
 $browser->pauseIf(App::environment('production'), 1000);
 ```
 
-وبالمثل، إذا أردت إيقاف الاختبار مؤقتًا ما لم يكن شرط معين `true`، فيمكنك استخدام التابع `pauseUnless`:
+وبالمثل، إذا أردت إيقاف الاختبار مؤقتًا ما لم يكن شرط معين `true`، فيمكنك استخدام الدالة `pauseUnless`:
 
 ```php
 $browser->pauseUnless(App::environment('testing'), 1000);
@@ -1139,7 +1139,7 @@ $browser->pauseUnless(App::environment('testing'), 1000);
 <a name="waiting-for-selectors"></a>
 #### انتظار المحددات
 
-يمكن استخدام التابع `waitFor` لإيقاف تنفيذ الاختبار مؤقتًا حتى يظهر في الصفحة العنصر الذي يطابق محدد CSS أو Dusk المعطى. افتراضيًا، سيوقف التابع الاختبار خمس ثوانٍ كحد أقصى قبل أن يرمي استثناءً. وعند الحاجة، يمكنك تمرير حد مهلة مخصص وسيطًا ثانيًا إلى التابع:
+يمكن استخدام الدالة `waitFor` لإيقاف تنفيذ الاختبار مؤقتًا حتى يظهر في الصفحة العنصر الذي يطابق محدد CSS أو Dusk المعطى. افتراضيًا، ستوقف الدالة الاختبار خمس ثوانٍ كحد أقصى قبل أن يرمي استثناءً (exception). وعند الحاجة، يمكنك تمرير حد مهلة مخصص وسيطًا (argument) ثانيًا إلى الدالة:
 
 ```php
 // Wait a maximum of five seconds for the selector...
@@ -1188,7 +1188,7 @@ $browser->waitUntilDisabled('.selector', 1);
 <a name="scoping-selectors-when-available"></a>
 #### حصر نطاق المحددات عند توفر العنصر
 
-قد ترغب أحيانًا في انتظار ظهور عنصر يطابق محددًا معينًا ثم التفاعل معه. فمثلًا، قد ترغب في الانتظار حتى تتوفر نافذة منبثقة (modal) ثم الضغط على الزر «OK» داخلها. يمكن استخدام التابع `whenAvailable` لتحقيق ذلك. ستنحصر جميع عمليات العناصر المنفَّذة داخل الدالة المغلقة المعطاة في نطاق المحدد الأصلي:
+قد ترغب أحيانًا في انتظار ظهور عنصر يطابق محددًا معينًا ثم التفاعل معه. فمثلًا، قد ترغب في الانتظار حتى تتوفر نافذة منبثقة (modal) ثم الضغط على الزر «OK» داخلها. يمكن استخدام الدالة `whenAvailable` لتحقيق ذلك. ستنحصر جميع عمليات العناصر المنفَّذة داخل الـ closure المعطى في نطاق المحدد الأصلي:
 
 ```php
 $browser->whenAvailable('.modal', function (Browser $modal) {
@@ -1200,7 +1200,7 @@ $browser->whenAvailable('.modal', function (Browser $modal) {
 <a name="waiting-for-text"></a>
 #### انتظار النص
 
-يمكن استخدام التابع `waitForText` للانتظار حتى يظهر النص المعطى في الصفحة:
+يمكن استخدام الدالة `waitForText` للانتظار حتى يظهر النص المعطى في الصفحة:
 
 ```php
 // Wait a maximum of five seconds for the text...
@@ -1210,7 +1210,7 @@ $browser->waitForText('Hello World');
 $browser->waitForText('Hello World', 1);
 ```
 
-ويمكنك استخدام التابع `waitUntilMissingText` للانتظار حتى يُزال النص المعروض من الصفحة:
+ويمكنك استخدام الدالة `waitUntilMissingText` للانتظار حتى يُزال النص المعروض من الصفحة:
 
 ```php
 // Wait a maximum of five seconds for the text to be removed...
@@ -1223,7 +1223,7 @@ $browser->waitUntilMissingText('Hello World', 1);
 <a name="waiting-for-links"></a>
 #### انتظار الروابط
 
-يمكن استخدام التابع `waitForLink` للانتظار حتى يظهر نص الرابط المعطى في الصفحة:
+يمكن استخدام الدالة `waitForLink` للانتظار حتى يظهر نص الرابط المعطى في الصفحة:
 
 ```php
 // Wait a maximum of five seconds for the link...
@@ -1236,7 +1236,7 @@ $browser->waitForLink('Create', 1);
 <a name="waiting-for-inputs"></a>
 #### انتظار حقول الإدخال
 
-يمكن استخدام التابع `waitForInput` للانتظار حتى يصبح حقل الإدخال المعطى مرئيًا في الصفحة:
+يمكن استخدام الدالة `waitForInput` للانتظار حتى يصبح حقل الإدخال المعطى مرئيًا في الصفحة:
 
 ```php
 // Wait a maximum of five seconds for the input...
@@ -1249,19 +1249,19 @@ $browser->waitForInput($field, 1);
 <a name="waiting-on-the-page-location"></a>
 #### انتظار موقع الصفحة
 
-عند إجراء تأكيد للمسار مثل `$browser->assertPathIs('/home')`، قد يفشل التأكيد إذا كانت القيمة `window.location.pathname` تُحدَّث بشكل غير متزامن (asynchronously). يمكنك استخدام التابع `waitForLocation` لانتظار أن يصبح الموقع مساويًا لقيمة معينة:
+عند إجراء assertion للمسار مثل `$browser->assertPathIs('/home')`، قد يفشل الـ assertion إذا كانت القيمة `window.location.pathname` تُحدَّث بشكل غير متزامن (asynchronous). يمكنك استخدام الدالة `waitForLocation` لانتظار أن يصبح الموقع مساويًا لقيمة معينة:
 
 ```php
 $browser->waitForLocation('/secret');
 ```
 
-ويمكن أيضًا استخدام التابع `waitForLocation` لانتظار أن يصبح موقع النافذة الحالي رابط URL كاملًا:
+ويمكن أيضًا استخدام الدالة `waitForLocation` لانتظار أن يصبح موقع النافذة الحالي رابط URL كاملًا:
 
 ```php
 $browser->waitForLocation('https://example.com/path');
 ```
 
-ويمكنك أيضًا انتظار موقع [مسار مسمّى](/docs/{{version}}/routing#named-routes):
+ويمكنك أيضًا انتظار موقع الـ [named route](/docs/{{version}}/routing#named-routes):
 
 ```php
 $browser->waitForRoute($routeName, $parameters);
@@ -1270,7 +1270,7 @@ $browser->waitForRoute($routeName, $parameters);
 <a name="waiting-for-page-reloads"></a>
 #### انتظار إعادة تحميل الصفحة
 
-إذا احتجت إلى انتظار إعادة تحميل الصفحة بعد تنفيذ إجراء ما، فاستخدم التابع `waitForReload`:
+إذا احتجت إلى انتظار إعادة تحميل الصفحة بعد تنفيذ إجراء ما، فاستخدم الدالة `waitForReload`:
 
 ```php
 use Laravel\Dusk\Browser;
@@ -1281,7 +1281,7 @@ $browser->waitForReload(function (Browser $browser) {
 ->assertSee('Success!');
 ```
 
-وبما أن الحاجة إلى انتظار إعادة تحميل الصفحة تنشأ عادةً بعد النقر على زر، فيمكنك استخدام التابع `clickAndWaitForReload` للتسهيل:
+وبما أن الحاجة إلى انتظار إعادة تحميل الصفحة تنشأ عادةً بعد النقر على زر، فيمكنك استخدام الدالة `clickAndWaitForReload` للتسهيل:
 
 ```php
 $browser->clickAndWaitForReload('.selector')
@@ -1291,7 +1291,7 @@ $browser->clickAndWaitForReload('.selector')
 <a name="waiting-on-javascript-expressions"></a>
 #### انتظار تعبيرات JavaScript
 
-قد ترغب أحيانًا في إيقاف تنفيذ الاختبار مؤقتًا حتى تصبح نتيجة تعبير JavaScript معين `true`. يمكنك تحقيق ذلك بسهولة باستخدام التابع `waitUntil`. وعند تمرير تعبير إلى هذا التابع، لا حاجة إلى تضمين الكلمة `return` ولا الفاصلة المنقوطة في النهاية:
+قد ترغب أحيانًا في إيقاف تنفيذ الاختبار مؤقتًا حتى تصبح نتيجة تعبير (expression) JavaScript معين `true`. يمكنك تحقيق ذلك بسهولة باستخدام الدالة `waitUntil`. وعند تمرير تعبير إلى هذه الدالة، لا حاجة إلى تضمين الكلمة `return` ولا الفاصلة المنقوطة في النهاية:
 
 ```php
 // Wait a maximum of five seconds for the expression to be true...
@@ -1304,7 +1304,7 @@ $browser->waitUntil('App.data.servers.length > 0', 1);
 <a name="waiting-on-vue-expressions"></a>
 #### انتظار تعبيرات Vue
 
-يمكن استخدام التابعين `waitUntilVue` و`waitUntilVueIsNot` للانتظار حتى تصبح قيمة سمة في [مكوّن Vue](https://vuejs.org) مساوية لقيمة معينة:
+يمكن استخدام الدالتين `waitUntilVue` و`waitUntilVueIsNot` للانتظار حتى تصبح قيمة سمة (attribute) في [Vue component](https://vuejs.org) مساوية لقيمة معينة:
 
 ```php
 // Wait until the component attribute contains the given value...
@@ -1317,13 +1317,13 @@ $browser->waitUntilVueIsNot('user.name', null, '@user');
 <a name="waiting-for-javascript-events"></a>
 #### انتظار أحداث JavaScript
 
-يمكن استخدام التابع `waitForEvent` لإيقاف تنفيذ الاختبار مؤقتًا حتى يقع حدث JavaScript معين:
+يمكن استخدام الدالة `waitForEvent` لإيقاف تنفيذ الاختبار مؤقتًا حتى يقع حدث (event) JavaScript معين:
 
 ```php
 $browser->waitForEvent('load');
 ```
 
-يُربط مستمع الحدث بالنطاق الحالي، وهو افتراضيًا العنصر `body`. وعند استخدام محدد ذي نطاق، سيُربط مستمع الحدث بالعنصر المطابق:
+يُربط الـ event listener بالنطاق الحالي، وهو افتراضيًا العنصر `body`. وعند استخدام محدد ذي نطاق، سيُربط الـ event listener بالعنصر المطابق:
 
 ```php
 $browser->with('iframe', function (Browser $iframe) {
@@ -1332,7 +1332,7 @@ $browser->with('iframe', function (Browser $iframe) {
 });
 ```
 
-ويمكنك أيضًا تمرير محدد وسيطًا ثانيًا إلى التابع `waitForEvent` لربط مستمع الحدث بعنصر معين:
+ويمكنك أيضًا تمرير محدد وسيطًا (argument) ثانيًا إلى الدالة `waitForEvent` لربط الـ event listener بعنصر معين:
 
 ```php
 $browser->waitForEvent('load', '.selector');
@@ -1349,9 +1349,9 @@ $browser->waitForEvent('resize', 'window', 5);
 ```
 
 <a name="waiting-with-a-callback"></a>
-#### الانتظار باستخدام دالة رد نداء
+#### الانتظار باستخدام callback
 
-تعتمد كثير من توابع «الانتظار» في Dusk على التابع الأساسي `waitUsing`. يمكنك استخدام هذا التابع مباشرةً لانتظار أن تُرجع دالة مغلقة معينة `true`. يقبل التابع `waitUsing` أقصى عدد من الثواني للانتظار، والفاصل الزمني الذي تُقيَّم عنده الدالة المغلقة، والدالة المغلقة نفسها، ورسالة فشل اختيارية:
+تعتمد كثير من دوال «الانتظار» في Dusk على الدالة الأساسية `waitUsing`. يمكنك استخدام هذه الدالة مباشرةً لانتظار أن يُرجع closure معين `true`. تقبل الدالة `waitUsing` أقصى عدد من الثواني للانتظار، والفاصل الزمني الذي يُقيَّم عنده الـ closure، والـ closure نفسه، ورسالة فشل اختيارية:
 
 ```php
 $browser->waitUsing(10, 1, function () use ($something) {
@@ -1362,7 +1362,7 @@ $browser->waitUsing(10, 1, function () use ($something) {
 <a name="scrolling-an-element-into-view"></a>
 ### تمرير عنصر إلى منطقة العرض
 
-قد لا تتمكن أحيانًا من النقر على عنصر لأنه خارج المنطقة المرئية من المتصفح. سيمرّر التابع `scrollIntoView` نافذة المتصفح حتى يصبح العنصر الذي يطابق المحدد المعطى داخل منطقة العرض:
+قد لا تتمكن أحيانًا من النقر على عنصر لأنه خارج المنطقة المرئية من المتصفح. ستمرّر الدالة `scrollIntoView` نافذة المتصفح حتى يصبح العنصر الذي يطابق المحدد المعطى داخل منطقة العرض:
 
 ```php
 $browser->scrollIntoView('.selector')
@@ -1370,9 +1370,9 @@ $browser->scrollIntoView('.selector')
 ```
 
 <a name="available-assertions"></a>
-## التأكيدات المتاحة
+## الـ assertions المتاحة
 
-يوفّر Dusk مجموعة متنوعة من التأكيدات التي يمكنك إجراؤها على تطبيقك. وجميع التأكيدات المتاحة موثّقة في القائمة التالية:
+يوفّر Dusk مجموعة متنوعة من الـ assertions التي يمكنك إجراؤها على تطبيقك. وجميع الـ assertions المتاحة موثّقة في القائمة التالية:
 
 <style>
     .collection-method-list > p {
@@ -1492,7 +1492,7 @@ $browser->assertTitleContains($title);
 <a name="assert-url-is"></a>
 #### assertUrlIs
 
-تأكّد من أن رابط URL الحالي (دون سلسلة الاستعلام) يطابق السلسلة النصية المعطاة:
+تأكّد من أن رابط URL الحالي (دون الـ query string) يطابق السلسلة النصية (string) المعطاة:
 
 ```php
 $browser->assertUrlIs($url);
@@ -1600,7 +1600,7 @@ $browser->assertPathIsNot('/home');
 <a name="assert-route-is"></a>
 #### assertRouteIs
 
-تأكّد من أن رابط URL الحالي يطابق رابط URL الخاص بـ[المسار المسمّى](/docs/{{version}}/routing#named-routes) المعطى:
+تأكّد من أن رابط URL الحالي يطابق رابط URL الخاص بالـ [named route](/docs/{{version}}/routing#named-routes) المعطى:
 
 ```php
 $browser->assertRouteIs($name, $parameters);
@@ -1609,13 +1609,13 @@ $browser->assertRouteIs($name, $parameters);
 <a name="assert-query-string-has"></a>
 #### assertQueryStringHas
 
-تأكّد من وجود معامل سلسلة الاستعلام (query string) المعطى:
+تأكّد من وجود معامل (parameter) الـ query string المعطى:
 
 ```php
 $browser->assertQueryStringHas($name);
 ```
 
-تأكّد من وجود معامل سلسلة الاستعلام المعطى ومن أن له قيمة معينة:
+تأكّد من وجود معامل الـ query string المعطى ومن أن له قيمة معينة:
 
 ```php
 $browser->assertQueryStringHas($name, $value);
@@ -1624,7 +1624,7 @@ $browser->assertQueryStringHas($name, $value);
 <a name="assert-query-string-missing"></a>
 #### assertQueryStringMissing
 
-تأكّد من غياب معامل سلسلة الاستعلام المعطى:
+تأكّد من غياب معامل (parameter) الـ query string المعطى:
 
 ```php
 $browser->assertQueryStringMissing($name);
@@ -1660,7 +1660,7 @@ $browser->assertFragmentIsNot('anchor');
 <a name="assert-has-cookie"></a>
 #### assertHasCookie
 
-تأكّد من وجود ملف تعريف الارتباط المشفّر المعطى:
+تأكّد من وجود الـ cookie المشفّر المعطى:
 
 ```php
 $browser->assertHasCookie($name);
@@ -1669,7 +1669,7 @@ $browser->assertHasCookie($name);
 <a name="assert-has-plain-cookie"></a>
 #### assertHasPlainCookie
 
-تأكّد من وجود ملف تعريف الارتباط غير المشفّر المعطى:
+تأكّد من وجود الـ cookie غير المشفّر المعطى:
 
 ```php
 $browser->assertHasPlainCookie($name);
@@ -1678,7 +1678,7 @@ $browser->assertHasPlainCookie($name);
 <a name="assert-cookie-missing"></a>
 #### assertCookieMissing
 
-تأكّد من غياب ملف تعريف الارتباط المشفّر المعطى:
+تأكّد من غياب الـ cookie المشفّر المعطى:
 
 ```php
 $browser->assertCookieMissing($name);
@@ -1687,7 +1687,7 @@ $browser->assertCookieMissing($name);
 <a name="assert-plain-cookie-missing"></a>
 #### assertPlainCookieMissing
 
-تأكّد من غياب ملف تعريف الارتباط غير المشفّر المعطى:
+تأكّد من غياب الـ cookie غير المشفّر المعطى:
 
 ```php
 $browser->assertPlainCookieMissing($name);
@@ -1696,7 +1696,7 @@ $browser->assertPlainCookieMissing($name);
 <a name="assert-cookie-value"></a>
 #### assertCookieValue
 
-تأكّد من أن ملف تعريف ارتباط مشفّرًا له قيمة معينة:
+تأكّد من أن cookie مشفّرًا له قيمة معينة:
 
 ```php
 $browser->assertCookieValue($name, $value);
@@ -1705,7 +1705,7 @@ $browser->assertCookieValue($name, $value);
 <a name="assert-plain-cookie-value"></a>
 #### assertPlainCookieValue
 
-تأكّد من أن ملف تعريف ارتباط غير مشفّر له قيمة معينة:
+تأكّد من أن cookie غير مشفّر له قيمة معينة:
 
 ```php
 $browser->assertPlainCookieValue($name, $value);
@@ -1777,7 +1777,7 @@ $browser->assertCount($selector, $count);
 <a name="assert-script"></a>
 #### assertScript
 
-تأكّد من أن نتيجة تعبير JavaScript المعطى هي القيمة المعطاة:
+تأكّد من أن نتيجة تعبير (expression) JavaScript المعطى هي القيمة المعطاة:
 
 ```php
 $browser->assertScript('window.isLoaded')
@@ -1904,7 +1904,7 @@ $browser->assertNotSelected($field, $value);
 <a name="assert-select-has-options"></a>
 #### assertSelectHasOptions
 
-تأكّد من أن مصفوفة القيم المعطاة متاحة للاختيار:
+تأكّد من أن مصفوفة (array) القيم المعطاة متاحة للاختيار:
 
 ```php
 $browser->assertSelectHasOptions($field, $values);
@@ -1913,7 +1913,7 @@ $browser->assertSelectHasOptions($field, $values);
 <a name="assert-select-missing-options"></a>
 #### assertSelectMissingOptions
 
-تأكّد من أن مصفوفة القيم المعطاة غير متاحة للاختيار:
+تأكّد من أن مصفوفة (array) القيم المعطاة غير متاحة للاختيار:
 
 ```php
 $browser->assertSelectMissingOptions($field, $values);
@@ -1958,7 +1958,7 @@ $browser->assertValueIsNot($selector, $value);
 <a name="assert-attribute"></a>
 #### assertAttribute
 
-تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في السمة المحددة:
+تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في السمة (attribute) المحددة:
 
 ```php
 $browser->assertAttribute($selector, $attribute, $value);
@@ -1967,7 +1967,7 @@ $browser->assertAttribute($selector, $attribute, $value);
 <a name="assert-attribute-missing"></a>
 #### assertAttributeMissing
 
-تأكّد من أن العنصر الذي يطابق المحدد المعطى لا يحتوي على السمة المحددة:
+تأكّد من أن العنصر الذي يطابق المحدد المعطى لا يحتوي على السمة (attribute) المحددة:
 
 ```php
 $browser->assertAttributeMissing($selector, $attribute);
@@ -1976,7 +1976,7 @@ $browser->assertAttributeMissing($selector, $attribute);
 <a name="assert-attribute-contains"></a>
 #### assertAttributeContains
 
-تأكّد من أن العنصر الذي يطابق المحدد المعطى يحتوي على القيمة المعطاة في السمة المحددة:
+تأكّد من أن العنصر الذي يطابق المحدد المعطى يحتوي على القيمة المعطاة في السمة (attribute) المحددة:
 
 ```php
 $browser->assertAttributeContains($selector, $attribute, $value);
@@ -1985,7 +1985,7 @@ $browser->assertAttributeContains($selector, $attribute, $value);
 <a name="assert-attribute-doesnt-contain"></a>
 #### assertAttributeDoesntContain
 
-تأكّد من أن العنصر الذي يطابق المحدد المعطى لا يحتوي على القيمة المعطاة في السمة المحددة:
+تأكّد من أن العنصر الذي يطابق المحدد المعطى لا يحتوي على القيمة المعطاة في السمة (attribute) المحددة:
 
 ```php
 $browser->assertAttributeDoesntContain($selector, $attribute, $value);
@@ -1994,13 +1994,13 @@ $browser->assertAttributeDoesntContain($selector, $attribute, $value);
 <a name="assert-aria-attribute"></a>
 #### assertAriaAttribute
 
-تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في سمة aria المحددة:
+تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في سمة (attribute) aria المحددة:
 
 ```php
 $browser->assertAriaAttribute($selector, $attribute, $value);
 ```
 
-فمثلًا، بافتراض الشيفرة `<button aria-label="Add"></button>`، يمكنك إجراء التأكيد على السمة `aria-label` هكذا:
+فمثلًا، بافتراض الشيفرة `<button aria-label="Add"></button>`، يمكنك إجراء الـ assertion على السمة `aria-label` هكذا:
 
 ```php
 $browser->assertAriaAttribute('button', 'label', 'Add');
@@ -2009,13 +2009,13 @@ $browser->assertAriaAttribute('button', 'label', 'Add');
 <a name="assert-data-attribute"></a>
 #### assertDataAttribute
 
-تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في سمة data المحددة:
+تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في سمة (attribute) data المحددة:
 
 ```php
 $browser->assertDataAttribute($selector, $attribute, $value);
 ```
 
-فمثلًا، بافتراض الشيفرة `<tr id="row-1" data-content="attendees"></tr>`، يمكنك إجراء التأكيد على السمة `data-content` هكذا:
+فمثلًا، بافتراض الشيفرة `<tr id="row-1" data-content="attendees"></tr>`، يمكنك إجراء الـ assertion على السمة `data-content` هكذا:
 
 ```php
 $browser->assertDataAttribute('#row-1', 'content', 'attendees');
@@ -2168,7 +2168,7 @@ $browser->assertAuthenticatedAs($user);
 <a name="assert-vue"></a>
 #### assertVue
 
-بل يتيح لك Dusk أيضًا إجراء تأكيدات على حالة بيانات [مكوّن Vue](https://vuejs.org). فمثلًا، تخيّل أن تطبيقك يحتوي على مكوّن Vue التالي:
+بل يتيح لك Dusk أيضًا إجراء assertions على حالة (state) بيانات [Vue component](https://vuejs.org). فمثلًا، تخيّل أن تطبيقك يحتوي على Vue component التالي:
 
     // HTML...
 
@@ -2188,7 +2188,7 @@ $browser->assertAuthenticatedAs($user);
         }
     });
 
-يمكنك إجراء تأكيد على حالة مكوّن Vue هكذا:
+يمكنك إجراء assertion على حالة الـ Vue component هكذا:
 
 ```php tab=Pest
 test('vue', function () {
@@ -2215,7 +2215,7 @@ public function test_vue(): void
 <a name="assert-vue-is-not"></a>
 #### assertVueIsNot
 
-تأكّد من أن خاصية بيانات معينة في مكوّن Vue لا تطابق القيمة المعطاة:
+تأكّد من أن خاصية (property) بيانات معينة في الـ Vue component لا تطابق القيمة المعطاة:
 
 ```php
 $browser->assertVueIsNot($property, $value, $componentSelector = null);
@@ -2224,7 +2224,7 @@ $browser->assertVueIsNot($property, $value, $componentSelector = null);
 <a name="assert-vue-contains"></a>
 #### assertVueContains
 
-تأكّد من أن خاصية بيانات معينة في مكوّن Vue مصفوفة وتحتوي على القيمة المعطاة:
+تأكّد من أن خاصية (property) بيانات معينة في الـ Vue component مصفوفة (array) وتحتوي على القيمة المعطاة:
 
 ```php
 $browser->assertVueContains($property, $value, $componentSelector = null);
@@ -2233,7 +2233,7 @@ $browser->assertVueContains($property, $value, $componentSelector = null);
 <a name="assert-vue-doesnt-contain"></a>
 #### assertVueDoesntContain
 
-تأكّد من أن خاصية بيانات معينة في مكوّن Vue مصفوفة ولا تحتوي على القيمة المعطاة:
+تأكّد من أن خاصية (property) بيانات معينة في الـ Vue component مصفوفة (array) ولا تحتوي على القيمة المعطاة:
 
 ```php
 $browser->assertVueDoesntContain($property, $value, $componentSelector = null);
@@ -2242,12 +2242,12 @@ $browser->assertVueDoesntContain($property, $value, $componentSelector = null);
 <a name="pages"></a>
 ## الصفحات
 
-تتطلب الاختبارات أحيانًا تنفيذ عدة إجراءات معقدة بالتسلسل، مما قد يجعل اختباراتك أصعب قراءةً وفهمًا. تتيح لك صفحات Dusk (Pages) تعريف إجراءات معبّرة يمكن تنفيذها بعد ذلك على صفحة معينة عبر تابع واحد. كما تتيح لك الصفحات تعريف اختصارات لمحددات شائعة في تطبيقك أو في صفحة واحدة.
+تتطلب الاختبارات أحيانًا تنفيذ عدة إجراءات معقدة بالتسلسل، مما قد يجعل اختباراتك أصعب قراءةً وفهمًا. تتيح لك صفحات Dusk (Pages) تعريف إجراءات معبّرة يمكن تنفيذها بعد ذلك على صفحة معينة عبر دالة واحدة. كما تتيح لك الصفحات تعريف اختصارات لمحددات شائعة في تطبيقك أو في صفحة واحدة.
 
 <a name="generating-pages"></a>
 ### إنشاء الصفحات
 
-لإنشاء كائن صفحة، نفّذ أمر Artisan `dusk:page`. توضع جميع كائنات الصفحات في المجلد `tests/Browser/Pages` في تطبيقك:
+لإنشاء كائن (object) صفحة، نفّذ أمر Artisan `dusk:page`. توضع جميع كائنات الصفحات في المجلد `tests/Browser/Pages` في تطبيقك:
 
 ```shell
 php artisan dusk:page Login
@@ -2256,12 +2256,12 @@ php artisan dusk:page Login
 <a name="configuring-pages"></a>
 ### إعداد الصفحات
 
-افتراضيًا، تحتوي الصفحات على ثلاثة توابع: `url` و`assert` و`elements`. سنناقش التابعين `url` و`assert` الآن، أما التابع `elements` فسيُشرح [بمزيد من التفصيل لاحقًا](#shorthand-selectors).
+افتراضيًا، تحتوي الصفحات على ثلاث دوال: `url` و`assert` و`elements`. سنناقش الدالتين `url` و`assert` الآن، أما الدالة `elements` فستُشرح [بمزيد من التفصيل لاحقًا](#shorthand-selectors).
 
 <a name="the-url-method"></a>
-#### التابع `url`
+#### الدالة `url`
 
-يجب أن يُرجع التابع `url` مسار رابط URL الذي يمثّل الصفحة. سيستخدم Dusk هذا الرابط عند الانتقال إلى الصفحة في المتصفح:
+يجب أن تُرجع الدالة `url` مسار رابط URL الذي يمثّل الصفحة. سيستخدم Dusk هذا الرابط عند الانتقال إلى الصفحة في المتصفح:
 
 ```php
 /**
@@ -2274,9 +2274,9 @@ public function url(): string
 ```
 
 <a name="the-assert-method"></a>
-#### التابع `assert`
+#### الدالة `assert`
 
-يمكن للتابع `assert` إجراء أي تأكيدات لازمة للتحقق من أن المتصفح موجود فعلًا في الصفحة المعنية. ليس من الضروري وضع أي شيء داخل هذا التابع، لكن يمكنك إجراء هذه التأكيدات إن شئت. ستُنفَّذ هذه التأكيدات تلقائيًا عند الانتقال إلى الصفحة:
+يمكن للدالة `assert` إجراء أي assertions لازمة للتحقق من أن المتصفح موجود فعلًا في الصفحة المعنية. ليس من الضروري وضع أي شيء داخل هذه الدالة، لكن يمكنك إجراء هذه الـ assertions إن شئت. ستُنفَّذ هذه الـ assertions تلقائيًا عند الانتقال إلى الصفحة:
 
 ```php
 /**
@@ -2291,7 +2291,7 @@ public function assert(Browser $browser): void
 <a name="navigating-to-pages"></a>
 ### الانتقال إلى الصفحات
 
-بعد تعريف الصفحة، يمكنك الانتقال إليها باستخدام التابع `visit`:
+بعد تعريف الصفحة، يمكنك الانتقال إليها باستخدام الدالة `visit`:
 
 ```php
 use Tests\Browser\Pages\Login;
@@ -2299,7 +2299,7 @@ use Tests\Browser\Pages\Login;
 $browser->visit(new Login);
 ```
 
-قد تكون أحيانًا موجودًا بالفعل في صفحة معينة وتحتاج إلى «تحميل» محددات الصفحة وتوابعها في سياق الاختبار الحالي. يحدث هذا عادةً عند الضغط على زر وإعادة التوجيه إلى صفحة معينة دون الانتقال إليها صراحةً. في هذه الحالة، يمكنك استخدام التابع `on` لتحميل الصفحة:
+قد تكون أحيانًا موجودًا بالفعل في صفحة معينة وتحتاج إلى «تحميل» محددات الصفحة ودوالها في سياق الاختبار الحالي. يحدث هذا عادةً عند الضغط على زر وعمل redirect للمستخدم إلى صفحة معينة دون الانتقال إليها صراحةً. في هذه الحالة، يمكنك استخدام الدالة `on` لتحميل الصفحة:
 
 ```php
 use Tests\Browser\Pages\CreatePlaylist;
@@ -2313,7 +2313,7 @@ $browser->visit('/dashboard')
 <a name="shorthand-selectors"></a>
 ### المحددات المختصرة
 
-يتيح لك التابع `elements` في أصناف الصفحات تعريف اختصارات سريعة وسهلة التذكر لأي محدد CSS في صفحتك. فمثلًا، لنعرّف اختصارًا لحقل الإدخال «email» في صفحة تسجيل الدخول بالتطبيق:
+تتيح لك الدالة `elements` في أصناف (class) الصفحات تعريف اختصارات سريعة وسهلة التذكر لأي محدد CSS في صفحتك. فمثلًا، لنعرّف اختصارًا لحقل الإدخال «email» في صفحة تسجيل الدخول بالتطبيق:
 
 ```php
 /**
@@ -2338,7 +2338,7 @@ $browser->type('@email', 'taylor@laravel.com');
 <a name="global-shorthand-selectors"></a>
 #### المحددات المختصرة العامة
 
-بعد تثبيت Dusk، يوضع صنف `Page` أساسي في المجلد `tests/Browser/Pages`. يحتوي هذا الصنف على التابع `siteElements` الذي يمكن استخدامه لتعريف محددات مختصرة عامة تكون متاحة في كل صفحة من صفحات تطبيقك:
+بعد تثبيت Dusk، يوضع صنف `Page` أساسي في المجلد `tests/Browser/Pages`. يحتوي هذا الصنف (class) على الدالة `siteElements` التي يمكن استخدامها لتعريف محددات مختصرة عامة تكون متاحة في كل صفحة من صفحات تطبيقك:
 
 ```php
 /**
@@ -2355,9 +2355,9 @@ public static function siteElements(): array
 ```
 
 <a name="page-methods"></a>
-### توابع الصفحة
+### دوال الصفحة
 
-بالإضافة إلى التوابع الافتراضية المعرّفة في الصفحات، يمكنك تعريف توابع إضافية تُستخدم في اختباراتك. فمثلًا، لنتخيّل أننا نبني تطبيقًا لإدارة الموسيقى. قد يكون من الإجراءات الشائعة في إحدى صفحات التطبيق إنشاء قائمة تشغيل. وبدلًا من إعادة كتابة منطق إنشاء قائمة التشغيل في كل اختبار، يمكنك تعريف التابع `createPlaylist` في صنف الصفحة:
+بالإضافة إلى الدوال الافتراضية المعرّفة في الصفحات، يمكنك تعريف دوال إضافية تُستخدم في اختباراتك. فمثلًا، لنتخيّل أننا نبني تطبيقًا لإدارة الموسيقى. قد يكون من الإجراءات الشائعة في إحدى صفحات التطبيق إنشاء قائمة تشغيل. وبدلًا من إعادة كتابة منطق إنشاء قائمة التشغيل في كل اختبار، يمكنك تعريف الدالة `createPlaylist` في صنف (class) الصفحة:
 
 ```php
 <?php
@@ -2383,7 +2383,7 @@ class Dashboard extends Page
 }
 ```
 
-بعد تعريف التابع، يمكنك استخدامه في أي اختبار يستخدم هذه الصفحة. وستُمرَّر نسخة المتصفح تلقائيًا وسيطًا أول إلى توابع الصفحة المخصصة:
+بعد تعريف الدالة، يمكنك استخدامها في أي اختبار يستخدم هذه الصفحة. وستُمرَّر نسخة (instance) المتصفح تلقائيًا وسيطًا (argument) أول إلى دوال الصفحة المخصصة:
 
 ```php
 use Tests\Browser\Pages\Dashboard;
@@ -2394,20 +2394,20 @@ $browser->visit(new Dashboard)
 ```
 
 <a name="components"></a>
-## المكوّنات
+## الـ components
 
-المكوّنات (Components) شبيهة بـ«كائنات الصفحات» في Dusk، لكنها مخصصة لأجزاء الواجهة ووظائفها التي يُعاد استخدامها في أنحاء تطبيقك، مثل شريط التنقل أو نافذة الإشعارات. ولذلك لا ترتبط المكوّنات بروابط URL محددة.
+الـ components شبيهة بـ«كائنات (object) الصفحات» في Dusk، لكنها مخصصة لأجزاء الواجهة ووظائفها التي يُعاد استخدامها في أنحاء تطبيقك، مثل شريط التنقل أو نافذة الإشعارات. ولذلك لا ترتبط الـ components بروابط URL محددة.
 
 <a name="generating-components"></a>
-### إنشاء المكوّنات
+### إنشاء الـ components
 
-لإنشاء مكوّن، نفّذ أمر Artisan `dusk:component`. توضع المكوّنات الجديدة في المجلد `tests/Browser/Components`:
+لإنشاء component، نفّذ أمر Artisan `dusk:component`. توضع الـ components الجديدة في المجلد `tests/Browser/Components`:
 
 ```shell
 php artisan dusk:component DatePicker
 ```
 
-كما هو موضّح أعلاه، يُعدّ «منتقي التاريخ» (date picker) مثالًا على مكوّن قد يوجد في صفحات متنوعة من تطبيقك. وقد تصبح كتابة منطق أتمتة المتصفح لاختيار تاريخ في عشرات الاختبارات في مجموعة اختباراتك أمرًا مرهقًا. وبدلًا من ذلك، يمكننا تعريف مكوّن Dusk يمثّل منتقي التاريخ، مما يتيح لنا تغليف هذا المنطق داخل المكوّن:
+كما هو موضّح أعلاه، يُعدّ «منتقي التاريخ» (date picker) مثالًا على component قد يوجد في صفحات متنوعة من تطبيقك. وقد تصبح كتابة منطق أتمتة المتصفح لاختيار تاريخ في عشرات الاختبارات في الـ test suite أمرًا مرهقًا. وبدلًا من ذلك، يمكننا تعريف component في Dusk يمثّل منتقي التاريخ، مما يتيح لنا تغليف هذا المنطق داخل الـ component:
 
 ```php
 <?php
@@ -2470,9 +2470,9 @@ class DatePicker extends BaseComponent
 ```
 
 <a name="using-components"></a>
-### استخدام المكوّنات
+### استخدام الـ components
 
-بعد تعريف المكوّن، يمكننا بسهولة اختيار تاريخ في منتقي التاريخ من أي اختبار. وإذا تغيّر المنطق اللازم لاختيار تاريخ، فلن نحتاج إلا إلى تحديث المكوّن:
+بعد تعريف الـ component، يمكننا بسهولة اختيار تاريخ في منتقي التاريخ من أي اختبار. وإذا تغيّر المنطق اللازم لاختيار تاريخ، فلن نحتاج إلا إلى تحديث الـ component:
 
 ```php tab=Pest
 <?php
@@ -2521,7 +2521,7 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-يمكن استخدام التابع `component` لجلب نسخة متصفح محصورة في نطاق المكوّن المعطى:
+يمكن استخدام الدالة `component` لجلب نسخة (instance) متصفح محصورة في نطاق الـ component المعطى:
 
 ```php
 $datePicker = $browser->component(new DatePickerComponent);
@@ -2535,12 +2535,12 @@ $datePicker->assertSee('January');
 ## التكامل المستمر
 
 > [!WARNING]
-> تتوقع معظم إعدادات التكامل المستمر الخاصة بـDusk أن يُقدَّم تطبيق Laravel باستخدام خادم التطوير المدمج في PHP على المنفذ 8000. لذلك، قبل المتابعة، تأكّد من أن بيئة التكامل المستمر لديك تحتوي على متغير البيئة `APP_URL` بالقيمة `http://127.0.0.1:8000`.
+> تتوقع معظم إعدادات التكامل المستمر الخاصة بـ Dusk أن يُقدَّم تطبيق Laravel باستخدام خادم (server) التطوير المدمج في PHP على المنفذ 8000. لذلك، قبل المتابعة، تأكّد من أن بيئة التكامل المستمر لديك تحتوي على متغير البيئة (environment variable) `APP_URL` بالقيمة `http://127.0.0.1:8000`.
 
 <a name="running-tests-on-heroku-ci"></a>
 ### Heroku CI
 
-لتشغيل اختبارات Dusk على [Heroku CI](https://www.heroku.com/continuous-integration)، أضف حزمة البناء (buildpack) الخاصة بـGoogle Chrome والسكربتات التالية إلى ملف `app.json` في Heroku:
+لتشغيل اختبارات Dusk على [Heroku CI](https://www.heroku.com/continuous-integration)، أضف حزمة البناء (buildpack) الخاصة بـ Google Chrome والسكربتات التالية إلى ملف `app.json` في Heroku:
 
 ```json
 {
@@ -2562,7 +2562,7 @@ $datePicker->assertSee('January');
 <a name="running-tests-on-travis-ci"></a>
 ### Travis CI
 
-لتشغيل اختبارات Dusk على [Travis CI](https://travis-ci.org)، استخدم إعدادات `.travis.yml` التالية. وبما أن Travis CI ليست بيئة رسومية، سنحتاج إلى خطوات إضافية لتشغيل متصفح Chrome. بالإضافة إلى ذلك، سنستخدم الأمر `php artisan serve` لتشغيل خادم الويب المدمج في PHP:
+لتشغيل اختبارات Dusk على [Travis CI](https://travis-ci.org)، استخدم إعدادات `.travis.yml` التالية. وبما أن Travis CI ليست بيئة رسومية، سنحتاج إلى خطوات إضافية لتشغيل متصفح Chrome. بالإضافة إلى ذلك، سنستخدم الأمر `php artisan serve` لتشغيل خادم (server) الويب المدمج في PHP:
 
 ```yaml
 language: php
@@ -2590,7 +2590,7 @@ script:
 <a name="running-tests-on-github-actions"></a>
 ### GitHub Actions
 
-إذا كنت تستخدم [GitHub Actions](https://github.com/features/actions) لتشغيل اختبارات Dusk، فيمكنك استخدام ملف الإعدادات التالي نقطة انطلاق. وكما في Travis CI، سنستخدم الأمر `php artisan serve` لتشغيل خادم الويب المدمج في PHP:
+إذا كنت تستخدم [GitHub Actions](https://github.com/features/actions) لتشغيل اختبارات Dusk، فيمكنك استخدام ملف الإعدادات التالي نقطة انطلاق. وكما في Travis CI، سنستخدم الأمر `php artisan serve` لتشغيل خادم (server) الويب المدمج في PHP:
 
 ```yaml
 name: CI
@@ -2641,7 +2641,7 @@ jobs:
 <a name="running-tests-on-chipper-ci"></a>
 ### Chipper CI
 
-إذا كنت تستخدم [Chipper CI](https://chipperci.com) لتشغيل اختبارات Dusk، فيمكنك استخدام ملف الإعدادات التالي نقطة انطلاق. سنستخدم الخادم المدمج في PHP لتشغيل Laravel حتى نتمكن من الاستماع إلى الطلبات:
+إذا كنت تستخدم [Chipper CI](https://chipperci.com) لتشغيل اختبارات Dusk، فيمكنك استخدام ملف الإعدادات التالي نقطة انطلاق. سنستخدم الخادم (server) المدمج في PHP لتشغيل Laravel حتى نتمكن من الاستماع إلى الطلبات (request):
 
 ```yaml
 # file .chipperci.yml

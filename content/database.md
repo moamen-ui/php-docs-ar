@@ -4,20 +4,20 @@
     - [الإعدادات](#configuration)
     - [اتصالات القراءة والكتابة](#read-and-write-connections)
     - [اتصالات PostgreSQL المجمّعة](#pooled-postgresql-connections)
-- [تنفيذ استعلامات SQL](#running-queries)
+- [تنفيذ الـ SQL queries](#running-queries)
     - [استخدام عدة اتصالات بقواعد البيانات](#using-multiple-database-connections)
-    - [تنفيذ الاستعلامات التحليلية على Vitess](#running-analytical-queries-on-vitess)
-    - [الاستماع إلى أحداث الاستعلام](#listening-for-query-events)
-    - [مراقبة الزمن التراكمي للاستعلامات](#monitoring-cumulative-query-time)
-- [معاملات قاعدة البيانات](#database-transactions)
-- [الاتصال بواجهة سطر أوامر قاعدة البيانات](#connecting-to-the-database-cli)
+    - [تنفيذ الـ queries التحليلية على Vitess](#running-analytical-queries-on-vitess)
+    - [الاستماع إلى أحداث الـ query](#listening-for-query-events)
+    - [مراقبة الزمن التراكمي للـ queries](#monitoring-cumulative-query-time)
+- [الـ transactions في قاعدة البيانات](#database-transactions)
+- [الاتصال بالـ CLI الخاص بقاعدة البيانات](#connecting-to-the-database-cli)
 - [فحص قواعد بياناتك](#inspecting-your-databases)
 - [مراقبة قواعد بياناتك](#monitoring-your-databases)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يكاد كل تطبيق ويب حديث يتفاعل مع قاعدة بيانات. ويجعل Laravel التعامل مع قواعد البيانات بسيطًا للغاية عبر مجموعة متنوعة من قواعد البيانات المدعومة، سواء باستخدام SQL الخام، أو [منشئ الاستعلامات السلس](/docs/{{version}}/queries) (fluent query builder)، أو [Eloquent ORM](/docs/{{version}}/eloquent). ويوفّر Laravel حاليًا دعمًا رسميًا لخمس قواعد بيانات:
+يكاد كل تطبيق ويب حديث يتفاعل مع قاعدة بيانات. ويجعل Laravel التعامل مع قواعد البيانات بسيطًا للغاية عبر مجموعة متنوعة من قواعد البيانات المدعومة، سواء باستخدام SQL الخام، أو [الـ query builder السلس (fluent)](/docs/{{version}}/queries)، أو [Eloquent ORM](/docs/{{version}}/eloquent). ويوفّر Laravel حاليًا دعمًا رسميًا لخمس قواعد بيانات:
 
 <div class="content-list" markdown="1">
 
@@ -29,62 +29,62 @@
 
 </div>
 
-بالإضافة إلى ذلك، تُدعم MongoDB عبر الحزمة `mongodb/laravel-mongodb` التي تتولى MongoDB صيانتها رسميًا. راجع توثيق [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) لمزيد من المعلومات.
+بالإضافة إلى ذلك، تُدعم MongoDB عبر الـ package `mongodb/laravel-mongodb` الذي تتولى MongoDB صيانته رسميًا. راجع توثيق [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) لمزيد من المعلومات.
 
 <a name="configuration"></a>
 ### الإعدادات
 
-توجد إعدادات خدمات قاعدة البيانات في Laravel داخل ملف الإعدادات `config/database.php` في تطبيقك. ويمكنك في هذا الملف تعريف جميع اتصالات قاعدة البيانات، وتحديد الاتصال الذي ينبغي استخدامه افتراضيًا. وتعتمد معظم خيارات الإعدادات في هذا الملف على قيم متغيرات البيئة في تطبيقك. ويحتوي الملف على أمثلة لمعظم أنظمة قواعد البيانات التي يدعمها Laravel.
+توجد إعدادات خدمات قاعدة البيانات في Laravel داخل ملف الإعدادات `config/database.php` في تطبيقك. ويمكنك في هذا الملف تعريف جميع اتصالات قاعدة البيانات، وتحديد الاتصال الذي ينبغي استخدامه افتراضيًا. وتعتمد معظم خيارات الإعدادات في هذا الملف على قيم متغيرات البيئة (environment variable) في تطبيقك. ويحتوي الملف على أمثلة لمعظم أنظمة قواعد البيانات التي يدعمها Laravel.
 
 افتراضيًا، تكون [إعدادات البيئة](/docs/{{version}}/configuration#environment-configuration) النموذجية في Laravel جاهزة للعمل مع [Laravel Sail](/docs/{{version}}/sail)، وهو إعداد Docker لتطوير تطبيقات Laravel على جهازك المحلي. ومع ذلك، يمكنك تعديل إعدادات قاعدة البيانات بحسب حاجتك لقاعدة بياناتك المحلية.
 
 <a name="sqlite-configuration"></a>
 #### إعدادات SQLite
 
-تُحفظ قواعد بيانات SQLite في ملف واحد على نظام الملفات لديك. ويمكنك إنشاء قاعدة بيانات SQLite جديدة باستخدام الأمر `touch` في الطرفية: `touch database/database.sqlite`. وبعد إنشاء قاعدة البيانات، يمكنك بسهولة ضبط متغيرات البيئة لتشير إليها، وذلك بوضع المسار المطلق لقاعدة البيانات في متغير البيئة `DB_DATABASE`:
+تُحفظ قواعد بيانات SQLite في ملف واحد على نظام الملفات لديك. ويمكنك إنشاء قاعدة بيانات SQLite جديدة باستخدام الأمر `touch` في الطرفية (terminal): `touch database/database.sqlite`. وبعد إنشاء قاعدة البيانات، يمكنك بسهولة ضبط متغيرات البيئة (environment variable) لتشير إليها، وذلك بوضع المسار المطلق لقاعدة البيانات في متغير البيئة `DB_DATABASE`:
 
 ```ini
 DB_CONNECTION=sqlite
 DB_DATABASE=/absolute/path/to/database.sqlite
 ```
 
-افتراضيًا، تكون قيود المفاتيح الأجنبية مفعّلة في اتصالات SQLite. وإذا أردت تعطيلها، فعليك ضبط متغير البيئة `DB_FOREIGN_KEYS` على القيمة `false`:
+افتراضيًا، تكون قيود (constraint) المفاتيح الأجنبية (foreign key) مفعّلة في اتصالات SQLite. وإذا أردت تعطيلها، فعليك ضبط متغير البيئة `DB_FOREIGN_KEYS` على القيمة `false`:
 
 ```ini
 DB_FOREIGN_KEYS=false
 ```
 
 > [!NOTE]
-> إذا استخدمت [مثبّت Laravel](/docs/{{version}}/installation#creating-a-laravel-project) لإنشاء تطبيق Laravel واخترت SQLite قاعدةً للبيانات، فسينشئ Laravel تلقائيًا الملف `database/database.sqlite` وينفّذ [تهجيرات قاعدة البيانات](/docs/{{version}}/migrations) الافتراضية نيابةً عنك.
+> إذا استخدمت [مثبّت Laravel](/docs/{{version}}/installation#creating-a-laravel-project) لإنشاء تطبيق Laravel واخترت SQLite قاعدةً للبيانات، فسينشئ Laravel تلقائيًا الملف `database/database.sqlite` ويشغّل [الـ database migrations](/docs/{{version}}/migrations) الافتراضية نيابةً عنك.
 
 <a name="mssql-configuration"></a>
 #### إعدادات Microsoft SQL Server
 
-لاستخدام قاعدة بيانات Microsoft SQL Server، عليك التأكد من تثبيت امتدادَي PHP `sqlsrv` و`pdo_sqlsrv`، إضافةً إلى أي تبعيات قد يحتاجان إليها مثل مشغّل Microsoft SQL ODBC.
+لاستخدام قاعدة بيانات Microsoft SQL Server، عليك التأكد من تثبيت امتدادَي PHP `sqlsrv` و`pdo_sqlsrv`، إضافةً إلى أي dependencies قد يحتاجان إليها مثل الـ Microsoft SQL ODBC driver.
 
 <a name="configuration-using-urls"></a>
-#### الإعدادات باستخدام الروابط
+#### الإعدادات باستخدام الـ URLs
 
-عادةً تُضبط اتصالات قاعدة البيانات باستخدام عدة قيم إعدادات مثل `host` و`database` و`username` و`password` وغيرها. ولكل قيمة من هذه القيم متغير بيئة مقابل لها. وهذا يعني أنك عند ضبط معلومات اتصال قاعدة البيانات على خادم الإنتاج تحتاج إلى إدارة عدة متغيرات بيئة.
+عادةً تُضبط اتصالات قاعدة البيانات باستخدام عدة قيم إعدادات مثل `host` و`database` و`username` و`password` وغيرها. ولكل قيمة من هذه القيم متغير بيئة (environment variable) مقابل لها. وهذا يعني أنك عند ضبط معلومات اتصال قاعدة البيانات على خادم (server) الإنتاج تحتاج إلى إدارة عدة متغيرات بيئة.
 
-يوفّر بعض مزوّدي قواعد البيانات المُدارة مثل AWS وHeroku «رابط URL» واحدًا لقاعدة البيانات، يحتوي على جميع معلومات الاتصال بها في سلسلة نصية واحدة. وقد يبدو رابط قاعدة البيانات النموذجي كما يلي:
+يوفّر بعض الـ providers لقواعد البيانات المُدارة مثل AWS وHeroku «URL» واحدًا لقاعدة البيانات، يحتوي على جميع معلومات الاتصال بها في سلسلة نصية (string) واحدة. وقد يبدو الـ database URL النموذجي كما يلي:
 
 ```html
 mysql://root:password@127.0.0.1/forge?charset=UTF-8
 ```
 
-وتتبع هذه الروابط عادةً صيغة قياسية متعارفًا عليها:
+وتتبع هذه الـ URLs عادةً صيغة قياسية متعارفًا عليها:
 
 ```html
 driver://username:password@host:port/database?options
 ```
 
-ولتسهيل الأمر، يدعم Laravel هذه الروابط بديلًا عن ضبط قاعدة البيانات بعدة خيارات إعدادات. فإذا وُجد خيار الإعدادات `url` (أو متغير البيئة المقابل `DB_URL`)، فسيُستخدم لاستخراج معلومات الاتصال بقاعدة البيانات وبيانات الاعتماد.
+ولتسهيل الأمر، يدعم Laravel هذه الـ URLs بديلًا عن ضبط قاعدة البيانات بعدة خيارات إعدادات. فإذا وُجد خيار الإعدادات `url` (أو متغير البيئة المقابل `DB_URL`)، فسيُستخدم لاستخراج معلومات الاتصال بقاعدة البيانات وبيانات الاعتماد.
 
 <a name="read-and-write-connections"></a>
 ### اتصالات القراءة والكتابة
 
-قد ترغب أحيانًا في استخدام اتصال واحد بقاعدة البيانات لعبارات SELECT، واتصال آخر لعبارات INSERT وUPDATE وDELETE. ويجعل Laravel ذلك أمرًا سهلًا، وسيُستخدم الاتصال المناسب دائمًا سواء كنت تستخدم الاستعلامات الخام أو منشئ الاستعلامات أو Eloquent ORM.
+قد ترغب أحيانًا في استخدام اتصال واحد بقاعدة البيانات لعبارات SELECT، واتصال آخر لعبارات INSERT وUPDATE وDELETE. ويجعل Laravel ذلك أمرًا سهلًا، وسيُستخدم الاتصال المناسب دائمًا سواء كنت تستخدم الـ queries الخام أو الـ query builder أو Eloquent ORM.
 
 ولمعرفة كيفية ضبط اتصالات القراءة/الكتابة، لنلقِ نظرة على هذا المثال:
 
@@ -122,16 +122,16 @@ driver://username:password@host:port/database?options
 ],
 ```
 
-لاحظ أنه أُضيفت ثلاثة مفاتيح إلى مصفوفة الإعدادات: `read` و`write` و`sticky`. وقيمة كل من المفتاحين `read` و`write` مصفوفة تحتوي على مفتاح واحد هو `host`. أما بقية خيارات قاعدة البيانات لاتصالَي `read` و`write` فستُدمج من مصفوفة إعدادات `mysql` الرئيسية.
+لاحظ أنه أُضيفت ثلاثة مفاتيح إلى مصفوفة (array) الإعدادات: `read` و`write` و`sticky`. وقيمة كل من المفتاحين `read` و`write` مصفوفة تحتوي على مفتاح واحد هو `host`. أما بقية خيارات قاعدة البيانات لاتصالَي `read` و`write` فستُدمج من مصفوفة إعدادات `mysql` الرئيسية.
 
-لا تحتاج إلى وضع عناصر في المصفوفتين `read` و`write` إلا إذا أردت تجاوز (override) القيم الموجودة في مصفوفة `mysql` الرئيسية. لذلك سيُستخدم في هذه الحالة العنوان `192.168.1.1` مضيفًا لاتصال «القراءة»، بينما سيُستخدم `192.168.1.3` لاتصال «الكتابة». وستُشارَك بيانات اعتماد قاعدة البيانات والبادئة ومجموعة المحارف وجميع الخيارات الأخرى في مصفوفة `mysql` الرئيسية بين الاتصالين. وعندما توجد عدة قيم في مصفوفة الإعدادات `host`، سيُختار مضيف قاعدة البيانات عشوائيًا لكل طلب.
+لا تحتاج إلى وضع عناصر في المصفوفتين `read` و`write` إلا إذا أردت تجاوز (override) القيم الموجودة في مصفوفة `mysql` الرئيسية. لذلك سيُستخدم في هذه الحالة العنوان `192.168.1.1` مضيفًا لاتصال «القراءة»، بينما سيُستخدم `192.168.1.3` لاتصال «الكتابة». وستُشارَك بيانات اعتماد قاعدة البيانات والبادئة ومجموعة المحارف وجميع الخيارات الأخرى في مصفوفة `mysql` الرئيسية بين الاتصالين. وعندما توجد عدة قيم في مصفوفة الإعدادات `host`، سيُختار مضيف قاعدة البيانات عشوائيًا لكل طلب (request).
 
 <a name="the-sticky-option"></a>
 #### الخيار `sticky`
 
-الخيار `sticky` قيمة *اختيارية* تتيح قراءة السجلات التي كُتبت في قاعدة البيانات خلال دورة الطلب الحالية فور كتابتها. فإذا كان الخيار `sticky` مفعّلًا وجرت عملية «كتابة» على قاعدة البيانات خلال دورة الطلب الحالية، فستستخدم أي عمليات «قراءة» لاحقة اتصال «الكتابة». وهذا يضمن إمكانية قراءة أي بيانات كُتبت خلال دورة الطلب مباشرةً من قاعدة البيانات في الطلب نفسه. وأنت من يقرر ما إذا كان هذا السلوك مناسبًا لتطبيقك.
+الخيار `sticky` قيمة *اختيارية* تتيح قراءة السجلات التي كُتبت في قاعدة البيانات خلال دورة الطلب (request) الحالية فور كتابتها. فإذا كان الخيار `sticky` مفعّلًا وجرت عملية «كتابة» على قاعدة البيانات خلال دورة الطلب الحالية، فستستخدم أي عمليات «قراءة» لاحقة اتصال «الكتابة». وهذا يضمن إمكانية قراءة أي بيانات كُتبت خلال دورة الطلب مباشرةً من قاعدة البيانات في الطلب نفسه. وأنت من يقرر ما إذا كان هذا السلوك مناسبًا لتطبيقك.
 
-وإذا أردت تنفيذ عمليات كتابة دون تفعيل سلوك الالتصاق (stickiness) لعمليات القراءة اللاحقة (مثل تحديث تقدّم مهمة أو تسجيل طوابع زمنية للتدقيق)، فيمكنك تنفيذ العمليات داخل التابع `withoutAffectingStickiness`:
+وإذا أردت تنفيذ عمليات كتابة دون تفعيل سلوك الالتصاق (stickiness) لعمليات القراءة اللاحقة (مثل تحديث تقدّم الـ job أو تسجيل طوابع زمنية للتدقيق)، فيمكنك تنفيذ العمليات داخل الدالة `withoutAffectingStickiness`:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -146,9 +146,9 @@ DB::withoutAffectingStickiness(function () {
 <a name="preventing-stale-database-reads"></a>
 #### منع قراءة بيانات قديمة من قاعدة البيانات
 
-بينما يؤثر الخيار `sticky` في الطلب الحالي فقط، تتيح البرمجية الوسيطة `Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads` للطلبات اللاحقة ضمن الجلسة نفسها قراءة البيانات المكتوبة حديثًا من اتصال الكتابة. ويساعد هذا في منع المستخدمين من رؤية بيانات قديمة ريثما تلحق نسخ القراءة المتماثلة (read replicas) بقاعدة بيانات الكتابة.
+بينما يؤثر الخيار `sticky` في الطلب (request) الحالي فقط، يتيح الـ middleware `Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads` للطلبات اللاحقة ضمن الـ session نفسه قراءة البيانات المكتوبة حديثًا من اتصال الكتابة. ويساعد هذا في منع المستخدمين من رؤية بيانات قديمة ريثما تلحق نسخ القراءة المتماثلة (read replicas) بقاعدة بيانات الكتابة.
 
-ولتفعيل هذا السلوك، أضف البرمجية الوسيطة إلى مجموعة البرمجيات الوسيطة `web` في ملف `bootstrap/app.php` في تطبيقك:
+ولتفعيل هذا السلوك، أضف الـ middleware إلى الـ middleware group `web` في ملف `bootstrap/app.php` في تطبيقك:
 
 ```php
 use Illuminate\Foundation\Configuration\Middleware;
@@ -161,7 +161,7 @@ use Illuminate\Foundation\Http\Middleware\PreventStaleDatabaseReads;
 })
 ```
 
-تتتبع البرمجية الوسيطة عمليات الكتابة على اتصال قاعدة البيانات الافتراضي في جلسة المستخدم. وافتراضيًا، تستخدم الطلبات اتصال الكتابة لعمليات القراءة على ذلك الاتصال إذا جاءت خلال ثانيتين من عملية كتابة. ويمكنك تخصيص هذه المدة باستخدام التابع `for` في البرمجية الوسيطة:
+يتتبع الـ middleware عمليات الكتابة على اتصال قاعدة البيانات الافتراضي في الـ session الخاص بالمستخدم. وافتراضيًا، تستخدم الطلبات اتصال الكتابة لعمليات القراءة على ذلك الاتصال إذا جاءت خلال ثانيتين من عملية كتابة. ويمكنك تخصيص هذه المدة باستخدام الدالة `for` في الـ middleware:
 
 ```php
 $middleware->web(append: [
@@ -169,12 +169,12 @@ $middleware->web(append: [
 ]);
 ```
 
-ولأن هذه البرمجية الوسيطة تعتمد على الجلسة، فيجب أن تعمل بعد البرمجية الوسيطة `Illuminate\Session\Middleware\StartSession`. ولا تؤثر في عمليات القراءة التي تجريها جلسات أخرى أو التي تجري على اتصالات قواعد بيانات أخرى.
+ولأن هذا الـ middleware يعتمد على الـ session، فيجب أن يعمل بعد الـ middleware `Illuminate\Session\Middleware\StartSession`. ولا يؤثر في عمليات القراءة التي تجريها sessions أخرى أو التي تجري على اتصالات قواعد بيانات أخرى.
 
 <a name="using-the-write-connection-for-reads"></a>
 #### استخدام اتصال الكتابة لعمليات القراءة
 
-إذا أردت التأكد من أن جميع عمليات القراءة على اتصال معيّن تستخدم قاعدة بيانات الكتابة أثناء تنفيذ دالة رد نداء (callback)، فيمكنك استخدام التابع `usingWritePdo` في الاتصال:
+إذا أردت التأكد من أن جميع عمليات القراءة على اتصال معيّن تستخدم قاعدة بيانات الكتابة أثناء تنفيذ الـ callback، فيمكنك استخدام الدالة `usingWritePdo` في الاتصال:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -182,14 +182,14 @@ use Illuminate\Support\Facades\DB;
 $users = DB::connection()->usingWritePdo(fn ($connection) => $connection->table('users')->get());
 ```
 
-وينطبق هذا أيضًا على استعلامات Eloquent واستعلامات العلاقات المنفَّذة داخل دالة رد النداء عبر الاتصال نفسه. ويُرجع التابع نتيجة دالة رد النداء، ويستعيد تفضيل القراءة السابق للاتصال عند انتهائها، حتى لو رُمي استثناء.
+وينطبق هذا أيضًا على الـ queries في Eloquent وعلى الـ queries الخاصة بالعلاقات (relationship) المنفَّذة داخل الـ callback عبر الاتصال نفسه. وتُرجع الدالة نتيجة الـ callback، وتستعيد تفضيل القراءة السابق للاتصال عند انتهاء الـ callback، حتى لو رُمي استثناء (exception).
 
 <a name="pooled-postgresql-connections"></a>
 ### اتصالات PostgreSQL المجمّعة
 
-يوفّر كثير من مزوّدي PostgreSQL المُدارة تجميعًا للاتصالات (connection pooling) بنمط المعاملات عبر خدمات مثل PgBouncer أو توسيط الاتصالات (connection proxying). وهذه المجمّعات مثالية لاستعلامات التطبيق، لكن بعض عمليات المخطط والتهجيرات وأوامر الصيانة تتطلب اتصالًا مباشرًا بقاعدة البيانات.
+يوفّر كثير من الـ providers المُدارة لـ PostgreSQL تجميعًا للاتصالات (connection pooling) بنمط الـ transaction عبر خدمات مثل PgBouncer أو توسيط الاتصالات (connection proxying). وهذه المجمّعات مثالية للـ queries في التطبيق، لكن بعض عمليات الـ schema والـ migrations وأوامر الصيانة تتطلب اتصالًا مباشرًا بقاعدة البيانات.
 
-ولاستخدام مجمّع معاملات مع PostgreSQL، اضبط الاتصال المجمّع كالمعتاد وقدّم تفاصيل الاتصال المباشر عبر خيار الإعدادات `direct`:
+ولاستخدام مجمّع بنمط الـ transaction مع PostgreSQL، اضبط الاتصال المجمّع كالمعتاد وقدّم تفاصيل الاتصال المباشر عبر خيار الإعدادات `direct`:
 
 ```php
 'pgsql' => [
@@ -208,7 +208,7 @@ $users = DB::connection()->usingWritePdo(fn ($connection) => $connection->table(
 
 عندما يُضبط اتصال PostgreSQL على أنه مجمّع، يفعّل Laravel تلقائيًا العبارات المُعدّة المحاكاة (emulated prepares) للاتصال المجمّع. ويرث الاتصال المباشر أي خيارات لم تُعرَّف صراحةً في إعدادات `direct`، ويستخدم افتراضيًا العبارات المُعدّة الأصلية (native prepares).
 
-ويستخدم Laravel الاتصال المباشر تلقائيًا للتهجيرات، وتفريغ المخطط واستعادته (schema dumps and restores)، والأوامر `db:wipe` و`db:show` و`db:table`. ويستخدم الأمر `db` أيضًا الاتصال المباشر افتراضيًا عندما يكون وضع التجميع مفعّلًا ويكون اتصال مباشر مضبوطًا؛ ويمكنك تمرير الخيار `--pooled` لاستخدام الاتصال المجمّع بدلًا من ذلك:
+ويستخدم Laravel الاتصال المباشر تلقائيًا للـ migrations، وتفريغ الـ schema واستعادته (dumps and restores)، والأوامر `db:wipe` و`db:show` و`db:table`. ويستخدم الأمر `db` أيضًا الاتصال المباشر افتراضيًا عندما يكون وضع التجميع مفعّلًا ويكون اتصال مباشر مضبوطًا؛ ويمكنك تمرير الخيار `--pooled` لاستخدام الاتصال المجمّع بدلًا من ذلك:
 
 ```shell
 php artisan db --pooled
@@ -221,14 +221,14 @@ DB::connection('pgsql::direct')->statement('create extension if not exists "uuid
 ```
 
 <a name="running-queries"></a>
-## تنفيذ استعلامات SQL
+## تنفيذ الـ SQL queries
 
-بعد ضبط اتصال قاعدة البيانات، يمكنك تنفيذ الاستعلامات باستخدام الواجهة الساكنة `DB`. وتوفّر هذه الواجهة توابع لكل نوع من الاستعلامات: `select` و`update` و`insert` و`delete` و`statement`.
+بعد ضبط اتصال قاعدة البيانات، يمكنك تنفيذ الـ queries باستخدام الـ facade `DB`. ويغطي هذا الـ facade كل نوع من الـ queries: `select` و`update` و`insert` و`delete` و`statement`.
 
 <a name="running-a-select-query"></a>
-#### تنفيذ استعلام select
+#### تنفيذ select query
 
-لتنفيذ استعلام SELECT أساسي، يمكنك استخدام التابع `select` في الواجهة الساكنة `DB`:
+لتنفيذ SELECT query أساسي، يمكنك استخدام الدالة `select` في الـ facade `DB`:
 
 ```php
 <?php
@@ -252,9 +252,9 @@ class UserController extends Controller
 }
 ```
 
-الوسيط الأول الممرَّر إلى التابع `select` هو استعلام SQL، أما الوسيط الثاني فهو قيم المعاملات (parameter bindings) التي يلزم ربطها بالاستعلام. وتكون هذه عادةً قيم قيود عبارة `where`. ويوفّر ربط المعاملات الحماية من حقن SQL (SQL injection).
+الوسيط (argument) الأول الممرَّر إلى الدالة `select` هو الـ SQL query، أما الوسيط الثاني فهو الـ parameter bindings التي يلزم ربطها بالـ query. وتكون هذه عادةً قيم قيود (constraint) عبارة `where`. ويوفّر الـ parameter binding الحماية من حقن SQL (SQL injection).
 
-يُرجع التابع `select` دائمًا مصفوفة `array` من النتائج. وكل نتيجة داخل المصفوفة كائن PHP من النوع `stdClass` يمثّل سجلًا من قاعدة البيانات:
+تُرجع الدالة `select` دائمًا مصفوفة `array` من النتائج. وكل نتيجة داخل المصفوفة كائن (object) PHP من النوع `stdClass` يمثّل سجلًا من قاعدة البيانات:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -269,7 +269,7 @@ foreach ($users as $user) {
 <a name="selecting-scalar-values"></a>
 #### جلب القيم المفردة
 
-قد يُنتج استعلام قاعدة البيانات أحيانًا قيمة مفردة (scalar) واحدة. وبدلًا من اضطرارك إلى استخراج هذه القيمة من كائن السجل، يتيح لك Laravel جلبها مباشرةً باستخدام التابع `scalar`:
+قد يُنتج الـ query في قاعدة البيانات أحيانًا قيمة مفردة (scalar) واحدة. وبدلًا من اضطرارك إلى استخراج هذه القيمة من كائن (object) السجل، يتيح لك Laravel جلبها مباشرةً باستخدام الدالة `scalar`:
 
 ```php
 $burgers = DB::scalar(
@@ -280,7 +280,7 @@ $burgers = DB::scalar(
 <a name="selecting-multiple-result-sets"></a>
 #### جلب عدة مجموعات نتائج
 
-إذا كان تطبيقك يستدعي إجراءات مخزّنة (stored procedures) تُرجع عدة مجموعات نتائج، فيمكنك استخدام التابع `selectResultSets` لجلب جميع مجموعات النتائج التي يُرجعها الإجراء المخزّن:
+إذا كان تطبيقك يستدعي إجراءات مخزّنة (stored procedures) تُرجع عدة مجموعات نتائج، فيمكنك استخدام الدالة `selectResultSets` لجلب جميع مجموعات النتائج التي يُرجعها الإجراء المخزّن:
 
 ```php
 [$options, $notifications] = DB::selectResultSets(
@@ -289,9 +289,9 @@ $burgers = DB::scalar(
 ```
 
 <a name="using-named-bindings"></a>
-#### استخدام الربط المسمّى
+#### استخدام الـ named bindings
 
-بدلًا من استخدام `?` لتمثيل ربط المعاملات، يمكنك تنفيذ استعلام باستخدام الربط المسمّى (named bindings):
+بدلًا من استخدام `?` لتمثيل الـ parameter bindings، يمكنك تنفيذ query باستخدام الـ named bindings:
 
 ```php
 $results = DB::select('select * from users where id = :id', ['id' => 1]);
@@ -300,7 +300,7 @@ $results = DB::select('select * from users where id = :id', ['id' => 1]);
 <a name="running-an-insert-statement"></a>
 #### تنفيذ عبارة insert
 
-لتنفيذ عبارة `insert`، يمكنك استخدام التابع `insert` في الواجهة الساكنة `DB`. وكما في `select`، يقبل هذا التابع استعلام SQL وسيطًا أول، وقيم الربط وسيطًا ثانيًا:
+لتنفيذ عبارة `insert`، يمكنك استخدام الدالة `insert` في الـ facade `DB`. وكما في `select`، تقبل هذه الدالة الـ SQL query وسيطًا (argument) أول، والـ bindings وسيطًا ثانيًا:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -311,7 +311,7 @@ DB::insert('insert into users (id, name) values (?, ?)', [1, 'Marc']);
 <a name="running-an-update-statement"></a>
 #### تنفيذ عبارة update
 
-يُستخدم التابع `update` لتحديث السجلات الموجودة في قاعدة البيانات. ويُرجع التابع عدد الصفوف التي تأثرت بالعبارة:
+تُستخدم الدالة `update` لتحديث السجلات الموجودة في قاعدة البيانات. وتُرجع الدالة عدد الصفوف التي تأثرت بالعبارة:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -325,7 +325,7 @@ $affected = DB::update(
 <a name="running-a-delete-statement"></a>
 #### تنفيذ عبارة delete
 
-يُستخدم التابع `delete` لحذف السجلات من قاعدة البيانات. وكما في `update`، يُرجع التابع عدد الصفوف المتأثرة:
+تُستخدم الدالة `delete` لحذف السجلات من قاعدة البيانات. وكما في `update`، تُرجع الدالة عدد الصفوف المتأثرة:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -336,7 +336,7 @@ $deleted = DB::delete('delete from users');
 <a name="running-a-general-statement"></a>
 #### تنفيذ عبارة عامة
 
-بعض عبارات قاعدة البيانات لا تُرجع أي قيمة. ولهذا النوع من العمليات يمكنك استخدام التابع `statement` في الواجهة الساكنة `DB`:
+بعض عبارات قاعدة البيانات لا تُرجع أي قيمة. ولهذا النوع من العمليات يمكنك استخدام الدالة `statement` في الـ facade `DB`:
 
 ```php
 DB::statement('drop table users');
@@ -345,19 +345,19 @@ DB::statement('drop table users');
 <a name="running-an-unprepared-statement"></a>
 #### تنفيذ عبارة غير مُعدّة
 
-قد ترغب أحيانًا في تنفيذ عبارة SQL دون ربط أي قيم. ويمكنك لذلك استخدام التابع `unprepared` في الواجهة الساكنة `DB`:
+قد ترغب أحيانًا في تنفيذ عبارة SQL دون ربط أي قيم. ويمكنك لذلك استخدام الدالة `unprepared` في الـ facade `DB`:
 
 ```php
 DB::unprepared('update users set votes = 100 where name = "Dries"');
 ```
 
 > [!WARNING]
-> بما أن العبارات غير المُعدّة لا تربط المعاملات، فقد تكون عرضة لحقن SQL. ولا ينبغي أبدًا أن تسمح بوجود قيم يتحكم فيها المستخدم داخل عبارة غير مُعدّة.
+> بما أن العبارات غير المُعدّة لا تربط المعاملات (parameter)، فقد تكون عرضة لحقن SQL. ولا ينبغي أبدًا أن تسمح بوجود قيم يتحكم فيها المستخدم داخل عبارة غير مُعدّة.
 
 <a name="implicit-commits-in-transactions"></a>
 #### الاعتماد الضمني
 
-عند استخدام التابعين `statement` و`unprepared` في الواجهة الساكنة `DB` داخل المعاملات (transactions)، يجب أن تحرص على تجنّب العبارات التي تسبب [اعتمادًا ضمنيًا](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html) (implicit commit). تجعل هذه العبارات محرك قاعدة البيانات يعتمد المعاملة بأكملها بشكل غير مباشر، فيبقى Laravel غير مدرك لمستوى المعاملة في قاعدة البيانات. ومن أمثلة هذه العبارات إنشاء جدول في قاعدة البيانات:
+عند استخدام الدالتين `statement` و`unprepared` في الـ facade `DB` داخل الـ transactions، يجب أن تحرص على تجنّب العبارات التي تسبب [اعتمادًا ضمنيًا](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html) (implicit commit). تجعل هذه العبارات محرك قاعدة البيانات يعتمد الـ transaction بأكمله بشكل غير مباشر، فيبقى Laravel غير مدرك لمستوى الـ transaction في قاعدة البيانات. ومن أمثلة هذه العبارات إنشاء جدول في قاعدة البيانات:
 
 ```php
 DB::unprepared('create table a (col varchar(1) null)');
@@ -368,7 +368,7 @@ DB::unprepared('create table a (col varchar(1) null)');
 <a name="using-multiple-database-connections"></a>
 ### استخدام عدة اتصالات بقواعد البيانات
 
-إذا عرّف تطبيقك عدة اتصالات في ملف الإعدادات `config/database.php`، فيمكنك الوصول إلى كل اتصال عبر التابع `connection` الذي توفّره الواجهة الساكنة `DB`. ويجب أن يطابق اسم الاتصال الممرَّر إلى التابع `connection` أحد الاتصالات المدرجة في ملف الإعدادات `config/database.php`، أو اتصالًا مضبوطًا وقت التشغيل باستخدام الدالة المساعدة `config`:
+إذا عرّف تطبيقك عدة اتصالات في ملف الإعدادات `config/database.php`، فيمكنك الوصول إلى كل اتصال عبر الدالة `connection` التي يوفّرها الـ facade `DB`. ويجب أن يطابق اسم الاتصال الممرَّر إلى الدالة `connection` أحد الاتصالات المدرجة في ملف الإعدادات `config/database.php`، أو اتصالًا مضبوطًا وقت التشغيل (runtime) باستخدام الـ helper `config`:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -376,16 +376,16 @@ use Illuminate\Support\Facades\DB;
 $users = DB::connection('sqlite')->select(/* ... */);
 ```
 
-ويمكنك الوصول إلى نسخة PDO الخام التي يقوم عليها الاتصال باستخدام التابع `getPdo` على نسخة الاتصال:
+ويمكنك الوصول إلى نسخة (instance) PDO الخام التي يقوم عليها الاتصال باستخدام الدالة `getPdo` على نسخة الاتصال:
 
 ```php
 $pdo = DB::connection()->getPdo();
 ```
 
 <a name="running-analytical-queries-on-vitess"></a>
-### تنفيذ الاستعلامات التحليلية على Vitess
+### تنفيذ الـ queries التحليلية على Vitess
 
-عند استخدام قاعدة بيانات Vitess، مثل PlanetScale، يمكنك استخدام التابع `olap` لتنفيذ استعلامات تحليلية باستخدام حِمل عمل OLAP:
+عند استخدام قاعدة بيانات Vitess، مثل PlanetScale، يمكنك استخدام الدالة `olap` لتنفيذ queries تحليلية باستخدام حِمل عمل OLAP:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -397,18 +397,18 @@ $totals = DB::connection('mysql')->olap(fn ($connection) => $connection->table('
 );
 ```
 
-يضبط Laravel حِمل العمل على اتصالَي القراءة والكتابة معًا، ثم يعيده إلى OLTP عند انتهاء دالة رد النداء، حتى لو رُمي استثناء. ويُرجع التابع `olap` نتيجة دالة رد النداء. وفي اتصالات MySQL التي لا تستخدم Vitess، تُنفَّذ دالة رد النداء دون تغيير حِمل العمل.
+يضبط Laravel حِمل العمل على اتصالَي القراءة والكتابة معًا، ثم يعيده إلى OLTP عند انتهاء الـ callback، حتى لو رُمي استثناء (exception). وتُرجع الدالة `olap` نتيجة الـ callback. وفي اتصالات MySQL التي لا تستخدم Vitess، يُنفَّذ الـ callback دون تغيير حِمل العمل.
 
-ويمكنك معرفة ما إذا كان اتصال MySQL يستخدم Vitess عبر التابع `isVitess`:
+ويمكنك معرفة ما إذا كان اتصال MySQL يستخدم Vitess عبر الدالة `isVitess`:
 
 ```php
 $isVitess = DB::connection('mysql')->isVitess();
 ```
 
 <a name="listening-for-query-events"></a>
-### الاستماع إلى أحداث الاستعلام
+### الاستماع إلى أحداث الـ query
 
-إذا أردت تحديد دالة مغلقة (closure) تُستدعى عند كل استعلام SQL ينفّذه تطبيقك، فيمكنك استخدام التابع `listen` في الواجهة الساكنة `DB`. ويمكن أن يكون هذا التابع مفيدًا لتسجيل الاستعلامات أو تصحيح الأخطاء. ويمكنك تسجيل الدالة المغلقة المستمعة للاستعلامات في التابع `boot` داخل [مزوّد خدمة](/docs/{{version}}/providers) (service provider):
+إذا أردت تحديد closure يُستدعى عند كل SQL query ينفّذه تطبيقك، فيمكنك استخدام الدالة `listen` في الـ facade `DB`. ويمكن أن تكون هذه الدالة مفيدة لتسجيل الـ queries أو تصحيح الأخطاء. ويمكنك تسجيل الـ closure الذي يستمع إلى الـ queries في الدالة `boot` داخل [الـ service provider](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -445,9 +445,9 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="monitoring-cumulative-query-time"></a>
-### مراقبة الزمن التراكمي للاستعلامات
+### مراقبة الزمن التراكمي للـ queries
 
-من اختناقات الأداء الشائعة في تطبيقات الويب الحديثة الوقت الذي تقضيه في الاستعلام من قواعد البيانات. ولحسن الحظ، يمكن لـLaravel استدعاء دالة مغلقة أو دالة رد نداء من اختيارك عندما يقضي وقتًا أطول من اللازم في الاستعلام من قاعدة البيانات خلال طلب واحد. وللبدء، مرّر حدًّا لزمن الاستعلام (بالميلي ثانية) ودالة مغلقة إلى التابع `whenQueryingForLongerThan`. ويمكنك استدعاء هذا التابع في التابع `boot` داخل [مزوّد خدمة](/docs/{{version}}/providers):
+من اختناقات الأداء الشائعة في تطبيقات الويب الحديثة الوقت الذي تقضيه في تنفيذ الـ queries على قواعد البيانات. ولحسن الحظ، يمكن لـ Laravel استدعاء closure أو callback من اختيارك عندما يقضي وقتًا أطول من اللازم في تنفيذ الـ queries على قاعدة البيانات خلال طلب (request) واحد. وللبدء، مرّر حدًّا لزمن الـ query (بالميلي ثانية) مع closure إلى الدالة `whenQueryingForLongerThan`. ويمكنك استدعاءها داخل الدالة `boot` في [الـ service provider](/docs/{{version}}/providers):
 
 ```php
 <?php
@@ -482,9 +482,9 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="database-transactions"></a>
-## معاملات قاعدة البيانات
+## الـ transactions في قاعدة البيانات
 
-يمكنك استخدام التابع `transaction` الذي توفّره الواجهة الساكنة `DB` لتنفيذ مجموعة من العمليات داخل معاملة (transaction) في قاعدة البيانات. فإذا رُمي استثناء داخل الدالة المغلقة للمعاملة، فسيُتراجع عن المعاملة تلقائيًا (rollback) ويُعاد رمي الاستثناء. وإذا نُفّذت الدالة المغلقة بنجاح، فستُعتمد المعاملة تلقائيًا (commit). ولا داعي للقلق بشأن التراجع أو الاعتماد يدويًا عند استخدام التابع `transaction`:
+يمكنك استخدام الدالة `transaction` التي يوفّرها الـ facade `DB` لتنفيذ مجموعة من العمليات داخل transaction في قاعدة البيانات. فإذا رُمي استثناء (exception) داخل الـ closure الخاص بالـ transaction، فسيُتراجع عن الـ transaction تلقائيًا (rollback) ويُعاد رمي الاستثناء. وإذا نُفّذ الـ closure بنجاح، فسيُعتمد الـ transaction تلقائيًا (commit). ولا داعي للقلق بشأن التراجع أو الاعتماد يدويًا عند استخدام الدالة `transaction`:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -497,9 +497,9 @@ DB::transaction(function () {
 ```
 
 <a name="handling-deadlocks"></a>
-#### التعامل مع الجمود
+#### التعامل مع الـ deadlocks
 
-يقبل التابع `transaction` وسيطًا ثانيًا اختياريًا يحدد عدد المرات التي ينبغي فيها إعادة محاولة المعاملة عند حدوث الجمود (deadlock). وعند استنفاد هذه المحاولات، سيُرمى استثناء:
+تقبل الدالة `transaction` وسيطًا (argument) ثانيًا اختياريًا يحدد عدد المرات التي ينبغي فيها إعادة محاولة الـ transaction عند حدوث deadlock. وعند استنفاد هذه المحاولات، سيُرمى استثناء (exception):
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -512,9 +512,9 @@ DB::transaction(function () {
 ```
 
 <a name="manually-using-transactions"></a>
-#### استخدام المعاملات يدويًا
+#### استخدام الـ transactions يدويًا
 
-إذا أردت بدء معاملة يدويًا والتحكم الكامل في عمليات التراجع والاعتماد، فيمكنك استخدام التابع `beginTransaction` الذي توفّره الواجهة الساكنة `DB`:
+إذا أردت بدء transaction يدويًا والتحكم الكامل في عمليات التراجع (rollback) والاعتماد (commit)، فيمكنك استخدام الدالة `beginTransaction` التي يوفّرها الـ facade `DB`:
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -522,25 +522,25 @@ use Illuminate\Support\Facades\DB;
 DB::beginTransaction();
 ```
 
-ويمكنك التراجع عن المعاملة عبر التابع `rollBack`:
+ويمكنك التراجع عن الـ transaction عبر الدالة `rollBack`:
 
 ```php
 DB::rollBack();
 ```
 
-وأخيرًا، يمكنك اعتماد المعاملة عبر التابع `commit`:
+وأخيرًا، يمكنك اعتماد الـ transaction عبر الدالة `commit`:
 
 ```php
 DB::commit();
 ```
 
 > [!NOTE]
-> تتحكم توابع المعاملات في الواجهة الساكنة `DB` في المعاملات الخاصة بكل من [منشئ الاستعلامات](/docs/{{version}}/queries) و[Eloquent ORM](/docs/{{version}}/eloquent).
+> تتحكم دوال الصنف (method) الخاصة بالـ transactions في الـ facade `DB` في الـ transactions الخاصة بكل من [الـ query builder](/docs/{{version}}/queries) و[Eloquent ORM](/docs/{{version}}/eloquent).
 
 <a name="connecting-to-the-database-cli"></a>
-## الاتصال بواجهة سطر أوامر قاعدة البيانات
+## الاتصال بالـ CLI الخاص بقاعدة البيانات
 
-إذا أردت الاتصال بواجهة سطر أوامر قاعدة بياناتك (CLI)، فيمكنك استخدام أمر Artisan `db`:
+إذا أردت الاتصال بالـ CLI الخاص بقاعدة بياناتك، فيمكنك استخدام أمر Artisan `db`:
 
 ```shell
 php artisan db
@@ -567,13 +567,13 @@ php artisan db:show
 php artisan db:show --database=pgsql
 ```
 
-وإذا أردت تضمين أعداد صفوف الجداول وتفاصيل عروض قاعدة البيانات (views) في مخرجات الأمر، فيمكنك تمرير الخيارين `--counts` و`--views` على التوالي. وفي قواعد البيانات الكبيرة قد يكون جلب أعداد الصفوف وتفاصيل العروض بطيئًا:
+وإذا أردت تضمين أعداد صفوف الجداول وتفاصيل الـ views في قاعدة البيانات في مخرجات الأمر، فيمكنك تمرير الخيارين `--counts` و`--views` على التوالي. وفي قواعد البيانات الكبيرة قد يكون جلب أعداد الصفوف وتفاصيل الـ views بطيئًا:
 
 ```shell
 php artisan db:show --counts --views
 ```
 
-بالإضافة إلى ذلك، يمكنك استخدام توابع `Schema` التالية لفحص قاعدة بياناتك:
+بالإضافة إلى ذلك، يمكنك استخدام الدوال التالية في `Schema` لفحص قاعدة بياناتك:
 
 ```php
 use Illuminate\Support\Facades\Schema;
@@ -585,7 +585,7 @@ $indexes = Schema::getIndexes('users');
 $foreignKeys = Schema::getForeignKeys('users');
 ```
 
-وإذا أردت فحص اتصال بقاعدة بيانات غير الاتصال الافتراضي لتطبيقك، فيمكنك استخدام التابع `connection`:
+وإذا أردت فحص اتصال بقاعدة بيانات غير الاتصال الافتراضي لتطبيقك، فيمكنك استخدام الدالة `connection`:
 
 ```php
 $columns = Schema::connection('sqlite')->getColumns('users');
@@ -594,7 +594,7 @@ $columns = Schema::connection('sqlite')->getColumns('users');
 <a name="table-overview"></a>
 #### نظرة عامة على الجدول
 
-إذا أردت الحصول على نظرة عامة على جدول بعينه في قاعدة بياناتك، فيمكنك تنفيذ أمر Artisan `db:table`. ويوفّر هذا الأمر نظرة عامة على جدول قاعدة البيانات، تشمل أعمدته وأنواعها وسماتها ومفاتيحه وفهارسه:
+إذا أردت الحصول على نظرة عامة على جدول بعينه في قاعدة بياناتك، فيمكنك تنفيذ أمر Artisan `db:table`. ويوفّر هذا الأمر نظرة عامة على جدول قاعدة البيانات، تشمل أعمدته وأنواعها (type) وسماتها (attribute) ومفاتيحه وفهارسه (index):
 
 ```shell
 php artisan db:table users
@@ -603,15 +603,15 @@ php artisan db:table users
 <a name="monitoring-your-databases"></a>
 ## مراقبة قواعد بياناتك
 
-باستخدام أمر Artisan `db:monitor` يمكنك توجيه Laravel إلى إطلاق الحدث `Illuminate\Database\Events\DatabaseBusy` إذا كانت قاعدة بياناتك تدير عددًا من الاتصالات المفتوحة يتجاوز حدًّا معيّنًا.
+باستخدام أمر Artisan `db:monitor` يمكنك توجيه Laravel إلى عمل dispatch لحدث (event) `Illuminate\Database\Events\DatabaseBusy` إذا كانت قاعدة بياناتك تدير عددًا من الاتصالات المفتوحة يتجاوز حدًّا معيّنًا.
 
-وللبدء، عليك جدولة الأمر `db:monitor` ليعمل [كل دقيقة](/docs/{{version}}/scheduling). ويقبل الأمر أسماء إعدادات اتصالات قواعد البيانات التي تريد مراقبتها، إضافةً إلى الحد الأقصى لعدد الاتصالات المفتوحة المسموح به قبل إطلاق الحدث:
+وللبدء، عليك جدولة الأمر `db:monitor` ليعمل [كل دقيقة](/docs/{{version}}/scheduling). ويقبل الأمر أسماء إعدادات اتصالات قواعد البيانات التي تريد مراقبتها، إضافةً إلى الحد الأقصى لعدد الاتصالات المفتوحة المسموح به قبل عمل dispatch للحدث:
 
 ```shell
 php artisan db:monitor --databases=mysql,pgsql --max=100
 ```
 
-لا تكفي جدولة هذا الأمر وحده لإطلاق إشعار ينبّهك إلى عدد الاتصالات المفتوحة. فعندما يصادف الأمر قاعدة بيانات يتجاوز عدد اتصالاتها المفتوحة الحد الذي حددته، سيُطلَق الحدث `DatabaseBusy`. وعليك الاستماع إلى هذا الحدث داخل `AppServiceProvider` في تطبيقك لإرسال إشعار إليك أو إلى فريق التطوير لديك:
+لا تكفي جدولة هذا الأمر وحده لإطلاق إشعار ينبّهك إلى عدد الاتصالات المفتوحة. فعندما يصادف الأمر قاعدة بيانات يتجاوز عدد اتصالاتها المفتوحة الحد الذي حددته، سيجري عمل dispatch للحدث `DatabaseBusy`. وعليك الاستماع إلى هذا الحدث داخل `AppServiceProvider` في تطبيقك لإرسال إشعار إليك أو إلى فريق التطوير لديك:
 
 ```php
 use App\Notifications\DatabaseApproachingMaxConnections;

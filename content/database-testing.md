@@ -2,19 +2,19 @@
 
 - [مقدمة](#introduction)
     - [إعادة ضبط قاعدة البيانات بعد كل اختبار](#resetting-the-database-after-each-test)
-- [مصانع النماذج](#model-factories)
-- [تشغيل الباذرات](#running-seeders)
-- [التأكيدات المتاحة](#available-assertions)
+- [الـ model factories](#model-factories)
+- [تشغيل الـ seeders](#running-seeders)
+- [الـ assertions المتاحة](#available-assertions)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يوفّر Laravel مجموعة متنوعة من الأدوات والتأكيدات (assertions) المفيدة لتسهيل اختبار التطبيقات التي تعتمد على قاعدة البيانات. كما أن مصانع النماذج (factories) والباذرات (seeders) في Laravel تجعل إنشاء سجلات اختبار في قاعدة البيانات أمرًا يسيرًا باستخدام نماذج Eloquent وعلاقاتها في تطبيقك. وسنناقش كل هذه الميزات القوية في التوثيق التالي.
+يوفّر Laravel مجموعة متنوعة من الأدوات والـ assertions المفيدة لتسهيل اختبار التطبيقات التي تعتمد على قاعدة البيانات. كما أن الـ model factories والـ seeders في Laravel تجعل إنشاء سجلات اختبار في قاعدة البيانات أمرًا يسيرًا باستخدام الـ Eloquent models وعلاقاتها (relationship) في تطبيقك. وسنناقش كل هذه الميزات القوية في التوثيق التالي.
 
 <a name="resetting-the-database-after-each-test"></a>
 ### إعادة ضبط قاعدة البيانات بعد كل اختبار
 
-قبل أن نمضي أبعد، لنناقش كيفية إعادة ضبط قاعدة البيانات بعد كل اختبار، حتى لا تؤثر بيانات اختبار سابق في الاختبارات اللاحقة. تتولى ذلك عنك السمة (trait) المضمّنة في Laravel وهي `Illuminate\Foundation\Testing\RefreshDatabase`. ما عليك سوى استخدام هذه السمة (trait) في صنف الاختبار:
+قبل أن نمضي أبعد، لنناقش كيفية إعادة ضبط قاعدة البيانات بعد كل اختبار، حتى لا تؤثر بيانات اختبار سابق في الاختبارات اللاحقة. يتولى ذلك عنك الـ trait المضمّن في Laravel وهو `Illuminate\Foundation\Testing\RefreshDatabase`. ما عليك سوى استخدام هذا الـ trait في صنف (class) الاختبار:
 
 ```php tab=Pest
 <?php
@@ -54,16 +54,16 @@ class ExampleTest extends TestCase
 }
 ```
 
-لا تُجري السمة (trait) `Illuminate\Foundation\Testing\RefreshDatabase` تهجيرًا (migration) لقاعدة بياناتك إذا كان المخطط (schema) محدّثًا. وبدلًا من ذلك، تكتفي بتنفيذ الاختبار داخل معاملة (transaction) في قاعدة البيانات. لذلك قد تبقى في قاعدة البيانات أي سجلات أضافتها حالات اختبار لا تستخدم هذه السمة (trait).
+لا يشغّل الـ trait `Illuminate\Foundation\Testing\RefreshDatabase` الـ migrations على قاعدة بياناتك إذا كان الـ schema محدّثًا. وبدلًا من ذلك، يكتفي بتنفيذ الاختبار داخل transaction في قاعدة البيانات. لذلك قد تبقى في قاعدة البيانات أي سجلات أضافتها حالات اختبار لا تستخدم هذا الـ trait.
 
-وإذا أردت إعادة ضبط قاعدة البيانات بالكامل، فيمكنك استخدام إحدى السمتين (traits) `Illuminate\Foundation\Testing\DatabaseMigrations` أو `Illuminate\Foundation\Testing\DatabaseTruncation` بدلًا منها. غير أن كلا الخيارين أبطأ بكثير من السمة (trait) `RefreshDatabase`.
+وإذا أردت إعادة ضبط قاعدة البيانات بالكامل، فيمكنك استخدام الـ trait `Illuminate\Foundation\Testing\DatabaseMigrations` أو الـ trait `Illuminate\Foundation\Testing\DatabaseTruncation` بدلًا منه. غير أن كلا الخيارين أبطأ بكثير من الـ trait `RefreshDatabase`.
 
 <a name="model-factories"></a>
-## مصانع النماذج
+## الـ model factories
 
-قد تحتاج عند الاختبار إلى إدخال بعض السجلات في قاعدة بياناتك قبل تنفيذ الاختبار. وبدلًا من تحديد قيمة كل عمود يدويًا عند إنشاء بيانات الاختبار هذه، يتيح لك Laravel تعريف مجموعة من السمات الافتراضية لكل نموذج من نماذج [Eloquent](/docs/{{version}}/eloquent) باستخدام [مصانع النماذج](/docs/{{version}}/eloquent-factories).
+قد تحتاج عند الاختبار إلى إدخال بعض السجلات في قاعدة بياناتك قبل تنفيذ الاختبار. وبدلًا من تحديد قيمة كل عمود يدويًا عند إنشاء بيانات الاختبار هذه، يتيح لك Laravel تعريف مجموعة من السمات (attribute) الافتراضية لكل [Eloquent model](/docs/{{version}}/eloquent) لديك باستخدام [الـ model factories](/docs/{{version}}/eloquent-factories).
 
-لمعرفة المزيد عن إنشاء مصانع النماذج واستخدامها لإنشاء النماذج، راجع [توثيق مصانع النماذج](/docs/{{version}}/eloquent-factories) الكامل. وبعد تعريف مصنع للنموذج، يمكنك استخدامه داخل اختبارك لإنشاء النماذج:
+لمعرفة المزيد عن إنشاء الـ model factories واستخدامها لإنشاء الـ models، راجع [توثيق الـ model factories](/docs/{{version}}/eloquent-factories) الكامل. وبعد تعريف model factory، يمكنك استخدام الـ factory داخل اختبارك لإنشاء الـ models:
 
 ```php tab=Pest
 use App\Models\User;
@@ -87,9 +87,9 @@ public function test_models_can_be_instantiated(): void
 ```
 
 <a name="running-seeders"></a>
-## تشغيل الباذرات
+## تشغيل الـ seeders
 
-إذا أردت استخدام [باذرات قاعدة البيانات](/docs/{{version}}/seeding) لملء قاعدة بياناتك أثناء اختبار ميزة (feature test)، فيمكنك استدعاء التابع `seed`. افتراضيًا ينفّذ التابع `seed` الصنف `DatabaseSeeder`، الذي ينبغي أن ينفّذ باقي الباذرات لديك. وبدلًا من ذلك، يمكنك تمرير اسم صنف باذر محدد إلى التابع `seed`:
+إذا أردت استخدام [الـ database seeders](/docs/{{version}}/seeding) لملء قاعدة بياناتك أثناء اختبار ميزة (feature test)، فيمكنك استدعاء الدالة `seed`. افتراضيًا تنفّذ الدالة `seed` الصنف `DatabaseSeeder`، الذي ينبغي أن ينفّذ باقي الـ seeders لديك. وبدلًا من ذلك، يمكنك تمرير اسم صنف (class) الـ seeder المحدد إلى الدالة `seed`:
 
 ```php tab=Pest
 <?php
@@ -155,7 +155,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-أو يمكنك توجيه Laravel إلى بذر قاعدة البيانات تلقائيًا قبل كل اختبار يستخدم السمة (trait) `RefreshDatabase`. ويتحقق ذلك بإضافة سمة PHP (attribute) باسم `Seed` إلى صنف الاختبار الأساسي لديك:
+أو يمكنك توجيه Laravel إلى عمل seed لقاعدة البيانات تلقائيًا قبل كل اختبار يستخدم الـ trait `RefreshDatabase`. ويتحقق ذلك بإضافة سمة PHP (attribute) باسم `Seed` إلى صنف الاختبار الأساسي لديك:
 
 ```php
 <?php
@@ -171,7 +171,7 @@ abstract class TestCase extends BaseTestCase
 }
 ```
 
-عندما تكون السمة `Seed` موجودة، سيشغّل الاختبار الصنف `Database\Seeders\DatabaseSeeder` قبل كل اختبار يستخدم السمة (trait) `RefreshDatabase`. ومع ذلك يمكنك تحديد باذر معيّن لتنفيذه باستخدام السمة `Seeder` على صنف الاختبار:
+عندما تكون السمة `Seed` موجودة، سيشغّل الاختبار الصنف `Database\Seeders\DatabaseSeeder` قبل كل اختبار يستخدم الـ trait `RefreshDatabase`. ومع ذلك يمكنك تحديد seeder معيّن لتنفيذه باستخدام السمة `Seeder` على صنف الاختبار:
 
 ```php
 <?php
@@ -193,9 +193,9 @@ class OrderTest extends TestCase
 ```
 
 <a name="available-assertions"></a>
-## التأكيدات المتاحة
+## الـ assertions المتاحة
 
-يوفّر Laravel عدة تأكيدات لقاعدة البيانات لاختبارات الميزة التي تكتبها بـ[Pest](https://pestphp.com) أو [PHPUnit](https://phpunit.de). وسنناقش كل تأكيد منها فيما يلي.
+يوفّر Laravel عدة assertions لقاعدة البيانات لاختبارات الميزة (feature test) التي تكتبها بـ[Pest](https://pestphp.com) أو [PHPUnit](https://phpunit.de). وسنناقش كل assertion منها فيما يلي.
 
 <a name="assert-database-count"></a>
 #### assertDatabaseCount
@@ -206,7 +206,7 @@ class OrderTest extends TestCase
 $this->assertDatabaseCount('users', 5);
 ```
 
-يمكنك أيضًا تمرير مصفوفة من الجداول وعدد السجلات المتوقع لكل منها، للتأكد من أعداد السجلات في عدة جداول دفعة واحدة. ويمكن استخدام أسماء أصناف النماذج بدلًا من أسماء الجداول:
+يمكنك أيضًا تمرير مصفوفة (array) من الجداول وعدد السجلات المتوقع لكل منها، للتأكد من أعداد السجلات في عدة جداول دفعة واحدة. ويمكن استخدام أسماء أصناف (class) الـ models بدلًا من أسماء الجداول:
 
 ```php
 $this->assertDatabaseCount([
@@ -227,7 +227,7 @@ $this->assertDatabaseEmpty('users');
 <a name="assert-database-has"></a>
 #### assertDatabaseHas
 
-التأكد من أن جدولًا في قاعدة البيانات يحتوي على سجلات تطابق قيود الاستعلام المعطاة بصيغة مفتاح / قيمة:
+التأكد من أن جدولًا في قاعدة البيانات يحتوي على سجلات تطابق قيود (constraint) الـ query المعطاة بصيغة مفتاح / قيمة:
 
 ```php
 $this->assertDatabaseHas('users', [
@@ -238,7 +238,7 @@ $this->assertDatabaseHas('users', [
 <a name="assert-database-missing"></a>
 #### assertDatabaseMissing
 
-التأكد من أن جدولًا في قاعدة البيانات لا يحتوي على سجلات تطابق قيود الاستعلام المعطاة بصيغة مفتاح / قيمة:
+التأكد من أن جدولًا في قاعدة البيانات لا يحتوي على سجلات تطابق قيود (constraint) الـ query المعطاة بصيغة مفتاح / قيمة:
 
 ```php
 $this->assertDatabaseMissing('users', [
@@ -249,7 +249,7 @@ $this->assertDatabaseMissing('users', [
 <a name="assert-deleted"></a>
 #### assertSoftDeleted
 
-يمكن استخدام التابع `assertSoftDeleted` للتأكد من أن نموذج Eloquent معيّنًا قد خضع لـ«الحذف الناعم» (soft delete):
+يمكن استخدام الدالة `assertSoftDeleted` للتأكد من أن الـ Eloquent model المعطى قد خضع لـ soft delete:
 
 ```php
 $this->assertSoftDeleted($user);
@@ -258,7 +258,7 @@ $this->assertSoftDeleted($user);
 <a name="assert-not-deleted"></a>
 #### assertNotSoftDeleted
 
-يمكن استخدام التابع `assertNotSoftDeleted` للتأكد من أن نموذج Eloquent معيّنًا لم يخضع لـ«الحذف الناعم»:
+يمكن استخدام الدالة `assertNotSoftDeleted` للتأكد من أن الـ Eloquent model المعطى لم يخضع لـ soft delete:
 
 ```php
 $this->assertNotSoftDeleted($user);
@@ -267,7 +267,7 @@ $this->assertNotSoftDeleted($user);
 <a name="assert-model-exists"></a>
 #### assertModelExists
 
-التأكد من أن نموذجًا معيّنًا أو مجموعة (collection) من النماذج موجودة في قاعدة البيانات:
+التأكد من أن model معيّنًا أو collection من الـ models موجود في قاعدة البيانات:
 
 ```php
 use App\Models\User;
@@ -280,7 +280,7 @@ $this->assertModelExists($user);
 <a name="assert-model-missing"></a>
 #### assertModelMissing
 
-التأكد من أن نموذجًا معيّنًا أو مجموعة من النماذج غير موجودة في قاعدة البيانات:
+التأكد من أن model معيّنًا أو collection من الـ models غير موجود في قاعدة البيانات:
 
 ```php
 use App\Models\User;
@@ -295,7 +295,7 @@ $this->assertModelMissing($user);
 <a name="expects-database-query-count"></a>
 #### expectsDatabaseQueryCount
 
-يمكن استدعاء التابع `expectsDatabaseQueryCount` في بداية اختبارك لتحديد العدد الإجمالي لاستعلامات قاعدة البيانات التي تتوقع تنفيذها أثناء الاختبار. وإذا لم يطابق عدد الاستعلامات المنفّذة فعليًا هذا التوقع تمامًا، فسيفشل الاختبار:
+يمكن استدعاء الدالة `expectsDatabaseQueryCount` في بداية اختبارك لتحديد العدد الإجمالي للـ queries التي تتوقع تنفيذها في قاعدة البيانات أثناء الاختبار. وإذا لم يطابق عدد الـ queries المنفّذة فعليًا هذا التوقع تمامًا، فسيفشل الاختبار:
 
 ```php
 $this->expectsDatabaseQueryCount(5);

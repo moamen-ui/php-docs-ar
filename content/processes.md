@@ -4,31 +4,31 @@
 - [استدعاء العمليات](#invoking-processes)
     - [خيارات العملية](#process-options)
     - [مخرجات العملية](#process-output)
-    - [خطوط الأنابيب (Pipelines)](#process-pipelines)
+    - [خطوط الأنابيب](#process-pipelines)
 - [العمليات غير المتزامنة](#asynchronous-processes)
     - [معرّفات العمليات والإشارات](#process-ids-and-signals)
     - [مخرجات العمليات غير المتزامنة](#asynchronous-process-output)
-    - [مهلات العمليات غير المتزامنة](#asynchronous-process-timeouts)
-- [تشغيل العمليات بالتزامن (Concurrently)](#concurrent-processes)
+    - [الـ timeouts للعمليات غير المتزامنة](#asynchronous-process-timeouts)
+- [تشغيل العمليات بالتزامن](#concurrent-processes)
     - [تسمية عمليات المجمّع](#naming-pool-processes)
     - [معرّفات عمليات المجمّع وإشاراتها](#pool-process-ids-and-signals)
 - [الاختبار](#testing)
-    - [البدائل الوهمية للعمليات](#faking-processes)
-    - [البدائل الوهمية لعمليات محددة](#faking-specific-processes)
-    - [البدائل الوهمية لتسلسلات العمليات](#faking-process-sequences)
-    - [البدائل الوهمية لدورات حياة العمليات غير المتزامنة](#faking-asynchronous-process-lifecycles)
-    - [التأكيدات المتاحة](#available-assertions)
+    - [عمل fake للعمليات](#faking-processes)
+    - [عمل fake لعمليات محددة](#faking-specific-processes)
+    - [عمل fake لتسلسلات العمليات](#faking-process-sequences)
+    - [عمل fake لدورات حياة العمليات غير المتزامنة](#faking-asynchronous-process-lifecycles)
+    - [الـ assertions المتاحة](#available-assertions)
     - [منع العمليات الشاردة](#preventing-stray-processes)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يوفّر Laravel واجهة برمجية معبّرة ومختصرة فوق [مكوّن Symfony Process](https://symfony.com/doc/current/components/process.html)، تتيح لك استدعاء عمليات (processes) خارجية من تطبيق Laravel بسهولة. وتركّز ميزات العمليات في Laravel على أكثر حالات الاستخدام شيوعًا وعلى تجربة مطوّر ممتازة.
+يوفّر Laravel API معبّرًا ومختصرًا فوق [component Symfony Process](https://symfony.com/doc/current/components/process.html)، يتيح لك استدعاء عمليات (processes) خارجية من تطبيق Laravel بسهولة. وتركّز ميزات العمليات في Laravel على أكثر حالات الاستخدام شيوعًا وعلى تجربة مطوّر ممتازة.
 
 <a name="invoking-processes"></a>
 ## استدعاء العمليات
 
-لاستدعاء عملية، يمكنك استخدام التابعين `run` و`start` اللذين توفّرهما الواجهة الساكنة (facade) `Process`. يستدعي التابع `run` العملية وينتظر حتى تنتهي من التنفيذ، بينما يُستخدم التابع `start` لتنفيذ العمليات بشكل غير متزامن (asynchronous). سنتناول الأسلوبين في هذا التوثيق. لنبدأ أولًا باستدعاء عملية متزامنة (synchronous) بسيطة وفحص نتيجتها:
+لاستدعاء عملية، يمكنك استخدام الدالتين `run` و`start` اللتين يوفّرهما الـ facade `Process`. تستدعي الدالة `run` العملية وتنتظر حتى تنتهي من التنفيذ، بينما تُستخدم الدالة `start` لتنفيذ العمليات بشكل غير متزامن (asynchronous). سنتناول الأسلوبين في هذا التوثيق. لنبدأ أولًا باستدعاء عملية متزامنة (synchronous) بسيطة وفحص نتيجتها:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -38,7 +38,7 @@ $result = Process::run('ls -la');
 return $result->output();
 ```
 
-وبطبيعة الحال، تتيح النسخة (instance) من `Illuminate\Contracts\Process\ProcessResult` التي يُرجعها التابع `run` مجموعة من التوابع المفيدة لفحص نتيجة العملية:
+وبطبيعة الحال، تتيح النسخة (instance) من `Illuminate\Contracts\Process\ProcessResult` التي تُرجعها الدالة `run` مجموعة من الدوال المفيدة لفحص نتيجة العملية:
 
 ```php
 $result = Process::run('ls -la');
@@ -54,7 +54,7 @@ $result->exitCode();
 <a name="throwing-exceptions"></a>
 #### رمي الاستثناءات
 
-إذا كانت لديك نتيجة عملية وأردت رمي نسخة من `Illuminate\Process\Exceptions\ProcessFailedException` عندما يكون رمز الخروج (exit code) أكبر من الصفر (أي أن العملية فشلت)، فيمكنك استخدام التابعين `throw` و`throwIf`. وإذا لم تفشل العملية، فستُرجَع نسخة `ProcessResult`:
+إذا كانت لديك نتيجة عملية وأردت رمي نسخة (instance) من `Illuminate\Process\Exceptions\ProcessFailedException` عندما يكون رمز الخروج (exit code) أكبر من الصفر (أي أن العملية فشلت)، فيمكنك استخدام الدالتين `throw` و`throwIf`. وإذا لم تفشل العملية، فستُرجَع نسخة `ProcessResult`:
 
 ```php
 $result = Process::run('ls -la')->throw();
@@ -65,12 +65,12 @@ $result = Process::run('ls -la')->throwIf($condition);
 <a name="process-options"></a>
 ### خيارات العملية
 
-قد تحتاج بالطبع إلى تخصيص سلوك العملية قبل استدعائها. ولحسن الحظ، يتيح لك Laravel ضبط عدة جوانب في العملية، مثل مجلد العمل والمهلة (timeout) ومتغيرات البيئة.
+قد تحتاج بالطبع إلى تخصيص سلوك العملية قبل استدعائها. ولحسن الحظ، يتيح لك Laravel ضبط عدة جوانب في العملية، مثل مجلد العمل والـ timeout ومتغيرات البيئة (environment variable).
 
 <a name="working-directory-path"></a>
 #### مسار مجلد العمل
 
-يمكنك استخدام التابع `path` لتحديد مجلد العمل الخاص بالعملية. وإذا لم يُستدعَ هذا التابع، فسترث العملية مجلد العمل الخاص بسكربت PHP الذي يعمل حاليًا:
+يمكنك استخدام الدالة `path` لتحديد مجلد العمل الخاص بالعملية. وإذا لم تُستدعَ هذه الدالة، فسترث العملية مجلد العمل الخاص بسكربت PHP الذي يعمل حاليًا:
 
 ```php
 $result = Process::path(__DIR__)->run('ls -la');
@@ -79,22 +79,22 @@ $result = Process::path(__DIR__)->run('ls -la');
 <a name="input"></a>
 #### المدخلات
 
-يمكنك تمرير مدخلات عبر «الدخل القياسي» (standard input) للعملية باستخدام التابع `input`:
+يمكنك تمرير مدخلات عبر «الدخل القياسي» (standard input) للعملية باستخدام الدالة `input`:
 
 ```php
 $result = Process::input('Hello World')->run('cat');
 ```
 
 <a name="timeouts"></a>
-#### المهلات
+#### الـ timeouts
 
-افتراضيًا، سترمي العمليات نسخة من `Illuminate\Process\Exceptions\ProcessTimedOutException` بعد تنفيذ يتجاوز 60 ثانية. ومع ذلك، يمكنك تخصيص هذا السلوك عبر التابع `timeout`:
+افتراضيًا، سترمي العمليات نسخة (instance) من `Illuminate\Process\Exceptions\ProcessTimedOutException` بعد تنفيذ يتجاوز 60 ثانية. ومع ذلك، يمكنك تخصيص هذا السلوك عبر الدالة `timeout`:
 
 ```php
 $result = Process::timeout(120)->run('bash import.sh');
 ```
 
-كما يقبل التابعان `timeout` و`idleTimeout` نسخًا من `CarbonInterval`:
+كما تقبل الدالتان `timeout` و`idleTimeout` نسخًا من `CarbonInterval`:
 
 ```php
 use function Illuminate\Support\minutes;
@@ -102,13 +102,13 @@ use function Illuminate\Support\minutes;
 $result = Process::timeout(minutes(2))->run('bash import.sh');
 ```
 
-أو، إذا أردت تعطيل مهلة العملية بالكامل، فيمكنك استدعاء التابع `forever`:
+أو، إذا أردت تعطيل الـ timeout الخاص بالعملية بالكامل، فيمكنك استدعاء الدالة `forever`:
 
 ```php
 $result = Process::forever()->run('bash import.sh');
 ```
 
-ويمكن استخدام التابع `idleTimeout` لتحديد أقصى عدد من الثواني يمكن أن تعمل فيها العملية دون أن تُخرج أي مخرجات:
+ويمكن استخدام الدالة `idleTimeout` لتحديد أقصى عدد من الثواني يمكن أن تعمل فيها العملية دون أن تُخرج أي مخرجات:
 
 ```php
 $result = Process::timeout(60)->idleTimeout(30)->run('bash import.sh');
@@ -117,7 +117,7 @@ $result = Process::timeout(60)->idleTimeout(30)->run('bash import.sh');
 <a name="environment-variables"></a>
 #### متغيرات البيئة
 
-يمكنك تمرير متغيرات البيئة إلى العملية عبر التابع `env`. وسترث العملية المستدعاة أيضًا جميع متغيرات البيئة المعرّفة في نظامك:
+يمكنك تمرير متغيرات البيئة (environment variable) إلى العملية عبر الدالة `env`. وسترث العملية المستدعاة أيضًا جميع متغيرات البيئة المعرّفة في نظامك:
 
 ```php
 $result = Process::forever()
@@ -136,7 +136,7 @@ $result = Process::forever()
 <a name="tty-mode"></a>
 #### وضع TTY
 
-يمكن استخدام التابع `tty` لتفعيل وضع TTY للعملية. يربط وضع TTY مدخلات العملية ومخرجاتها بمدخلات برنامجك ومخرجاته، مما يتيح لعمليتك فتح محرر مثل Vim أو Nano:
+يمكن استخدام الدالة `tty` لتفعيل وضع TTY للعملية. يربط وضع TTY مدخلات العملية ومخرجاتها بمدخلات برنامجك ومخرجاته، مما يتيح لعمليتك فتح محرر مثل Vim أو Nano بوصفه عملية:
 
 ```php
 Process::forever()->tty()->run('vim');
@@ -148,7 +148,7 @@ Process::forever()->tty()->run('vim');
 <a name="process-output"></a>
 ### مخرجات العملية
 
-كما ذكرنا سابقًا، يمكنك الوصول إلى مخرجات العملية باستخدام التابعين `output` (المخرجات القياسية stdout) و`errorOutput` (مخرجات الأخطاء stderr) في نتيجة العملية:
+كما ذكرنا سابقًا، يمكنك الوصول إلى مخرجات العملية باستخدام الدالتين `output` (المخرجات القياسية stdout) و`errorOutput` (مخرجات الأخطاء stderr) في نتيجة العملية:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -159,7 +159,7 @@ echo $result->output();
 echo $result->errorOutput();
 ```
 
-ومع ذلك، يمكن أيضًا جمع المخرجات لحظة صدورها بتمرير دالة مغلقة (closure) وسيطًا ثانيًا إلى التابع `run`. تستقبل الدالة المغلقة وسيطين: «نوع» المخرجات (`stdout` أو `stderr`) والسلسلة النصية للمخرجات نفسها:
+ومع ذلك، يمكن أيضًا جمع المخرجات لحظة صدورها بتمرير closure وسيطًا (argument) ثانيًا إلى الدالة `run`. يستقبل الـ closure وسيطين: «نوع» المخرجات (`stdout` أو `stderr`) والسلسلة النصية (string) للمخرجات نفسها:
 
 ```php
 $result = Process::run('ls -la', function (string $type, string $output) {
@@ -167,7 +167,7 @@ $result = Process::run('ls -la', function (string $type, string $output) {
 });
 ```
 
-ويوفّر Laravel أيضًا التابعين `seeInOutput` و`seeInErrorOutput`، وهما وسيلة مريحة لمعرفة ما إذا كانت سلسلة نصية معينة موجودة في مخرجات العملية:
+ويوفّر Laravel أيضًا الدالتين `seeInOutput` و`seeInErrorOutput`، وهما وسيلة مريحة لمعرفة ما إذا كانت سلسلة نصية معينة موجودة في مخرجات العملية:
 
 ```php
 if (Process::run('ls -la')->seeInOutput('laravel')) {
@@ -178,7 +178,7 @@ if (Process::run('ls -la')->seeInOutput('laravel')) {
 <a name="disabling-process-output"></a>
 #### تعطيل مخرجات العملية
 
-إذا كانت عمليتك تكتب كمية كبيرة من المخرجات لا تهمّك، فيمكنك توفير الذاكرة بتعطيل استرجاع المخرجات بالكامل. ولفعل ذلك، استدعِ التابع `quietly` أثناء بناء العملية:
+إذا كانت عمليتك تكتب كمية كبيرة من المخرجات لا تهمّك، فيمكنك توفير الذاكرة بتعطيل استرجاع المخرجات بالكامل. ولفعل ذلك، استدعِ الدالة `quietly` أثناء بناء العملية:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -187,9 +187,9 @@ $result = Process::quietly()->run('bash import.sh');
 ```
 
 <a name="process-pipelines"></a>
-### خطوط الأنابيب (Pipelines)
+### خطوط الأنابيب
 
-قد ترغب أحيانًا في جعل مخرجات عملية ما مدخلات لعملية أخرى. يُشار إلى هذا غالبًا بـ«تمرير» مخرجات عملية إلى أخرى (piping). ويسهّل التابع `pipe` الذي توفّره الواجهة الساكنة `Process` تحقيق ذلك. ينفّذ التابع `pipe` العمليات الممرَّرة بشكل متزامن، ويُرجع نتيجة آخر عملية في خط الأنابيب:
+قد ترغب أحيانًا في جعل مخرجات عملية ما مدخلات لعملية أخرى. يُشار إلى هذا غالبًا بـ«تمرير» مخرجات عملية إلى أخرى (piping). وتسهّل الدالة `pipe` التي يوفّرها الـ facade `Process` تحقيق ذلك. تنفّذ الدالة `pipe` العمليات الممرَّرة بشكل متزامن (synchronous)، وتُرجع نتيجة آخر عملية في خط الأنابيب (pipeline):
 
 ```php
 use Illuminate\Process\Pipe;
@@ -205,7 +205,7 @@ if ($result->successful()) {
 }
 ```
 
-وإذا لم تكن بحاجة إلى تخصيص العمليات الفردية المكوّنة لخط الأنابيب، فيمكنك ببساطة تمرير مصفوفة من سلاسل الأوامر النصية إلى التابع `pipe`:
+وإذا لم تكن بحاجة إلى تخصيص العمليات الفردية المكوّنة لخط الأنابيب، فيمكنك ببساطة تمرير مصفوفة (array) من سلاسل الأوامر النصية (string) إلى الدالة `pipe`:
 
 ```php
 $result = Process::pipe([
@@ -214,7 +214,7 @@ $result = Process::pipe([
 ]);
 ```
 
-ويمكن جمع مخرجات العملية لحظة صدورها بتمرير دالة مغلقة وسيطًا ثانيًا إلى التابع `pipe`. تستقبل الدالة المغلقة وسيطين: «نوع» المخرجات (`stdout` أو `stderr`) والسلسلة النصية للمخرجات نفسها:
+ويمكن جمع مخرجات العملية لحظة صدورها بتمرير closure وسيطًا (argument) ثانيًا إلى الدالة `pipe`. يستقبل الـ closure وسيطين: «نوع» المخرجات (`stdout` أو `stderr`) والسلسلة النصية للمخرجات نفسها:
 
 ```php
 $result = Process::pipe(function (Pipe $pipe) {
@@ -225,7 +225,7 @@ $result = Process::pipe(function (Pipe $pipe) {
 });
 ```
 
-ويتيح لك Laravel أيضًا إسناد مفاتيح نصية إلى كل عملية داخل خط الأنابيب عبر التابع `as`. وسيُمرَّر هذا المفتاح كذلك إلى دالة المخرجات المغلقة الممرَّرة إلى التابع `pipe`، مما يتيح لك معرفة العملية التي تعود إليها المخرجات:
+ويتيح لك Laravel أيضًا إسناد مفاتيح نصية إلى كل عملية داخل خط الأنابيب عبر الدالة `as`. وسيُمرَّر هذا المفتاح كذلك إلى closure المخرجات الذي تمرّره إلى الدالة `pipe`، مما يتيح لك معرفة العملية التي تعود إليها المخرجات:
 
 ```php
 $result = Process::pipe(function (Pipe $pipe) {
@@ -239,7 +239,7 @@ $result = Process::pipe(function (Pipe $pipe) {
 <a name="asynchronous-processes"></a>
 ## العمليات غير المتزامنة
 
-بينما يستدعي التابع `run` العمليات بشكل متزامن، يمكن استخدام التابع `start` لاستدعاء عملية بشكل غير متزامن. وهذا يتيح لتطبيقك متابعة تنفيذ مهام أخرى أثناء عمل العملية في الخلفية. وبعد استدعاء العملية، يمكنك استخدام التابع `running` لمعرفة ما إذا كانت لا تزال تعمل:
+بينما تستدعي الدالة `run` العمليات بشكل متزامن (synchronous)، يمكن استخدام الدالة `start` لاستدعاء عملية بشكل غير متزامن (asynchronous). وهذا يتيح لتطبيقك متابعة تنفيذ مهام أخرى أثناء عمل العملية في الخلفية. وبعد استدعاء العملية، يمكنك استخدام الدالة `running` لمعرفة ما إذا كانت لا تزال تعمل:
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -251,7 +251,7 @@ while ($process->running()) {
 $result = $process->wait();
 ```
 
-وكما لاحظت، يمكنك استدعاء التابع `wait` لانتظار انتهاء تنفيذ العملية والحصول على نسخة `ProcessResult`:
+وكما لاحظت، يمكنك استدعاء الدالة `wait` لانتظار انتهاء تنفيذ العملية والحصول على نسخة `ProcessResult`:
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -264,7 +264,7 @@ $result = $process->wait();
 <a name="process-ids-and-signals"></a>
 ### معرّفات العمليات والإشارات
 
-يمكن استخدام التابع `id` لجلب معرّف العملية (process ID) الذي أسنده نظام التشغيل إلى العملية الجارية:
+يمكن استخدام الدالة `id` لجلب معرّف العملية (process ID) الذي أسنده نظام التشغيل إلى العملية الجارية:
 
 ```php
 $process = Process::start('bash import.sh');
@@ -272,7 +272,7 @@ $process = Process::start('bash import.sh');
 return $process->id();
 ```
 
-ويمكنك استخدام التابع `signal` لإرسال «إشارة» (signal) إلى العملية الجارية. وتجد قائمة بثوابت الإشارات المعرَّفة مسبقًا في [توثيق PHP](https://www.php.net/manual/en/pcntl.constants.php):
+ويمكنك استخدام الدالة `signal` لإرسال «إشارة» (signal) إلى العملية الجارية. وتجد قائمة بثوابت الإشارات المعرَّفة مسبقًا في [توثيق PHP](https://www.php.net/manual/en/pcntl.constants.php):
 
 ```php
 $process->signal(SIGUSR2);
@@ -281,7 +281,7 @@ $process->signal(SIGUSR2);
 <a name="asynchronous-process-output"></a>
 ### مخرجات العمليات غير المتزامنة
 
-أثناء عمل عملية غير متزامنة، يمكنك الوصول إلى كامل مخرجاتها الحالية باستخدام التابعين `output` و`errorOutput`؛ لكن يمكنك استخدام `latestOutput` و`latestErrorOutput` للوصول إلى المخرجات التي صدرت عن العملية منذ آخر مرة جُلبت فيها المخرجات:
+أثناء عمل عملية غير متزامنة (asynchronous)، يمكنك الوصول إلى كامل مخرجاتها الحالية باستخدام الدالتين `output` و`errorOutput`؛ لكن يمكنك استخدام `latestOutput` و`latestErrorOutput` للوصول إلى المخرجات التي صدرت عن العملية منذ آخر مرة جُلبت فيها المخرجات:
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -294,7 +294,7 @@ while ($process->running()) {
 }
 ```
 
-وكما في التابع `run`، يمكن أيضًا جمع مخرجات العمليات غير المتزامنة لحظة صدورها بتمرير دالة مغلقة وسيطًا ثانيًا إلى التابع `start`. تستقبل الدالة المغلقة وسيطين: «نوع» المخرجات (`stdout` أو `stderr`) والسلسلة النصية للمخرجات نفسها:
+وكما في الدالة `run`، يمكن أيضًا جمع مخرجات العمليات غير المتزامنة لحظة صدورها بتمرير closure وسيطًا (argument) ثانيًا إلى الدالة `start`. يستقبل الـ closure وسيطين: «نوع» المخرجات (`stdout` أو `stderr`) والسلسلة النصية (string) للمخرجات نفسها:
 
 ```php
 $process = Process::start('bash import.sh', function (string $type, string $output) {
@@ -304,7 +304,7 @@ $process = Process::start('bash import.sh', function (string $type, string $outp
 $result = $process->wait();
 ```
 
-وبدلًا من الانتظار حتى تنتهي العملية، يمكنك استخدام التابع `waitUntil` لإيقاف الانتظار بناءً على مخرجات العملية. سيتوقف Laravel عن انتظار انتهاء العملية عندما تُرجع الدالة المغلقة الممرَّرة إلى التابع `waitUntil` القيمة `true`:
+وبدلًا من الانتظار حتى تنتهي العملية، يمكنك استخدام الدالة `waitUntil` لإيقاف الانتظار بناءً على مخرجات العملية. سيتوقف Laravel عن انتظار انتهاء العملية عندما يُرجع الـ closure الممرَّر إلى الدالة `waitUntil` القيمة `true`:
 
 ```php
 $process = Process::start('bash import.sh');
@@ -315,9 +315,9 @@ $process->waitUntil(function (string $type, string $output) {
 ```
 
 <a name="asynchronous-process-timeouts"></a>
-### مهلات العمليات غير المتزامنة
+### الـ timeouts للعمليات غير المتزامنة
 
-أثناء عمل عملية غير متزامنة، يمكنك التحقق من أنها لم تتجاوز مهلتها باستخدام التابع `ensureNotTimedOut`. يرمي هذا التابع [استثناء المهلة](#timeouts) إذا تجاوزت العملية مهلتها:
+أثناء عمل عملية غير متزامنة (asynchronous)، يمكنك التحقق من أنها لم تتجاوز الـ timeout الخاص بها باستخدام الدالة `ensureNotTimedOut`. ترمي هذه الدالة [استثناء (exception) الـ timeout](#timeouts) إذا تجاوزت العملية الـ timeout الخاص بها:
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -332,11 +332,11 @@ while ($process->running()) {
 ```
 
 <a name="concurrent-processes"></a>
-## تشغيل العمليات بالتزامن (Concurrently)
+## تشغيل العمليات بالتزامن
 
-يسهّل Laravel أيضًا إدارة مجمّع (pool) من العمليات غير المتزامنة التي تعمل بالتزامن (concurrently)، مما يتيح لك تنفيذ مهام كثيرة في آن واحد بسهولة. للبدء، استدعِ التابع `pool`، الذي يقبل دالة مغلقة تستقبل نسخة من `Illuminate\Process\Pool`.
+يسهّل Laravel أيضًا إدارة مجمّع (pool) من العمليات غير المتزامنة (asynchronous) التي تعمل بالتزامن (concurrent)، مما يتيح لك تنفيذ مهام كثيرة في آن واحد بسهولة. للبدء، استدعِ الدالة `pool`، التي تقبل closure يستقبل نسخة (instance) من `Illuminate\Process\Pool`.
 
-داخل هذه الدالة المغلقة، يمكنك تعريف العمليات التي تنتمي إلى المجمّع. وبعد بدء مجمّع العمليات عبر التابع `start`، يمكنك الوصول إلى [المجموعة (collection)](/docs/{{version}}/collections) الخاصة بالعمليات الجارية عبر التابع `running`:
+داخل هذا الـ closure، يمكنك تعريف العمليات التي تنتمي إلى المجمّع. وبعد بدء مجمّع العمليات عبر الدالة `start`، يمكنك الوصول إلى [الـ collection](/docs/{{version}}/collections) الخاص بالعمليات الجارية عبر الدالة `running`:
 
 ```php
 use Illuminate\Process\Pool;
@@ -357,7 +357,7 @@ while ($pool->running()->isNotEmpty()) {
 $results = $pool->wait();
 ```
 
-وكما ترى، يمكنك انتظار انتهاء تنفيذ جميع عمليات المجمّع واستخراج نتائجها عبر التابع `wait`. يُرجع التابع `wait` كائنًا يمكن الوصول إليه كمصفوفة، ويتيح لك الوصول إلى نسخة `ProcessResult` الخاصة بكل عملية في المجمّع عبر مفتاحها:
+وكما ترى، يمكنك انتظار انتهاء تنفيذ جميع عمليات المجمّع واستخراج نتائجها عبر الدالة `wait`. تُرجع الدالة `wait` كائنًا (object) يمكن الوصول إليه كمصفوفة (array)، ويتيح لك الوصول إلى نسخة `ProcessResult` الخاصة بكل عملية في المجمّع عبر مفتاحها:
 
 ```php
 $results = $pool->wait();
@@ -365,7 +365,7 @@ $results = $pool->wait();
 echo $results[0]->output();
 ```
 
-أو، للتيسير، يمكن استخدام التابع `concurrently` لبدء مجمّع عمليات غير متزامنة وانتظار نتائجه فورًا. وقد يمنحك هذا صياغة معبّرة جدًا عند دمجه مع إمكانية تفكيك المصفوفات (array destructuring) في PHP:
+أو، للتيسير، يمكن استخدام الدالة `concurrently` لبدء مجمّع عمليات غير متزامنة وانتظار نتائجه فورًا. وقد يمنحك هذا صياغة (syntax) معبّرة جدًا عند دمجه مع إمكانية تفكيك المصفوفات (array destructuring) في PHP:
 
 ```php
 [$first, $second, $third] = Process::concurrently(function (Pool $pool) {
@@ -380,7 +380,7 @@ echo $first->output();
 <a name="naming-pool-processes"></a>
 ### تسمية عمليات المجمّع
 
-الوصول إلى نتائج مجمّع العمليات عبر مفتاح رقمي ليس معبّرًا كثيرًا؛ لذلك يتيح لك Laravel إسناد مفاتيح نصية إلى كل عملية داخل المجمّع عبر التابع `as`. وسيُمرَّر هذا المفتاح كذلك إلى الدالة المغلقة الممرَّرة إلى التابع `start`، مما يتيح لك معرفة العملية التي تعود إليها المخرجات:
+الوصول إلى نتائج مجمّع العمليات عبر مفتاح رقمي ليس معبّرًا كثيرًا؛ لذلك يتيح لك Laravel إسناد مفاتيح نصية (string) إلى كل عملية داخل المجمّع عبر الدالة `as`. وسيُمرَّر هذا المفتاح كذلك إلى الـ closure الممرَّر إلى الدالة `start`، مما يتيح لك معرفة العملية التي تعود إليها المخرجات:
 
 ```php
 $pool = Process::pool(function (Pool $pool) {
@@ -399,13 +399,13 @@ return $results['first']->output();
 <a name="pool-process-ids-and-signals"></a>
 ### معرّفات عمليات المجمّع وإشاراتها
 
-بما أن التابع `running` في مجمّع العمليات يوفّر مجموعة بجميع العمليات المستدعاة داخل المجمّع، فيمكنك بسهولة الوصول إلى معرّفات عمليات المجمّع:
+بما أن الدالة `running` في مجمّع العمليات توفّر collection بجميع العمليات المستدعاة داخل المجمّع، فيمكنك بسهولة الوصول إلى معرّفات عمليات المجمّع:
 
 ```php
 $processIds = $pool->running()->map->id();
 ```
 
-وللتيسير، يمكنك استدعاء التابع `signal` على مجمّع العمليات لإرسال إشارة إلى كل عملية داخل المجمّع:
+وللتيسير، يمكنك استدعاء الدالة `signal` على مجمّع العمليات لإرسال إشارة إلى كل عملية داخل المجمّع:
 
 ```php
 $pool->signal(SIGUSR2);
@@ -414,12 +414,12 @@ $pool->signal(SIGUSR2);
 <a name="testing"></a>
 ## الاختبار
 
-توفّر كثير من خدمات Laravel وظائف تساعدك على كتابة الاختبارات بسهولة وبصياغة معبّرة، وخدمة العمليات في Laravel ليست استثناءً. يتيح لك التابع `fake` في الواجهة الساكنة `Process` أن تأمر Laravel بإرجاع نتائج تجريبية بديلة (stubbed / dummy) عند استدعاء العمليات.
+توفّر كثير من خدمات Laravel وظائف تساعدك على كتابة الاختبارات بسهولة وبصياغة معبّرة، وخدمة العمليات في Laravel ليست استثناءً. تتيح لك الدالة `fake` في الـ facade `Process` أن تأمر Laravel بإرجاع نتائج stub / dummy عند استدعاء العمليات.
 
 <a name="faking-processes"></a>
-### البدائل الوهمية للعمليات
+### عمل fake للعمليات
 
-لاستكشاف قدرة Laravel على استبدال العمليات ببدائل وهمية (fake)، لنتخيّل مسارًا (route) يستدعي عملية:
+لاستكشاف قدرة Laravel على عمل fake للعمليات، لنتخيّل route يستدعي عملية:
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -432,7 +432,7 @@ Route::get('/import', function () {
 });
 ```
 
-عند اختبار هذا المسار، يمكننا أن نأمر Laravel بإرجاع نتيجة عملية وهمية ناجحة لكل عملية مستدعاة، وذلك باستدعاء التابع `fake` في الواجهة الساكنة `Process` دون وسائط. بل يمكننا أيضًا [التأكيد](#available-assertions) على أن عملية معينة قد «شُغّلت»:
+عند اختبار هذا الـ route، يمكننا أن نأمر Laravel بإرجاع نتيجة عملية fake ناجحة لكل عملية مستدعاة، وذلك باستدعاء الدالة `fake` في الـ facade `Process` دون وسائط (argument). بل يمكننا أيضًا [عمل assertion](#available-assertions) على أن عملية معينة قد «شُغّلت»:
 
 ```php tab=Pest
 <?php
@@ -487,7 +487,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-وكما ذكرنا، فإن استدعاء التابع `fake` في الواجهة الساكنة `Process` يأمر Laravel بإرجاع نتيجة عملية ناجحة دائمًا دون أي مخرجات. ومع ذلك، يمكنك بسهولة تحديد المخرجات ورمز الخروج للعمليات الوهمية باستخدام التابع `result` في الواجهة الساكنة `Process`:
+وكما ذكرنا، فإن استدعاء الدالة `fake` في الـ facade `Process` يأمر Laravel بإرجاع نتيجة عملية ناجحة دائمًا دون أي مخرجات. ومع ذلك، يمكنك بسهولة تحديد المخرجات ورمز الخروج للعمليات التي عُمل لها fake باستخدام الدالة `result` في الـ facade `Process`:
 
 ```php
 Process::fake([
@@ -500,11 +500,11 @@ Process::fake([
 ```
 
 <a name="faking-specific-processes"></a>
-### البدائل الوهمية لعمليات محددة
+### عمل fake لعمليات محددة
 
-كما لاحظت في مثال سابق، تتيح لك الواجهة الساكنة `Process` تحديد نتائج وهمية مختلفة لكل عملية بتمرير مصفوفة إلى التابع `fake`.
+كما لاحظت في مثال سابق، يتيح لك الـ facade `Process` تحديد نتائج fake مختلفة لكل عملية بتمرير مصفوفة (array) إلى الدالة `fake`.
 
-ينبغي أن تمثّل مفاتيح المصفوفة أنماط الأوامر التي تريد استخدام بدائل وهمية لها، وقيمها نتائجها المرتبطة بها. ويمكن استخدام المحرف `*` كمحرف بديل (wildcard). وأي أوامر عمليات ليس لها بديل وهمي ستُستدعى فعليًا. ويمكنك استخدام التابع `result` في الواجهة الساكنة `Process` لبناء نتائج تجريبية بديلة أو وهمية (stub / fake) لهذه الأوامر:
+ينبغي أن تمثّل مفاتيح المصفوفة أنماط الأوامر التي تريد عمل fake لها، وقيمها نتائجها المرتبطة بها. ويمكن استخدام المحرف `*` كمحرف بديل (wildcard). وأي أوامر عمليات لم يُعمل لها fake ستُستدعى فعليًا. ويمكنك استخدام الدالة `result` في الـ facade `Process` لبناء نتائج stub / fake لهذه الأوامر:
 
 ```php
 Process::fake([
@@ -517,7 +517,7 @@ Process::fake([
 ]);
 ```
 
-وإذا لم تكن بحاجة إلى تخصيص رمز الخروج أو مخرجات الأخطاء لعملية وهمية، فقد يكون أيسر أن تحدد نتائج العمليات الوهمية على هيئة سلاسل نصية بسيطة:
+وإذا لم تكن بحاجة إلى تخصيص رمز الخروج أو مخرجات الأخطاء لعملية عُمل لها fake، فقد يكون أيسر أن تحدد نتائج fake للعمليات على هيئة سلاسل نصية (string) بسيطة:
 
 ```php
 Process::fake([
@@ -527,9 +527,9 @@ Process::fake([
 ```
 
 <a name="faking-process-sequences"></a>
-### البدائل الوهمية لتسلسلات العمليات
+### عمل fake لتسلسلات العمليات
 
-إذا كانت الشيفرة التي تختبرها تستدعي عدة عمليات بالأمر نفسه، فقد ترغب في إسناد نتيجة عملية وهمية مختلفة لكل استدعاء. ويمكنك تحقيق ذلك عبر التابع `sequence` في الواجهة الساكنة `Process`:
+إذا كانت الشيفرة التي تختبرها تستدعي عدة عمليات بالأمر نفسه، فقد ترغب في إسناد نتيجة عملية fake مختلفة لكل استدعاء. ويمكنك تحقيق ذلك عبر الدالة `sequence` في الـ facade `Process`:
 
 ```php
 Process::fake([
@@ -540,11 +540,11 @@ Process::fake([
 ```
 
 <a name="faking-asynchronous-process-lifecycles"></a>
-### البدائل الوهمية لدورات حياة العمليات غير المتزامنة
+### عمل fake لدورات حياة العمليات غير المتزامنة
 
-ناقشنا حتى الآن بالدرجة الأولى البدائل الوهمية للعمليات المستدعاة بشكل متزامن عبر التابع `run`. لكن إذا كنت تحاول اختبار شيفرة تتعامل مع عمليات غير متزامنة مستدعاة عبر `start`، فقد تحتاج إلى أسلوب أكثر تطورًا لوصف عملياتك الوهمية.
+ناقشنا حتى الآن بالدرجة الأولى عمل fake للعمليات المستدعاة بشكل متزامن (synchronous) عبر الدالة `run`. لكن إذا كنت تحاول اختبار شيفرة تتعامل مع عمليات غير متزامنة (asynchronous) مستدعاة عبر `start`، فقد تحتاج إلى أسلوب أكثر تطورًا لوصف عملياتك التي عُمل لها fake.
 
-فلنتخيّل مثلًا المسار التالي الذي يتعامل مع عملية غير متزامنة:
+فلنتخيّل مثلًا الـ route التالي الذي يتعامل مع عملية غير متزامنة:
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -562,7 +562,7 @@ Route::get('/import', function () {
 });
 ```
 
-ولاستخدام بديل وهمي لهذه العملية كما ينبغي، نحتاج إلى وصف عدد المرات التي يجب أن يُرجع فيها التابع `running` القيمة `true`. وقد نرغب أيضًا في تحديد عدة أسطر من المخرجات تُرجَع بالتسلسل. ولتحقيق ذلك، يمكننا استخدام التابع `describe` في الواجهة الساكنة `Process`:
+ولعمل fake لهذه العملية كما ينبغي، نحتاج إلى وصف عدد المرات التي يجب أن تُرجع فيها الدالة `running` القيمة `true`. وقد نرغب أيضًا في تحديد عدة أسطر من المخرجات تُرجَع بالتسلسل. ولتحقيق ذلك، يمكننا استخدام الدالة `describe` في الـ facade `Process`:
 
 ```php
 Process::fake([
@@ -575,12 +575,12 @@ Process::fake([
 ]);
 ```
 
-لنفهم المثال أعلاه بتفصيل أكبر. باستخدام التابعين `output` و`errorOutput`، يمكننا تحديد عدة أسطر من المخرجات تُرجَع بالتسلسل. ويمكن استخدام التابع `exitCode` لتحديد رمز الخروج النهائي للعملية الوهمية. وأخيرًا، يمكن استخدام التابع `iterations` لتحديد عدد المرات التي يجب أن يُرجع فيها التابع `running` القيمة `true`.
+لنفهم المثال أعلاه بتفصيل أكبر. باستخدام الدالتين `output` و`errorOutput`، يمكننا تحديد عدة أسطر من المخرجات تُرجَع بالتسلسل. ويمكن استخدام الدالة `exitCode` لتحديد رمز الخروج النهائي للعملية التي عُمل لها fake. وأخيرًا، يمكن استخدام الدالة `iterations` لتحديد عدد المرات التي يجب أن تُرجع فيها الدالة `running` القيمة `true`.
 
 <a name="available-assertions"></a>
-### التأكيدات المتاحة
+### الـ assertions المتاحة
 
-كما [ذكرنا سابقًا](#faking-processes)، يوفّر Laravel عدة تأكيدات (assertions) للعمليات لاستخدامها في اختبارات الميزات. وسنتناول كلًّا منها فيما يلي.
+كما [ذكرنا سابقًا](#faking-processes)، يوفّر Laravel عدة assertions للعمليات لاستخدامها في اختبارات الميزة (feature test). وسنتناول كلًّا منها فيما يلي.
 
 <a name="assert-process-ran"></a>
 #### assertRan
@@ -593,15 +593,15 @@ use Illuminate\Support\Facades\Process;
 Process::assertRan('ls -la');
 ```
 
-وعندما تُستدعى العملية بمصفوفة من الوسائط، يمكنك تمرير المصفوفة نفسها إلى التأكيد:
+وعندما تُستدعى العملية بمصفوفة (array) من الوسائط (argument)، يمكنك تمرير المصفوفة نفسها إلى الـ assertion:
 
 ```php
 Process::assertRan(['php', 'artisan', 'migrate']);
 ```
 
-ويقبل التابعان `assertRanTimes` و`assertDidntRun` أيضًا أوامر على هيئة مصفوفات.
+وتقبل الدالتان `assertRanTimes` و`assertDidntRun` أيضًا أوامر على هيئة مصفوفات.
 
-ويقبل التابع `assertRan` كذلك دالة مغلقة تستقبل نسخة من العملية ونتيجة العملية، مما يتيح لك فحص الخيارات المضبوطة للعملية. وإذا أرجعت هذه الدالة المغلقة `true`، فسينجح التأكيد:
+وتقبل الدالة `assertRan` كذلك closure يستقبل نسخة (instance) من العملية ونتيجة العملية، مما يتيح لك فحص الخيارات المضبوطة للعملية. وإذا أرجع هذا الـ closure `true`، فسينجح الـ assertion:
 
 ```php
 Process::assertRan(fn ($process, $result) =>
@@ -611,7 +611,7 @@ Process::assertRan(fn ($process, $result) =>
 );
 ```
 
-والمتغير `$process` الممرَّر إلى الدالة المغلقة في `assertRan` هو نسخة من `Illuminate\Process\PendingProcess`، بينما `$result` نسخة من `Illuminate\Contracts\Process\ProcessResult`.
+والمتغير `$process` الممرَّر إلى الـ closure في `assertRan` هو نسخة من `Illuminate\Process\PendingProcess`، بينما `$result` نسخة من `Illuminate\Contracts\Process\ProcessResult`.
 
 <a name="assert-process-didnt-run"></a>
 #### assertDidntRun
@@ -624,7 +624,7 @@ use Illuminate\Support\Facades\Process;
 Process::assertDidntRun('ls -la');
 ```
 
-وكما في التابع `assertRan`، يقبل التابع `assertDidntRun` أيضًا دالة مغلقة تستقبل نسخة من العملية ونتيجة العملية، مما يتيح لك فحص الخيارات المضبوطة للعملية. وإذا أرجعت هذه الدالة المغلقة `true`، فسيفشل التأكيد:
+وكما في الدالة `assertRan`، تقبل الدالة `assertDidntRun` أيضًا closure يستقبل نسخة (instance) من العملية ونتيجة العملية، مما يتيح لك فحص الخيارات المضبوطة للعملية. وإذا أرجع هذا الـ closure `true`، فسيفشل الـ assertion:
 
 ```php
 Process::assertDidntRun(fn (PendingProcess $process, ProcessResult $result) =>
@@ -643,7 +643,7 @@ use Illuminate\Support\Facades\Process;
 Process::assertRanTimes('ls -la', times: 3);
 ```
 
-ويقبل التابع `assertRanTimes` أيضًا دالة مغلقة تستقبل نسخة من `PendingProcess` و`ProcessResult`، مما يتيح لك فحص الخيارات المضبوطة للعملية. وإذا أرجعت هذه الدالة المغلقة `true` وكانت العملية قد استُدعيت العدد المحدد من المرات، فسينجح التأكيد:
+وتقبل الدالة `assertRanTimes` أيضًا closure يستقبل نسخة (instance) من `PendingProcess` و`ProcessResult`، مما يتيح لك فحص الخيارات المضبوطة للعملية. وإذا أرجع هذا الـ closure `true` وكانت العملية قد استُدعيت العدد المحدد من المرات، فسينجح الـ assertion:
 
 ```php
 Process::assertRanTimes(function (PendingProcess $process, ProcessResult $result) {
@@ -663,12 +663,12 @@ Process::assertRanInOrder([
 ]);
 ```
 
-يقبل التابع `assertRanInOrder` سلاسل أوامر نصية، أو مصفوفات من وسائط الأوامر، أو دوال مغلقة، مثل بقية تأكيدات العمليات.
+تقبل الدالة `assertRanInOrder` سلاسل أوامر نصية (string)، أو مصفوفات (array) من وسائط (argument) الأوامر، أو closures، مثل بقية الـ assertions الخاصة بالعمليات.
 
 <a name="preventing-stray-processes"></a>
 ### منع العمليات الشاردة
 
-إذا أردت التأكد من أن جميع العمليات المستدعاة قد استُبدلت ببدائل وهمية في اختبارك الفردي أو في مجموعة اختباراتك كاملة، فيمكنك استدعاء التابع `preventStrayProcesses`. وبعد استدعائه، ستؤدي أي عملية ليس لها نتيجة وهمية مقابلة إلى رمي استثناء بدلًا من بدء عملية حقيقية:
+إذا أردت التأكد من أن جميع العمليات المستدعاة قد عُمل لها fake في اختبارك الفردي أو في الـ test suite كاملًا، فيمكنك استدعاء الدالة `preventStrayProcesses`. وبعد استدعائها، ستؤدي أي عملية ليس لها نتيجة fake مقابلة إلى رمي استثناء (exception) بدلًا من بدء عملية حقيقية:
 
 ```php
 use Illuminate\Support\Facades\Process;

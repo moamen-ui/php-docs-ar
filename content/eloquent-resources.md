@@ -1,46 +1,46 @@
-# Eloquent: موارد API
+# Eloquent: الـ API resources
 
 - [مقدمة](#introduction)
-- [إنشاء الموارد](#generating-resources)
+- [إنشاء الـ resources](#generating-resources)
 - [نظرة عامة على المفاهيم](#concept-overview)
-    - [مجموعات الموارد](#resource-collections)
-- [كتابة الموارد](#writing-resources)
+    - [الـ resource collections](#resource-collections)
+- [كتابة الـ resources](#writing-resources)
     - [تغليف البيانات](#data-wrapping)
-    - [التقسيم إلى صفحات](#pagination)
+    - [الـ pagination](#pagination)
     - [السمات الشرطية](#conditional-attributes)
     - [العلاقات الشرطية](#conditional-relationships)
-    - [إضافة البيانات الوصفية](#adding-meta-data)
-- [موارد JSON:API](#jsonapi-resources)
-    - [إنشاء موارد JSON:API](#generating-jsonapi-resources)
+    - [إضافة الـ metadata](#adding-meta-data)
+- [الـ JSON:API resources](#jsonapi-resources)
+    - [إنشاء الـ JSON:API resources](#generating-jsonapi-resources)
     - [تعريف السمات](#defining-jsonapi-attributes)
     - [تعريف العلاقات](#defining-jsonapi-relationships)
-    - [نوع المورد ومعرّفه](#jsonapi-resource-type-and-id)
+    - [نوع الـ resource ومعرّفه](#jsonapi-resource-type-and-id)
     - [مجموعات الحقول الجزئية والتضمينات](#jsonapi-sparse-fieldsets-and-includes)
-    - [الروابط والبيانات الوصفية](#jsonapi-links-and-meta)
-- [استجابات الموارد](#resource-responses)
+    - [الروابط والـ metadata](#jsonapi-links-and-meta)
+- [استجابات الـ resources](#resource-responses)
 
 <a name="introduction"></a>
 ## مقدمة
 
-عند بناء API، قد تحتاج إلى طبقة تحويل تقع بين نماذج Eloquent واستجابات JSON التي تُرجَع فعليًا إلى مستخدمي تطبيقك. فعلى سبيل المثال، قد ترغب في عرض سمات معيّنة لمجموعة من المستخدمين دون غيرهم، أو قد ترغب في تضمين علاقات معيّنة دائمًا في تمثيل JSON لنماذجك. تتيح لك أصناف الموارد (resource classes) في Eloquent تحويل نماذجك ومجموعات النماذج إلى JSON بطريقة واضحة وسهلة.
+عند بناء API، قد تحتاج إلى طبقة تحويل تقع بين الـ Eloquent models واستجابات (response) JSON التي تُرجَع فعليًا إلى مستخدمي تطبيقك. فعلى سبيل المثال، قد ترغب في عرض سمات (attribute) معيّنة لمجموعة من المستخدمين دون غيرهم، أو قد ترغب في تضمين علاقات (relationship) معيّنة دائمًا في تمثيل JSON للـ models. تتيح لك أصناف (class) الـ resource في Eloquent تحويل الـ models والـ collections من الـ models إلى JSON بطريقة واضحة وسهلة.
 
-وبالطبع، يمكنك دائمًا تحويل نماذج Eloquent أو مجموعاتها إلى JSON باستخدام التابع `toJson`؛ لكن موارد Eloquent توفّر تحكّمًا أدق وأقوى في تسلسل (serialization) نماذجك وعلاقاتها إلى JSON.
+وبالطبع، يمكنك دائمًا تحويل الـ Eloquent models أو الـ collections إلى JSON باستخدام الدالة `toJson`؛ لكن الـ resources في Eloquent توفّر تحكّمًا أدق وأقوى في الـ serialization إلى JSON للـ models وعلاقاتها.
 
 <a name="generating-resources"></a>
-## إنشاء الموارد
+## إنشاء الـ resources
 
-لإنشاء صنف مورد، يمكنك استخدام أمر Artisan `make:resource`. وافتراضيًا، توضع الموارد في المجلد `app/Http/Resources` من تطبيقك. وتوسّع الموارد الصنف `Illuminate\Http\Resources\Json\JsonResource`:
+لإنشاء صنف (class) الـ resource، يمكنك استخدام أمر Artisan `make:resource`. وافتراضيًا، توضع الـ resources في المجلد `app/Http/Resources` من تطبيقك. وتوسّع الـ resources الصنف `Illuminate\Http\Resources\Json\JsonResource`:
 
 ```shell
 php artisan make:resource UserResource
 ```
 
 <a name="generating-resource-collections"></a>
-#### مجموعات الموارد
+#### الـ resource collections
 
-إضافة إلى إنشاء موارد تحوّل نماذج فردية، يمكنك إنشاء موارد مسؤولة عن تحويل مجموعات (collections) من النماذج. وهذا يتيح لاستجابات JSON أن تتضمن روابط ومعلومات وصفية (meta) أخرى ذات صلة بمجموعة كاملة من مورد معيّن.
+إضافة إلى إنشاء الـ resources التي تحوّل models فردية، يمكنك إنشاء resources مسؤولة عن تحويل collections من الـ models. وهذا يتيح لاستجابات (response) JSON أن تتضمن روابط وmetadata أخرى ذات صلة بالـ collection بأكمله من resource معيّن.
 
-لإنشاء مجموعة موارد، ينبغي أن تستخدم الراية `--collection` عند إنشاء المورد. أو يمكنك تضمين الكلمة `Collection` في اسم المورد، وهذا يخبر Laravel بأنه ينبغي أن ينشئ مورد مجموعة. وتوسّع مجموعات الموارد الصنف `Illuminate\Http\Resources\Json\ResourceCollection`:
+لإنشاء resource collection، ينبغي أن تستخدم خيار سطر الأوامر (flag) `--collection` عند إنشاء الـ resource. أو يمكنك تضمين الكلمة `Collection` في اسم الـ resource، وهذا يخبر Laravel بأنه ينبغي أن ينشئ resource collection. وتوسّع الـ resource collections الصنف `Illuminate\Http\Resources\Json\ResourceCollection`:
 
 ```shell
 php artisan make:resource User --collection
@@ -52,9 +52,9 @@ php artisan make:resource UserCollection
 ## نظرة عامة على المفاهيم
 
 > [!NOTE]
-> هذه نظرة عامة على الموارد ومجموعات الموارد. ننصحك بشدة بقراءة بقية أقسام هذا التوثيق لتكوّن فهمًا أعمق لما توفّره لك الموارد من قوة وإمكانيات للتخصيص.
+> هذه نظرة عامة على الـ resources والـ resource collections. ننصحك بشدة بقراءة بقية أقسام هذا التوثيق لتكوّن فهمًا أعمق لما توفّره لك الـ resources من قوة وإمكانيات للتخصيص.
 
-قبل الخوض في جميع الخيارات المتاحة عند كتابة الموارد، لنلقِ أولًا نظرة عامة على كيفية استخدام الموارد في Laravel. يمثّل صنف المورد نموذجًا واحدًا يحتاج إلى تحويله إلى بنية JSON. فعلى سبيل المثال، إليك صنف المورد البسيط `UserResource`:
+قبل الخوض في جميع الخيارات المتاحة عند كتابة الـ resources، لنلقِ أولًا نظرة عامة على كيفية استخدام الـ resources في Laravel. يمثّل صنف (class) الـ resource model واحدًا يحتاج إلى تحويله إلى بنية JSON. فعلى سبيل المثال، إليك صنف الـ resource البسيط `UserResource`:
 
 ```php
 <?php
@@ -84,9 +84,9 @@ class UserResource extends JsonResource
 }
 ```
 
-يعرّف كل صنف مورد تابعًا `toArray` يُرجع مصفوفة السمات التي ينبغي تحويلها إلى JSON عندما يُرجَع المورد استجابةً من مسار أو من تابع متحكّم.
+يعرّف كل صنف resource الدالة `toArray` التي تُرجع مصفوفة (array) السمات (attribute) التي ينبغي تحويلها إلى JSON عندما يُرجَع الـ resource استجابةً (response) من route أو من دالة الصنف (method) في الـ controller.
 
-لاحظ أنه يمكننا الوصول إلى خصائص النموذج مباشرةً من المتغير `$this`. وذلك لأن صنف المورد يمرّر تلقائيًا الوصول إلى الخصائص والتوابع إلى النموذج الأساسي، لتسهيل الوصول. وبعد تعريف المورد، يمكن إرجاعه من مسار أو متحكّم. ويقبل المورد نسخة النموذج الأساسي عبر دالته البانية (constructor):
+لاحظ أنه يمكننا الوصول إلى خصائص (property) الـ model مباشرةً من المتغير `$this`. وذلك لأن صنف الـ resource يمرّر تلقائيًا الوصول إلى الخصائص ودوال الصنف إلى الـ model الأساسي، لتسهيل الوصول. وبعد تعريف الـ resource، يمكن إرجاعه من route أو controller. ويقبل الـ resource نسخة (instance) الـ model الأساسي عبر الـ constructor الخاص به:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -97,15 +97,15 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-للتسهيل، يمكنك استخدام التابع `toResource` الخاص بالنموذج، الذي يستخدم أعراف إطار العمل لاكتشاف المورد الأساسي للنموذج تلقائيًا:
+للتسهيل، يمكنك استخدام الدالة `toResource` الخاصة بالـ model، التي تستخدم أعراف إطار العمل (framework) لاكتشاف الـ resource الأساسي للـ model تلقائيًا:
 
 ```php
 return User::findOrFail($id)->toResource();
 ```
 
-عند استدعاء التابع `toResource`، سيحاول Laravel إيجاد مورد يطابق اسم النموذج، وقد يكون اسمه منتهيًا بالملحق `Resource`، وذلك ضمن مساحة الأسماء (namespace) `Http\Resources` الأقرب إلى مساحة أسماء النموذج.
+عند استدعاء الدالة `toResource`، سيحاول Laravel إيجاد resource يطابق اسم الـ model، وقد يكون اسمه منتهيًا بالملحق `Resource`، وذلك ضمن مساحة الأسماء (namespace) `Http\Resources` الأقرب إلى مساحة أسماء الـ model.
 
-إذا كان صنف المورد لا يتبع هذا العرف في التسمية أو كان في مساحة أسماء مختلفة، فيمكنك تحديد المورد الافتراضي للنموذج باستخدام سمة PHP (attribute) `UseResource`:
+إذا كان صنف الـ resource لا يتبع هذا العرف في التسمية أو كان في مساحة أسماء مختلفة، فيمكنك تحديد الـ resource الافتراضي للـ model باستخدام سمة PHP `UseResource`:
 
 ```php
 <?php
@@ -123,16 +123,16 @@ class User extends Model
 }
 ```
 
-أو يمكنك تحديد صنف المورد بتمريره إلى التابع `toResource`:
+أو يمكنك تحديد صنف الـ resource بتمريره إلى الدالة `toResource`:
 
 ```php
 return User::findOrFail($id)->toResource(CustomUserResource::class);
 ```
 
 <a name="resource-collections"></a>
-### مجموعات الموارد
+### الـ resource collections
 
-إذا كنت تُرجع مجموعة من الموارد أو استجابة مقسّمة إلى صفحات، فينبغي أن تستخدم التابع `collection` الذي يوفّره صنف المورد عند إنشاء نسخة المورد في المسار أو المتحكّم:
+إذا كنت تُرجع collection من الـ resources أو استجابة (response) تستخدم الـ pagination، فينبغي أن تستخدم الدالة `collection` التي يوفّرها صنف (class) الـ resource عند إنشاء نسخة (instance) الـ resource في الـ route أو الـ controller:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -143,15 +143,15 @@ Route::get('/users', function () {
 });
 ```
 
-أو، للتسهيل، يمكنك استخدام التابع `toResourceCollection` الخاص بمجموعة Eloquent، الذي يستخدم أعراف إطار العمل لاكتشاف مجموعة الموارد الأساسية للنموذج تلقائيًا:
+أو، للتسهيل، يمكنك استخدام الدالة `toResourceCollection` الخاصة بالـ Eloquent collection، التي تستخدم أعراف إطار العمل (framework) لاكتشاف الـ resource collection الأساسي للـ model تلقائيًا:
 
 ```php
 return User::all()->toResourceCollection();
 ```
 
-عند استدعاء التابع `toResourceCollection`، سيحاول Laravel إيجاد مجموعة موارد تطابق اسم النموذج وتنتهي بالملحق `Collection`، وذلك ضمن مساحة الأسماء `Http\Resources` الأقرب إلى مساحة أسماء النموذج.
+عند استدعاء الدالة `toResourceCollection`، سيحاول Laravel إيجاد resource collection يطابق اسم الـ model وينتهي بالملحق `Collection`، وذلك ضمن مساحة الأسماء (namespace) `Http\Resources` الأقرب إلى مساحة أسماء الـ model.
 
-إذا كان صنف مجموعة الموارد لا يتبع هذا العرف في التسمية أو كان في مساحة أسماء مختلفة، فيمكنك تحديد مجموعة الموارد الافتراضية للنموذج باستخدام سمة PHP `UseResourceCollection`:
+إذا كان صنف الـ resource collection لا يتبع هذا العرف في التسمية أو كان في مساحة أسماء مختلفة، فيمكنك تحديد الـ resource collection الافتراضي للـ model باستخدام سمة PHP (attribute) `UseResourceCollection`:
 
 ```php
 <?php
@@ -169,22 +169,22 @@ class User extends Model
 }
 ```
 
-أو يمكنك تحديد صنف مجموعة الموارد بتمريره إلى التابع `toResourceCollection`:
+أو يمكنك تحديد صنف الـ resource collection بتمريره إلى الدالة `toResourceCollection`:
 
 ```php
 return User::all()->toResourceCollection(CustomUserCollection::class);
 ```
 
 <a name="custom-resource-collections"></a>
-#### مجموعات الموارد المخصصة
+#### الـ resource collections المخصصة
 
-افتراضيًا، لا تسمح مجموعات الموارد بإضافة أي بيانات وصفية (meta data) مخصصة قد تحتاج إلى إرجاعها مع مجموعتك. وإذا أردت تخصيص استجابة مجموعة الموارد، فيمكنك إنشاء مورد مخصص يمثّل المجموعة:
+افتراضيًا، لا تسمح الـ resource collections بإضافة أي metadata مخصص قد تحتاج إلى إرجاعه مع الـ collection. وإذا أردت تخصيص استجابة (response) الـ resource collection، فيمكنك إنشاء resource مخصص يمثّل الـ collection:
 
 ```shell
 php artisan make:resource UserCollection
 ```
 
-بعد إنشاء صنف مجموعة الموارد، يمكنك بسهولة تعريف أي بيانات وصفية ينبغي تضمينها في الاستجابة:
+بعد إنشاء صنف (class) الـ resource collection، يمكنك بسهولة تعريف أي metadata ينبغي تضمينه في الاستجابة:
 
 ```php
 <?php
@@ -213,7 +213,7 @@ class UserCollection extends ResourceCollection
 }
 ```
 
-بعد تعريف مجموعة الموارد، يمكن إرجاعها من مسار أو متحكّم:
+بعد تعريف الـ resource collection، يمكن إرجاعه من route أو controller:
 
 ```php
 use App\Http\Resources\UserCollection;
@@ -224,18 +224,18 @@ Route::get('/users', function () {
 });
 ```
 
-أو، للتسهيل، يمكنك استخدام التابع `toResourceCollection` الخاص بمجموعة Eloquent، الذي يستخدم أعراف إطار العمل لاكتشاف مجموعة الموارد الأساسية للنموذج تلقائيًا:
+أو، للتسهيل، يمكنك استخدام الدالة `toResourceCollection` الخاصة بالـ Eloquent collection، التي تستخدم أعراف إطار العمل (framework) لاكتشاف الـ resource collection الأساسي للـ model تلقائيًا:
 
 ```php
 return User::all()->toResourceCollection();
 ```
 
-عند استدعاء التابع `toResourceCollection`، سيحاول Laravel إيجاد مجموعة موارد تطابق اسم النموذج وتنتهي بالملحق `Collection`، وذلك ضمن مساحة الأسماء `Http\Resources` الأقرب إلى مساحة أسماء النموذج.
+عند استدعاء الدالة `toResourceCollection`، سيحاول Laravel إيجاد resource collection يطابق اسم الـ model وينتهي بالملحق `Collection`، وذلك ضمن مساحة الأسماء (namespace) `Http\Resources` الأقرب إلى مساحة أسماء الـ model.
 
 <a name="preserving-collection-keys"></a>
-#### الحفاظ على مفاتيح المجموعة
+#### الحفاظ على مفاتيح الـ collection
 
-عند إرجاع مجموعة موارد من مسار، يعيد Laravel ضبط مفاتيح المجموعة بحيث تكون مرتبة ترتيبًا عدديًا. ومع ذلك، يمكنك استخدام سمة PHP `PreserveKeys` على صنف المورد لتحديد ما إذا كان ينبغي الحفاظ على المفاتيح الأصلية للمجموعة:
+عند إرجاع resource collection من route، يعيد Laravel ضبط مفاتيح الـ collection بحيث تكون مرتبة ترتيبًا عدديًا. ومع ذلك، يمكنك استخدام سمة PHP (attribute) `PreserveKeys` على صنف (class) الـ resource لتحديد ما إذا كان ينبغي الحفاظ على المفاتيح الأصلية للـ collection:
 
 ```php
 <?php
@@ -252,7 +252,7 @@ class UserResource extends JsonResource
 }
 ```
 
-عندما تُضبط الخاصية `preserveKeys` على `true`، تُحفظ مفاتيح المجموعة عند إرجاعها من مسار أو متحكّم:
+عندما تُضبط الخاصية `preserveKeys` على `true`، تُحفظ مفاتيح الـ collection عند إرجاعه من route أو controller:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -264,11 +264,11 @@ Route::get('/users', function () {
 ```
 
 <a name="customizing-the-underlying-resource-class"></a>
-#### تخصيص صنف المورد الأساسي
+#### تخصيص صنف الـ resource الأساسي
 
-عادةً، تُملأ الخاصية `$this->collection` في مجموعة الموارد تلقائيًا بنتيجة تحويل كل عنصر في المجموعة إلى صنف المورد المفرد الخاص به. ويُفترض أن صنف المورد المفرد هو اسم صنف المجموعة دون الجزء الأخير `Collection` من اسم الصنف. وبحسب تفضيلك الشخصي، قد ينتهي صنف المورد المفرد بالملحق `Resource` أو لا.
+عادةً، تُملأ الخاصية `$this->collection` في الـ resource collection تلقائيًا بنتيجة تحويل كل عنصر في الـ collection إلى صنف (class) الـ resource المفرد الخاص به. ويُفترض أن صنف الـ resource المفرد هو اسم صنف الـ collection دون الجزء الأخير `Collection` من اسم الصنف. وبحسب تفضيلك الشخصي، قد ينتهي صنف الـ resource المفرد بالملحق `Resource` أو لا.
 
-فعلى سبيل المثال، سيحاول `UserCollection` تحويل نسخ المستخدمين المعطاة إلى المورد `UserResource`. ولتخصيص هذا السلوك، يمكنك استخدام سمة PHP `Collects` على مجموعة الموارد:
+فعلى سبيل المثال، سيحاول `UserCollection` تحويل نسخ (instance) المستخدمين المعطاة إلى الـ resource `UserResource`. ولتخصيص هذا السلوك، يمكنك استخدام سمة PHP (attribute) `Collects` على الـ resource collection:
 
 ```php
 <?php
@@ -286,12 +286,12 @@ class UserCollection extends ResourceCollection
 ```
 
 <a name="writing-resources"></a>
-## كتابة الموارد
+## كتابة الـ resources
 
 > [!NOTE]
 > إذا لم تقرأ [النظرة العامة على المفاهيم](#concept-overview)، فننصحك بشدة بقراءتها قبل متابعة هذا التوثيق.
 
-لا تحتاج الموارد إلا إلى تحويل نموذج معيّن إلى مصفوفة. لذلك يحتوي كل مورد على تابع `toArray` يترجم سمات نموذجك إلى مصفوفة مناسبة لـAPI، يمكن إرجاعها من مسارات تطبيقك أو متحكّماته:
+لا تحتاج الـ resources إلا إلى تحويل model معيّن إلى مصفوفة (array). لذلك يحتوي كل resource على الدالة `toArray` التي تترجم سمات (attribute) الـ model إلى مصفوفة مناسبة للـ API، يمكن إرجاعها من الـ routes أو الـ controllers في تطبيقك:
 
 ```php
 <?php
@@ -321,7 +321,7 @@ class UserResource extends JsonResource
 }
 ```
 
-بعد تعريف المورد، يمكن إرجاعه مباشرةً من مسار أو متحكّم:
+بعد تعريف الـ resource، يمكن إرجاعه مباشرةً من route أو controller:
 
 ```php
 use App\Models\User;
@@ -334,7 +334,7 @@ Route::get('/user/{id}', function (string $id) {
 <a name="relationships"></a>
 #### العلاقات
 
-إذا أردت تضمين موارد مرتبطة في استجابتك، فيمكنك إضافتها إلى المصفوفة التي يُرجعها التابع `toArray` في المورد. في هذا المثال، سنستخدم التابع `collection` في المورد `PostResource` لإضافة مقالات المدونة الخاصة بالمستخدم إلى استجابة المورد:
+إذا أردت تضمين resources مرتبطة في استجابتك (response)، فيمكنك إضافتها إلى المصفوفة (array) التي تُرجعها الدالة `toArray` في الـ resource. في هذا المثال، سنستخدم الدالة `collection` في الـ resource `PostResource` لإضافة مقالات المدونة الخاصة بالمستخدم إلى استجابة الـ resource:
 
 ```php
 use App\Http\Resources\PostResource;
@@ -359,12 +359,12 @@ public function toArray(Request $request): array
 ```
 
 > [!NOTE]
-> إذا أردت تضمين العلاقات فقط عندما تكون قد حُمّلت بالفعل، فراجع التوثيق الخاص بـ[العلاقات الشرطية](#conditional-relationships).
+> إذا أردت تضمين العلاقات (relationship) فقط عندما تكون قد حُمّلت بالفعل، فراجع التوثيق الخاص بـ[العلاقات الشرطية](#conditional-relationships).
 
 <a name="writing-resource-collections"></a>
-#### مجموعات الموارد
+#### الـ resource collections
 
-بينما تحوّل الموارد نموذجًا واحدًا إلى مصفوفة، تحوّل مجموعات الموارد مجموعة من النماذج إلى مصفوفة. ومع ذلك، ليس من الضروري تمامًا تعريف صنف مجموعة موارد لكل نموذج من نماذجك، لأن جميع مجموعات نماذج Eloquent توفّر التابع `toResourceCollection` لإنشاء مجموعة موارد «مؤقتة» (ad-hoc) آنيًا عند الحاجة:
+بينما تحوّل الـ resources model واحدًا إلى مصفوفة (array)، تحوّل الـ resource collections collection من الـ models إلى مصفوفة. ومع ذلك، ليس من الضروري تمامًا تعريف صنف (class) resource collection لكل model لديك، لأن جميع الـ collections التي تضم Eloquent models توفّر الدالة `toResourceCollection` لإنشاء resource collection «مؤقت» (ad-hoc) آنيًا عند الحاجة:
 
 ```php
 use App\Models\User;
@@ -374,7 +374,7 @@ Route::get('/users', function () {
 });
 ```
 
-لكن إذا احتجت إلى تخصيص البيانات الوصفية المُرجَعة مع المجموعة، فمن الضروري تعريف مجموعة الموارد الخاصة بك:
+لكن إذا احتجت إلى تخصيص الـ metadata المُرجَع مع الـ collection، فمن الضروري تعريف resource collection خاص بك:
 
 ```php
 <?php
@@ -403,7 +403,7 @@ class UserCollection extends ResourceCollection
 }
 ```
 
-كما هو الحال مع الموارد المفردة، يمكن إرجاع مجموعات الموارد مباشرةً من المسارات أو المتحكّمات:
+كما هو الحال مع الـ resources المفردة، يمكن إرجاع الـ resource collections مباشرةً من الـ routes أو الـ controllers:
 
 ```php
 use App\Http\Resources\UserCollection;
@@ -414,18 +414,18 @@ Route::get('/users', function () {
 });
 ```
 
-أو، للتسهيل، يمكنك استخدام التابع `toResourceCollection` الخاص بمجموعة Eloquent، الذي يستخدم أعراف إطار العمل لاكتشاف مجموعة الموارد الأساسية للنموذج تلقائيًا:
+أو، للتسهيل، يمكنك استخدام الدالة `toResourceCollection` الخاصة بالـ Eloquent collection، التي تستخدم أعراف إطار العمل (framework) لاكتشاف الـ resource collection الأساسي للـ model تلقائيًا:
 
 ```php
 return User::all()->toResourceCollection();
 ```
 
-عند استدعاء التابع `toResourceCollection`، سيحاول Laravel إيجاد مجموعة موارد تطابق اسم النموذج وتنتهي بالملحق `Collection`، وذلك ضمن مساحة الأسماء `Http\Resources` الأقرب إلى مساحة أسماء النموذج.
+عند استدعاء الدالة `toResourceCollection`، سيحاول Laravel إيجاد resource collection يطابق اسم الـ model وينتهي بالملحق `Collection`، وذلك ضمن مساحة الأسماء (namespace) `Http\Resources` الأقرب إلى مساحة أسماء الـ model.
 
 <a name="data-wrapping"></a>
 ### تغليف البيانات
 
-افتراضيًا، يُغلَّف المورد الخارجي (outermost) في المفتاح `data` عند تحويل استجابة المورد إلى JSON. فعلى سبيل المثال، تبدو استجابة مجموعة موارد نموذجية كما يلي:
+افتراضيًا، يُغلَّف الـ resource الخارجي (outermost) في المفتاح `data` عند تحويل استجابة (response) الـ resource إلى JSON. فعلى سبيل المثال، تبدو استجابة الـ resource collection النموذجية كما يلي:
 
 ```json
 {
@@ -444,7 +444,7 @@ return User::all()->toResourceCollection();
 }
 ```
 
-إذا أردت تعطيل تغليف المورد الخارجي، فينبغي أن تستدعي التابع `withoutWrapping` على الصنف الأساسي `Illuminate\Http\Resources\Json\JsonResource`. وعادةً ينبغي استدعاء هذا التابع من `AppServiceProvider` أو من [مزوّد خدمة (service provider)](/docs/{{version}}/providers) آخر يُحمَّل مع كل طلب إلى تطبيقك:
+إذا أردت تعطيل تغليف الـ resource الخارجي، فينبغي أن تستدعي الدالة `withoutWrapping` على الصنف الأساسي `Illuminate\Http\Resources\Json\JsonResource`. وعادةً ينبغي استدعاء هذه الدالة من `AppServiceProvider` أو من [service provider](/docs/{{version}}/providers) آخر يُحمَّل مع كل طلب (request) إلى تطبيقك:
 
 ```php
 <?php
@@ -475,14 +475,14 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 > [!WARNING]
-> يؤثر التابع `withoutWrapping` في الاستجابة الخارجية فقط، ولن يزيل المفاتيح `data` التي تضيفها يدويًا إلى مجموعات الموارد الخاصة بك.
+> تؤثر الدالة `withoutWrapping` في الاستجابة الخارجية فقط، ولن تزيل المفاتيح `data` التي تضيفها يدويًا إلى الـ resource collections الخاصة بك.
 
 <a name="wrapping-nested-resources"></a>
-#### تغليف الموارد المتداخلة
+#### تغليف الـ resources المتداخلة
 
-لديك حرية كاملة في تحديد كيفية تغليف علاقات مواردك. وإذا أردت تغليف جميع مجموعات الموارد في المفتاح `data` بغض النظر عن مستوى تداخلها، فينبغي أن تعرّف صنف مجموعة موارد لكل مورد وأن تُرجع المجموعة داخل المفتاح `data`.
+لديك حرية كاملة في تحديد كيفية تغليف علاقات (relationship) الـ resources. وإذا أردت تغليف جميع الـ resource collections في المفتاح `data` بغض النظر عن مستوى تداخلها، فينبغي أن تعرّف صنف (class) resource collection لكل resource وأن تُرجع الـ collection داخل المفتاح `data`.
 
-وقد تتساءل عما إذا كان ذلك سيجعل المورد الخارجي مغلّفًا بمفتاحَي `data`. لا تقلق، فلن يسمح Laravel أبدًا بتغليف مواردك مرتين عن طريق الخطأ، لذلك لا داعي للقلق بشأن مستوى تداخل مجموعة الموارد التي تحوّلها:
+وقد تتساءل عما إذا كان ذلك سيجعل الـ resource الخارجي مغلّفًا بمفتاحَي `data`. لا تقلق، فلن يسمح Laravel أبدًا بتغليف الـ resources مرتين عن طريق الخطأ، لذلك لا داعي للقلق بشأن مستوى تداخل الـ resource collection الذي تحوّله:
 
 ```php
 <?php
@@ -506,9 +506,9 @@ class CommentsCollection extends ResourceCollection
 ```
 
 <a name="data-wrapping-and-pagination"></a>
-#### تغليف البيانات والتقسيم إلى صفحات
+#### تغليف البيانات والـ pagination
 
-عند إرجاع مجموعات مقسّمة إلى صفحات عبر استجابة مورد، يغلّف Laravel بيانات المورد في المفتاح `data` حتى لو استُدعي التابع `withoutWrapping`. وذلك لأن الاستجابات المقسّمة إلى صفحات تحتوي دائمًا على المفتاحين `meta` و`links` بمعلومات عن حالة أداة التقسيم (paginator):
+عند إرجاع collections تستخدم الـ pagination عبر استجابة (response) resource، يغلّف Laravel بيانات الـ resource في المفتاح `data` حتى لو استُدعيت الدالة `withoutWrapping`. وذلك لأن الاستجابات التي تستخدم الـ pagination تحتوي دائمًا على المفتاحين `meta` و`links` بمعلومات عن حالة (state) الـ paginator:
 
 ```json
 {
@@ -543,9 +543,9 @@ class CommentsCollection extends ResourceCollection
 ```
 
 <a name="pagination"></a>
-### التقسيم إلى صفحات
+### الـ pagination
 
-يمكنك تمرير نسخة من أداة التقسيم (paginator) في Laravel إلى التابع `collection` في المورد أو إلى مجموعة موارد مخصصة:
+يمكنك تمرير نسخة (instance) من الـ paginator في Laravel إلى الدالة `collection` في الـ resource أو إلى resource collection مخصص:
 
 ```php
 use App\Http\Resources\UserCollection;
@@ -556,13 +556,13 @@ Route::get('/users', function () {
 });
 ```
 
-أو، للتسهيل، يمكنك استخدام التابع `toResourceCollection` الخاص بأداة التقسيم، الذي يستخدم أعراف إطار العمل لاكتشاف مجموعة الموارد الأساسية للنموذج المقسَّم إلى صفحات تلقائيًا:
+أو، للتسهيل، يمكنك استخدام الدالة `toResourceCollection` الخاصة بالـ paginator، التي تستخدم أعراف إطار العمل (framework) لاكتشاف الـ resource collection الأساسي للـ model الذي يشمله الـ paginator تلقائيًا:
 
 ```php
 return User::paginate()->toResourceCollection();
 ```
 
-تحتوي الاستجابات المقسّمة إلى صفحات دائمًا على المفتاحين `meta` و`links` بمعلومات عن حالة أداة التقسيم:
+تحتوي الاستجابات (response) التي تستخدم الـ pagination دائمًا على المفتاحين `meta` و`links` بمعلومات عن حالة (state) الـ paginator:
 
 ```json
 {
@@ -597,9 +597,9 @@ return User::paginate()->toResourceCollection();
 ```
 
 <a name="customizing-the-pagination-information"></a>
-#### تخصيص معلومات التقسيم إلى صفحات
+#### تخصيص معلومات الـ pagination
 
-إذا أردت تخصيص المعلومات المتضمَّنة في المفتاح `links` أو `meta` في استجابة التقسيم إلى صفحات، فيمكنك تعريف التابع `paginationInformation` في المورد. يتلقى هذا التابع البيانات `$paginated` ومصفوفة المعلومات الافتراضية `$default`، وهي مصفوفة تحتوي على المفتاحين `links` و`meta`:
+إذا أردت تخصيص المعلومات المتضمَّنة في المفتاح `links` أو `meta` في استجابة (response) الـ pagination، فيمكنك تعريف الدالة `paginationInformation` في الـ resource. تتلقى هذه الدالة البيانات `$paginated` ومصفوفة (array) المعلومات الافتراضية `$default`، وهي مصفوفة تحتوي على المفتاحين `links` و`meta`:
 
 ```php
 /**
@@ -621,7 +621,7 @@ public function paginationInformation($request, $paginated, $default)
 <a name="conditional-attributes"></a>
 ### السمات الشرطية
 
-قد ترغب أحيانًا في تضمين سمة في استجابة المورد فقط عند تحقق شرط معيّن. فعلى سبيل المثال، قد ترغب في تضمين قيمة فقط إذا كان المستخدم الحالي «مديرًا». يوفّر Laravel مجموعة متنوعة من التوابع المساعدة لمساعدتك في هذه الحالة. يمكن استخدام التابع `when` لإضافة سمة إلى استجابة المورد بشكل شرطي:
+قد ترغب أحيانًا في تضمين سمة (attribute) في استجابة (response) الـ resource فقط عند تحقق شرط معيّن. فعلى سبيل المثال، قد ترغب في تضمين قيمة فقط إذا كان المستخدم الحالي «مديرًا». يوفّر Laravel مجموعة متنوعة من الدوال المساعدة (helper method) لمساعدتك في هذه الحالة. يمكن استخدام الدالة `when` لإضافة سمة إلى استجابة الـ resource بشكل شرطي:
 
 ```php
 /**
@@ -642,9 +642,9 @@ public function toArray(Request $request): array
 }
 ```
 
-في هذا المثال، لن يُرجَع المفتاح `secret` في استجابة المورد النهائية إلا إذا أرجع التابع `isAdmin` للمستخدم المصادَق عليه القيمة `true`. وإذا أرجع التابع `false`، فسيُزال المفتاح `secret` من استجابة المورد قبل إرسالها إلى العميل. ويتيح لك التابع `when` تعريف مواردك بطريقة واضحة دون اللجوء إلى عبارات شرطية عند بناء المصفوفة.
+في هذا المثال، لن يُرجَع المفتاح `secret` في استجابة الـ resource النهائية إلا إذا أرجعت الدالة `isAdmin` للمستخدم المصادَق عليه القيمة `true`. وإذا أرجعت الدالة `false`، فسيُزال المفتاح `secret` من استجابة الـ resource قبل إرسالها إلى العميل (client). وتتيح لك الدالة `when` تعريف الـ resources بطريقة واضحة دون اللجوء إلى عبارات شرطية عند بناء المصفوفة (array).
 
-يقبل التابع `when` أيضًا دالة مغلقة (closure) وسيطًا ثانيًا، ما يتيح لك حساب القيمة الناتجة فقط إذا كان الشرط المعطى `true`:
+تقبل الدالة `when` أيضًا closure وسيطًا (argument) ثانيًا، ما يتيح لك حساب القيمة الناتجة فقط إذا كان الشرط المعطى `true`:
 
 ```php
 'secret' => $this->when($request->user()->isAdmin(), function () {
@@ -652,13 +652,13 @@ public function toArray(Request $request): array
 }),
 ```
 
-يمكن استخدام التابع `whenHas` لتضمين سمة إذا كانت موجودة فعلًا في النموذج الأساسي:
+يمكن استخدام الدالة `whenHas` لتضمين سمة إذا كانت موجودة فعلًا في الـ model الأساسي:
 
 ```php
 'name' => $this->whenHas('name'),
 ```
 
-إضافة إلى ذلك، يمكن استخدام التابع `whenNotNull` لتضمين سمة في استجابة المورد إذا لم تكن قيمتها `null`:
+إضافة إلى ذلك، يمكن استخدام الدالة `whenNotNull` لتضمين سمة في استجابة الـ resource إذا لم تكن قيمتها `null`:
 
 ```php
 'name' => $this->whenNotNull($this->name),
@@ -667,7 +667,7 @@ public function toArray(Request $request): array
 <a name="merging-conditional-attributes"></a>
 #### دمج السمات الشرطية
 
-قد تكون لديك أحيانًا عدة سمات لا ينبغي تضمينها في استجابة المورد إلا بناءً على الشرط نفسه. في هذه الحالة، يمكنك استخدام التابع `mergeWhen` لتضمين السمات في الاستجابة فقط عندما يكون الشرط المعطى `true`:
+قد تكون لديك أحيانًا عدة سمات (attribute) لا ينبغي تضمينها في استجابة (response) الـ resource إلا بناءً على الشرط نفسه. في هذه الحالة، يمكنك استخدام الدالة `mergeWhen` لتضمين السمات في الاستجابة فقط عندما يكون الشرط المعطى `true`:
 
 ```php
 /**
@@ -691,17 +691,17 @@ public function toArray(Request $request): array
 }
 ```
 
-ومرة أخرى، إذا كان الشرط المعطى `false`، فستُزال هذه السمات من استجابة المورد قبل إرسالها إلى العميل.
+ومرة أخرى، إذا كان الشرط المعطى `false`، فستُزال هذه السمات من استجابة الـ resource قبل إرسالها إلى العميل (client).
 
 > [!WARNING]
-> لا ينبغي استخدام التابع `mergeWhen` داخل مصفوفات تخلط بين المفاتيح النصية والعددية. كما لا ينبغي استخدامه داخل مصفوفات ذات مفاتيح عددية غير مرتبة ترتيبًا تسلسليًا.
+> لا ينبغي استخدام الدالة `mergeWhen` داخل مصفوفات (array) تخلط بين المفاتيح النصية (string) والعددية. كما لا ينبغي استخدامها داخل مصفوفات ذات مفاتيح عددية غير مرتبة ترتيبًا تسلسليًا.
 
 <a name="conditional-relationships"></a>
 ### العلاقات الشرطية
 
-إضافة إلى تحميل السمات بشكل شرطي، يمكنك تضمين العلاقات في استجابات مواردك بشكل شرطي بناءً على ما إذا كانت العلاقة قد حُمّلت بالفعل في النموذج. وهذا يتيح للمتحكّم أن يحدّد العلاقات التي ينبغي تحميلها في النموذج، ويمكن لمواردك تضمينها بسهولة فقط عندما تكون قد حُمّلت فعلًا. وفي النهاية، يسهّل ذلك تجنّب مشكلات الاستعلامات «N+1» داخل مواردك.
+إضافة إلى تحميل السمات (attribute) بشكل شرطي، يمكنك تضمين العلاقات (relationship) في استجابات (response) الـ resources بشكل شرطي بناءً على ما إذا كانت العلاقة قد حُمّلت بالفعل في الـ model. وهذا يتيح للـ controller أن يحدّد العلاقات التي ينبغي تحميلها في الـ model، ويمكن للـ resource تضمينها بسهولة فقط عندما تكون قد حُمّلت فعلًا. وفي النهاية، يسهّل ذلك تجنّب مشكلات الـ queries «N+1» داخل الـ resources.
 
-يمكن استخدام التابع `whenLoaded` لتحميل علاقة بشكل شرطي. ولتجنّب تحميل العلاقات دون داعٍ، يقبل هذا التابع اسم العلاقة بدلًا من العلاقة نفسها:
+يمكن استخدام الدالة `whenLoaded` لتحميل علاقة بشكل شرطي. ولتجنّب تحميل العلاقات دون داعٍ، تقبل هذه الدالة اسم العلاقة بدلًا من العلاقة نفسها:
 
 ```php
 use App\Http\Resources\PostResource;
@@ -724,18 +724,18 @@ public function toArray(Request $request): array
 }
 ```
 
-في هذا المثال، إذا لم تكن العلاقة قد حُمّلت، فسيُزال المفتاح `posts` من استجابة المورد قبل إرسالها إلى العميل.
+في هذا المثال، إذا لم تكن العلاقة قد حُمّلت، فسيُزال المفتاح `posts` من استجابة الـ resource قبل إرسالها إلى العميل (client).
 
 <a name="conditional-relationship-counts"></a>
 #### أعداد العلاقات الشرطية
 
-إضافة إلى تضمين العلاقات بشكل شرطي، يمكنك تضمين «أعداد» العلاقات في استجابات مواردك بشكل شرطي بناءً على ما إذا كان عدد العلاقة قد حُمّل في النموذج:
+إضافة إلى تضمين العلاقات (relationship) بشكل شرطي، يمكنك تضمين «أعداد» العلاقات في استجابات (response) الـ resources بشكل شرطي بناءً على ما إذا كان عدد العلاقة قد حُمّل في الـ model:
 
 ```php
 new UserResource($user->loadCount('posts'));
 ```
 
-يمكن استخدام التابع `whenCounted` لتضمين عدد العلاقة في استجابة المورد بشكل شرطي. ويتجنّب هذا التابع تضمين السمة دون داعٍ إذا لم يكن عدد العلاقة موجودًا:
+يمكن استخدام الدالة `whenCounted` لتضمين عدد العلاقة في استجابة الـ resource بشكل شرطي. وتتجنّب هذه الدالة تضمين السمة (attribute) دون داعٍ إذا لم يكن عدد العلاقة موجودًا:
 
 ```php
 /**
@@ -756,9 +756,9 @@ public function toArray(Request $request): array
 }
 ```
 
-في هذا المثال، إذا لم يكن عدد العلاقة `posts` قد حُمّل، فسيُزال المفتاح `posts_count` من استجابة المورد قبل إرسالها إلى العميل.
+في هذا المثال، إذا لم يكن عدد العلاقة `posts` قد حُمّل، فسيُزال المفتاح `posts_count` من استجابة الـ resource قبل إرسالها إلى العميل (client).
 
-ويمكن أيضًا تحميل أنواع أخرى من الدوال التجميعية، مثل `avg` و`sum` و`min` و`max`، بشكل شرطي باستخدام التابع `whenAggregated`:
+ويمكن أيضًا تحميل أنواع أخرى من الدوال التجميعية، مثل `avg` و`sum` و`min` و`max`، بشكل شرطي باستخدام الدالة `whenAggregated`:
 
 ```php
 'words_avg' => $this->whenAggregated('posts', 'words', 'avg'),
@@ -768,9 +768,9 @@ public function toArray(Request $request): array
 ```
 
 <a name="conditional-pivot-information"></a>
-#### معلومات الجدول الوسيط الشرطية
+#### معلومات الـ pivot الشرطية
 
-إضافة إلى تضمين معلومات العلاقات في استجابات مواردك بشكل شرطي، يمكنك تضمين بيانات من الجداول الوسيطة (intermediate tables) في علاقات «متعدد إلى متعدد» بشكل شرطي باستخدام التابع `whenPivotLoaded`. يقبل التابع `whenPivotLoaded` اسم الجدول الوسيط (pivot) وسيطًا أول. أما الوسيط الثاني فينبغي أن يكون دالة مغلقة تُرجع القيمة التي ستُرجَع إذا كانت معلومات الجدول الوسيط متاحة في النموذج:
+إضافة إلى تضمين معلومات العلاقات (relationship) في استجابات (response) الـ resources بشكل شرطي، يمكنك تضمين بيانات من الجداول الوسيطة (intermediate table) في علاقات many to many بشكل شرطي باستخدام الدالة `whenPivotLoaded`. تقبل الدالة `whenPivotLoaded` اسم جدول الـ pivot وسيطًا (argument) أول. أما الوسيط الثاني فينبغي أن يكون closure يُرجع القيمة التي ستُرجَع إذا كانت معلومات الـ pivot متاحة في الـ model:
 
 ```php
 /**
@@ -790,7 +790,7 @@ public function toArray(Request $request): array
 }
 ```
 
-إذا كانت علاقتك تستخدم [نموذج جدول وسيط مخصصًا](/docs/{{version}}/eloquent-relationships#defining-custom-intermediate-table-models)، فيمكنك تمرير نسخة من نموذج الجدول الوسيط وسيطًا أول إلى التابع `whenPivotLoaded`:
+إذا كانت علاقتك تستخدم [model مخصصًا للجدول الوسيط](/docs/{{version}}/eloquent-relationships#defining-custom-intermediate-table-models)، فيمكنك تمرير نسخة (instance) من الـ model الخاص بالجدول الوسيط وسيطًا أول إلى الدالة `whenPivotLoaded`:
 
 ```php
 'expires_at' => $this->whenPivotLoaded(new Membership, function () {
@@ -798,7 +798,7 @@ public function toArray(Request $request): array
 }),
 ```
 
-إذا كان جدولك الوسيط يستخدم تابع وصول (accessor) غير `pivot`، فيمكنك استخدام التابع `whenPivotLoadedAs`:
+إذا كان جدولك الوسيط يستخدم accessor غير `pivot`، فيمكنك استخدام الدالة `whenPivotLoadedAs`:
 
 ```php
 /**
@@ -819,9 +819,9 @@ public function toArray(Request $request): array
 ```
 
 <a name="adding-meta-data"></a>
-### إضافة البيانات الوصفية
+### إضافة الـ metadata
 
-تتطلب بعض معايير JSON API إضافة بيانات وصفية (meta data) إلى استجابات مواردك ومجموعات مواردك. وغالبًا ما يشمل ذلك أمورًا مثل `links` إلى المورد أو إلى موارد مرتبطة، أو بيانات وصفية عن المورد نفسه. وإذا احتجت إلى إرجاع بيانات وصفية إضافية عن مورد، فضمّنها في التابع `toArray`. فعلى سبيل المثال، قد تضمّن معلومات `links` عند تحويل مجموعة موارد:
+تتطلب بعض معايير JSON API إضافة metadata إلى استجابات (response) الـ resources والـ resource collections. وغالبًا ما يشمل ذلك أمورًا مثل `links` إلى الـ resource أو إلى resources مرتبطة، أو metadata عن الـ resource نفسه. وإذا احتجت إلى إرجاع metadata إضافي عن resource، فضمّنه في الدالة `toArray`. فعلى سبيل المثال، قد تضمّن معلومات `links` عند تحويل resource collection:
 
 ```php
 /**
@@ -840,12 +840,12 @@ public function toArray(Request $request): array
 }
 ```
 
-عند إرجاع بيانات وصفية إضافية من مواردك، لا داعي للقلق من أن تتجاوز عن طريق الخطأ المفتاحين `links` و`meta` اللذين يضيفهما Laravel تلقائيًا عند إرجاع الاستجابات المقسّمة إلى صفحات. وستُدمج أي `links` إضافية تعرّفها مع الروابط التي توفّرها أداة التقسيم.
+عند إرجاع metadata إضافي من الـ resources، لا داعي للقلق من أن تتجاوز (override) عن طريق الخطأ المفتاحين `links` و`meta` اللذين يضيفهما Laravel تلقائيًا عند إرجاع الاستجابات التي تستخدم الـ pagination. وستُدمج أي `links` إضافية تعرّفها مع الروابط التي يوفّرها الـ paginator.
 
 <a name="top-level-meta-data"></a>
-#### البيانات الوصفية للمستوى الأعلى
+#### الـ metadata للمستوى الأعلى
 
-قد ترغب أحيانًا في تضمين بيانات وصفية معيّنة مع استجابة المورد فقط إذا كان المورد هو المورد الخارجي الذي يُرجَع. وعادةً يشمل ذلك معلومات وصفية عن الاستجابة ككل. ولتعريف هذه البيانات الوصفية، أضف التابع `with` إلى صنف المورد. ينبغي أن يُرجع هذا التابع مصفوفة من البيانات الوصفية لتُضمَّن مع استجابة المورد فقط عندما يكون المورد هو المورد الخارجي الذي يجري تحويله:
+قد ترغب أحيانًا في تضمين metadata معيّن مع استجابة (response) الـ resource فقط إذا كان الـ resource هو الـ resource الخارجي الذي يُرجَع. وعادةً يشمل ذلك metadata عن الاستجابة ككل. ولتعريف هذا الـ metadata، أضف الدالة `with` إلى صنف (class) الـ resource. ينبغي أن تُرجع هذه الدالة مصفوفة (array) من الـ metadata لتُضمَّن مع استجابة الـ resource فقط عندما يكون الـ resource هو الـ resource الخارجي الذي يجري تحويله:
 
 ```php
 <?php
@@ -883,9 +883,9 @@ class UserCollection extends ResourceCollection
 ```
 
 <a name="adding-meta-data-when-constructing-resources"></a>
-#### إضافة البيانات الوصفية عند إنشاء الموارد
+#### إضافة الـ metadata عند إنشاء الـ resources
 
-يمكنك أيضًا إضافة بيانات للمستوى الأعلى عند إنشاء نسخ الموارد في المسار أو المتحكّم. يقبل التابع `additional`، المتاح في جميع الموارد، مصفوفة من البيانات التي ينبغي إضافتها إلى استجابة المورد:
+يمكنك أيضًا إضافة بيانات للمستوى الأعلى عند إنشاء نسخ (instance) الـ resources في الـ route أو الـ controller. تقبل الدالة `additional`، المتاحة في جميع الـ resources، مصفوفة (array) من البيانات التي ينبغي إضافتها إلى استجابة (response) الـ resource:
 
 ```php
 return User::all()
@@ -897,23 +897,23 @@ return User::all()
 ```
 
 <a name="jsonapi-resources"></a>
-## موارد JSON:API
+## الـ JSON:API resources
 
-يأتي Laravel مع `JsonApiResource`، وهو صنف مورد ينتج استجابات متوافقة مع [مواصفة JSON:API](https://jsonapi.org/). يوسّع هذا الصنف الصنف القياسي `JsonResource`، ويتولى تلقائيًا بنية كائن المورد والعلاقات ومجموعات الحقول الجزئية (sparse fieldsets) والتضمينات (includes) والتقييم الكسول للسمات، ويضبط الترويسة `Content-Type` على `application/vnd.api+json`.
+يأتي Laravel مع `JsonApiResource`، وهو صنف (class) resource ينتج استجابات (response) متوافقة مع [مواصفة JSON:API](https://jsonapi.org/). يوسّع هذا الصنف الصنف القياسي `JsonResource`، ويتولى تلقائيًا بنية كائن (object) الـ resource والعلاقات (relationship) ومجموعات الحقول الجزئية (sparse fieldsets) والتضمينات (include) والتقييم بأسلوب lazy للسمات (attribute)، ويضبط الـ header `Content-Type` على `application/vnd.api+json`.
 
 > [!NOTE]
-> تتولى موارد JSON:API في Laravel تسلسل (serialization) استجاباتك. وإذا احتجت أيضًا إلى تحليل معاملات استعلام JSON:API الواردة، مثل عوامل التصفية والفرز، فإن [Laravel Query Builder من Spatie](https://spatie.be/docs/laravel-query-builder) حزمة مرافقة رائعة.
+> تتولى الـ JSON:API resources في Laravel الـ serialization لاستجاباتك. وإذا احتجت أيضًا إلى تحليل معاملات (parameter) الـ query الواردة في JSON:API، مثل عوامل التصفية والفرز، فإن [Laravel Query Builder من Spatie](https://spatie.be/docs/laravel-query-builder) هو package مرافق رائع.
 
 <a name="generating-jsonapi-resources"></a>
-### إنشاء موارد JSON:API
+### إنشاء الـ JSON:API resources
 
-لإنشاء مورد JSON:API، استخدم أمر Artisan `make:resource` مع الراية `--json-api`:
+لإنشاء JSON:API resource، استخدم أمر Artisan `make:resource` مع خيار سطر الأوامر (flag) `--json-api`:
 
 ```shell
 php artisan make:resource PostResource --json-api
 ```
 
-سيوسّع الصنف المُنشأ الصنف `Illuminate\Http\Resources\JsonApi\JsonApiResource`، ويتضمن الخاصيتين `$attributes` و`$relationships` لتعرّفهما:
+سيوسّع الصنف (class) المُنشأ الصنف `Illuminate\Http\Resources\JsonApi\JsonApiResource`، ويتضمن الخاصيتين `$attributes` و`$relationships` لتعرّفهما:
 
 ```php
 <?php
@@ -941,7 +941,7 @@ class PostResource extends JsonApiResource
 }
 ```
 
-يمكن إرجاع موارد JSON:API من المسارات والمتحكّمات تمامًا مثل الموارد القياسية:
+يمكن إرجاع الـ JSON:API resources من الـ routes والـ controllers تمامًا مثل الـ resources القياسية:
 
 ```php
 use App\Http\Resources\PostResource;
@@ -952,7 +952,7 @@ Route::get('/api/posts/{post}', function (Post $post) {
 });
 ```
 
-أو، للتسهيل، يمكنك استخدام التابع `toResource` الخاص بالنموذج:
+أو، للتسهيل، يمكنك استخدام الدالة `toResource` الخاصة بالـ model:
 
 ```php
 Route::get('/api/posts/{post}', function (Post $post) {
@@ -960,7 +960,7 @@ Route::get('/api/posts/{post}', function (Post $post) {
 });
 ```
 
-سينتج ذلك استجابة متوافقة مع JSON:API:
+سينتج ذلك استجابة (response) متوافقة مع JSON:API:
 
 ```json
 {
@@ -975,7 +975,7 @@ Route::get('/api/posts/{post}', function (Post $post) {
 }
 ```
 
-لإرجاع مجموعة من موارد JSON:API، استخدم التابع `collection` أو التابع المساعد `toResourceCollection`:
+لإرجاع collection من الـ JSON:API resources، استخدم الدالة `collection` أو الدالة `toResourceCollection` المريحة:
 
 ```php
 return PostResource::collection(Post::all());
@@ -986,9 +986,9 @@ return Post::all()->toResourceCollection();
 <a name="defining-jsonapi-attributes"></a>
 ### تعريف السمات
 
-هناك طريقتان لتحديد السمات المتضمَّنة في مورد JSON:API.
+هناك طريقتان لتحديد السمات (attribute) المتضمَّنة في الـ JSON:API resource.
 
-أبسط طريقة هي تعريف الخاصية `$attributes` في المورد. ويمكنك سرد أسماء السمات قيمًا في المصفوفة، وستُقرأ مباشرةً من النموذج الأساسي:
+أبسط طريقة هي تعريف الخاصية `$attributes` في الـ resource. ويمكنك سرد أسماء السمات قيمًا، وستُقرأ مباشرةً من الـ model الأساسي:
 
 ```php
 public $attributes = [
@@ -998,9 +998,9 @@ public $attributes = [
 ];
 ```
 
-إذا كان حساب سمة ما مكلفًا، فيمكنك إرجاعها من `toAttributes` على شكل دالة مغلقة (closure) بحيث لا تُقيَّم إلا عندما تكون السمة مطلوبة فعلًا في الاستجابة.
+إذا كان حساب سمة ما مكلفًا، فيمكنك إرجاعها من `toAttributes` على شكل closure بحيث لا تُقيَّم إلا عندما تكون السمة مطلوبة فعلًا في الاستجابة (response).
 
-أو، للتحكّم الكامل في سمات المورد، يمكنك تجاوز (override) التابع `toAttributes` في المورد:
+أو، للتحكّم الكامل في سمات الـ resource، يمكنك تجاوز (override) الدالة `toAttributes` في الـ resource:
 
 ```php
 /**
@@ -1023,11 +1023,11 @@ public function toAttributes(Request $request): array
 <a name="defining-jsonapi-relationships"></a>
 ### تعريف العلاقات
 
-تدعم موارد JSON:API تعريف العلاقات وفق مواصفة JSON:API. ولا تُسلسَل العلاقات إلا عندما يطلبها العميل عبر معامل الاستعلام `include`.
+تدعم الـ JSON:API resources تعريف العلاقات (relationship) وفق مواصفة JSON:API. ولا تخضع العلاقات للـ serialization إلا عندما يطلبها العميل (client) عبر معامل (parameter) الـ query `include`.
 
 #### الخاصية `$relationships`
 
-يمكنك تعريف العلاقات القابلة للتضمين في موردك عبر الخاصية `$relationships` في المورد:
+يمكنك تعريف العلاقات (relationship) القابلة للتضمين في الـ resource عبر الخاصية `$relationships` فيه:
 
 ```php
 public $relationships = [
@@ -1036,7 +1036,7 @@ public $relationships = [
 ];
 ```
 
-عند سرد اسم علاقة بوصفه قيمة، يستخرج Laravel علاقة Eloquent المقابلة ويكتشف تلقائيًا صنف المورد المناسب. وإذا احتجت إلى تحديد صنف المورد صراحةً، فيمكنك تعريف العلاقة على شكل زوج مفتاح / صنف:
+عند سرد اسم علاقة بوصفه قيمة، يستخرج Laravel علاقة Eloquent المقابلة ويكتشف تلقائيًا صنف (class) الـ resource المناسب. وإذا احتجت إلى تحديد صنف الـ resource صراحةً، فيمكنك تعريف العلاقة على شكل زوج مفتاح / صنف:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -1047,7 +1047,7 @@ public $relationships = [
 ];
 ```
 
-أو يمكنك تجاوز التابع `toRelationships` في المورد:
+أو يمكنك تجاوز (override) الدالة `toRelationships` في الـ resource:
 
 ```php
 /**
@@ -1066,17 +1066,17 @@ public function toRelationships(Request $request): array
 }
 ```
 
-يمنحك استخدام الدوال المغلقة تحكّمًا أكبر في حمولة (payload) العلاقة، مع الاستمرار في عدم استخراج العلاقة إلا عندما يطلبها العميل.
+يمنحك استخدام الـ closures تحكّمًا أكبر في الـ payload الخاص بالعلاقة، مع الاستمرار في عدم استخراج العلاقة إلا عندما يطلبها العميل (client).
 
 #### تضمين العلاقات
 
-يمكن للعملاء طلب الموارد المرتبطة باستخدام معامل الاستعلام `include`:
+يمكن للعملاء (client) طلب الـ resources المرتبطة باستخدام معامل (parameter) الـ query `include`:
 
 ```
 GET /api/posts/1?include=author,comments
 ```
 
-ينتج ذلك استجابة تحتوي على كائنات معرّفات الموارد في المفتاح `relationships`، وكائنات الموارد الكاملة في المصفوفة `included` على المستوى الأعلى:
+ينتج ذلك استجابة (response) تحتوي على كائنات (object) معرّف الـ resource في المفتاح `relationships`، وكائنات الـ resources الكاملة في المصفوفة `included` على المستوى الأعلى:
 
 ```json
 {
@@ -1122,7 +1122,7 @@ GET /api/posts/1?include=author,comments
 }
 ```
 
-يمكن تضمين العلاقات المتداخلة باستخدام صيغة النقاط (dot notation):
+يمكن تضمين العلاقات (relationship) المتداخلة (nested) باستخدام صيغة النقاط (dot notation):
 
 ```
 GET /api/posts/1?include=comments.author
@@ -1131,7 +1131,7 @@ GET /api/posts/1?include=comments.author
 <a name="jsonapi-relationship-depth"></a>
 #### عمق العلاقات
 
-افتراضيًا، يُقيَّد تضمين العلاقات المتداخلة بحد أقصى للعمق. ويمكنك تخصيص هذا الحد باستخدام التابع `maxRelationshipDepth`، عادةً في أحد مزوّدي الخدمات (service providers) في تطبيقك:
+افتراضيًا، يُقيَّد تضمين العلاقات (relationship) المتداخلة (nested) بحد أقصى للعمق. ويمكنك تخصيص هذا الحد باستخدام الدالة `maxRelationshipDepth`، عادةً في أحد الـ service providers في تطبيقك:
 
 ```php
 use Illuminate\Http\Resources\JsonApi\JsonApiResource;
@@ -1140,11 +1140,11 @@ JsonApiResource::maxRelationshipDepth(3);
 ```
 
 <a name="jsonapi-resource-type-and-id"></a>
-### نوع المورد ومعرّفه
+### نوع الـ resource ومعرّفه
 
-افتراضيًا، يُشتق `type` الخاص بالمورد من اسم صنف المورد. فعلى سبيل المثال، ينتج `PostResource` النوع `posts` وينتج `BlogPostResource` النوع `blog_posts`. ويُستخرج `id` المورد من المفتاح الأساسي للنموذج.
+افتراضيًا، يُشتق `type` الخاص بالـ resource من اسم صنف (class) الـ resource. فعلى سبيل المثال، ينتج `PostResource` النوع `posts` وينتج `BlogPostResource` النوع `blog_posts`. ويُستخرج `id` الـ resource من المفتاح الأساسي (primary key) للـ model.
 
-وإذا احتجت إلى تخصيص هذه القيم، فيمكنك تجاوز التابعين `toType` و`toId` في المورد:
+وإذا احتجت إلى تخصيص هذه القيم، فيمكنك تجاوز (override) الدالتين `toType` و`toId` في الـ resource:
 
 ```php
 /**
@@ -1164,23 +1164,23 @@ public function toId(Request $request): string
 }
 ```
 
-وهذا مفيد بوجه خاص عندما ينبغي أن يختلف نوع المورد عن اسم صنفه، كأن يغلّف `AuthorResource` النموذج `User` وينبغي أن يُخرج النوع `authors`.
+وهذا مفيد بوجه خاص عندما ينبغي أن يختلف نوع (type) الـ resource عن اسم صنفه، كأن يغلّف `AuthorResource` الـ model `User` وينبغي أن يُخرج النوع `authors`.
 
 <a name="jsonapi-sparse-fieldsets-and-includes"></a>
 ### مجموعات الحقول الجزئية والتضمينات
 
-تدعم موارد JSON:API [مجموعات الحقول الجزئية (sparse fieldsets)](https://jsonapi.org/format/#fetching-sparse-fieldsets)، ما يتيح للعملاء طلب سمات محددة فقط لكل نوع مورد باستخدام معامل الاستعلام `fields`:
+تدعم الـ JSON:API resources [مجموعات الحقول الجزئية (sparse fieldsets)](https://jsonapi.org/format/#fetching-sparse-fieldsets)، ما يتيح للعملاء (client) طلب سمات (attribute) محددة فقط لكل نوع (type) resource باستخدام معامل (parameter) الـ query `fields`:
 
 ```
 GET /api/posts?fields[posts]=title,created_at&fields[users]=name
 ```
 
-سيتضمن ذلك السمتين `title` و`created_at` فقط لموارد `posts`، والسمة `name` لموارد `users`.
+سيتضمن ذلك السمتين `title` و`created_at` فقط للـ resources من نوع `posts`، والسمة `name` للـ resources من نوع `users`.
 
 <a name="jsonapi-ignoring-query-string"></a>
-#### تجاهل سلسلة الاستعلام
+#### تجاهل الـ query string
 
-إذا أردت تعطيل تصفية مجموعات الحقول الجزئية لاستجابة مورد معيّنة، فيمكنك استدعاء التابع `ignoreFieldsAndIncludesInQueryString`:
+إذا أردت تعطيل تصفية مجموعات الحقول الجزئية (sparse fieldset) لاستجابة (response) resource معيّنة، فيمكنك استدعاء الدالة `ignoreFieldsAndIncludesInQueryString`:
 
 ```php
 return $post->toResource()
@@ -1190,7 +1190,7 @@ return $post->toResource()
 <a name="jsonapi-including-previously-loaded-relationships"></a>
 #### تضمين العلاقات المحمّلة مسبقًا
 
-افتراضيًا، لا تُضمَّن العلاقات في الاستجابة إلا عند طلبها عبر معامل الاستعلام `include`. وإذا أردت تضمين جميع العلاقات المحمّلة مسبقًا بالتحميل المبكر (eager loading) بغض النظر عن سلسلة الاستعلام، فيمكنك استدعاء التابع `includePreviouslyLoadedRelationships`:
+افتراضيًا، لا تُضمَّن العلاقات (relationship) في الاستجابة (response) إلا عند طلبها عبر معامل (parameter) الـ query `include`. وإذا أردت تضمين جميع العلاقات التي حُمّلت مسبقًا بأسلوب eager بغض النظر عن الـ query string، فيمكنك استدعاء الدالة `includePreviouslyLoadedRelationships`:
 
 ```php
 return $post->load('author', 'comments')
@@ -1199,9 +1199,9 @@ return $post->load('author', 'comments')
 ```
 
 <a name="jsonapi-links-and-meta"></a>
-### الروابط والبيانات الوصفية
+### الروابط والـ metadata
 
-يمكنك إضافة روابط ومعلومات وصفية إلى كائنات موارد JSON:API بتجاوز التابعين `toLinks` و`toMeta` في المورد:
+يمكنك إضافة روابط وmetadata إلى كائنات (object) الـ JSON:API resources بتجاوز (override) الدالتين `toLinks` و`toMeta` في الـ resource:
 
 ```php
 /**
@@ -1225,7 +1225,7 @@ public function toMeta(Request $request): array
 }
 ```
 
-سيضيف ذلك المفتاحين `links` و`meta` إلى كائن المورد في الاستجابة:
+سيضيف ذلك المفتاحين `links` و`meta` إلى كائن الـ resource في الاستجابة (response):
 
 ```json
 {
@@ -1246,9 +1246,9 @@ public function toMeta(Request $request): array
 ```
 
 <a name="resource-responses"></a>
-## استجابات الموارد
+## استجابات الـ resources
 
-كما قرأت سابقًا، يمكن إرجاع الموارد مباشرةً من المسارات والمتحكّمات:
+كما قرأت سابقًا، يمكن إرجاع الـ resources مباشرةً من الـ routes والـ controllers:
 
 ```php
 use App\Models\User;
@@ -1258,7 +1258,7 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-لكن قد تحتاج أحيانًا إلى تخصيص استجابة HTTP الصادرة قبل إرسالها إلى العميل. وهناك طريقتان لتحقيق ذلك. أولًا، يمكنك إلحاق استدعاء التابع `response` بالمورد. يُرجع هذا التابع نسخة من `Illuminate\Http\JsonResponse`، ما يمنحك تحكّمًا كاملًا في ترويسات الاستجابة:
+لكن قد تحتاج أحيانًا إلى تخصيص استجابة (response) HTTP الصادرة قبل إرسالها إلى العميل (client). وهناك طريقتان لتحقيق ذلك. أولًا، يمكنك إلحاق استدعاء الدالة `response` بالـ resource. تُرجع هذه الدالة نسخة (instance) من `Illuminate\Http\JsonResponse`، ما يمنحك تحكّمًا كاملًا في الـ headers الخاصة بالاستجابة:
 
 ```php
 use App\Http\Resources\UserResource;
@@ -1272,7 +1272,7 @@ Route::get('/user', function () {
 });
 ```
 
-أو يمكنك تعريف تابع `withResponse` داخل المورد نفسه. يُستدعى هذا التابع عندما يُرجَع المورد بوصفه المورد الخارجي في الاستجابة:
+أو يمكنك تعريف الدالة `withResponse` داخل الـ resource نفسه. تُستدعى هذه الدالة عندما يُرجَع الـ resource بوصفه الـ resource الخارجي في الاستجابة:
 
 ```php
 <?php

@@ -1,31 +1,31 @@
-# قاعدة البيانات: التقسيم إلى صفحات
+# قاعدة البيانات: الـ pagination
 
 - [مقدمة](#introduction)
 - [الاستخدام الأساسي](#basic-usage)
-    - [تقسيم نتائج منشئ الاستعلامات إلى صفحات](#paginating-query-builder-results)
+    - [تقسيم نتائج الـ query builder إلى صفحات](#paginating-query-builder-results)
     - [تقسيم نتائج Eloquent إلى صفحات](#paginating-eloquent-results)
-    - [التقسيم إلى صفحات بالمؤشر](#cursor-pagination)
-    - [إنشاء مقسّم صفحات يدويًا](#manually-creating-a-paginator)
-    - [تخصيص روابط URL للتقسيم إلى صفحات](#customizing-pagination-urls)
-- [عرض نتائج التقسيم إلى صفحات](#displaying-pagination-results)
-    - [ضبط نافذة روابط التقسيم](#adjusting-the-pagination-link-window)
+    - [الـ cursor pagination](#cursor-pagination)
+    - [إنشاء paginator يدويًا](#manually-creating-a-paginator)
+    - [تخصيص روابط URL للـ pagination](#customizing-pagination-urls)
+- [عرض نتائج الـ pagination](#displaying-pagination-results)
+    - [ضبط نافذة روابط الـ pagination](#adjusting-the-pagination-link-window)
     - [تحويل النتائج إلى JSON](#converting-results-to-json)
-- [تخصيص عرض التقسيم إلى صفحات](#customizing-the-pagination-view)
+- [تخصيص الـ pagination view](#customizing-the-pagination-view)
     - [استخدام Bootstrap](#using-bootstrap)
-- [توابع نسخة Paginator / LengthAwarePaginator](#paginator-instance-methods)
-- [توابع نسخة Cursor Paginator](#cursor-paginator-instance-methods)
+- [دوال نسخة Paginator / LengthAwarePaginator](#paginator-instance-methods)
+- [دوال نسخة Cursor Paginator](#cursor-paginator-instance-methods)
 
 <a name="introduction"></a>
 ## مقدمة
 
-في أطر العمل الأخرى، قد يكون التقسيم إلى صفحات (pagination) مرهقًا جدًا. نأمل أن يكون نهج Laravel في التقسيم إلى صفحات نسمة هواء منعشة. يتكامل مقسّم الصفحات (paginator) في Laravel مع [منشئ الاستعلامات (query builder)](/docs/{{version}}/queries) ومع [Eloquent ORM](/docs/{{version}}/eloquent)، ويوفّر تقسيمًا مريحًا وسهل الاستخدام لسجلات قاعدة البيانات دون أي إعداد.
+في أطر العمل (framework) الأخرى، قد يكون الـ pagination مرهقًا جدًا. نأمل أن يكون نهج Laravel في الـ pagination نسمة هواء منعشة. يتكامل الـ paginator في Laravel مع [الـ query builder](/docs/{{version}}/queries) ومع [Eloquent ORM](/docs/{{version}}/eloquent)، ويوفّر pagination مريحًا وسهل الاستخدام لسجلات قاعدة البيانات دون أي إعداد.
 
-افتراضيًا، تتوافق شيفرة HTML التي يولّدها مقسّم الصفحات مع [إطار Tailwind CSS](https://tailwindcss.com/)، ومع ذلك يتوفر أيضًا دعم للتقسيم إلى صفحات بإطار Bootstrap.
+افتراضيًا، تتوافق شيفرة HTML التي يولّدها الـ paginator مع [إطار العمل Tailwind CSS](https://tailwindcss.com/)، ومع ذلك يتوفر أيضًا دعم للـ pagination في Bootstrap.
 
 <a name="tailwind"></a>
 #### Tailwind
 
-إذا كنت تستخدم عروض (views) التقسيم إلى صفحات الافتراضية في Laravel المبنية على Tailwind مع الإصدار 4.x منه، فإن ملف `resources/css/app.css` في تطبيقك مُعدّ مسبقًا بالشكل الصحيح لاستخدام `@source` مع عروض التقسيم إلى صفحات في Laravel:
+إذا كنت تستخدم الـ pagination views الافتراضية في Laravel المبنية على Tailwind مع الإصدار 4.x منه، فإن ملف `resources/css/app.css` في تطبيقك مُعدّ مسبقًا بالشكل الصحيح لاستخدام `@source` مع الـ pagination views في Laravel:
 
 ```css
 @import 'tailwindcss';
@@ -37,11 +37,11 @@
 ## الاستخدام الأساسي
 
 <a name="paginating-query-builder-results"></a>
-### تقسيم نتائج منشئ الاستعلامات إلى صفحات
+### تقسيم نتائج الـ query builder إلى صفحات
 
-هناك عدة طرق لتقسيم العناصر إلى صفحات. أبسطها استخدام التابع `paginate` في [منشئ الاستعلامات](/docs/{{version}}/queries) أو في [استعلام Eloquent](/docs/{{version}}/eloquent). يتولى التابع `paginate` تلقائيًا ضبط «الحد» (limit) و«الإزاحة» (offset) في الاستعلام بحسب الصفحة التي يشاهدها المستخدم حاليًا. افتراضيًا، تُحدَّد الصفحة الحالية من قيمة وسيط سلسلة الاستعلام (query string) `page` في طلب HTTP. يكتشف Laravel هذه القيمة تلقائيًا، ويُدرجها أيضًا تلقائيًا في الروابط التي يولّدها مقسّم الصفحات.
+هناك عدة طرق لتقسيم العناصر إلى صفحات. أبسطها استخدام الدالة `paginate` في [الـ query builder](/docs/{{version}}/queries) أو في [الـ Eloquent query](/docs/{{version}}/eloquent). تتولى الدالة `paginate` تلقائيًا ضبط «الحد» (limit) و«الإزاحة» (offset) في الـ query بحسب الصفحة التي يشاهدها المستخدم حاليًا. افتراضيًا، تُحدَّد الصفحة الحالية من قيمة الوسيط `page` في الـ query string الخاص بطلب (request) HTTP. يكتشف Laravel هذه القيمة تلقائيًا، ويُدرجها أيضًا تلقائيًا في الروابط التي يولّدها الـ paginator.
 
-في هذا المثال، الوسيط الوحيد الممرَّر إلى التابع `paginate` هو عدد العناصر التي تريد عرضها «في كل صفحة». وهنا سنحدد أننا نريد عرض `15` عنصرًا في كل صفحة:
+في هذا المثال، الوسيط (argument) الوحيد الممرَّر إلى الدالة `paginate` هو عدد العناصر التي تريد عرضها «في كل صفحة». وهنا سنحدد أننا نريد عرض `15` عنصرًا في كل صفحة:
 
 ```php
 <?php
@@ -66,11 +66,11 @@ class UserController extends Controller
 ```
 
 <a name="simple-pagination"></a>
-#### التقسيم البسيط إلى صفحات
+#### الـ pagination البسيط
 
-يحسب التابع `paginate` العدد الإجمالي للسجلات المطابقة للاستعلام قبل جلب السجلات من قاعدة البيانات. يتم ذلك ليعرف مقسّم الصفحات عدد صفحات السجلات الإجمالي. ولكن إذا كنت لا تنوي عرض العدد الإجمالي للصفحات في واجهة تطبيقك، فإن استعلام عدّ السجلات غير ضروري.
+تحسب الدالة `paginate` العدد الإجمالي للسجلات المطابقة للـ query قبل جلب السجلات من قاعدة البيانات. يتم ذلك ليعرف الـ paginator عدد صفحات السجلات الإجمالي. ولكن إذا كنت لا تنوي عرض العدد الإجمالي للصفحات في واجهة تطبيقك، فإن الـ query الخاص بعدّ السجلات غير ضروري.
 
-لذلك، إذا احتجت فقط إلى عرض رابطَي «التالي» و«السابق» البسيطين في واجهة تطبيقك، فيمكنك استخدام التابع `simplePaginate` لتنفيذ استعلام واحد فعّال:
+لذلك، إذا احتجت فقط إلى عرض رابطَي «التالي» و«السابق» البسيطين في واجهة تطبيقك، فيمكنك استخدام الدالة `simplePaginate` لتنفيذ query واحد فعّال:
 
 ```php
 $users = DB::table('users')->simplePaginate(15);
@@ -79,7 +79,7 @@ $users = DB::table('users')->simplePaginate(15);
 <a name="paginating-eloquent-results"></a>
 ### تقسيم نتائج Eloquent إلى صفحات
 
-يمكنك أيضًا تقسيم استعلامات [Eloquent](/docs/{{version}}/eloquent) إلى صفحات. في هذا المثال، سنقسّم نموذج `App\Models\User` إلى صفحات ونحدد أننا ننوي عرض 15 سجلًا في كل صفحة. كما ترى، الصياغة شبه مطابقة لتقسيم نتائج منشئ الاستعلامات:
+يمكنك أيضًا تقسيم الـ queries في [Eloquent](/docs/{{version}}/eloquent) إلى صفحات. في هذا المثال، سنقسّم الـ model `App\Models\User` إلى صفحات ونحدد أننا ننوي عرض 15 سجلًا في كل صفحة. كما ترى، الصياغة (syntax) شبه مطابقة لتقسيم نتائج الـ query builder:
 
 ```php
 use App\Models\User;
@@ -87,28 +87,28 @@ use App\Models\User;
 $users = User::paginate(15);
 ```
 
-وبالطبع، يمكنك استدعاء التابع `paginate` بعد ضبط قيود أخرى على الاستعلام، مثل عبارات `where`:
+وبالطبع، يمكنك استدعاء الدالة `paginate` بعد ضبط قيود (constraint) أخرى على الـ query، مثل عبارات `where`:
 
 ```php
 $users = User::where('votes', '>', 100)->paginate(15);
 ```
 
-ويمكنك كذلك استخدام التابع `simplePaginate` عند تقسيم نماذج Eloquent إلى صفحات:
+ويمكنك كذلك استخدام الدالة `simplePaginate` عند تقسيم الـ Eloquent models إلى صفحات:
 
 ```php
 $users = User::where('votes', '>', 100)->simplePaginate(15);
 ```
 
-وبالمثل، يمكنك استخدام التابع `cursorPaginate` لتقسيم نماذج Eloquent إلى صفحات بالمؤشر (cursor):
+وبالمثل، يمكنك استخدام الدالة `cursorPaginate` لتقسيم الـ Eloquent models إلى صفحات بالـ cursor:
 
 ```php
 $users = User::where('votes', '>', 100)->cursorPaginate(15);
 ```
 
 <a name="multiple-paginator-instances-per-page"></a>
-#### عدة نسخ من مقسّم الصفحات في الصفحة الواحدة
+#### عدة نسخ من الـ paginator في الصفحة الواحدة
 
-قد تحتاج أحيانًا إلى عرض مقسّمَي صفحات منفصلين في شاشة واحدة يصيّرها تطبيقك. لكن إذا كانت النسختان تستخدمان معامل سلسلة الاستعلام `page` لتخزين الصفحة الحالية، فسيتعارض المقسّمان. لحل هذا التعارض، يمكنك تمرير اسم معامل سلسلة الاستعلام الذي تريد استخدامه لتخزين الصفحة الحالية للمقسّم عبر الوسيط الثالث في التوابع `paginate` و`simplePaginate` و`cursorPaginate`:
+قد تحتاج أحيانًا إلى عرض اثنين من الـ paginators المنفصلة في شاشة واحدة يعرضها تطبيقك. لكن إذا كانت النسختان (instance) تستخدمان معامل (parameter) الـ query string `page` لتخزين الصفحة الحالية، فستتعارض الـ paginators. لحل هذا التعارض، يمكنك تمرير اسم معامل الـ query string الذي تريد استخدامه لتخزين الصفحة الحالية للـ paginator عبر الوسيط (argument) الثالث في الدوال `paginate` و`simplePaginate` و`cursorPaginate`:
 
 ```php
 use App\Models\User;
@@ -119,31 +119,31 @@ $users = User::where('votes', '>', 100)->paginate(
 ```
 
 <a name="cursor-pagination"></a>
-### التقسيم إلى صفحات بالمؤشر
+### الـ cursor pagination
 
-بينما يُنشئ `paginate` و`simplePaginate` استعلاماتهما باستخدام عبارة «offset» في SQL، يعمل التقسيم بالمؤشر (cursor pagination) ببناء عبارات «where» تقارن قيم أعمدة الترتيب الواردة في الاستعلام، مما يمنح أعلى كفاءة ممكنة لقاعدة البيانات بين جميع طرق التقسيم إلى صفحات في Laravel. وهذه الطريقة مناسبة بصورة خاصة لمجموعات البيانات الكبيرة ولواجهات المستخدم ذات التمرير «اللانهائي».
+بينما يُنشئ `paginate` و`simplePaginate` الـ queries الخاصة بهما باستخدام عبارة «offset» في SQL، يعمل الـ cursor pagination ببناء عبارات «where» تقارن قيم أعمدة الترتيب الواردة في الـ query، مما يمنح أعلى كفاءة ممكنة لقاعدة البيانات بين جميع طرق الـ pagination في Laravel. وهذه الطريقة مناسبة بصورة خاصة لمجموعات البيانات الكبيرة ولواجهات المستخدم ذات التمرير «اللانهائي».
 
-على عكس التقسيم المعتمد على الإزاحة، الذي يضع رقم الصفحة في سلسلة الاستعلام لروابط URL التي يولّدها مقسّم الصفحات، يضع التقسيم المعتمد على المؤشر سلسلة «مؤشر» في سلسلة الاستعلام. والمؤشر سلسلة مرمّزة تحتوي على الموضع الذي ينبغي أن يبدأ منه الاستعلام التالي في التقسيم، والاتجاه الذي يتبعه:
+على عكس الـ pagination المعتمد على الإزاحة، الذي يضع رقم الصفحة في الـ query string الخاص بروابط URL التي يولّدها الـ paginator، يضع الـ pagination المعتمد على الـ cursor سلسلة نصية (string) «cursor» في الـ query string. والـ cursor سلسلة نصية مرمّزة تحتوي على الموضع الذي ينبغي أن يبدأ منه الـ query التالي في التقسيم، والاتجاه الذي يتبعه:
 
 ```text
 http://localhost/users?cursor=eyJpZCI6MTUsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0
 ```
 
-يمكنك إنشاء نسخة مقسّم صفحات بالمؤشر عبر التابع `cursorPaginate` الذي يوفره منشئ الاستعلامات. يُرجع هذا التابع نسخة من `Illuminate\Pagination\CursorPaginator`:
+يمكنك إنشاء نسخة (instance) من الـ paginator المعتمد على الـ cursor عبر الدالة `cursorPaginate` التي يوفرها الـ query builder. تُرجع هذه الدالة نسخة من `Illuminate\Pagination\CursorPaginator`:
 
 ```php
 $users = DB::table('users')->orderBy('id')->cursorPaginate(15);
 ```
 
-بعد الحصول على نسخة مقسّم الصفحات بالمؤشر، يمكنك [عرض نتائج التقسيم](#displaying-pagination-results) كما تفعل عادةً عند استخدام التابعين `paginate` و`simplePaginate`. لمزيد من المعلومات عن توابع النسخة التي يوفرها مقسّم الصفحات بالمؤشر، راجع [توثيق توابع نسخة مقسّم الصفحات بالمؤشر](#cursor-paginator-instance-methods).
+بعد الحصول على نسخة الـ cursor paginator، يمكنك [عرض نتائج الـ pagination](#displaying-pagination-results) كما تفعل عادةً عند استخدام الدالتين `paginate` و`simplePaginate`. لمزيد من المعلومات عن دوال الصنف (method) التي توفرها نسخة الـ cursor paginator، راجع [توثيق دوال نسخة الـ cursor paginator](#cursor-paginator-instance-methods).
 
 > [!WARNING]
-> يجب أن يحتوي استعلامك على عبارة «order by» حتى تستفيد من التقسيم بالمؤشر. بالإضافة إلى ذلك، يجب أن تنتمي الأعمدة التي يُرتَّب بها الاستعلام إلى الجدول الذي تقسّمه إلى صفحات.
+> يجب أن يحتوي الـ query على عبارة «order by» حتى تستفيد من الـ cursor pagination. بالإضافة إلى ذلك، يجب أن تنتمي الأعمدة التي يُرتَّب بها الـ query إلى الجدول الذي تقسّمه إلى صفحات.
 
 <a name="cursor-vs-offset-pagination"></a>
-#### التقسيم بالمؤشر مقابل التقسيم بالإزاحة
+#### الـ cursor pagination مقابل الـ offset pagination
 
-لتوضيح الفروق بين التقسيم بالإزاحة والتقسيم بالمؤشر، لنفحص بعض استعلامات SQL على سبيل المثال. سيعرض الاستعلامان التاليان كلاهما «الصفحة الثانية» من نتائج جدول `users` مرتّبة بحسب `id`:
+لتوضيح الفروق بين الـ offset pagination والـ cursor pagination، لنفحص بعض الـ queries في SQL على سبيل المثال. سيعرض كل واحد من الـ queries التالية «الصفحة الثانية» من نتائج جدول `users` مرتّبة بحسب `id`:
 
 ```sql
 # Offset Pagination...
@@ -153,34 +153,34 @@ select * from users order by id asc limit 15 offset 15;
 select * from users where id > 15 order by id asc limit 15;
 ```
 
-يوفّر استعلام التقسيم بالمؤشر المزايا التالية مقارنةً بالتقسيم بالإزاحة:
+يوفّر الـ query الخاص بالـ cursor pagination المزايا التالية مقارنةً بالـ offset pagination:
 
-- في مجموعات البيانات الكبيرة، يوفّر التقسيم بالمؤشر أداءً أفضل إذا كانت أعمدة «order by» مفهرسة. والسبب أن عبارة «offset» تمسح جميع البيانات المطابقة سابقًا.
-- في مجموعات البيانات كثيرة الكتابة، قد يتخطى التقسيم بالإزاحة بعض السجلات أو يعرض سجلات مكررة إذا أُضيفت نتائج إلى الصفحة التي يشاهدها المستخدم حاليًا أو حُذفت منها حديثًا.
+- في مجموعات البيانات الكبيرة، يوفّر الـ cursor pagination أداءً أفضل إذا كانت أعمدة «order by» مفهرسة. والسبب أن عبارة «offset» تمسح جميع البيانات المطابقة سابقًا.
+- في مجموعات البيانات كثيرة الكتابة، قد يتخطى الـ offset pagination بعض السجلات أو يعرض سجلات مكررة إذا أُضيفت نتائج إلى الصفحة التي يشاهدها المستخدم حاليًا أو حُذفت منها حديثًا.
 
-ولكن للتقسيم بالمؤشر القيود التالية:
+ولكن للـ cursor pagination القيود التالية:
 
-- مثل `simplePaginate`، لا يمكن استخدام التقسيم بالمؤشر إلا لعرض رابطَي «التالي» و«السابق»، ولا يدعم توليد روابط بأرقام الصفحات.
+- مثل `simplePaginate`، لا يمكن استخدام الـ cursor pagination إلا لعرض رابطَي «التالي» و«السابق»، ولا يدعم توليد روابط بأرقام الصفحات.
 - يتطلب أن يستند الترتيب إلى عمود فريد واحد على الأقل، أو إلى مجموعة أعمدة فريدة معًا. والأعمدة التي تحتوي على قيم `null` غير مدعومة.
-- التعبيرات (query expressions) في عبارات «order by» مدعومة فقط إذا كانت لها أسماء مستعارة (alias) وأُضيفت أيضًا إلى عبارة «select».
-- التعبيرات ذات المعاملات غير مدعومة.
+- تعبيرات (expression) الـ query في عبارات «order by» مدعومة فقط إذا كانت لها أسماء مستعارة (alias) وأُضيفت أيضًا إلى عبارة «select».
+- تعبيرات الـ query ذات المعاملات (parameter) غير مدعومة.
 
 <a name="manually-creating-a-paginator"></a>
-### إنشاء مقسّم صفحات يدويًا
+### إنشاء paginator يدويًا
 
-قد ترغب أحيانًا في إنشاء نسخة تقسيم إلى صفحات يدويًا، بتمرير مصفوفة من العناصر الموجودة لديك في الذاكرة. يمكنك ذلك بإنشاء نسخة من `Illuminate\Pagination\Paginator` أو `Illuminate\Pagination\LengthAwarePaginator` أو `Illuminate\Pagination\CursorPaginator`، بحسب حاجتك.
+قد ترغب أحيانًا في إنشاء نسخة (instance) للـ pagination يدويًا، بتمرير مصفوفة (array) من العناصر الموجودة لديك في الذاكرة. يمكنك ذلك بإنشاء نسخة من `Illuminate\Pagination\Paginator` أو `Illuminate\Pagination\LengthAwarePaginator` أو `Illuminate\Pagination\CursorPaginator`، بحسب حاجتك.
 
-لا يحتاج الصنفان `Paginator` و`CursorPaginator` إلى معرفة العدد الإجمالي للعناصر في مجموعة النتائج؛ لكن لهذا السبب لا يحتويان على توابع لجلب فهرس الصفحة الأخيرة. أما `LengthAwarePaginator` فيقبل الوسائط نفسها تقريبًا التي يقبلها `Paginator`؛ لكنه يتطلب عدد العناصر الإجمالي في مجموعة النتائج.
+لا يحتاج الصنفان `Paginator` و`CursorPaginator` إلى معرفة العدد الإجمالي للعناصر في مجموعة النتائج؛ لكن لهذا السبب لا يحتويان على دوال الصنف (method) لجلب فهرس (index) الصفحة الأخيرة. أما `LengthAwarePaginator` فيقبل الوسائط (argument) نفسها تقريبًا التي يقبلها `Paginator`؛ لكنه يتطلب عدد العناصر الإجمالي في مجموعة النتائج.
 
-بعبارة أخرى، يقابل `Paginator` التابع `simplePaginate` في منشئ الاستعلامات، ويقابل `CursorPaginator` التابع `cursorPaginate`، ويقابل `LengthAwarePaginator` التابع `paginate`.
+بعبارة أخرى، يقابل `Paginator` الدالة `simplePaginate` في الـ query builder، ويقابل `CursorPaginator` الدالة `cursorPaginate`، ويقابل `LengthAwarePaginator` الدالة `paginate`.
 
 > [!WARNING]
-> عند إنشاء نسخة مقسّم صفحات يدويًا، ينبغي أن «تقتطع» بنفسك مصفوفة النتائج التي تمررها إلى مقسّم الصفحات. إذا لم تكن متأكدًا من كيفية ذلك، فراجع دالة PHP [array_slice](https://secure.php.net/manual/en/function.array-slice.php).
+> عند إنشاء نسخة من الـ paginator يدويًا، ينبغي أن «تقتطع» بنفسك مصفوفة النتائج التي تمررها إلى الـ paginator. إذا لم تكن متأكدًا من كيفية ذلك، فراجع دالة (function) PHP [array_slice](https://secure.php.net/manual/en/function.array-slice.php).
 
 <a name="customizing-pagination-urls"></a>
-### تخصيص روابط URL للتقسيم إلى صفحات
+### تخصيص روابط URL للـ pagination
 
-افتراضيًا، تطابق الروابط التي يولّدها مقسّم الصفحات URI الطلب الحالي. ومع ذلك، يتيح لك التابع `withPath` في مقسّم الصفحات تخصيص URI الذي يستخدمه المقسّم عند توليد الروابط. فمثلًا، إذا أردت أن يولّد المقسّم روابط مثل `http://example.com/admin/users?page=N`، فمرّر `/admin/users` إلى التابع `withPath`:
+افتراضيًا، تطابق الروابط التي يولّدها الـ paginator الـ URI الخاص بالطلب (request) الحالي. ومع ذلك، تتيح لك الدالة `withPath` في الـ paginator تخصيص URI الذي يستخدمه الـ paginator عند توليد الروابط. فمثلًا، إذا أردت أن يولّد الـ paginator روابط مثل `http://example.com/admin/users?page=N`، فمرّر `/admin/users` إلى الدالة `withPath`:
 
 ```php
 use App\Models\User;
@@ -195,9 +195,9 @@ Route::get('/users', function () {
 ```
 
 <a name="appending-query-string-values"></a>
-#### إلحاق قيم بسلسلة الاستعلام
+#### إلحاق قيم بالـ query string
 
-يمكنك إلحاق قيم بسلسلة الاستعلام في روابط التقسيم باستخدام التابع `appends`. فمثلًا، لإلحاق `sort=votes` بكل رابط تقسيم، ينبغي أن تستدعي `appends` على النحو التالي:
+يمكنك إلحاق قيم بالـ query string في روابط الـ pagination باستخدام الدالة `appends`. فمثلًا، لإلحاق `sort=votes` بكل رابط pagination، ينبغي أن تستدعي `appends` على النحو التالي:
 
 ```php
 use App\Models\User;
@@ -211,27 +211,27 @@ Route::get('/users', function () {
 });
 ```
 
-يمكنك استخدام التابع `withQueryString` إذا أردت إلحاق جميع قيم سلسلة الاستعلام في الطلب الحالي بروابط التقسيم:
+يمكنك استخدام الدالة `withQueryString` إذا أردت إلحاق جميع قيم الـ query string في الطلب (request) الحالي بروابط الـ pagination:
 
 ```php
 $users = User::paginate(15)->withQueryString();
 ```
 
 <a name="appending-hash-fragments"></a>
-#### إلحاق مقاطع الروابط (hash fragments)
+#### إلحاق مقاطع الروابط
 
-إذا احتجت إلى إلحاق «مقطع رابط» (hash fragment) بروابط URL التي يولّدها مقسّم الصفحات، فيمكنك استخدام التابع `fragment`. فمثلًا، لإلحاق `#users` بنهاية كل رابط تقسيم، ينبغي أن تستدعي التابع `fragment` هكذا:
+إذا احتجت إلى إلحاق «مقطع رابط» (hash fragment) بروابط URL التي يولّدها الـ paginator، فيمكنك استخدام الدالة `fragment`. فمثلًا، لإلحاق `#users` بنهاية كل رابط pagination، ينبغي أن تستدعي الدالة `fragment` هكذا:
 
 ```php
 $users = User::paginate(15)->fragment('users');
 ```
 
 <a name="displaying-pagination-results"></a>
-## عرض نتائج التقسيم إلى صفحات
+## عرض نتائج الـ pagination
 
-عند استدعاء التابع `paginate` تحصل على نسخة من `Illuminate\Pagination\LengthAwarePaginator`، بينما يُرجع استدعاء التابع `simplePaginate` نسخة من `Illuminate\Pagination\Paginator`. وأخيرًا، يُرجع استدعاء التابع `cursorPaginate` نسخة من `Illuminate\Pagination\CursorPaginator`.
+عند استدعاء الدالة `paginate` تحصل على نسخة (instance) من `Illuminate\Pagination\LengthAwarePaginator`، بينما يُرجع استدعاء الدالة `simplePaginate` نسخة من `Illuminate\Pagination\Paginator`. وأخيرًا، يُرجع استدعاء الدالة `cursorPaginate` نسخة من `Illuminate\Pagination\CursorPaginator`.
 
-توفّر هذه الكائنات عدة توابع تصف مجموعة النتائج. وإضافةً إلى هذه التوابع المساعدة، فإن نسخ مقسّم الصفحات قابلة للتكرار (iterators) ويمكن المرور عليها بحلقة كما في المصفوفة. لذا، بعد الحصول على النتائج، يمكنك عرضها وتصيير روابط الصفحات باستخدام [Blade](/docs/{{version}}/blade):
+توفّر هذه الكائنات (object) عدة دوال تصف مجموعة النتائج. وإضافةً إلى هذه الدوال المساعدة، فإن نسخ الـ paginator قابلة للتكرار (iterators) ويمكن المرور عليها بحلقة كما في المصفوفة (array). لذا، بعد الحصول على النتائج، يمكنك عرضها وعمل render لروابط الصفحات باستخدام [Blade](/docs/{{version}}/blade):
 
 ```blade
 <div class="container">
@@ -243,12 +243,12 @@ $users = User::paginate(15)->fragment('users');
 {{ $users->links() }}
 ```
 
-يصيّر التابع `links` روابط بقية صفحات مجموعة النتائج. ويحتوي كل رابط منها مسبقًا على متغير سلسلة الاستعلام `page` الصحيح. تذكّر أن شيفرة HTML التي يولّدها التابع `links` متوافقة مع [إطار Tailwind CSS](https://tailwindcss.com).
+تعرض الدالة `links` روابط بقية صفحات مجموعة النتائج. ويحتوي كل رابط منها مسبقًا على متغير (variable) الـ query string `page` الصحيح. تذكّر أن شيفرة HTML التي تولّدها الدالة `links` متوافقة مع [إطار العمل (framework) Tailwind CSS](https://tailwindcss.com).
 
 <a name="adjusting-the-pagination-link-window"></a>
-### ضبط نافذة روابط التقسيم
+### ضبط نافذة روابط الـ pagination
 
-عندما يعرض مقسّم الصفحات روابط التقسيم، يعرض رقم الصفحة الحالية إضافةً إلى روابط ثلاث صفحات قبل الصفحة الحالية وثلاث صفحات بعدها. وباستخدام التابع `onEachSide` يمكنك التحكم في عدد الروابط الإضافية المعروضة على كل جانب من الصفحة الحالية، داخل النافذة الوسطى المنزلقة من الروابط التي يولّدها مقسّم الصفحات:
+عندما يعرض الـ paginator روابط الـ pagination، يعرض رقم الصفحة الحالية إضافةً إلى روابط ثلاث صفحات قبل الصفحة الحالية وثلاث صفحات بعدها. وباستخدام الدالة `onEachSide` يمكنك التحكم في عدد الروابط الإضافية المعروضة على كل جانب من الصفحة الحالية، داخل النافذة الوسطى المنزلقة من الروابط التي يولّدها الـ paginator:
 
 ```blade
 {{ $users->onEachSide(5)->links() }}
@@ -257,7 +257,7 @@ $users = User::paginate(15)->fragment('users');
 <a name="converting-results-to-json"></a>
 ### تحويل النتائج إلى JSON
 
-تنفّذ أصناف مقسّم الصفحات في Laravel العقد (contract) `Illuminate\Contracts\Support\Jsonable` وتوفّر التابع `toJson`، لذا من السهل جدًا تحويل نتائج التقسيم إلى JSON. ويمكنك أيضًا تحويل نسخة مقسّم الصفحات إلى JSON بإرجاعها من مسار أو من إجراء في متحكّم (controller):
+تنفّذ (implement) أصناف (class) الـ paginator في Laravel الـ contract `Illuminate\Contracts\Support\Jsonable` وتوفّر الدالة `toJson`، لذا من السهل جدًا تحويل نتائج الـ pagination إلى JSON. ويمكنك أيضًا تحويل نسخة (instance) الـ paginator إلى JSON بإرجاعها من route أو من action في controller:
 
 ```php
 use App\Models\User;
@@ -267,7 +267,7 @@ Route::get('/users', function () {
 });
 ```
 
-سيتضمن JSON الصادر عن مقسّم الصفحات معلومات وصفية (meta) مثل `total` و`current_page` و`last_page` وغيرها. وتتوفر سجلات النتائج عبر المفتاح `data` في مصفوفة JSON. وفيما يلي مثال على JSON الناتج عن إرجاع نسخة مقسّم صفحات من مسار:
+سيتضمن JSON الصادر عن الـ paginator الـ metadata مثل `total` و`current_page` و`last_page` وغيرها. وتتوفر سجلات النتائج عبر المفتاح `data` في مصفوفة (array) JSON. وفيما يلي مثال على JSON الناتج عن إرجاع نسخة من الـ paginator من route:
 
 ```json
 {
@@ -294,9 +294,9 @@ Route::get('/users', function () {
 ```
 
 <a name="customizing-the-pagination-view"></a>
-## تخصيص عرض التقسيم إلى صفحات
+## تخصيص الـ pagination view
 
-افتراضيًا، تتوافق العروض التي تُصيَّر لعرض روابط التقسيم مع إطار [Tailwind CSS](https://tailwindcss.com). ومع ذلك، إذا كنت لا تستخدم Tailwind، فيمكنك تعريف عروضك الخاصة لتصيير هذه الروابط. عند استدعاء التابع `links` على نسخة مقسّم الصفحات، يمكنك تمرير اسم العرض وسيطًا أول إلى التابع:
+افتراضيًا، تتوافق الـ views التي تُعرض بها روابط الـ pagination مع إطار العمل (framework) [Tailwind CSS](https://tailwindcss.com). ومع ذلك، إذا كنت لا تستخدم Tailwind، فيمكنك تعريف الـ views الخاصة بك لعمل render لهذه الروابط. عند استدعاء الدالة `links` على نسخة (instance) الـ paginator، يمكنك تمرير اسم الـ view وسيطًا (argument) أول إلى الدالة:
 
 ```blade
 {{ $paginator->links('view.name') }}
@@ -305,15 +305,15 @@ Route::get('/users', function () {
 {{ $paginator->links('view.name', ['foo' => 'bar']) }}
 ```
 
-لكن أسهل طريقة لتخصيص عروض التقسيم هي تصديرها إلى المجلد `resources/views/vendor` باستخدام الأمر `vendor:publish`:
+لكن أسهل طريقة لتخصيص الـ pagination views هي تصديرها إلى المجلد `resources/views/vendor` باستخدام الأمر `vendor:publish`:
 
 ```shell
 php artisan vendor:publish --tag=laravel-pagination
 ```
 
-سيضع هذا الأمر العروض في المجلد `resources/views/vendor/pagination` في تطبيقك. يقابل الملف `tailwind.blade.php` في هذا المجلد عرض التقسيم الافتراضي. يمكنك تعديل هذا الملف لتغيير شيفرة HTML الخاصة بالتقسيم.
+سيضع هذا الأمر الـ views في المجلد `resources/views/vendor/pagination` في تطبيقك. يقابل الملف `tailwind.blade.php` في هذا المجلد الـ pagination view الافتراضي. يمكنك تعديل هذا الملف لتغيير شيفرة HTML الخاصة بالـ pagination.
 
-إذا أردت تعيين ملف آخر ليكون عرض التقسيم الافتراضي، فيمكنك استدعاء التابعين `defaultView` و`defaultSimpleView` في مقسّم الصفحات داخل التابع `boot` في الصنف `App\Providers\AppServiceProvider`:
+إذا أردت تعيين ملف آخر ليكون الـ pagination view الافتراضي، فيمكنك استدعاء الدالتين `defaultView` و`defaultSimpleView` في الـ paginator داخل الدالة `boot` في الصنف `App\Providers\AppServiceProvider`:
 
 ```php
 <?php
@@ -340,7 +340,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="using-bootstrap"></a>
 ### استخدام Bootstrap
 
-يتضمن Laravel عروض تقسيم مبنية باستخدام [Bootstrap CSS](https://getbootstrap.com/). لاستخدام هذه العروض بدلًا من عروض Tailwind الافتراضية، يمكنك استدعاء التابع `useBootstrapFour` أو التابع `useBootstrapFive` في مقسّم الصفحات داخل التابع `boot` في الصنف `App\Providers\AppServiceProvider`:
+يتضمن Laravel pagination views مبنية باستخدام [Bootstrap CSS](https://getbootstrap.com/). لاستخدام هذه الـ views بدلًا من الـ views الافتراضية الخاصة بـ Tailwind، يمكنك استدعاء الدالة `useBootstrapFour` أو الدالة `useBootstrapFive` في الـ paginator داخل الدالة `boot` في الصنف `App\Providers\AppServiceProvider`:
 
 ```php
 use Illuminate\Pagination\Paginator;
@@ -356,18 +356,18 @@ public function boot(): void
 ```
 
 <a name="paginator-instance-methods"></a>
-## توابع نسخة Paginator / LengthAwarePaginator
+## دوال نسخة Paginator / LengthAwarePaginator
 
-توفّر كل نسخة من مقسّم الصفحات معلومات تقسيم إضافية عبر التوابع التالية:
+توفّر كل نسخة (instance) من الـ paginator معلومات pagination إضافية عبر الدوال التالية:
 
 <div class="overflow-auto">
 
-| التابع                                  | الوصف                                                                                                        |
+| الدالة                                  | الوصف                                                                                                        |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `$paginator->count()`                   | جلب عدد العناصر في الصفحة الحالية.                                                                           |
 | `$paginator->currentPage()`             | جلب رقم الصفحة الحالية.                                                                                      |
 | `$paginator->firstItem()`               | جلب رقم أول عنصر في النتائج.                                                                                 |
-| `$paginator->getOptions()`              | جلب خيارات مقسّم الصفحات.                                                                                    |
+| `$paginator->getOptions()`              | جلب خيارات الـ paginator.                                                                                    |
 | `$paginator->getUrlRange($start, $end)` | إنشاء نطاق من روابط URL للتقسيم.                                                                             |
 | `$paginator->hasPages()`                | تحديد ما إذا كان هناك عناصر كافية للتقسيم إلى عدة صفحات.                                                     |
 | `$paginator->hasMorePages()`            | تحديد ما إذا كان هناك مزيد من العناصر في مخزن البيانات.                                                      |
@@ -375,42 +375,42 @@ public function boot(): void
 | `$paginator->lastItem()`                | جلب رقم آخر عنصر في النتائج.                                                                                 |
 | `$paginator->lastPage()`                | جلب رقم آخر صفحة متاحة. (غير متاح عند استخدام `simplePaginate`).                                             |
 | `$paginator->nextPageUrl()`             | جلب رابط URL للصفحة التالية.                                                                                |
-| `$paginator->onFirstPage()`             | تحديد ما إذا كان مقسّم الصفحات في الصفحة الأولى.                                                             |
-| `$paginator->onLastPage()`              | تحديد ما إذا كان مقسّم الصفحات في الصفحة الأخيرة.                                                            |
+| `$paginator->onFirstPage()`             | تحديد ما إذا كان الـ paginator في الصفحة الأولى.                                                             |
+| `$paginator->onLastPage()`              | تحديد ما إذا كان الـ paginator في الصفحة الأخيرة.                                                            |
 | `$paginator->perPage()`                 | عدد العناصر المراد عرضها في كل صفحة.                                                                         |
 | `$paginator->previousPageUrl()`         | جلب رابط URL للصفحة السابقة.                                                                                |
 | `$paginator->total()`                   | تحديد العدد الإجمالي للعناصر المطابقة في مخزن البيانات. (غير متاح عند استخدام `simplePaginate`).             |
 | `$paginator->url($page)`                | جلب رابط URL لرقم صفحة معيّن.                                                                                |
-| `$paginator->getPageName()`             | جلب متغير سلسلة الاستعلام المستخدم لتخزين الصفحة.                                                            |
-| `$paginator->setPageName($name)`        | ضبط متغير سلسلة الاستعلام المستخدم لتخزين الصفحة.                                                            |
-| `$paginator->through($callback)`        | تحويل كل عنصر باستخدام دالة رد نداء (callback).                                                              |
+| `$paginator->getPageName()`             | جلب متغير الـ query string المستخدم لتخزين الصفحة.                                                            |
+| `$paginator->setPageName($name)`        | ضبط متغير الـ query string المستخدم لتخزين الصفحة.                                                            |
+| `$paginator->through($callback)`        | تحويل كل عنصر باستخدام callback.                                                              |
 
 </div>
 
 <a name="cursor-paginator-instance-methods"></a>
-## توابع نسخة Cursor Paginator
+## دوال نسخة Cursor Paginator
 
-توفّر كل نسخة من مقسّم الصفحات بالمؤشر معلومات تقسيم إضافية عبر التوابع التالية:
+توفّر كل نسخة (instance) من الـ cursor paginator معلومات pagination إضافية عبر الدوال التالية:
 
 <div class="overflow-auto">
 
-| التابع                          | الوصف                                                             |
+| الدالة                          | الوصف                                                             |
 | ------------------------------- | ----------------------------------------------------------------- |
 | `$paginator->count()`           | جلب عدد العناصر في الصفحة الحالية.                                |
-| `$paginator->cursor()`          | جلب نسخة المؤشر الحالية.                                          |
-| `$paginator->getOptions()`      | جلب خيارات مقسّم الصفحات.                                         |
+| `$paginator->cursor()`          | جلب نسخة الـ cursor الحالية.                                          |
+| `$paginator->getOptions()`      | جلب خيارات الـ paginator.                                         |
 | `$paginator->hasPages()`        | تحديد ما إذا كان هناك عناصر كافية للتقسيم إلى عدة صفحات.          |
 | `$paginator->hasMorePages()`    | تحديد ما إذا كان هناك مزيد من العناصر في مخزن البيانات.           |
-| `$paginator->getCursorName()`   | جلب متغير سلسلة الاستعلام المستخدم لتخزين المؤشر.                 |
+| `$paginator->getCursorName()`   | جلب متغير الـ query string المستخدم لتخزين الـ cursor.                 |
 | `$paginator->items()`           | جلب عناصر الصفحة الحالية.                                         |
-| `$paginator->nextCursor()`      | جلب نسخة المؤشر لمجموعة العناصر التالية.                          |
+| `$paginator->nextCursor()`      | جلب نسخة الـ cursor لمجموعة العناصر التالية.                          |
 | `$paginator->nextPageUrl()`     | جلب رابط URL للصفحة التالية.                                     |
-| `$paginator->onFirstPage()`     | تحديد ما إذا كان مقسّم الصفحات في الصفحة الأولى.                  |
-| `$paginator->onLastPage()`      | تحديد ما إذا كان مقسّم الصفحات في الصفحة الأخيرة.                 |
+| `$paginator->onFirstPage()`     | تحديد ما إذا كان الـ paginator في الصفحة الأولى.                  |
+| `$paginator->onLastPage()`      | تحديد ما إذا كان الـ paginator في الصفحة الأخيرة.                 |
 | `$paginator->perPage()`         | عدد العناصر المراد عرضها في كل صفحة.                              |
-| `$paginator->previousCursor()`  | جلب نسخة المؤشر لمجموعة العناصر السابقة.                          |
+| `$paginator->previousCursor()`  | جلب نسخة الـ cursor لمجموعة العناصر السابقة.                          |
 | `$paginator->previousPageUrl()` | جلب رابط URL للصفحة السابقة.                                     |
-| `$paginator->setCursorName()`   | ضبط متغير سلسلة الاستعلام المستخدم لتخزين المؤشر.                 |
-| `$paginator->url($cursor)`      | جلب رابط URL لنسخة مؤشر معيّنة.                                   |
+| `$paginator->setCursorName()`   | ضبط متغير الـ query string المستخدم لتخزين الـ cursor.                 |
+| `$paginator->url($cursor)`      | جلب رابط URL لنسخة cursor معيّنة.                                   |
 
 </div>

@@ -9,15 +9,15 @@
 - [التحقق من المصفوفات](#validating-arrays)
 - [تخصيص قواعد التحقق](#customizing-validation-rules)
 - [التعامل مع رفع الملفات](#handling-file-uploads)
-- [إدارة الآثار الجانبية](#managing-side-effects)
+- [إدارة الـ side effects](#managing-side-effects)
 - [الاختبار](#testing)
 
 <a name="introduction"></a>
 ## مقدمة
 
-تتيح لك Laravel Precognition توقّع نتيجة طلب HTTP مستقبلي. ومن أبرز حالات استخدامها توفير التحقق من الصحة «الفوري» لتطبيق JavaScript الأمامي دون الحاجة إلى تكرار قواعد التحقق الموجودة في الجزء الخلفي من تطبيقك.
+تتيح لك Laravel Precognition توقّع نتيجة طلب (request) HTTP مستقبلي. ومن أبرز حالات استخدامها توفير التحقق من الصحة (validation) «الفوري» لتطبيق JavaScript في الـ frontend، دون الحاجة إلى تكرار قواعد التحقق الموجودة في الـ backend الخاص بتطبيقك.
 
-عندما يتلقى Laravel «طلبًا استباقيًا» (precognitive request)، فإنه ينفّذ جميع البرمجيات الوسيطة (middleware) الخاصة بالمسار ويستخرج من الحاوية تبعيات متحكّم (controller) المسار، بما في ذلك التحقق من [طلبات النماذج](/docs/{{version}}/validation#form-request-validation) (form requests)، لكنه لا ينفّذ تابع المتحكّم نفسه.
+عندما يتلقى Laravel «طلبًا استباقيًا» (precognitive request)، فإنه ينفّذ جميع الـ middleware الخاصة بالـ route ويستخرج من الـ service container الـ dependencies الخاصة بالـ controller، بما في ذلك التحقق من [الـ form requests](/docs/{{version}}/validation#form-request-validation)، لكنه لا ينفّذ فعلًا دالة (method) الـ controller.
 
 > [!NOTE]
 > بدءًا من Inertia 2.3، أصبح دعم Precognition مضمّنًا فيها. يرجى الرجوع إلى [توثيق نماذج Inertia](https://inertiajs.com/forms) لمزيد من المعلومات. أما الإصدارات الأقدم من Inertia فتتطلب Precognition 0.x.
@@ -28,9 +28,9 @@
 <a name="using-vue"></a>
 ### استخدام Vue
 
-باستخدام Laravel Precognition، يمكنك تقديم تجربة تحقق فوري لمستخدميك دون الحاجة إلى تكرار قواعد التحقق في تطبيق Vue الأمامي. ولتوضيح طريقة عملها، لنبنِ نموذجًا (form) لإنشاء مستخدمين جدد في تطبيقنا.
+باستخدام Laravel Precognition، يمكنك تقديم تجربة تحقق (validation) فوري لمستخدميك دون الحاجة إلى تكرار قواعد التحقق في تطبيق Vue في الـ frontend. ولتوضيح طريقة عملها، لنبنِ نموذجًا لإنشاء مستخدمين جدد في تطبيقنا.
 
-أولًا، لتفعيل Precognition لمسار ما، أضف البرمجية الوسيطة `HandlePrecognitiveRequests` إلى تعريف المسار. وأنشئ أيضًا [طلب نموذج](/docs/{{version}}/validation#form-request-validation) ليحتوي قواعد التحقق الخاصة بالمسار:
+أولًا، لتفعيل Precognition لأحد الـ routes، أضف الـ middleware `HandlePrecognitiveRequests` إلى تعريف الـ route. وأنشئ أيضًا [الـ form request](/docs/{{version}}/validation#form-request-validation) ليحتوي قواعد التحقق الخاصة بالـ route:
 
 ```php
 use App\Http\Requests\StoreUserRequest;
@@ -41,15 +41,15 @@ Route::post('/users', function (StoreUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-بعد ذلك، ثبّت الدوال المساعدة للواجهة الأمامية من Laravel Precognition الخاصة بـVue عبر NPM:
+بعد ذلك، ثبّت عبر NPM الـ helpers الخاصة بالـ frontend من Laravel Precognition لـ Vue:
 
 ```shell
 npm install laravel-precognition-vue
 ```
 
-بعد تثبيت حزمة Laravel Precognition، يمكنك إنشاء كائن نموذج باستخدام الدالة `useForm` من Precognition، مع تحديد فعل HTTP (`post`) والرابط المستهدف (`/users`) والبيانات الأولية للنموذج.
+بعد تثبيت الـ package الخاص بـ Laravel Precognition، يمكنك إنشاء كائن (object) نموذج باستخدام الدالة `useForm` من Precognition، مع تحديد طريقة HTTP (`post`) والـ URL الهدف (`/users`) والبيانات الأولية للنموذج.
 
-ثم، لتفعيل التحقق الفوري، استدعِ التابع `validate` الخاص بالنموذج عند الحدث `change` لكل حقل إدخال، مع تمرير اسم الحقل:
+ثم، لتفعيل التحقق الفوري، استدعِ الدالة `validate` الخاصة بالنموذج عند الحدث `change` لكل حقل إدخال، مع تمرير اسم الحقل:
 
 ```vue
 <script setup>
@@ -93,7 +93,7 @@ const submit = () => form.submit();
 </template>
 ```
 
-الآن، وأثناء ملء المستخدم للنموذج، ستوفّر Precognition نتائج تحقق فوري مبنية على قواعد التحقق في طلب النموذج الخاص بالمسار. وعند تغيير مدخلات النموذج، يُرسل إلى تطبيق Laravel طلب تحقق «استباقي» مؤجَّل (debounced). يمكنك ضبط مهلة التأجيل باستدعاء الدالة `setValidationTimeout` الخاصة بالنموذج:
+الآن، وأثناء ملء المستخدم للنموذج، ستوفّر Precognition نتائج تحقق فوري مبنية على قواعد التحقق في الـ form request الخاص بالـ route. وعند تغيير مدخلات النموذج، يُرسل إلى تطبيق Laravel طلب (request) تحقق «استباقي» مؤجَّل (debounced). يمكنك ضبط الـ timeout الخاص بالتأجيل باستدعاء الدالة `setValidationTimeout` الخاصة بالنموذج:
 
 ```js
 form.setValidationTimeout(3000);
@@ -136,7 +136,7 @@ form.setValidationTimeout(3000);
 ```
 
 > [!WARNING]
-> لا يظهر حقل الإدخال صالحًا أو غير صالح إلا بعد تغيير قيمته واستلام استجابة التحقق.
+> لا يظهر حقل الإدخال صالحًا أو غير صالح إلا بعد تغيير قيمته واستلام استجابة (response) التحقق.
 
 إذا كنت تتحقق من جزء من مدخلات النموذج باستخدام Precognition، فقد يفيدك مسح الأخطاء يدويًا. يمكنك تحقيق ذلك بالدالة `forgetError` الخاصة بالنموذج:
 
@@ -154,7 +154,7 @@ form.setValidationTimeout(3000);
 
 كما رأينا، يمكنك الاستماع إلى الحدث `change` لحقل الإدخال والتحقق من كل حقل على حدة أثناء تفاعل المستخدم معه؛ لكنك قد تحتاج إلى التحقق من حقول لم يتفاعل معها المستخدم بعد. وهذا شائع عند بناء «معالج» (wizard)، حيث تريد التحقق من جميع الحقول الظاهرة، سواء تفاعل معها المستخدم أم لا، قبل الانتقال إلى الخطوة التالية.
 
-للقيام بذلك باستخدام Precognition، استدعِ التابع `validate` ومرّر أسماء الحقول التي تريد التحقق منها إلى مفتاح الإعداد `only`. ويمكنك معالجة نتيجة التحقق بدالتَي رد النداء `onSuccess` أو `onValidationError`:
+للقيام بذلك باستخدام Precognition، استدعِ الدالة `validate` ومرّر أسماء الحقول التي تريد التحقق منها إلى مفتاح الإعداد `only`. ويمكنك معالجة نتيجة التحقق بالـ callbacks `onSuccess` أو `onValidationError`:
 
 ```html
 <button
@@ -167,7 +167,7 @@ form.setValidationTimeout(3000);
 >Next Step</button>
 ```
 
-وبالطبع، يمكنك أيضًا تنفيذ شيفرة استجابةً لنتيجة إرسال النموذج. تُرجع الدالة `submit` الخاصة بالنموذج وعد (promise) طلب Axios. وهذا يمنحك طريقة مريحة للوصول إلى حمولة الاستجابة، أو إعادة ضبط مدخلات النموذج عند نجاح الإرسال، أو معالجة الطلب الفاشل:
+وبالطبع، يمكنك أيضًا تنفيذ شيفرة استجابةً لنتيجة إرسال النموذج. تُرجع الدالة `submit` الخاصة بالنموذج promise طلب Axios. وهذا يمنحك طريقة مريحة للوصول إلى الـ payload الخاص بالاستجابة، أو إعادة ضبط مدخلات النموذج عند نجاح الإرسال، أو معالجة الطلب الفاشل:
 
 ```js
 const submit = () => form.submit()
@@ -192,9 +192,9 @@ const submit = () => form.submit()
 <a name="using-react"></a>
 ### استخدام React
 
-باستخدام Laravel Precognition، يمكنك تقديم تجربة تحقق فوري لمستخدميك دون الحاجة إلى تكرار قواعد التحقق في تطبيق React الأمامي. ولتوضيح طريقة عملها، لنبنِ نموذجًا لإنشاء مستخدمين جدد في تطبيقنا.
+باستخدام Laravel Precognition، يمكنك تقديم تجربة تحقق (validation) فوري لمستخدميك دون الحاجة إلى تكرار قواعد التحقق في تطبيق React في الـ frontend. ولتوضيح طريقة عملها، لنبنِ نموذجًا لإنشاء مستخدمين جدد في تطبيقنا.
 
-أولًا، لتفعيل Precognition لمسار ما، أضف البرمجية الوسيطة `HandlePrecognitiveRequests` إلى تعريف المسار. وأنشئ أيضًا [طلب نموذج](/docs/{{version}}/validation#form-request-validation) ليحتوي قواعد التحقق الخاصة بالمسار:
+أولًا، لتفعيل Precognition لأحد الـ routes، أضف الـ middleware `HandlePrecognitiveRequests` إلى تعريف الـ route. وأنشئ أيضًا [الـ form request](/docs/{{version}}/validation#form-request-validation) ليحتوي قواعد التحقق الخاصة بالـ route:
 
 ```php
 use App\Http\Requests\StoreUserRequest;
@@ -205,15 +205,15 @@ Route::post('/users', function (StoreUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-بعد ذلك، ثبّت الدوال المساعدة للواجهة الأمامية من Laravel Precognition الخاصة بـReact عبر NPM:
+بعد ذلك، ثبّت عبر NPM الـ helpers الخاصة بالـ frontend من Laravel Precognition لـ React:
 
 ```shell
 npm install laravel-precognition-react
 ```
 
-بعد تثبيت حزمة Laravel Precognition، يمكنك إنشاء كائن نموذج باستخدام الدالة `useForm` من Precognition، مع تحديد فعل HTTP (`post`) والرابط المستهدف (`/users`) والبيانات الأولية للنموذج.
+بعد تثبيت الـ package الخاص بـ Laravel Precognition، يمكنك إنشاء كائن (object) نموذج باستخدام الدالة `useForm` من Precognition، مع تحديد طريقة HTTP (`post`) والـ URL الهدف (`/users`) والبيانات الأولية للنموذج.
 
-لتفعيل التحقق الفوري، استمع إلى الحدثين `change` و`blur` لكل حقل إدخال. في معالج الحدث `change`، اضبط بيانات النموذج بالدالة `setData` مع تمرير اسم الحقل وقيمته الجديدة. ثم في معالج الحدث `blur` استدعِ التابع `validate` الخاص بالنموذج مع تمرير اسم الحقل:
+لتفعيل التحقق الفوري، استمع إلى الحدثين `change` و`blur` لكل حقل إدخال. في معالج الحدث `change`، اضبط بيانات النموذج بالدالة `setData` مع تمرير اسم الحقل وقيمته الجديدة. ثم في معالج الحدث `blur` استدعِ الدالة `validate` الخاصة بالنموذج مع تمرير اسم الحقل:
 
 ```jsx
 import { useForm } from 'laravel-precognition-react';
@@ -258,7 +258,7 @@ export default function Form() {
 };
 ```
 
-الآن، وأثناء ملء المستخدم للنموذج، ستوفّر Precognition نتائج تحقق فوري مبنية على قواعد التحقق في طلب النموذج الخاص بالمسار. وعند تغيير مدخلات النموذج، يُرسل إلى تطبيق Laravel طلب تحقق «استباقي» مؤجَّل (debounced). يمكنك ضبط مهلة التأجيل باستدعاء الدالة `setValidationTimeout` الخاصة بالنموذج:
+الآن، وأثناء ملء المستخدم للنموذج، ستوفّر Precognition نتائج تحقق فوري مبنية على قواعد التحقق في الـ form request الخاص بالـ route. وعند تغيير مدخلات النموذج، يُرسل إلى تطبيق Laravel طلب (request) تحقق «استباقي» مؤجَّل (debounced). يمكنك ضبط الـ timeout الخاص بالتأجيل باستدعاء الدالة `setValidationTimeout` الخاصة بالنموذج:
 
 ```js
 form.setValidationTimeout(3000);
@@ -291,7 +291,7 @@ form.setValidationTimeout(3000);
 ```
 
 > [!WARNING]
-> لا يظهر حقل الإدخال صالحًا أو غير صالح إلا بعد تغيير قيمته واستلام استجابة التحقق.
+> لا يظهر حقل الإدخال صالحًا أو غير صالح إلا بعد تغيير قيمته واستلام استجابة (response) التحقق.
 
 إذا كنت تتحقق من جزء من مدخلات النموذج باستخدام Precognition، فقد يفيدك مسح الأخطاء يدويًا. يمكنك تحقيق ذلك بالدالة `forgetError` الخاصة بالنموذج:
 
@@ -309,7 +309,7 @@ form.setValidationTimeout(3000);
 
 كما رأينا، يمكنك الاستماع إلى الحدث `blur` لحقل الإدخال والتحقق من كل حقل على حدة أثناء تفاعل المستخدم معه؛ لكنك قد تحتاج إلى التحقق من حقول لم يتفاعل معها المستخدم بعد. وهذا شائع عند بناء «معالج» (wizard)، حيث تريد التحقق من جميع الحقول الظاهرة، سواء تفاعل معها المستخدم أم لا، قبل الانتقال إلى الخطوة التالية.
 
-للقيام بذلك باستخدام Precognition، استدعِ التابع `validate` ومرّر أسماء الحقول التي تريد التحقق منها إلى مفتاح الإعداد `only`. ويمكنك معالجة نتيجة التحقق بدالتَي رد النداء `onSuccess` أو `onValidationError`:
+للقيام بذلك باستخدام Precognition، استدعِ الدالة `validate` ومرّر أسماء الحقول التي تريد التحقق منها إلى مفتاح الإعداد `only`. ويمكنك معالجة نتيجة التحقق بالـ callbacks `onSuccess` أو `onValidationError`:
 
 ```jsx
 <button
@@ -322,7 +322,7 @@ form.setValidationTimeout(3000);
 >Next Step</button>
 ```
 
-وبالطبع، يمكنك أيضًا تنفيذ شيفرة استجابةً لنتيجة إرسال النموذج. تُرجع الدالة `submit` الخاصة بالنموذج وعد (promise) طلب Axios. وهذا يمنحك طريقة مريحة للوصول إلى حمولة الاستجابة، أو إعادة ضبط مدخلات النموذج عند نجاح إرسال النموذج، أو معالجة الطلب الفاشل:
+وبالطبع، يمكنك أيضًا تنفيذ شيفرة استجابةً لنتيجة إرسال النموذج. تُرجع الدالة `submit` الخاصة بالنموذج promise طلب Axios. وهذا يمنحك طريقة مريحة للوصول إلى الـ payload الخاص بالاستجابة، أو إعادة ضبط مدخلات النموذج عند نجاح إرسال النموذج، أو معالجة الطلب الفاشل:
 
 ```js
 const submit = (e) => {
@@ -351,9 +351,9 @@ const submit = (e) => {
 <a name="using-alpine"></a>
 ### استخدام Alpine وBlade
 
-باستخدام Laravel Precognition، يمكنك تقديم تجربة تحقق فوري لمستخدميك دون الحاجة إلى تكرار قواعد التحقق في تطبيق Alpine الأمامي. ولتوضيح طريقة عملها، لنبنِ نموذجًا لإنشاء مستخدمين جدد في تطبيقنا.
+باستخدام Laravel Precognition، يمكنك تقديم تجربة تحقق (validation) فوري لمستخدميك دون الحاجة إلى تكرار قواعد التحقق في تطبيق Alpine في الـ frontend. ولتوضيح طريقة عملها، لنبنِ نموذجًا لإنشاء مستخدمين جدد في تطبيقنا.
 
-أولًا، لتفعيل Precognition لمسار ما، أضف البرمجية الوسيطة `HandlePrecognitiveRequests` إلى تعريف المسار. وأنشئ أيضًا [طلب نموذج](/docs/{{version}}/validation#form-request-validation) ليحتوي قواعد التحقق الخاصة بالمسار:
+أولًا، لتفعيل Precognition لأحد الـ routes، أضف الـ middleware `HandlePrecognitiveRequests` إلى تعريف الـ route. وأنشئ أيضًا [الـ form request](/docs/{{version}}/validation#form-request-validation) ليحتوي قواعد التحقق الخاصة بالـ route:
 
 ```php
 use App\Http\Requests\CreateUserRequest;
@@ -364,13 +364,13 @@ Route::post('/users', function (CreateUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-بعد ذلك، ثبّت الدوال المساعدة للواجهة الأمامية من Laravel Precognition الخاصة بـAlpine عبر NPM:
+بعد ذلك، ثبّت عبر NPM الـ helpers الخاصة بالـ frontend من Laravel Precognition لـ Alpine:
 
 ```shell
 npm install laravel-precognition-alpine
 ```
 
-ثم سجّل إضافة Precognition في Alpine داخل الملف `resources/js/app.js`:
+ثم سجّل الـ plugin الخاص بـ Precognition في Alpine داخل الملف `resources/js/app.js`:
 
 ```js
 import Alpine from 'alpinejs';
@@ -382,9 +382,9 @@ Alpine.plugin(Precognition);
 Alpine.start();
 ```
 
-بعد تثبيت حزمة Laravel Precognition وتسجيلها، يمكنك إنشاء كائن نموذج باستخدام «السحر» (magic) `$form` من Precognition، مع تحديد فعل HTTP (`post`) والرابط المستهدف (`/users`) والبيانات الأولية للنموذج.
+بعد تثبيت الـ package الخاص بـ Laravel Precognition وتسجيله، يمكنك إنشاء كائن (object) نموذج باستخدام «السحر» (magic) `$form` من Precognition، مع تحديد طريقة HTTP (`post`) والـ URL الهدف (`/users`) والبيانات الأولية للنموذج.
 
-لتفعيل التحقق الفوري، اربط بيانات النموذج بحقل الإدخال المناسب ثم استمع إلى الحدث `change` لكل حقل. في معالج الحدث `change`، استدعِ التابع `validate` الخاص بالنموذج مع تمرير اسم الحقل:
+لتفعيل التحقق الفوري، اربط بيانات النموذج بحقل الإدخال المناسب ثم استمع إلى الحدث `change` لكل حقل. في معالج الحدث `change`، استدعِ الدالة `validate` الخاصة بالنموذج مع تمرير اسم الحقل:
 
 ```html
 <form x-data="{
@@ -422,7 +422,7 @@ Alpine.start();
 </form>
 ```
 
-الآن، وأثناء ملء المستخدم للنموذج، ستوفّر Precognition نتائج تحقق فوري مبنية على قواعد التحقق في طلب النموذج الخاص بالمسار. وعند تغيير مدخلات النموذج، يُرسل إلى تطبيق Laravel طلب تحقق «استباقي» مؤجَّل (debounced). يمكنك ضبط مهلة التأجيل باستدعاء الدالة `setValidationTimeout` الخاصة بالنموذج:
+الآن، وأثناء ملء المستخدم للنموذج، ستوفّر Precognition نتائج تحقق فوري مبنية على قواعد التحقق في الـ form request الخاص بالـ route. وعند تغيير مدخلات النموذج، يُرسل إلى تطبيق Laravel طلب (request) تحقق «استباقي» مؤجَّل (debounced). يمكنك ضبط الـ timeout الخاص بالتأجيل باستدعاء الدالة `setValidationTimeout` الخاصة بالنموذج:
 
 ```js
 form.setValidationTimeout(3000);
@@ -465,11 +465,11 @@ form.setValidationTimeout(3000);
 ```
 
 > [!WARNING]
-> لا يظهر حقل الإدخال صالحًا أو غير صالح إلا بعد تغيير قيمته واستلام استجابة التحقق.
+> لا يظهر حقل الإدخال صالحًا أو غير صالح إلا بعد تغيير قيمته واستلام استجابة (response) التحقق.
 
 كما رأينا، يمكنك الاستماع إلى الحدث `change` لحقل الإدخال والتحقق من كل حقل على حدة أثناء تفاعل المستخدم معه؛ لكنك قد تحتاج إلى التحقق من حقول لم يتفاعل معها المستخدم بعد. وهذا شائع عند بناء «معالج» (wizard)، حيث تريد التحقق من جميع الحقول الظاهرة، سواء تفاعل معها المستخدم أم لا، قبل الانتقال إلى الخطوة التالية.
 
-للقيام بذلك باستخدام Precognition، استدعِ التابع `validate` ومرّر أسماء الحقول التي تريد التحقق منها إلى مفتاح الإعداد `only`. ويمكنك معالجة نتيجة التحقق بدالتَي رد النداء `onSuccess` أو `onValidationError`:
+للقيام بذلك باستخدام Precognition، استدعِ الدالة `validate` ومرّر أسماء الحقول التي تريد التحقق منها إلى مفتاح الإعداد `only`. ويمكنك معالجة نتيجة التحقق بالـ callbacks `onSuccess` أو `onValidationError`:
 
 ```html
 <button
@@ -493,7 +493,7 @@ form.setValidationTimeout(3000);
 <a name="repopulating-old-form-data"></a>
 #### إعادة ملء بيانات النموذج القديمة
 
-في مثال إنشاء المستخدم أعلاه، نستخدم Precognition لإجراء التحقق الفوري؛ لكننا نرسل النموذج إلى الخادم بالطريقة التقليدية. لذلك ينبغي ملء النموذج بالمدخلات «القديمة» (old input) وأخطاء التحقق المُرجَعة من إرسال النموذج إلى الخادم:
+في مثال إنشاء المستخدم أعلاه، نستخدم Precognition لإجراء التحقق (validation) الفوري؛ لكننا نرسل النموذج إلى الخادم (server) بالطريقة التقليدية. لذلك ينبغي ملء النموذج بالمدخلات «القديمة» (old input) وأخطاء التحقق المُرجَعة من إرسال النموذج إلى الخادم:
 
 ```html
 <form x-data="{
@@ -504,7 +504,7 @@ form.setValidationTimeout(3000);
 }">
 ```
 
-وبدلًا من ذلك، إذا أردت إرسال النموذج عبر XHR، فيمكنك استخدام الدالة `submit` الخاصة بالنموذج، وهي تُرجع وعد (promise) طلب Axios:
+وبدلًا من ذلك، إذا أردت إرسال النموذج عبر XHR، فيمكنك استخدام الدالة `submit` الخاصة بالنموذج، وهي تُرجع promise طلب (request) Axios:
 
 ```html
 <form
@@ -532,7 +532,7 @@ form.setValidationTimeout(3000);
 <a name="configuring-axios"></a>
 ### إعداد Axios
 
-تستخدم مكتبات التحقق في Precognition عميل HTTP المسمى [Axios](https://github.com/axios/axios) لإرسال الطلبات إلى الجزء الخلفي من تطبيقك. وتسهيلًا عليك، يمكن تخصيص نسخة Axios إذا احتاج تطبيقك إلى ذلك. فعلى سبيل المثال، عند استخدام المكتبة `laravel-precognition-vue`، يمكنك إضافة ترويسات (headers) إضافية إلى كل طلب صادر من تطبيقك في الملف `resources/js/app.js`:
+تستخدم مكتبات التحقق (validation) في Precognition عميل (client) HTTP المسمى [Axios](https://github.com/axios/axios) لإرسال الطلبات (request) إلى الـ backend الخاص بتطبيقك. وتسهيلًا عليك، يمكن تخصيص نسخة (instance) Axios إذا احتاج تطبيقك إلى ذلك. فعلى سبيل المثال، عند استخدام المكتبة `laravel-precognition-vue`، يمكنك إضافة headers إضافية إلى كل طلب صادر من تطبيقك في الملف `resources/js/app.js`:
 
 ```js
 import { client } from 'laravel-precognition-vue';
@@ -555,7 +555,7 @@ client.use(window.axios)
 <a name="validating-arrays"></a>
 ## التحقق من المصفوفات
 
-يمكنك استخدام المحارف البديلة (wildcards) للتحقق من الحقول داخل المصفوفات أو الكائنات المتداخلة. ويطابق كل `*` جزءًا واحدًا من المسار:
+يمكنك استخدام المحارف البديلة (wildcard) للتحقق (validation) من الحقول داخل المصفوفات (array) أو الكائنات (object) المتداخلة (nested). ويطابق كل `*` جزءًا واحدًا من المسار:
 
 ```js
 // Validate email for all users in an array...
@@ -571,9 +571,9 @@ form.validate('users.*.*');
 <a name="customizing-validation-rules"></a>
 ## تخصيص قواعد التحقق
 
-يمكنك تخصيص قواعد التحقق المنفَّذة أثناء الطلب الاستباقي باستخدام التابع `isPrecognitive` الخاص بالطلب.
+يمكنك تخصيص قواعد التحقق (validation) المنفَّذة أثناء الطلب (request) الاستباقي باستخدام الدالة `isPrecognitive` الخاصة بالطلب.
 
-فعلى سبيل المثال، في نموذج إنشاء مستخدم، قد نريد التحقق من أن كلمة المرور «غير مسرّبة» (uncompromised) عند الإرسال النهائي للنموذج فقط. أما في طلبات التحقق الاستباقية، فنكتفي بالتحقق من أن كلمة المرور مطلوبة وأن طولها 8 محارف على الأقل. وباستخدام التابع `isPrecognitive` يمكننا تخصيص القواعد المعرَّفة في طلب النموذج:
+فعلى سبيل المثال، في نموذج إنشاء مستخدم، قد نريد التحقق من أن كلمة المرور «غير مسرّبة» (uncompromised) عند الإرسال النهائي للنموذج فقط. أما في طلبات التحقق الاستباقية، فنكتفي بالتحقق من أن كلمة المرور مطلوبة وأن طولها 8 محارف على الأقل. وباستخدام الدالة `isPrecognitive` يمكننا تخصيص القواعد المعرَّفة في الـ form request:
 
 ```php
 <?php
@@ -608,9 +608,9 @@ class StoreUserRequest extends FormRequest
 <a name="handling-file-uploads"></a>
 ## التعامل مع رفع الملفات
 
-افتراضيًا، لا ترفع Laravel Precognition الملفات ولا تتحقق منها أثناء طلب التحقق الاستباقي. وهذا يضمن عدم رفع الملفات الكبيرة عدة مرات دون داعٍ.
+افتراضيًا، لا ترفع Laravel Precognition الملفات ولا تتحقق منها أثناء طلب (request) التحقق (validation) الاستباقي. وهذا يضمن عدم رفع الملفات الكبيرة عدة مرات دون داعٍ.
 
-وبسبب هذا السلوك، تأكد من أن تطبيقك [يخصص قواعد التحقق في طلب النموذج المقابل](#customizing-validation-rules) بحيث يكون الحقل مطلوبًا في عمليات الإرسال الكاملة للنموذج فقط:
+وبسبب هذا السلوك، تأكد من أن تطبيقك [يخصص قواعد التحقق في الـ form request المقابل](#customizing-validation-rules) بحيث يكون الحقل مطلوبًا في عمليات الإرسال الكاملة للنموذج فقط:
 
 ```php
 /**
@@ -632,18 +632,18 @@ public function rules()
 }
 ```
 
-وإذا أردت تضمين الملفات في كل طلب تحقق، فيمكنك استدعاء الدالة `validateFiles` على نسخة النموذج في جهة العميل:
+وإذا أردت تضمين الملفات في كل طلب تحقق، فيمكنك استدعاء الدالة `validateFiles` على نسخة (instance) النموذج في جهة العميل (client):
 
 ```js
 form.validateFiles();
 ```
 
 <a name="managing-side-effects"></a>
-## إدارة الآثار الجانبية
+## إدارة الـ side effects
 
-عند إضافة البرمجية الوسيطة `HandlePrecognitiveRequests` إلى مسار ما، فكّر فيما إذا كانت هناك آثار جانبية في برمجيات وسيطة _أخرى_ ينبغي تخطّيها أثناء الطلب الاستباقي.
+عند إضافة الـ middleware `HandlePrecognitiveRequests` إلى أحد الـ routes، فكّر فيما إذا كانت هناك side effects في الـ middleware _الأخرى_ ينبغي تخطّيها أثناء الطلب (request) الاستباقي.
 
-فعلى سبيل المثال، قد تكون لديك برمجية وسيطة تزيد العدد الإجمالي لـ«التفاعلات» التي يجريها كل مستخدم مع تطبيقك، لكنك قد لا ترغب في احتساب الطلبات الاستباقية تفاعلًا. ولتحقيق ذلك، يمكننا فحص التابع `isPrecognitive` الخاص بالطلب قبل زيادة عدّاد التفاعلات:
+فعلى سبيل المثال، قد يكون لديك middleware يزيد العدد الإجمالي لـ«التفاعلات» التي يجريها كل مستخدم مع تطبيقك، لكنك قد لا ترغب في احتساب الطلبات الاستباقية تفاعلًا. ولتحقيق ذلك، يمكننا فحص الدالة `isPrecognitive` الخاصة بالطلب قبل زيادة عدّاد التفاعلات:
 
 ```php
 <?php
@@ -673,9 +673,9 @@ class InteractionMiddleware
 <a name="testing"></a>
 ## الاختبار
 
-إذا أردت إرسال طلبات استباقية في اختباراتك، فإن الصنف `TestCase` في Laravel يتضمن دالة مساعدة (helper) اسمها `withPrecognition` تضيف ترويسة الطلب `Precognition`.
+إذا أردت إرسال الطلبات (request) الاستباقية في اختباراتك، فإن الصنف `TestCase` في Laravel يتضمن الـ helper `withPrecognition` الذي يضيف header الطلب `Precognition`.
 
-وإضافة إلى ذلك، إذا أردت التأكد من نجاح الطلب الاستباقي، أي أنه لم يُرجع أي أخطاء تحقق، فيمكنك استخدام التابع `assertSuccessfulPrecognition` على الاستجابة:
+وإضافة إلى ذلك، إذا أردت التأكد من نجاح الطلب الاستباقي، أي أنه لم يُرجع أي أخطاء تحقق (validation)، فيمكنك استخدام الدالة `assertSuccessfulPrecognition` على الاستجابة (response):
 
 ```php tab=Pest
 it('validates registration form with precognition', function () {

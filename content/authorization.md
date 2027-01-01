@@ -1,50 +1,50 @@
 # التفويض
 
 - [مقدمة](#introduction)
-- [البوابات](#gates)
-    - [كتابة البوابات](#writing-gates)
+- [الـ gates](#gates)
+    - [كتابة الـ gates](#writing-gates)
     - [تفويض الإجراءات](#authorizing-actions-via-gates)
-    - [استجابات البوابات](#gate-responses)
-    - [اعتراض فحوص البوابات](#intercepting-gate-checks)
+    - [استجابات الـ gates](#gate-responses)
+    - [اعتراض فحوص الـ gates](#intercepting-gate-checks)
     - [التفويض المضمَّن](#inline-authorization)
-- [إنشاء السياسات](#creating-policies)
-    - [توليد السياسات](#generating-policies)
-    - [تسجيل السياسات](#registering-policies)
-- [كتابة السياسات](#writing-policies)
-    - [توابع السياسة](#policy-methods)
-    - [استجابات السياسات](#policy-responses)
-    - [توابع بلا نماذج](#methods-without-models)
+- [إنشاء الـ policies](#creating-policies)
+    - [توليد الـ policies](#generating-policies)
+    - [تسجيل الـ policies](#registering-policies)
+- [كتابة الـ policies](#writing-policies)
+    - [دوال الـ policy](#policy-methods)
+    - [استجابات الـ policy](#policy-responses)
+    - [دوال بلا models](#methods-without-models)
     - [المستخدمون الضيوف](#guest-users)
-    - [مرشحات السياسات](#policy-filters)
-- [تفويض الإجراءات باستخدام السياسات](#authorizing-actions-using-policies)
-    - [عبر نموذج المستخدم](#via-the-user-model)
-    - [عبر الواجهة الساكنة `Gate`](#via-the-gate-facade)
-    - [عبر البرمجيات الوسيطة](#via-middleware)
-    - [عبر قوالب Blade](#via-blade-templates)
+    - [مرشحات الـ policy](#policy-filters)
+- [تفويض الإجراءات باستخدام الـ policies](#authorizing-actions-using-policies)
+    - [عبر الـ model الخاص بالمستخدم](#via-the-user-model)
+    - [عبر الـ facade `Gate`](#via-the-gate-facade)
+    - [عبر الـ middleware](#via-middleware)
+    - [عبر Blade templates](#via-blade-templates)
     - [تمرير سياق إضافي](#supplying-additional-context)
 - [التفويض وInertia](#authorization-and-inertia)
 
 <a name="introduction"></a>
 ## مقدمة
 
-إضافةً إلى خدمات [المصادقة](/docs/{{version}}/authentication) المدمجة، يوفّر Laravel طريقة بسيطة لتفويض إجراءات المستخدمين على مورد معيّن. فمثلًا، حتى لو كان المستخدم مصادَقًا عليه، فقد لا يكون مفوَّضًا بتحديث بعض نماذج Eloquent أو سجلات قاعدة البيانات التي يديرها تطبيقك أو حذفها. وتوفّر ميزات التفويض في Laravel طريقة سهلة ومنظمة لإدارة هذه الأنواع من فحوص التفويض.
+إضافةً إلى خدمات [المصادقة (authentication)](/docs/{{version}}/authentication) المدمجة، يوفّر Laravel طريقة بسيطة لتفويض (authorization) إجراءات المستخدمين على مورد معيّن. فمثلًا، حتى لو كان المستخدم مصادَقًا عليه، فقد لا يكون مفوَّضًا بتحديث بعض الـ models في Eloquent أو سجلات قاعدة البيانات التي يديرها تطبيقك أو حذفها. وتوفّر ميزات التفويض في Laravel طريقة سهلة ومنظمة لإدارة هذه الأنواع من فحوص التفويض.
 
-يوفّر Laravel طريقتين أساسيتين لتفويض الإجراءات: [البوابات (gates)](#gates) و[السياسات (policies)](#creating-policies). يمكنك تشبيه البوابات والسياسات بالمسارات والمتحكّمات. فالبوابات تقدّم أسلوبًا بسيطًا للتفويض قائمًا على الدوال المغلقة (closures)، بينما تجمع السياسات، مثل المتحكّمات، المنطق المتعلق بنموذج أو مورد معيّن. وسنستعرض في هذا التوثيق البوابات أولًا ثم السياسات.
+يوفّر Laravel طريقتين أساسيتين لتفويض الإجراءات: [الـ gates](#gates) و[الـ policies](#creating-policies). يمكنك تشبيه الـ gates والـ policies بالـ routes والـ controllers. فالـ gates تقدّم أسلوبًا بسيطًا للتفويض قائمًا على الـ closures، بينما تجمع الـ policies، مثل الـ controllers، المنطق المتعلق بـ model أو مورد معيّن. وسنستعرض في هذا التوثيق الـ gates أولًا ثم الـ policies.
 
-لا تحتاج إلى الاختيار بين استخدام البوابات وحدها أو السياسات وحدها عند بناء تطبيق. فمن المرجّح أن تضم معظم التطبيقات مزيجًا من البوابات والسياسات، وهذا أمر مقبول تمامًا! وتناسب البوابات الإجراءات غير المرتبطة بأي نموذج أو مورد، مثل عرض لوحة تحكم المسؤول. في المقابل، ينبغي استخدام السياسات عندما تريد تفويض إجراء على نموذج أو مورد معيّن.
+لا تحتاج إلى الاختيار بين استخدام الـ gates وحدها أو الـ policies وحدها عند بناء تطبيق. فمن المرجّح أن تضم معظم التطبيقات مزيجًا من الـ gates والـ policies، وهذا أمر مقبول تمامًا! وتناسب الـ gates الإجراءات غير المرتبطة بأي model أو مورد، مثل عرض لوحة تحكم المسؤول. في المقابل، ينبغي استخدام الـ policies عندما تريد تفويض إجراء على model أو مورد معيّن.
 
 <a name="gates"></a>
-## البوابات
+## الـ gates
 
 <a name="writing-gates"></a>
-### كتابة البوابات
+### كتابة الـ gates
 
 > [!WARNING]
-> تُعدّ البوابات طريقة رائعة لتعلّم أساسيات ميزات التفويض في Laravel؛ غير أنه ينبغي أن تفكّر في استخدام [السياسات](#creating-policies) لتنظيم قواعد التفويض عند بناء تطبيقات Laravel متينة.
+> تُعدّ الـ gates طريقة رائعة لتعلّم أساسيات ميزات التفويض (authorization) في Laravel؛ غير أنه ينبغي أن تفكّر في استخدام [الـ policies](#creating-policies) لتنظيم قواعد التفويض عند بناء تطبيقات Laravel متينة.
 
-البوابات هي ببساطة دوال مغلقة تحدّد ما إذا كان المستخدم مفوَّضًا بتنفيذ إجراء معيّن. وتُعرَّف البوابات عادةً داخل التابع `boot` في الصنف `App\Providers\AppServiceProvider` باستخدام الواجهة الساكنة `Gate`. وتستقبل البوابات دائمًا نسخة المستخدم وسيطًا أول، ويمكنها اختياريًا استقبال وسائط إضافية مثل نموذج Eloquent ذي صلة.
+الـ gates هي ببساطة closures تحدّد ما إذا كان المستخدم مفوَّضًا بتنفيذ إجراء معيّن. وتُعرَّف الـ gates عادةً داخل الدالة `boot` في الصنف `App\Providers\AppServiceProvider` باستخدام الـ facade `Gate`. وتستقبل الـ gates دائمًا نسخة (instance) المستخدم وسيطًا (argument) أول، ويمكنها اختياريًا استقبال وسائط إضافية مثل model ذي صلة في Eloquent.
 
-في هذا المثال، سنعرّف بوابة تحدّد ما إذا كان بإمكان المستخدم تحديث نموذج `App\Models\Post` معيّن. وتُنجز البوابة ذلك بمقارنة `id` المستخدم مع `user_id` للمستخدم الذي أنشأ المنشور:
+في هذا المثال، سنعرّف gate يحدّد ما إذا كان بإمكان المستخدم تحديث الـ model `App\Models\Post` المعطى. وينجز الـ gate ذلك بمقارنة `id` المستخدم مع `user_id` للمستخدم الذي أنشأ المنشور:
 
 ```php
 use App\Models\Post;
@@ -62,7 +62,7 @@ public function boot(): void
 }
 ```
 
-وكما في المتحكّمات، يمكن أيضًا تعريف البوابات باستخدام مصفوفة صنف وتابع (class callback array):
+وكما في الـ controllers، يمكن أيضًا تعريف الـ gates باستخدام مصفوفة (array) تتألف من اسم الصنف (class) واسم الدالة:
 
 ```php
 use App\Policies\PostPolicy;
@@ -80,7 +80,7 @@ public function boot(): void
 <a name="authorizing-actions-via-gates"></a>
 ### تفويض الإجراءات
 
-لتفويض إجراء باستخدام البوابات، ينبغي أن تستخدم أحد التابعين `allows` أو `denies` اللذين توفّرهما الواجهة الساكنة `Gate`. لاحظ أنك لست مضطرًا إلى تمرير المستخدم المصادَق عليه حاليًا إلى هذين التابعين، فسيتولى Laravel تلقائيًا تمرير المستخدم إلى الدالة المغلقة للبوابة. ومن المعتاد استدعاء توابع التفويض الخاصة بالبوابات داخل متحكّمات تطبيقك قبل تنفيذ إجراء يتطلب تفويضًا:
+لتفويض (authorization) إجراء باستخدام الـ gates، ينبغي أن تستخدم إحدى الدالتين `allows` أو `denies` اللتين توفّرهما الـ facade `Gate`. لاحظ أنك لست مضطرًا إلى تمرير المستخدم المصادَق عليه حاليًا إلى هاتين الدالتين، فسيتولى Laravel تلقائيًا تمرير المستخدم إلى الـ closure الخاص بالـ gate. ومن المعتاد استدعاء دوال (method) التفويض الخاصة بالـ gates داخل الـ controllers في تطبيقك قبل تنفيذ إجراء يتطلب تفويضًا:
 
 ```php
 <?php
@@ -110,7 +110,7 @@ class PostController extends Controller
 }
 ```
 
-وإذا أردت معرفة ما إذا كان مستخدم غير المستخدم المصادَق عليه حاليًا مفوَّضًا بتنفيذ إجراء ما، فيمكنك استخدام التابع `forUser` في الواجهة الساكنة `Gate`:
+وإذا أردت معرفة ما إذا كان مستخدم غير المستخدم المصادَق عليه حاليًا مفوَّضًا بتنفيذ إجراء ما، فيمكنك استخدام الدالة `forUser` في الـ facade `Gate`:
 
 ```php
 if (Gate::forUser($user)->allows('update-post', $post)) {
@@ -122,7 +122,7 @@ if (Gate::forUser($user)->denies('update-post', $post)) {
 }
 ```
 
-ويمكنك تفويض عدة إجراءات دفعة واحدة باستخدام التابع `any` أو `none`:
+ويمكنك تفويض عدة إجراءات دفعة واحدة باستخدام الدالة `any` أو `none`:
 
 ```php
 if (Gate::any(['update-post', 'delete-post'], $post)) {
@@ -137,7 +137,7 @@ if (Gate::none(['update-post', 'delete-post'], $post)) {
 <a name="authorizing-or-throwing-exceptions"></a>
 #### التفويض أو رمي الاستثناءات
 
-إذا أردت محاولة تفويض إجراء ورمي الاستثناء `Illuminate\Auth\Access\AuthorizationException` تلقائيًا في حال عدم السماح للمستخدم بتنفيذه، فيمكنك استخدام التابع `authorize` في الواجهة الساكنة `Gate`. ويحوّل Laravel نسخ `AuthorizationException` تلقائيًا إلى استجابة HTTP بالرمز 403:
+إذا أردت محاولة تفويض (authorization) إجراء ورمي الاستثناء `Illuminate\Auth\Access\AuthorizationException` تلقائيًا في حال عدم السماح للمستخدم بتنفيذه، فيمكنك استخدام الدالة `authorize` في الـ facade `Gate`. ويحوّل Laravel نسخ `AuthorizationException` تلقائيًا إلى استجابة (response) HTTP بالرمز 403:
 
 ```php
 Gate::authorize('update-post', $post);
@@ -148,7 +148,7 @@ Gate::authorize('update-post', $post);
 <a name="gates-supplying-additional-context"></a>
 #### تمرير سياق إضافي
 
-يمكن لتوابع البوابات المخصصة لتفويض القدرات (abilities) وهي `allows` و`denies` و`check` و`any` و`none` و`authorize` و`can` و`cannot`، ولـ[توجيهات Blade](#via-blade-templates) الخاصة بالتفويض وهي `@can` و`@cannot` و`@canany`، أن تستقبل مصفوفة وسيطًا ثانيًا. وتُمرَّر عناصر هذه المصفوفة معاملات إلى الدالة المغلقة للبوابة، ويمكن استخدامها سياقًا إضافيًا عند اتخاذ قرارات التفويض:
+يمكن لدوال (method) الـ gates المخصصة لتفويض (authorization) الـ abilities وهي `allows` و`denies` و`check` و`any` و`none` و`authorize` و`can` و`cannot`، ولـ[Blade directives](#via-blade-templates) الخاصة بالتفويض وهي `@can` و`@cannot` و`@canany`، أن تستقبل مصفوفة (array) وسيطًا (argument) ثانيًا. وتُمرَّر عناصر هذه المصفوفة معاملات (parameter) إلى الـ closure الخاص بالـ gate، ويمكن استخدامها سياقًا إضافيًا عند اتخاذ قرارات التفويض:
 
 ```php
 use App\Models\Category;
@@ -171,9 +171,9 @@ if (Gate::check('create-post', [$category, $pinned])) {
 ```
 
 <a name="gate-responses"></a>
-### استجابات البوابات
+### استجابات الـ gates
 
-حتى الآن، تناولنا فقط البوابات التي تُرجع قيمًا منطقية بسيطة. ومع ذلك، قد ترغب أحيانًا في إرجاع استجابة أكثر تفصيلًا، تتضمن رسالة خطأ. ولفعل ذلك، يمكنك إرجاع الكائن `Illuminate\Auth\Access\Response` من بوابتك:
+حتى الآن، تناولنا فقط الـ gates التي تُرجع قيمًا منطقية (boolean) بسيطة. ومع ذلك، قد ترغب أحيانًا في إرجاع استجابة (response) أكثر تفصيلًا، تتضمن رسالة خطأ. ولفعل ذلك، يمكنك إرجاع الكائن `Illuminate\Auth\Access\Response` من الـ gate:
 
 ```php
 use App\Models\User;
@@ -187,7 +187,7 @@ Gate::define('edit-settings', function (User $user) {
 });
 ```
 
-وحتى عندما تُرجع استجابة تفويض من بوابتك، سيظل التابع `Gate::allows` يُرجع قيمة منطقية بسيطة؛ ومع ذلك يمكنك استخدام التابع `Gate::inspect` للحصول على استجابة التفويض الكاملة التي أرجعتها البوابة:
+وحتى عندما تُرجع استجابة تفويض (authorization) من الـ gate، ستظل الدالة `Gate::allows` تُرجع قيمة منطقية بسيطة؛ ومع ذلك يمكنك استخدام الدالة `Gate::inspect` للحصول على استجابة التفويض الكاملة التي أرجعها الـ gate:
 
 ```php
 $response = Gate::inspect('edit-settings');
@@ -199,7 +199,7 @@ if ($response->allowed()) {
 }
 ```
 
-وعند استخدام التابع `Gate::authorize`، الذي يرمي الاستثناء `AuthorizationException` إذا لم يكن الإجراء مفوَّضًا، تُمرَّر رسالة الخطأ التي تقدّمها استجابة التفويض إلى استجابة HTTP:
+وعند استخدام الدالة `Gate::authorize`، التي ترمي الاستثناء `AuthorizationException` إذا لم يكن الإجراء مفوَّضًا، تُمرَّر رسالة الخطأ التي تقدّمها استجابة التفويض إلى استجابة HTTP:
 
 ```php
 Gate::authorize('edit-settings');
@@ -210,7 +210,7 @@ Gate::authorize('edit-settings');
 <a name="customizing-gate-response-status"></a>
 #### تخصيص رمز حالة استجابة HTTP
 
-عند رفض إجراء عبر بوابة، تُرجع استجابة HTTP بالرمز `403`؛ ومع ذلك قد يكون من المفيد أحيانًا إرجاع رمز حالة HTTP مختلف. ويمكنك تخصيص رمز حالة HTTP المُرجَع عند فشل فحص التفويض باستخدام الدالة البانية الساكنة (static constructor) `denyWithStatus` في الصنف `Illuminate\Auth\Access\Response`:
+عند رفض إجراء عبر gate، تُرجع استجابة (response) HTTP بالرمز `403`؛ ومع ذلك قد يكون من المفيد أحيانًا إرجاع رمز حالة HTTP مختلف. ويمكنك تخصيص رمز حالة HTTP المُرجَع عند فشل فحص التفويض (authorization) باستخدام الـ constructor الثابت (static) `denyWithStatus` في الصنف `Illuminate\Auth\Access\Response`:
 
 ```php
 use App\Models\User;
@@ -224,7 +224,7 @@ Gate::define('edit-settings', function (User $user) {
 });
 ```
 
-ولأن إخفاء الموارد عبر استجابة `404` نمط شائع جدًا في تطبيقات الويب، يتوفر التابع `denyAsNotFound` للتسهيل:
+ولأن إخفاء الموارد عبر استجابة `404` نمط شائع جدًا في تطبيقات الويب، تتوفر الدالة `denyAsNotFound` للتسهيل:
 
 ```php
 use App\Models\User;
@@ -239,9 +239,9 @@ Gate::define('edit-settings', function (User $user) {
 ```
 
 <a name="intercepting-gate-checks"></a>
-### اعتراض فحوص البوابات
+### اعتراض فحوص الـ gates
 
-قد ترغب أحيانًا في منح جميع القدرات لمستخدم معيّن. يمكنك استخدام التابع `before` لتعريف دالة مغلقة تُنفَّذ قبل جميع فحوص التفويض الأخرى:
+قد ترغب أحيانًا في منح جميع الـ abilities لمستخدم معيّن. يمكنك استخدام الدالة `before` لتعريف closure يُنفَّذ قبل جميع فحوص التفويض (authorization) الأخرى:
 
 ```php
 use App\Models\User;
@@ -254,9 +254,9 @@ Gate::before(function (User $user, string $ability) {
 });
 ```
 
-إذا أرجعت الدالة المغلقة `before` نتيجة غير `null`، فستُعدّ هذه النتيجة هي نتيجة فحص التفويض.
+إذا أرجع الـ closure `before` نتيجة غير `null`، فستُعدّ هذه النتيجة هي نتيجة فحص التفويض.
 
-ويمكنك استخدام التابع `after` لتعريف دالة مغلقة تُنفَّذ بعد جميع فحوص التفويض الأخرى:
+ويمكنك استخدام الدالة `after` لتعريف closure يُنفَّذ بعد جميع فحوص التفويض الأخرى:
 
 ```php
 use App\Models\User;
@@ -268,12 +268,12 @@ Gate::after(function (User $user, string $ability, bool|null $result, mixed $arg
 });
 ```
 
-ولا تتجاوز القيم التي تُرجعها الدوال المغلقة `after` نتيجة فحص التفويض ما لم تكن البوابة أو السياسة قد أرجعت `null`.
+ولا تتجاوز القيم التي تُرجعها الـ closures `after` نتيجة فحص التفويض ما لم يكن الـ gate أو الـ policy قد أرجع `null`.
 
 <a name="inline-authorization"></a>
 ### التفويض المضمَّن
 
-قد ترغب أحيانًا في معرفة ما إذا كان المستخدم المصادَق عليه حاليًا مفوَّضًا بتنفيذ إجراء معيّن دون كتابة بوابة مخصصة لذلك الإجراء. يتيح لك Laravel تنفيذ هذا النوع من فحوص التفويض «المضمَّن» (inline) عبر التابعين `Gate::allowIf` و`Gate::denyIf`. ولا ينفّذ التفويض المضمَّن أي [خطافات تفويض «before» أو «after»](#intercepting-gate-checks) معرَّفة:
+قد ترغب أحيانًا في معرفة ما إذا كان المستخدم المصادَق عليه حاليًا مفوَّضًا بتنفيذ إجراء معيّن دون كتابة gate مخصص لذلك الإجراء. يتيح لك Laravel تنفيذ هذا النوع من فحوص التفويض (authorization) «المضمَّن» (inline) عبر الدالتين `Gate::allowIf` و`Gate::denyIf`. ولا ينفّذ التفويض المضمَّن أي [hooks التفويض «before» أو «after»](#intercepting-gate-checks) معرَّفة:
 
 ```php
 use App\Models\User;
@@ -284,37 +284,37 @@ Gate::allowIf(fn (User $user) => $user->isAdministrator());
 Gate::denyIf(fn (User $user) => $user->banned());
 ```
 
-إذا لم يكن الإجراء مفوَّضًا أو لم يكن هناك مستخدم مصادَق عليه حاليًا، فسيرمي Laravel تلقائيًا الاستثناء `Illuminate\Auth\Access\AuthorizationException`. ويحوّل معالج الاستثناءات في Laravel نسخ `AuthorizationException` تلقائيًا إلى استجابة HTTP بالرمز 403.
+إذا لم يكن الإجراء مفوَّضًا أو لم يكن هناك مستخدم مصادَق عليه حاليًا، فسيرمي Laravel تلقائيًا الاستثناء `Illuminate\Auth\Access\AuthorizationException`. ويحوّل معالج الاستثناءات (exception) في Laravel نسخ `AuthorizationException` تلقائيًا إلى استجابة (response) HTTP بالرمز 403.
 
 <a name="creating-policies"></a>
-## إنشاء السياسات
+## إنشاء الـ policies
 
 <a name="generating-policies"></a>
-### توليد السياسات
+### توليد الـ policies
 
-السياسات هي أصناف تنظّم منطق التفويض حول نموذج أو مورد معيّن. فمثلًا، إذا كان تطبيقك مدونة، فقد يكون لديك النموذج `App\Models\Post` والسياسة المقابلة له `App\Policies\PostPolicy` لتفويض إجراءات المستخدمين مثل إنشاء المنشورات أو تحديثها.
+الـ policies هي أصناف (class) تنظّم منطق التفويض (authorization) حول model أو مورد معيّن. فمثلًا، إذا كان تطبيقك مدونة، فقد يكون لديك الـ model `App\Models\Post` والـ policy المقابل له `App\Policies\PostPolicy` لتفويض إجراءات المستخدمين مثل إنشاء المنشورات أو تحديثها.
 
-يمكنك توليد سياسة باستخدام أمر Artisan `make:policy`. وستوضع السياسة المولَّدة في المجلد `app/Policies`. وإذا لم يكن هذا المجلد موجودًا في تطبيقك، فسينشئه Laravel لك:
+يمكنك توليد policy باستخدام أمر Artisan `make:policy`. وسيوضع الـ policy المولَّد في المجلد `app/Policies`. وإذا لم يكن هذا المجلد موجودًا في تطبيقك، فسينشئه Laravel لك:
 
 ```shell
 php artisan make:policy PostPolicy
 ```
 
-يولّد الأمر `make:policy` صنف سياسة فارغًا. وإذا أردت توليد صنف يتضمن أمثلة على توابع السياسة المتعلقة بعرض المورد وإنشائه وتحديثه وحذفه، فيمكنك تمرير الخيار `--model` عند تنفيذ الأمر:
+يولّد الأمر `make:policy` صنفًا فارغًا للـ policy. وإذا أردت توليد صنف يتضمن أمثلة على دوال (method) الـ policy المتعلقة بعرض المورد وإنشائه وتحديثه وحذفه، فيمكنك تمرير الخيار `--model` عند تنفيذ الأمر:
 
 ```shell
 php artisan make:policy PostPolicy --model=Post
 ```
 
 <a name="registering-policies"></a>
-### تسجيل السياسات
+### تسجيل الـ policies
 
 <a name="policy-discovery"></a>
-#### اكتشاف السياسات
+#### اكتشاف الـ policies
 
-افتراضيًا، يكتشف Laravel السياسات تلقائيًا ما دام النموذج والسياسة يتبعان اصطلاحات التسمية المعتمدة في Laravel. وتحديدًا، يجب أن تكون السياسات في مجلد `Policies` يقع في المجلد الذي يحتوي على نماذجك أو في مجلد أعلى منه. فمثلًا، قد توضع النماذج في المجلد `app/Models` بينما توضع السياسات في المجلد `app/Policies`. وفي هذه الحالة، سيبحث Laravel عن السياسات في `app/Models/Policies` ثم في `app/Policies`. إضافةً إلى ذلك، يجب أن يطابق اسم السياسة اسم النموذج وينتهي باللاحقة `Policy`. فالنموذج `User` يقابله صنف السياسة `UserPolicy`.
+افتراضيًا، يكتشف Laravel الـ policies تلقائيًا ما دام الـ model والـ policy يتبعان اصطلاحات التسمية المعتمدة في Laravel. وتحديدًا، يجب أن تكون الـ policies في مجلد `Policies` يقع في المجلد الذي يحتوي على الـ models أو في مجلد أعلى منه. فمثلًا، قد توضع الـ models في المجلد `app/Models` بينما توضع الـ policies في المجلد `app/Policies`. وفي هذه الحالة، سيبحث Laravel عن الـ policies في `app/Models/Policies` ثم في `app/Policies`. إضافةً إلى ذلك، يجب أن يطابق اسم الـ policy اسم الـ model وينتهي باللاحقة `Policy`. فالـ model `User` يقابله صنف (class) الـ policy `UserPolicy`.
 
-وإذا أردت تعريف منطق خاص بك لاكتشاف السياسات، فيمكنك تسجيل دالة رد نداء (callback) مخصصة لاكتشاف السياسات باستخدام التابع `Gate::guessPolicyNamesUsing`. وينبغي عادةً استدعاء هذا التابع من داخل التابع `boot` في `AppServiceProvider` الخاص بتطبيقك:
+وإذا أردت تعريف منطق خاص بك لاكتشاف الـ policies، فيمكنك تسجيل callback مخصص لاكتشاف الـ policies باستخدام الدالة `Gate::guessPolicyNamesUsing`. وينبغي عادةً استدعاء هذه الدالة من داخل الدالة `boot` في `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Illuminate\Support\Facades\Gate;
@@ -325,9 +325,9 @@ Gate::guessPolicyNamesUsing(function (string $modelClass) {
 ```
 
 <a name="manually-registering-policies"></a>
-#### تسجيل السياسات يدويًا
+#### تسجيل الـ policies يدويًا
 
-باستخدام الواجهة الساكنة `Gate`، يمكنك تسجيل السياسات والنماذج المقابلة لها يدويًا داخل التابع `boot` في `AppServiceProvider` الخاص بتطبيقك:
+باستخدام الـ facade `Gate`، يمكنك تسجيل الـ policies والـ models المقابلة لها يدويًا داخل الدالة `boot` في `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use App\Models\Order;
@@ -343,7 +343,7 @@ public function boot(): void
 }
 ```
 
-وبدلًا من ذلك، يمكنك وضع سمة PHP (attribute) `UsePolicy` على صنف النموذج لإعلام Laravel بالسياسة المقابلة له:
+وبدلًا من ذلك، يمكنك وضع سمة PHP (attribute) `UsePolicy` على صنف (class) الـ model لإعلام Laravel بالـ policy المقابل له:
 
 ```php
 <?php
@@ -362,14 +362,14 @@ class Order extends Model
 ```
 
 <a name="writing-policies"></a>
-## كتابة السياسات
+## كتابة الـ policies
 
 <a name="policy-methods"></a>
-### توابع السياسة
+### دوال الـ policy
 
-بعد تسجيل صنف السياسة، يمكنك إضافة توابع لكل إجراء تفوّضه. فمثلًا، لنعرّف تابعًا `update` في `PostPolicy` يحدّد ما إذا كان بإمكان `App\Models\User` معيّن تحديث نسخة `App\Models\Post` معيّنة.
+بعد تسجيل صنف (class) الـ policy، يمكنك إضافة دوال (method) لكل إجراء يفوّضه. فمثلًا، لنعرّف الدالة `update` في `PostPolicy` التي تحدّد ما إذا كان بإمكان `App\Models\User` معيّن تحديث نسخة `App\Models\Post` معيّنة.
 
-سيستقبل التابع `update` نسخة من `User` ونسخة من `Post` وسيطين له، وينبغي أن يُرجع `true` أو `false` للدلالة على ما إذا كان المستخدم مفوَّضًا بتحديث المنشور `Post` المعطى. ففي هذا المثال، سنتحقق من أن `id` المستخدم يطابق `user_id` في المنشور:
+ستستقبل الدالة `update` نسخة (instance) من `User` ونسخة من `Post` وسيطين (argument) لها، وينبغي أن تُرجع `true` أو `false` للدلالة على ما إذا كان المستخدم مفوَّضًا بتحديث المنشور `Post` المعطى. ففي هذا المثال، سنتحقق من أن `id` المستخدم يطابق `user_id` في المنشور:
 
 ```php
 <?php
@@ -391,17 +391,17 @@ class PostPolicy
 }
 ```
 
-ويمكنك مواصلة تعريف توابع إضافية في السياسة بحسب الحاجة للإجراءات المختلفة التي تفوّضها. فمثلًا، يمكنك تعريف توابع مثل `view` أو `delete` لتفويض إجراءات مختلفة متعلقة بـ`Post`، لكن تذكّر أنك حر في إعطاء توابع السياسة أي اسم تريده.
+ويمكنك مواصلة تعريف دوال إضافية في الـ policy بحسب الحاجة للإجراءات المختلفة التي يفوّضها. فمثلًا، يمكنك تعريف دوال مثل `view` أو `delete` لتفويض (authorization) إجراءات مختلفة متعلقة بـ `Post`، لكن تذكّر أنك حر في إعطاء دوال الـ policy أي اسم تريده.
 
-وإذا استخدمت الخيار `--model` عند توليد سياستك عبر سطر أوامر Artisan، فستتضمن بالفعل توابع للإجراءات `viewAny` و`view` و`create` و`update` و`delete` و`restore` و`forceDelete`.
+وإذا استخدمت الخيار `--model` عند توليد الـ policy عبر الـ console الخاص بـ Artisan، فسيتضمن بالفعل دوال للإجراءات `viewAny` و`view` و`create` و`update` و`delete` و`restore` و`forceDelete`.
 
 > [!NOTE]
-> تُستخرج جميع السياسات (resolve) عبر [حاوية الخدمات (service container)](/docs/{{version}}/container) في Laravel، مما يتيح لك تحديد نوع أي تبعيات مطلوبة (type-hint) في الدالة البانية للسياسة لتُحقن تلقائيًا.
+> تُستخرج جميع الـ policies من [الـ service container](/docs/{{version}}/container) في Laravel، مما يتيح لك تحديد النوع (type-hint) لأي dependencies مطلوبة في الـ constructor الخاص بالـ policy لتُحقن تلقائيًا.
 
 <a name="policy-responses"></a>
-### استجابات السياسات
+### استجابات الـ policy
 
-حتى الآن، تناولنا فقط توابع السياسات التي تُرجع قيمًا منطقية بسيطة. ومع ذلك، قد ترغب أحيانًا في إرجاع استجابة أكثر تفصيلًا، تتضمن رسالة خطأ. ولفعل ذلك، يمكنك إرجاع نسخة من `Illuminate\Auth\Access\Response` من تابع السياسة:
+حتى الآن، تناولنا فقط دوال (method) الـ policy التي تُرجع قيمًا منطقية (boolean) بسيطة. ومع ذلك، قد ترغب أحيانًا في إرجاع استجابة (response) أكثر تفصيلًا، تتضمن رسالة خطأ. ولفعل ذلك، يمكنك إرجاع نسخة (instance) من `Illuminate\Auth\Access\Response` من دالة الـ policy:
 
 ```php
 use App\Models\Post;
@@ -419,7 +419,7 @@ public function update(User $user, Post $post): Response
 }
 ```
 
-وعند إرجاع استجابة تفويض من سياستك، سيظل التابع `Gate::allows` يُرجع قيمة منطقية بسيطة؛ ومع ذلك يمكنك استخدام التابع `Gate::inspect` للحصول على استجابة التفويض الكاملة التي أرجعتها البوابة:
+وعند إرجاع استجابة تفويض (authorization) من الـ policy، ستظل الدالة `Gate::allows` تُرجع قيمة منطقية بسيطة؛ ومع ذلك يمكنك استخدام الدالة `Gate::inspect` للحصول على استجابة التفويض الكاملة التي أرجعها الـ gate:
 
 ```php
 use Illuminate\Support\Facades\Gate;
@@ -433,7 +433,7 @@ if ($response->allowed()) {
 }
 ```
 
-وعند استخدام التابع `Gate::authorize`، الذي يرمي الاستثناء `AuthorizationException` إذا لم يكن الإجراء مفوَّضًا، تُمرَّر رسالة الخطأ التي تقدّمها استجابة التفويض إلى استجابة HTTP:
+وعند استخدام الدالة `Gate::authorize`، التي ترمي الاستثناء `AuthorizationException` إذا لم يكن الإجراء مفوَّضًا، تُمرَّر رسالة الخطأ التي تقدّمها استجابة التفويض إلى استجابة HTTP:
 
 ```php
 Gate::authorize('update', $post);
@@ -444,7 +444,7 @@ Gate::authorize('update', $post);
 <a name="customizing-policy-response-status"></a>
 #### تخصيص رمز حالة استجابة HTTP
 
-عند رفض إجراء عبر تابع سياسة، تُرجع استجابة HTTP بالرمز `403`؛ ومع ذلك قد يكون من المفيد أحيانًا إرجاع رمز حالة HTTP مختلف. ويمكنك تخصيص رمز حالة HTTP المُرجَع عند فشل فحص التفويض باستخدام الدالة البانية الساكنة (static constructor) `denyWithStatus` في الصنف `Illuminate\Auth\Access\Response`:
+عند رفض إجراء عبر دالة (method) الـ policy، تُرجع استجابة (response) HTTP بالرمز `403`؛ ومع ذلك قد يكون من المفيد أحيانًا إرجاع رمز حالة HTTP مختلف. ويمكنك تخصيص رمز حالة HTTP المُرجَع عند فشل فحص التفويض (authorization) باستخدام الـ constructor الثابت (static) `denyWithStatus` في الصنف `Illuminate\Auth\Access\Response`:
 
 ```php
 use App\Models\Post;
@@ -462,7 +462,7 @@ public function update(User $user, Post $post): Response
 }
 ```
 
-ولأن إخفاء الموارد عبر استجابة `404` نمط شائع جدًا في تطبيقات الويب، يتوفر التابع `denyAsNotFound` للتسهيل:
+ولأن إخفاء الموارد عبر استجابة `404` نمط شائع جدًا في تطبيقات الويب، تتوفر الدالة `denyAsNotFound` للتسهيل:
 
 ```php
 use App\Models\Post;
@@ -481,9 +481,9 @@ public function update(User $user, Post $post): Response
 ```
 
 <a name="methods-without-models"></a>
-### توابع بلا نماذج
+### دوال بلا models
 
-تستقبل بعض توابع السياسات نسخة المستخدم المصادَق عليه حاليًا فقط. وتكثر هذه الحالة عند تفويض إجراءات `create`. فمثلًا، إذا كنت تنشئ مدونة، فقد ترغب في معرفة ما إذا كان المستخدم مفوَّضًا بإنشاء أي منشورات أصلًا. في هذه الحالات، ينبغي أن يتوقع تابع السياسة استقبال نسخة المستخدم فقط:
+تستقبل بعض دوال (method) الـ policy نسخة (instance) المستخدم المصادَق عليه حاليًا فقط. وتكثر هذه الحالة عند تفويض (authorization) إجراءات `create`. فمثلًا، إذا كنت تنشئ مدونة، فقد ترغب في معرفة ما إذا كان المستخدم مفوَّضًا بإنشاء أي منشورات أصلًا. في هذه الحالات، ينبغي أن تتوقع دالة الـ policy استقبال نسخة المستخدم فقط:
 
 ```php
 /**
@@ -498,7 +498,7 @@ public function create(User $user): bool
 <a name="guest-users"></a>
 ### المستخدمون الضيوف
 
-افتراضيًا، تُرجع جميع البوابات والسياسات `false` تلقائيًا إذا لم يكن طلب HTTP الوارد صادرًا عن مستخدم مصادَق عليه. ومع ذلك، يمكنك السماح لفحوص التفويض هذه بالوصول إلى بواباتك وسياساتك بتحديد نوع «اختياري» (optional type-hint) أو بوضع القيمة الافتراضية `null` في تعريف وسيط المستخدم:
+افتراضيًا، تُرجع جميع الـ gates والـ policies `false` تلقائيًا إذا لم يكن طلب (request) HTTP الوارد صادرًا عن مستخدم مصادَق عليه. ومع ذلك، يمكنك السماح لفحوص التفويض (authorization) هذه بالوصول إلى الـ gates والـ policies بتحديد النوع (type-hint) على أنه «اختياري» أو بوضع القيمة الافتراضية `null` في تعريف وسيط (argument) المستخدم:
 
 ```php
 <?php
@@ -521,9 +521,9 @@ class PostPolicy
 ```
 
 <a name="policy-filters"></a>
-### مرشحات السياسات
+### مرشحات الـ policy
 
-قد ترغب في تفويض جميع الإجراءات داخل سياسة معيّنة لبعض المستخدمين. ولتحقيق ذلك، عرّف تابعًا `before` في السياسة. سيُنفَّذ التابع `before` قبل أي تابع آخر في السياسة، مما يمنحك فرصة تفويض الإجراء قبل استدعاء تابع السياسة المقصود فعليًا. وتُستخدم هذه الميزة غالبًا لتفويض مسؤولي التطبيق بتنفيذ أي إجراء:
+قد ترغب في تفويض (authorization) جميع الإجراءات داخل policy معيّن لبعض المستخدمين. ولتحقيق ذلك، عرّف الدالة `before` في الـ policy. ستُنفَّذ الدالة `before` قبل أي دالة أخرى في الـ policy، مما يمنحك فرصة تفويض الإجراء قبل استدعاء دالة (method) الـ policy المقصودة فعليًا. وتُستخدم هذه الميزة غالبًا لتفويض مسؤولي التطبيق بتنفيذ أي إجراء:
 
 ```php
 use App\Models\User;
@@ -541,18 +541,18 @@ public function before(User $user, string $ability): bool|null
 }
 ```
 
-وإذا أردت رفض جميع فحوص التفويض لنوع معيّن من المستخدمين، فيمكنك إرجاع `false` من التابع `before`. أما إذا أُرجعت `null`، فسيمرّ فحص التفويض إلى تابع السياسة.
+وإذا أردت رفض جميع فحوص التفويض لنوع معيّن من المستخدمين، فيمكنك إرجاع `false` من الدالة `before`. أما إذا أُرجعت `null`، فسيمرّ فحص التفويض إلى دالة الـ policy.
 
 > [!WARNING]
-> لن يُستدعى التابع `before` في صنف السياسة إذا لم يتضمن الصنف تابعًا يطابق اسمه اسم القدرة (ability) التي يجري فحصها.
+> لن تُستدعى الدالة `before` في صنف (class) الـ policy إذا لم يتضمن الصنف دالة يطابق اسمها اسم الـ ability الذي يجري فحصه.
 
 <a name="authorizing-actions-using-policies"></a>
-## تفويض الإجراءات باستخدام السياسات
+## تفويض الإجراءات باستخدام الـ policies
 
 <a name="via-the-user-model"></a>
-### عبر نموذج المستخدم
+### عبر الـ model الخاص بالمستخدم
 
-يتضمن النموذج `App\Models\User` المرفق مع تطبيق Laravel تابعين مفيدين لتفويض الإجراءات: `can` و`cannot`. يستقبل التابعان `can` و`cannot` اسم الإجراء الذي تريد تفويضه والنموذج ذا الصلة. فمثلًا، لنحدّد ما إذا كان المستخدم مفوَّضًا بتحديث نموذج `App\Models\Post` معيّن. وعادةً ما يتم ذلك داخل تابع في متحكّم:
+يتضمن الـ model `App\Models\User` المرفق مع تطبيق Laravel دالتين مفيدتين لتفويض (authorization) الإجراءات: `can` و`cannot`. تستقبل الدالتان `can` و`cannot` اسم الإجراء الذي تريد تفويضه والـ model ذا الصلة. فمثلًا، لنحدّد ما إذا كان المستخدم مفوَّضًا بتحديث الـ model `App\Models\Post` المعطى. وعادةً ما يتم ذلك داخل دالة (method) في الـ controller:
 
 ```php
 <?php
@@ -581,12 +581,12 @@ class PostController extends Controller
 }
 ```
 
-إذا كانت [هناك سياسة مسجَّلة](#registering-policies) للنموذج المعطى، فسيستدعي التابع `can` السياسة المناسبة تلقائيًا ويُرجع النتيجة المنطقية. وإذا لم تكن هناك سياسة مسجَّلة للنموذج، فسيحاول التابع `can` استدعاء البوابة القائمة على الدوال المغلقة التي تطابق اسم الإجراء المعطى.
+إذا كان [هناك policy مسجَّل](#registering-policies) للـ model المعطى، فستستدعي الدالة `can` الـ policy المناسب تلقائيًا وتُرجع النتيجة المنطقية. وإذا لم يكن هناك policy مسجَّل للـ model، فستحاول الدالة `can` استدعاء الـ gate القائم على closure ويطابق اسم الإجراء المعطى.
 
 <a name="user-model-actions-that-dont-require-models"></a>
-#### الإجراءات التي لا تتطلب نماذج
+#### الإجراءات التي لا تتطلب models
 
-تذكّر أن بعض الإجراءات قد تقابل توابع سياسة مثل `create` لا تتطلب نسخة من نموذج. في هذه الحالات، يمكنك تمرير اسم صنف إلى التابع `can`. وسيُستخدم اسم الصنف لتحديد السياسة التي ستُستخدم عند تفويض الإجراء:
+تذكّر أن بعض الإجراءات قد تقابل دوال (method) الـ policy مثل `create` لا تتطلب نسخة (instance) من model. في هذه الحالات، يمكنك تمرير اسم صنف (class) إلى الدالة `can`. وسيُستخدم اسم الصنف لتحديد الـ policy الذي سيُستخدم عند تفويض (authorization) الإجراء:
 
 ```php
 <?php
@@ -616,11 +616,11 @@ class PostController extends Controller
 ```
 
 <a name="via-the-gate-facade"></a>
-### عبر الواجهة الساكنة `Gate`
+### عبر الـ facade `Gate`
 
-إضافةً إلى التوابع المفيدة التي يوفّرها النموذج `App\Models\User`، يمكنك دائمًا تفويض الإجراءات عبر التابع `authorize` في الواجهة الساكنة `Gate`.
+إضافةً إلى الدوال (method) المفيدة التي يوفّرها الـ model `App\Models\User`، يمكنك دائمًا تفويض (authorization) الإجراءات عبر الدالة `authorize` في الـ facade `Gate`.
 
-وكالتابع `can`، يستقبل هذا التابع اسم الإجراء الذي تريد تفويضه والنموذج ذا الصلة. وإذا لم يكن الإجراء مفوَّضًا، فسيرمي التابع `authorize` الاستثناء `Illuminate\Auth\Access\AuthorizationException` الذي يحوّله معالج الاستثناءات في Laravel تلقائيًا إلى استجابة HTTP بالرمز 403:
+وكالدالة `can`، تستقبل هذه الدالة اسم الإجراء الذي تريد تفويضه والـ model ذا الصلة. وإذا لم يكن الإجراء مفوَّضًا، فسترمي الدالة `authorize` الاستثناء `Illuminate\Auth\Access\AuthorizationException` الذي يحوّله معالج الاستثناءات (exception) في Laravel تلقائيًا إلى استجابة (response) HTTP بالرمز 403:
 
 ```php
 <?php
@@ -651,9 +651,9 @@ class PostController extends Controller
 ```
 
 <a name="controller-actions-that-dont-require-models"></a>
-#### الإجراءات التي لا تتطلب نماذج
+#### الإجراءات التي لا تتطلب models
 
-كما سبق، لا تتطلب بعض توابع السياسات مثل `create` نسخة من نموذج. في هذه الحالات، ينبغي أن تمرّر اسم صنف إلى التابع `authorize`. وسيُستخدم اسم الصنف لتحديد السياسة التي ستُستخدم عند تفويض الإجراء:
+كما سبق، لا تتطلب بعض دوال (method) الـ policy مثل `create` نسخة (instance) من model. في هذه الحالات، ينبغي أن تمرّر اسم صنف (class) إلى الدالة `authorize`. وسيُستخدم اسم الصنف لتحديد الـ policy الذي سيُستخدم عند تفويض (authorization) الإجراء:
 
 ```php
 use App\Models\Post;
@@ -677,9 +677,9 @@ public function create(Request $request): RedirectResponse
 ```
 
 <a name="via-middleware"></a>
-### عبر البرمجيات الوسيطة
+### عبر الـ middleware
 
-يتضمن Laravel برمجية وسيطة (middleware) قادرة على تفويض الإجراءات قبل أن يصل الطلب الوارد إلى مساراتك أو متحكّماتك. وافتراضيًا، يمكن ربط البرمجية الوسيطة `Illuminate\Auth\Middleware\Authorize` بمسار باستخدام [الاسم المستعار للبرمجية الوسيطة](/docs/{{version}}/middleware#middleware-aliases) `can`، الذي يسجّله Laravel تلقائيًا. لنستعرض مثالًا على استخدام البرمجية الوسيطة `can` للتحقق من أن المستخدم يستطيع تحديث منشور:
+يتضمن Laravel middleware قادرًا على تفويض (authorization) الإجراءات قبل أن يصل الطلب (request) الوارد إلى الـ routes أو الـ controllers. وافتراضيًا، يمكن ربط الـ middleware `Illuminate\Auth\Middleware\Authorize` بـ route باستخدام [الاسم المستعار (alias) للـ middleware](/docs/{{version}}/middleware#middleware-aliases) `can`، الذي يسجّله Laravel تلقائيًا. لنستعرض مثالًا على استخدام الـ middleware `can` للتحقق من أن المستخدم يستطيع تحديث منشور:
 
 ```php
 use App\Models\Post;
@@ -689,9 +689,9 @@ Route::put('/post/{post}', function (Post $post) {
 })->middleware('can:update,post');
 ```
 
-في هذا المثال، نمرّر إلى البرمجية الوسيطة `can` وسيطين. الأول هو اسم الإجراء الذي نريد تفويضه، والثاني هو معامل المسار الذي نريد تمريره إلى تابع السياسة. وفي هذه الحالة، وبما أننا نستخدم [الربط الضمني للنماذج](/docs/{{version}}/routing#implicit-binding)، فسيُمرَّر نموذج `App\Models\Post` إلى تابع السياسة. وإذا لم يكن المستخدم مفوَّضًا بتنفيذ الإجراء المعطى، فستُرجع البرمجية الوسيطة استجابة HTTP بالرمز 403.
+في هذا المثال، نمرّر إلى الـ middleware `can` وسيطين (argument). الأول هو اسم الإجراء الذي نريد تفويضه، والثاني هو الـ route parameter الذي نريد تمريره إلى دالة (method) الـ policy. وفي هذه الحالة، وبما أننا نستخدم [الـ implicit model binding](/docs/{{version}}/routing#implicit-binding)، فسيُمرَّر الـ model `App\Models\Post` إلى دالة الـ policy. وإذا لم يكن المستخدم مفوَّضًا بتنفيذ الإجراء المعطى، فسيُرجع الـ middleware استجابة (response) HTTP بالرمز 403.
 
-وللتسهيل، يمكنك أيضًا ربط البرمجية الوسيطة `can` بمسارك باستخدام التابع `can`:
+وللتسهيل، يمكنك أيضًا ربط الـ middleware `can` بالـ route باستخدام الدالة `can`:
 
 ```php
 use App\Models\Post;
@@ -701,7 +701,7 @@ Route::put('/post/{post}', function (Post $post) {
 })->can('update', 'post');
 ```
 
-وإذا كنت تستخدم [سمات البرمجيات الوسيطة في المتحكّمات](/docs/{{version}}/controllers#middleware-attributes)، فيمكنك تطبيق البرمجية الوسيطة `can` عبر سمة PHP `Authorize`:
+وإذا كنت تستخدم [سمات (attribute) الـ middleware في الـ controllers](/docs/{{version}}/controllers#middleware-attributes)، فيمكنك تطبيق الـ middleware `can` عبر سمة PHP `Authorize`:
 
 ```php
 use Illuminate\Routing\Attributes\Controllers\Authorize;
@@ -714,9 +714,9 @@ public function update(Post $post)
 ```
 
 <a name="middleware-actions-that-dont-require-models"></a>
-#### الإجراءات التي لا تتطلب نماذج
+#### الإجراءات التي لا تتطلب models
 
-مرة أخرى، لا تتطلب بعض توابع السياسات مثل `create` نسخة من نموذج. في هذه الحالات، يمكنك تمرير اسم صنف إلى البرمجية الوسيطة. وسيُستخدم اسم الصنف لتحديد السياسة التي ستُستخدم عند تفويض الإجراء:
+مرة أخرى، لا تتطلب بعض دوال (method) الـ policy مثل `create` نسخة (instance) من model. في هذه الحالات، يمكنك تمرير اسم صنف (class) إلى الـ middleware. وسيُستخدم اسم الصنف لتحديد الـ policy الذي سيُستخدم عند تفويض (authorization) الإجراء:
 
 ```php
 Route::post('/post', function () {
@@ -724,7 +724,7 @@ Route::post('/post', function () {
 })->middleware('can:create,App\Models\Post');
 ```
 
-وقد يصبح تحديد اسم الصنف كاملًا داخل تعريف نصي للبرمجية الوسيطة مرهقًا. ولهذا السبب، يمكنك اختيار ربط البرمجية الوسيطة `can` بمسارك باستخدام التابع `can`:
+وقد يصبح تحديد اسم الصنف كاملًا داخل تعريف الـ middleware بسلسلة نصية (string) مرهقًا. ولهذا السبب، يمكنك اختيار ربط الـ middleware `can` بالـ route باستخدام الدالة `can`:
 
 ```php
 use App\Models\Post;
@@ -735,9 +735,9 @@ Route::post('/post', function () {
 ```
 
 <a name="via-blade-templates"></a>
-### عبر قوالب Blade
+### عبر Blade templates
 
-عند كتابة قوالب Blade، قد ترغب في ألا يُعرض جزء من الصفحة إلا إذا كان المستخدم مفوَّضًا بتنفيذ إجراء معيّن. فمثلًا، قد ترغب في ألا يُعرض نموذج HTML (form) لتحديث منشور مدونة إلا إذا كان المستخدم يستطيع فعلًا تحديث المنشور. في هذه الحالة، يمكنك استخدام التوجيهين `@can` و`@cannot`:
+عند كتابة templates في Blade، قد ترغب في ألا يُعرض جزء من الصفحة إلا إذا كان المستخدم مفوَّضًا بتنفيذ إجراء معيّن. فمثلًا، قد ترغب في ألا يُعرض نموذج HTML لتحديث منشور مدونة إلا إذا كان المستخدم يستطيع فعلًا تحديث المنشور. في هذه الحالة، يمكنك استخدام الـ directives `@can` و`@cannot`:
 
 ```blade
 @can('update', $post)
@@ -755,7 +755,7 @@ Route::post('/post', function () {
 @endcannot
 ```
 
-هذان التوجيهان (directives) اختصاران مريحان لكتابة العبارتين `@if` و`@unless`. والعبارتان `@can` و`@cannot` أعلاه تعادلان العبارات التالية:
+هذه الـ directives اختصارات مريحة لكتابة العبارتين `@if` و`@unless`. والعبارتان `@can` و`@cannot` أعلاه تعادلان العبارات التالية:
 
 ```blade
 @if (Auth::user()->can('update', $post))
@@ -767,7 +767,7 @@ Route::post('/post', function () {
 @endunless
 ```
 
-ويمكنك أيضًا معرفة ما إذا كان المستخدم مفوَّضًا بتنفيذ أي إجراء من مصفوفة إجراءات معطاة. ولتحقيق ذلك، استخدم التوجيه `@canany`:
+ويمكنك أيضًا معرفة ما إذا كان المستخدم مفوَّضًا بتنفيذ أي إجراء من مصفوفة (array) إجراءات معطاة. ولتحقيق ذلك، استخدم الـ directive `@canany`:
 
 ```blade
 @canany(['update', 'view', 'delete'], $post)
@@ -778,9 +778,9 @@ Route::post('/post', function () {
 ```
 
 <a name="blade-actions-that-dont-require-models"></a>
-#### الإجراءات التي لا تتطلب نماذج
+#### الإجراءات التي لا تتطلب models
 
-كمعظم توابع التفويض الأخرى، يمكنك تمرير اسم صنف إلى التوجيهين `@can` و`@cannot` إذا كان الإجراء لا يتطلب نسخة من نموذج:
+كمعظم دوال (method) التفويض (authorization) الأخرى، يمكنك تمرير اسم صنف (class) إلى الـ directives `@can` و`@cannot` إذا كان الإجراء لا يتطلب نسخة (instance) من model:
 
 ```blade
 @can('create', App\Models\Post::class)
@@ -795,7 +795,7 @@ Route::post('/post', function () {
 <a name="supplying-additional-context"></a>
 ### تمرير سياق إضافي
 
-عند تفويض الإجراءات باستخدام السياسات، يمكنك تمرير مصفوفة وسيطًا ثانيًا إلى دوال التفويض والدوال المساعدة المختلفة. وسيُستخدم العنصر الأول في المصفوفة لتحديد السياسة التي ينبغي استدعاؤها، بينما تُمرَّر بقية عناصر المصفوفة معاملات إلى تابع السياسة ويمكن استخدامها سياقًا إضافيًا عند اتخاذ قرارات التفويض. فمثلًا، لنتأمل تعريف التابع التالي في `PostPolicy` الذي يتضمن معاملًا إضافيًا هو `$category`:
+عند تفويض (authorization) الإجراءات باستخدام الـ policies، يمكنك تمرير مصفوفة (array) وسيطًا (argument) ثانيًا إلى دوال (function) التفويض والـ helpers المختلفة. وسيُستخدم العنصر الأول في المصفوفة لتحديد الـ policy الذي ينبغي استدعاؤه، بينما تُمرَّر بقية عناصر المصفوفة معاملات (parameter) إلى دالة (method) الـ policy ويمكن استخدامها سياقًا إضافيًا عند اتخاذ قرارات التفويض. فمثلًا، لنتأمل تعريف الدالة التالية في `PostPolicy` التي تتضمن معاملًا إضافيًا هو `$category`:
 
 ```php
 /**
@@ -808,7 +808,7 @@ public function update(User $user, Post $post, int $category): bool
 }
 ```
 
-وعند محاولة معرفة ما إذا كان المستخدم المصادَق عليه يستطيع تحديث منشور معيّن، يمكننا استدعاء تابع السياسة هذا كما يلي:
+وعند محاولة معرفة ما إذا كان المستخدم المصادَق عليه يستطيع تحديث منشور معيّن، يمكننا استدعاء دالة الـ policy هذه كما يلي:
 
 ```php
 /**
@@ -829,9 +829,9 @@ public function update(Request $request, Post $post): RedirectResponse
 <a name="authorization-and-inertia"></a>
 ## التفويض وInertia
 
-مع أن التفويض يجب أن يُعالَج دائمًا على الخادم، كثيرًا ما يكون من المفيد تزويد تطبيق الواجهة الأمامية ببيانات التفويض ليصيّر واجهة المستخدم في تطبيقك بشكل صحيح. ولا يحدّد Laravel اصطلاحًا إلزاميًا لإتاحة معلومات التفويض لواجهة أمامية تعمل بـInertia.
+مع أن التفويض (authorization) يجب أن يُعالَج دائمًا على الخادم (server)، كثيرًا ما يكون من المفيد تزويد تطبيق الـ frontend ببيانات التفويض ليعمل render لواجهة المستخدم في تطبيقك بشكل صحيح. ولا يحدّد Laravel اصطلاحًا إلزاميًا لإتاحة معلومات التفويض لـ frontend يعمل بـ Inertia.
 
-ومع ذلك، إذا كنت تستخدم إحدى [حزم البداية (starter kits)](/docs/{{version}}/starter-kits) المبنية على Inertia في Laravel، فإن تطبيقك يحتوي بالفعل على البرمجية الوسيطة `HandleInertiaRequests`. وداخل التابع `share` في هذه البرمجية الوسيطة، يمكنك إرجاع بيانات مشتركة تُتاح لجميع صفحات Inertia في تطبيقك. ويمكن أن تكون هذه البيانات المشتركة موضعًا مريحًا لتعريف معلومات التفويض الخاصة بالمستخدم:
+ومع ذلك، إذا كنت تستخدم إحدى [الـ starter kits](/docs/{{version}}/starter-kits) المبنية على Inertia في Laravel، فإن تطبيقك يحتوي بالفعل على الـ middleware `HandleInertiaRequests`. وداخل الدالة `share` في هذا الـ middleware، يمكنك إرجاع بيانات مشتركة تُتاح لجميع صفحات Inertia في تطبيقك. ويمكن أن تكون هذه البيانات المشتركة موضعًا مريحًا لتعريف معلومات التفويض الخاصة بالمستخدم:
 
 ```php
 <?php

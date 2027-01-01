@@ -1,33 +1,33 @@
-# البرمجيات الوسيطة (Middleware)
+# الـ middleware
 
 - [مقدمة](#introduction)
-- [تعريف البرمجيات الوسيطة](#defining-middleware)
-- [تسجيل البرمجيات الوسيطة](#registering-middleware)
-    - [البرمجيات الوسيطة العامة](#global-middleware)
-    - [تعيين البرمجيات الوسيطة للمسارات](#assigning-middleware-to-routes)
-    - [مجموعات البرمجيات الوسيطة](#middleware-groups)
-    - [الأسماء المستعارة للبرمجيات الوسيطة](#middleware-aliases)
-    - [ترتيب البرمجيات الوسيطة](#sorting-middleware)
-- [معاملات البرمجيات الوسيطة](#middleware-parameters)
-- [البرمجيات الوسيطة القابلة للإنهاء](#terminable-middleware)
+- [تعريف الـ middleware](#defining-middleware)
+- [تسجيل الـ middleware](#registering-middleware)
+    - [الـ middleware العام](#global-middleware)
+    - [تعيين الـ middleware للـ routes](#assigning-middleware-to-routes)
+    - [الـ middleware groups](#middleware-groups)
+    - [الأسماء المستعارة للـ middleware](#middleware-aliases)
+    - [ترتيب الـ middleware](#sorting-middleware)
+- [معاملات الـ middleware](#middleware-parameters)
+- [الـ middleware القابل للإنهاء](#terminable-middleware)
 
 <a name="introduction"></a>
 ## مقدمة
 
-توفّر البرمجيات الوسيطة (middleware) آلية مريحة لفحص طلبات HTTP الداخلة إلى تطبيقك وتصفيتها. فعلى سبيل المثال، يتضمن Laravel برمجية وسيطة تتحقق من أن مستخدم تطبيقك مصادَق عليه. فإذا لم يكن المستخدم مصادَقًا عليه، فإن البرمجية الوسيطة ستعيد توجيهه إلى شاشة تسجيل الدخول في تطبيقك. أما إذا كان مصادَقًا عليه، فستسمح البرمجية الوسيطة للطلب بمتابعة طريقه داخل التطبيق.
+توفّر الـ middleware آلية مريحة لفحص طلبات (request) HTTP الداخلة إلى تطبيقك وتصفيتها. فعلى سبيل المثال، يتضمن Laravel middleware يتحقق من أن مستخدم تطبيقك مصادَق عليه. فإذا لم يكن المستخدم مصادَقًا عليه، فإن الـ middleware سيعمل redirect للمستخدم إلى شاشة تسجيل الدخول في تطبيقك. أما إذا كان مصادَقًا عليه، فسيسمح الـ middleware للطلب بمتابعة طريقه داخل التطبيق.
 
-يمكن كتابة برمجيات وسيطة إضافية لأداء مهام متنوعة غير المصادقة. فمثلًا، قد تدوّن برمجية وسيطة خاصة بالسجلات (logging) جميع الطلبات الواردة إلى تطبيقك. ويتضمن Laravel عددًا من البرمجيات الوسيطة، منها برمجيات المصادقة والحماية من CSRF؛ أما البرمجيات الوسيطة التي يعرّفها المستخدم فتوجد عادةً في المجلد `app/Http/Middleware` في تطبيقك.
+يمكن كتابة middleware إضافية لأداء مهام متنوعة غير المصادقة (authentication). فمثلًا، قد يدوّن middleware خاص بالسجلات جميع الطلبات الواردة إلى تطبيقك. ويتضمن Laravel عددًا من الـ middleware، منها الـ middleware الخاصة بالمصادقة والحماية من CSRF؛ أما الـ middleware التي يعرّفها المستخدم فتوجد عادةً في المجلد `app/Http/Middleware` في تطبيقك.
 
 <a name="defining-middleware"></a>
-## تعريف البرمجيات الوسيطة
+## تعريف الـ middleware
 
-لإنشاء برمجية وسيطة جديدة، استخدم أمر Artisan `make:middleware`:
+لإنشاء middleware جديد، استخدم أمر Artisan `make:middleware`:
 
 ```shell
 php artisan make:middleware EnsureTokenIsValid
 ```
 
-سيضع هذا الأمر صنفًا جديدًا باسم `EnsureTokenIsValid` في المجلد `app/Http/Middleware`. في هذه البرمجية الوسيطة، لن نسمح بالوصول إلى المسار (route) إلا إذا طابق المدخل `token` المرسل قيمة محددة. وإلا فسنعيد توجيه المستخدمين إلى URI `/home`:
+سيضع هذا الأمر صنفًا (class) جديدًا باسم `EnsureTokenIsValid` في المجلد `app/Http/Middleware`. في هذا الـ middleware، لن نسمح بالوصول إلى الـ route إلا إذا طابق المدخل `token` المرسل قيمة محددة. وإلا فسنعمل redirect للمستخدمين إلى الـ URI `/home`:
 
 ```php
 <?php
@@ -56,17 +56,17 @@ class EnsureTokenIsValid
 }
 ```
 
-كما ترى، إذا لم يطابق `token` المعطى رمزنا السري، فإن البرمجية الوسيطة ستُرجع إعادة توجيه HTTP إلى العميل؛ وإلا فسيتابع الطلب طريقه داخل التطبيق. ولتمرير الطلب إلى الطبقات الأعمق في التطبيق (أي السماح للبرمجية الوسيطة بـ«المرور»)، يجب أن تستدعي دالة رد النداء (callback) `$next` وتمرّر إليها `$request`.
+كما ترى، إذا لم يطابق `token` المعطى الـ token السري الخاص بنا، فإن الـ middleware سيُرجع HTTP redirect إلى العميل (client)؛ وإلا فسيتابع الطلب (request) طريقه داخل التطبيق. ولتمرير الطلب إلى الطبقات الأعمق في التطبيق (أي السماح للـ middleware بـ«المرور»)، يجب أن تستدعي الـ callback `$next` وتمرّر إليه `$request`.
 
-من الأفضل تخيّل البرمجية الوسيطة على أنها سلسلة من «الطبقات» التي يجب أن تعبرها طلبات HTTP قبل أن تصل إلى تطبيقك. ويمكن لكل طبقة أن تفحص الطلب، بل أن ترفضه كليًا.
+من الأفضل تخيّل الـ middleware على أنه سلسلة من «الطبقات» التي يجب أن تعبرها طلبات HTTP قبل أن تصل إلى تطبيقك. ويمكن لكل طبقة أن تفحص الطلب، بل أن ترفضه كليًا.
 
 > [!NOTE]
-> تُستخرج جميع البرمجيات الوسيطة عبر [حاوية الخدمات](/docs/{{version}}/container) (service container)، لذا يمكنك تحديد نوع (type-hint) أي تبعيات تحتاج إليها في الدالة البانية (constructor) لأي برمجية وسيطة.
+> تُستخرج جميع الـ middleware من الـ [service container](/docs/{{version}}/container)، لذا يمكنك تحديد نوع (type-hint) أي dependencies تحتاج إليها في الـ constructor الخاص بأي middleware.
 
 <a name="middleware-and-responses"></a>
-#### البرمجيات الوسيطة والاستجابات
+#### الـ middleware والاستجابات
 
-بالطبع، يمكن للبرمجية الوسيطة أن تؤدي مهام قبل تمرير الطلب إلى الطبقات الأعمق في التطبيق أو بعده. فعلى سبيل المثال، ستؤدي البرمجية الوسيطة التالية مهمة ما **قبل** أن يعالج التطبيق الطلب:
+بالطبع، يمكن للـ middleware أن يؤدي مهام قبل تمرير الطلب (request) إلى الطبقات الأعمق في التطبيق أو بعده. فعلى سبيل المثال، سيؤدي الـ middleware التالي مهمة ما **قبل** أن يعالج التطبيق الطلب:
 
 ```php
 <?php
@@ -88,7 +88,7 @@ class BeforeMiddleware
 }
 ```
 
-أما هذه البرمجية الوسيطة فستؤدي مهمتها **بعد** أن يعالج التطبيق الطلب:
+أما هذا الـ middleware فسيؤدي مهمته **بعد** أن يعالج التطبيق الطلب:
 
 ```php
 <?php
@@ -113,12 +113,12 @@ class AfterMiddleware
 ```
 
 <a name="registering-middleware"></a>
-## تسجيل البرمجيات الوسيطة
+## تسجيل الـ middleware
 
 <a name="global-middleware"></a>
-### البرمجيات الوسيطة العامة
+### الـ middleware العام
 
-إذا أردت أن تعمل برمجية وسيطة في كل طلب HTTP إلى تطبيقك، فيمكنك إضافتها إلى مكدّس البرمجيات الوسيطة العامة في الملف `bootstrap/app.php` في تطبيقك:
+إذا أردت أن يعمل middleware في كل طلب (request) HTTP إلى تطبيقك، فيمكنك إضافته إلى الـ stack الخاص بالـ middleware العام في الملف `bootstrap/app.php` في تطبيقك:
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -128,9 +128,9 @@ use App\Http\Middleware\EnsureTokenIsValid;
 })
 ```
 
-الكائن `$middleware` الذي تتلقاه الدالة المغلقة (closure) الممرَّرة إلى `withMiddleware` هو نسخة من `Illuminate\Foundation\Configuration\Middleware`، وهو مسؤول عن إدارة البرمجيات الوسيطة المعيّنة لمسارات تطبيقك. يضيف التابع `append` البرمجية الوسيطة إلى نهاية قائمة البرمجيات الوسيطة العامة. وإذا أردت إضافة برمجية وسيطة إلى بداية القائمة، فاستخدم التابع `prepend`.
+الكائن `$middleware` الذي يتلقاه الـ closure الممرَّر إلى `withMiddleware` هو نسخة (instance) من `Illuminate\Foundation\Configuration\Middleware`، وهو مسؤول عن إدارة الـ middleware المعيّنة للـ routes في تطبيقك. تضيف الدالة `append` الـ middleware إلى نهاية قائمة الـ middleware العام. وإذا أردت إضافة middleware إلى بداية القائمة، فاستخدم الدالة `prepend`.
 
-وإذا احتاجت برمجية وسيطة إلى العمل عند موضع محدد في مكدّس البرمجيات الوسيطة العامة الافتراضي في Laravel، فيمكنك استخدام التابعين `insertBefore` و`insertAfter`. يقبل كلا التابعين البرمجية الوسيطة الموجودة في المكدّس التي تريد تحديد الموضع بالنسبة إليها، متبوعةً بالبرمجية الوسيطة التي تريد إدراجها:
+وإذا احتاج middleware إلى العمل عند موضع محدد في الـ stack الافتراضي الخاص بالـ middleware العام في Laravel، فيمكنك استخدام الدالتين `insertBefore` و`insertAfter`. تقبل كلتا الدالتين الـ middleware الموجود في الـ stack الذي تريد تحديد الموضع بالنسبة إليه، متبوعًا بالـ middleware الذي تريد إدراجه:
 
 ```php
 use App\Http\Middleware\SanitizeInput;
@@ -145,15 +145,15 @@ use Illuminate\Http\Middleware\TrustProxies;
 })
 ```
 
-ويمكنك أيضًا تمرير مصفوفة من البرمجيات الوسيطة وسيطًا ثانيًا لأي من التابعين.
+ويمكنك أيضًا تمرير مصفوفة (array) من الـ middleware وسيطًا (argument) ثانيًا لأي من الدالتين.
 
 > [!WARNING]
-> إذا لم تكن البرمجية الوسيطة التي تحدد الموضع بالنسبة إليها جزءًا من مكدّس البرمجيات الوسيطة العامة، فلن يُدرَج شيء.
+> إذا لم يكن الـ middleware الذي تحدد الموضع بالنسبة إليه جزءًا من الـ stack الخاص بالـ middleware العام، فلن يُدرَج شيء.
 
 <a name="manually-managing-laravels-default-global-middleware"></a>
-#### إدارة البرمجيات الوسيطة العامة الافتراضية في Laravel يدويًا
+#### إدارة الـ middleware العام الافتراضي في Laravel يدويًا
 
-إذا أردت إدارة مكدّس البرمجيات الوسيطة العامة في Laravel يدويًا، فيمكنك تمرير المكدّس الافتراضي للبرمجيات الوسيطة العامة في Laravel إلى التابع `use`. بعد ذلك يمكنك تعديل المكدّس الافتراضي حسب الحاجة:
+إذا أردت إدارة الـ stack الخاص بالـ middleware العام في Laravel يدويًا، فيمكنك تمرير الـ stack الافتراضي للـ middleware العام في Laravel إلى الدالة `use`. بعد ذلك يمكنك تعديل الـ stack الافتراضي حسب الحاجة:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -172,9 +172,9 @@ use Illuminate\Http\Middleware\TrustProxies;
 ```
 
 <a name="assigning-middleware-to-routes"></a>
-### تعيين البرمجيات الوسيطة للمسارات
+### تعيين الـ middleware للـ routes
 
-إذا أردت تعيين برمجيات وسيطة لمسارات محددة، فيمكنك استدعاء التابع `middleware` عند تعريف المسار:
+إذا أردت تعيين middleware لـ routes محددة، فيمكنك استدعاء الدالة `middleware` عند تعريف الـ route:
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -184,7 +184,7 @@ Route::get('/profile', function () {
 })->middleware(EnsureTokenIsValid::class);
 ```
 
-ويمكنك تعيين عدة برمجيات وسيطة للمسار بتمرير مصفوفة من أسماء البرمجيات الوسيطة إلى التابع `middleware`:
+ويمكنك تعيين عدة middleware للـ route بتمرير مصفوفة (array) من أسماء الـ middleware إلى الدالة `middleware`:
 
 ```php
 Route::get('/', function () {
@@ -193,9 +193,9 @@ Route::get('/', function () {
 ```
 
 <a name="excluding-middleware"></a>
-#### استثناء البرمجيات الوسيطة
+#### استثناء الـ middleware
 
-عند تعيين برمجيات وسيطة لمجموعة مسارات، قد تحتاج أحيانًا إلى منع تطبيق البرمجية الوسيطة على مسار بعينه داخل المجموعة. ويمكنك ذلك باستخدام التابع `withoutMiddleware`:
+عند تعيين middleware لمجموعة routes، قد تحتاج أحيانًا إلى منع تطبيق الـ middleware على route بعينه داخل المجموعة. ويمكنك ذلك باستخدام الدالة `withoutMiddleware`:
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -211,7 +211,7 @@ Route::middleware([EnsureTokenIsValid::class])->group(function () {
 });
 ```
 
-ويمكنك أيضًا استثناء مجموعة معيّنة من البرمجيات الوسيطة من [مجموعة](/docs/{{version}}/routing#route-groups) كاملة من تعريفات المسارات:
+ويمكنك أيضًا استثناء مجموعة معيّنة من الـ middleware من [مجموعة](/docs/{{version}}/routing#route-groups) كاملة من تعريفات الـ routes:
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -223,12 +223,12 @@ Route::withoutMiddleware([EnsureTokenIsValid::class])->group(function () {
 });
 ```
 
-لا يستطيع التابع `withoutMiddleware` إلا إزالة البرمجيات الوسيطة الخاصة بالمسارات، ولا ينطبق على [البرمجيات الوسيطة العامة](#global-middleware).
+لا تستطيع الدالة `withoutMiddleware` إلا إزالة الـ middleware الخاصة بالـ routes، ولا تنطبق على [الـ middleware العام](#global-middleware).
 
 <a name="middleware-groups"></a>
-### مجموعات البرمجيات الوسيطة
+### الـ middleware groups
 
-قد ترغب أحيانًا في تجميع عدة برمجيات وسيطة تحت مفتاح واحد ليسهل تعيينها للمسارات. ويمكنك ذلك باستخدام التابع `appendToGroup` في الملف `bootstrap/app.php` في تطبيقك:
+قد ترغب أحيانًا في تجميع عدة middleware تحت مفتاح واحد ليسهل تعيينها للـ routes. ويمكنك ذلك باستخدام الدالة `appendToGroup` في الملف `bootstrap/app.php` في تطبيقك:
 
 ```php
 use App\Http\Middleware\First;
@@ -247,7 +247,7 @@ use App\Http\Middleware\Second;
 })
 ```
 
-يمكن تعيين مجموعات البرمجيات الوسيطة للمسارات وإجراءات المتحكّمات (controllers) بالصياغة نفسها المستخدمة مع البرمجيات الوسيطة الفردية:
+يمكن تعيين الـ middleware groups للـ routes والـ controller actions بالصياغة (syntax) نفسها المستخدمة مع الـ middleware الفردية:
 
 ```php
 Route::get('/', function () {
@@ -260,13 +260,13 @@ Route::middleware(['group-name'])->group(function () {
 ```
 
 <a name="laravels-default-middleware-groups"></a>
-#### مجموعات البرمجيات الوسيطة الافتراضية في Laravel
+#### الـ middleware groups الافتراضية في Laravel
 
-يتضمن Laravel مجموعتين جاهزتين من البرمجيات الوسيطة هما `web` و`api`، وتحتويان على برمجيات وسيطة شائعة قد ترغب في تطبيقها على مسارات الويب ومسارات API. تذكّر أن Laravel يطبّق هاتين المجموعتين تلقائيًا على الملفين المقابلين `routes/web.php` و`routes/api.php`:
+يتضمن Laravel middleware groups جاهزة هي `web` و`api`، وتحتوي على middleware شائعة قد ترغب في تطبيقها على الـ routes الخاصة بالويب والـ API. تذكّر أن Laravel يطبّق هذه الـ middleware groups تلقائيًا على الملفين المقابلين `routes/web.php` و`routes/api.php`:
 
 <div class="overflow-auto">
 
-| مجموعة البرمجيات الوسيطة `web`                            |
+| الـ middleware group `web`                                |
 | --------------------------------------------------------- |
 | `Illuminate\Cookie\Middleware\EncryptCookies`             |
 | `Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse` |
@@ -279,13 +279,13 @@ Route::middleware(['group-name'])->group(function () {
 
 <div class="overflow-auto">
 
-| مجموعة البرمجيات الوسيطة `api`                     |
+| الـ middleware group `api`                         |
 | -------------------------------------------------- |
 | `Illuminate\Routing\Middleware\SubstituteBindings` |
 
 </div>
 
-إذا أردت إضافة برمجيات وسيطة إلى نهاية هاتين المجموعتين أو بدايتهما، فيمكنك استخدام التابعين `web` و`api` في الملف `bootstrap/app.php` في تطبيقك. والتابعان `web` و`api` بديلان مريحان للتابع `appendToGroup`:
+إذا أردت إضافة middleware إلى نهاية هذه الـ middleware groups أو بدايتها، فيمكنك استخدام الدالتين `web` و`api` في الملف `bootstrap/app.php` في تطبيقك. والدالتان `web` و`api` بديلتان مريحتان للدالة `appendToGroup`:
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -302,7 +302,7 @@ use App\Http\Middleware\EnsureUserIsSubscribed;
 })
 ```
 
-بل يمكنك استبدال أحد عناصر مجموعات البرمجيات الوسيطة الافتراضية في Laravel ببرمجية وسيطة مخصصة كتبتها بنفسك:
+بل يمكنك استبدال أحد عناصر الـ middleware groups الافتراضية في Laravel بـ middleware مخصص كتبته بنفسك:
 
 ```php
 use App\Http\Middleware\StartCustomSession;
@@ -313,7 +313,7 @@ $middleware->web(replace: [
 ]);
 ```
 
-أو يمكنك إزالة برمجية وسيطة بالكامل:
+أو يمكنك إزالة middleware بالكامل:
 
 ```php
 $middleware->web(remove: [
@@ -321,7 +321,7 @@ $middleware->web(remove: [
 ]);
 ```
 
-وإذا احتجت إلى أن تعمل برمجية وسيطة عند موضع معيّن داخل مجموعة، فيمكنك استخدام التابعين `insertBeforeInGroup` و`insertAfterInGroup`:
+وإذا احتجت إلى أن يعمل middleware عند موضع معيّن داخل مجموعة، فيمكنك استخدام الدالتين `insertBeforeInGroup` و`insertAfterInGroup`:
 
 ```php
 use App\Http\Middleware\EnsureUserIsSubscribed;
@@ -331,9 +331,9 @@ $middleware->insertAfterInGroup('web', StartSession::class, EnsureUserIsSubscrib
 ```
 
 <a name="manually-managing-laravels-default-middleware-groups"></a>
-#### إدارة مجموعات البرمجيات الوسيطة الافتراضية في Laravel يدويًا
+#### إدارة الـ middleware groups الافتراضية في Laravel يدويًا
 
-إذا أردت إدارة جميع البرمجيات الوسيطة داخل مجموعتي `web` و`api` الافتراضيتين في Laravel يدويًا، فيمكنك إعادة تعريف المجموعتين بالكامل. يعرّف المثال أدناه مجموعتي `web` و`api` ببرمجياتهما الوسيطة الافتراضية، مما يتيح لك تخصيصها حسب الحاجة:
+إذا أردت إدارة جميع الـ middleware داخل الـ middleware groups الافتراضية `web` و`api` في Laravel يدويًا، فيمكنك إعادة تعريف المجموعتين بالكامل. يعرّف المثال أدناه الـ middleware groups `web` و`api` بالـ middleware الافتراضية الخاصة بهما، مما يتيح لك تخصيصها حسب الحاجة:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -356,12 +356,12 @@ $middleware->insertAfterInGroup('web', StartSession::class, EnsureUserIsSubscrib
 ```
 
 > [!NOTE]
-> افتراضيًا، يطبّق الملف `bootstrap/app.php` مجموعتي `web` و`api` تلقائيًا على الملفين المقابلين `routes/web.php` و`routes/api.php` في تطبيقك.
+> افتراضيًا، يطبّق الملف `bootstrap/app.php` الـ middleware groups `web` و`api` تلقائيًا على الملفين المقابلين `routes/web.php` و`routes/api.php` في تطبيقك.
 
 <a name="middleware-aliases"></a>
-### الأسماء المستعارة للبرمجيات الوسيطة
+### الأسماء المستعارة للـ middleware
 
-يمكنك تعيين أسماء مستعارة للبرمجيات الوسيطة في الملف `bootstrap/app.php` في تطبيقك. تتيح لك الأسماء المستعارة تعريف اسم مستعار قصير لصنف برمجية وسيطة معيّنة، وهو أمر مفيد خاصةً للبرمجيات الوسيطة ذات أسماء الأصناف الطويلة:
+يمكنك تعيين أسماء مستعارة (alias) للـ middleware في الملف `bootstrap/app.php` في تطبيقك. تتيح لك الأسماء المستعارة تعريف اسم مستعار قصير لصنف (class) middleware معيّن، وهو أمر مفيد خاصةً للـ middleware ذات أسماء الأصناف الطويلة:
 
 ```php
 use App\Http\Middleware\EnsureUserIsSubscribed;
@@ -373,7 +373,7 @@ use App\Http\Middleware\EnsureUserIsSubscribed;
 })
 ```
 
-وبعد تعريف الاسم المستعار للبرمجية الوسيطة في الملف `bootstrap/app.php` في تطبيقك، يمكنك استخدامه عند تعيين البرمجية الوسيطة للمسارات:
+وبعد تعريف الاسم المستعار للـ middleware في الملف `bootstrap/app.php` في تطبيقك، يمكنك استخدامه عند تعيين الـ middleware للـ routes:
 
 ```php
 Route::get('/profile', function () {
@@ -381,11 +381,11 @@ Route::get('/profile', function () {
 })->middleware('subscribed');
 ```
 
-لتسهيل الاستخدام، لبعض البرمجيات الوسيطة المضمّنة في Laravel أسماء مستعارة افتراضيًا. فمثلًا، البرمجية الوسيطة `auth` هي اسم مستعار للبرمجية الوسيطة `Illuminate\Auth\Middleware\Authenticate`. وفيما يلي قائمة بالأسماء المستعارة الافتراضية للبرمجيات الوسيطة:
+لتسهيل الاستخدام، لبعض الـ middleware المضمّنة في Laravel أسماء مستعارة افتراضيًا. فمثلًا، الـ middleware `auth` هو اسم مستعار للـ middleware `Illuminate\Auth\Middleware\Authenticate`. وفيما يلي قائمة بالأسماء المستعارة الافتراضية للـ middleware:
 
 <div class="overflow-auto">
 
-| الاسم المستعار     | البرمجية الوسيطة                                                                                              |
+| الاسم المستعار     | الـ middleware                                                                                                |
 | ------------------ | ------------------------------------------------------------------------------------------------------------- |
 | `auth`             | `Illuminate\Auth\Middleware\Authenticate`                                                                     |
 | `auth.basic`       | `Illuminate\Auth\Middleware\AuthenticateWithBasicAuth`                                                        |
@@ -403,9 +403,9 @@ Route::get('/profile', function () {
 </div>
 
 <a name="sorting-middleware"></a>
-### ترتيب البرمجيات الوسيطة
+### ترتيب الـ middleware
 
-في حالات نادرة، قد تحتاج إلى أن تُنفَّذ برمجياتك الوسيطة بترتيب معيّن بينما لا يمكنك التحكم في ترتيبها عند تعيينها للمسار. في هذه الحالات، يمكنك تحديد أولوية برمجياتك الوسيطة باستخدام التابع `priority` في الملف `bootstrap/app.php` في تطبيقك:
+في حالات نادرة، قد تحتاج إلى أن تُنفَّذ الـ middleware لديك بترتيب معيّن بينما لا يمكنك التحكم في ترتيبها عند تعيينها للـ route. في هذه الحالات، يمكنك تحديد أولوية الـ middleware لديك باستخدام الدالة `priority` في الملف `bootstrap/app.php` في تطبيقك:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -426,7 +426,7 @@ Route::get('/profile', function () {
 })
 ```
 
-وإذا أردت إضافة برمجيات وسيطة إلى قائمة الأولويات الحالية دون استبدالها، فيمكنك استخدام التابع `prependToPriorityList` أو `appendToPriorityList`. يُدرج التابع `prependToPriorityList` البرمجية الوسيطة المعطاة قبل برمجية وسيطة أخرى، بينما يُدرجها التابع `appendToPriorityList` بعد برمجية وسيطة أخرى:
+وإذا أردت إضافة middleware إلى قائمة الأولويات الحالية دون استبدالها، فيمكنك استخدام الدالة `prependToPriorityList` أو `appendToPriorityList`. تُدرج الدالة `prependToPriorityList` الـ middleware المعطى قبل middleware آخر، بينما تُدرجه الدالة `appendToPriorityList` بعد middleware آخر:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -442,14 +442,14 @@ Route::get('/profile', function () {
 })
 ```
 
-ويمكن أيضًا أن يكون كل من الوسيطين `before` و`after` مصفوفة من أصناف البرمجيات الوسيطة.
+ويمكن أيضًا أن يكون كل من الوسيطين (argument) `before` و`after` مصفوفة (array) من أصناف (class) الـ middleware.
 
 <a name="middleware-parameters"></a>
-## معاملات البرمجيات الوسيطة
+## معاملات الـ middleware
 
-يمكن للبرمجيات الوسيطة أيضًا أن تستقبل معاملات إضافية. فمثلًا، إذا احتاج تطبيقك إلى التحقق من أن المستخدم المصادَق عليه يملك «دورًا» معيّنًا قبل تنفيذ إجراء معيّن، فيمكنك إنشاء برمجية وسيطة `EnsureUserHasRole` تستقبل اسم الدور وسيطًا إضافيًا.
+يمكن للـ middleware أيضًا أن تستقبل معاملات (parameter) إضافية. فمثلًا، إذا احتاج تطبيقك إلى التحقق من أن المستخدم المصادَق عليه يملك «دورًا» معيّنًا قبل تنفيذ إجراء معيّن، فيمكنك إنشاء middleware `EnsureUserHasRole` يستقبل اسم الدور وسيطًا (argument) إضافيًا.
 
-تُمرَّر معاملات البرمجية الوسيطة الإضافية إلى البرمجية الوسيطة بعد الوسيط `$next`:
+تُمرَّر معاملات الـ middleware الإضافية إلى الـ middleware بعد الوسيط `$next`:
 
 ```php
 <?php
@@ -478,7 +478,7 @@ class EnsureUserHasRole
 }
 ```
 
-ويمكن تحديد معاملات البرمجية الوسيطة عند تعريف المسار بفصل اسم البرمجية الوسيطة عن المعاملات بالنقطتين `:`:
+ويمكن تحديد معاملات الـ middleware عند تعريف الـ route بفصل اسم الـ middleware عن المعاملات بالنقطتين `:`:
 
 ```php
 use App\Http\Middleware\EnsureUserHasRole;
@@ -497,9 +497,9 @@ Route::put('/post/{id}', function (string $id) {
 ```
 
 <a name="terminable-middleware"></a>
-## البرمجيات الوسيطة القابلة للإنهاء
+## الـ middleware القابل للإنهاء
 
-قد تحتاج البرمجية الوسيطة أحيانًا إلى أداء عمل ما بعد إرسال استجابة HTTP إلى المتصفح. فإذا عرّفت التابع `terminate` في برمجيتك الوسيطة وكان خادم الويب لديك يستخدم [FastCGI](https://www.php.net/manual/en/install.fpm.php)، فسيُستدعى التابع `terminate` تلقائيًا بعد إرسال الاستجابة إلى المتصفح:
+قد يحتاج الـ middleware أحيانًا إلى أداء عمل ما بعد إرسال استجابة (response) HTTP إلى المتصفح. فإذا عرّفت الدالة `terminate` في الـ middleware لديك وكان خادم (server) الويب لديك يستخدم [FastCGI](https://www.php.net/manual/en/install.fpm.php)، فستُستدعى الدالة `terminate` تلقائيًا بعد إرسال الاستجابة إلى المتصفح:
 
 ```php
 <?php
@@ -532,9 +532,9 @@ class TerminatingMiddleware
 }
 ```
 
-يجب أن يستقبل التابع `terminate` الطلب والاستجابة معًا. وبعد تعريف برمجية وسيطة قابلة للإنهاء، ينبغي أن تضيفها إلى قائمة المسارات أو إلى البرمجيات الوسيطة العامة في الملف `bootstrap/app.php` في تطبيقك.
+يجب أن تستقبل الدالة `terminate` الطلب (request) والاستجابة معًا. وبعد تعريف middleware قابل للإنهاء (terminable)، ينبغي أن تضيفه إلى قائمة الـ routes أو إلى الـ middleware العام في الملف `bootstrap/app.php` في تطبيقك.
 
-وعند استدعاء التابع `terminate` في برمجيتك الوسيطة، سيستخرج Laravel نسخة جديدة من البرمجية الوسيطة من [حاوية الخدمات](/docs/{{version}}/container). وإذا أردت استخدام نسخة البرمجية الوسيطة نفسها عند استدعاء التابعين `handle` و`terminate`، فسجّل البرمجية الوسيطة في الحاوية باستخدام التابع `singleton` الخاص بها. وينبغي عادةً فعل ذلك في التابع `register` في `AppServiceProvider`:
+وعند استدعاء الدالة `terminate` في الـ middleware لديك، سيستخرج Laravel نسخة (instance) جديدة من الـ middleware من الـ [service container](/docs/{{version}}/container). وإذا أردت استخدام نسخة الـ middleware نفسها عند استدعاء الدالتين `handle` و`terminate`، فسجّل الـ middleware في الـ container باستخدام الدالة `singleton` الخاصة به. وينبغي عادةً فعل ذلك في الدالة `register` في `AppServiceProvider`:
 
 ```php
 use App\Http\Middleware\TerminatingMiddleware;

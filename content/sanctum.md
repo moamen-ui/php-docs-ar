@@ -4,28 +4,28 @@
     - [كيف يعمل](#how-it-works)
 - [التثبيت](#installation)
 - [الإعدادات](#configuration)
-    - [تجاوز النماذج الافتراضية](#overriding-default-models)
-- [مصادقة رموز API](#api-token-authentication)
-    - [إصدار رموز API](#issuing-api-tokens)
-    - [قدرات الرموز](#token-abilities)
-    - [حماية المسارات](#protecting-routes)
-    - [إلغاء الرموز](#revoking-tokens)
-    - [انتهاء صلاحية الرموز](#token-expiration)
+    - [تجاوز الـ models الافتراضية](#overriding-default-models)
+- [مصادقة الـ API tokens](#api-token-authentication)
+    - [إصدار الـ API tokens](#issuing-api-tokens)
+    - [الـ abilities الخاصة بالـ tokens](#token-abilities)
+    - [حماية الـ routes](#protecting-routes)
+    - [إلغاء الـ tokens](#revoking-tokens)
+    - [انتهاء صلاحية الـ tokens](#token-expiration)
 - [مصادقة SPA](#spa-authentication)
     - [الإعدادات](#spa-configuration)
     - [المصادقة](#spa-authenticating)
-    - [حماية المسارات](#protecting-spa-routes)
-    - [تفويض قنوات البث الخاصة](#authorizing-private-broadcast-channels)
+    - [حماية الـ routes](#protecting-spa-routes)
+    - [تفويض الـ broadcast channels الخاصة](#authorizing-private-broadcast-channels)
 - [مصادقة تطبيقات الجوال](#mobile-application-authentication)
-    - [إصدار رموز API](#issuing-mobile-api-tokens)
-    - [حماية المسارات](#protecting-mobile-api-routes)
-    - [إلغاء الرموز](#revoking-mobile-api-tokens)
+    - [إصدار الـ API tokens](#issuing-mobile-api-tokens)
+    - [حماية الـ routes](#protecting-mobile-api-routes)
+    - [إلغاء الـ tokens](#revoking-mobile-api-tokens)
 - [الاختبار](#testing)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يوفّر [Laravel Sanctum](https://github.com/laravel/sanctum) نظام مصادقة (authentication) خفيف الوزن للتطبيقات أحادية الصفحة (SPAs)، وتطبيقات الجوال، وواجهات API البسيطة القائمة على الرموز (tokens). ويتيح Sanctum لكل مستخدم في تطبيقك إنشاء عدة رموز API لحسابه. ويمكن منح هذه الرموز قدرات (abilities) / نطاقات (scopes) تحدّد الإجراءات المسموح للرموز بتنفيذها.
+يوفّر [Laravel Sanctum](https://github.com/laravel/sanctum) نظام مصادقة (authentication) خفيف الوزن للتطبيقات أحادية الصفحة (SPAs)، وتطبيقات الجوال، والـ APIs البسيطة القائمة على الـ tokens. ويتيح Sanctum لكل مستخدم في تطبيقك إنشاء عدة API tokens لحسابه. ويمكن منح هذه الـ tokens abilities / scopes تحدّد الإجراءات المسموح للـ tokens بتنفيذها.
 
 <a name="how-it-works"></a>
 ### كيف يعمل
@@ -33,23 +33,23 @@
 وُجد Laravel Sanctum لحل مشكلتين منفصلتين. لنناقش كلًا منهما قبل التعمق في المكتبة.
 
 <a name="how-it-works-api-tokens"></a>
-#### رموز API
+#### الـ API tokens
 
-أولًا، Sanctum حزمة بسيطة يمكنك استخدامها لإصدار رموز API لمستخدميك دون تعقيد OAuth. وهذه الميزة مستوحاة من GitHub وتطبيقات أخرى تصدر «رموز الوصول الشخصية» (personal access tokens). فعلى سبيل المثال، تخيّل أن «إعدادات الحساب» في تطبيقك تتضمن شاشة يمكن للمستخدم من خلالها إنشاء رمز API لحسابه. يمكنك استخدام Sanctum لإنشاء هذه الرموز وإدارتها. وعادةً تكون مدة صلاحية هذه الرموز طويلة جدًا (سنوات)، لكن يمكن للمستخدم إلغاؤها يدويًا في أي وقت.
+أولًا، Sanctum هو package بسيط يمكنك استخدامه لإصدار API tokens لمستخدميك دون تعقيد OAuth. وهذه الميزة مستوحاة من GitHub وتطبيقات أخرى تصدر «personal access tokens». فعلى سبيل المثال، تخيّل أن «إعدادات الحساب» في تطبيقك تتضمن شاشة يمكن للمستخدم من خلالها إنشاء API token لحسابه. يمكنك استخدام Sanctum لإنشاء هذه الـ tokens وإدارتها. وعادةً تكون مدة صلاحية هذه الـ tokens طويلة جدًا (سنوات)، لكن يمكن للمستخدم إلغاؤها يدويًا في أي وقت.
 
-يوفّر Laravel Sanctum هذه الميزة بتخزين رموز API الخاصة بالمستخدمين في جدول واحد في قاعدة البيانات، وبمصادقة طلبات HTTP الواردة عبر الترويسة `Authorization` التي ينبغي أن تحتوي على رمز API صالح.
+يوفّر Laravel Sanctum هذه الميزة بتخزين API tokens المستخدمين في جدول واحد في قاعدة البيانات، وبمصادقة (authentication) طلبات (request) HTTP الواردة عبر الـ header `Authorization` الذي ينبغي أن يحتوي على API token صالح.
 
 <a name="how-it-works-spa-authentication"></a>
 #### مصادقة SPA
 
-ثانيًا، وُجد Sanctum لتوفير طريقة بسيطة لمصادقة التطبيقات أحادية الصفحة (SPAs) التي تحتاج إلى التواصل مع API مبني على Laravel. وقد توجد هذه التطبيقات في المستودع نفسه الذي يحتوي تطبيق Laravel، أو في مستودع منفصل تمامًا، كتطبيق SPA منشأ باستخدام Next.js أو Nuxt.
+ثانيًا، وُجد Sanctum لتوفير طريقة بسيطة لمصادقة (authentication) التطبيقات أحادية الصفحة (SPAs) التي تحتاج إلى التواصل مع API مبني على Laravel. وقد توجد هذه التطبيقات في المستودع نفسه الذي يحتوي تطبيق Laravel، أو في مستودع منفصل تمامًا، كتطبيق SPA منشأ باستخدام Next.js أو Nuxt.
 
-ولا يستخدم Sanctum في هذه الميزة أي نوع من الرموز. وإنما يستخدم خدمات مصادقة الجلسة (session) القائمة على ملفات تعريف الارتباط (cookies) المدمجة في Laravel. وعادةً يستخدم Sanctum حارس (guard) المصادقة `web` في Laravel لتحقيق ذلك. وهذا يمنح مزايا الحماية من CSRF ومصادقة الجلسة، كما يحمي من تسرّب بيانات اعتماد المصادقة عبر XSS.
+ولا يستخدم Sanctum في هذه الميزة أي نوع من الـ tokens. وإنما يستخدم خدمات مصادقة الـ session القائمة على الـ cookies المدمجة في Laravel. وعادةً يستخدم Sanctum الـ guard `web` للمصادقة في Laravel لتحقيق ذلك. وهذا يمنح مزايا الحماية من CSRF ومصادقة الـ session، كما يحمي من تسرّب بيانات اعتماد المصادقة عبر XSS.
 
-لا يحاول Sanctum المصادقة باستخدام ملفات تعريف الارتباط إلا عندما يكون الطلب الوارد صادرًا من واجهة SPA الأمامية الخاصة بك. وعندما يفحص Sanctum طلب HTTP واردًا، فإنه يتحقق أولًا من وجود ملف تعريف ارتباط للمصادقة، وإذا لم يجده فسيفحص الترويسة `Authorization` بحثًا عن رمز API صالح.
+لا يحاول Sanctum المصادقة باستخدام الـ cookies إلا عندما يكون الطلب (request) الوارد صادرًا من واجهة SPA الأمامية الخاصة بك. وعندما يفحص Sanctum طلب HTTP واردًا، فإنه يتحقق أولًا من وجود cookie للمصادقة، وإذا لم يجده فسيفحص الـ header `Authorization` بحثًا عن API token صالح.
 
 > [!NOTE]
-> لا بأس إطلاقًا في استخدام Sanctum لمصادقة رموز API فقط أو لمصادقة SPA فقط. فاستخدامك Sanctum لا يعني أنك مضطر إلى استخدام الميزتين اللتين يقدمهما معًا.
+> لا بأس إطلاقًا في استخدام Sanctum لمصادقة الـ API tokens فقط أو لمصادقة SPA فقط. فاستخدامك Sanctum لا يعني أنك مضطر إلى استخدام الميزتين اللتين يقدمهما معًا.
 
 <a name="installation"></a>
 ## التثبيت
@@ -60,15 +60,15 @@
 php artisan install:api
 ```
 
-بعد ذلك، إذا كنت تنوي استخدام Sanctum لمصادقة SPA، فراجع قسم [مصادقة SPA](#spa-authentication) في هذا التوثيق.
+بعد ذلك، إذا كنت تنوي استخدام Sanctum لمصادقة (authentication) SPA، فراجع قسم [مصادقة SPA](#spa-authentication) في هذا التوثيق.
 
 <a name="configuration"></a>
 ## الإعدادات
 
 <a name="overriding-default-models"></a>
-### تجاوز النماذج الافتراضية
+### تجاوز الـ models الافتراضية
 
-مع أن ذلك غير مطلوب عادةً، يمكنك توسيع النموذج `PersonalAccessToken` الذي يستخدمه Sanctum داخليًا:
+مع أن ذلك غير مطلوب عادةً، يمكنك توسيع الـ model `PersonalAccessToken` الذي يستخدمه Sanctum داخليًا:
 
 ```php
 use Laravel\Sanctum\PersonalAccessToken as SanctumPersonalAccessToken;
@@ -79,7 +79,7 @@ class PersonalAccessToken extends SanctumPersonalAccessToken
 }
 ```
 
-بعد ذلك، يمكنك توجيه Sanctum إلى استخدام نموذجك المخصص عبر التابع `usePersonalAccessTokenModel` الذي يوفره Sanctum. وعادةً ينبغي استدعاء هذا التابع في التابع `boot` في الملف `AppServiceProvider` الخاص بتطبيقك:
+بعد ذلك، يمكنك توجيه Sanctum إلى استخدام الـ model المخصص لديك عبر الدالة `usePersonalAccessTokenModel` التي يوفرها Sanctum. وعادةً ينبغي استدعاء هذه الدالة في الدالة `boot` في الملف `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use App\Models\Sanctum\PersonalAccessToken;
@@ -95,17 +95,17 @@ public function boot(): void
 ```
 
 <a name="api-token-authentication"></a>
-## مصادقة رموز API
+## مصادقة الـ API tokens
 
 > [!NOTE]
-> لا ينبغي استخدام رموز API لمصادقة تطبيق SPA التابع لك (first-party). استخدم بدلًا من ذلك [ميزات مصادقة SPA](#spa-authentication) المدمجة في Sanctum.
+> لا ينبغي استخدام API tokens لمصادقة (authentication) تطبيق SPA التابع لك (first-party). استخدم بدلًا من ذلك [مصادقة SPA](#spa-authentication) المدمجة في Sanctum.
 
 <a name="issuing-api-tokens"></a>
-### إصدار رموز API
+### إصدار الـ API tokens
 
-يتيح لك Sanctum إصدار رموز API / رموز وصول شخصية يمكن استخدامها لمصادقة طلبات API إلى تطبيقك. وعند إجراء الطلبات باستخدام رموز API، ينبغي تضمين الرمز في الترويسة `Authorization` بوصفه رمز `Bearer`.
+يتيح لك Sanctum إصدار API tokens / personal access tokens يمكن استخدامها لمصادقة (authentication) طلبات (request) API إلى تطبيقك. وعند إجراء الطلبات باستخدام API tokens، ينبغي تضمين الـ token في الـ header `Authorization` بوصفه `Bearer` token.
 
-وللبدء في إصدار الرموز للمستخدمين، ينبغي أن يستخدم نموذج User لديك السمة (trait) `Laravel\Sanctum\HasApiTokens`:
+وللبدء في إصدار الـ tokens للمستخدمين، ينبغي أن يستخدم الـ model User لديك الـ trait `Laravel\Sanctum\HasApiTokens`:
 
 ```php
 use Laravel\Sanctum\HasApiTokens;
@@ -116,7 +116,7 @@ class User extends Authenticatable
 }
 ```
 
-لإصدار رمز، يمكنك استخدام التابع `createToken`. ويُرجع هذا التابع نسخة من `Laravel\Sanctum\NewAccessToken`. وتُجزَّأ رموز API باستخدام تجزئة SHA-256 قبل تخزينها في قاعدة بياناتك، لكن يمكنك الوصول إلى القيمة النصية الصريحة للرمز عبر الخاصية `plainTextToken` في نسخة `NewAccessToken`. وينبغي عرض هذه القيمة للمستخدم فور إنشاء الرمز:
+لإصدار الـ tokens، يمكنك استخدام الدالة `createToken`. وتُرجع هذه الدالة نسخة (instance) من `Laravel\Sanctum\NewAccessToken`. ويُعمل hash لـ API tokens باستخدام hashing SHA-256 قبل تخزينها في قاعدة بياناتك، لكن يمكنك الوصول إلى القيمة النصية الصريحة للـ token عبر الخاصية (property) `plainTextToken` في نسخة `NewAccessToken`. وينبغي عرض هذه القيمة للمستخدم فور إنشاء الـ token:
 
 ```php
 use Illuminate\Http\Request;
@@ -128,7 +128,7 @@ Route::post('/tokens/create', function (Request $request) {
 });
 ```
 
-يمكنك الوصول إلى جميع رموز المستخدم عبر علاقة Eloquent المسماة `tokens` التي توفرها السمة (trait) `HasApiTokens`:
+يمكنك الوصول إلى جميع tokens المستخدم عبر علاقة (relationship) Eloquent المسماة `tokens` التي يوفرها الـ trait `HasApiTokens`:
 
 ```php
 foreach ($user->tokens as $token) {
@@ -137,15 +137,15 @@ foreach ($user->tokens as $token) {
 ```
 
 <a name="token-abilities"></a>
-### قدرات الرموز
+### الـ abilities الخاصة بالـ tokens
 
-يتيح لك Sanctum إسناد «قدرات» (abilities) إلى الرموز. وتخدم القدرات غرضًا مشابهًا لـ «النطاقات» (scopes) في OAuth. ويمكنك تمرير مصفوفة من القدرات النصية وسيطًا ثانيًا إلى التابع `createToken`:
+يتيح لك Sanctum إسناد «abilities» إلى الـ tokens. وتخدم الـ abilities غرضًا مشابهًا لـ «الـ scopes» في OAuth. ويمكنك تمرير مصفوفة (array) من abilities نصية وسيطًا (argument) ثانيًا إلى الدالة `createToken`:
 
 ```php
 return $user->createToken('token-name', ['server:update'])->plainTextToken;
 ```
 
-وعند معالجة طلب وارد صودق عليه بواسطة Sanctum، يمكنك تحديد ما إذا كان الرمز يملك قدرة معيّنة باستخدام التابع `tokenCan` أو `tokenCant`:
+وعند معالجة طلب (request) وارد مصادَق عليه بواسطة Sanctum، يمكنك تحديد ما إذا كان الـ token يملك ability معيّنة باستخدام الدالتين `tokenCan` أو `tokenCant`:
 
 ```php
 if ($user->tokenCan('server:update')) {
@@ -158,9 +158,9 @@ if ($user->tokenCant('server:update')) {
 ```
 
 <a name="token-ability-middleware"></a>
-#### البرمجيات الوسيطة لقدرات الرموز
+#### الـ middleware الخاص بـ abilities الـ tokens
 
-يتضمن Sanctum أيضًا برمجيتين وسيطتين (middleware) يمكن استخدامهما للتحقق من أن الطلب الوارد مصادَق عليه برمز مُنحت له قدرة معيّنة. وللبدء، عرّف الأسماء المستعارة (aliases) التالية للبرمجيات الوسيطة في الملف `bootstrap/app.php` في تطبيقك:
+يتضمن Sanctum أيضًا اثنين من الـ middleware يمكن استخدامهما للتحقق من أن الطلب (request) الوارد مصادَق عليه باستخدام token مُنحت له ability معيّنة. وللبدء، عرّف الأسماء المستعارة (alias) التالية للـ middleware في الملف `bootstrap/app.php` في تطبيقك:
 
 ```php
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
@@ -174,7 +174,7 @@ use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
 })
 ```
 
-يمكن إسناد البرمجية الوسيطة `abilities` إلى مسار (route) للتحقق من أن رمز الطلب الوارد يملك جميع القدرات المدرجة:
+يمكن إسناد الـ middleware `abilities` إلى route للتحقق من أن token الطلب الوارد يملك جميع الـ abilities المدرجة:
 
 ```php
 Route::get('/orders', function () {
@@ -182,7 +182,7 @@ Route::get('/orders', function () {
 })->middleware(['auth:sanctum', 'abilities:check-status,place-orders']);
 ```
 
-ويمكن إسناد البرمجية الوسيطة `ability` إلى مسار للتحقق من أن رمز الطلب الوارد يملك *قدرة واحدة على الأقل* من القدرات المدرجة:
+ويمكن إسناد الـ middleware `ability` إلى route للتحقق من أن token الطلب الوارد يملك *ability واحدة على الأقل* من الـ abilities المدرجة:
 
 ```php
 Route::get('/orders', function () {
@@ -193,25 +193,25 @@ Route::get('/orders', function () {
 <a name="first-party-ui-initiated-requests"></a>
 #### الطلبات الصادرة من واجهة تطبيقك
 
-لتسهيل الأمر، سيُرجع التابع `tokenCan` دائمًا القيمة `true` إذا كان الطلب الوارد المصادَق عليه صادرًا من تطبيق SPA التابع لك وكنت تستخدم [مصادقة SPA](#spa-authentication) المدمجة في Sanctum.
+لتسهيل الأمر، ستُرجع الدالة `tokenCan` دائمًا القيمة `true` إذا كان الطلب (request) الوارد المصادَق عليه صادرًا من تطبيق SPA التابع لك وكنت تستخدم [مصادقة (authentication) SPA](#spa-authentication) المدمجة في Sanctum.
 
-ومع ذلك، لا يعني هذا بالضرورة أن على تطبيقك السماح للمستخدم بتنفيذ الإجراء. فعادةً ستحدد [سياسات التفويض](/docs/{{version}}/authorization#creating-policies) (authorization policies) في تطبيقك ما إذا كان الرمز قد مُنح صلاحية تنفيذ القدرات، وستتحقق كذلك من أن نسخة المستخدم نفسها مسموح لها بتنفيذ الإجراء.
+ومع ذلك، لا يعني هذا بالضرورة أن على تطبيقك السماح للمستخدم بتنفيذ الإجراء. فعادةً ستحدد [الـ policies الخاصة بالتفويض (authorization)](/docs/{{version}}/authorization#creating-policies) في تطبيقك ما إذا كان الـ token قد مُنح صلاحية (permission) تنفيذ الـ abilities، وستتحقق كذلك من أن نسخة (instance) المستخدم نفسها مسموح لها بتنفيذ الإجراء.
 
-فمثلًا، إذا تخيلنا تطبيقًا يدير الخوادم، فقد يعني ذلك التحقق من أن الرمز مخوَّل بتحديث الخوادم **وأن** الخادم يخص المستخدم:
+فمثلًا، إذا تخيلنا تطبيقًا يدير الخوادم (server)، فقد يعني ذلك التحقق من أن الـ token مخوَّل بتحديث الخوادم **وأن** الخادم يخص المستخدم:
 
 ```php
 return $request->user()->id === $server->user_id &&
        $request->user()->tokenCan('server:update');
 ```
 
-قد يبدو غريبًا في البداية السماح باستدعاء التابع `tokenCan` وإرجاعه دائمًا `true` للطلبات الصادرة من واجهة تطبيقك نفسه؛ ومع ذلك فمن المريح أن تفترض دائمًا وجود رمز API يمكن فحصه عبر التابع `tokenCan`. وبهذا النهج، يمكنك دائمًا استدعاء التابع `tokenCan` داخل سياسات التفويض في تطبيقك دون القلق بشأن ما إذا كان الطلب قد صدر من واجهة تطبيقك أو من أحد مستهلكي API الخاص بك من الأطراف الخارجية.
+قد يبدو غريبًا في البداية السماح باستدعاء الدالة `tokenCan` وإرجاعها دائمًا `true` للطلبات الصادرة من واجهة تطبيقك نفسه؛ ومع ذلك فمن المريح أن تفترض دائمًا وجود API token يمكن فحصه عبر الدالة `tokenCan`. وبهذا النهج، يمكنك دائمًا استدعاء الدالة `tokenCan` داخل الـ policies الخاصة بالتفويض في تطبيقك دون القلق بشأن ما إذا كان الطلب قد صدر من واجهة تطبيقك أو من أحد مستهلكي الـ API من الأطراف الخارجية.
 
 <a name="protecting-routes"></a>
-### حماية المسارات
+### حماية الـ routes
 
-لحماية المسارات بحيث يجب مصادقة جميع الطلبات الواردة، ينبغي إرفاق حارس المصادقة `sanctum` بالمسارات المحمية في ملفي المسارات `routes/web.php` و`routes/api.php`. وسيضمن هذا الحارس أن تكون الطلبات الواردة إما طلبات ذات حالة (stateful) مصادَقًا عليها عبر ملفات تعريف الارتباط، أو طلبات تحتوي على ترويسة رمز API صالحة إذا كان الطلب من طرف خارجي.
+لحماية الـ routes بحيث يجب مصادقة (authentication) جميع الطلبات (request) الواردة، ينبغي إرفاق الـ guard `sanctum` للمصادقة بالـ routes المحمية في ملفي الـ routes `routes/web.php` و`routes/api.php`. وسيضمن هذا الـ guard أن تكون الطلبات الواردة إما طلبات ذات حالة (stateful) مصادَقًا عليها عبر الـ cookies، أو طلبات تحتوي على header يحمل API token صالحًا إذا كان الطلب من طرف خارجي.
 
-قد تتساءل لماذا نقترح مصادقة المسارات في الملف `routes/web.php` باستخدام الحارس `sanctum`. تذكّر أن Sanctum سيحاول أولًا مصادقة الطلبات الواردة باستخدام ملف تعريف ارتباط مصادقة الجلسة المعتاد في Laravel. وإذا لم يكن ملف تعريف الارتباط هذا موجودًا، فسيحاول Sanctum مصادقة الطلب باستخدام رمز في الترويسة `Authorization` للطلب. وإضافة إلى ذلك، فإن مصادقة جميع الطلبات باستخدام Sanctum تضمن أن نتمكن دائمًا من استدعاء التابع `tokenCan` على نسخة المستخدم المصادَق عليه حاليًا:
+قد تتساءل لماذا نقترح مصادقة الـ routes في الملف `routes/web.php` باستخدام الـ guard `sanctum`. تذكّر أن Sanctum سيحاول أولًا مصادقة الطلبات الواردة باستخدام cookie مصادقة الـ session المعتاد في Laravel. وإذا لم يكن cookie المصادقة موجودًا، فسيحاول Sanctum مصادقة الطلب باستخدام token في الـ header `Authorization` للطلب. وإضافة إلى ذلك، فإن مصادقة جميع الطلبات باستخدام Sanctum تضمن أن نتمكن دائمًا من استدعاء الدالة `tokenCan` على نسخة (instance) المستخدم المصادَق عليه حاليًا:
 
 ```php
 use Illuminate\Http\Request;
@@ -222,9 +222,9 @@ Route::get('/user', function (Request $request) {
 ```
 
 <a name="revoking-tokens"></a>
-### إلغاء الرموز
+### إلغاء الـ tokens
 
-يمكنك «إلغاء» الرموز بحذفها من قاعدة بياناتك باستخدام العلاقة `tokens` التي توفرها السمة (trait) `Laravel\Sanctum\HasApiTokens`:
+يمكنك «إلغاء» الـ tokens بحذفها من قاعدة بياناتك باستخدام العلاقة (relationship) `tokens` التي يوفرها الـ trait `Laravel\Sanctum\HasApiTokens`:
 
 ```php
 // Revoke all tokens...
@@ -238,15 +238,15 @@ $user->tokens()->where('id', $tokenId)->delete();
 ```
 
 <a name="token-expiration"></a>
-### انتهاء صلاحية الرموز
+### انتهاء صلاحية الـ tokens
 
-افتراضيًا، لا تنتهي صلاحية رموز Sanctum أبدًا ولا يمكن إبطالها إلا عبر [إلغاء الرمز](#revoking-tokens). ومع ذلك، إذا أردت ضبط مدة انتهاء صلاحية لرموز API في تطبيقك، فيمكنك ذلك عبر خيار الإعدادات `expiration` المعرَّف في ملف الإعدادات `sanctum` في تطبيقك. ويحدد هذا الخيار عدد الدقائق التي تمضي قبل أن يُعدّ الرمز المُصدَر منتهي الصلاحية:
+افتراضيًا، لا تنتهي صلاحية الـ tokens الخاصة بـ Sanctum أبدًا ولا يمكن إبطالها إلا عبر [إلغاء الـ tokens](#revoking-tokens). ومع ذلك، إذا أردت ضبط مدة انتهاء صلاحية لـ API tokens في تطبيقك، فيمكنك ذلك عبر خيار الإعدادات `expiration` المعرَّف في ملف الإعدادات `sanctum` في تطبيقك. ويحدد هذا الخيار عدد الدقائق التي تمضي قبل أن يُعدّ الـ token المُصدَر منتهي الصلاحية:
 
 ```php
 'expiration' => 525600,
 ```
 
-وإذا أردت تحديد وقت انتهاء صلاحية كل رمز على حدة، فيمكنك ذلك بتمرير وقت الانتهاء وسيطًا ثالثًا إلى التابع `createToken`:
+وإذا أردت تحديد وقت انتهاء صلاحية كل token على حدة، فيمكنك ذلك بتمرير وقت الانتهاء وسيطًا (argument) ثالثًا إلى الدالة `createToken`:
 
 ```php
 return $user->createToken(
@@ -254,7 +254,7 @@ return $user->createToken(
 )->plainTextToken;
 ```
 
-وإذا ضبطت مدة انتهاء صلاحية للرموز في تطبيقك، فقد ترغب أيضًا في [جدولة مهمة](/docs/{{version}}/scheduling) لتقليم (prune) الرموز المنتهية الصلاحية في تطبيقك. ولحسن الحظ، يتضمن Sanctum أمر Artisan باسم `sanctum:prune-expired` يمكنك استخدامه لتحقيق ذلك. فمثلًا، يمكنك ضبط مهمة مجدولة لحذف جميع سجلات الرموز المنتهية الصلاحية في قاعدة البيانات التي مضى على انتهائها 24 ساعة على الأقل:
+وإذا ضبطت مدة انتهاء صلاحية للـ tokens في تطبيقك، فقد ترغب أيضًا في [جدولة مهمة](/docs/{{version}}/scheduling) لتقليم (prune) الـ tokens المنتهية الصلاحية في تطبيقك. ولحسن الحظ، يتضمن Sanctum أمر Artisan باسم `sanctum:prune-expired` يمكنك استخدامه لتحقيق ذلك. فمثلًا، يمكنك ضبط مهمة مجدولة لحذف جميع سجلات الـ tokens المنتهية الصلاحية في قاعدة البيانات التي مضى على انتهائها 24 ساعة على الأقل:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -265,12 +265,12 @@ Schedule::command('sanctum:prune-expired --hours=24')->daily();
 <a name="spa-authentication"></a>
 ## مصادقة SPA
 
-وُجد Sanctum أيضًا لتوفير طريقة بسيطة لمصادقة التطبيقات أحادية الصفحة (SPAs) التي تحتاج إلى التواصل مع API مبني على Laravel. وقد توجد هذه التطبيقات في المستودع نفسه الذي يحتوي تطبيق Laravel، أو في مستودع منفصل تمامًا.
+وُجد Sanctum أيضًا لتوفير طريقة بسيطة لمصادقة (authentication) التطبيقات أحادية الصفحة (SPAs) التي تحتاج إلى التواصل مع API مبني على Laravel. وقد توجد هذه التطبيقات في المستودع نفسه الذي يحتوي تطبيق Laravel، أو في مستودع منفصل تمامًا.
 
-ولا يستخدم Sanctum في هذه الميزة أي نوع من الرموز. وإنما يستخدم خدمات مصادقة الجلسة القائمة على ملفات تعريف الارتباط المدمجة في Laravel. ويمنح هذا النهج في المصادقة مزايا الحماية من CSRF ومصادقة الجلسة، كما يحمي من تسرّب بيانات اعتماد المصادقة عبر XSS.
+ولا يستخدم Sanctum في هذه الميزة أي نوع من الـ tokens. وإنما يستخدم خدمات مصادقة الـ session القائمة على الـ cookies المدمجة في Laravel. ويمنح هذا النهج في المصادقة مزايا الحماية من CSRF ومصادقة الـ session، كما يحمي من تسرّب بيانات اعتماد المصادقة عبر XSS.
 
 > [!WARNING]
-> لكي تنجح المصادقة، يجب أن يتشارك تطبيق SPA وAPI النطاق (domain) من المستوى الأعلى نفسه. ومع ذلك، يمكن وضعهما على نطاقات فرعية مختلفة. وإضافة إلى ذلك، ينبغي أن تتأكد من إرسال الترويسة `Accept: application/json` مع إحدى الترويستين `Referer` أو `Origin` في طلبك.
+> لكي تنجح المصادقة، يجب أن يتشارك تطبيق SPA والـ API النطاق (domain) من المستوى الأعلى نفسه. ومع ذلك، يمكن وضعهما على نطاقات فرعية مختلفة. وإضافة إلى ذلك، ينبغي أن تتأكد من إرسال الـ header `Accept: application/json` والـ header `Referer` أو الـ header `Origin` مع طلبك (request).
 
 <a name="spa-configuration"></a>
 ### الإعدادات
@@ -278,17 +278,17 @@ Schedule::command('sanctum:prune-expired --hours=24')->daily();
 <a name="configuring-your-first-party-domains"></a>
 #### إعداد نطاقات تطبيقك
 
-أولًا، ينبغي أن تحدد النطاقات التي سيرسل منها تطبيق SPA طلباته. ويمكنك ضبط هذه النطاقات باستخدام خيار الإعدادات `stateful` في ملف الإعدادات `sanctum`. ويحدد هذا الخيار النطاقات التي ستحافظ على مصادقة «ذات حالة» (stateful) باستخدام ملفات تعريف ارتباط جلسة Laravel عند إرسال الطلبات إلى API الخاص بك.
+أولًا، ينبغي أن تحدد النطاقات التي سيرسل منها تطبيق SPA طلباته (request). ويمكنك ضبط هذه النطاقات باستخدام خيار الإعدادات `stateful` في ملف الإعدادات `sanctum`. ويحدد هذا الخيار النطاقات التي ستحافظ على مصادقة (authentication) «ذات حالة» (stateful) باستخدام cookies الـ session في Laravel عند إرسال الطلبات إلى الـ API.
 
-ولمساعدتك في إعداد نطاقات تطبيقك ذات الحالة، يوفّر Sanctum دالتين مساعدتين يمكنك تضمينهما في الإعدادات. الأولى، `Sanctum::currentApplicationUrlWithPort()`، تُرجع رابط URL الحالي للتطبيق من متغير البيئة `APP_URL`. والثانية، `Sanctum::currentRequestHost()`، تحقن عنصرًا نائبًا (placeholder) في قائمة النطاقات ذات الحالة، يُستبدل وقت التشغيل بمضيف (host) الطلب الحالي، بحيث تُعدّ جميع الطلبات ذات النطاق نفسه ذات حالة.
+ولمساعدتك في إعداد نطاقات تطبيقك ذات الحالة، يوفّر Sanctum دالتين مساعدتين (helper function) يمكنك تضمينهما في الإعدادات. الأولى، `Sanctum::currentApplicationUrlWithPort()`، تُرجع رابط URL الحالي للتطبيق من متغير البيئة (environment variable) `APP_URL`. والثانية، `Sanctum::currentRequestHost()`، تحقن عنصرًا نائبًا (placeholder) في قائمة النطاقات ذات الحالة، يُستبدل وقت التشغيل (runtime) بمضيف (host) الطلب الحالي، بحيث تُعدّ جميع الطلبات ذات النطاق نفسه ذات حالة.
 
 > [!WARNING]
 > إذا كنت تصل إلى تطبيقك عبر رابط URL يتضمن منفذًا (`127.0.0.1:8000`)، فتأكد من تضمين رقم المنفذ مع النطاق.
 
 <a name="sanctum-middleware"></a>
-#### البرمجية الوسيطة لـSanctum
+#### الـ middleware الخاص بـ Sanctum
 
-بعد ذلك، ينبغي أن تُعلم Laravel بأن الطلبات الواردة من تطبيق SPA الخاص بك يمكنها المصادقة باستخدام ملفات تعريف ارتباط جلسة Laravel، مع الاستمرار في السماح للطلبات الصادرة من أطراف خارجية أو من تطبيقات الجوال بالمصادقة باستخدام رموز API. ويمكن تحقيق ذلك بسهولة باستدعاء التابع `statefulApi` الخاص بالبرمجيات الوسيطة في الملف `bootstrap/app.php` في تطبيقك:
+بعد ذلك، ينبغي أن تُعلم Laravel بأن الطلبات (request) الواردة من تطبيق SPA الخاص بك يمكنها المصادقة (authentication) باستخدام cookies الـ session في Laravel، مع الاستمرار في السماح للطلبات الصادرة من أطراف خارجية أو من تطبيقات الجوال بالمصادقة باستخدام API tokens. ويمكن تحقيق ذلك بسهولة باستدعاء الـ middleware `statefulApi` في الملف `bootstrap/app.php` في تطبيقك:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -297,9 +297,9 @@ Schedule::command('sanctum:prune-expired --hours=24')->daily();
 ```
 
 <a name="cors-and-cookies"></a>
-#### CORS وملفات تعريف الارتباط
+#### CORS والـ cookies
 
-إذا واجهت مشكلة في المصادقة مع تطبيقك من تطبيق SPA يعمل على نطاق فرعي منفصل، فمن المرجح أنك أخطأت في ضبط إعدادات CORS (مشاركة الموارد عبر الأصول المختلفة) أو إعدادات ملف تعريف ارتباط الجلسة.
+إذا واجهت مشكلة في المصادقة (authentication) مع تطبيقك من تطبيق SPA يعمل على نطاق فرعي منفصل، فمن المرجح أنك أخطأت في ضبط إعدادات CORS (مشاركة الموارد عبر الأصول المختلفة) أو إعدادات cookies الـ session.
 
 لا يُنشر ملف الإعدادات `config/cors.php` افتراضيًا. وإذا احتجت إلى تخصيص خيارات CORS في Laravel، فينبغي أن تنشر ملف الإعدادات الكامل `cors` باستخدام أمر Artisan `config:publish`:
 
@@ -307,16 +307,16 @@ Schedule::command('sanctum:prune-expired --hours=24')->daily();
 php artisan config:publish cors
 ```
 
-بعد ذلك، تأكد من أن إعدادات CORS في تطبيقك تُرجع الترويسة `Access-Control-Allow-Credentials` بالقيمة `True`. ويمكن تحقيق ذلك بضبط الخيار `supports_credentials` على `true` في ملف الإعدادات `config/cors.php` في تطبيقك.
+بعد ذلك، تأكد من أن إعدادات CORS في تطبيقك تُرجع الـ header `Access-Control-Allow-Credentials` بالقيمة `True`. ويمكن تحقيق ذلك بضبط الخيار `supports_credentials` على `true` في ملف الإعدادات `config/cors.php` في تطبيقك.
 
-وإضافة إلى ذلك، ينبغي تفعيل الخيارين `withCredentials` و`withXSRFToken` في نسخة `axios` العامة في تطبيقك. ويمكن فعل ذلك في الملف `resources/js/app.js`. وإذا كنت لا تستخدم Axios لإجراء طلبات HTTP من واجهتك الأمامية، فينبغي أن تجري الإعداد المكافئ في عميل HTTP الخاص بك:
+وإضافة إلى ذلك، ينبغي تفعيل الخيارين `withCredentials` و`withXSRFToken` في نسخة (instance) `axios` العامة في تطبيقك. ويمكن فعل ذلك في الملف `resources/js/app.js`. وإذا كنت لا تستخدم Axios لإجراء طلبات (request) HTTP من واجهتك الأمامية، فينبغي أن تجري الإعداد المكافئ في عميل (client) HTTP الخاص بك:
 
 ```js
 axios.defaults.withCredentials = true;
 axios.defaults.withXSRFToken = true;
 ```
 
-وأخيرًا، تأكد من أن إعدادات نطاق ملف تعريف ارتباط الجلسة في تطبيقك تدعم أي نطاق فرعي من نطاقك الجذر. ويمكنك تحقيق ذلك بإضافة `.` في بداية النطاق في ملف الإعدادات `config/session.php` في تطبيقك:
+وأخيرًا، تأكد من أن إعدادات نطاق cookies الـ session في تطبيقك تدعم أي نطاق فرعي من نطاقك الجذر. ويمكنك تحقيق ذلك بإضافة `.` في بداية النطاق في ملف الإعدادات `config/session.php` في تطبيقك:
 
 ```php
 'domain' => '.domain.com',
@@ -328,7 +328,7 @@ axios.defaults.withXSRFToken = true;
 <a name="csrf-protection"></a>
 #### الحماية من CSRF
 
-لمصادقة تطبيق SPA، ينبغي أن ترسل صفحة «تسجيل الدخول» في تطبيق SPA أولًا طلبًا إلى نقطة النهاية (endpoint) `/sanctum/csrf-cookie` لتهيئة الحماية من CSRF للتطبيق:
+لمصادقة (authentication) تطبيق SPA، ينبغي أن ترسل صفحة «تسجيل الدخول» في تطبيق SPA أولًا طلبًا (request) إلى الـ endpoint `/sanctum/csrf-cookie` لتهيئة الحماية من CSRF للتطبيق:
 
 ```js
 axios.get('/sanctum/csrf-cookie').then(response => {
@@ -336,26 +336,26 @@ axios.get('/sanctum/csrf-cookie').then(response => {
 });
 ```
 
-أثناء هذا الطلب، سيضبط Laravel ملف تعريف ارتباط باسم `XSRF-TOKEN` يحتوي على رمز CSRF الحالي. وينبغي بعد ذلك فك ترميز هذا الرمز (URL decode) وتمريره في الترويسة `X-XSRF-TOKEN` في الطلبات اللاحقة، وهو ما تفعله بعض مكتبات عملاء HTTP تلقائيًا، مثل Axios وAngular HttpClient. وإذا لم تضبط مكتبة HTTP في JavaScript لديك القيمة نيابةً عنك، فسيتعين عليك ضبط الترويسة `X-XSRF-TOKEN` يدويًا لتطابق القيمة بعد فك ترميزها من ملف تعريف الارتباط `XSRF-TOKEN` الذي يضبطه هذا المسار.
+أثناء هذا الطلب، سيضبط Laravel cookie باسم `XSRF-TOKEN` يحتوي على الـ CSRF token الحالي. وينبغي بعد ذلك فك ترميز هذا الـ token (URL decode) وتمريره في الـ header `X-XSRF-TOKEN` في الطلبات اللاحقة، وهو ما تفعله بعض مكتبات عملاء (client) HTTP تلقائيًا، مثل Axios وAngular HttpClient. وإذا لم تضبط مكتبة HTTP في JavaScript لديك القيمة نيابةً عنك، فسيتعين عليك ضبط الـ header `X-XSRF-TOKEN` يدويًا لتطابق القيمة بعد فك ترميزها من الـ cookie `XSRF-TOKEN` الذي يضبطه هذا الـ route.
 
 <a name="logging-in"></a>
 #### تسجيل الدخول
 
-بعد تهيئة الحماية من CSRF، ينبغي أن ترسل طلب `POST` إلى المسار `/login` في تطبيق Laravel. ويمكن [تنفيذ هذا المسار يدويًا](/docs/{{version}}/authentication#authenticating-users) أو باستخدام حزمة مصادقة بلا واجهة (headless) مثل [Laravel Fortify](/docs/{{version}}/fortify).
+بعد تهيئة الحماية من CSRF، ينبغي أن ترسل طلب (request) `POST` إلى الـ route `/login` في تطبيق Laravel. ويمكن [تنفيذ هذا الـ route يدويًا](/docs/{{version}}/authentication#authenticating-users) أو باستخدام package مصادقة (authentication) بلا واجهة (headless) مثل [Laravel Fortify](/docs/{{version}}/fortify).
 
-وإذا نجح طلب تسجيل الدخول، فستصبح مصادَقًا عليك، وستُصادَق الطلبات اللاحقة إلى مسارات تطبيقك تلقائيًا عبر ملف تعريف ارتباط الجلسة الذي أصدره تطبيق Laravel لعميلك. وإضافة إلى ذلك، بما أن تطبيقك أرسل أصلًا طلبًا إلى المسار `/sanctum/csrf-cookie`، فينبغي أن تحظى الطلبات اللاحقة بالحماية من CSRF تلقائيًا ما دام عميل HTTP في JavaScript يرسل قيمة ملف تعريف الارتباط `XSRF-TOKEN` في الترويسة `X-XSRF-TOKEN`.
+وإذا نجح طلب تسجيل الدخول، فستصبح مصادَقًا عليك، وستُصادَق الطلبات اللاحقة إلى الـ routes في تطبيقك تلقائيًا عبر cookie الـ session الذي أصدره تطبيق Laravel لعميلك (client). وإضافة إلى ذلك، بما أن تطبيقك أرسل أصلًا طلبًا إلى الـ route `/sanctum/csrf-cookie`، فينبغي أن تحظى الطلبات اللاحقة بالحماية من CSRF تلقائيًا ما دام عميل HTTP في JavaScript يرسل قيمة الـ cookie `XSRF-TOKEN` في الـ header `X-XSRF-TOKEN`.
 
-وبالطبع، إذا انتهت جلسة المستخدم بسبب عدم النشاط، فقد تتلقى الطلبات اللاحقة إلى تطبيق Laravel استجابة خطأ HTTP برمز 401 أو 419. وفي هذه الحالة، ينبغي أن تعيد توجيه المستخدم إلى صفحة تسجيل الدخول في تطبيق SPA.
+وبالطبع، إذا انتهى الـ session الخاص بالمستخدم بسبب عدم النشاط، فقد تتلقى الطلبات اللاحقة إلى تطبيق Laravel استجابة (response) خطأ HTTP برمز 401 أو 419. وفي هذه الحالة، ينبغي أن تعمل redirect للمستخدم إلى صفحة تسجيل الدخول في تطبيق SPA.
 
-وبما أن هذا النهج في مصادقة SPA يعتمد على الجلسة، فيمكنك استخدام خدمات المصادقة القياسية في Laravel، بما فيها وظيفة [«تذكّرني»](/docs/{{version}}/authentication#remembering-users).
+وبما أن هذا النهج في مصادقة SPA يعتمد على الـ session، فيمكنك استخدام خدمات المصادقة القياسية في Laravel، بما فيها وظيفة [«تذكّرني»](/docs/{{version}}/authentication#remembering-users).
 
 > [!WARNING]
-> لك حرية كتابة نقطة النهاية `/login` الخاصة بك؛ ومع ذلك ينبغي أن تتأكد من أنها تصادق المستخدم باستخدام [خدمات المصادقة القياسية القائمة على الجلسة التي يوفرها Laravel](/docs/{{version}}/authentication#authenticating-users). وعادةً يعني ذلك استخدام حارس المصادقة `web`.
+> لك حرية كتابة الـ endpoint `/login` الخاص بك؛ ومع ذلك ينبغي أن تتأكد من أنه يصادق المستخدم باستخدام [خدمات المصادقة القياسية القائمة على الـ session التي يوفرها Laravel](/docs/{{version}}/authentication#authenticating-users). وعادةً يعني ذلك استخدام الـ guard `web` للمصادقة.
 
 <a name="protecting-spa-routes"></a>
-### حماية المسارات
+### حماية الـ routes
 
-لحماية المسارات بحيث يجب مصادقة جميع الطلبات الواردة، ينبغي إرفاق حارس المصادقة `sanctum` بمسارات API في الملف `routes/api.php`. وسيضمن هذا الحارس أن تكون الطلبات الواردة إما طلبات ذات حالة مصادَقًا عليها من تطبيق SPA الخاص بك، أو طلبات تحتوي على ترويسة رمز API صالحة إذا كان الطلب من طرف خارجي:
+لحماية الـ routes بحيث يجب مصادقة (authentication) جميع الطلبات (request) الواردة، ينبغي إرفاق الـ guard `sanctum` للمصادقة بالـ routes الخاصة بـ API في الملف `routes/api.php`. وسيضمن هذا الـ guard أن تكون الطلبات الواردة إما طلبات ذات حالة (stateful) مصادَقًا عليها من تطبيق SPA الخاص بك، أو طلبات تحتوي على header يحمل API token صالحًا إذا كان الطلب من طرف خارجي:
 
 ```php
 use Illuminate\Http\Request;
@@ -366,9 +366,9 @@ Route::get('/user', function (Request $request) {
 ```
 
 <a name="authorizing-private-broadcast-channels"></a>
-### تفويض قنوات البث الخاصة
+### تفويض الـ broadcast channels الخاصة
 
-إذا كان تطبيق SPA يحتاج إلى المصادقة مع [قنوات البث الخاصة / قنوات الحضور](/docs/{{version}}/broadcasting#authorizing-channels) (private / presence broadcast channels)، فينبغي أن تحذف العنصر `channels` من التابع `withRouting` في الملف `bootstrap/app.php` في تطبيقك. وبدلًا من ذلك، استدعِ التابع `withBroadcasting` لتتمكن من تحديد البرمجية الوسيطة الصحيحة لمسارات البث في تطبيقك:
+إذا كان تطبيق SPA يحتاج إلى المصادقة (authentication) مع [الـ private / presence broadcast channels](/docs/{{version}}/broadcasting#authorizing-channels)، فينبغي أن تحذف العنصر `channels` من الدالة `withRouting` في الملف `bootstrap/app.php` في تطبيقك. وبدلًا من ذلك، استدعِ الدالة `withBroadcasting` لتتمكن من تحديد الـ middleware الصحيح للـ routes الخاصة بالـ broadcasting في تطبيقك:
 
 ```php
 return Application::configure(basePath: dirname(__DIR__))
@@ -383,7 +383,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->create();
 ```
 
-بعد ذلك، لكي تنجح طلبات التفويض من Pusher، ستحتاج إلى توفير `authorizer` مخصص لـPusher عند تهيئة [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation). ويتيح ذلك لتطبيقك ضبط Pusher لاستخدام نسخة `axios` [المضبوطة ضبطًا صحيحًا للطلبات عبر النطاقات المختلفة](#cors-and-cookies):
+بعد ذلك، لكي تنجح طلبات (request) التفويض (authorization) من Pusher، ستحتاج إلى توفير `authorizer` مخصص لـ Pusher عند تهيئة [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation). ويتيح ذلك لتطبيقك ضبط Pusher لاستخدام نسخة (instance) `axios` [المضبوطة ضبطًا صحيحًا للطلبات عبر النطاقات المختلفة](#cors-and-cookies):
 
 ```js
 window.Echo = new Echo({
@@ -413,14 +413,14 @@ window.Echo = new Echo({
 <a name="mobile-application-authentication"></a>
 ## مصادقة تطبيقات الجوال
 
-يمكنك أيضًا استخدام رموز Sanctum لمصادقة طلبات تطبيق الجوال الخاص بك إلى API. وعملية مصادقة طلبات تطبيقات الجوال مشابهة لمصادقة طلبات API من الأطراف الخارجية؛ إلا أن هناك فروقًا صغيرة في طريقة إصدار رموز API.
+يمكنك أيضًا استخدام tokens Sanctum لمصادقة (authentication) طلبات (request) تطبيق الجوال الخاص بك إلى الـ API. وعملية مصادقة طلبات تطبيقات الجوال مشابهة لمصادقة طلبات API من الأطراف الخارجية؛ إلا أن هناك فروقًا صغيرة في طريقة إصدار الـ API tokens.
 
 <a name="issuing-mobile-api-tokens"></a>
-### إصدار رموز API
+### إصدار الـ API tokens
 
-للبدء، أنشئ مسارًا يقبل البريد الإلكتروني / اسم المستخدم وكلمة المرور واسم الجهاز، ثم يستبدل بهذه البيانات رمز Sanctum جديدًا. و«اسم الجهاز» الممرَّر إلى نقطة النهاية هذه غرضه التعريف فقط، ويمكن أن يكون أي قيمة تريدها. وبصورة عامة، ينبغي أن تكون قيمة اسم الجهاز اسمًا يتعرف عليه المستخدم، مثل «iPhone 17 الخاص بـNuno».
+للبدء، أنشئ route يقبل البريد الإلكتروني / اسم المستخدم وكلمة المرور واسم الجهاز، ثم يستبدل بهذه البيانات token Sanctum جديدًا. و«اسم الجهاز» الممرَّر إلى هذا الـ endpoint غرضه التعريف فقط، ويمكن أن يكون أي قيمة تريدها. وبصورة عامة، ينبغي أن تكون قيمة اسم الجهاز اسمًا يتعرف عليه المستخدم، مثل «iPhone 17 الخاص بـ Nuno».
 
-وعادةً سترسل طلبًا إلى نقطة نهاية الرمز من شاشة «تسجيل الدخول» في تطبيق الجوال. وستُرجع نقطة النهاية رمز API بصيغته النصية الصريحة، ويمكن بعد ذلك تخزينه على الجهاز المحمول واستخدامه لإجراء طلبات API إضافية:
+وعادةً سترسل طلبًا (request) إلى endpoint الـ tokens من شاشة «تسجيل الدخول» في تطبيق الجوال. وسيرجع الـ endpoint API token بصيغته النصية الصريحة، ويمكن بعد ذلك تخزينه على الجهاز المحمول واستخدامه لإجراء طلبات API إضافية:
 
 ```php
 use App\Models\User;
@@ -447,15 +447,15 @@ Route::post('/sanctum/token', function (Request $request) {
 });
 ```
 
-وعندما يستخدم تطبيق الجوال الرمز لإجراء طلب API إلى تطبيقك، ينبغي أن يمرّره في الترويسة `Authorization` بوصفه رمز `Bearer`.
+وعندما يستخدم تطبيق الجوال الـ token لإجراء طلب API إلى تطبيقك، ينبغي أن يمرّره في الـ header `Authorization` بوصفه `Bearer` token.
 
 > [!NOTE]
-> عند إصدار الرموز لتطبيق جوال، يمكنك أيضًا تحديد [قدرات الرموز](#token-abilities).
+> عند إصدار الـ tokens لتطبيق جوال، يمكنك أيضًا تحديد [الـ abilities الخاصة بالـ tokens](#token-abilities).
 
 <a name="protecting-mobile-api-routes"></a>
-### حماية المسارات
+### حماية الـ routes
 
-كما سبق ذكره، يمكنك حماية المسارات بحيث يجب مصادقة جميع الطلبات الواردة، بإرفاق حارس المصادقة `sanctum` بالمسارات:
+كما سبق ذكره، يمكنك حماية الـ routes بحيث يجب مصادقة (authentication) جميع الطلبات (request) الواردة، بإرفاق الـ guard `sanctum` للمصادقة بالـ routes:
 
 ```php
 Route::get('/user', function (Request $request) {
@@ -464,9 +464,9 @@ Route::get('/user', function (Request $request) {
 ```
 
 <a name="revoking-mobile-api-tokens"></a>
-### إلغاء الرموز
+### إلغاء الـ tokens
 
-للسماح للمستخدمين بإلغاء رموز API الصادرة للأجهزة المحمولة، يمكنك عرضها بأسمائها، مع زر «إلغاء» (Revoke)، في جزء «إعدادات الحساب» من واجهة تطبيق الويب. وعندما ينقر المستخدم على زر «إلغاء»، يمكنك حذف الرمز من قاعدة البيانات. وتذكّر أنه يمكنك الوصول إلى رموز API الخاصة بالمستخدم عبر العلاقة `tokens` التي توفرها السمة (trait) `Laravel\Sanctum\HasApiTokens`:
+للسماح للمستخدمين بإلغاء API tokens الصادرة للأجهزة المحمولة، يمكنك عرضها بأسمائها، مع زر «إلغاء» (Revoke)، في جزء «إعدادات الحساب» من واجهة تطبيق الويب. وعندما ينقر المستخدم على زر «إلغاء»، يمكنك حذف الـ token من قاعدة البيانات. وتذكّر أنه يمكنك الوصول إلى API tokens المستخدم عبر العلاقة (relationship) `tokens` التي يوفرها الـ trait `Laravel\Sanctum\HasApiTokens`:
 
 ```php
 // Revoke all tokens...
@@ -479,7 +479,7 @@ $user->tokens()->where('id', $tokenId)->delete();
 <a name="testing"></a>
 ## الاختبار
 
-أثناء الاختبار، يمكن استخدام التابع `Sanctum::actingAs` لمصادقة مستخدم وتحديد القدرات التي ينبغي منحها لرمزه:
+أثناء الاختبار، يمكن استخدام الدالة `Sanctum::actingAs` لمصادقة (authentication) مستخدم وتحديد الـ abilities التي ينبغي منحها للـ token الخاص به:
 
 ```php tab=Pest
 use App\Models\User;
@@ -514,7 +514,7 @@ public function test_task_list_can_be_retrieved(): void
 }
 ```
 
-وإذا أردت منح الرمز جميع القدرات، فينبغي أن تضمّن `*` في قائمة القدرات الممرَّرة إلى التابع `actingAs`:
+وإذا أردت منح الـ token جميع الـ abilities، فينبغي أن تضمّن `*` في قائمة الـ abilities الممرَّرة إلى الدالة `actingAs`:
 
 ```php
 Sanctum::actingAs(

@@ -2,70 +2,70 @@
 
 - [مقدمة](#introduction)
 - [إنشاء تطبيق](#creating-an-application)
-    - [إعداد مزوّد الذكاء الاصطناعي](#configuring-your-ai-provider)
+    - [إعداد الـ provider للذكاء الاصطناعي](#configuring-your-ai-provider)
     - [بنية التطبيق](#application-structure)
-- [بناء أول وكيل لك](#building-your-first-agent)
+- [بناء أول agent لك](#building-your-first-agent)
     - [كتابة التعليمات](#writing-the-instructions)
-    - [منح الوكيل أداة](#giving-the-agent-a-tool)
+    - [منح الـ agent أداة](#giving-the-agent-a-tool)
     - [تسجيل البوت](#registering-the-bot)
-    - [الدردشة مع الوكيل](#chatting-with-the-agent)
-    - [تقييم الوكيل](#evaluating-the-agent)
-    - [نشر الوكيل](#deploying-the-agent)
-    - [ربط الوكيل بـSlack](#connecting-the-agent-to-slack)
+    - [الدردشة مع الـ agent](#chatting-with-the-agent)
+    - [تقييم الـ agent](#evaluating-the-agent)
+    - [نشر الـ agent](#deploying-the-agent)
+    - [ربط الـ agent بـ Slack](#connecting-the-agent-to-slack)
 - [الخطوات التالية](#next-steps)
 
 <a name="introduction"></a>
 ## مقدمة
 
-[Agent Kit](https://github.com/laravel/agent-kit) هي حزمة بداية (starter kit) من Laravel لبناء وكلاء ذكاء اصطناعي (agents) يعملون إلى جانب فريقك في Slack وTelegram وGitHub وMicrosoft Teams. وهي تجمع بين [Laravel AI SDK](/docs/{{version}}/ai-sdk) لكتابة وكلائك وأدواتك، و[Laravel Converse](/docs/{{version}}/converse) لربطهم بمنصات الدردشة، و[Laravel MCP](/docs/{{version}}/mcp) لاستدعاء الأدوات على خوادم MCP الخارجية. وقد أُعدّت ذاكرة المحادثات وتوجيه webhook ومعالجة قوائم الانتظار مسبقًا، فتتفرغ لما يفعله وكيلك.
+[Agent Kit](https://github.com/laravel/agent-kit) هو starter kit من Laravel لبناء AI agents تعمل إلى جانب فريقك في Slack وTelegram وGitHub وMicrosoft Teams. وهو يجمع بين [Laravel AI SDK](/docs/{{version}}/ai-sdk) لكتابة الـ agents والأدوات، و[Laravel Converse](/docs/{{version}}/converse) لربطها بمنصات الدردشة، و[Laravel MCP](/docs/{{version}}/mcp) لاستدعاء الأدوات على خوادم (server) MCP الخارجية. وقد أُعدّت ذاكرة المحادثات والـ routing الخاص بالـ webhook ومعالجة الـ queue مسبقًا، فتتفرغ لما يفعله الـ agent.
 
-لا تتضمن Agent Kit واجهة ويب أمامية ولا مصادقة للمستخدمين. وإذا أردت أن يتحدث المستخدمون مع وكيلك في صفحات تطبيقك نفسه، فابدأ من إحدى [حزم البداية](/docs/{{version}}/starter-kits) المتكاملة في Laravel، واتبع بدلًا من ذلك [دليل محادثة الويب](/docs/{{version}}/converse#web-chat) في Converse.
+لا يتضمن Agent Kit frontend ويب ولا مصادقة (authentication) للمستخدمين. وإذا أردت أن يتحدث المستخدمون مع الـ agent في صفحات تطبيقك نفسه، فابدأ من إحدى [starter kits](/docs/{{version}}/starter-kits) المتكاملة في Laravel، واتبع بدلًا من ذلك [دليل محادثة الويب](/docs/{{version}}/converse#web-chat) في Converse.
 
 <a name="creating-an-application"></a>
 ## إنشاء تطبيق
 
-تتطلب Agent Kit الإصدار 8.4 من PHP أو أحدث. أنشئ تطبيقًا جديدًا باستخدام الأمر `create-project` في Composer:
+يتطلب Agent Kit الإصدار 8.4 من PHP أو أحدث. أنشئ تطبيقًا جديدًا باستخدام الأمر `create-project` في Composer:
 
 ```shell
 composer create-project laravel/agent-kit my-agent
 ```
 
-يثبّت هذا الأمر تبعيات تطبيقك، وينشئ ملف `.env` الخاص به وقاعدة بيانات SQLite، ويولّد مفتاح التطبيق، وينفّذ تهجيرات (migrations) قاعدة البيانات. ثم يشغّل مثبّت [Laravel Boost](/docs/{{version}}/boost) الذي يسألك عن وكلاء البرمجة الذين تستخدمهم، مثل Claude Code أو Cursor، ويُعدّ الإرشادات الخاصة بـAI SDK وConverse وAgent Kit.
+يثبّت هذا الأمر الـ dependencies في تطبيقك، وينشئ ملف `.env` الخاص به وقاعدة بيانات SQLite، ويولّد مفتاح التطبيق، ويشغّل الـ migrations الخاصة بقاعدة البيانات. ثم يشغّل مثبّت [Laravel Boost](/docs/{{version}}/boost) الذي يسألك عن الـ coding agents التي تستخدمها، مثل Claude Code أو Cursor، ويُعدّ الإرشادات الخاصة بـ AI SDK وConverse وAgent Kit.
 
 <a name="configuring-your-ai-provider"></a>
-### إعداد مزوّد الذكاء الاصطناعي
+### إعداد الـ provider للذكاء الاصطناعي
 
-يستخدم التطبيق الجديد OpenAI افتراضيًا. أضف مفتاح OpenAI API الخاص بك إلى الملف `.env`:
+يستخدم التطبيق الجديد OpenAI افتراضيًا. أضف مفتاح OpenAI API إلى الملف `.env`:
 
 ```ini
 OPENAI_API_KEY=sk-your-key
 ```
 
-ويمكنك استخدام أي مزوّد [تدعمه AI SDK](/docs/{{version}}/ai-sdk#provider-support). فمثلًا، إذا كنت تفضّل استخدام Anthropic، فاضبط `ANTHROPIC_API_KEY` في الملف `.env` وغيّر الخيار `default` في `config/ai.php` إلى `anthropic`.
+ويمكنك استخدام أي provider [يدعمه AI SDK](/docs/{{version}}/ai-sdk#provider-support). فمثلًا، إذا كنت تفضّل استخدام Anthropic، فاضبط `ANTHROPIC_API_KEY` في الملف `.env` وغيّر الخيار `default` في `config/ai.php` إلى `anthropic`.
 
 <a name="application-structure"></a>
 ### بنية التطبيق
 
-تتبع Agent Kit [بنية المجلدات](/docs/{{version}}/structure) في Laravel، بعد تقليصها لتناسب الوكلاء مع بعض الإضافات:
+يتبع Agent Kit [بنية المجلدات](/docs/{{version}}/structure) في Laravel، بعد تقليصها لتناسب الـ agents مع بعض الإضافات:
 
 <div class="content-list" markdown="1">
 
-- يحتوي `app/Ai/Agents` على وكلائك. يبدأ التطبيق الجديد بوكيل `Assistant`.
-- يحتوي `app/Ai/Tools` على الأدوات التي يستطيع وكلاؤك استدعاءها. ينشئ Artisan هذا المجلد عند أول تشغيل للأمر `make:tool`.
-- يسجّل `routes/bot.php` البوتات التي تربط وكلاءك بمنصات الدردشة.
-- يحتوي `tests/Evals` على تقييماتك (evals)، التي ترسل موجّهات حقيقية إلى وكلائك وتقيّم إجاباتهم.
+- يحتوي `app/Ai/Agents` على الـ agents. يبدأ التطبيق الجديد بـ agent `Assistant`.
+- يحتوي `app/Ai/Tools` على الأدوات التي تستطيع الـ agents استدعاءها. ينشئ Artisan هذا المجلد عند أول تشغيل للأمر `make:tool`.
+- يسجّل `routes/bot.php` البوتات التي تربط الـ agents بمنصات الدردشة.
+- يحتوي `tests/Evals` على تقييماتك (eval)، التي ترسل prompts حقيقية إلى الـ agents وتقيّم إجاباتها.
 
 </div>
 
 <a name="building-your-first-agent"></a>
-## بناء أول وكيل لك
+## بناء أول agent لك
 
-لمعرفة كيف تتكامل الأجزاء معًا، سنبني وكيل طقس يجيب عن الأسئلة في Slack. ستكتب تعليماته، وتمنحه أداة تبحث عن بيانات الطقس الحية، وتتحدث معه في الطرفية، وتتحقق من إجاباته بتقييم (eval)، ثم تربطه بـSlack.
+لمعرفة كيف تتكامل الأجزاء معًا، سنبني agent للطقس يجيب عن الأسئلة في Slack. ستكتب تعليماته، وتمنحه أداة تبحث عن بيانات الطقس الحية، وتتحدث معه في الطرفية (terminal)، وتتحقق من إجاباته بتقييم (eval)، ثم تربطه بـ Slack.
 
 <a name="writing-the-instructions"></a>
 ### كتابة التعليمات
 
-يبدأ التطبيق الجديد بوكيل `Assistant` في الملف `app/Ai/Agents/Assistant.php`. يعرّف الصنف التعليمات التي يتبعها الوكيل والأدوات التي يستطيع استدعاءها:
+يبدأ التطبيق الجديد بـ agent `Assistant` في الملف `app/Ai/Agents/Assistant.php`. يعرّف الصنف (class) التعليمات التي يتبعها الـ agent والأدوات التي يستطيع استدعاءها:
 
 ```php
 <?php
@@ -109,9 +109,9 @@ class Assistant implements Agent, Conversational, HasTools
 }
 ```
 
-تخزّن السمة (trait) [`RemembersConversations`](/docs/{{version}}/ai-sdk#remembering-conversations) كل محادثة في قاعدة بياناتك، فيحتفظ الوكيل بالرسائل السابقة من محادثة (thread) في Slack في سجل محادثاته.
+يخزّن الـ trait [`RemembersConversations`](/docs/{{version}}/ai-sdk#remembering-conversations) كل محادثة في قاعدة بياناتك، فيحتفظ الـ agent بالرسائل السابقة من محادثة (thread) في Slack في سجل محادثاته.
 
-يمكن أن يُرجع التابع `instructions` الخاص بالوكيل سلسلة نصية عادية أو [عرض Blade](/docs/{{version}}/blade). وإرجاع عرض يتيح لك تضمين بيانات حية من التطبيق، مثل تاريخ اليوم، مباشرةً في الموجّه النصي (prompt). وبما أن التطبيق الجديد لا يتضمن مجلد `resources`، أنشئ الملف `resources/views/instructions/assistant.blade.php`:
+يمكن أن تُرجع الدالة `instructions` في الـ agent سلسلة نصية (string) عادية أو [Blade view](/docs/{{version}}/blade). وإرجاع view يتيح لك تضمين بيانات حية من التطبيق، مثل تاريخ اليوم، مباشرةً في الـ prompt. وبما أن التطبيق الجديد لا يتضمن مجلد `resources`، أنشئ الملف `resources/views/instructions/assistant.blade.php`:
 
 ```blade
 You are a weather assistant for a team spread across many cities.
@@ -123,7 +123,7 @@ Always name the city a reading is for.
 Today is {{ now()->toFormattedDateString() }}.
 ```
 
-ثم عدّل الملف `app/Ai/Agents/Assistant.php` ليُرجع تابعه `instructions` ذلك العرض:
+ثم عدّل الملف `app/Ai/Agents/Assistant.php` لتُرجع الدالة `instructions` فيه ذلك الـ view:
 
 ```php
 /**
@@ -136,15 +136,15 @@ public function instructions(): Stringable|string
 ```
 
 <a name="giving-the-agent-a-tool"></a>
-### منح الوكيل أداة
+### منح الـ agent أداة
 
-تتيح الأدوات (tools) للوكيل البحث عن بيانات حية وتنفيذ إجراءات. فبدون أداة، لا يستطيع النموذج الاعتماد إلا على ما تعلّمه أثناء التدريب، فلا سبيل له إلى معرفة طقس اليوم. ولّد أداة للطقس باستخدام أمر Artisan `make:tool`:
+تتيح الأدوات (tools) للـ agent البحث عن بيانات حية وتنفيذ إجراءات. فبدون أداة، لا يستطيع الـ model الاعتماد إلا على ما تعلّمه أثناء التدريب، فلا سبيل له إلى معرفة طقس اليوم. ولّد أداة للطقس باستخدام أمر Artisan `make:tool`:
 
 ```shell
 php artisan make:tool CurrentWeatherTool
 ```
 
-تعرّف كل أداة ثلاثة توابع: يشرح `description` ما تفعله الأداة، ويصرّح `schema` بالوسائط التي تقبلها، وينفَّذ `handle` عندما يستدعيها النموذج. تجلب هذه الأداة بيانات الطقس الحية من [Open-Meteo](https://open-meteo.com)، وهي مجانية ولا تتطلب مفتاح API. استبدل محتويات الملف `app/Ai/Tools/CurrentWeatherTool.php` بما يلي:
+تعرّف كل أداة ثلاث دوال: يشرح `description` ما تفعله الأداة، ويصرّح `schema` عن الوسائط (argument) التي تقبلها، وينفَّذ `handle` عندما يستدعيها الـ model. تجلب هذه الأداة بيانات الطقس الحية من [Open-Meteo](https://open-meteo.com)، وهي مجانية ولا تتطلب مفتاح API. استبدل محتويات الملف `app/Ai/Tools/CurrentWeatherTool.php` بما يلي:
 
 ```php
 <?php
@@ -206,9 +206,9 @@ class CurrentWeatherTool implements Tool
 }
 ```
 
-يحدّد الطلب الأول إحداثيات المدينة، ويجلب الطلب الثاني درجة الحرارة الحالية وسرعة الرياح عند تلك الإحداثيات. وإذا لم تعثر Open-Meteo على المدينة، فإن الأداة تُرجع رسالة نصية بسيطة ليتمكن النموذج من أن يطلب من المستخدم التأكد من الإملاء. ويقرأ النموذج `description` وأوصاف الوسائط في `schema` ليقرر متى يستدعي الأداة وما الوسائط التي يمررها.
+يحدّد الطلب (request) الأول إحداثيات المدينة، ويجلب الطلب الثاني درجة الحرارة الحالية وسرعة الرياح عند تلك الإحداثيات. وإذا لم تعثر Open-Meteo على المدينة، فإن الأداة تُرجع رسالة نصية بسيطة ليتمكن الـ model من أن يطلب من المستخدم التأكد من الإملاء. ويقرأ الـ model `description` وأوصاف الوسائط في `schema` ليقرر متى يستدعي الأداة وما الوسائط التي يمررها.
 
-ثم سجّل الأداة في `app/Ai/Agents/Assistant.php` بإرجاعها من التابع `tools`:
+ثم سجّل الأداة في `app/Ai/Agents/Assistant.php` بإرجاعها من الدالة `tools`:
 
 ```php
 use App\Ai\Tools\CurrentWeatherTool;
@@ -226,7 +226,7 @@ public function tools(): iterable
 }
 ```
 
-تمرّر AI SDK كل أداة إلى النموذج باسم صنفها، لذا يمكنك الإشارة إلى `CurrentWeatherTool` باسمها في الموجّه النصي. عدّل الملف `resources/views/instructions/assistant.blade.php` ليُلزم باستخدام الأداة في كل سؤال عن الطقس:
+يمرّر AI SDK كل أداة إلى الـ model باسم صنفها (class)، لذا يمكنك الإشارة إلى `CurrentWeatherTool` باسمها في الـ prompt. عدّل الملف `resources/views/instructions/assistant.blade.php` ليُلزم باستخدام الأداة في كل سؤال عن الطقس:
 
 ```blade
 You are a weather assistant for a team spread across many cities.
@@ -244,7 +244,7 @@ Today is {{ now()->toFormattedDateString() }}.
 <a name="registering-the-bot"></a>
 ### تسجيل البوت
 
-يربط [البوت](/docs/{{version}}/converse#defining-bots) (bot) وكيلًا بمنصة دردشة واحدة أو أكثر. تسجّل البوتات في `routes/bot.php`، فتعطي كل بوت اسمًا وصنف وكيل والاتصالات التي يستمع عليها. يسجّل التطبيق الجديد `Assistant` باسم `assistant` دون أي اتصالات بمنصات. استبدل `routes/bot.php` لتسمّي البوت `weather` وتفعّل الاتصال `slack`:
+يربط [البوت](/docs/{{version}}/converse#defining-bots) (bot) الـ agent بمنصة دردشة واحدة أو أكثر. تسجّل البوتات في `routes/bot.php`، فتعطي كل بوت اسمًا وصنف (class) الـ agent والاتصالات التي يستمع عليها. يسجّل التطبيق الجديد `Assistant` باسم `assistant` دون أي اتصالات بمنصات. استبدل `routes/bot.php` لتسمّي البوت `weather` وتفعّل الاتصال `slack`:
 
 ```php
 <?php
@@ -256,7 +256,7 @@ Converse::agent('weather', Assistant::class)
     ->connection('slack');
 ```
 
-يصبح اسم البوت جزءًا من مسار webhook الخاص به، لذا يستقبل هذا البوت أحداث Slack على `/converse/weather/slack`. وبعد الاتصال، يردّ البوت على الرسائل المباشرة وعلى الإشارات إليه في القنوات. وبعد أن يشير أحدهم إلى البوت في محادثة (thread) داخل قناة، يجعل Converse البوت مشتركًا في تلك المحادثة كي لا تحتاج الردود اللاحقة إلى إشارة أخرى.
+يصبح اسم البوت جزءًا من مسار webhook الخاص به، لذا يستقبل هذا البوت أحداث (event) Slack على `/converse/weather/slack`. وبعد الاتصال، يردّ البوت على الرسائل المباشرة وعلى الإشارات إليه في الـ channels. وبعد أن يشير أحدهم إلى البوت في محادثة (thread) داخل channel، يجعل Converse البوت يعمل subscribe في تلك المحادثة كي لا تحتاج الردود اللاحقة إلى إشارة أخرى.
 
 للتحقق من تسجيل البوت، شغّل أمر Artisan `converse:list`:
 
@@ -275,15 +275,15 @@ php artisan converse:list
 ```
 
 <a name="chatting-with-the-agent"></a>
-### الدردشة مع الوكيل
+### الدردشة مع الـ agent
 
-قبل ربط وكيلك بـSlack، جرّبه محليًا في الطرفية باستخدام `converse:chat`. تعمل الدردشة في الطرفية بشكل متزامن (synchronous) في الصدفة (shell) لديك، فلا تحتاج إلى عامل قائمة انتظار (queue worker) ولا إلى نشر ولا إلى تطبيق Slack:
+قبل ربط الـ agent بـ Slack، جرّبه محليًا في الطرفية (terminal) باستخدام `converse:chat`. تعمل الدردشة في الطرفية بشكل متزامن (synchronous) في الصدفة (shell) لديك، فلا تحتاج إلى queue worker ولا إلى نشر ولا إلى تطبيق Slack:
 
 ```shell
 php artisan converse:chat weather
 ```
 
-اطرح سؤالًا عن الطقس. وأثناء ردّ الوكيل، تطبع الطرفية كل استدعاء أداة وناتجه، يليه ردّ الوكيل وعدد الرموز (tokens) والوقت المنقضي:
+اطرح سؤالًا عن الطقس. وأثناء ردّ الـ agent، تطبع الطرفية كل استدعاء أداة وناتجه، يليه ردّ الـ agent وعدد الـ tokens والوقت المنقضي:
 
 ```text
  ┌ You ─────────────────────────────────────────────────────────┐
@@ -304,9 +304,9 @@ php artisan converse:chat weather
 اكتب `exit` أو اضغط Escape لمغادرة الدردشة.
 
 <a name="evaluating-the-agent"></a>
-### تقييم الوكيل
+### تقييم الـ agent
 
-بما أن صياغة الوكيل تختلف من تشغيل إلى آخر، فإن تأكيدات (assertions) المطابقة الحرفية للنصوص هشّة. ترسل التقييمات (evals) موجّهات حقيقية إلى وكيلك وتطلب من نموذج أن يقيّم ما إذا كانت كل إجابة تستوفي المعايير التي تصفها. تتضمن Agent Kit إضافة التقييمات من [Pest](https://pestphp.com)، التي توفّر التوقع `toSatisfy`. استبدل مثال التقييم في `tests/Evals/AssistantTest.php` باختبار لوكيل الطقس الخاص بك:
+بما أن صياغة الـ agent تختلف من تشغيل إلى آخر، فإن الـ assertions المعتمدة على المطابقة الحرفية للنصوص هشّة. ترسل التقييمات (eval) prompts حقيقية إلى الـ agent وتطلب من الـ model أن يقيّم ما إذا كانت كل إجابة تستوفي المعايير التي تصفها. يتضمن Agent Kit plugin التقييمات من [Pest](https://pestphp.com)، الذي يوفّر التوقع `toSatisfy`. استبدل مثال التقييم في `tests/Evals/AssistantTest.php` باختبار لـ agent الطقس لديك:
 
 ```php
 <?php
@@ -320,59 +320,59 @@ it('reports the weather for a city', function () {
 });
 ```
 
-وبما أن هذا التقييم يخاطب `Assistant` مباشرةً لا عبر محادثة (thread) في Converse، فإن الوكيل لا يتلقى [الأدوات المدمجة التي يضيفها Converse](/docs/{{version}}/converse#agent-tools) أثناء الدردشة، مثل `ListMessages`.
+وبما أن هذا التقييم يخاطب `Assistant` مباشرةً لا عبر محادثة (thread) في Converse، فإن الـ agent لا يتلقى [الأدوات المدمجة التي يضيفها Converse](/docs/{{version}}/converse#agent-tools) أثناء الدردشة، مثل `ListMessages`.
 
-تتخطى Pest التقييمات أثناء تشغيلات الاختبار العادية لكي تبقى اختبارات الوحدة سريعة ومجانية. شغّل تقييماتك بتمرير `--evals` إلى سكربت Composer `test`:
+يتخطى Pest التقييمات أثناء تشغيلات الاختبار العادية لكي تبقى اختبارات الوحدة (unit test) سريعة ومجانية. شغّل تقييماتك بتمرير `--evals` إلى سكربت Composer `test`:
 
 ```shell
 composer test -- --evals
 ```
 
 > [!WARNING]
-> ترسل التقييمات طلبات حية إلى مزوّد الذكاء الاصطناعي لديك وتقيّم كل إجابة باستخدام OpenAI افتراضيًا، لذا تترتب على كل تشغيل تكاليف API. ولتقييم الإجابات باستخدام مزوّد آخر، اضبط `PEST_EVALS_LARAVEL_SCORING_PROVIDER` و`PEST_EVALS_LARAVEL_SCORING_MODEL` في `.env`.
+> ترسل التقييمات طلبات (request) حية إلى الـ provider الذي تستخدمه للذكاء الاصطناعي وتقيّم كل إجابة باستخدام OpenAI افتراضيًا، لذا تترتب على كل تشغيل تكاليف API. ولتقييم الإجابات باستخدام provider آخر، اضبط `PEST_EVALS_LARAVEL_SCORING_PROVIDER` و`PEST_EVALS_LARAVEL_SCORING_MODEL` في `.env`.
 
 <a name="deploying-the-agent"></a>
-### نشر الوكيل
+### نشر الـ agent
 
-قبل ربط البوت بـSlack، يجب أن يكون تطبيقك متاحًا على رابط HTTPS عام ليتمكن Slack من التحقق من نقطة نهاية webhook وتسليم الأحداث. وأسرع طريقة لجعل وكيلك متاحًا على الإنترنت هي نشره على [Laravel Cloud](https://cloud.laravel.com)، الذي يمنح كل بيئة نطاقًا مجانيًا من `laravel.cloud` مع HTTPS، ويتيح لك إرفاق نطاق مخصص لاحقًا.
+قبل ربط البوت بـ Slack، يجب أن يكون تطبيقك متاحًا على URL عام يعمل بـ HTTPS ليتمكن Slack من التحقق من الـ endpoint الخاص بالـ webhook وتسليم الأحداث (event). وأسرع طريقة لجعل الـ agent متاحًا على الإنترنت هي نشره على [Laravel Cloud](https://cloud.laravel.com)، الذي يمنح كل بيئة نطاقًا مجانيًا من `laravel.cloud` مع HTTPS، ويتيح لك إرفاق نطاق مخصص لاحقًا.
 
-ادفع تطبيقك إلى مستودع Git على GitHub أو GitLab أو Bitbucket، ثم أنشئ تطبيق Laravel Cloud من ذلك المستودع. في إعدادات بيئتك، أرفق قاعدة بيانات، وفعّل عامل قائمة انتظار، وأضف متغير البيئة `OPENAI_API_KEY` قبل النشر. يعالج Converse كل حدث وارد من Slack عبر قائمة الانتظار لديك، لذا يجب أن يكون عامل قائمة الانتظار قيد التشغيل لكي يرد البوت.
+ادفع تطبيقك إلى مستودع Git على GitHub أو GitLab أو Bitbucket، ثم أنشئ تطبيق Laravel Cloud من ذلك المستودع. في إعدادات بيئتك، أرفق قاعدة بيانات، وفعّل queue worker، وأضف متغير البيئة `OPENAI_API_KEY` قبل النشر. يعالج Converse كل حدث وارد من Slack عبر الـ queue لديك، لذا يجب أن يكون الـ queue worker قيد التشغيل لكي يرد البوت.
 
-وبعد النشر، يكون رابط webhook الخاص بالبوت في Slack هو نطاق بيئتك متبوعًا بمسار webhook الخاص بالبوت:
+وبعد النشر، يكون الـ webhook URL الخاص بالبوت في Slack هو نطاق بيئتك متبوعًا بمسار webhook الخاص بالبوت:
 
 ```text
 https://weather-agent.laravel.cloud/converse/weather/slack
 ```
 
 > [!NOTE]
-> إذا كنت تفضّل تجربة وكيلك في Slack قبل النشر، فشغّل `composer run dev` لبدء خادم تطوير محلي وعامل قائمة انتظار معًا. أتِح الوصول إلى ذلك الخادم عبر نفق (tunnel) مثل [Expose](https://expose.dev) أو [ngrok](https://ngrok.com) أو [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/)، وأدخل رابط HTTPS الخاص بالنفق عندما يسألك `converse:setup` عن رابط تطبيقك.
+> إذا كنت تفضّل تجربة الـ agent في Slack قبل النشر، فشغّل `composer run dev` لبدء خادم (server) تطوير محلي والـ queue worker معًا. أتِح الوصول إلى ذلك الخادم عبر نفق (tunnel) مثل [Expose](https://expose.dev) أو [ngrok](https://ngrok.com) أو [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/)، وأدخل الـ HTTPS URL الخاص بالنفق عندما يسألك `converse:setup` عن الـ URL الخاص بتطبيقك.
 
 <a name="connecting-the-agent-to-slack"></a>
-### ربط الوكيل بـSlack
+### ربط الـ agent بـ Slack
 
-يربط Converse بوتك بمنصة دردشة عبر أمر Artisan `converse:setup`. تأكد من أن بوتك مسجّل مسبقًا على الاتصال `slack` في `routes/bot.php`، لأن Converse يردّ برمز الحالة `404` على أي webhook يخص اتصالًا لم يُسجَّل عليه البوت. شغّل أمر الإعداد الخاص بـSlack:
+يربط Converse بوتك بمنصة دردشة عبر أمر Artisan `converse:setup`. تأكد من أن بوتك مسجّل مسبقًا على الاتصال `slack` في `routes/bot.php`، لأن Converse يردّ برمز الحالة `404` على أي webhook يخص اتصالًا لم يُسجَّل عليه البوت. شغّل أمر الإعداد الخاص بـ Slack:
 
 ```shell
 php artisan converse:setup slack
 ```
 
-يرشدك الأمر خطوة بخطوة إلى إنشاء تطبيق Slack، ويكتب بيانات اعتماده في ملف `.env` المحلي، ويوجّه تطبيق Slack إلى رابط webhook الخاص ببوتك. انسخ المتغيرات التي كتبها `converse:setup` إلى متغيرات بيئة Laravel Cloud لديك وأعد النشر. ثم شغّل `php artisan converse:setup slack` مرة أخرى وأدخل رابط تطبيقك المنشور. أعد تشغيل هذا الأمر كلما تغيّر رابط تطبيقك.
+يرشدك الأمر خطوة بخطوة إلى إنشاء تطبيق Slack، ويكتب بيانات اعتماده في ملف `.env` المحلي، ويوجّه تطبيق Slack إلى الـ webhook URL الخاص ببوتك. انسخ المتغيرات (variable) التي كتبها `converse:setup` إلى متغيرات بيئة Laravel Cloud لديك وأعد النشر. ثم شغّل `php artisan converse:setup slack` مرة أخرى وأدخل الـ URL الخاص بتطبيقك المنشور. أعد تشغيل هذا الأمر كلما تغيّر الـ URL الخاص بتطبيقك.
 
-بعد ذلك، ادعُ البوت إلى كل قناة ينبغي أن يقرأها بإرسال `/invite @weather` في القناة. يتلقى البوت الرسائل المباشرة دون دعوة.
+بعد ذلك، ادعُ البوت إلى كل channel ينبغي أن يقرأه بإرسال `/invite @weather` في الـ channel. يتلقى البوت الرسائل المباشرة دون دعوة.
 
-والآن أشِر إلى `@weather` في قناة دعوته إليها. أثناء تشغيل `CurrentWeatherTool`، يعرض Slack الحالة «Running CurrentWeatherTool...»، ثم يرد البوت في المحادثة (thread).
+والآن أشِر إلى `@weather` في channel دعوته إليه. أثناء تشغيل `CurrentWeatherTool`، يعرض Slack الحالة «Running CurrentWeatherTool...»، ثم يرد البوت في المحادثة (thread).
 
-وإذا كان بوتك يستخدم أوامر الشرطة المائلة (slash commands)، فأضفها في صفحة **Slash Commands** من تطبيق Slack، لأن `converse:setup` لا ينشئها لك. كما أن إعادة تشغيل `converse:setup slack` تحدّث أوامر الشرطة المائلة الموجودة لديك لتشير إلى الرابط الجديد.
+وإذا كان بوتك يستخدم أوامر الشرطة المائلة (slash commands)، فأضفها في صفحة **Slash Commands** من تطبيق Slack، لأن `converse:setup` لا ينشئها لك. كما أن إعادة تشغيل `converse:setup slack` تحدّث أوامر الشرطة المائلة الموجودة لديك لتشير إلى الـ URL الجديد.
 
 > [!NOTE]
-> إذا لم يرد البوت على إشارة إليه، فتحقق من أن بيئتك فيها عامل قائمة انتظار قيد التشغيل وأن `OPENAI_API_KEY` مضبوط.
+> إذا لم يرد البوت على إشارة إليه، فتحقق من أن بيئتك فيها queue worker قيد التشغيل وأن `OPENAI_API_KEY` مضبوط.
 
 <a name="next-steps"></a>
 ## الخطوات التالية
 
-الآن وقد صار وكيل الطقس يجيب عن الأسئلة في Slack، أصبحت جاهزًا لتوسيع ما يستطيع فعله. ولإرجاع مخرجات منظّمة، أو اشتراط [الموافقة البشرية على الأدوات](/docs/{{version}}/ai-sdk#human-tool-approval)، أو إعداد التبديل بين المزوّدين عند الفشل (failover)، أو استخدام بدائل وهمية (fakes) للوكلاء في اختباراتك، اطّلع على [توثيق AI SDK](/docs/{{version}}/ai-sdk).
+الآن وقد صار agent الطقس يجيب عن الأسئلة في Slack، أصبحت جاهزًا لتوسيع ما يستطيع فعله. ولإرجاع مخرجات منظّمة، أو اشتراط [الموافقة البشرية على الأدوات](/docs/{{version}}/ai-sdk#human-tool-approval)، أو إعداد الـ failover بين الـ providers، أو عمل fake للـ agents في اختباراتك، اطّلع على [توثيق AI SDK](/docs/{{version}}/ai-sdk).
 
-ولإرسال بطاقات تفاعلية، أو معالجة أوامر الشرطة المائلة، أو التفاعل مع الرسائل في الدردشة، اطّلع على [توثيق Converse](/docs/{{version}}/converse). ويشرح قسم [وكلاء الذكاء الاصطناعي](/docs/{{version}}/converse#ai-agents) فيه [أدوات الوكلاء المدمجة](/docs/{{version}}/converse#agent-tools) و[الموافقة على الأدوات](/docs/{{version}}/converse#tool-approvals) و[الأدوار المجدولة](/docs/{{version}}/converse#scheduled-turns).
+ولإرسال بطاقات تفاعلية، أو معالجة أوامر الشرطة المائلة، أو التفاعل مع الرسائل في الدردشة، اطّلع على [توثيق Converse](/docs/{{version}}/converse). ويشرح قسم [AI agents](/docs/{{version}}/converse#ai-agents) فيه [الأدوات المدمجة للـ agents](/docs/{{version}}/converse#agent-tools) و[الموافقة على الأدوات](/docs/{{version}}/converse#tool-approvals) و[الأدوار المجدولة](/docs/{{version}}/converse#scheduled-turns).
 
 ويمكنك أيضًا ربط بوتك بـ[Telegram](/docs/{{version}}/converse#telegram) أو [GitHub](/docs/{{version}}/converse#github) أو [Microsoft Teams](/docs/{{version}}/converse#microsoft-teams). أضف الاتصالات في `routes/bot.php`:
 
@@ -386,7 +386,7 @@ Converse::agent('weather', Assistant::class)
 
 ثم شغّل `converse:setup` لكل اتصال جديد، مثل `php artisan converse:setup telegram`.
 
-وتأتي Agent Kit أيضًا مع [Laravel MCP](/docs/{{version}}/mcp)، ويعرّف `config/mcp.php` مسبقًا عملاء لـGitHub وLinear وPlaywright. ولمنح وكيلك [أدوات من خادم MCP](/docs/{{version}}/ai-sdk#mcp-tools)، أرجعها من التابع `tools` في `app/Ai/Agents/Assistant.php`:
+ويأتي Agent Kit أيضًا مع [Laravel MCP](/docs/{{version}}/mcp)، ويعرّف `config/mcp.php` مسبقًا عملاء (client) لـ GitHub وLinear وPlaywright. ولمنح الـ agent [أدوات من خادم (server) MCP](/docs/{{version}}/ai-sdk#mcp-tools)، أرجعها من الدالة `tools` في `app/Ai/Agents/Assistant.php`:
 
 ```php
 use App\Ai\Tools\CurrentWeatherTool;
@@ -406,4 +406,4 @@ public function tools(): iterable
 }
 ```
 
-يصادق العميل `github` باستخدام رمز وصول شخصي (personal access token) من GitHub، لذا اضبط `MCP_GITHUB_TOKEN` في `.env` قبل إرجاع أدواته.
+يصادق العميل `github` باستخدام personal access token من GitHub، لذا اضبط `MCP_GITHUB_TOKEN` في `.env` قبل إرجاع أدواته.

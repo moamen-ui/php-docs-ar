@@ -4,51 +4,51 @@
 - [التثبيت](#installation)
     - [التثبيت للبيئة المحلية فقط](#local-only-installation)
     - [الإعدادات](#configuration)
-    - [تقليم البيانات](#data-pruning)
+    - [الـ pruning للبيانات](#data-pruning)
     - [تفويض الوصول إلى لوحة التحكم](#dashboard-authorization)
 - [ترقية Telescope](#upgrading-telescope)
 - [التصفية](#filtering)
     - [الإدخالات](#filtering-entries)
-    - [الدفعات](#filtering-batches)
+    - [الـ batches](#filtering-batches)
 - [الوسم](#tagging)
 - [المراقبون المتاحون](#available-watchers)
-    - [مراقب الدفعات](#batch-watcher)
-    - [مراقب ذاكرة التخزين المؤقت](#cache-watcher)
+    - [مراقب الـ batches](#batch-watcher)
+    - [مراقب الـ cache](#cache-watcher)
     - [مراقب الأوامر](#command-watcher)
     - [مراقب التفريغ](#dump-watcher)
     - [مراقب الأحداث](#event-watcher)
     - [مراقب الاستثناءات](#exception-watcher)
-    - [مراقب البوابات](#gate-watcher)
+    - [مراقب الـ gates](#gate-watcher)
     - [مراقب عميل HTTP](#http-client-watcher)
-    - [مراقب المهام](#job-watcher)
+    - [مراقب الـ jobs](#job-watcher)
     - [مراقب السجلات](#log-watcher)
     - [مراقب البريد](#mail-watcher)
-    - [مراقب النماذج](#model-watcher)
+    - [مراقب الـ models](#model-watcher)
     - [مراقب الإشعارات](#notification-watcher)
-    - [مراقب الاستعلامات](#query-watcher)
+    - [مراقب الـ queries](#query-watcher)
     - [مراقب Redis](#redis-watcher)
     - [مراقب الطلبات](#request-watcher)
     - [مراقب الجدولة](#schedule-watcher)
-    - [مراقب العروض](#view-watcher)
+    - [مراقب الـ views](#view-watcher)
 - [عرض الصور الرمزية للمستخدمين](#displaying-user-avatars)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يُعدّ [Laravel Telescope](https://github.com/laravel/telescope) رفيقًا رائعًا لبيئة تطوير Laravel المحلية لديك. يوفّر Telescope رؤية واضحة للطلبات الواردة إلى تطبيقك، والاستثناءات، وإدخالات السجل، واستعلامات قاعدة البيانات، والمهام الموضوعة في قائمة الانتظار، والبريد، والإشعارات، وعمليات ذاكرة التخزين المؤقت، والمهام المجدولة، وعمليات تفريغ المتغيرات، وغير ذلك.
+يُعدّ [Laravel Telescope](https://github.com/laravel/telescope) رفيقًا رائعًا لبيئة تطوير Laravel المحلية لديك. يوفّر Telescope رؤية واضحة للطلبات (request) الواردة إلى تطبيقك، والاستثناءات (exception)، وإدخالات السجل، والـ queries الخاصة بقاعدة البيانات، والـ jobs الموضوعة في الـ queue، والبريد، والإشعارات، وعمليات الـ cache، والمهام المجدولة، وعمليات تفريغ المتغيرات (variable)، وغير ذلك.
 
 <img src="https://laravel.com/img/docs/telescope-example.png">
 
 <a name="installation"></a>
 ## التثبيت
 
-يمكنك استخدام مدير الحزم Composer لتثبيت Telescope في مشروع Laravel الخاص بك:
+يمكنك استخدام مدير الـ packages Composer لتثبيت Telescope في مشروع Laravel الخاص بك:
 
 ```shell
 composer require laravel/telescope
 ```
 
-بعد تثبيت Telescope، انشر أصوله وتهجيراته (migrations) باستخدام أمر Artisan `telescope:install`. وبعد تثبيت Telescope، ينبغي لك أيضًا تشغيل الأمر `migrate` لإنشاء الجداول اللازمة لتخزين بيانات Telescope:
+بعد تثبيت Telescope، انشر أصوله والـ migrations الخاصة به باستخدام أمر Artisan `telescope:install`. وبعد تثبيت Telescope، ينبغي لك أيضًا تشغيل الأمر `migrate` لإنشاء الجداول اللازمة لتخزين بيانات Telescope:
 
 ```shell
 php artisan telescope:install
@@ -56,12 +56,12 @@ php artisan telescope:install
 php artisan migrate
 ```
 
-أخيرًا، يمكنك الوصول إلى لوحة تحكم Telescope عبر المسار `/telescope`.
+أخيرًا، يمكنك الوصول إلى لوحة تحكم Telescope عبر الـ route `/telescope`.
 
 <a name="local-only-installation"></a>
 ### التثبيت للبيئة المحلية فقط
 
-إذا كنت تنوي استخدام Telescope للمساعدة في التطوير المحلي فقط، فيمكنك تثبيته باستخدام الراية (flag) `--dev`:
+إذا كنت تنوي استخدام Telescope للمساعدة في التطوير المحلي فقط، فيمكنك تثبيته باستخدام خيار سطر الأوامر (flag) `--dev`:
 
 ```shell
 composer require laravel/telescope --dev
@@ -71,7 +71,7 @@ php artisan telescope:install
 php artisan migrate
 ```
 
-بعد تشغيل `telescope:install`، ينبغي أن تزيل تسجيل مزوّد الخدمة (service provider) `TelescopeServiceProvider` من ملف الإعدادات `bootstrap/providers.php` في تطبيقك. وبدلًا من ذلك، سجّل مزوّدي خدمات Telescope يدويًا في التابع `register` ضمن الصنف `App\Providers\AppServiceProvider`. وسنتأكد من أن البيئة الحالية هي `local` قبل تسجيل المزوّدين:
+بعد تشغيل `telescope:install`، ينبغي أن تزيل تسجيل الـ service provider `TelescopeServiceProvider` من ملف الإعدادات `bootstrap/providers.php` في تطبيقك. وبدلًا من ذلك، سجّل الـ service providers الخاصة بـ Telescope يدويًا في الدالة `register` ضمن الصنف `App\Providers\AppServiceProvider`. وسنتأكد من أن البيئة الحالية هي `local` قبل تسجيل الـ service providers:
 
 ```php
 /**
@@ -86,7 +86,7 @@ public function register(): void
 }
 ```
 
-وأخيرًا، ينبغي أيضًا منع [الاكتشاف التلقائي](/docs/{{version}}/packages#package-discovery) لحزمة Telescope بإضافة ما يلي إلى ملف `composer.json`:
+وأخيرًا، ينبغي أيضًا منع [الاكتشاف التلقائي](/docs/{{version}}/packages#package-discovery) للـ package الخاص بـ Telescope بإضافة ما يلي إلى ملف `composer.json`:
 
 ```json
 "extra": {
@@ -101,7 +101,7 @@ public function register(): void
 <a name="configuration"></a>
 ### الإعدادات
 
-بعد نشر أصول Telescope، سيكون ملف الإعدادات الرئيسي موجودًا في `config/telescope.php`. يتيح لك هذا الملف ضبط [خيارات المراقبين](#available-watchers). ويتضمن كل خيار وصفًا لغرضه، فاحرص على استكشاف هذا الملف بعناية.
+بعد نشر أصول Telescope، سيكون ملف الإعدادات الرئيسي موجودًا في `config/telescope.php`. يتيح لك هذا الملف ضبط [خيارات المراقبين (watcher)](#available-watchers). ويتضمن كل خيار وصفًا لغرضه، فاحرص على استكشاف هذا الملف بعناية.
 
 وإذا رغبت في ذلك، يمكنك تعطيل جمع البيانات في Telescope بالكامل باستخدام خيار الإعدادات `enabled`:
 
@@ -110,9 +110,9 @@ public function register(): void
 ```
 
 <a name="content-security-policy-csp-nonce"></a>
-#### قيمة nonce لسياسة أمان المحتوى (CSP)
+#### قيمة nonce لسياسة أمان المحتوى CSP
 
-إذا أردت استخدام [سمة nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) على وسوم script وstyle المستخدمة في عروض Telescope ضمن [سياسة أمان المحتوى](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) لديك، فيمكنك استخدام التابع `Telescope::cspNonce` لتحديد قيمة nonce المراد استخدامها. وينبغي عادةً استدعاء هذا التابع داخل برمجية وسيطة (middleware) حتى تُسند قيمة nonce جديدة لكل طلب:
+إذا أردت استخدام [سمة (attribute) nonce](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) على وسوم script وstyle المستخدمة في الـ views الخاصة بـ Telescope ضمن [سياسة أمان المحتوى](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) لديك، فيمكنك استخدام الدالة `Telescope::cspNonce` لتحديد قيمة nonce المراد استخدامها. وينبغي عادةً استدعاء هذه الدالة داخل الـ middleware حتى تُسند قيمة nonce جديدة لكل طلب (request):
 
 ```php
 use Closure;
@@ -128,7 +128,7 @@ public function handle(Request $request, Closure $next): Response
 }
 ```
 
-يمكنك إضافة هذه البرمجية الوسيطة إلى الخيار `middleware` في ملف الإعدادات `config/telescope.php` الخاص بتطبيقك:
+يمكنك إضافة هذا الـ middleware إلى الخيار `middleware` في ملف الإعدادات `config/telescope.php` الخاص بتطبيقك:
 
 ```php
 'middleware' => [
@@ -139,9 +139,9 @@ public function handle(Request $request, Closure $next): Response
 ```
 
 <a name="data-pruning"></a>
-### تقليم البيانات
+### الـ pruning للبيانات
 
-من دون التقليم (pruning)، قد يتراكم في جدول `telescope_entries` عدد كبير من السجلات بسرعة كبيرة. وللتخفيف من ذلك، ينبغي أن [تجدول](/docs/{{version}}/scheduling) تشغيل أمر Artisan `telescope:prune` يوميًا:
+من دون الـ pruning، قد يتراكم في جدول `telescope_entries` عدد كبير من السجلات بسرعة كبيرة. وللتخفيف من ذلك، ينبغي أن [تجدول](/docs/{{version}}/scheduling) تشغيل أمر Artisan `telescope:prune` يوميًا:
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -160,7 +160,7 @@ Schedule::command('telescope:prune --hours=48')->daily();
 <a name="dashboard-authorization"></a>
 ### تفويض الوصول إلى لوحة التحكم
 
-يمكن الوصول إلى لوحة تحكم Telescope عبر المسار `/telescope`. افتراضيًا، لن تتمكن من الوصول إلى هذه اللوحة إلا في بيئة `local`. وفي الملف `app/Providers/TelescopeServiceProvider.php` يوجد تعريف [لبوابة تفويض](/docs/{{version}}/authorization#gates) (gate). وتتحكم هذه البوابة في الوصول إلى Telescope في البيئات **غير المحلية**. ولك مطلق الحرية في تعديل هذه البوابة حسب الحاجة لتقييد الوصول إلى تثبيت Telescope لديك:
+يمكن الوصول إلى لوحة تحكم Telescope عبر الـ route `/telescope`. افتراضيًا، لن تتمكن من الوصول إلى هذه اللوحة إلا في بيئة `local`. وفي الملف `app/Providers/TelescopeServiceProvider.php` يوجد تعريف [لـ gate التفويض (authorization)](/docs/{{version}}/authorization#gates). ويتحكم هذا الـ gate في الوصول إلى Telescope في البيئات **غير المحلية**. ولك مطلق الحرية في تعديل هذا الـ gate حسب الحاجة لتقييد الوصول إلى تثبيت Telescope لديك:
 
 ```php
 use App\Models\User;
@@ -212,7 +212,7 @@ php artisan telescope:publish
 <a name="filtering-entries"></a>
 ### الإدخالات
 
-يمكنك تصفية البيانات التي يسجّلها Telescope عبر الدالة المغلقة (closure) `filter` المعرّفة في الصنف `App\Providers\TelescopeServiceProvider`. افتراضيًا، تسجّل هذه الدالة المغلقة جميع البيانات في بيئة `local`، وتسجّل في كل البيئات الأخرى الاستثناءات والمهام الفاشلة والمهام المجدولة والبيانات التي لها وسوم مراقَبة:
+يمكنك تصفية البيانات التي يسجّلها Telescope عبر الـ closure `filter` المعرّف في الصنف `App\Providers\TelescopeServiceProvider`. افتراضيًا، يسجّل هذا الـ closure جميع البيانات في بيئة `local`، ويسجّل في كل البيئات الأخرى الاستثناءات (exception) والـ failed jobs والمهام المجدولة والبيانات التي لها وسوم مراقَبة:
 
 ```php
 use Laravel\Telescope\IncomingEntry;
@@ -240,9 +240,9 @@ public function register(): void
 ```
 
 <a name="filtering-batches"></a>
-### الدفعات
+### الـ batches
 
-بينما تصفّي الدالة المغلقة `filter` البيانات لكل إدخال على حدة، يمكنك استخدام التابع `filterBatch` لتسجيل دالة مغلقة تصفّي جميع البيانات الخاصة بطلب معيّن أو أمر سطر أوامر معيّن. وإذا أرجعت الدالة المغلقة `true`، فسيسجّل Telescope جميع الإدخالات:
+بينما يصفّي الـ closure `filter` البيانات لكل إدخال على حدة، يمكنك استخدام الدالة `filterBatch` لتسجيل closure يصفّي جميع البيانات الخاصة بطلب (request) معيّن أو أمر console معيّن. وإذا أرجع الـ closure `true`، فسيسجّل Telescope جميع الإدخالات:
 
 ```php
 use Illuminate\Support\Collection;
@@ -275,7 +275,7 @@ public function register(): void
 <a name="tagging"></a>
 ## الوسم
 
-يتيح لك Telescope البحث في الإدخالات حسب «الوسم». وغالبًا ما تكون الوسوم أسماء أصناف نماذج Eloquent أو معرّفات المستخدمين المصادَق عليهم، وهي وسوم يضيفها Telescope إلى الإدخالات تلقائيًا. وفي بعض الأحيان قد ترغب في إرفاق وسومك المخصصة بالإدخالات. ولتحقيق ذلك، يمكنك استخدام التابع `Telescope::tag`. يقبل التابع `tag` دالة مغلقة يجب أن تُرجع مصفوفة من الوسوم. وتُدمج الوسوم التي ترجعها الدالة المغلقة مع أي وسوم كان Telescope سيرفقها بالإدخال تلقائيًا. وينبغي عادةً أن تستدعي التابع `tag` داخل التابع `register` في الصنف `App\Providers\TelescopeServiceProvider`:
+يتيح لك Telescope البحث في الإدخالات حسب «الوسم». وغالبًا ما تكون الوسوم أسماء أصناف (class) الـ Eloquent models أو معرّفات المستخدمين المصادَق عليهم، وهي وسوم يضيفها Telescope إلى الإدخالات تلقائيًا. وفي بعض الأحيان قد ترغب في إرفاق وسومك المخصصة بالإدخالات. ولتحقيق ذلك، يمكنك استخدام الدالة `Telescope::tag`. تقبل الدالة `tag` closure يجب أن يُرجع مصفوفة (array) من الوسوم. وتُدمج الوسوم التي يرجعها الـ closure مع أي وسوم كان Telescope سيرفقها بالإدخال تلقائيًا. وينبغي عادةً أن تستدعي الدالة `tag` داخل الدالة `register` في الصنف `App\Providers\TelescopeServiceProvider`:
 
 ```php
 use Laravel\Telescope\EntryType;
@@ -300,7 +300,7 @@ public function register(): void
 <a name="available-watchers"></a>
 ## المراقبون المتاحون
 
-يجمع «مراقبو» (watchers) Telescope بيانات التطبيق عند تنفيذ طلب أو أمر سطر أوامر. ويمكنك تخصيص قائمة المراقبين الذين تريد تفعيلهم في ملف الإعدادات `config/telescope.php`:
+يجمع «مراقبو» (watcher) Telescope بيانات التطبيق عند تنفيذ طلب (request) أو أمر من أوامر الـ console. ويمكنك تخصيص قائمة المراقبين الذين تريد تفعيلهم في ملف الإعدادات `config/telescope.php`:
 
 ```php
 'watchers' => [
@@ -323,19 +323,19 @@ public function register(): void
 ```
 
 <a name="batch-watcher"></a>
-### مراقب الدفعات
+### مراقب الـ batches
 
-يسجّل مراقب الدفعات معلومات عن [دفعات المهام](/docs/{{version}}/queues#job-batching) الموضوعة في قائمة الانتظار، بما في ذلك معلومات المهام والاتصال.
+يسجّل مراقب (watcher) الـ batches معلومات عن [الـ batches](/docs/{{version}}/queues#job-batching) الموضوعة في الـ queue، بما في ذلك معلومات الـ jobs والاتصال.
 
 <a name="cache-watcher"></a>
-### مراقب ذاكرة التخزين المؤقت
+### مراقب الـ cache
 
-يسجّل مراقب ذاكرة التخزين المؤقت البيانات عند العثور على مفتاح في ذاكرة التخزين المؤقت، أو عدم العثور عليه، أو تحديثه، أو حذفه.
+يسجّل مراقب (watcher) الـ cache البيانات عند العثور على مفتاح في الـ cache، أو عدم العثور عليه، أو تحديثه، أو حذفه.
 
 <a name="command-watcher"></a>
 ### مراقب الأوامر
 
-يسجّل مراقب الأوامر الوسائط والخيارات ورمز الخروج والمخرجات كلما نُفّذ أمر Artisan. وإذا أردت ألا يسجّل المراقب أوامر معيّنة، فيمكنك تحديد الأمر في الخيار `ignore` ضمن ملف `config/telescope.php`:
+يسجّل مراقب (watcher) الأوامر الوسائط (argument) والخيارات ورمز الخروج والمخرجات كلما نُفّذ أمر Artisan. وإذا أردت ألا يسجّل المراقب أوامر معيّنة، فيمكنك تحديد الأمر في الخيار `ignore` ضمن ملف `config/telescope.php`:
 
 ```php
 'watchers' => [
@@ -350,22 +350,22 @@ public function register(): void
 <a name="dump-watcher"></a>
 ### مراقب التفريغ
 
-يسجّل مراقب التفريغ عمليات تفريغ المتغيرات ويعرضها في Telescope. وعند استخدام Laravel، يمكن تفريغ المتغيرات باستخدام الدالة العامة `dump`. ويجب أن يكون تبويب مراقب التفريغ مفتوحًا في المتصفح حتى يُسجَّل التفريغ، وإلا فسيتجاهل المراقب عمليات التفريغ.
+يسجّل مراقب (watcher) التفريغ عمليات تفريغ المتغيرات (variable) ويعرضها في Telescope. وعند استخدام Laravel، يمكن تفريغ المتغيرات باستخدام الدالة (function) العامة `dump`. ويجب أن يكون تبويب مراقب التفريغ مفتوحًا في المتصفح حتى يُسجَّل التفريغ، وإلا فسيتجاهل المراقب عمليات التفريغ.
 
 <a name="event-watcher"></a>
 ### مراقب الأحداث
 
-يسجّل مراقب الأحداث الحمولة (payload) والمستمعين وبيانات البث لأي [أحداث](/docs/{{version}}/events) يطلقها تطبيقك. ويتجاهل مراقب الأحداث الأحداث الداخلية لإطار عمل Laravel.
+يسجّل مراقب (watcher) الأحداث (event) الـ payload والـ listeners وبيانات الـ broadcast لأي [أحداث](/docs/{{version}}/events) يعمل تطبيقك dispatch لها. ويتجاهل مراقب الأحداث الأحداث الداخلية لإطار العمل (framework) Laravel.
 
 <a name="exception-watcher"></a>
 ### مراقب الاستثناءات
 
-يسجّل مراقب الاستثناءات البيانات وتتبّع المكدّس لأي استثناءات قابلة للإبلاغ يرميها تطبيقك.
+يسجّل مراقب (watcher) الاستثناءات (exception) البيانات والـ stack trace لأي استثناءات قابلة للإبلاغ يرميها تطبيقك.
 
 <a name="gate-watcher"></a>
-### مراقب البوابات
+### مراقب الـ gates
 
-يسجّل مراقب البوابات بيانات عمليات التحقق من [البوابات والسياسات](/docs/{{version}}/authorization) في تطبيقك ونتائجها. وإذا أردت ألا يسجّل المراقب قدرات (abilities) معيّنة، فيمكنك تحديدها في الخيار `ignore_abilities` ضمن ملف `config/telescope.php`:
+يسجّل مراقب (watcher) الـ gates بيانات عمليات التحقق من [الـ gates والـ policies](/docs/{{version}}/authorization) في تطبيقك ونتائجها. وإذا أردت ألا يسجّل المراقب بعض الـ abilities، فيمكنك تحديدها في الخيار `ignore_abilities` ضمن ملف `config/telescope.php`:
 
 ```php
 'watchers' => [
@@ -380,17 +380,17 @@ public function register(): void
 <a name="http-client-watcher"></a>
 ### مراقب عميل HTTP
 
-يسجّل مراقب عميل HTTP [طلبات عميل HTTP](/docs/{{version}}/http-client) الصادرة التي يرسلها تطبيقك.
+يسجّل مراقب (watcher) عميل (client) HTTP [طلبات (request) عميل HTTP](/docs/{{version}}/http-client) الصادرة التي يرسلها تطبيقك.
 
 <a name="job-watcher"></a>
-### مراقب المهام
+### مراقب الـ jobs
 
-يسجّل مراقب المهام بيانات أي [مهام](/docs/{{version}}/queues) يرسلها تطبيقك وحالتها.
+يسجّل مراقب (watcher) الـ jobs بيانات أي [jobs](/docs/{{version}}/queues) يعمل تطبيقك dispatch لها وحالتها.
 
 <a name="log-watcher"></a>
 ### مراقب السجلات
 
-يسجّل مراقب السجلات [بيانات السجل](/docs/{{version}}/logging) لأي سجلات يكتبها تطبيقك.
+يسجّل مراقب (watcher) السجلات [بيانات السجل](/docs/{{version}}/logging) لأي سجلات يكتبها تطبيقك.
 
 افتراضيًا، لن يسجّل Telescope إلا السجلات من المستوى `error` وما فوقه. ومع ذلك، يمكنك تعديل الخيار `level` في ملف الإعدادات `config/telescope.php` الخاص بتطبيقك لتغيير هذا السلوك:
 
@@ -408,12 +408,12 @@ public function register(): void
 <a name="mail-watcher"></a>
 ### مراقب البريد
 
-يتيح لك مراقب البريد عرض معاينة داخل المتصفح [للرسائل الإلكترونية](/docs/{{version}}/mail) التي يرسلها تطبيقك مع بياناتها المرتبطة. ويمكنك أيضًا تنزيل الرسالة الإلكترونية بصيغة ملف `.eml`.
+يتيح لك مراقب (watcher) البريد عرض معاينة داخل المتصفح [للرسائل الإلكترونية](/docs/{{version}}/mail) التي يرسلها تطبيقك مع بياناتها المرتبطة. ويمكنك أيضًا تنزيل الرسالة الإلكترونية بصيغة ملف `.eml`.
 
 <a name="model-watcher"></a>
-### مراقب النماذج
+### مراقب الـ models
 
-يسجّل مراقب النماذج التغييرات التي تطرأ على النماذج كلما أُطلق [حدث نموذج](/docs/{{version}}/eloquent#events) في Eloquent. ويمكنك تحديد أحداث النماذج التي ينبغي تسجيلها عبر الخيار `events` الخاص بالمراقب:
+يسجّل مراقب (watcher) الـ models التغييرات التي تطرأ على الـ models كلما جرى dispatch لـ [حدث (event) الـ model](/docs/{{version}}/eloquent#events) في Eloquent. ويمكنك تحديد أحداث الـ models التي ينبغي تسجيلها عبر الخيار `events` الخاص بالمراقب:
 
 ```php
 'watchers' => [
@@ -425,7 +425,7 @@ public function register(): void
 ],
 ```
 
-وإذا أردت تسجيل عدد النماذج التي جرى ملؤها (hydrated) خلال طلب معيّن، ففعّل الخيار `hydrations`:
+وإذا أردت تسجيل عدد الـ models التي جرى عمل hydrate لها خلال طلب (request) معيّن، ففعّل الخيار `hydrations`:
 
 ```php
 'watchers' => [
@@ -441,12 +441,12 @@ public function register(): void
 <a name="notification-watcher"></a>
 ### مراقب الإشعارات
 
-يسجّل مراقب الإشعارات جميع [الإشعارات](/docs/{{version}}/notifications) التي يرسلها تطبيقك. وإذا كان الإشعار يؤدي إلى إرسال بريد إلكتروني وكان مراقب البريد مفعّلًا، فستكون الرسالة متاحة أيضًا للمعاينة في شاشة مراقب البريد.
+يسجّل مراقب (watcher) الإشعارات جميع [الإشعارات](/docs/{{version}}/notifications) التي يرسلها تطبيقك. وإذا كان الإشعار يؤدي إلى إرسال بريد إلكتروني وكان مراقب البريد مفعّلًا، فستكون الرسالة متاحة أيضًا للمعاينة في شاشة مراقب البريد.
 
 <a name="query-watcher"></a>
-### مراقب الاستعلامات
+### مراقب الـ queries
 
-يسجّل مراقب الاستعلامات استعلام SQL الخام والقيم المربوطة (bindings) ووقت التنفيذ لجميع الاستعلامات التي ينفّذها تطبيقك. كما يضع المراقب الوسم `slow` على أي استعلام يستغرق أكثر من 100 ميلي ثانية. ويمكنك تخصيص حد الاستعلام البطيء باستخدام الخيار `slow` الخاص بالمراقب:
+يسجّل مراقب (watcher) الـ queries نص SQL الخام والـ bindings ووقت التنفيذ لجميع الـ queries التي ينفّذها تطبيقك. كما يضع المراقب الوسم `slow` على أي query يستغرق أكثر من 100 ميلي ثانية. ويمكنك تخصيص حد الـ query البطيء باستخدام الخيار `slow` الخاص بالمراقب:
 
 ```php
 'watchers' => [
@@ -461,12 +461,12 @@ public function register(): void
 <a name="redis-watcher"></a>
 ### مراقب Redis
 
-يسجّل مراقب Redis جميع أوامر [Redis](/docs/{{version}}/redis) التي ينفّذها تطبيقك. وإذا كنت تستخدم Redis للتخزين المؤقت، فسيسجّل مراقب Redis أوامر التخزين المؤقت أيضًا.
+يسجّل مراقب (watcher) Redis جميع أوامر [Redis](/docs/{{version}}/redis) التي ينفّذها تطبيقك. وإذا كنت تستخدم Redis للتخزين في الـ cache، فسيسجّل مراقب Redis أوامر الـ cache أيضًا.
 
 <a name="request-watcher"></a>
 ### مراقب الطلبات
 
-يسجّل مراقب الطلبات الطلب والترويسات والجلسة وبيانات الاستجابة المرتبطة بأي طلبات يعالجها التطبيق. ويمكنك وضع حد لحجم بيانات الاستجابة المسجّلة عبر الخيار `size_limit` (بالكيلوبايت):
+يسجّل مراقب (watcher) الطلبات الطلب (request) والـ headers والـ session وبيانات الاستجابة (response) المرتبطة بأي طلبات يعالجها التطبيق. ويمكنك وضع حد لحجم بيانات الاستجابة المسجّلة عبر الخيار `size_limit` (بالكيلوبايت):
 
 ```php
 'watchers' => [
@@ -481,17 +481,17 @@ public function register(): void
 <a name="schedule-watcher"></a>
 ### مراقب الجدولة
 
-يسجّل مراقب الجدولة الأمر والمخرجات لأي [مهام مجدولة](/docs/{{version}}/scheduling) يشغّلها تطبيقك.
+يسجّل مراقب (watcher) الجدولة الأمر والمخرجات لأي [مهام مجدولة](/docs/{{version}}/scheduling) يشغّلها تطبيقك.
 
 <a name="view-watcher"></a>
-### مراقب العروض
+### مراقب الـ views
 
-يسجّل مراقب العروض اسم [العرض](/docs/{{version}}/views) ومساره وبياناته و«المركّبات» (composers) المستخدمة عند تصيير العروض.
+يسجّل مراقب (watcher) الـ views اسم [الـ view](/docs/{{version}}/views) ومساره وبياناته و«المركّبات» (composers) المستخدمة عند عمل render للـ views.
 
 <a name="displaying-user-avatars"></a>
 ## عرض الصور الرمزية للمستخدمين
 
-تعرض لوحة تحكم Telescope الصورة الرمزية للمستخدم الذي كان مصادَقًا عليه عند حفظ إدخال معيّن. افتراضيًا، يجلب Telescope الصور الرمزية باستخدام خدمة الويب Gravatar. ومع ذلك، يمكنك تخصيص رابط URL للصورة الرمزية بتسجيل دالة رد نداء (callback) في الصنف `App\Providers\TelescopeServiceProvider`. ستستقبل دالة رد النداء معرّف المستخدم وبريده الإلكتروني، وينبغي أن تُرجع رابط URL لصورته الرمزية:
+تعرض لوحة تحكم Telescope الصورة الرمزية للمستخدم الذي كان مصادَقًا عليه عند حفظ إدخال معيّن. افتراضيًا، يجلب Telescope الصور الرمزية باستخدام خدمة الويب Gravatar. ومع ذلك، يمكنك تخصيص الـ URL الخاص بالصورة الرمزية بتسجيل callback في الصنف `App\Providers\TelescopeServiceProvider`. سيستقبل الـ callback معرّف المستخدم وبريده الإلكتروني، وينبغي أن يُرجع الـ URL الخاص بالصورة الرمزية للمستخدم:
 
 ```php
 use App\Models\User;

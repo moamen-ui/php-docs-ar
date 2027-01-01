@@ -1,15 +1,15 @@
-# Eloquent: المجموعات (Collections)
+# Eloquent: الـ collections
 
 - [مقدمة](#introduction)
-- [التوابع المتاحة](#available-methods)
-- [المجموعات المخصصة](#custom-collections)
+- [الدوال المتاحة](#available-methods)
+- [الـ collections المخصصة](#custom-collections)
 
 <a name="introduction"></a>
 ## مقدمة
 
-تُرجع جميع توابع Eloquent التي تجلب أكثر من نتيجة نموذج واحدة نسخًا من الصنف `Illuminate\Database\Eloquent\Collection`، بما في ذلك النتائج المجلوبة عبر التابع `get` أو التي يجري الوصول إليها عبر علاقة. وكائن مجموعة Eloquent يوسّع [المجموعة الأساسية](/docs/{{version}}/collections) في Laravel، لذا يرث بطبيعته عشرات التوابع المستخدمة للتعامل بأسلوب سلس (fluent) مع المصفوفة الأساسية من نماذج Eloquent. احرص على مراجعة توثيق مجموعات Laravel لتتعرّف على كل هذه التوابع المفيدة.
+تُرجع جميع دوال الصنف (method) في Eloquent التي تجلب أكثر من نتيجة model واحدة نسخًا (instance) من الصنف `Illuminate\Database\Eloquent\Collection`، بما في ذلك النتائج المجلوبة عبر الدالة `get` أو التي يجري الوصول إليها عبر علاقة (relationship). ويوسّع كائن (object) الـ Eloquent collection [الـ collection الأساسي](/docs/{{version}}/collections) في Laravel، لذا يرث بطبيعته عشرات الدوال المستخدمة للتعامل بأسلوب سلس (fluent) مع المصفوفة (array) الأساسية من الـ Eloquent models. احرص على مراجعة توثيق الـ collections في Laravel لتتعرّف على كل هذه الدوال المفيدة.
 
-وتعمل جميع المجموعات أيضًا بوصفها مكرِّرات (iterators)، مما يتيح لك المرور على عناصرها بحلقة تكرارية كما لو كانت مصفوفات PHP بسيطة:
+وتعمل جميع الـ collections أيضًا بوصفها مكرِّرات (iterators)، مما يتيح لك المرور على عناصرها بحلقة تكرارية كما لو كانت مصفوفات PHP بسيطة:
 
 ```php
 use App\Models\User;
@@ -21,7 +21,7 @@ foreach ($users as $user) {
 }
 ```
 
-ومع ذلك، وكما ذُكر سابقًا، فإن المجموعات أقوى بكثير من المصفوفات، وتتيح عمليات map / reduce متنوعة يمكن تسلسل استدعاءاتها عبر واجهة بديهية. فمثلًا، يمكننا إزالة جميع النماذج غير النشطة ثم جمع الاسم الأول لكل مستخدم متبقٍّ:
+ومع ذلك، وكما ذُكر سابقًا، فإن الـ collections أقوى بكثير من المصفوفات، وتتيح عمليات map / reduce متنوعة يمكن تسلسل استدعاءاتها عبر واجهة بديهية. فمثلًا، يمكننا إزالة جميع الـ models غير النشطة ثم جمع الاسم الأول لكل مستخدم متبقٍّ:
 
 ```php
 $names = User::all()->reject(function (User $user) {
@@ -32,16 +32,16 @@ $names = User::all()->reject(function (User $user) {
 ```
 
 <a name="eloquent-collection-conversion"></a>
-#### تحويل مجموعة Eloquent
+#### تحويل الـ Eloquent collection
 
-بينما تُرجع معظم توابع مجموعة Eloquent نسخة جديدة من مجموعة Eloquent، فإن التوابع `collapse` و`flatten` و`flip` و`keys` و`pluck` و`zip` تُرجع نسخة من [المجموعة الأساسية](/docs/{{version}}/collections). وبالمثل، إذا أرجعت عملية `map` مجموعة لا تحتوي على أي نماذج Eloquent، فستُحوَّل إلى نسخة من المجموعة الأساسية.
+بينما تُرجع معظم دوال الـ Eloquent collection نسخة (instance) جديدة من Eloquent collection، فإن الدوال `collapse` و`flatten` و`flip` و`keys` و`pluck` و`zip` تُرجع نسخة من [الـ collection الأساسي](/docs/{{version}}/collections). وبالمثل، إذا أرجعت عملية `map` collection لا يحتوي على أي Eloquent models، فسيُحوَّل إلى نسخة من الـ collection الأساسي.
 
 <a name="available-methods"></a>
-## التوابع المتاحة
+## الدوال المتاحة
 
-تُوسّع جميع مجموعات Eloquent كائن [مجموعة Laravel](/docs/{{version}}/collections#available-methods) الأساسي، ولذلك ترث جميع التوابع القوية التي يوفّرها صنف المجموعة الأساسي.
+تُوسّع جميع الـ Eloquent collections كائن (object) [Laravel collection](/docs/{{version}}/collections#available-methods) الأساسي، ولذلك ترث جميع الدوال القوية التي يوفّرها صنف (class) الـ collection الأساسي.
 
-وإضافة إلى ذلك، يوفّر الصنف `Illuminate\Database\Eloquent\Collection` مجموعة أوسع من التوابع تساعد على إدارة مجموعات النماذج. تُرجع معظم التوابع نسخًا من `Illuminate\Database\Eloquent\Collection`، لكن بعضها، مثل `pluck`، يُرجع نسخة من `Illuminate\Support\Collection`.
+وإضافة إلى ذلك، يوفّر الصنف `Illuminate\Database\Eloquent\Collection` مجموعة أوسع من الدوال تساعد على إدارة الـ collections التي تضم الـ models. تُرجع معظم الدوال نسخًا (instance) من `Illuminate\Database\Eloquent\Collection`، لكن بعضها، مثل `pluck`، يُرجع نسخة من `Illuminate\Support\Collection`.
 
 <style>
     .collection-method-list > p {
@@ -95,7 +95,7 @@ $names = User::all()->reject(function (User $user) {
 <a name="method-append"></a>
 #### `append($attributes)` {.collection-method .first-collection-method}
 
-يمكن استخدام التابع `append` للإشارة إلى أن سمة ما يجب [إلحاقها](/docs/{{version}}/eloquent-serialization#appending-values-to-json) بكل نموذج في المجموعة. يقبل هذا التابع مصفوفة من السمات أو سمة واحدة:
+يمكن استخدام الدالة `append` للإشارة إلى أن سمة (attribute) ما يجب [إلحاقها](/docs/{{version}}/eloquent-serialization#appending-values-to-json) بكل model في الـ collection. تقبل هذه الدالة مصفوفة (array) من السمات أو سمة واحدة:
 
 ```php
 $users->append('team');
@@ -106,7 +106,7 @@ $users->append(['team', 'is_admin']);
 <a name="method-contains"></a>
 #### `contains($key, $operator = null, $value = null)` {.collection-method}
 
-يمكن استخدام التابع `contains` لمعرفة ما إذا كانت نسخة نموذج معينة موجودة في المجموعة. يقبل هذا التابع مفتاحًا أساسيًا أو نسخة نموذج:
+يمكن استخدام الدالة `contains` لمعرفة ما إذا كانت نسخة (instance) معيّنة من الـ model موجودة في الـ collection. تقبل هذه الدالة مفتاحًا أساسيًا (primary key) أو نسخة من الـ model:
 
 ```php
 $users->contains(1);
@@ -117,7 +117,7 @@ $users->contains(User::find(1));
 <a name="method-diff"></a>
 #### `diff($items)` {.collection-method}
 
-يُرجع التابع `diff` جميع النماذج غير الموجودة في المجموعة المعطاة:
+تُرجع الدالة `diff` جميع الـ models غير الموجودة في الـ collection المعطى:
 
 ```php
 use App\Models\User;
@@ -128,7 +128,7 @@ $users = $users->diff(User::whereIn('id', [1, 2, 3])->get());
 <a name="method-except"></a>
 #### `except($keys)` {.collection-method}
 
-يُرجع التابع `except` جميع النماذج التي لا تحمل المفاتيح الأساسية المعطاة:
+تُرجع الدالة `except` جميع الـ models التي لا تحمل المفاتيح الأساسية (primary key) المعطاة:
 
 ```php
 $users = $users->except([1, 2, 3]);
@@ -137,7 +137,7 @@ $users = $users->except([1, 2, 3]);
 <a name="method-find"></a>
 #### `find($key)` {.collection-method}
 
-يُرجع التابع `find` النموذج الذي يطابق مفتاحه الأساسي المفتاحَ المعطى. وإذا كانت `$key` نسخة نموذج، فسيحاول `find` إرجاع نموذج يطابق المفتاح الأساسي. وإذا كانت `$key` مصفوفة مفاتيح، فسيُرجع `find` جميع النماذج التي يقع مفتاحها الأساسي في المصفوفة المعطاة:
+تُرجع الدالة `find` الـ model الذي يطابق مفتاحه الأساسي (primary key) المفتاحَ المعطى. وإذا كانت `$key` نسخة (instance) من model، فستحاول `find` إرجاع model يطابق المفتاح الأساسي. وإذا كانت `$key` مصفوفة (array) مفاتيح، فستُرجع `find` جميع الـ models التي يقع مفتاحها الأساسي في المصفوفة المعطاة:
 
 ```php
 $users = User::all();
@@ -148,7 +148,7 @@ $user = $users->find(1);
 <a name="method-find-or-fail"></a>
 #### `findOrFail($key)` {.collection-method}
 
-يُرجع التابع `findOrFail` النموذج الذي يطابق مفتاحه الأساسي المفتاحَ المعطى، أو يرمي الاستثناء `Illuminate\Database\Eloquent\ModelNotFoundException` إذا تعذّر العثور على نموذج مطابق في المجموعة:
+تُرجع الدالة `findOrFail` الـ model الذي يطابق مفتاحه الأساسي (primary key) المفتاحَ المعطى، أو ترمي الاستثناء `Illuminate\Database\Eloquent\ModelNotFoundException` إذا تعذّر العثور على model مطابق في الـ collection:
 
 ```php
 $users = User::all();
@@ -159,7 +159,7 @@ $user = $users->findOrFail(1);
 <a name="method-fresh"></a>
 #### `fresh($with = [])` {.collection-method}
 
-يجلب التابع `fresh` من قاعدة البيانات نسخة حديثة من كل نموذج في المجموعة. وإضافة إلى ذلك، تُحمَّل أي علاقات محددة تحميلًا مبكرًا (eager loading):
+تجلب الدالة `fresh` من قاعدة البيانات نسخة (instance) حديثة من كل model في الـ collection. وإضافة إلى ذلك، تُحمَّل أي علاقات (relationship) محددة بأسلوب eager:
 
 ```php
 $users = $users->fresh();
@@ -170,7 +170,7 @@ $users = $users->fresh('comments');
 <a name="method-intersect"></a>
 #### `intersect($items)` {.collection-method}
 
-يُرجع التابع `intersect` جميع النماذج الموجودة أيضًا في المجموعة المعطاة:
+تُرجع الدالة `intersect` جميع الـ models الموجودة أيضًا في الـ collection المعطى:
 
 ```php
 use App\Models\User;
@@ -181,7 +181,7 @@ $users = $users->intersect(User::whereIn('id', [1, 2, 3])->get());
 <a name="method-load"></a>
 #### `load($relations)` {.collection-method}
 
-يحمّل التابع `load` العلاقات المعطاة تحميلًا مبكرًا لجميع النماذج في المجموعة:
+تحمّل الدالة `load` العلاقات (relationship) المعطاة بأسلوب eager لجميع الـ models في الـ collection:
 
 ```php
 $users->load(['comments', 'posts']);
@@ -194,7 +194,7 @@ $users->load(['comments', 'posts' => fn ($query) => $query->where('active', 1)])
 <a name="method-loadMissing"></a>
 #### `loadMissing($relations)` {.collection-method}
 
-يحمّل التابع `loadMissing` العلاقات المعطاة تحميلًا مبكرًا لجميع النماذج في المجموعة إذا لم تكن العلاقات محمّلة بالفعل:
+تحمّل الدالة `loadMissing` العلاقات (relationship) المعطاة بأسلوب eager لجميع الـ models في الـ collection إذا لم تكن العلاقات محمّلة بالفعل:
 
 ```php
 $users->loadMissing(['comments', 'posts']);
@@ -207,7 +207,7 @@ $users->loadMissing(['comments', 'posts' => fn ($query) => $query->where('active
 <a name="method-modelKeys"></a>
 #### `modelKeys()` {.collection-method}
 
-يُرجع التابع `modelKeys` المفاتيح الأساسية لجميع النماذج في المجموعة:
+تُرجع الدالة `modelKeys` المفاتيح الأساسية (primary key) لجميع الـ models في الـ collection:
 
 ```php
 $users->modelKeys();
@@ -218,7 +218,7 @@ $users->modelKeys();
 <a name="method-makeVisible"></a>
 #### `makeVisible($attributes)` {.collection-method}
 
-يجعل التابع `makeVisible` السمات التي تكون عادةً «مخفية» [مرئية](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) في كل نموذج من المجموعة:
+تجعل الدالة `makeVisible` السمات (attribute) التي تكون عادةً «مخفية» [مرئية](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) في كل model من الـ collection:
 
 ```php
 $users = $users->makeVisible(['address', 'phone_number']);
@@ -227,7 +227,7 @@ $users = $users->makeVisible(['address', 'phone_number']);
 <a name="method-makeHidden"></a>
 #### `makeHidden($attributes)` {.collection-method}
 
-[يُخفي](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) التابع `makeHidden` السمات التي تكون عادةً «مرئية» في كل نموذج من المجموعة:
+[تُخفي](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) الدالة `makeHidden` السمات (attribute) التي تكون عادةً «مرئية» في كل model من الـ collection:
 
 ```php
 $users = $users->makeHidden(['address', 'phone_number']);
@@ -236,7 +236,7 @@ $users = $users->makeHidden(['address', 'phone_number']);
 <a name="method-mergeVisible"></a>
 #### `mergeVisible($attributes)` {.collection-method}
 
-يجعل التابع `mergeVisible` [سمات إضافية مرئية](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) مع الإبقاء على السمات المرئية الحالية:
+تجعل الدالة `mergeVisible` [سمات (attribute) إضافية مرئية](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) مع الإبقاء على السمات المرئية الحالية:
 
 ```php
 $users = $users->mergeVisible(['middle_name']);
@@ -245,7 +245,7 @@ $users = $users->mergeVisible(['middle_name']);
 <a name="method-mergeHidden"></a>
 #### `mergeHidden($attributes)` {.collection-method}
 
-يُخفي التابع `mergeHidden` [سمات إضافية](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) مع الإبقاء على السمات المخفية الحالية:
+تُخفي الدالة `mergeHidden` [سمات (attribute) إضافية](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) مع الإبقاء على السمات المخفية الحالية:
 
 ```php
 $users = $users->mergeHidden(['last_login_at']);
@@ -254,7 +254,7 @@ $users = $users->mergeHidden(['last_login_at']);
 <a name="method-only"></a>
 #### `only($keys)` {.collection-method}
 
-يُرجع التابع `only` جميع النماذج التي تحمل المفاتيح الأساسية المعطاة:
+تُرجع الدالة `only` جميع الـ models التي تحمل المفاتيح الأساسية (primary key) المعطاة:
 
 ```php
 $users = $users->only([1, 2, 3]);
@@ -263,7 +263,7 @@ $users = $users->only([1, 2, 3]);
 <a name="method-partition"></a>
 #### `partition` {.collection-method}
 
-يُرجع التابع `partition` نسخة من `Illuminate\Support\Collection` تحتوي على نسخ مجموعات من النوع `Illuminate\Database\Eloquent\Collection`:
+تُرجع الدالة `partition` نسخة (instance) من `Illuminate\Support\Collection` تحتوي على نسخ من الـ collections من النوع `Illuminate\Database\Eloquent\Collection`:
 
 ```php
 $partition = $users->partition(fn ($user) => $user->age > 18);
@@ -276,7 +276,7 @@ dump($partition[1]::class); // Illuminate\Database\Eloquent\Collection
 <a name="method-setAppends"></a>
 #### `setAppends($attributes)` {.collection-method}
 
-يتجاوز التابع `setAppends` مؤقتًا جميع [السمات الملحقة](/docs/{{version}}/eloquent-serialization#appending-values-to-json) في كل نموذج من المجموعة:
+تتجاوز (override) الدالة `setAppends` مؤقتًا جميع [السمات (attribute) الملحقة](/docs/{{version}}/eloquent-serialization#appending-values-to-json) في كل model من الـ collection:
 
 ```php
 $users = $users->setAppends(['is_admin']);
@@ -285,7 +285,7 @@ $users = $users->setAppends(['is_admin']);
 <a name="method-setVisible"></a>
 #### `setVisible($attributes)` {.collection-method}
 
-يتجاوز التابع `setVisible` [مؤقتًا](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility) جميع السمات المرئية في كل نموذج من المجموعة:
+تتجاوز (override) الدالة `setVisible` [مؤقتًا](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility) جميع السمات (attribute) المرئية في كل model من الـ collection:
 
 ```php
 $users = $users->setVisible(['id', 'name']);
@@ -294,7 +294,7 @@ $users = $users->setVisible(['id', 'name']);
 <a name="method-setHidden"></a>
 #### `setHidden($attributes)` {.collection-method}
 
-يتجاوز التابع `setHidden` [مؤقتًا](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility) جميع السمات المخفية في كل نموذج من المجموعة:
+تتجاوز (override) الدالة `setHidden` [مؤقتًا](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility) جميع السمات (attribute) المخفية في كل model من الـ collection:
 
 ```php
 $users = $users->setHidden(['email', 'password', 'remember_token']);
@@ -303,7 +303,7 @@ $users = $users->setHidden(['email', 'password', 'remember_token']);
 <a name="method-toquery"></a>
 #### `toQuery()` {.collection-method}
 
-يُرجع التابع `toQuery` نسخة من منشئ استعلامات Eloquent تحتوي على قيد `whereIn` على المفاتيح الأساسية لنماذج المجموعة:
+تُرجع الدالة `toQuery` نسخة (instance) من الـ Eloquent query builder تحتوي على قيد `whereIn` على المفاتيح الأساسية (primary key) للـ models في الـ collection:
 
 ```php
 use App\Models\User;
@@ -318,7 +318,7 @@ $users->toQuery()->update([
 <a name="method-unique"></a>
 #### `unique($key = null, $strict = false)` {.collection-method}
 
-يُرجع التابع `unique` جميع النماذج الفريدة في المجموعة. وتُزال أي نماذج يطابق مفتاحها الأساسي مفتاحَ نموذج آخر في المجموعة:
+تُرجع الدالة `unique` جميع الـ models الفريدة في الـ collection. وتُزال أي models يطابق مفتاحها الأساسي (primary key) مفتاحَ model آخر في الـ collection:
 
 ```php
 $users = $users->unique();
@@ -327,16 +327,16 @@ $users = $users->unique();
 <a name="method-withoutAppends"></a>
 #### `withoutAppends()` {.collection-method}
 
-يزيل التابع `withoutAppends` مؤقتًا جميع [السمات الملحقة](/docs/{{version}}/eloquent-serialization#appending-values-to-json) من كل نموذج في المجموعة:
+تزيل الدالة `withoutAppends` مؤقتًا جميع [السمات (attribute) الملحقة](/docs/{{version}}/eloquent-serialization#appending-values-to-json) من كل model في الـ collection:
 
 ```php
 $users = $users->withoutAppends();
 ```
 
 <a name="custom-collections"></a>
-## المجموعات المخصصة
+## الـ collections المخصصة
 
-إذا أردت استخدام كائن `Collection` مخصص عند التعامل مع نموذج معيّن، يمكنك إضافة سمة PHP (attribute) `CollectedBy` إلى نموذجك:
+إذا أردت استخدام كائن `Collection` مخصص عند التعامل مع model معيّن، يمكنك إضافة سمة PHP `CollectedBy` إلى الـ model:
 
 ```php
 <?php
@@ -354,7 +354,7 @@ class User extends Model
 }
 ```
 
-وبدلًا من ذلك، يمكنك تعريف التابع `newCollection` في نموذجك:
+وبدلًا من ذلك، يمكنك تعريف الدالة `newCollection` في الـ model:
 
 ```php
 <?php
@@ -386,6 +386,6 @@ class User extends Model
 }
 ```
 
-وبعد تعريف التابع `newCollection` أو إضافة سمة PHP `CollectedBy` إلى نموذجك، ستحصل على نسخة من مجموعتك المخصصة في أي وقت كان Eloquent سيُرجع فيه عادةً نسخة من `Illuminate\Database\Eloquent\Collection`.
+وبعد تعريف الدالة `newCollection` أو إضافة سمة PHP `CollectedBy` إلى الـ model، ستحصل على نسخة (instance) من الـ collection المخصص في أي وقت كان Eloquent سيُرجع فيه عادةً نسخة من `Illuminate\Database\Eloquent\Collection`.
 
-وإذا أردت استخدام مجموعة مخصصة لكل نموذج في تطبيقك، فعرّف التابع `newCollection` في صنف نموذج أساسي ترثه جميع نماذج تطبيقك.
+وإذا أردت استخدام collection مخصص لكل model في تطبيقك، فعرّف الدالة `newCollection` في صنف (class) الـ model الأساسي الذي ترثه جميع الـ models في تطبيقك.

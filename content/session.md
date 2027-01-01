@@ -1,55 +1,55 @@
-# جلسة HTTP
+# الـ HTTP session
 
 - [مقدمة](#introduction)
     - [الإعدادات](#configuration)
-    - [المتطلبات المسبقة للمشغّلات](#driver-prerequisites)
-- [التعامل مع الجلسة](#interacting-with-the-session)
+    - [المتطلبات المسبقة للـ drivers](#driver-prerequisites)
+- [التعامل مع الـ session](#interacting-with-the-session)
     - [استرجاع البيانات](#retrieving-data)
     - [تخزين البيانات](#storing-data)
-    - [بيانات الومضة (Flash Data)](#flash-data)
+    - [الـ flash data](#flash-data)
     - [حذف البيانات](#deleting-data)
-    - [إعادة توليد معرّف الجلسة](#regenerating-the-session-id)
-- [التخزين المؤقت للجلسة](#session-cache)
-- [قفل الجلسة (Session Blocking)](#session-blocking)
-- [إضافة مشغّلات جلسة مخصصة](#adding-custom-session-drivers)
-    - [تنفيذ المشغّل](#implementing-the-driver)
-    - [تسجيل المشغّل](#registering-the-driver)
+    - [إعادة توليد معرّف الـ session](#regenerating-the-session-id)
+- [الـ session cache](#session-cache)
+- [قفل الـ session](#session-blocking)
+- [إضافة session drivers مخصصة](#adding-custom-session-drivers)
+    - [تنفيذ الـ driver](#implementing-the-driver)
+    - [تسجيل الـ driver](#registering-the-driver)
 
 <a name="introduction"></a>
 ## مقدمة
 
-بما أن التطبيقات المبنية على HTTP لا تحتفظ بالحالة (stateless)، توفّر الجلسات طريقة لتخزين معلومات عن المستخدم عبر عدة طلبات. وتوضع هذه المعلومات عادةً في مخزن دائم أو خلفية تخزين (backend) يمكن الوصول إليها من الطلبات اللاحقة.
+بما أن التطبيقات المبنية على HTTP لا تحتفظ بالحالة (stateless)، توفّر الـ sessions طريقة لتخزين معلومات عن المستخدم عبر عدة طلبات (request). وتوضع هذه المعلومات عادةً في مخزن دائم أو backend يمكن الوصول إليه من الطلبات اللاحقة.
 
-يأتي Laravel مع مجموعة متنوعة من خلفيات تخزين الجلسات، يمكن الوصول إليها عبر واجهة برمجية معبّرة وموحدة. ويشمل الدعم خلفيات شائعة مثل [Memcached](https://memcached.org) و[Redis](https://redis.io) وقواعد البيانات.
+يأتي Laravel مع مجموعة متنوعة من الـ session backends، يمكن الوصول إليها عبر API معبّر وموحّد. ويشمل الدعم backends شائعة مثل [Memcached](https://memcached.org) و[Redis](https://redis.io) وقواعد البيانات.
 
 <a name="configuration"></a>
 ### الإعدادات
 
-يوجد ملف إعدادات الجلسة في تطبيقك عند `config/session.php`. احرص على مراجعة الخيارات المتاحة لك في هذا الملف. افتراضيًا، يُضبط Laravel لاستخدام مشغّل (driver) الجلسة `database`.
+يوجد ملف إعدادات الـ session في تطبيقك عند `config/session.php`. احرص على مراجعة الخيارات المتاحة لك في هذا الملف. افتراضيًا، يُضبط Laravel لاستخدام الـ session driver `database`.
 
-يحدد خيار الإعدادات `driver` للجلسة المكان الذي ستُخزَّن فيه بيانات الجلسة لكل طلب. ويتضمن Laravel مجموعة متنوعة من المشغّلات:
+يحدد خيار الإعدادات `driver` للـ session المكان الذي ستُخزَّن فيه بيانات الـ session لكل طلب (request). ويتضمن Laravel مجموعة متنوعة من الـ drivers:
 
 <div class="content-list" markdown="1">
 
-- `file` - تُخزَّن الجلسات في `storage/framework/sessions`.
-- `cookie` - تُخزَّن الجلسات في ملفات تعريف ارتباط (cookies) آمنة ومشفّرة.
-- `database` - تُخزَّن الجلسات في قاعدة بيانات علائقية.
-- `memcached` / `redis` - تُخزَّن الجلسات في أحد هذين المخزنين السريعين القائمين على التخزين المؤقت.
-- `dynamodb` - تُخزَّن الجلسات في AWS DynamoDB.
-- `array` - تُخزَّن الجلسات في مصفوفة PHP ولا تُحفظ بشكل دائم.
+- `file` - تُخزَّن الـ sessions في `storage/framework/sessions`.
+- `cookie` - تُخزَّن الـ sessions في cookies آمنة ومشفّرة.
+- `database` - تُخزَّن الـ sessions في قاعدة بيانات علائقية.
+- `memcached` / `redis` - تُخزَّن الـ sessions في أحد هذين المخزنين السريعين القائمين على الـ cache.
+- `dynamodb` - تُخزَّن الـ sessions في AWS DynamoDB.
+- `array` - تُخزَّن الـ sessions في مصفوفة (array) PHP ولا تُحفظ بشكل دائم.
 
 </div>
 
 > [!NOTE]
-> يُستخدم مشغّل array أساسًا أثناء [الاختبار](/docs/{{version}}/testing)، ويمنع حفظ البيانات المخزنة في الجلسة بشكل دائم.
+> يُستخدم الـ driver array أساسًا أثناء [الاختبار](/docs/{{version}}/testing)، ويمنع حفظ البيانات المخزنة في الـ session بشكل دائم.
 
 <a name="driver-prerequisites"></a>
-### المتطلبات المسبقة للمشغّلات
+### المتطلبات المسبقة للـ drivers
 
 <a name="database"></a>
 #### قاعدة البيانات
 
-عند استخدام مشغّل الجلسة `database`، عليك التأكد من وجود جدول في قاعدة البيانات يحتوي على بيانات الجلسة. وعادةً يكون هذا الجدول ضمن [تهجير قاعدة البيانات (migration)](/docs/{{version}}/migrations) الافتراضي في Laravel المسمى `0001_01_01_000000_create_users_table.php`؛ لكن إن لم يكن لديك جدول `sessions` لأي سبب، فيمكنك استخدام أمر Artisan `make:session-table` لإنشاء هذا التهجير:
+عند استخدام الـ session driver `database`، عليك التأكد من وجود جدول في قاعدة البيانات يحتوي على بيانات الـ session. وعادةً يكون هذا الجدول ضمن [الـ migration الافتراضي لقاعدة البيانات](/docs/{{version}}/migrations) في Laravel المسمى `0001_01_01_000000_create_users_table.php`؛ لكن إن لم يكن لديك جدول `sessions` لأي سبب، فيمكنك استخدام أمر Artisan المسمى `make:session-table` لإنشاء هذا الـ migration:
 
 ```shell
 php artisan make:session-table
@@ -60,18 +60,18 @@ php artisan migrate
 <a name="redis"></a>
 #### Redis
 
-قبل استخدام جلسات Redis مع Laravel، عليك إما تثبيت امتداد PHP المسمى PhpRedis عبر PECL، أو تثبيت حزمة `predis/predis` عبر Composer. وللمزيد من المعلومات حول إعداد Redis، راجع [توثيق Redis](/docs/{{version}}/redis#configuration) في Laravel.
+قبل استخدام الـ sessions في Redis مع Laravel، عليك إما تثبيت امتداد PHP المسمى PhpRedis عبر PECL، أو تثبيت الـ package `predis/predis` عبر Composer. وللمزيد من المعلومات حول إعداد Redis، راجع [توثيق Redis](/docs/{{version}}/redis#configuration) في Laravel.
 
 > [!NOTE]
-> يمكن استخدام متغير البيئة `SESSION_CONNECTION`، أو الخيار `connection` في ملف الإعدادات `session.php`، لتحديد اتصال Redis المستخدم في تخزين الجلسات.
+> يمكن استخدام متغير البيئة `SESSION_CONNECTION`، أو الخيار `connection` في ملف الإعدادات `session.php`، لتحديد اتصال Redis المستخدم في تخزين الـ sessions.
 
 <a name="interacting-with-the-session"></a>
-## التعامل مع الجلسة
+## التعامل مع الـ session
 
 <a name="retrieving-data"></a>
 ### استرجاع البيانات
 
-هناك طريقتان أساسيتان للتعامل مع بيانات الجلسة في Laravel: الدالة المساعدة العامة `session`، والتعامل عبر نسخة من `Request`. لنبدأ بالوصول إلى الجلسة عبر نسخة من `Request`، التي يمكن تحديد نوعها (type-hint) في دالة مغلقة (closure) للمسار أو في تابع المتحكّم. تذكّر أن تبعيات توابع المتحكّم تُحقن تلقائيًا عبر [حاوية الخدمات (service container)](/docs/{{version}}/container) في Laravel:
+هناك طريقتان أساسيتان للتعامل مع بيانات الـ session في Laravel: الـ helper العام `session`، والتعامل عبر نسخة (instance) من `Request`. لنبدأ بالوصول إلى الـ session عبر نسخة من `Request`، التي يمكن تحديد نوعها (type-hint) في closure لـ route أو في دالة في الـ controller. تذكّر أن الـ dependencies في دوال الـ controller تُحقن تلقائيًا عبر [الـ service container](/docs/{{version}}/container) في Laravel:
 
 ```php
 <?php
@@ -99,7 +99,7 @@ class UserController extends Controller
 }
 ```
 
-عند استرجاع عنصر من الجلسة، يمكنك أيضًا تمرير قيمة افتراضية وسيطًا ثانيًا إلى التابع `get`. وتُرجع هذه القيمة الافتراضية إذا لم يكن المفتاح المطلوب موجودًا في الجلسة. وإذا مررت دالة مغلقة كقيمة افتراضية إلى التابع `get` ولم يكن المفتاح المطلوب موجودًا، فستُنفَّذ الدالة المغلقة وتُرجع نتيجتها:
+عند استرجاع عنصر من الـ session، يمكنك أيضًا تمرير قيمة افتراضية وسيطًا (argument) ثانيًا إلى الدالة `get`. وتُرجع هذه القيمة الافتراضية إذا لم يكن المفتاح المطلوب موجودًا في الـ session. وإذا مررت closure كقيمة افتراضية إلى الدالة `get` ولم يكن المفتاح المطلوب موجودًا، فسيُنفَّذ الـ closure وتُرجع نتيجته:
 
 ```php
 $value = $request->session()->get('key', 'default');
@@ -110,9 +110,9 @@ $value = $request->session()->get('key', function () {
 ```
 
 <a name="the-global-session-helper"></a>
-#### الدالة المساعدة العامة session
+#### الـ helper العام session
 
-يمكنك أيضًا استخدام دالة PHP العامة `session` لاسترجاع البيانات وتخزينها في الجلسة. فعند استدعاء الدالة المساعدة `session` بوسيط واحد من نوع سلسلة نصية، تُرجع قيمة مفتاح الجلسة هذا. وعند استدعائها بمصفوفة من أزواج المفتاح / القيمة، تُخزَّن هذه القيم في الجلسة:
+يمكنك أيضًا استخدام دالة (function) PHP العامة `session` لاسترجاع البيانات وتخزينها في الـ session. فعند استدعاء الـ helper `session` بوسيط (argument) واحد من نوع سلسلة نصية (string)، تُرجع قيمة مفتاح الـ session هذا. وعند استدعاء الـ helper بمصفوفة (array) من أزواج المفتاح / القيمة، تُخزَّن هذه القيم في الـ session:
 
 ```php
 Route::get('/home', function () {
@@ -128,21 +128,21 @@ Route::get('/home', function () {
 ```
 
 > [!NOTE]
-> هناك فرق عملي ضئيل بين استخدام الجلسة عبر نسخة من طلب HTTP واستخدام الدالة المساعدة العامة `session`. فكلتا الطريقتين [قابلة للاختبار](/docs/{{version}}/testing) عبر التابع `assertSessionHas` المتاح في جميع حالات الاختبار لديك.
+> هناك فرق عملي ضئيل بين استخدام الـ session عبر نسخة (instance) من طلب (request) HTTP واستخدام الـ helper العام `session`. فكلتا الطريقتين [قابلة للاختبار](/docs/{{version}}/testing) عبر الدالة `assertSessionHas` المتاحة في جميع حالات الاختبار لديك.
 
 <a name="retrieving-all-session-data"></a>
-#### استرجاع جميع بيانات الجلسة
+#### استرجاع جميع بيانات الـ session
 
-إذا أردت استرجاع جميع البيانات في الجلسة، فيمكنك استخدام التابع `all`:
+إذا أردت استرجاع جميع البيانات في الـ session، فيمكنك استخدام الدالة `all`:
 
 ```php
 $data = $request->session()->all();
 ```
 
 <a name="retrieving-a-portion-of-the-session-data"></a>
-#### استرجاع جزء من بيانات الجلسة
+#### استرجاع جزء من بيانات الـ session
 
-يمكن استخدام التابعين `only` و`except` لاسترجاع مجموعة فرعية من بيانات الجلسة:
+يمكن استخدام الدالتين `only` و`except` لاسترجاع مجموعة فرعية من بيانات الـ session:
 
 ```php
 $data = $request->session()->only(['username', 'email']);
@@ -151,9 +151,9 @@ $data = $request->session()->except(['username', 'email']);
 ```
 
 <a name="determining-if-an-item-exists-in-the-session"></a>
-#### التحقق من وجود عنصر في الجلسة
+#### التحقق من وجود عنصر في الـ session
 
-لمعرفة ما إذا كان عنصر موجودًا في الجلسة، يمكنك استخدام التابع `has`. يُرجع التابع `has` القيمة `true` إذا كان العنصر موجودًا وليس `null`:
+لمعرفة ما إذا كان عنصر موجودًا في الـ session، يمكنك استخدام الدالة `has`. تُرجع الدالة `has` القيمة `true` إذا كان العنصر موجودًا وليس `null`:
 
 ```php
 if ($request->session()->has('users')) {
@@ -161,7 +161,7 @@ if ($request->session()->has('users')) {
 }
 ```
 
-ولمعرفة ما إذا كان العنصر موجودًا في الجلسة حتى لو كانت قيمته `null`، يمكنك استخدام التابع `exists`:
+ولمعرفة ما إذا كان العنصر موجودًا في الـ session حتى لو كانت قيمته `null`، يمكنك استخدام الدالة `exists`:
 
 ```php
 if ($request->session()->exists('users')) {
@@ -169,7 +169,7 @@ if ($request->session()->exists('users')) {
 }
 ```
 
-ولمعرفة ما إذا كان العنصر غير موجود في الجلسة، يمكنك استخدام التابع `missing`. يُرجع التابع `missing` القيمة `true` إذا لم يكن العنصر موجودًا:
+ولمعرفة ما إذا كان العنصر غير موجود في الـ session، يمكنك استخدام الدالة `missing`. تُرجع الدالة `missing` القيمة `true` إذا لم يكن العنصر موجودًا:
 
 ```php
 if ($request->session()->missing('users')) {
@@ -180,7 +180,7 @@ if ($request->session()->missing('users')) {
 <a name="storing-data"></a>
 ### تخزين البيانات
 
-لتخزين البيانات في الجلسة، ستستخدم عادةً التابع `put` في نسخة الطلب أو الدالة المساعدة العامة `session`:
+لتخزين البيانات في الـ session، ستستخدم عادةً الدالة `put` في نسخة (instance) طلب (request) أو الـ helper العام `session`:
 
 ```php
 // Via a request instance...
@@ -191,9 +191,9 @@ session(['key' => 'value']);
 ```
 
 <a name="pushing-to-array-session-values"></a>
-#### الإضافة إلى قيم الجلسة من نوع مصفوفة
+#### الإضافة إلى قيم الـ session من نوع مصفوفة
 
-يمكن استخدام التابع `push` لإضافة قيمة جديدة إلى قيمة في الجلسة هي مصفوفة. فمثلًا، إذا كان المفتاح `user.teams` يحتوي على مصفوفة بأسماء الفرق، فيمكنك إضافة قيمة جديدة إلى المصفوفة هكذا:
+يمكن استخدام الدالة `push` لإضافة قيمة جديدة إلى قيمة في الـ session هي مصفوفة (array). فمثلًا، إذا كان المفتاح `user.teams` يحتوي على مصفوفة بأسماء الفرق، فيمكنك إضافة قيمة جديدة إلى المصفوفة هكذا:
 
 ```php
 $request->session()->push('user.teams', 'developers');
@@ -202,16 +202,16 @@ $request->session()->push('user.teams', 'developers');
 <a name="retrieving-deleting-an-item"></a>
 #### استرجاع عنصر وحذفه
 
-يسترجع التابع `pull` عنصرًا من الجلسة ويحذفه في عبارة واحدة:
+تسترجع الدالة `pull` عنصرًا من الـ session وتحذفه في عبارة واحدة:
 
 ```php
 $value = $request->session()->pull('key', 'default');
 ```
 
 <a name="incrementing-and-decrementing-session-values"></a>
-#### زيادة قيم الجلسة وإنقاصها
+#### زيادة قيم الـ session وإنقاصها
 
-إذا كانت بيانات الجلسة تحتوي على عدد صحيح تريد زيادته أو إنقاصه، فيمكنك استخدام التابعين `increment` و`decrement`:
+إذا كانت بيانات الـ session تحتوي على عدد صحيح (integer) تريد زيادته أو إنقاصه، فيمكنك استخدام الدالتين `increment` و`decrement`:
 
 ```php
 $request->session()->increment('count');
@@ -224,15 +224,15 @@ $request->session()->decrement('count', $decrementBy = 2);
 ```
 
 <a name="flash-data"></a>
-### بيانات الومضة (Flash Data)
+### الـ flash data
 
-قد ترغب أحيانًا في تخزين عناصر في الجلسة للطلب التالي. يمكنك ذلك باستخدام التابع `flash`. فالبيانات المخزنة في الجلسة بهذه الطريقة تكون متاحة فورًا وخلال طلب HTTP التالي. وبعد طلب HTTP التالي تُحذف بيانات الومضة. وتفيد بيانات الومضة أساسًا في رسائل الحالة قصيرة العمر:
+قد ترغب أحيانًا في تخزين عناصر في الـ session للطلب (request) التالي. يمكنك ذلك باستخدام الدالة `flash`. فالبيانات المخزنة في الـ session بهذه الطريقة تكون متاحة فورًا وخلال طلب HTTP التالي. وبعد طلب HTTP التالي تُحذف الـ flash data. وتفيد الـ flash data أساسًا في رسائل الحالة قصيرة العمر:
 
 ```php
 $request->session()->flash('status', 'Task was successful!');
 ```
 
-إذا احتجت إلى إبقاء بيانات الومضة لعدة طلبات، فيمكنك استخدام التابع `reflash`، الذي يُبقي جميع بيانات الومضة لطلب إضافي. وإذا أردت إبقاء بيانات ومضة محددة فقط، فيمكنك استخدام التابع `keep`:
+إذا احتجت إلى إبقاء الـ flash data لعدة طلبات، فيمكنك استخدام الدالة `reflash`، التي تُبقي جميع الـ flash data لطلب إضافي. وإذا أردت إبقاء flash data محددة فقط، فيمكنك استخدام الدالة `keep`:
 
 ```php
 $request->session()->reflash();
@@ -240,7 +240,7 @@ $request->session()->reflash();
 $request->session()->keep(['username', 'email']);
 ```
 
-ولإبقاء بيانات الومضة للطلب الحالي فقط، يمكنك استخدام التابع `now`:
+ولإبقاء الـ flash data للطلب الحالي فقط، يمكنك استخدام الدالة `now`:
 
 ```php
 $request->session()->now('status', 'Task was successful!');
@@ -249,7 +249,7 @@ $request->session()->now('status', 'Task was successful!');
 <a name="deleting-data"></a>
 ### حذف البيانات
 
-يزيل التابع `forget` جزءًا من البيانات من الجلسة. وإذا أردت إزالة جميع البيانات من الجلسة، فيمكنك استخدام التابع `flush`:
+تزيل الدالة `forget` جزءًا من البيانات من الـ session. وإذا أردت إزالة جميع البيانات من الـ session، فيمكنك استخدام الدالة `flush`:
 
 ```php
 // Forget a single key...
@@ -262,30 +262,30 @@ $request->session()->flush();
 ```
 
 <a name="regenerating-the-session-id"></a>
-### إعادة توليد معرّف الجلسة
+### إعادة توليد معرّف الـ session
 
-كثيرًا ما يُعاد توليد معرّف الجلسة لمنع المستخدمين الخبثاء من شنّ هجوم [تثبيت الجلسة (session fixation)](https://owasp.org/www-community/attacks/Session_fixation) على تطبيقك.
+كثيرًا ما يُعاد توليد معرّف الـ session لمنع المستخدمين الخبثاء من شنّ هجوم [session fixation](https://owasp.org/www-community/attacks/Session_fixation) على تطبيقك.
 
-يعيد Laravel توليد معرّف الجلسة تلقائيًا أثناء المصادقة إذا كنت تستخدم إحدى [حزم بداية التطبيقات (starter kits)](/docs/{{version}}/starter-kits) في Laravel أو [Laravel Fortify](/docs/{{version}}/fortify)؛ لكن إذا احتجت إلى إعادة توليد معرّف الجلسة يدويًا، فيمكنك استخدام التابع `regenerate`:
+يعيد Laravel توليد معرّف الـ session تلقائيًا أثناء المصادقة (authentication) إذا كنت تستخدم إحدى [الـ starter kits لتطبيقات Laravel](/docs/{{version}}/starter-kits) في Laravel أو [Laravel Fortify](/docs/{{version}}/fortify)؛ لكن إذا احتجت إلى إعادة توليد معرّف الـ session يدويًا، فيمكنك استخدام الدالة `regenerate`:
 
 ```php
 $request->session()->regenerate();
 ```
 
-وإذا احتجت إلى إعادة توليد معرّف الجلسة وإزالة جميع البيانات من الجلسة في عبارة واحدة، فيمكنك استخدام التابع `invalidate`:
+وإذا احتجت إلى إعادة توليد معرّف الـ session وإزالة جميع البيانات من الـ session في عبارة واحدة، فيمكنك استخدام الدالة `invalidate`:
 
 ```php
 $request->session()->invalidate();
 ```
 
 <a name="session-cache"></a>
-## التخزين المؤقت للجلسة
+## الـ session cache
 
-يوفّر التخزين المؤقت للجلسة في Laravel طريقة مريحة لتخزين بيانات مؤقتًا يقتصر نطاقها على جلسة مستخدم واحدة. وخلافًا لذاكرة التخزين المؤقت العامة للتطبيق، تُعزل بيانات التخزين المؤقت للجلسة تلقائيًا لكل جلسة، وتُنظَّف عند انتهاء الجلسة أو إتلافها. ويدعم التخزين المؤقت للجلسة جميع [توابع التخزين المؤقت في Laravel](/docs/{{version}}/cache) المألوفة مثل `get` و`put` و`remember` و`forget` وغيرها، لكن بنطاق يقتصر على الجلسة الحالية.
+يوفّر الـ session cache في Laravel طريقة مريحة لحفظ بيانات في الـ cache بحيث يقتصر نطاقها على session مستخدم واحد. وخلافًا للـ cache العام للتطبيق، تُعزل بيانات الـ session cache تلقائيًا لكل session، وتُنظَّف عند انتهاء الـ session أو إتلافه. ويدعم الـ session cache جميع [دوال الـ cache في Laravel](/docs/{{version}}/cache) المألوفة مثل `get` و`put` و`remember` و`forget` وغيرها، لكن بنطاق يقتصر على الـ session الحالي.
 
-والتخزين المؤقت للجلسة مثالي لحفظ بيانات مؤقتة خاصة بالمستخدم تريد أن تبقى عبر عدة طلبات ضمن الجلسة نفسها، دون الحاجة إلى حفظها بشكل دائم. ويشمل ذلك أشياء مثل بيانات النماذج والحسابات المؤقتة واستجابات API أو أي بيانات عابرة أخرى ينبغي ربطها بجلسة مستخدم محدد.
+والـ session cache مثالي لحفظ بيانات مؤقتة خاصة بالمستخدم تريد أن تبقى عبر عدة طلبات (request) ضمن الـ session نفسه، دون الحاجة إلى حفظها بشكل دائم. ويشمل ذلك أشياء مثل بيانات النماذج والحسابات المؤقتة واستجابات (response) API أو أي بيانات عابرة أخرى ينبغي ربطها بـ session مستخدم محدد.
 
-يمكنك الوصول إلى التخزين المؤقت للجلسة عبر التابع `cache` في الجلسة:
+يمكنك الوصول إلى الـ session cache عبر الدالة `cache` في الـ session:
 
 ```php
 $discount = $request->session()->cache()->get('discount');
@@ -295,17 +295,17 @@ $request->session()->cache()->put(
 );
 ```
 
-وللمزيد من المعلومات حول توابع التخزين المؤقت في Laravel، راجع [توثيق التخزين المؤقت](/docs/{{version}}/cache).
+وللمزيد من المعلومات حول دوال الـ cache في Laravel، راجع [توثيق الـ cache](/docs/{{version}}/cache).
 
 <a name="session-blocking"></a>
-## قفل الجلسة (Session Blocking)
+## قفل الـ session
 
 > [!WARNING]
-> لاستخدام قفل الجلسة، يجب أن يستخدم تطبيقك مشغّل ذاكرة تخزين مؤقت يدعم [الأقفال الذرّية (atomic locks)](/docs/{{version}}/cache#atomic-locks). وتشمل هذه المشغّلات حاليًا: `memcached` و`dynamodb` و`redis` و`mongodb` (المضمّن في الحزمة الرسمية `mongodb/laravel-mongodb`) و`database` و`file` و`array`. كما لا يمكنك استخدام مشغّل الجلسة `cookie`.
+> لاستخدام قفل الـ session، يجب أن يستخدم تطبيقك cache driver يدعم [الـ atomic locks](/docs/{{version}}/cache#atomic-locks). وتشمل هذه الـ drivers حاليًا: `memcached` و`dynamodb` و`redis` و`mongodb` (المضمّن في الـ package الرسمي `mongodb/laravel-mongodb`) و`database` و`file` و`array`. كما لا يمكنك استخدام الـ session driver `cookie`.
 
-افتراضيًا، يسمح Laravel بتنفيذ الطلبات التي تستخدم الجلسة نفسها بالتزامن (concurrently). فمثلًا، إذا استخدمت مكتبة HTTP بلغة JavaScript لإرسال طلبي HTTP إلى تطبيقك، فسيُنفَّذان في الوقت نفسه. وهذا ليس مشكلة في كثير من التطبيقات؛ لكن قد يحدث فقدان لبيانات الجلسة في عدد قليل من التطبيقات التي ترسل طلبات متزامنة إلى نقطتي نهاية مختلفتين في التطبيق تكتب كلتاهما بيانات في الجلسة.
+افتراضيًا، يسمح Laravel بتنفيذ الطلبات (request) التي تستخدم الـ session نفسه في الوقت نفسه (concurrent). فمثلًا، إذا استخدمت مكتبة HTTP بلغة JavaScript لإرسال طلبي HTTP إلى تطبيقك، فسيُنفَّذان في الوقت نفسه. وهذا ليس مشكلة في كثير من التطبيقات؛ لكن قد يحدث فقدان لبيانات الـ session في عدد قليل من التطبيقات التي ترسل طلبات في الوقت نفسه إلى اثنين من الـ endpoints المختلفة في التطبيق، بحيث تُكتب بيانات في الـ session في كل منهما.
 
-للتخفيف من ذلك، يوفّر Laravel ميزة تتيح لك تقييد الطلبات المتزامنة لجلسة معينة. وللبدء، يمكنك ببساطة استدعاء التابع `block` على تعريف المسار. في هذا المثال، سيحصل الطلب الوارد إلى نقطة النهاية `/profile` على قفل للجلسة. وما دام هذا القفل محتجزًا، فإن أي طلبات واردة إلى نقطتي النهاية `/profile` أو `/order` تشترك في معرّف الجلسة نفسه ستنتظر حتى ينتهي الطلب الأول من التنفيذ قبل أن تتابع تنفيذها:
+للتخفيف من ذلك، يوفّر Laravel ميزة تتيح لك تقييد الطلبات التي تُنفَّذ في الوقت نفسه لـ session معيّن. وللبدء، يمكنك ببساطة استدعاء الدالة `block` على تعريف الـ route. في هذا المثال، سيحصل الطلب الوارد إلى الـ endpoint `/profile` على قفل الـ session. وما دام هذا القفل محتجزًا، فإن أي طلبات واردة إلى الـ endpoints `/profile` أو `/order` التي تشترك في معرّف الـ session نفسه ستنتظر حتى ينتهي الطلب الأول من التنفيذ قبل أن تتابع تنفيذها:
 
 ```php
 Route::post('/profile', function () {
@@ -317,9 +317,9 @@ Route::post('/order', function () {
 })->block($lockSeconds = 10, $waitSeconds = 10);
 ```
 
-يقبل التابع `block` وسيطين اختياريين. الوسيط الأول هو الحد الأقصى لعدد الثواني التي يُحتجز فيها قفل الجلسة قبل تحريره. وبالطبع، إذا انتهى تنفيذ الطلب قبل هذه المدة، فسيُحرَّر القفل قبل ذلك.
+تقبل الدالة `block` وسيطين (argument) اختياريين. الوسيط الأول هو الحد الأقصى لعدد الثواني التي يُحتجز فيها قفل الـ session قبل تحريره. وبالطبع، إذا انتهى تنفيذ الطلب قبل هذه المدة، فسيُحرَّر القفل قبل ذلك.
 
-والوسيط الثاني هو عدد الثواني التي ينتظرها الطلب أثناء محاولة الحصول على قفل الجلسة. وسيُرمى الاستثناء `Illuminate\Contracts\Cache\LockTimeoutException` إذا لم يتمكن الطلب من الحصول على قفل الجلسة خلال عدد الثواني المحدد.
+والوسيط الثاني هو عدد الثواني التي ينتظرها الطلب أثناء محاولة الحصول على قفل الـ session. وسيُرمى الاستثناء `Illuminate\Contracts\Cache\LockTimeoutException` إذا لم يتمكن الطلب من الحصول على قفل الـ session خلال عدد الثواني المحدد.
 
 وإذا لم يُمرَّر أي من هذين الوسيطين، فسيُحتجز القفل لمدة أقصاها 10 ثوانٍ، وستنتظر الطلبات 10 ثوانٍ كحد أقصى أثناء محاولة الحصول على القفل:
 
@@ -330,12 +330,12 @@ Route::post('/profile', function () {
 ```
 
 <a name="adding-custom-session-drivers"></a>
-## إضافة مشغّلات جلسة مخصصة
+## إضافة session drivers مخصصة
 
 <a name="implementing-the-driver"></a>
-### تنفيذ المشغّل
+### تنفيذ الـ driver
 
-إذا لم يناسب أيٌّ من مشغّلات الجلسة الموجودة احتياجات تطبيقك، فإن Laravel يتيح لك كتابة معالج جلسة (session handler) خاص بك. ينبغي أن ينفّذ (implement) مشغّل الجلسة المخصص الواجهة `SessionHandlerInterface` المضمّنة في PHP. وتحتوي هذه الواجهة على بضعة توابع بسيطة فقط. وفيما يلي تنفيذ هيكلي لـMongoDB:
+إذا لم يناسب أيٌّ من الـ session drivers الموجودة احتياجات تطبيقك، فإن Laravel يتيح لك كتابة معالج (handler) للـ sessions خاص بك. ينبغي أن ينفّذ (implement) الـ session driver المخصص الواجهة `SessionHandlerInterface` المضمّنة في PHP. وتحتوي هذه الواجهة (interface) على بضعة دوال بسيطة فقط. وفيما يلي تنفيذ هيكلي لـ MongoDB:
 
 ```php
 <?php
@@ -355,23 +355,23 @@ class MongoSessionHandler implements \SessionHandlerInterface
 
 بما أن Laravel لا يتضمن مجلدًا افتراضيًا لاحتواء امتداداتك، فأنت حر في وضعها في أي مكان تشاء. في هذا المثال أنشأنا مجلدًا باسم `Extensions` ليحتوي على `MongoSessionHandler`.
 
-ولأن الغرض من هذه التوابع ليس مفهومًا بسهولة، إليك نظرة عامة على الغرض من كل تابع:
+ولأن الغرض من هذه الدوال ليس مفهومًا بسهولة، إليك نظرة عامة على الغرض من كل دالة:
 
 <div class="content-list" markdown="1">
 
-- يُستخدم التابع `open` عادةً في أنظمة تخزين الجلسات القائمة على الملفات. وبما أن Laravel يأتي مع مشغّل الجلسة `file`، فنادرًا ما ستحتاج إلى وضع أي شيء في هذا التابع. ويمكنك ببساطة تركه فارغًا.
-- يمكن عادةً تجاهل التابع `close` أيضًا، مثل التابع `open`. فهو غير مطلوب في معظم المشغّلات.
-- ينبغي أن يُرجع التابع `read` النسخة النصية لبيانات الجلسة المرتبطة بـ`$sessionId` المعطى. ولا حاجة إلى أي تسلسل (serialization) أو ترميز آخر عند استرجاع بيانات الجلسة أو تخزينها في مشغّلك، لأن Laravel سيتولى التسلسل نيابةً عنك.
-- ينبغي أن يكتب التابع `write` السلسلة النصية `$data` المعطاة والمرتبطة بـ`$sessionId` في نظام تخزين دائم ما، مثل MongoDB أو أي نظام تخزين آخر تختاره. ومرة أخرى، لا ينبغي أن تجري أي تسلسل، فقد تولى Laravel ذلك نيابةً عنك.
-- ينبغي أن يزيل التابع `destroy` البيانات المرتبطة بـ`$sessionId` من التخزين الدائم.
-- ينبغي أن يتلف التابع `gc` جميع بيانات الجلسات الأقدم من `$lifetime` المعطى، وهو عدد من الثواني. وفي الأنظمة ذاتية انتهاء الصلاحية مثل Memcached وRedis، يمكن ترك هذا التابع فارغًا.
+- تُستخدم الدالة `open` عادةً في أنظمة تخزين الـ sessions القائمة على الملفات. وبما أن Laravel يأتي مع الـ session driver `file`، فنادرًا ما ستحتاج إلى وضع أي شيء في هذه الدالة. ويمكنك ببساطة تركها فارغة.
+- يمكن عادةً تجاهل الدالة `close` أيضًا، مثل الدالة `open`. فهي غير مطلوبة في معظم الـ drivers.
+- ينبغي أن تُرجع الدالة `read` النسخة النصية لبيانات الـ session المرتبطة بـ`$sessionId` المعطى. ولا حاجة إلى أي serialization أو ترميز آخر عند استرجاع بيانات الـ session أو تخزينها في الـ driver لديك، لأن Laravel سيتولى الـ serialization نيابةً عنك.
+- ينبغي أن تكتب الدالة `write` السلسلة النصية `$data` المعطاة والمرتبطة بـ`$sessionId` في نظام تخزين دائم ما، مثل MongoDB أو أي نظام تخزين آخر تختاره. ومرة أخرى، لا ينبغي أن تجري أي serialization، فقد تولى Laravel ذلك نيابةً عنك.
+- ينبغي أن تزيل الدالة `destroy` البيانات المرتبطة بـ`$sessionId` من التخزين الدائم.
+- ينبغي أن تتلف الدالة `gc` جميع بيانات الـ sessions الأقدم من `$lifetime` المعطى، وهو عدد من الثواني. وفي الأنظمة ذاتية انتهاء الصلاحية مثل Memcached وRedis، يمكن ترك هذه الدالة فارغة.
 
 </div>
 
 <a name="registering-the-driver"></a>
-### تسجيل المشغّل
+### تسجيل الـ driver
 
-بعد تنفيذ مشغّلك، تصبح جاهزًا لتسجيله في Laravel. ولإضافة مشغّلات إضافية إلى خلفية الجلسات في Laravel، يمكنك استخدام التابع `extend` الذي توفره [الواجهة الساكنة (facade)](/docs/{{version}}/facades) `Session`. ينبغي أن تستدعي التابع `extend` من التابع `boot` في [مزوّد خدمة (service provider)](/docs/{{version}}/providers). ويمكنك فعل ذلك من `App\Providers\AppServiceProvider` الموجود، أو بإنشاء مزوّد جديد كليًا:
+بعد تنفيذ الـ driver لديك، تصبح جاهزًا لتسجيله في Laravel. ولإضافة drivers إضافية إلى الـ session backend في Laravel، يمكنك استخدام الدالة `extend` التي يوفّرها [الـ facade](/docs/{{version}}/facades) `Session`. ينبغي أن تستدعي الدالة `extend` من الدالة `boot` في [service provider](/docs/{{version}}/providers). ويمكنك فعل ذلك من `App\Providers\AppServiceProvider` الموجود، أو بإنشاء provider جديد كليًا:
 
 ```php
 <?php
@@ -406,4 +406,4 @@ class SessionServiceProvider extends ServiceProvider
 }
 ```
 
-بعد تسجيل مشغّل الجلسة، يمكنك تحديد المشغّل `mongo` ليكون مشغّل الجلسة في تطبيقك باستخدام متغير البيئة `SESSION_DRIVER` أو داخل ملف الإعدادات `config/session.php` في التطبيق.
+بعد تسجيل الـ session driver، يمكنك تحديد الـ driver `mongo` ليكون الـ session driver في تطبيقك باستخدام متغير البيئة `SESSION_DRIVER` أو داخل ملف الإعدادات `config/session.php` في التطبيق.

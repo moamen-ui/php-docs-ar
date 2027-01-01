@@ -1,27 +1,27 @@
-# توليد الروابط
+# توليد الـ URLs
 
 - [مقدمة](#introduction)
 - [الأساسيات](#the-basics)
-    - [توليد الروابط](#generating-urls)
-    - [الوصول إلى الرابط الحالي](#accessing-the-current-url)
-- [روابط المسارات المسمّاة](#urls-for-named-routes)
-    - [الروابط الموقّعة (Signed URLs)](#signed-urls)
-- [روابط إجراءات المتحكّم](#urls-for-controller-actions)
+    - [توليد الـ URLs](#generating-urls)
+    - [الوصول إلى الـ URL الحالي](#accessing-the-current-url)
+- [الـ URLs الخاصة بالـ named routes](#urls-for-named-routes)
+    - [الـ signed URLs](#signed-urls)
+- [الـ URLs الخاصة بالـ controller actions](#urls-for-controller-actions)
 - [كائنات URI السلسة](#fluent-uri-objects)
 - [القيم الافتراضية](#default-values)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يوفّر Laravel عدة دوال مساعدة تساعدك على توليد روابط URL لتطبيقك. تفيد هذه الدوال أساسًا عند بناء الروابط في القوالب واستجابات API، أو عند توليد استجابات إعادة التوجيه إلى جزء آخر من تطبيقك.
+يوفّر Laravel عدة helpers تساعدك على توليد الـ URLs لتطبيقك. تفيد هذه الدوال أساسًا عند بناء الروابط في الـ templates واستجابات (response) الـ API، أو عند توليد استجابات الـ redirect إلى جزء آخر من تطبيقك.
 
 <a name="the-basics"></a>
 ## الأساسيات
 
 <a name="generating-urls"></a>
-### توليد الروابط
+### توليد الـ URLs
 
-يمكنك استخدام الدالة المساعدة `url` لتوليد أي روابط URL تريدها لتطبيقك. يستخدم الرابط المولّد تلقائيًا البروتوكول (HTTP أو HTTPS) والمضيف المأخوذين من الطلب الحالي الذي يعالجه التطبيق:
+يمكنك استخدام الـ helper `url` لتوليد أي URLs تريدها لتطبيقك. يستخدم الـ URL المولّد تلقائيًا البروتوكول (HTTP أو HTTPS) والمضيف المأخوذين من الطلب (request) الحالي الذي يعالجه التطبيق:
 
 ```php
 $post = App\Models\Post::find(1);
@@ -31,7 +31,7 @@ echo url("/posts/{$post->id}");
 // http://example.com/posts/1
 ```
 
-لتوليد رابط يتضمن معاملات سلسلة الاستعلام (query string)، يمكنك استخدام التابع `query`:
+لتوليد URL يتضمن معاملات (parameter) الـ query string، يمكنك استخدام الدالة `query`:
 
 ```php
 echo url()->query('/posts', ['search' => 'Laravel']);
@@ -43,7 +43,7 @@ echo url()->query('/posts?sort=latest', ['search' => 'Laravel']);
 // http://example.com/posts?sort=latest&search=Laravel
 ```
 
-إذا مررت معاملات سلسلة استعلام موجودة أصلًا في المسار (path)، فإن قيمتها الجديدة تستبدل قيمتها الحالية:
+إذا مررت معاملات الـ query string موجودة أصلًا في المسار (path)، فإن قيمتها الجديدة تستبدل قيمتها الحالية:
 
 ```php
 echo url()->query('/posts?sort=latest', ['sort' => 'oldest']);
@@ -51,7 +51,7 @@ echo url()->query('/posts?sort=latest', ['sort' => 'oldest']);
 // http://example.com/posts?sort=oldest
 ```
 
-يمكن أيضًا تمرير مصفوفات من القيم بوصفها معاملات استعلام. وستُعطى هذه القيم مفاتيحها الصحيحة وتُرمَّز كما ينبغي في الرابط المولّد:
+يمكن أيضًا تمرير مصفوفات (array) من القيم بوصفها معاملات الـ query string. وستُعطى هذه القيم مفاتيحها الصحيحة وتُرمَّز كما ينبغي في الـ URL المولّد:
 
 ```php
 echo $url = url()->query('/posts', ['columns' => ['title', 'body']]);
@@ -64,9 +64,9 @@ echo urldecode($url);
 ```
 
 <a name="accessing-the-current-url"></a>
-### الوصول إلى الرابط الحالي
+### الوصول إلى الـ URL الحالي
 
-إذا لم تمرر مسارًا (path) إلى الدالة المساعدة `url`، فسيُرجَع نسخة من `Illuminate\Routing\UrlGenerator`، ما يتيح لك الوصول إلى معلومات عن الرابط الحالي:
+إذا لم تمرر مسارًا (path) إلى الـ helper `url`، فسيُرجَع نسخة (instance) من `Illuminate\Routing\UrlGenerator`، ما يتيح لك الوصول إلى معلومات عن الـ URL الحالي:
 
 ```php
 // Get the current URL without the query string...
@@ -76,7 +76,7 @@ echo url()->current();
 echo url()->full();
 ```
 
-يمكن أيضًا الوصول إلى كل من هذه التوابع عبر [الواجهة الساكنة (facade)](/docs/{{version}}/facades) المسماة `URL`:
+يمكن أيضًا الوصول إلى كل من هذه الدوال عبر [الـ facade](/docs/{{version}}/facades) `URL`:
 
 ```php
 use Illuminate\Support\Facades\URL;
@@ -85,9 +85,9 @@ echo URL::current();
 ```
 
 <a name="accessing-the-previous-url"></a>
-#### الوصول إلى الرابط السابق
+#### الوصول إلى الـ URL السابق
 
-من المفيد أحيانًا معرفة الرابط السابق الذي جاء منه المستخدم. يمكنك الوصول إلى الرابط السابق عبر التابعين `previous` و`previousPath` في الدالة المساعدة `url`:
+من المفيد أحيانًا معرفة الـ URL السابق الذي جاء منه المستخدم. يمكنك الوصول إلى الـ URL السابق عبر الدالتين `previous` و`previousPath` في الـ helper `url`:
 
 ```php
 // Get the full URL for the previous request...
@@ -97,7 +97,7 @@ echo url()->previous();
 echo url()->previousPath();
 ```
 
-أو يمكنك، عبر [الجلسة](/docs/{{version}}/session)، الوصول إلى الرابط السابق بوصفه نسخة من [كائن URI السلس](#fluent-uri-objects):
+أو يمكنك، عبر [الـ session](/docs/{{version}}/session)، الوصول إلى الـ URL السابق بوصفه نسخة (instance) من [كائن URI سلس (fluent)](#fluent-uri-objects):
 
 ```php
 use Illuminate\Http\Request;
@@ -109,16 +109,16 @@ Route::post('/users', function (Request $request) {
 });
 ```
 
-ويمكن أيضًا جلب اسم مسار الرابط الذي زاره المستخدم سابقًا، وذلك عبر الجلسة:
+ويمكن أيضًا جلب اسم الـ route الخاص بالـ URL الذي زاره المستخدم سابقًا، وذلك عبر الـ session:
 
 ```php
 $previousRoute = $request->session()->previousRoute();
 ```
 
 <a name="urls-for-named-routes"></a>
-## روابط المسارات المسمّاة
+## الـ URLs الخاصة بالـ named routes
 
-يمكنك استخدام الدالة المساعدة `route` لتوليد روابط إلى [المسارات المسمّاة](/docs/{{version}}/routing#named-routes). تتيح لك المسارات المسمّاة توليد الروابط دون التقيّد بالرابط الفعلي المعرّف في المسار. لذلك إذا تغيّر رابط المسار، فلا تحتاج إلى أي تعديل في استدعاءاتك للدالة `route`. فمثلًا، افترض أن تطبيقك يحتوي على مسار معرّف على النحو التالي:
+يمكنك استخدام الـ helper `route` لتوليد الـ URLs إلى [الـ named routes](/docs/{{version}}/routing#named-routes). تتيح لك الـ named routes توليد الـ URLs دون التقيّد بالـ URL الفعلي المعرّف في الـ route. لذلك إذا تغيّر الـ URL الخاص بالـ route، فلا تحتاج إلى أي تعديل في استدعاءاتك للدالة `route`. فمثلًا، افترض أن تطبيقك يحتوي على route معرّف على النحو التالي:
 
 ```php
 Route::get('/post/{post}', function (Post $post) {
@@ -126,7 +126,7 @@ Route::get('/post/{post}', function (Post $post) {
 })->name('post.show');
 ```
 
-لتوليد رابط إلى هذا المسار، يمكنك استخدام الدالة المساعدة `route` هكذا:
+لتوليد URL إلى هذا الـ route، يمكنك استخدام الـ helper `route` هكذا:
 
 ```php
 echo route('post.show', ['post' => 1]);
@@ -134,7 +134,7 @@ echo route('post.show', ['post' => 1]);
 // http://example.com/post/1
 ```
 
-وبالطبع، يمكن استخدام الدالة المساعدة `route` أيضًا لتوليد روابط للمسارات ذات المعاملات المتعددة:
+وبالطبع، يمكن استخدام الـ helper `route` أيضًا لتوليد الـ URLs للـ routes ذات المعاملات (parameter) المتعددة:
 
 ```php
 Route::get('/post/{post}/comment/{comment}', function (Post $post, Comment $comment) {
@@ -146,7 +146,7 @@ echo route('comment.show', ['post' => 1, 'comment' => 3]);
 // http://example.com/post/1/comment/3
 ```
 
-أي عناصر إضافية في المصفوفة لا تقابل معاملات تعريف المسار ستُضاف إلى سلسلة الاستعلام في الرابط:
+أي عناصر إضافية في المصفوفة (array) لا تقابل معاملات تعريف الـ route ستُضاف إلى الـ query string في الـ URL:
 
 ```php
 echo route('post.show', ['post' => 1, 'search' => 'rocket']);
@@ -155,20 +155,20 @@ echo route('post.show', ['post' => 1, 'search' => 'rocket']);
 ```
 
 <a name="eloquent-models"></a>
-#### نماذج Eloquent
+#### الـ Eloquent models
 
-كثيرًا ما ستولّد الروابط باستخدام مفتاح المسار (route key) في نماذج [Eloquent](/docs/{{version}}/eloquent)، وهو عادةً المفتاح الأساسي. لهذا السبب يمكنك تمرير نماذج Eloquent بوصفها قيمًا للمعاملات، وستستخرج الدالة المساعدة `route` مفتاح المسار الخاص بالنموذج تلقائيًا:
+كثيرًا ما ستولّد الـ URLs باستخدام مفتاح الـ route (route key) في [الـ Eloquent models](/docs/{{version}}/eloquent)، وهو عادةً المفتاح الأساسي (primary key). لهذا السبب يمكنك تمرير الـ Eloquent models بوصفها قيمًا للمعاملات (parameter)، وسيستخرج الـ helper `route` مفتاح الـ route الخاص بالـ model تلقائيًا:
 
 ```php
 echo route('post.show', ['post' => $post]);
 ```
 
 <a name="signed-urls"></a>
-### الروابط الموقّعة (Signed URLs)
+### الـ signed URLs
 
-يتيح لك Laravel إنشاء روابط «موقّعة» (signed) للمسارات المسمّاة بسهولة. تُلحق بسلسلة الاستعلام في هذه الروابط تجزئة «توقيع» (signature)، ما يسمح لـLaravel بالتحقق من أن الرابط لم يُعدَّل منذ إنشائه. الروابط الموقّعة مفيدة خصوصًا للمسارات المتاحة للعموم والتي تحتاج مع ذلك إلى طبقة حماية من التلاعب بالرابط.
+يتيح لك Laravel إنشاء الـ signed URLs إلى الـ named routes بسهولة. تُلحق بالـ query string في هذه الـ URLs قيمة hash «التوقيع» (signature)، ما يسمح لـ Laravel بالتحقق من أن الـ URL لم يُعدَّل منذ إنشائه. الـ signed URLs مفيدة خصوصًا للـ routes المتاحة للعموم والتي تحتاج مع ذلك إلى طبقة حماية من التلاعب بالـ URL.
 
-فمثلًا، يمكنك استخدام الروابط الموقّعة لتنفيذ رابط «إلغاء الاشتراك» العام الذي يُرسل بالبريد إلى عملائك. لإنشاء رابط موقّع إلى مسار مسمّى، استخدم التابع `signedRoute` في الواجهة الساكنة `URL`:
+فمثلًا، يمكنك استخدام الـ signed URLs لتنفيذ رابط «إلغاء الاشتراك» العام الذي يُرسل بالبريد إلى عملائك. لإنشاء signed URL إلى named route، استخدم الدالة `signedRoute` في الـ facade `URL`:
 
 ```php
 use Illuminate\Support\Facades\URL;
@@ -176,13 +176,13 @@ use Illuminate\Support\Facades\URL;
 return URL::signedRoute('unsubscribe', ['user' => 1]);
 ```
 
-يمكنك استبعاد النطاق (domain) من تجزئة الرابط الموقّع بتمرير الوسيط `absolute` إلى التابع `signedRoute`:
+يمكنك استبعاد النطاق (domain) من hash الـ signed URL بتمرير الوسيط `absolute` إلى الدالة `signedRoute`:
 
 ```php
 return URL::signedRoute('unsubscribe', ['user' => 1], absolute: false);
 ```
 
-وإذا أردت توليد رابط مسار موقّع مؤقت ينتهي بعد مدة محددة، فيمكنك استخدام التابع `temporarySignedRoute`. وعندما يتحقق Laravel من رابط مسار موقّع مؤقت، فإنه يتأكد من أن الطابع الزمني للانتهاء المضمَّن في الرابط الموقّع لم يحِن بعد:
+وإذا أردت توليد URL موقّع مؤقت إلى route ينتهي بعد مدة محددة، فيمكنك استخدام الدالة `temporarySignedRoute`. وعندما يتحقق Laravel من URL موقّع مؤقت إلى route، فإنه يتأكد من أن الطابع الزمني للانتهاء المضمَّن في الـ signed URL لم يحِن بعد:
 
 ```php
 use Illuminate\Support\Facades\URL;
@@ -193,9 +193,9 @@ return URL::temporarySignedRoute(
 ```
 
 <a name="validating-signed-route-requests"></a>
-#### التحقق من طلبات المسارات الموقّعة
+#### التحقق من طلبات الـ signed routes
 
-للتحقق من أن الطلب الوارد يحمل توقيعًا صالحًا، استدعِ التابع `hasValidSignature` على نسخة `Illuminate\Http\Request` الواردة:
+للتحقق من أن الطلب (request) الوارد يحمل توقيعًا صالحًا، استدعِ الدالة `hasValidSignature` على نسخة `Illuminate\Http\Request` الواردة:
 
 ```php
 use Illuminate\Http\Request;
@@ -209,7 +209,7 @@ Route::get('/unsubscribe/{user}', function (Request $request) {
 })->name('unsubscribe');
 ```
 
-قد تحتاج أحيانًا إلى السماح للواجهة الأمامية لتطبيقك بإلحاق بيانات برابط موقّع، كما في التقسيم إلى صفحات من جهة العميل. لذلك يمكنك تحديد معاملات الاستعلام التي ينبغي تجاهلها عند التحقق من الرابط الموقّع باستخدام التابع `hasValidSignatureWhileIgnoring`. تذكّر أن تجاهل المعاملات يتيح لأي شخص تعديلها في الطلب:
+قد تحتاج أحيانًا إلى السماح للـ frontend الخاص بتطبيقك بإلحاق بيانات بـ signed URL، كما عند تنفيذ الـ pagination من جهة العميل (client). لذلك يمكنك تحديد معاملات (parameter) الـ query string في الطلب التي ينبغي تجاهلها عند التحقق من الـ signed URL باستخدام الدالة `hasValidSignatureWhileIgnoring`. تذكّر أن تجاهل المعاملات يتيح لأي شخص تعديلها في الطلب:
 
 ```php
 if (! $request->hasValidSignatureWhileIgnoring(['page', 'order'])) {
@@ -217,7 +217,7 @@ if (! $request->hasValidSignatureWhileIgnoring(['page', 'order'])) {
 }
 ```
 
-وبدلًا من التحقق من الروابط الموقّعة عبر نسخة الطلب الوارد، يمكنك إسناد [البرمجية الوسيطة (middleware)](/docs/{{version}}/middleware) `signed` (`Illuminate\Routing\Middleware\ValidateSignature`) إلى المسار. إذا لم يحمل الطلب الوارد توقيعًا صالحًا، فستُرجع البرمجية الوسيطة تلقائيًا استجابة HTTP بالرمز `403`:
+وبدلًا من التحقق من الـ signed URLs عبر نسخة (instance) الطلب الوارد، يمكنك إسناد [الـ middleware](/docs/{{version}}/middleware) `signed` (`Illuminate\Routing\Middleware\ValidateSignature`) إلى الـ route. إذا لم يحمل الطلب الوارد توقيعًا صالحًا، فسيُرجع الـ middleware تلقائيًا استجابة (response) HTTP بالرمز `403`:
 
 ```php
 Route::post('/unsubscribe/{user}', function (Request $request) {
@@ -225,7 +225,7 @@ Route::post('/unsubscribe/{user}', function (Request $request) {
 })->name('unsubscribe')->middleware('signed');
 ```
 
-وإذا كانت روابطك الموقّعة لا تتضمن النطاق في تجزئة الرابط، فعليك تمرير الوسيط `relative` إلى البرمجية الوسيطة:
+وإذا كانت الـ signed URLs لا تتضمن النطاق في hash الـ URL، فعليك تمرير الوسيط `relative` إلى الـ middleware:
 
 ```php
 Route::post('/unsubscribe/{user}', function (Request $request) {
@@ -234,12 +234,12 @@ Route::post('/unsubscribe/{user}', function (Request $request) {
 ```
 
 > [!WARNING]
-> يغطي التوقيع مسار الرابط (path) وسلسلة الاستعلام فقط. أما أي مدخلات أخرى في الطلب، مثل نموذج HTML أو متن طلب JSON، فليست موقّعة ويمكن للمستخدم تعديلها بحرية. ولأن Laravel يدمج مصادر المدخلات هذه معًا ويعطي متن الطلب الأولوية على سلسلة الاستعلام، فإن جلب المدخلات بأي تابع غير `query`، مثل `input` أو `all` أو خاصية ديناميكية في الطلب، قد يُرجع قيمًا غير موقّعة تتجاوز قيم سلسلة الاستعلام الموقّعة. لذلك ينبغي لك دائمًا جلب القيم الموقّعة باستخدام التابع `query`، مثل `$request->query('email')`. ينطبق هذا حتى على طلبات `GET`، لأن طلب `GET` مصوغًا بطريقة خاصة قد يحتوي مع ذلك على متن طلب JSON.
+> يغطي التوقيع مسار الـ URL (path) والـ query string فقط. أما أي مدخلات أخرى في الطلب، مثل نموذج HTML أو متن طلب JSON، فليست موقّعة ويمكن للمستخدم تعديلها بحرية. ولأن Laravel يدمج مصادر المدخلات هذه معًا ويعطي متن الطلب الأولوية على الـ query string، فإن جلب المدخلات بأي دالة غير `query`، مثل `input` أو `all` أو خاصية (property) ديناميكية في الطلب، قد يُرجع قيمًا غير موقّعة تتجاوز قيم الـ query string الموقّعة الخاصة بك. لذلك ينبغي لك دائمًا جلب القيم الموقّعة باستخدام الدالة `query`، مثل `$request->query('email')`. ينطبق هذا حتى على طلبات `GET`، لأن طلب `GET` مصوغًا بطريقة خاصة قد يحتوي مع ذلك على متن طلب JSON.
 
 <a name="responding-to-invalid-signed-routes"></a>
-#### الاستجابة للمسارات الموقّعة غير الصالحة
+#### الاستجابة للـ signed routes غير الصالحة
 
-عندما يزور شخص ما رابطًا موقّعًا انتهت صلاحيته، فستظهر له صفحة خطأ عامة لرمز الحالة `403` في HTTP. ومع ذلك يمكنك تخصيص هذا السلوك بتعريف دالة مغلقة (closure) مخصصة للتصيير («render») للاستثناء `InvalidSignatureException` في ملف `bootstrap/app.php` الخاص بتطبيقك:
+عندما يزور شخص ما signed URL انتهت صلاحيته، فستظهر له صفحة خطأ عامة لرمز الحالة `403` في HTTP. ومع ذلك يمكنك تخصيص هذا السلوك بتعريف closure مخصص للـ render للاستثناء `InvalidSignatureException` في ملف `bootstrap/app.php` الخاص بتطبيقك:
 
 ```php
 use Illuminate\Routing\Exceptions\InvalidSignatureException;
@@ -252,9 +252,9 @@ use Illuminate\Routing\Exceptions\InvalidSignatureException;
 ```
 
 <a name="urls-for-controller-actions"></a>
-## روابط إجراءات المتحكّم
+## الـ URLs الخاصة بالـ controller actions
 
-تولّد الدالة `action` رابطًا لإجراء المتحكّم (controller) المعطى:
+تولّد الدالة `action` URL للـ controller action المعطى:
 
 ```php
 use App\Http\Controllers\HomeController;
@@ -262,7 +262,7 @@ use App\Http\Controllers\HomeController;
 $url = action([HomeController::class, 'index']);
 ```
 
-إذا كان تابع المتحكّم يقبل معاملات المسار، فيمكنك تمرير مصفوفة ترابطية (associative array) من معاملات المسار وسيطًا ثانيًا إلى الدالة:
+إذا كانت دالة (function) الـ controller تقبل route parameters، فيمكنك تمرير مصفوفة ترابطية (associative array) من الـ route parameters وسيطًا (argument) ثانيًا إلى الدالة:
 
 ```php
 $url = action([UserController::class, 'profile'], ['id' => 1]);
@@ -271,9 +271,9 @@ $url = action([UserController::class, 'profile'], ['id' => 1]);
 <a name="fluent-uri-objects"></a>
 ## كائنات URI السلسة
 
-يوفّر الصنف `Uri` في Laravel واجهة سلسة (fluent) ومريحة لإنشاء معرّفات URI والتعامل معها عبر الكائنات. يغلّف هذا الصنف الوظائف التي توفرها حزمة League URI التي يقوم عليها، ويتكامل بسلاسة مع نظام التوجيه في Laravel.
+يوفّر الصنف `Uri` في Laravel واجهة سلسة (fluent) ومريحة لإنشاء معرّفات URI والتعامل معها عبر كائنات (object). يغلّف هذا الصنف الوظائف التي يوفرها الـ package League URI الذي يقوم عليه، ويتكامل بسلاسة مع نظام الـ routing في Laravel.
 
-يمكنك إنشاء نسخة من `Uri` بسهولة باستخدام التوابع الساكنة:
+يمكنك إنشاء نسخة (instance) من `Uri` بسهولة باستخدام الدوال (method) الثابتة (static):
 
 ```php
 use App\Http\Controllers\UserController;
@@ -315,7 +315,7 @@ $uri = Uri::of('https://example.com')
 <a name="default-values"></a>
 ## القيم الافتراضية
 
-في بعض التطبيقات قد ترغب في تحديد قيم افتراضية على مستوى الطلب كله لبعض معاملات الروابط. فمثلًا، افترض أن كثيرًا من مساراتك تعرّف معاملًا اسمه `{locale}`:
+في بعض التطبيقات قد ترغب في تحديد قيم افتراضية على مستوى الطلب (request) كله لبعض معاملات (parameter) الـ URLs. فمثلًا، افترض أن كثيرًا من الـ routes لديك تعرّف معاملًا اسمه `{locale}`:
 
 ```php
 Route::get('/{locale}/posts', function () {
@@ -323,7 +323,7 @@ Route::get('/{locale}/posts', function () {
 })->name('post.index');
 ```
 
-من المزعج أن تمرر `locale` في كل مرة تستدعي فيها الدالة المساعدة `route`. لذلك يمكنك استخدام التابع `URL::defaults` لتعريف قيمة افتراضية لهذا المعامل تُطبَّق دائمًا خلال الطلب الحالي. وقد يكون من المناسب استدعاء هذا التابع من [برمجية وسيطة للمسار](/docs/{{version}}/middleware#assigning-middleware-to-routes) كي تتمكن من الوصول إلى الطلب الحالي:
+من المزعج أن تمرر `locale` في كل مرة تستدعي فيها الـ helper `route`. لذلك يمكنك استخدام الدالة `URL::defaults` لتعريف قيمة افتراضية لهذا المعامل تُطبَّق دائمًا خلال الطلب الحالي. وقد يكون من المناسب استدعاء هذه الدالة من [الـ route middleware](/docs/{{version}}/middleware#assigning-middleware-to-routes) كي تتمكن من الوصول إلى الطلب الحالي:
 
 ```php
 <?php
@@ -351,12 +351,12 @@ class SetDefaultLocaleForUrls
 }
 ```
 
-وبعد ضبط القيمة الافتراضية للمعامل `locale`، لن تحتاج إلى تمرير قيمته عند توليد الروابط عبر الدالة المساعدة `route`.
+وبعد ضبط القيمة الافتراضية للمعامل `locale`، لن تحتاج إلى تمرير قيمته عند توليد الـ URLs عبر الـ helper `route`.
 
 <a name="url-defaults-middleware-priority"></a>
-#### القيم الافتراضية للروابط وأولوية البرمجيات الوسيطة
+#### القيم الافتراضية للـ URLs وأولوية الـ middleware
 
-قد يتعارض ضبط القيم الافتراضية للروابط مع طريقة معالجة Laravel لربط النماذج الضمني. لذلك ينبغي لك [إعطاء الأولوية لبرمجياتك الوسيطة](/docs/{{version}}/middleware#sorting-middleware) التي تضبط القيم الافتراضية للروابط، بحيث تُنفَّذ قبل البرمجية الوسيطة `SubstituteBindings` الخاصة بـLaravel. ويمكنك تحقيق ذلك باستخدام التابع `priority` للبرمجيات الوسيطة في ملف `bootstrap/app.php` الخاص بتطبيقك:
+قد يتعارض ضبط القيم الافتراضية للـ URLs مع طريقة معالجة Laravel للـ implicit model binding. لذلك ينبغي لك [إعطاء الأولوية للـ middleware](/docs/{{version}}/middleware#sorting-middleware) التي تضبط القيم الافتراضية للـ URLs، بحيث تُنفَّذ قبل الـ middleware `SubstituteBindings` الخاص بـ Laravel. ويمكنك تحقيق ذلك باستخدام الدالة `priority` للـ middleware في ملف `bootstrap/app.php` الخاص بتطبيقك:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

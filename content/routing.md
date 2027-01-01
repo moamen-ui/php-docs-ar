@@ -1,39 +1,39 @@
-# التوجيه
+# الـ routing
 
-- [التوجيه الأساسي](#basic-routing)
-    - [ملفات المسارات الافتراضية](#the-default-route-files)
-    - [مسارات إعادة التوجيه](#redirect-routes)
-    - [مسارات العروض](#view-routes)
-    - [عرض قائمة مساراتك](#listing-your-routes)
-    - [تخصيص التوجيه](#routing-customization)
-- [معاملات المسار](#route-parameters)
+- [الـ routing الأساسي](#basic-routing)
+    - [ملفات الـ routes الافتراضية](#the-default-route-files)
+    - [الـ routes الخاصة بالـ redirect](#redirect-routes)
+    - [الـ routes الخاصة بالـ views](#view-routes)
+    - [عرض قائمة الـ routes في تطبيقك](#listing-your-routes)
+    - [تخصيص الـ routing](#routing-customization)
+- [الـ route parameters](#route-parameters)
     - [المعاملات المطلوبة](#required-parameters)
     - [المعاملات الاختيارية](#parameters-optional-parameters)
     - [قيود التعبيرات النمطية](#parameters-regular-expression-constraints)
-- [المسارات المسمّاة](#named-routes)
-- [مجموعات المسارات](#route-groups)
-    - [البرمجيات الوسيطة](#route-group-middleware)
-    - [المتحكّمات](#route-group-controllers)
-    - [توجيه النطاقات الفرعية](#route-group-subdomain-routing)
-    - [بادئات المسارات](#route-group-prefixes)
-    - [بادئات أسماء المسارات](#route-group-name-prefixes)
-- [ربط النماذج بالمسارات](#route-model-binding)
-    - [الربط الضمني](#implicit-binding)
-    - [الربط الضمني للتعدادات](#implicit-enum-binding)
-    - [الربط الصريح](#explicit-binding)
-- [المسارات الاحتياطية](#fallback-routes)
-- [تحديد المعدل](#rate-limiting)
-    - [تعريف محدّدات المعدل](#defining-rate-limiters)
-    - [ربط محدّدات المعدل بالمسارات](#attaching-rate-limiters-to-routes)
-- [انتحال فعل HTTP في النماذج](#form-method-spoofing)
-- [الوصول إلى المسار الحالي](#accessing-the-current-route)
+- [الـ named routes](#named-routes)
+- [الـ route groups](#route-groups)
+    - [الـ middleware](#route-group-middleware)
+    - [الـ controllers](#route-group-controllers)
+    - [الـ routing للنطاقات الفرعية](#route-group-subdomain-routing)
+    - [بادئات الـ routes](#route-group-prefixes)
+    - [بادئات أسماء الـ routes](#route-group-name-prefixes)
+- [الـ route model binding](#route-model-binding)
+    - [الـ binding الضمني](#implicit-binding)
+    - [الـ binding الضمني للـ enums](#implicit-enum-binding)
+    - [الـ binding الصريح](#explicit-binding)
+- [الـ fallback routes](#fallback-routes)
+- [الـ rate limiting](#rate-limiting)
+    - [تعريف الـ rate limiters](#defining-rate-limiters)
+    - [ربط الـ rate limiters بالـ routes](#attaching-rate-limiters-to-routes)
+- [انتحال طريقة HTTP في النماذج](#form-method-spoofing)
+- [الوصول إلى الـ route الحالي](#accessing-the-current-route)
 - [مشاركة الموارد عبر الأصول المختلفة (CORS)](#cors)
-- [التخزين المؤقت للمسارات](#route-caching)
+- [حفظ الـ routes في الـ cache](#route-caching)
 
 <a name="basic-routing"></a>
-## التوجيه الأساسي
+## الـ routing الأساسي
 
-أبسط مسارات Laravel (routes) تقبل URI ودالة مغلقة (closure)، مما يوفّر طريقة بسيطة ومعبّرة جدًا لتعريف المسارات وسلوكها دون ملفات إعدادات توجيه معقدة:
+تقبل أبسط الـ routes في Laravel URI وclosure، مما يوفّر طريقة بسيطة ومعبّرة جدًا لتعريف الـ routes وسلوكها دون ملفات إعدادات routing معقدة:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -44,11 +44,11 @@ Route::get('/greeting', function () {
 ```
 
 <a name="the-default-route-files"></a>
-### ملفات المسارات الافتراضية
+### ملفات الـ routes الافتراضية
 
-تُعرَّف جميع مسارات Laravel في ملفات المسارات، الموجودة في المجلد `routes`. يحمّل Laravel هذه الملفات تلقائيًا باستخدام الإعدادات المحددة في ملف `bootstrap/app.php` في تطبيقك. يعرّف الملف `routes/web.php` المسارات الخاصة بواجهة الويب. وتُسند إلى هذه المسارات [مجموعة البرمجيات الوسيطة](/docs/{{version}}/middleware#laravels-default-middleware-groups) (middleware group) المسماة `web`، التي توفّر ميزات مثل حالة الجلسة والحماية من CSRF.
+تُعرَّف جميع الـ routes في Laravel في ملفات الـ routes، الموجودة في المجلد `routes`. يحمّل Laravel هذه الملفات تلقائيًا باستخدام الإعدادات المحددة في ملف `bootstrap/app.php` في تطبيقك. يعرّف الملف `routes/web.php` الـ routes الخاصة بواجهة الويب. وتُسند إلى هذه الـ routes [الـ middleware group](/docs/{{version}}/middleware#laravels-default-middleware-groups) المسمّى `web`، الذي يوفّر ميزات مثل حالة (state) الـ session والحماية من CSRF.
 
-في معظم التطبيقات، ستبدأ بتعريف المسارات في الملف `routes/web.php`. ويمكن الوصول إلى المسارات المعرَّفة في `routes/web.php` بإدخال رابط المسار المعرَّف في متصفحك. فمثلًا، يمكنك الوصول إلى المسار التالي بالتوجّه إلى `http://example.com/user` في متصفحك:
+في معظم التطبيقات، ستبدأ بتعريف الـ routes في الملف `routes/web.php`. ويمكن الوصول إلى الـ routes المعرَّفة في `routes/web.php` بإدخال URL الـ route المعرَّف في متصفحك. فمثلًا، يمكنك الوصول إلى الـ route التالي بالتوجّه إلى `http://example.com/user` في متصفحك:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -57,15 +57,15 @@ Route::get('/user', [UserController::class, 'index']);
 ```
 
 <a name="api-routes"></a>
-#### مسارات API
+#### الـ routes الخاصة بالـ API
 
-إذا كان تطبيقك سيوفّر أيضًا واجهة API عديمة الحالة (stateless)، فيمكنك تفعيل توجيه API باستخدام أمر Artisan `install:api`:
+إذا كان تطبيقك سيوفّر أيضًا API عديم الحالة (stateless)، فيمكنك تفعيل routing الـ API باستخدام أمر Artisan `install:api`:
 
 ```shell
 php artisan install:api
 ```
 
-يثبّت الأمر `install:api` حزمة [Laravel Sanctum](/docs/{{version}}/sanctum)، التي توفّر حارس (guard) مصادقة برموز API قويًا وبسيطًا في آن واحد، يمكن استخدامه لمصادقة مستهلكي API من الأطراف الثالثة وتطبيقات الصفحة الواحدة (SPA) وتطبيقات الجوال. وبالإضافة إلى ذلك، ينشئ الأمر `install:api` الملف `routes/api.php`:
+يثبّت الأمر `install:api` الـ package [Laravel Sanctum](/docs/{{version}}/sanctum)، الذي يوفّر guard مصادقة (authentication) بـ API token قويًا وبسيطًا في آن واحد، يمكن استخدامه لمصادقة مستهلكي API من الأطراف الثالثة وتطبيقات الصفحة الواحدة (SPA) وتطبيقات الجوال. وبالإضافة إلى ذلك، ينشئ الأمر `install:api` الملف `routes/api.php`:
 
 ```php
 Route::get('/user', function (Request $request) {
@@ -73,9 +73,9 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 ```
 
-وبالطبع يمكنك حذف البرمجية الوسيطة `auth:sanctum` من المسارات التي يجب أن تكون متاحة للعموم.
+وبالطبع يمكنك حذف الـ middleware `auth:sanctum` من الـ routes التي يجب أن تكون متاحة للعموم.
 
-المسارات في `routes/api.php` عديمة الحالة، وتُسند إلى [مجموعة البرمجيات الوسيطة](/docs/{{version}}/middleware#laravels-default-middleware-groups) `api`. كما تُطبَّق البادئة `/api` تلقائيًا على هذه المسارات، فلا تحتاج إلى تطبيقها يدويًا على كل مسار في الملف. ويمكنك تغيير البادئة بتعديل ملف `bootstrap/app.php` في تطبيقك:
+الـ routes في `routes/api.php` عديمة الحالة، وتُسند إلى [الـ middleware group](/docs/{{version}}/middleware#laravels-default-middleware-groups) `api`. كما تُطبَّق البادئة `/api` تلقائيًا على هذه الـ routes، فلا تحتاج إلى تطبيقها يدويًا على كل route في الملف. ويمكنك تغيير البادئة بتعديل ملف `bootstrap/app.php` في تطبيقك:
 
 ```php
 ->withRouting(
@@ -86,9 +86,9 @@ Route::get('/user', function (Request $request) {
 ```
 
 <a name="available-router-methods"></a>
-#### توابع الموجّه المتاحة
+#### دوال الـ router المتاحة
 
-يتيح لك الموجّه (router) تسجيل مسارات تستجيب لأي فعل HTTP:
+يتيح لك الـ router تسجيل routes تستجيب لأي طريقة HTTP (HTTP method):
 
 ```php
 Route::get($uri, $callback);
@@ -100,9 +100,9 @@ Route::options($uri, $callback);
 Route::query($uri, $callback);
 ```
 
-يسجّل التابع `query` مسارًا يستجيب لفعل HTTP المسمى `QUERY`، ويتيح للعملاء إرسال متن طلب لاستعلام ما. وتخضع مسارات `QUERY` في مجموعة البرمجيات الوسيطة `web` إلى [الحماية من CSRF](/docs/{{version}}/csrf).
+تسجّل الدالة `query` route يستجيب لطريقة HTTP المسمّاة `QUERY`، ويتيح للعملاء (client) إرسال متن طلب (request) مع query. وتخضع routes `QUERY` في الـ middleware group `web` إلى [الحماية من CSRF](/docs/{{version}}/csrf).
 
-قد تحتاج أحيانًا إلى تسجيل مسار يستجيب لعدة أفعال HTTP. يمكنك ذلك باستخدام التابع `match`. أو يمكنك حتى تسجيل مسار يستجيب لجميع أفعال HTTP، بما فيها `QUERY`، باستخدام التابع `any`:
+قد تحتاج أحيانًا إلى تسجيل route يستجيب لعدة طرق HTTP. يمكنك ذلك باستخدام الدالة `match`. أو يمكنك حتى تسجيل route يستجيب لجميع طرق HTTP، بما فيها `QUERY`، باستخدام الدالة `any`:
 
 ```php
 Route::match(['get', 'post'], '/', function () {
@@ -115,12 +115,12 @@ Route::any('/', function () {
 ```
 
 > [!NOTE]
-> عند تعريف عدة مسارات تشترك في URI نفسه، ينبغي تعريف المسارات التي تستخدم التوابع `get` و`post` و`put` و`patch` و`delete` و`options` و`query` قبل المسارات التي تستخدم التوابع `any` و`match` و`redirect`. يضمن ذلك مطابقة الطلب الوارد مع المسار الصحيح.
+> عند تعريف عدة routes تشترك في URI نفسه، ينبغي تعريف الـ routes التي تستخدم الدوال `get` و`post` و`put` و`patch` و`delete` و`options` و`query` قبل الـ routes التي تستخدم الدوال `any` و`match` و`redirect`. يضمن ذلك مطابقة الطلب الوارد مع الـ route الصحيح.
 
 <a name="dependency-injection"></a>
-#### حقن التبعيات
+#### الـ dependency injection
 
-يمكنك تحديد نوع (type-hint) أي تبعيات يحتاجها مسارك في توقيع دالة رد النداء الخاصة بالمسار. وستُستخرج التبعيات المعلنة وتُحقن تلقائيًا في دالة رد النداء بواسطة [حاوية الخدمات](/docs/{{version}}/container) (service container) في Laravel. فمثلًا، يمكنك تحديد النوع بالصنف `Illuminate\Http\Request` ليُحقن طلب HTTP الحالي تلقائيًا في دالة رد نداء المسار:
+يمكنك تحديد النوع (type-hint) لأي dependencies يحتاجها الـ route في توقيع الـ callback الخاص به. وستُستخرج الـ dependencies المصرَّح عنها وتُحقن تلقائيًا في الـ callback بواسطة [الـ service container](/docs/{{version}}/container) في Laravel. فمثلًا، يمكنك تحديد النوع بالصنف `Illuminate\Http\Request` ليُحقن طلب (request) HTTP الحالي تلقائيًا في callback الـ route:
 
 ```php
 use Illuminate\Http\Request;
@@ -133,7 +133,7 @@ Route::get('/users', function (Request $request) {
 <a name="csrf-protection"></a>
 #### الحماية من CSRF
 
-تذكّر أن أي نماذج HTML (forms) تشير إلى مسارات `POST` أو `PUT` أو `PATCH` أو `DELETE` المعرَّفة في ملف مسارات `web` يجب أن تتضمن حقل رمز CSRF. وإلا فسيُرفض الطلب. يمكنك قراءة المزيد عن الحماية من CSRF في [توثيق CSRF](/docs/{{version}}/csrf):
+تذكّر أن أي نماذج HTML تشير إلى routes `POST` أو `PUT` أو `PATCH` أو `DELETE` المعرَّفة في ملف الـ routes `web` يجب أن تتضمن حقل CSRF token. وإلا فسيُرفض الطلب (request). يمكنك قراءة المزيد عن الحماية من CSRF في [توثيق CSRF](/docs/{{version}}/csrf):
 
 ```blade
 <form method="POST" action="/profile">
@@ -143,33 +143,33 @@ Route::get('/users', function (Request $request) {
 ```
 
 <a name="redirect-routes"></a>
-### مسارات إعادة التوجيه
+### الـ routes الخاصة بالـ redirect
 
-إذا كنت تعرّف مسارًا يعيد التوجيه إلى URI آخر، فيمكنك استخدام التابع `Route::redirect`. يوفّر هذا التابع اختصارًا مريحًا لئلا تضطر إلى تعريف مسار كامل أو متحكّم (controller) لإجراء إعادة توجيه بسيطة:
+إذا كنت تعرّف route يعمل redirect إلى URI آخر، فيمكنك استخدام الدالة `Route::redirect`. توفّر هذه الدالة اختصارًا مريحًا لئلا تضطر إلى تعريف route كامل أو controller لعمل redirect بسيط:
 
 ```php
 Route::redirect('/here', '/there');
 ```
 
-افتراضيًا، يُرجع `Route::redirect` رمز الحالة `302`. ويمكنك تخصيص رمز الحالة باستخدام المعامل الثالث الاختياري:
+افتراضيًا، يُرجع `Route::redirect` رمز الحالة `302`. ويمكنك تخصيص رمز الحالة باستخدام المعامل (parameter) الثالث الاختياري:
 
 ```php
 Route::redirect('/here', '/there', 301);
 ```
 
-أو يمكنك استخدام التابع `Route::permanentRedirect` لإرجاع رمز الحالة `301`:
+أو يمكنك استخدام الدالة `Route::permanentRedirect` لإرجاع رمز الحالة `301`:
 
 ```php
 Route::permanentRedirect('/here', '/there');
 ```
 
 > [!WARNING]
-> عند استخدام معاملات المسار في مسارات إعادة التوجيه، فإن المعاملين التاليين محجوزان في Laravel ولا يمكن استخدامهما: `destination` و`status`.
+> عند استخدام الـ route parameters في routes الـ redirect، فإن المعاملات التالية محجوزة في Laravel ولا يمكن استخدامها: `destination` و`status`.
 
 <a name="view-routes"></a>
-### مسارات العروض
+### الـ routes الخاصة بالـ views
 
-إذا كان مسارك يحتاج فقط إلى إرجاع [عرض](/docs/{{version}}/views) (view)، فيمكنك استخدام التابع `Route::view`. وكما في التابع `redirect`، يوفّر هذا التابع اختصارًا بسيطًا لئلا تضطر إلى تعريف مسار كامل أو متحكّم. يقبل التابع `view` الـURI وسيطًا أول، واسم العرض وسيطًا ثانيًا. وبالإضافة إلى ذلك، يمكنك تمرير مصفوفة من البيانات إلى العرض وسيطًا ثالثًا اختياريًا:
+إذا كان الـ route يحتاج فقط إلى إرجاع [view](/docs/{{version}}/views)، فيمكنك استخدام الدالة `Route::view`. وكما في الدالة `redirect`، توفّر هذه الدالة اختصارًا بسيطًا لئلا تضطر إلى تعريف route كامل أو controller. تقبل الدالة `view` الـ URI وسيطًا (argument) أول، واسم الـ view وسيطًا ثانيًا. وبالإضافة إلى ذلك، يمكنك تمرير مصفوفة (array) من البيانات إلى الـ view وسيطًا ثالثًا اختياريًا:
 
 ```php
 Route::view('/welcome', 'welcome');
@@ -178,18 +178,18 @@ Route::view('/welcome', 'welcome', ['name' => 'Taylor']);
 ```
 
 > [!WARNING]
-> عند استخدام معاملات المسار في مسارات العروض، فإن المعاملات التالية محجوزة في Laravel ولا يمكن استخدامها: `view` و`data` و`status` و`headers`.
+> عند استخدام الـ route parameters في routes الـ views، فإن المعاملات (parameter) التالية محجوزة في Laravel ولا يمكن استخدامها: `view` و`data` و`status` و`headers`.
 
 <a name="listing-your-routes"></a>
-### عرض قائمة مساراتك
+### عرض قائمة الـ routes في تطبيقك
 
-يمكن لأمر Artisan `route:list` أن يوفّر بسهولة نظرة عامة على جميع المسارات المعرَّفة في تطبيقك:
+يمكن لأمر Artisan `route:list` أن يوفّر بسهولة نظرة عامة على جميع الـ routes المعرَّفة في تطبيقك:
 
 ```shell
 php artisan route:list
 ```
 
-افتراضيًا، لا تُعرض البرمجيات الوسيطة المسندة إلى كل مسار في مخرجات `route:list`؛ لكن يمكنك توجيه Laravel إلى عرض البرمجيات الوسيطة وأسماء مجموعاتها بإضافة الخيار `-v` إلى الأمر:
+افتراضيًا، لا تُعرض الـ middleware المسندة إلى كل route في مخرجات `route:list`؛ لكن يمكنك توجيه Laravel إلى عرض الـ middleware وأسماء الـ middleware groups بإضافة الخيار `-v` إلى الأمر:
 
 ```shell
 php artisan route:list -v
@@ -198,28 +198,28 @@ php artisan route:list -v
 php artisan route:list -vv
 ```
 
-ويمكنك أيضًا توجيه Laravel إلى الاقتصار على عرض المسارات التي يحتوي URI الخاص بها على سلسلة نصية معيّنة:
+ويمكنك أيضًا توجيه Laravel إلى الاقتصار على عرض الـ routes التي يحتوي URI الخاص بها على سلسلة نصية (string) معيّنة:
 
 ```shell
 php artisan route:list --path=api
 ```
 
-وبالإضافة إلى ذلك، يمكنك توجيه Laravel إلى إخفاء أي مسارات تعرّفها حزم الأطراف الثالثة بتمرير الخيار `--except-vendor` عند تنفيذ الأمر `route:list`:
+وبالإضافة إلى ذلك، يمكنك توجيه Laravel إلى إخفاء أي routes تعرّفها الـ packages الخاصة بالأطراف الثالثة بتمرير الخيار `--except-vendor` عند تنفيذ الأمر `route:list`:
 
 ```shell
 php artisan route:list --except-vendor
 ```
 
-وبالمثل، يمكنك توجيه Laravel إلى الاقتصار على عرض المسارات التي تعرّفها حزم الأطراف الثالثة بتمرير الخيار `--only-vendor` عند تنفيذ الأمر `route:list`:
+وبالمثل، يمكنك توجيه Laravel إلى الاقتصار على عرض الـ routes التي تعرّفها الـ packages الخاصة بالأطراف الثالثة بتمرير الخيار `--only-vendor` عند تنفيذ الأمر `route:list`:
 
 ```shell
 php artisan route:list --only-vendor
 ```
 
 <a name="routing-customization"></a>
-### تخصيص التوجيه
+### تخصيص الـ routing
 
-افتراضيًا، تُهيَّأ مسارات تطبيقك وتُحمَّل بواسطة الملف `bootstrap/app.php`:
+افتراضيًا، تُهيَّأ الـ routes في تطبيقك وتُحمَّل بواسطة الملف `bootstrap/app.php`:
 
 ```php
 <?php
@@ -234,7 +234,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )->create();
 ```
 
-لكن قد ترغب أحيانًا في تعريف ملف جديد بالكامل ليحتوي مجموعة فرعية من مسارات تطبيقك. ولتحقيق ذلك، يمكنك تمرير دالة مغلقة `then` إلى التابع `withRouting`. وداخل هذه الدالة، يمكنك تسجيل أي مسارات إضافية يحتاجها تطبيقك:
+لكن قد ترغب أحيانًا في تعريف ملف جديد بالكامل ليحتوي مجموعة فرعية من الـ routes في تطبيقك. ولتحقيق ذلك، يمكنك تمرير closure `then` إلى الدالة `withRouting`. وداخل هذا الـ closure، يمكنك تسجيل أي routes إضافية يحتاجها تطبيقك:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -252,7 +252,7 @@ use Illuminate\Support\Facades\Route;
 )
 ```
 
-أو يمكنك حتى تولّي التحكم الكامل في تسجيل المسارات بتمرير دالة مغلقة `using` إلى التابع `withRouting`. وعند تمرير هذا الوسيط، لن يسجّل إطار العمل أي مسارات HTTP وستكون مسؤولًا عن تسجيل جميع المسارات يدويًا:
+أو يمكنك حتى تولّي التحكم الكامل في تسجيل الـ routes بتمرير closure `using` إلى الدالة `withRouting`. وعند تمرير هذا الوسيط (argument)، لن يسجّل إطار العمل (framework) أي HTTP routes وستكون مسؤولًا عن تسجيل جميع الـ routes يدويًا:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -271,12 +271,12 @@ use Illuminate\Support\Facades\Route;
 ```
 
 <a name="route-parameters"></a>
-## معاملات المسار
+## الـ route parameters
 
 <a name="required-parameters"></a>
 ### المعاملات المطلوبة
 
-ستحتاج أحيانًا إلى التقاط أجزاء من الـURI داخل مسارك. فمثلًا، قد تحتاج إلى التقاط معرّف المستخدم من الرابط. يمكنك ذلك بتعريف معاملات المسار (route parameters):
+ستحتاج أحيانًا إلى التقاط أجزاء من الـ URI داخل الـ route. فمثلًا، قد تحتاج إلى التقاط معرّف المستخدم من الـ URL. يمكنك ذلك بتعريف الـ route parameters:
 
 ```php
 Route::get('/user/{id}', function (string $id) {
@@ -284,7 +284,7 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-ويمكنك تعريف أي عدد من معاملات المسار يحتاجه مسارك:
+ويمكنك تعريف أي عدد من الـ route parameters يحتاجه الـ route:
 
 ```php
 Route::get('/posts/{post}/comments/{comment}', function (string $postId, string $commentId) {
@@ -292,12 +292,12 @@ Route::get('/posts/{post}/comments/{comment}', function (string $postId, string 
 });
 ```
 
-تُحاط معاملات المسار دائمًا بالأقواس المعقوصة `{}` وينبغي أن تتكوّن من أحرف أبجدية. والشرطة السفلية (`_`) مقبولة أيضًا في أسماء معاملات المسار. وتُحقن معاملات المسار في دوال رد النداء / المتحكّمات بحسب ترتيبها - فأسماء وسائط دالة رد نداء المسار / المتحكّم لا تهم.
+تُحاط الـ route parameters دائمًا بالأقواس المعقوصة `{}` وينبغي أن تتكوّن من أحرف أبجدية. والشرطة السفلية (`_`) مقبولة أيضًا في أسماء الـ route parameters. وتُحقن الـ route parameters في الـ route callbacks / الـ controllers بحسب ترتيبها - فأسماء وسائط (argument) الـ route callback / الـ controller لا تهم.
 
 <a name="parameters-and-dependency-injection"></a>
-#### المعاملات وحقن التبعيات
+#### الـ parameters والـ dependency injection
 
-إذا كان لمسارك تبعيات تريد أن تحقنها حاوية خدمات Laravel تلقائيًا في دالة رد نداء المسار، فينبغي أن تسرد معاملات المسار بعد تبعياتك:
+إذا كان لدى الـ route dependencies تريد أن يحقنها الـ service container في Laravel تلقائيًا في الـ callback الخاص به، فينبغي أن تسرد الـ route parameters بعد الـ dependencies:
 
 ```php
 use Illuminate\Http\Request;
@@ -310,7 +310,7 @@ Route::get('/user/{id}', function (Request $request, string $id) {
 <a name="parameters-optional-parameters"></a>
 ### المعاملات الاختيارية
 
-قد تحتاج أحيانًا إلى تحديد معامل مسار قد لا يكون موجودًا دائمًا في الـURI. يمكنك ذلك بوضع علامة `?` بعد اسم المعامل. وتأكد من إعطاء المتغير المقابل في المسار قيمة افتراضية:
+قد تحتاج أحيانًا إلى تحديد route parameter قد لا يكون موجودًا دائمًا في الـ URI. يمكنك ذلك بوضع علامة `?` بعد اسم المعامل (parameter). وتأكد من إعطاء المتغير (variable) المقابل في الـ route قيمة افتراضية:
 
 ```php
 Route::get('/user/{name?}', function (?string $name = null) {
@@ -325,7 +325,7 @@ Route::get('/user/{name?}', function (?string $name = 'John') {
 <a name="parameters-regular-expression-constraints"></a>
 ### قيود التعبيرات النمطية
 
-يمكنك تقييد صيغة معاملات المسار باستخدام التابع `where` على نسخة المسار. يقبل التابع `where` اسم المعامل وتعبيرًا نمطيًا (regular expression) يحدد كيفية تقييد المعامل:
+يمكنك تقييد صيغة الـ route parameters باستخدام الدالة `where` على نسخة (instance) من الـ route. تقبل الدالة `where` اسم المعامل (parameter) وتعبيرًا نمطيًا (regular expression) يحدد كيفية تقييد المعامل:
 
 ```php
 Route::get('/user/{name}', function (string $name) {
@@ -341,7 +341,7 @@ Route::get('/user/{id}/{name}', function (string $id, string $name) {
 })->where(['id' => '[0-9]+', 'name' => '[a-z]+']);
 ```
 
-وللتيسير، تضيف التوابع `whereNumber` و`whereAlpha` و`whereAlphaNumeric` و`whereUuid` و`whereUlid` و`whereIn` قيود أنماط شائعة إلى مساراتك:
+وللتيسير، تضيف الدوال `whereNumber` و`whereAlpha` و`whereAlphaNumeric` و`whereUuid` و`whereUlid` و`whereIn` قيود (constraint) أنماط شائعة إلى الـ routes في تطبيقك:
 
 ```php
 Route::get('/user/{id}/{name}', function (string $id, string $name) {
@@ -369,12 +369,12 @@ Route::get('/category/{category}', function (string $category) {
 })->whereIn('category', CategoryEnum::cases());
 ```
 
-وإذا لم يطابق الطلب الوارد قيود نمط المسار، تُرجَع استجابة HTTP برمز 404.
+وإذا لم يطابق الطلب (request) الوارد قيود نمط الـ route، تُرجَع استجابة (response) HTTP برمز 404.
 
 <a name="parameters-global-constraints"></a>
 #### القيود العامة
 
-إذا أردت أن يكون معامل المسار مقيّدًا دائمًا بتعبير نمطي معيّن، فيمكنك استخدام التابع `pattern`. ينبغي أن تعرّف هذه الأنماط في التابع `boot` في الصنف `App\Providers\AppServiceProvider` الخاص بتطبيقك:
+إذا أردت أن يكون route parameter مقيّدًا دائمًا بتعبير نمطي (regular expression) معيّن، فيمكنك استخدام الدالة `pattern`. ينبغي أن تعرّف هذه الأنماط في الدالة `boot` في الصنف `App\Providers\AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -388,7 +388,7 @@ public function boot(): void
 }
 ```
 
-وبمجرد تعريف النمط، يُطبَّق تلقائيًا على جميع المسارات التي تستخدم اسم المعامل ذاك:
+وبمجرد تعريف النمط، يُطبَّق تلقائيًا على جميع الـ routes التي تستخدم اسم المعامل (parameter) ذاك:
 
 ```php
 Route::get('/user/{id}', function (string $id) {
@@ -399,7 +399,7 @@ Route::get('/user/{id}', function (string $id) {
 <a name="parameters-encoded-forward-slashes"></a>
 #### الشرطات المائلة المرمّزة
 
-يتيح مكوّن التوجيه في Laravel وجود جميع المحارف في قيم معاملات المسار عدا `/`. ويجب أن تسمح صراحةً بأن تكون `/` جزءًا من العنصر النائب باستخدام تعبير نمطي في الشرط `where`:
+يتيح الـ routing component في Laravel وجود جميع المحارف في قيم الـ route parameters عدا `/`. ويجب أن تسمح صراحةً بأن تكون `/` جزءًا من العنصر النائب باستخدام تعبير نمطي (regular expression) في شرط `where`:
 
 ```php
 Route::get('/search/{search}', function (string $search) {
@@ -408,12 +408,12 @@ Route::get('/search/{search}', function (string $search) {
 ```
 
 > [!WARNING]
-> الشرطات المائلة المرمّزة مدعومة فقط في الجزء الأخير من المسار.
+> الشرطات المائلة المرمّزة مدعومة فقط في الجزء الأخير من الـ route.
 
 <a name="named-routes"></a>
-## المسارات المسمّاة
+## الـ named routes
 
-تتيح المسارات المسمّاة (named routes) توليد الروابط أو إعادة التوجيه إلى مسارات محددة بسهولة. يمكنك تحديد اسم لمسار بإلحاق استدعاء التابع `name` بتعريف المسار:
+تتيح الـ named routes توليد روابط URL أو redirects لـ routes محددة بسهولة. يمكنك تحديد اسم route بإلحاق استدعاء الدالة `name` بتعريف الـ route:
 
 ```php
 Route::get('/user/profile', function () {
@@ -421,7 +421,7 @@ Route::get('/user/profile', function () {
 })->name('profile');
 ```
 
-ويمكنك أيضًا تحديد أسماء المسارات لإجراءات المتحكّمات:
+ويمكنك أيضًا تحديد أسماء routes للـ controller actions:
 
 ```php
 Route::get(
@@ -431,12 +431,12 @@ Route::get(
 ```
 
 > [!WARNING]
-> يجب أن تكون أسماء المسارات فريدة دائمًا.
+> يجب أن تكون أسماء الـ routes فريدة دائمًا.
 
 <a name="generating-urls-to-named-routes"></a>
-#### توليد الروابط إلى المسارات المسمّاة
+#### توليد الروابط إلى الـ named routes
 
-بعد إسناد اسم إلى مسار معيّن، يمكنك استخدام اسم المسار عند توليد الروابط أو إعادة التوجيه عبر الدالتين المساعدتين `route` و`redirect` في Laravel:
+بعد إسناد اسم إلى route معيّن، يمكنك استخدام اسم الـ route عند توليد الروابط أو عمل redirect عبر الدالتين المساعدتين `route` و`redirect` في Laravel:
 
 ```php
 // Generating URLs...
@@ -448,7 +448,7 @@ return redirect()->route('profile');
 return to_route('profile');
 ```
 
-وإذا كان المسار المسمّى يعرّف معاملات، فيمكنك تمريرها وسيطًا ثانيًا إلى الدالة `route`. وستُدرج المعاملات المعطاة تلقائيًا في الرابط المولَّد في مواضعها الصحيحة:
+وإذا كان الـ named route يعرّف معاملات (parameter)، فيمكنك تمريرها وسيطًا (argument) ثانيًا إلى الدالة `route`. وستُدرج المعاملات المعطاة تلقائيًا في URL المولَّد في مواضعها الصحيحة:
 
 ```php
 Route::get('/user/{id}/profile', function (string $id) {
@@ -458,7 +458,7 @@ Route::get('/user/{id}/profile', function (string $id) {
 $url = route('profile', ['id' => 1]);
 ```
 
-وإذا مرّرت معاملات إضافية في المصفوفة، فستُضاف أزواج المفتاح / القيمة هذه تلقائيًا إلى سلسلة استعلام الرابط المولَّد:
+وإذا مرّرت معاملات إضافية في المصفوفة (array)، فستُضاف أزواج المفتاح / القيمة هذه تلقائيًا إلى الـ query string الخاص بـ URL المولَّد:
 
 ```php
 Route::get('/user/{id}/profile', function (string $id) {
@@ -471,12 +471,12 @@ $url = route('profile', ['id' => 1, 'photos' => 'yes']);
 ```
 
 > [!NOTE]
-> قد ترغب أحيانًا في تحديد قيم افتراضية على مستوى الطلب كله لمعاملات الروابط، مثل اللغة المحلية (locale) الحالية. ولتحقيق ذلك، يمكنك استخدام [التابع URL::defaults](/docs/{{version}}/urls#default-values).
+> قد ترغب أحيانًا في تحديد قيم افتراضية على مستوى الطلب (request) كله لمعاملات URL، مثل اللغة المحلية (locale) الحالية. ولتحقيق ذلك، يمكنك استخدام [الدالة URL::defaults](/docs/{{version}}/urls#default-values).
 
 <a name="inspecting-the-current-route"></a>
-#### فحص المسار الحالي
+#### فحص الـ route الحالي
 
-إذا أردت معرفة ما إذا كان الطلب الحالي قد وُجّه إلى مسار مسمّى معيّن، فيمكنك استخدام التابع `named` على نسخة Route. فمثلًا، يمكنك التحقق من اسم المسار الحالي من برمجية وسيطة (middleware) للمسار:
+إذا أردت معرفة ما إذا كان الطلب (request) الحالي قد وُجّه إلى named route معيّن، فيمكنك استخدام الدالة `named` على نسخة (instance) من Route. فمثلًا، يمكنك التحقق من اسم الـ route الحالي من route middleware:
 
 ```php
 use Closure;
@@ -499,16 +499,16 @@ public function handle(Request $request, Closure $next): Response
 ```
 
 <a name="route-groups"></a>
-## مجموعات المسارات
+## الـ route groups
 
-تتيح لك مجموعات المسارات (route groups) مشاركة سمات المسار، مثل البرمجيات الوسيطة، عبر عدد كبير من المسارات دون الحاجة إلى تعريف هذه السمات على كل مسار على حدة.
+تتيح لك الـ route groups مشاركة سمات (attribute) الـ routes، مثل الـ middleware، عبر عدد كبير من الـ routes دون الحاجة إلى تعريف هذه السمات على كل route على حدة.
 
-تحاول المجموعات المتداخلة «دمج» السمات مع مجموعتها الأم بذكاء. تُدمج البرمجيات الوسيطة وشروط `where` بينما تُلحَق الأسماء والبادئات. وتُضاف فواصل مساحات الأسماء (namespaces) والشرطات المائلة في بادئات الـURI تلقائيًا حيثما يلزم.
+تحاول المجموعات المتداخلة (nested) «دمج» السمات مع مجموعتها الأم بذكاء. تُدمج الـ middleware وشروط `where` بينما تُلحَق الأسماء والبادئات. وتُضاف فواصل مساحات الأسماء (namespace) والشرطات المائلة في بادئات URIs الـ routes تلقائيًا حيثما يلزم.
 
 <a name="route-group-middleware"></a>
-### البرمجيات الوسيطة
+### الـ middleware
 
-لإسناد [البرمجيات الوسيطة](/docs/{{version}}/middleware) إلى جميع المسارات داخل مجموعة، يمكنك استخدام التابع `middleware` قبل تعريف المجموعة. وتُنفَّذ البرمجيات الوسيطة بالترتيب الذي وردت به في المصفوفة:
+لإسناد [الـ middleware](/docs/{{version}}/middleware) إلى جميع الـ routes داخل مجموعة، يمكنك استخدام الدالة `middleware` قبل تعريف المجموعة. وتُنفَّذ الـ middleware بالترتيب الذي وردت به في المصفوفة (array):
 
 ```php
 Route::middleware(['first', 'second'])->group(function () {
@@ -523,9 +523,9 @@ Route::middleware(['first', 'second'])->group(function () {
 ```
 
 <a name="route-group-controllers"></a>
-### المتحكّمات
+### الـ controllers
 
-إذا كانت مجموعة من المسارات كلها تستخدم [المتحكّم](/docs/{{version}}/controllers) نفسه، فيمكنك استخدام التابع `controller` لتعريف المتحكّم المشترك لجميع المسارات داخل المجموعة. وبعدها، عند تعريف المسارات، تحتاج فقط إلى تحديد تابع المتحكّم الذي تستدعيه:
+إذا كانت مجموعة من الـ routes تستخدم كلها [الـ controller](/docs/{{version}}/controllers) نفسه، فيمكنك استخدام الدالة `controller` لتعريف الـ controller المشترك لجميع الـ routes داخل المجموعة. وبعدها، عند تعريف الـ routes، تحتاج فقط إلى تحديد دالة الـ controller التي تستدعيها:
 
 ```php
 use App\Http\Controllers\OrderController;
@@ -537,9 +537,9 @@ Route::controller(OrderController::class)->group(function () {
 ```
 
 <a name="route-group-subdomain-routing"></a>
-### توجيه النطاقات الفرعية
+### الـ routing للنطاقات الفرعية
 
-يمكن أيضًا استخدام مجموعات المسارات لمعالجة توجيه النطاقات الفرعية (subdomains). يمكن إسناد معاملات مسار إلى النطاقات الفرعية تمامًا كما في URI المسارات، مما يتيح لك التقاط جزء من النطاق الفرعي لاستخدامه في مسارك أو متحكّمك. ويمكن تحديد النطاق الفرعي باستدعاء التابع `domain` قبل تعريف المجموعة:
+يمكن أيضًا استخدام الـ route groups لمعالجة الـ routing للنطاقات الفرعية (subdomain). يمكن إسناد route parameters إلى النطاقات الفرعية تمامًا كما في URIs الـ routes، مما يتيح لك التقاط جزء من النطاق الفرعي لاستخدامه في الـ route أو الـ controller. ويمكن تحديد النطاق الفرعي باستدعاء الدالة `domain` قبل تعريف المجموعة:
 
 ```php
 Route::domain('{account}.example.com')->group(function () {
@@ -550,9 +550,9 @@ Route::domain('{account}.example.com')->group(function () {
 ```
 
 <a name="route-group-prefixes"></a>
-### بادئات المسارات
+### بادئات الـ routes
 
-يمكن استخدام التابع `prefix` لإضافة بادئة URI معيّنة إلى كل مسار في المجموعة. فمثلًا، قد ترغب في إضافة البادئة `admin` إلى جميع URI المسارات داخل المجموعة:
+يمكن استخدام الدالة `prefix` لإضافة بادئة URI معيّنة إلى كل route في المجموعة. فمثلًا، قد ترغب في إضافة البادئة `admin` إلى جميع URIs الـ routes داخل المجموعة:
 
 ```php
 Route::prefix('admin')->group(function () {
@@ -563,9 +563,9 @@ Route::prefix('admin')->group(function () {
 ```
 
 <a name="route-group-name-prefixes"></a>
-### بادئات أسماء المسارات
+### بادئات أسماء الـ routes
 
-يمكن استخدام التابع `name` لإضافة بادئة نصية معيّنة إلى اسم كل مسار في المجموعة. فمثلًا، قد ترغب في إضافة البادئة `admin` إلى أسماء جميع المسارات في المجموعة. تُضاف السلسلة المعطاة إلى اسم المسار تمامًا كما حُدّدت، لذا سنحرص على تضمين المحرف `.` في نهاية البادئة:
+يمكن استخدام الدالة `name` لإضافة سلسلة نصية (string) معيّنة كبادئة لاسم كل route في المجموعة. فمثلًا، قد ترغب في إضافة البادئة `admin` إلى أسماء جميع الـ routes في المجموعة. تُضاف السلسلة المعطاة إلى اسم الـ route تمامًا كما حُدّدت، لذا سنحرص على تضمين المحرف `.` في نهاية البادئة:
 
 ```php
 Route::name('admin.')->group(function () {
@@ -576,14 +576,14 @@ Route::name('admin.')->group(function () {
 ```
 
 <a name="route-model-binding"></a>
-## ربط النماذج بالمسارات
+## الـ route model binding
 
-عند حقن معرّف نموذج في مسار أو إجراء متحكّم، كثيرًا ما تستعلم من قاعدة البيانات لاسترجاع النموذج المقابل لذلك المعرّف. يوفّر ربط النماذج بالمسارات (route model binding) في Laravel طريقة مريحة لحقن نسخ النماذج مباشرةً في مساراتك تلقائيًا. فمثلًا، بدلًا من حقن معرّف المستخدم، يمكنك حقن نسخة النموذج `User` الكاملة التي تطابق المعرّف المعطى.
+عند حقن معرّف model في route أو controller action، كثيرًا ما تنفّذ query على قاعدة البيانات لجلب الـ model المقابل لذلك المعرّف. يوفّر الـ route model binding في Laravel طريقة مريحة لحقن نسخ (instance) الـ models مباشرةً في الـ routes في تطبيقك. فمثلًا، بدلًا من حقن معرّف المستخدم، يمكنك حقن نسخة الـ model `User` الكاملة التي تطابق المعرّف المعطى.
 
 <a name="implicit-binding"></a>
-### الربط الضمني
+### الـ binding الضمني
 
-يستخرج Laravel تلقائيًا نماذج Eloquent المعرَّفة في المسارات أو إجراءات المتحكّمات التي تطابق أسماء متغيراتها المحدَّدة النوع اسم جزء في المسار. فمثلًا:
+يستخرج Laravel تلقائيًا الـ Eloquent models المعرَّفة في الـ routes أو الـ controller actions التي تطابق أسماء متغيراتها (variable) المحدَّدة النوع (type-hint) اسم جزء في الـ route. فمثلًا:
 
 ```php
 use App\Models\User;
@@ -593,9 +593,9 @@ Route::get('/users/{user}', function (User $user) {
 });
 ```
 
-بما أن المتغير `$user` محدَّد النوع بأنه نموذج Eloquent المسمى `App\Models\User`، وأن اسم المتغير يطابق جزء الـURI المسمى `{user}`، فسيحقن Laravel تلقائيًا نسخة النموذج التي يطابق معرّفها القيمة المقابلة من URI الطلب. وإذا لم يُعثر على نسخة نموذج مطابقة في قاعدة البيانات، فستُولَّد استجابة HTTP برمز 404 تلقائيًا.
+بما أن المتغير `$user` محدَّد النوع بالـ Eloquent model `App\Models\User`، وأن اسم المتغير يطابق جزء الـ URI المسمى `{user}`، فسيحقن Laravel تلقائيًا نسخة (instance) الـ model التي يطابق معرّفها القيمة المقابلة من URI الطلب (request). وإذا لم يُعثر على نسخة model مطابقة في قاعدة البيانات، فستُولَّد استجابة (response) HTTP برمز 404 تلقائيًا.
 
-وبالطبع، يمكن أيضًا استخدام الربط الضمني عند استخدام توابع المتحكّمات. ولاحظ مجددًا أن جزء الـURI المسمى `{user}` يطابق المتغير `$user` في المتحكّم الذي يحتوي على تحديد النوع `App\Models\User`:
+وبالطبع، يمكن أيضًا استخدام الـ binding الضمني عند استخدام دوال الـ controller. ولاحظ مجددًا أن جزء الـ URI المسمى `{user}` يطابق المتغير `$user` في الـ controller الذي يحتوي على تحديد النوع `App\Models\User`:
 
 ```php
 use App\Http\Controllers\UserController;
@@ -612,9 +612,9 @@ public function show(User $user)
 ```
 
 <a name="implicit-soft-deleted-models"></a>
-#### النماذج المحذوفة حذفًا ناعمًا
+#### الـ models المحذوفة بأسلوب soft delete
 
-عادةً، لا يسترجع الربط الضمني النماذج التي [حُذفت حذفًا ناعمًا](/docs/{{version}}/eloquent#soft-deleting) (soft deleted). لكن يمكنك توجيه الربط الضمني إلى استرجاع هذه النماذج بإلحاق استدعاء التابع `withTrashed` بتعريف مسارك:
+عادةً، لا يجلب الـ binding الضمني الـ models التي [حُذفت بأسلوب soft delete](/docs/{{version}}/eloquent#soft-deleting). لكن يمكنك توجيه الـ binding الضمني إلى جلب هذه الـ models بإلحاق استدعاء الدالة `withTrashed` بتعريف الـ route:
 
 ```php
 use App\Models\User;
@@ -627,7 +627,7 @@ Route::get('/users/{user}', function (User $user) {
 <a name="customizing-the-default-key-name"></a>
 #### تخصيص المفتاح
 
-قد ترغب أحيانًا في استخراج نماذج Eloquent باستخدام عمود غير `id`. ولتحقيق ذلك، يمكنك تحديد العمود في تعريف معامل المسار:
+قد ترغب أحيانًا في استخراج Eloquent models باستخدام عمود غير `id`. ولتحقيق ذلك، يمكنك تحديد العمود في تعريف الـ route parameter:
 
 ```php
 use App\Models\Post;
@@ -637,7 +637,7 @@ Route::get('/posts/{post:slug}', function (Post $post) {
 });
 ```
 
-وإذا أردت أن يستخدم ربط النماذج دائمًا عمود قاعدة بيانات غير `id` عند استرجاع صنف نموذج معيّن، فيمكنك تطبيق سمة PHP (attribute) المسماة `RouteKey` على نموذج Eloquent:
+وإذا أردت أن يستخدم model binding عمود قاعدة بيانات غير `id` دائمًا عند جلب صنف (class) model معيّن، فيمكنك تطبيق سمة (attribute) PHP المسماة `RouteKey` على الـ Eloquent model:
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
@@ -651,9 +651,9 @@ class Post extends Model
 ```
 
 <a name="implicit-model-binding-scoping"></a>
-#### المفاتيح المخصصة وتحديد النطاق
+#### المفاتيح المخصصة وتحديد الـ scope
 
-عند الربط الضمني لعدة نماذج Eloquent في تعريف مسار واحد، قد ترغب في تحديد نطاق (scope) النموذج الثاني بحيث يجب أن يكون ابنًا للنموذج السابق. فمثلًا، تأمل تعريف المسار هذا الذي يسترجع تدوينة بحسب الاسم المختصر (slug) لمستخدم معيّن:
+عند الـ binding الضمني لعدة Eloquent models في تعريف route واحد، قد ترغب في تحديد scope الـ model الثاني بحيث يجب أن يكون الـ model الابن (child) للـ model السابق. فمثلًا، تأمل تعريف الـ route هذا الذي يجلب تدوينة بحسب slug لمستخدم معيّن:
 
 ```php
 use App\Models\Post;
@@ -664,9 +664,9 @@ Route::get('/users/{user}/posts/{post:slug}', function (User $user, Post $post) 
 });
 ```
 
-عند استخدام ربط ضمني بمفتاح مخصص في معامل مسار متداخل، سيحدّد Laravel تلقائيًا نطاق الاستعلام لاسترجاع النموذج المتداخل عبر أبيه، مستخدمًا اصطلاحات لتخمين اسم العلاقة في النموذج الأب. وفي هذه الحالة، سيُفترض أن للنموذج `User` علاقة اسمها `posts` (صيغة الجمع لاسم معامل المسار) يمكن استخدامها لاسترجاع النموذج `Post`.
+عند استخدام binding ضمني بمفتاح مخصص كـ route parameter متداخل (nested)، سيحدّد Laravel تلقائيًا scope الـ query لجلب الـ model المتداخل عبر الـ model الأب (parent)، مستخدمًا اصطلاحات لتخمين اسم العلاقة (relationship) في الـ model الأب. وفي هذه الحالة، سيُفترض أن للـ model `User` علاقة اسمها `posts` (صيغة الجمع لاسم الـ route parameter) يمكن استخدامها لجلب الـ model `Post`.
 
-وإذا أردت، يمكنك توجيه Laravel إلى تحديد نطاق ارتباطات النماذج «الفرعية» حتى عندما لا يُوفَّر مفتاح مخصص. ولتحقيق ذلك، يمكنك استدعاء التابع `scopeBindings` عند تعريف مسارك:
+وإذا أردت، يمكنك توجيه Laravel إلى تحديد scope للـ bindings الخاصة بالـ model الابن حتى عندما لا يُوفَّر مفتاح مخصص. ولتحقيق ذلك، يمكنك استدعاء الدالة `scopeBindings` عند تعريف الـ route:
 
 ```php
 use App\Models\Post;
@@ -677,7 +677,7 @@ Route::get('/users/{user}/posts/{post}', function (User $user, Post $post) {
 })->scopeBindings();
 ```
 
-أو يمكنك توجيه مجموعة كاملة من تعريفات المسارات إلى استخدام الارتباطات محدّدة النطاق:
+أو يمكنك توجيه مجموعة كاملة من تعريفات الـ routes إلى استخدام bindings محدَّدة الـ scope:
 
 ```php
 Route::scopeBindings()->group(function () {
@@ -687,7 +687,7 @@ Route::scopeBindings()->group(function () {
 });
 ```
 
-وبالمثل، يمكنك توجيه Laravel صراحةً إلى عدم تحديد نطاق الارتباطات باستدعاء التابع `withoutScopedBindings`:
+وبالمثل، يمكنك توجيه Laravel صراحةً إلى عدم تحديد scope للـ bindings باستدعاء الدالة `withoutScopedBindings`:
 
 ```php
 Route::get('/users/{user}/posts/{post:slug}', function (User $user, Post $post) {
@@ -696,9 +696,9 @@ Route::get('/users/{user}/posts/{post:slug}', function (User $user, Post $post) 
 ```
 
 <a name="customizing-missing-model-behavior"></a>
-#### تخصيص السلوك عند عدم العثور على النموذج
+#### تخصيص السلوك عند عدم العثور على الـ model
 
-عادةً، تُولَّد استجابة HTTP برمز 404 إذا لم يُعثر على نموذج مربوط ضمنيًا. لكن يمكنك تخصيص هذا السلوك باستدعاء التابع `missing` عند تعريف مسارك. يقبل التابع `missing` دالة مغلقة تُستدعى إذا تعذّر العثور على نموذج مربوط ضمنيًا:
+عادةً، تُولَّد استجابة (response) HTTP برمز 404 إذا لم يُعثر على model مربوط ضمنيًا. لكن يمكنك تخصيص هذا السلوك باستدعاء الدالة `missing` عند تعريف الـ route. تقبل الدالة `missing` closure يُستدعى إذا تعذّر العثور على model مربوط ضمنيًا:
 
 ```php
 use App\Http\Controllers\LocationsController;
@@ -713,9 +713,9 @@ Route::get('/locations/{location:slug}', [LocationsController::class, 'show'])
 ```
 
 <a name="implicit-enum-binding"></a>
-### الربط الضمني للتعدادات
+### الـ binding الضمني للـ enums
 
-أضافت PHP 8.1 دعمًا لـ[التعدادات (Enums)](https://www.php.net/manual/en/language.enumerations.backed.php). ولتكملة هذه الميزة، يتيح لك Laravel تحديد نوع [تعداد مدعوم بسلسلة نصية](https://www.php.net/manual/en/language.enumerations.backed.php) في تعريف مسارك، ولن يستدعي Laravel المسار إلا إذا طابق جزء المسار قيمة تعداد صالحة. وإلا فستُرجَع استجابة HTTP برمز 404 تلقائيًا. فمثلًا، إذا كان لدينا التعداد التالي:
+أضافت PHP 8.1 دعمًا للـ [Enums](https://www.php.net/manual/en/language.enumerations.backed.php). ولتكملة هذه الميزة، يتيح لك Laravel تحديد النوع (type-hint) [enum مدعوم بسلسلة نصية (string)](https://www.php.net/manual/en/language.enumerations.backed.php) في تعريف الـ route، ولن يستدعي Laravel الـ route إلا إذا طابق جزء الـ route قيمة enum صالحة. وإلا فستُرجَع استجابة (response) HTTP برمز 404 تلقائيًا. فمثلًا، إذا كان لدينا الـ enum التالي:
 
 ```php
 <?php
@@ -729,7 +729,7 @@ enum Category: string
 }
 ```
 
-يمكنك تعريف مسار لن يُستدعى إلا إذا كان جزء المسار `{category}` هو `fruits` أو `people`. وإلا سيُرجع Laravel استجابة HTTP برمز 404:
+يمكنك تعريف route لن يُستدعى إلا إذا كان جزء الـ route `{category}` هو `fruits` أو `people`. وإلا سيُرجع Laravel استجابة HTTP برمز 404:
 
 ```php
 use App\Enums\Category;
@@ -741,9 +741,9 @@ Route::get('/categories/{category}', function (Category $category) {
 ```
 
 <a name="explicit-binding"></a>
-### الربط الصريح
+### الـ binding الصريح
 
-لا يُشترط أن تعتمد على استخراج النماذج الضمني القائم على الاصطلاحات في Laravel كي تستخدم ربط النماذج. يمكنك أيضًا تعريف كيفية مطابقة معاملات المسار للنماذج تعريفًا صريحًا. ولتسجيل ربط صريح، استخدم التابع `model` في الموجّه لتحديد الصنف الخاص بمعامل معيّن. وينبغي أن تعرّف الارتباطات الصريحة للنماذج في بداية التابع `boot` في الصنف `AppServiceProvider`:
+لا يُشترط أن تعتمد على استخراج الـ models الضمني القائم على الاصطلاحات في Laravel كي تستخدم الـ model binding. يمكنك أيضًا تعريف كيفية مطابقة الـ route parameters للـ models تعريفًا صريحًا. ولتسجيل binding صريح، استخدم الدالة `model` في الـ router لتحديد الصنف (class) الخاص بمعامل (parameter) معيّن. وينبغي أن تعرّف الـ model bindings الصريحة في بداية الدالة `boot` في الصنف `AppServiceProvider`:
 
 ```php
 use App\Models\User;
@@ -758,7 +758,7 @@ public function boot(): void
 }
 ```
 
-بعد ذلك، عرّف مسارًا يحتوي على المعامل `{user}`:
+بعد ذلك، عرّف route يحتوي على المعامل `{user}`:
 
 ```php
 use App\Models\User;
@@ -768,14 +768,14 @@ Route::get('/users/{user}', function (User $user) {
 });
 ```
 
-بما أننا ربطنا جميع المعاملات `{user}` بالنموذج `App\Models\User`، ستُحقن نسخة من ذلك الصنف في المسار. فمثلًا، سيحقن طلب إلى `users/1` نسخة `User` من قاعدة البيانات التي معرّفها `1`.
+بما أننا ربطنا جميع المعاملات `{user}` بالـ model `App\Models\User`، ستُحقن نسخة (instance) من ذلك الصنف في الـ route. فمثلًا، سيحقن طلب (request) إلى `users/1` نسخة `User` التي معرّفها `1` من قاعدة البيانات.
 
-وإذا لم يُعثر على نسخة نموذج مطابقة في قاعدة البيانات، فستُولَّد استجابة HTTP برمز 404 تلقائيًا.
+وإذا لم يُعثر على نسخة model مطابقة في قاعدة البيانات، فستُولَّد استجابة (response) HTTP برمز 404 تلقائيًا.
 
 <a name="customizing-the-resolution-logic"></a>
 #### تخصيص منطق الاستخراج
 
-إذا أردت تعريف منطق خاص بك لاستخراج النماذج في الربط، فيمكنك استخدام التابع `Route::bind`. ستستلم الدالة المغلقة التي تمرّرها إلى التابع `bind` قيمة جزء الـURI، وينبغي أن تُرجع نسخة الصنف التي يجب حقنها في المسار. ومجددًا، ينبغي أن يتم هذا التخصيص في التابع `boot` في `AppServiceProvider` الخاص بتطبيقك:
+إذا أردت تعريف منطق خاص بك لاستخراج الـ models في الـ binding، فيمكنك استخدام الدالة `Route::bind`. سيستلم الـ closure الذي تمرّره إلى الدالة `bind` قيمة جزء الـ URI، وينبغي أن يُرجع نسخة (instance) الصنف (class) التي يجب حقنها في الـ route. ومجددًا، ينبغي أن يتم هذا التخصيص في الدالة `boot` في `AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use App\Models\User;
@@ -792,7 +792,7 @@ public function boot(): void
 }
 ```
 
-أو يمكنك تجاوز (override) التابع `resolveRouteBinding` في نموذج Eloquent. سيستلم هذا التابع قيمة جزء الـURI، وينبغي أن يُرجع نسخة الصنف التي يجب حقنها في المسار:
+أو يمكنك تجاوز (override) الدالة `resolveRouteBinding` في الـ Eloquent model. ستستلم هذه الدالة قيمة جزء الـ URI، وينبغي أن تُرجع نسخة الصنف التي يجب حقنها في الـ route:
 
 ```php
 /**
@@ -808,7 +808,7 @@ public function resolveRouteBinding($value, $field = null)
 }
 ```
 
-وإذا كان المسار يستخدم [تحديد نطاق الربط الضمني](#implicit-model-binding-scoping)، فسيُستخدم التابع `resolveChildRouteBinding` لاستخراج الربط الفرعي للنموذج الأب:
+وإذا كان الـ route يستخدم [تحديد scope للـ binding الضمني](#implicit-model-binding-scoping)، فستُستخدم الدالة `resolveChildRouteBinding` لاستخراج binding الابن (child) الخاص بالـ model الأب (parent):
 
 ```php
 /**
@@ -826,9 +826,9 @@ public function resolveChildRouteBinding($childType, $value, $field)
 ```
 
 <a name="fallback-routes"></a>
-## المسارات الاحتياطية
+## الـ fallback routes
 
-باستخدام التابع `Route::fallback` يمكنك تعريف مسار يُنفَّذ عندما لا يطابق أي مسار آخر الطلب الوارد. عادةً، تؤدي الطلبات غير المعالَجة تلقائيًا إلى تصيير صفحة «404» عبر معالج الاستثناءات في تطبيقك. لكن بما أنك ستعرّف المسار `fallback` عادةً في الملف `routes/web.php`، فستنطبق على المسار جميع البرمجيات الوسيطة في مجموعة `web`. ويمكنك إضافة برمجيات وسيطة أخرى إلى هذا المسار عند الحاجة:
+باستخدام الدالة `Route::fallback` يمكنك تعريف route يُنفَّذ عندما لا يطابق أي route آخر الطلب (request) الوارد. عادةً، تؤدي الطلبات غير المعالَجة تلقائيًا إلى عرض صفحة «404» عبر معالج الاستثناءات (exception) في تطبيقك. لكن بما أنك ستعرّف الـ route `fallback` عادةً في الملف `routes/web.php`، فستنطبق على الـ route جميع الـ middleware في الـ middleware group `web`. ويمكنك إضافة middleware أخرى إلى هذا الـ route عند الحاجة:
 
 ```php
 Route::fallback(function () {
@@ -837,14 +837,14 @@ Route::fallback(function () {
 ```
 
 <a name="rate-limiting"></a>
-## تحديد المعدل
+## الـ rate limiting
 
 <a name="defining-rate-limiters"></a>
-### تعريف محدّدات المعدل
+### تعريف الـ rate limiters
 
-يتضمن Laravel خدمات قوية وقابلة للتخصيص لتحديد المعدل (rate limiting) يمكنك استخدامها لتقييد حجم الزيارات إلى مسار معيّن أو مجموعة مسارات. وللبدء، ينبغي أن تعرّف إعدادات محدّدات المعدل التي تلبّي احتياجات تطبيقك.
+يتضمن Laravel خدمات rate limiting قوية وقابلة للتخصيص يمكنك استخدامها لتقييد حجم الزيارات إلى route معيّن أو مجموعة routes. وللبدء، ينبغي أن تعرّف إعدادات rate limiters التي تلبّي احتياجات تطبيقك.
 
-يمكن تعريف محدّدات المعدل داخل التابع `boot` في الصنف `App\Providers\AppServiceProvider` الخاص بتطبيقك:
+يمكن تعريف الـ rate limiters داخل الدالة `boot` في الصنف `App\Providers\AppServiceProvider` الخاص بتطبيقك:
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -862,7 +862,7 @@ public function boot(): void
 }
 ```
 
-تُعرَّف محدّدات المعدل باستخدام التابع `for` من الواجهة الساكنة (facade) `RateLimiter`. يقبل التابع `for` اسم محدّد المعدل ودالة مغلقة تُرجع إعدادات الحد التي ينبغي أن تنطبق على المسارات المسندة إلى محدّد المعدل. وإعدادات الحد هي نسخ من الصنف `Illuminate\Cache\RateLimiting\Limit`. يحتوي هذا الصنف على توابع «بناء» مفيدة لتعريف حدّك بسرعة. ويمكن أن يكون اسم محدّد المعدل أي سلسلة نصية تريدها:
+تُعرَّف الـ rate limiters باستخدام الدالة `for` في الـ facade `RateLimiter`. تقبل الدالة `for` اسم rate limiter وclosure يُرجع إعدادات الحد التي ينبغي أن تنطبق على الـ routes المسندة إلى الـ rate limiter. وإعدادات الحد هي نسخ (instance) من الصنف `Illuminate\Cache\RateLimiting\Limit`. يحتوي هذا الصنف على دوال «بناء» مفيدة لتعريف حدّك بسرعة. ويمكن أن يكون اسم الـ rate limiter أي سلسلة نصية (string) تريدها:
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -880,7 +880,7 @@ public function boot(): void
 }
 ```
 
-وإذا تجاوز الطلب الوارد حد المعدل المحدد، فسيُرجع Laravel تلقائيًا استجابة برمز حالة HTTP 429. وإذا أردت تعريف استجابتك الخاصة التي يجب إرجاعها عند تجاوز حد المعدل، فيمكنك استخدام التابع `response`:
+وإذا تجاوز الطلب (request) الوارد حد المعدل المحدد، فسيُرجع Laravel تلقائيًا استجابة (response) برمز حالة HTTP 429. وإذا أردت تعريف استجابتك الخاصة التي يجب إرجاعها عند تجاوز حد المعدل، فيمكنك استخدام الدالة `response`:
 
 ```php
 RateLimiter::for('global', function (Request $request) {
@@ -890,7 +890,7 @@ RateLimiter::for('global', function (Request $request) {
 });
 ```
 
-وبما أن دوال رد النداء الخاصة بمحدّدات المعدل تستلم نسخة طلب HTTP الوارد، فيمكنك بناء حد المعدل المناسب ديناميكيًا بحسب الطلب الوارد أو المستخدم المصادَق عليه:
+وبما أن callbacks الـ rate limiters تستلم نسخة طلب HTTP الوارد، فيمكنك بناء حد المعدل المناسب ديناميكيًا بحسب الطلب الوارد أو المستخدم المصادَق عليه:
 
 ```php
 RateLimiter::for('uploads', function (Request $request) {
@@ -903,7 +903,7 @@ RateLimiter::for('uploads', function (Request $request) {
 <a name="segmenting-rate-limits"></a>
 #### تقسيم حدود المعدل
 
-قد ترغب أحيانًا في تقسيم حدود المعدل بحسب قيمة تختارها. فمثلًا، قد ترغب في السماح للمستخدمين بالوصول إلى مسار معيّن 100 مرة في الدقيقة لكل عنوان IP. ولتحقيق ذلك، يمكنك استخدام التابع `by` عند بناء حد المعدل:
+قد ترغب أحيانًا في تقسيم حدود المعدل بحسب قيمة تختارها. فمثلًا، قد ترغب في السماح للمستخدمين بالوصول إلى route معيّن 100 مرة في الدقيقة لكل عنوان IP. ولتحقيق ذلك، يمكنك استخدام الدالة `by` عند بناء حد المعدل:
 
 ```php
 RateLimiter::for('uploads', function (Request $request) {
@@ -913,7 +913,7 @@ RateLimiter::for('uploads', function (Request $request) {
 });
 ```
 
-ولتوضيح هذه الميزة بمثال آخر، يمكننا تحديد الوصول إلى المسار بـ 100 مرة في الدقيقة لكل معرّف مستخدم مصادَق عليه، أو 10 مرات في الدقيقة لكل عنوان IP للزوار:
+ولتوضيح هذه الميزة بمثال آخر، يمكننا تحديد الوصول إلى الـ route بـ 100 مرة في الدقيقة لكل معرّف مستخدم مصادَق عليه، أو 10 مرات في الدقيقة لكل عنوان IP للزوار:
 
 ```php
 RateLimiter::for('uploads', function (Request $request) {
@@ -926,7 +926,7 @@ RateLimiter::for('uploads', function (Request $request) {
 <a name="multiple-rate-limits"></a>
 #### حدود معدل متعددة
 
-عند الحاجة، يمكنك إرجاع مصفوفة من حدود المعدل في إعدادات محدّد معدل معيّن. وسيُقيَّم كل حد معدل على المسار بحسب ترتيبه في المصفوفة:
+عند الحاجة، يمكنك إرجاع مصفوفة (array) من حدود المعدل في إعدادات rate limiter معيّن. وسيُقيَّم كل حد معدل على الـ route بحسب ترتيبه في المصفوفة:
 
 ```php
 RateLimiter::for('login', function (Request $request) {
@@ -937,7 +937,7 @@ RateLimiter::for('login', function (Request $request) {
 });
 ```
 
-وإذا كنت تسند عدة حدود معدل مقسّمة بقيم `by` متطابقة، فينبغي أن تضمن أن تكون كل قيمة `by` فريدة. وأسهل طريقة لتحقيق ذلك هي إضافة بادئة إلى القيم المعطاة للتابع `by`:
+وإذا كنت تسند عدة حدود معدل مقسّمة بقيم `by` متطابقة، فينبغي أن تضمن أن تكون كل قيمة `by` فريدة. وأسهل طريقة لتحقيق ذلك هي إضافة بادئة إلى القيم المعطاة للدالة `by`:
 
 ```php
 RateLimiter::for('uploads', function (Request $request) {
@@ -949,11 +949,11 @@ RateLimiter::for('uploads', function (Request $request) {
 ```
 
 <a name="response-base-rate-limiting"></a>
-#### تحديد المعدل بحسب الاستجابة
+#### الـ rate limiting بحسب الاستجابة
 
-بالإضافة إلى تحديد معدل الطلبات الواردة، يتيح لك Laravel تحديد المعدل بحسب الاستجابة باستخدام التابع `after`. يفيد هذا عندما تريد احتساب استجابات معينة فقط ضمن حد المعدل، مثل أخطاء التحقق من الصحة أو استجابات 404 أو رموز حالة HTTP محددة أخرى.
+بالإضافة إلى rate limiting للطلبات (request) الواردة، يتيح لك Laravel تطبيق rate limiting بحسب الاستجابة (response) باستخدام الدالة `after`. يفيد هذا عندما تريد احتساب استجابات معينة فقط ضمن حد المعدل، مثل أخطاء التحقق (validation) أو استجابات 404 أو رموز حالة HTTP محددة أخرى.
 
-يقبل التابع `after` دالة مغلقة تستلم الاستجابة، وينبغي أن تُرجع `true` إذا كان يجب احتساب الاستجابة ضمن حد المعدل، أو `false` إذا كان يجب تجاهلها. ويفيد هذا خصوصًا في منع هجمات التعداد (enumeration) بتحديد استجابات 404 المتتالية، أو في السماح للمستخدمين بإعادة محاولة الطلبات التي تفشل في التحقق من الصحة دون استنفاد حد المعدل في نقطة نهاية يجب ألا تقيّد إلا العمليات الناجحة:
+تقبل الدالة `after` closure يستلم الاستجابة وينبغي أن يُرجع `true` إذا كان يجب احتساب الاستجابة ضمن حد المعدل، أو `false` إذا كان يجب تجاهلها. ويفيد هذا خصوصًا في منع هجمات التعداد (enumeration) بتحديد استجابات 404 المتتالية، أو في السماح للمستخدمين بإعادة محاولة الطلبات التي تفشل في التحقق دون استنفاد حد المعدل في endpoint يجب ألا يقيّد إلا العمليات الناجحة:
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -972,9 +972,9 @@ RateLimiter::for('resource-not-found', function (Request $request) {
 ```
 
 <a name="attaching-rate-limiters-to-routes"></a>
-### ربط محدّدات المعدل بالمسارات
+### ربط الـ rate limiters بالـ routes
 
-يمكن ربط محدّدات المعدل بالمسارات أو مجموعات المسارات باستخدام [البرمجية الوسيطة](/docs/{{version}}/middleware) `throttle`. تقبل البرمجية الوسيطة throttle اسم محدّد المعدل الذي تريد إسناده إلى المسار:
+يمكن ربط الـ rate limiters بالـ routes أو بمجموعات الـ routes باستخدام [الـ middleware](/docs/{{version}}/middleware) `throttle`. يقبل الـ middleware throttle اسم الـ rate limiter الذي تريد إسناده إلى الـ route:
 
 ```php
 Route::middleware(['throttle:uploads'])->group(function () {
@@ -989,9 +989,9 @@ Route::middleware(['throttle:uploads'])->group(function () {
 ```
 
 <a name="throttling-with-redis"></a>
-#### التقييد باستخدام Redis
+#### الـ throttling باستخدام Redis
 
-افتراضيًا، تُربط البرمجية الوسيطة `throttle` بالصنف `Illuminate\Routing\Middleware\ThrottleRequests`. لكن إذا كنت تستخدم Redis مشغّلًا لذاكرة التخزين المؤقت في تطبيقك، فقد ترغب في توجيه Laravel إلى استخدام Redis لإدارة تحديد المعدل. ولتحقيق ذلك، ينبغي أن تستخدم التابع `throttleWithRedis` في الملف `bootstrap/app.php` في تطبيقك. يربط هذا التابع البرمجية الوسيطة `throttle` بصنف البرمجية الوسيطة `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis`:
+افتراضيًا، يُربط الـ middleware `throttle` بالصنف `Illuminate\Routing\Middleware\ThrottleRequests`. لكن إذا كنت تستخدم Redis بوصفه الـ cache driver في تطبيقك، فقد ترغب في توجيه Laravel إلى استخدام Redis لإدارة الـ rate limiting. ولتحقيق ذلك، ينبغي أن تستخدم الدالة `throttleWithRedis` في الملف `bootstrap/app.php` في تطبيقك. تربط هذه الدالة الـ middleware `throttle` بصنف الـ middleware `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis`:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -1001,9 +1001,9 @@ Route::middleware(['throttle:uploads'])->group(function () {
 ```
 
 <a name="form-method-spoofing"></a>
-## انتحال فعل HTTP في النماذج
+## انتحال طريقة HTTP في النماذج
 
-لا تدعم نماذج HTML الإجراءات `PUT` أو `PATCH` أو `DELETE`. لذا عند تعريف مسارات `PUT` أو `PATCH` أو `DELETE` تُستدعى من نموذج HTML، ستحتاج إلى إضافة حقل مخفي `_method` إلى النموذج. وستُستخدم القيمة المرسلة مع الحقل `_method` بوصفها فعل HTTP للطلب:
+لا تدعم نماذج HTML الإجراءات `PUT` أو `PATCH` أو `DELETE`. لذا عند تعريف routes `PUT` أو `PATCH` أو `DELETE` تُستدعى من نموذج HTML، ستحتاج إلى إضافة حقل مخفي `_method` إلى النموذج. وستُستخدم القيمة المرسلة مع الحقل `_method` بوصفها طريقة HTTP (HTTP method) للطلب (request):
 
 ```blade
 <form action="/example" method="POST">
@@ -1012,7 +1012,7 @@ Route::middleware(['throttle:uploads'])->group(function () {
 </form>
 ```
 
-وللتيسير، يمكنك استخدام [توجيه Blade](/docs/{{version}}/blade) (directive) المسمى `@method` لتوليد حقل المدخلات `_method`:
+وللتيسير، يمكنك استخدام [الـ Blade directive](/docs/{{version}}/blade) المسمى `@method` لتوليد حقل المدخلات `_method`:
 
 ```blade
 <form action="/example" method="POST">
@@ -1022,9 +1022,9 @@ Route::middleware(['throttle:uploads'])->group(function () {
 ```
 
 <a name="accessing-the-current-route"></a>
-## الوصول إلى المسار الحالي
+## الوصول إلى الـ route الحالي
 
-يمكنك استخدام التوابع `current` و`currentRouteName` و`currentRouteAction` في الواجهة الساكنة `Route` للوصول إلى معلومات عن المسار الذي يعالج الطلب الوارد:
+يمكنك استخدام الدوال `current` و`currentRouteName` و`currentRouteAction` في الـ facade `Route` للوصول إلى معلومات عن الـ route الذي يعالج الطلب (request) الوارد:
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -1034,12 +1034,12 @@ $name = Route::currentRouteName(); // string
 $action = Route::currentRouteAction(); // string
 ```
 
-ويمكنك الرجوع إلى توثيق API الخاص بكلٍّ من [الصنف الذي تستند إليه الواجهة الساكنة Route](https://api.laravel.com/docs/{{version}}/Illuminate/Routing/Router.html) و[نسخة Route](https://api.laravel.com/docs/{{version}}/Illuminate/Routing/Route.html) لمراجعة جميع التوابع المتاحة في صنفي الموجّه والمسار.
+ويمكنك الرجوع إلى توثيق API الخاص بكلٍّ من [الصنف (class) الذي تستند إليه الـ facade Route](https://api.laravel.com/docs/{{version}}/Illuminate/Routing/Router.html) و[نسخة (instance) Route](https://api.laravel.com/docs/{{version}}/Illuminate/Routing/Route.html) لمراجعة جميع الدوال المتاحة في صنفي الـ router والـ route.
 
 <a name="cors"></a>
 ## مشاركة الموارد عبر الأصول المختلفة (CORS)
 
-يستطيع Laravel الاستجابة تلقائيًا لطلبات CORS من نوع `OPTIONS` في HTTP بالقيم التي تضبطها. وتُعالَج طلبات `OPTIONS` تلقائيًا بواسطة [البرمجية الوسيطة](/docs/{{version}}/middleware) `HandleCors` المضمّنة تلقائيًا في مكدّس البرمجيات الوسيطة العام في تطبيقك.
+يستطيع Laravel الاستجابة تلقائيًا لطلبات (request) CORS من نوع `OPTIONS` في HTTP بالقيم التي تضبطها. وتُعالَج طلبات `OPTIONS` تلقائيًا بواسطة [الـ middleware](/docs/{{version}}/middleware) `HandleCors` المضمّن تلقائيًا في الـ stack العام للـ middleware في تطبيقك.
 
 قد تحتاج أحيانًا إلى تخصيص قيم إعدادات CORS لتطبيقك. يمكنك ذلك بنشر ملف إعدادات `cors` باستخدام أمر Artisan `config:publish`:
 
@@ -1050,20 +1050,20 @@ php artisan config:publish cors
 سيضع هذا الأمر ملف إعدادات `cors.php` في المجلد `config` في تطبيقك.
 
 > [!NOTE]
-> لمزيد من المعلومات عن CORS وترويسات CORS، راجع [توثيق MDN للويب عن CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#The_HTTP_response_headers).
+> لمزيد من المعلومات عن CORS والـ CORS headers، راجع [توثيق MDN للويب عن CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#The_HTTP_response_headers).
 
 <a name="route-caching"></a>
-## التخزين المؤقت للمسارات
+## حفظ الـ routes في الـ cache
 
-عند نشر تطبيقك في بيئة الإنتاج، ينبغي أن تستفيد من التخزين المؤقت للمسارات في Laravel. فاستخدام التخزين المؤقت للمسارات يقلّل كثيرًا من الوقت اللازم لتسجيل جميع مسارات تطبيقك. ولتوليد ذاكرة تخزين مؤقت للمسارات، نفّذ أمر Artisan `route:cache`:
+عند نشر تطبيقك في بيئة الإنتاج، ينبغي أن تستفيد من الـ route cache في Laravel. فاستخدام الـ route cache يقلّل كثيرًا من الوقت اللازم لتسجيل جميع الـ routes في تطبيقك. ولتوليد route cache، نفّذ أمر Artisan `route:cache`:
 
 ```shell
 php artisan route:cache
 ```
 
-بعد تشغيل هذا الأمر، سيُحمَّل ملف المسارات المخزّن مؤقتًا في كل طلب. تذكّر أنك إذا أضفت أي مسارات جديدة فستحتاج إلى توليد ذاكرة تخزين مؤقت جديدة للمسارات. ولهذا السبب، ينبغي ألا تشغّل الأمر `route:cache` إلا أثناء نشر مشروعك.
+بعد تشغيل هذا الأمر، سيُحمَّل ملف الـ routes المحفوظ في الـ cache في كل طلب (request). تذكّر أنك إذا أضفت أي routes جديدة فستحتاج إلى توليد route cache جديد. ولهذا السبب، ينبغي ألا تشغّل الأمر `route:cache` إلا أثناء نشر مشروعك.
 
-ويمكنك استخدام الأمر `route:clear` لمسح ذاكرة التخزين المؤقت للمسارات:
+ويمكنك استخدام الأمر `route:clear` لمسح الـ route cache:
 
 ```shell
 php artisan route:clear

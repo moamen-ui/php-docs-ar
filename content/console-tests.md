@@ -1,19 +1,19 @@
-# اختبارات سطر الأوامر
+# اختبارات الـ console
 
 - [مقدمة](#introduction)
 - [توقعات النجاح والفشل](#success-failure-expectations)
 - [توقعات المدخلات والمخرجات](#input-output-expectations)
-- [أحداث سطر الأوامر](#console-events)
+- [أحداث الـ console](#console-events)
 
 <a name="introduction"></a>
 ## مقدمة
 
-بالإضافة إلى تبسيط اختبارات HTTP، يوفّر Laravel واجهة برمجية بسيطة لاختبار [أوامر سطر الأوامر المخصصة](/docs/{{version}}/artisan) في تطبيقك.
+بالإضافة إلى تبسيط اختبارات HTTP، يوفّر Laravel الـ API البسيط لاختبار [أوامر الـ console المخصصة](/docs/{{version}}/artisan) في تطبيقك.
 
 <a name="success-failure-expectations"></a>
 ## توقعات النجاح والفشل
 
-لنبدأ باستكشاف كيفية كتابة التأكيدات (assertions) المتعلقة برمز الخروج لأمر Artisan. لتحقيق ذلك، سنستخدم التابع `artisan` لاستدعاء أمر Artisan من داخل الاختبار. ثم سنستخدم التابع `assertExitCode` للتأكد من أن الأمر انتهى برمز الخروج المحدد:
+لنبدأ باستكشاف كيفية كتابة الـ assertions المتعلقة برمز الخروج لأمر Artisan. لتحقيق ذلك، سنستخدم الدالة `artisan` لاستدعاء أمر Artisan من داخل الاختبار. ثم سنستخدم الدالة `assertExitCode` للتأكد من أن الأمر انتهى برمز الخروج المحدد:
 
 ```php tab=Pest
 test('console command', function () {
@@ -31,13 +31,13 @@ public function test_console_command(): void
 }
 ```
 
-يمكنك استخدام التابع `assertNotExitCode` للتأكد من أن الأمر لم ينتهِ برمز خروج معيّن:
+يمكنك استخدام الدالة `assertNotExitCode` للتأكد من أن الأمر لم ينتهِ برمز خروج معيّن:
 
 ```php
 $this->artisan('inspire')->assertNotExitCode(1);
 ```
 
-بطبيعة الحال، تنتهي أوامر الطرفية جميعها عادةً برمز الحالة `0` عند نجاحها، وبرمز غير صفري عند فشلها. لذلك، وتسهيلًا عليك، يمكنك استخدام التأكيدين `assertSuccessful` و`assertFailed` للتأكد من أن الأمر انتهى برمز خروج ناجح أو غير ناجح:
+بطبيعة الحال، تنتهي أوامر الطرفية (terminal) جميعها عادةً برمز الحالة `0` عند نجاحها، وبرمز غير صفري عند فشلها. لذلك، وتسهيلًا عليك، يمكنك استخدام الـ assertions `assertSuccessful` و`assertFailed` للتأكد من أن الأمر انتهى برمز خروج ناجح أو غير ناجح:
 
 ```php
 $this->artisan('inspire')->assertSuccessful();
@@ -48,7 +48,7 @@ $this->artisan('inspire')->assertFailed();
 <a name="input-output-expectations"></a>
 ## توقعات المدخلات والمخرجات
 
-يتيح لك Laravel محاكاة (mock) مدخلات المستخدم لأوامر سطر الأوامر بسهولة باستخدام التابع `expectsQuestion`. كما يمكنك تحديد رمز الخروج والنص الذي تتوقع أن يُخرجه الأمر باستخدام التابعين `assertExitCode` و`expectsOutput`. فعلى سبيل المثال، لنفترض أن لديك أمر سطر الأوامر التالي:
+يتيح لك Laravel عمل mock لمدخلات المستخدم لأوامر الـ console بسهولة باستخدام الدالة `expectsQuestion`. كما يمكنك تحديد رمز الخروج والنص الذي تتوقع أن يُخرجه الأمر باستخدام الدالتين `assertExitCode` و`expectsOutput`. فعلى سبيل المثال، لنفترض أن لديك أمر الـ console التالي:
 
 ```php
 Artisan::command('question', function () {
@@ -92,7 +92,7 @@ public function test_console_command(): void
 }
 ```
 
-إذا كنت تستخدم إحدى الدالتين `search` و`multisearch` المتوفرتين في [Laravel Prompts](/docs/{{version}}/prompts)، فيمكنك استخدام التأكيد `expectsSearch` لمحاكاة مدخلات المستخدم ونتائج البحث والعنصر المختار:
+إذا كنت تستخدم إحدى الدالتين `search` و`multisearch` المتوفرتين في [Laravel Prompts](/docs/{{version}}/prompts)، فيمكنك استخدام الـ assertion `expectsSearch` لعمل mock لمدخلات المستخدم ونتائج البحث والعنصر المختار:
 
 ```php tab=Pest
 test('console command', function () {
@@ -122,7 +122,7 @@ public function test_console_command(): void
 }
 ```
 
-ويمكنك أيضًا التأكد من أن أمر سطر الأوامر لا يُخرج أي نص باستخدام التابع `doesntExpectOutput`:
+ويمكنك أيضًا التأكد من أن أمر الـ console لا يُخرج أي نص باستخدام الدالة `doesntExpectOutput`:
 
 ```php tab=Pest
 test('console command', function () {
@@ -144,7 +144,7 @@ public function test_console_command(): void
 }
 ```
 
-يمكن استخدام التابعين `expectsOutputToContain` و`doesntExpectOutputToContain` لكتابة تأكيدات على جزء من المخرجات:
+يمكن استخدام الدالتين `expectsOutputToContain` و`doesntExpectOutputToContain` لكتابة assertions على جزء من المخرجات:
 
 ```php tab=Pest
 test('console command', function () {
@@ -169,7 +169,7 @@ public function test_console_command(): void
 <a name="confirmation-expectations"></a>
 #### توقعات أسئلة التأكيد
 
-عند كتابة أمر ينتظر تأكيدًا على شكل إجابة بـ«نعم» أو «لا»، يمكنك استخدام التابع `expectsConfirmation`:
+عند كتابة أمر ينتظر تأكيدًا على شكل إجابة بـ«نعم» أو «لا»، يمكنك استخدام الدالة `expectsConfirmation`:
 
 ```php
 $this->artisan('module:import')
@@ -180,7 +180,7 @@ $this->artisan('module:import')
 <a name="table-expectations"></a>
 #### توقعات الجداول
 
-إذا كان أمرك يعرض جدول معلومات باستخدام التابع `table` في Artisan، فقد يكون من المرهق كتابة توقعات المخرجات للجدول بأكمله. بدلًا من ذلك، يمكنك استخدام التابع `expectsTable`. يقبل هذا التابع ترويسات الجدول وسيطًا أول، وبيانات الجدول وسيطًا ثانيًا:
+إذا كان أمرك يعرض جدول معلومات باستخدام الدالة `table` في Artisan، فقد يكون من المرهق كتابة توقعات المخرجات للجدول بأكمله. بدلًا من ذلك، يمكنك استخدام الدالة `expectsTable`. تقبل هذه الدالة ترويسات الجدول وسيطًا (argument) أول، وبيانات الجدول وسيطًا ثانيًا:
 
 ```php
 $this->artisan('users:all')
@@ -194,9 +194,9 @@ $this->artisan('users:all')
 ```
 
 <a name="console-events"></a>
-## أحداث سطر الأوامر
+## أحداث الـ console
 
-افتراضيًا، لا يُطلق الحدثان `Illuminate\Console\Events\CommandStarting` و`Illuminate\Console\Events\CommandFinished` أثناء تشغيل اختبارات تطبيقك. لكن يمكنك تفعيلهما لصنف اختبار معيّن بإضافة السمة (trait) `Illuminate\Foundation\Testing\WithConsoleEvents` إلى الصنف:
+افتراضيًا، لا يُعمل dispatch للحدثين `Illuminate\Console\Events\CommandStarting` و`Illuminate\Console\Events\CommandFinished` أثناء تشغيل اختبارات تطبيقك. لكن يمكنك تفعيلهما لصنف (class) اختبار معيّن بإضافة الـ trait `Illuminate\Foundation\Testing\WithConsoleEvents` إلى الصنف:
 
 ```php tab=Pest
 <?php

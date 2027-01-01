@@ -15,7 +15,8 @@
 - النص الأصلي من إعداد Taylor Otwell والمساهمين في Laravel، والترجمة مبنية على الإصدار [`e53aa7b7`](https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6) من مستودع التوثيق.
 - بُني هذا الموقع من الصفر، ولا يستخدم تصميم laravel.com ولا شعاراته.
 - معظم لقطات الشاشة لا تُنسخ هنا، بل تُعرض من عناوينها الأصلية.
-- المصطلحات المعتمدة في [TERMS.md](TERMS.md).
+- المصطلحات التقنية مكتوبة بالإنجليزية داخل النص، وكلمات البرمجة العامة بالعربية ومعها الأصل الإنجليزي بين قوسين عند أول ورود في كل قسم. القاعدة كاملة في [TERMS.md](TERMS.md)، ومقابل كل مصطلح ومعناه في صفحة [المصطلحات](https://moamen-ui.github.io/php-docs-ar/docs/glossary/)، وهي من إضافتنا وليست في الأصل.
+- طُبّقت هذه القاعدة على كل الصفحات في 2 يناير 2027 بأدوات الذكاء الاصطناعي. فُحصت كل الصفحات آليًا (الشيفرة والروابط والمصطلحات)، وأُعيدت قراءة 13 صفحة كاملةً من أصل 106 في جولة منفصلة بالأدوات نفسها.
 
 ## وجدت خطأ؟
 
@@ -63,6 +64,7 @@ pnpm preview       # http://127.0.0.1:4173/php-docs-ar/
 An **unofficial** Arabic translation of the Laravel 13.x documentation ([laravel.com/docs](https://laravel.com/docs/13.x)), published at https://moamen-ui.github.io/php-docs-ar/. It is not affiliated with or endorsed by Laravel. Laravel is a trademark of its owner; the name is used here only to say what the documentation is about.
 
 - **Translation:** made and checked with AI tools, from commit [`e53aa7b7`](https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6) of the documentation.
+- **Terms:** technical terms stay in English in the text; general programming words are Arabic with the English in brackets at the first use in each section ([TERMS.md](TERMS.md)). The [glossary page](https://moamen-ui.github.io/php-docs-ar/docs/glossary/) gives the Arabic equivalent of each; it is our addition. The rule was applied to all pages with AI tools on 2 January 2027: every page was checked by script (code, links, terms), and 13 of the 106 changed pages were read again in full by a separate AI run.
 - **Site:** written for this project; it does not use the design or the logos of laravel.com. Most screenshots are loaded from their original addresses.
 - **Licence:** the original documentation is by Taylor Otwell and contributors, under the MIT licence. The translation and the site code are under the [MIT licence](LICENSE) too.
 - **Typeface:** Thmanyah Sans belongs to [Thmanyah](https://font.thmanyah.com/) and has its own licence. It is used here with permission and is **not** covered by this repository's licence. Do not take the font files from here.

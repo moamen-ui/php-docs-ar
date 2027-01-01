@@ -2,51 +2,51 @@
 
 - [مقدمة](#introduction)
 - [التثبيت](#installation)
-    - [استخدام قوائم الانتظار](#queueing)
-- [المتطلبات المسبقة للمشغّلات](#driver-prerequisites)
+    - [الـ queues](#queueing)
+- [المتطلبات المسبقة للـ drivers](#driver-prerequisites)
     - [Algolia](#algolia)
     - [Meilisearch](#meilisearch)
     - [Typesense](#typesense)
     - [Turbopuffer](#turbopuffer)
 - [الإعدادات](#configuration)
     - [ضبط البيانات القابلة للبحث](#configuring-searchable-data)
-- [محركا قاعدة البيانات والمجموعة](#database-and-collection-engines)
+- [محركا قاعدة البيانات والـ collection](#database-and-collection-engines)
     - [محرك قاعدة البيانات](#database-engine)
-    - [محرك المجموعة](#collection-engine)
+    - [محرك الـ collection](#collection-engine)
 - [إعدادات المحركات الخارجية](#third-party-engine-configuration)
-    - [ضبط فهارس النماذج](#configuring-model-indexes)
+    - [ضبط فهارس الـ models](#configuring-model-indexes)
     - [Algolia](#algolia-configuration)
     - [Meilisearch](#meilisearch-configuration)
     - [Typesense](#typesense-configuration)
     - [Turbopuffer](#turbopuffer-configuration)
 - [فهرسة المحركات الخارجية](#indexing)
-    - [الاستيراد الدفعي](#batch-import)
+    - [الاستيراد في batches](#batch-import)
     - [إضافة السجلات](#adding-records)
     - [تحديث السجلات](#updating-records)
     - [إزالة السجلات](#removing-records)
     - [إيقاف الفهرسة مؤقتًا](#pausing-indexing)
-    - [نسخ النماذج القابلة للبحث بشروط](#conditionally-searchable-model-instances)
+    - [نُسخ الـ models القابلة للبحث بشروط](#conditionally-searchable-model-instances)
 - [البحث](#searching)
     - [عبارات Where](#where-clauses)
     - [البحث الدلالي](#semantic-search)
-    - [التقسيم إلى صفحات](#pagination)
-    - [الحذف الناعم](#soft-deleting)
+    - [الـ pagination](#pagination)
+    - [الـ soft delete](#soft-deleting)
     - [تخصيص عمليات بحث المحرك](#customizing-engine-searches)
 - [المحركات المخصصة](#custom-engines)
 
 <a name="introduction"></a>
 ## مقدمة
 
-يوفّر [Laravel Scout](https://github.com/laravel/scout) حلًا بسيطًا قائمًا على المشغّلات (drivers) لإضافة البحث النصي الكامل إلى [نماذج Eloquent](/docs/{{version}}/eloquent). وباستخدام مراقبي النماذج (model observers)، يُبقي Scout فهارس البحث متزامنة تلقائيًا مع سجلات Eloquent.
+يوفّر [Laravel Scout](https://github.com/laravel/scout) حلًا بسيطًا قائمًا على الـ drivers لإضافة البحث النصي الكامل إلى [الـ Eloquent models](/docs/{{version}}/eloquent). وباستخدام observers للـ models، يُبقي Scout فهارس (index) البحث متزامنة تلقائيًا مع سجلات Eloquent.
 
 يأتي Scout مع محرك `database` مدمج يستخدم فهارس النص الكامل في MySQL / PostgreSQL وعبارات `LIKE` للبحث في قاعدة بياناتك الحالية، دون الحاجة إلى أي خدمة خارجية. وهذا يكفي معظم التطبيقات. وللاطلاع على نظرة عامة على جميع خيارات البحث المتاحة في Laravel، راجع [توثيق البحث](/docs/{{version}}/search).
 
-ويتضمن Scout أيضًا مشغّلات لـ[Algolia](https://www.algolia.com/) و[Meilisearch](https://www.meilisearch.com) و[Typesense](https://typesense.org) و[Turbopuffer](https://turbopuffer.com) لمن يحتاج إلى ميزات مثل التسامح مع الأخطاء الإملائية، أو التصفية بالأوجه (faceted filtering)، أو البحث المتجهي، أو البحث الجغرافي على نطاق واسع جدًا. كما يتوفر مشغّل «collection» للتطوير المحلي، ويمكنك كتابة [محركات مخصصة](#custom-engines) أيضًا.
+ويتضمن Scout أيضًا drivers لـ[Algolia](https://www.algolia.com/) و[Meilisearch](https://www.meilisearch.com) و[Typesense](https://typesense.org) و[Turbopuffer](https://turbopuffer.com) لمن يحتاج إلى ميزات مثل التسامح مع الأخطاء الإملائية، أو التصفية بالأوجه (faceted filtering)، أو البحث المتجهي، أو البحث الجغرافي على نطاق واسع جدًا. كما يتوفر driver «collection» للتطوير المحلي، ويمكنك كتابة [محركات مخصصة](#custom-engines) أيضًا.
 
 <a name="installation"></a>
 ## التثبيت
 
-ثبّت Scout أولًا عبر مدير الحزم Composer:
+ثبّت Scout أولًا عبر مدير الـ packages Composer:
 
 ```shell
 composer require laravel/scout
@@ -58,7 +58,7 @@ composer require laravel/scout
 php artisan vendor:publish --provider="Laravel\Scout\ScoutServiceProvider"
 ```
 
-وأخيرًا، أضف السمة (trait) `Laravel\Scout\Searchable` إلى النموذج الذي تريد جعله قابلًا للبحث. تسجّل هذه السمة مراقب نموذج يُبقي النموذج متزامنًا تلقائيًا مع مشغّل البحث:
+وأخيرًا، أضف الـ trait `Laravel\Scout\Searchable` إلى الـ model الذي تريد جعله قابلًا للبحث. يسجّل هذا الـ trait observer للـ model يُبقي الـ model متزامنًا تلقائيًا مع driver البحث:
 
 ```php
 <?php
@@ -75,19 +75,19 @@ class Post extends Model
 ```
 
 <a name="queueing"></a>
-### استخدام قوائم الانتظار
+### الـ queues
 
-عند استخدام محرك غير `database` أو `collection`، ننصحك بشدة بإعداد [مشغّل قائمة انتظار](/docs/{{version}}/queues) (queue driver) قبل استخدام المكتبة. فتشغيل عامل قائمة الانتظار (queue worker) يتيح لـScout وضع جميع العمليات التي تزامن بيانات نموذجك مع فهارس البحث في قائمة الانتظار، مما يحسّن أوقات استجابة واجهة الويب في تطبيقك كثيرًا.
+عند استخدام محرك غير `database` أو `collection`، ننصحك بشدة بإعداد [queue driver](/docs/{{version}}/queues) قبل استخدام المكتبة. فتشغيل الـ queue worker يتيح لـ Scout وضع جميع العمليات التي تزامن بيانات الـ model مع فهارس (index) البحث في الـ queue، مما يحسّن أوقات استجابة (response) واجهة الويب في تطبيقك كثيرًا.
 
-بعد إعداد مشغّل قائمة الانتظار، اضبط قيمة الخيار `queue` في ملف الإعدادات `config/scout.php` على `true`:
+بعد إعداد الـ queue driver، اضبط قيمة الخيار `queue` في ملف الإعدادات `config/scout.php` على `true`:
 
 ```php
 'queue' => true,
 ```
 
-وحتى عندما يكون الخيار `queue` مضبوطًا على `false`، تذكّر أن بعض مشغّلات Scout مثل Algolia وMeilisearch تفهرس السجلات بشكل غير متزامن دائمًا. أي أنه حتى لو اكتملت عملية الفهرسة داخل تطبيق Laravel، فقد لا يعكس محرك البحث نفسه السجلات الجديدة والمحدَّثة فورًا.
+وحتى عندما يكون الخيار `queue` مضبوطًا على `false`، تذكّر أن بعض الـ drivers في Scout مثل Algolia وMeilisearch تفهرس السجلات بشكل غير متزامن (asynchronous) دائمًا. أي أنه حتى لو اكتملت عملية الفهرسة داخل تطبيق Laravel، فقد لا يعكس محرك البحث نفسه السجلات الجديدة والمحدَّثة فورًا.
 
-ولتحديد الاتصال وقائمة الانتظار اللذين تستخدمهما مهام Scout، يمكنك تعريف خيار الإعداد `queue` على شكل مصفوفة:
+ولتحديد الاتصال والـ queue اللذين تستخدمهما الـ jobs الخاصة بـ Scout، يمكنك تعريف خيار الإعداد `queue` على شكل مصفوفة (array):
 
 ```php
 'queue' => [
@@ -96,16 +96,16 @@ class Post extends Model
 ],
 ```
 
-وبالطبع، إذا خصصت الاتصال وقائمة الانتظار اللذين تستخدمهما مهام Scout، فعليك تشغيل عامل قائمة انتظار لمعالجة المهام على ذلك الاتصال وتلك القائمة:
+وبالطبع، إذا خصصت الاتصال والـ queue اللذين تستخدمهما الـ jobs الخاصة بـ Scout، فعليك تشغيل queue worker لمعالجة الـ jobs على ذلك الاتصال وفي ذلك الـ queue:
 
 ```shell
 php artisan queue:work redis --queue=scout
 ```
 
 <a name="unique-jobs"></a>
-#### المهام الفريدة
+#### الـ jobs الفريدة
 
-في التطبيقات كثيرة عمليات الكتابة، قد ترغب في منع Scout من وضع مهام مكررة في قائمة الانتظار لسجلات النموذج نفسها. يمكنك تفعيل مهام الفهرسة الفريدة بتسجيل صنفَي المهام `MakeSearchableUniquely` و`RemoveFromSearchUniquely`، وعادةً ما يتم ذلك داخل التابع `boot` في مزوّد خدمة (service provider):
+في التطبيقات كثيرة عمليات الكتابة، قد ترغب في منع Scout من وضع jobs مكررة في الـ queue لسجلات الـ model نفسها. يمكنك تفعيل jobs الفهرسة الفريدة بتسجيل صنفَي (class) الـ jobs `MakeSearchableUniquely` و`RemoveFromSearchUniquely`، وعادةً ما يتم ذلك داخل الدالة `boot` في service provider:
 
 ```php
 use Laravel\Scout\Jobs\MakeSearchableUniquely;
@@ -116,12 +116,12 @@ Scout::makeSearchableUsing(MakeSearchableUniquely::class);
 Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 ```
 
-تستخدم هذه المهام [أقفال المهام الفريدة](/docs/{{version}}/queues#unique-jobs) في Laravel لتجنّب إرسال عمليات فهرسة مكررة إلى قائمة الانتظار لسجلات النموذج القابلة للبحث نفسها ما دامت مهمة مطابقة موجودة فيها بالفعل.
+تستخدم هذه الـ jobs [أقفال الـ jobs الفريدة](/docs/{{version}}/queues#unique-jobs) في Laravel لتجنّب عمل dispatch لعمليات فهرسة مكررة في الـ queue لسجلات الـ model القابلة للبحث نفسها ما دام job مطابق موجودًا في الـ queue بالفعل.
 
 <a name="job-attempts-and-backoff"></a>
-#### محاولات المهام ومهلة التراجع
+#### محاولات الـ jobs والـ backoff
 
-قد تكون بعض محركات البحث غير متاحة أحيانًا أو بطيئة في الاستجابة، مما يتسبب في فشل مهام الفهرسة في Scout. ولمنح محرك البحث وقتًا ليتعافى، يمكنك ضبط [الحد الأقصى للمحاولات](/docs/{{version}}/queues#max-attempts) و[مهلة التراجع](/docs/{{version}}/queues#dealing-with-failed-jobs) (backoff) و[الحد الأقصى للاستثناءات](/docs/{{version}}/queues#max-exceptions) للمهمتين `MakeSearchable` و`RemoveFromSearch` بإضافة الخيار `jobs` إلى ملف الإعدادات `config/scout.php`:
+قد تكون بعض محركات البحث غير متاحة أحيانًا أو بطيئة في الاستجابة، مما يتسبب في فشل jobs الفهرسة في Scout. ولمنح محرك البحث وقتًا ليتعافى، يمكنك ضبط [الحد الأقصى للمحاولات](/docs/{{version}}/queues#max-attempts) و[الـ backoff](/docs/{{version}}/queues#dealing-with-failed-jobs) و[الحد الأقصى للاستثناءات](/docs/{{version}}/queues#max-exceptions) (exception) للـ jobs `MakeSearchable` و`RemoveFromSearch` بإضافة الخيار `jobs` إلى ملف الإعدادات `config/scout.php`:
 
 ```php
 'jobs' => [
@@ -131,15 +131,15 @@ Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 ],
 ```
 
-وإذا سجلت أصناف مهام مخصصة باستخدام التابع `Scout::makeSearchableUsing` أو `Scout::removeFromSearchUsing`، فإن أي قيم لـ`tries` أو `backoff` أو `maxExceptions` تعرّفها تلك الأصناف تكون لها الأولوية على هذه الخيارات.
+وإذا سجلت أصناف (class) jobs مخصصة باستخدام الدالة `Scout::makeSearchableUsing` أو `Scout::removeFromSearchUsing`، فإن أي قيم لـ`tries` أو `backoff` أو `maxExceptions` تعرّفها تلك الأصناف تكون لها الأولوية على هذه الخيارات.
 
 <a name="driver-prerequisites"></a>
-## المتطلبات المسبقة للمشغّلات
+## المتطلبات المسبقة للـ drivers
 
 <a name="algolia"></a>
 ### Algolia
 
-عند استخدام مشغّل Algolia، اضبط بيانات اعتماد Algolia، أي `id` و`secret`، في ملف الإعدادات `config/scout.php`. وبعد ضبطها، ستحتاج أيضًا إلى تثبيت حزمة Algolia PHP SDK عبر مدير الحزم Composer:
+عند استخدام driver Algolia، اضبط بيانات اعتماد Algolia، أي `id` و`secret`، في ملف الإعدادات `config/scout.php`. وبعد ضبطها، ستحتاج أيضًا إلى تثبيت Algolia PHP SDK عبر مدير الـ packages Composer:
 
 ```shell
 composer require algolia/algoliasearch-client-php
@@ -150,13 +150,13 @@ composer require algolia/algoliasearch-client-php
 
 [Meilisearch](https://www.meilisearch.com) محرك بحث سريع ومفتوح المصدر يدعم البحث النصي الكامل والدلالي والهجين. وإذا لم تكن متأكدًا من كيفية تثبيت Meilisearch على جهازك المحلي، فيمكنك استخدام [Laravel Sail](/docs/{{version}}/sail#meilisearch)، وهي بيئة التطوير المعتمدة رسميًا من Laravel والمبنية على Docker. أما في بيئة الإنتاج، فيمكنك [استضافة](https://www.meilisearch.com/docs/learn/self_hosted/getting_started_with_self_hosted_meilisearch) Meilisearch بنفسك أو استخدام [Meilisearch Cloud](https://www.meilisearch.com/cloud).
 
-عند استخدام مشغّل Meilisearch ستحتاج إلى تثبيت حزمة Meilisearch PHP SDK عبر مدير الحزم Composer:
+عند استخدام driver Meilisearch ستحتاج إلى تثبيت Meilisearch PHP SDK عبر مدير الـ packages Composer:
 
 ```shell
 composer require meilisearch/meilisearch-php http-interop/http-factory-guzzle
 ```
 
-ثم اضبط متغير البيئة `SCOUT_DRIVER` وبيانات اعتماد Meilisearch، أي `host` و`key`، في ملف `.env` الخاص بتطبيقك:
+ثم اضبط متغير البيئة (environment variable) `SCOUT_DRIVER` وبيانات اعتماد Meilisearch، أي `host` و`key`، في ملف `.env` الخاص بتطبيقك:
 
 ```ini
 SCOUT_DRIVER=meilisearch
@@ -173,13 +173,13 @@ MEILISEARCH_KEY=masterKey
 
 يمكنك [استضافة](https://typesense.org/docs/guide/install-typesense.html#option-2-local-machine-self-hosting) Typesense بنفسك أو استخدام [Typesense Cloud](https://cloud.typesense.org).
 
-للبدء باستخدام Typesense مع Scout، ثبّت حزمة Typesense PHP SDK عبر مدير الحزم Composer:
+للبدء باستخدام Typesense مع Scout، ثبّت Typesense PHP SDK عبر مدير الـ packages Composer:
 
 ```shell
 composer require typesense/typesense-php
 ```
 
-ثم اضبط متغير البيئة `SCOUT_DRIVER` وبيانات اعتماد Typesense، أي المضيف ومفتاح API، في ملف .env الخاص بتطبيقك:
+ثم اضبط متغير البيئة (environment variable) `SCOUT_DRIVER` وبيانات اعتماد Typesense، أي المضيف ومفتاح API، في ملف .env الخاص بتطبيقك:
 
 ```ini
 SCOUT_DRIVER=typesense
@@ -195,12 +195,12 @@ TYPESENSE_PATH=
 TYPESENSE_PROTOCOL=http
 ```
 
-يمكنك العثور على إعدادات إضافية وتعريفات المخطط (schema) لمجموعات Typesense (collections) في ملف الإعدادات `config/scout.php` بتطبيقك. ولمزيد من المعلومات حول Typesense، راجع [توثيق Typesense](https://typesense.org/docs/guide/#quick-start).
+يمكنك العثور على إعدادات إضافية وتعريفات الـ schema للـ collections في Typesense ضمن ملف الإعدادات `config/scout.php` بتطبيقك. ولمزيد من المعلومات حول Typesense، راجع [توثيق Typesense](https://typesense.org/docs/guide/#quick-start).
 
 <a name="turbopuffer"></a>
 ### Turbopuffer
 
-[Turbopuffer](https://turbopuffer.com) محرك بحث يدعم البحث النصي الكامل والدلالي والهجين. لاستخدام مشغّل Turbopuffer، اضبط متغير البيئة `SCOUT_DRIVER` وحدّد مفتاح API الخاص بـTurbopuffer:
+[Turbopuffer](https://turbopuffer.com) محرك بحث يدعم البحث النصي الكامل والدلالي والهجين. لاستخدام driver Turbopuffer، اضبط متغير البيئة (environment variable) `SCOUT_DRIVER` وحدّد مفتاح API الخاص بـ Turbopuffer:
 
 ```ini
 SCOUT_DRIVER=turbopuffer
@@ -216,7 +216,7 @@ TURBOPUFFER_REGION=gcp-us-central1
 <a name="configuring-searchable-data"></a>
 ### ضبط البيانات القابلة للبحث
 
-افتراضيًا، تُحفظ الصيغة الكاملة الناتجة عن `toArray` للنموذج في فهرس البحث الخاص به. وإذا أردت تخصيص البيانات التي تُزامَن مع فهرس البحث، فيمكنك تجاوز (override) التابع `toSearchableArray` في النموذج:
+افتراضيًا، تُحفظ الصيغة الكاملة الناتجة عن `toArray` للـ model في فهرس (index) البحث الخاص به. وإذا أردت تخصيص البيانات التي تُزامَن مع فهرس البحث، فيمكنك تجاوز (override) الدالة `toSearchableArray` في الـ model:
 
 ```php
 <?php
@@ -246,7 +246,7 @@ class Post extends Model
 }
 ```
 
-أو يمكنك سرد الحقول القابلة للبحث في النموذج باستخدام سمة PHP (attribute) `SearchUsing`. سيبني Scout المصفوفة القابلة للبحث للنموذج من هذه الحقول، فلا تحتاج إلى تعريف التابع `toSearchableArray`. ويمكنك تضمين سمات النماذج المرتبطة بصيغة «النقاط» (dot notation)، والقيم داخل أعمدة JSON باستخدام معامل العملية `->` (operator):
+أو يمكنك سرد الحقول القابلة للبحث في الـ model باستخدام سمة PHP `SearchUsing`. سيبني Scout المصفوفة (array) القابلة للبحث للـ model من هذه الحقول، فلا تحتاج إلى تعريف الدالة `toSearchableArray`. ويمكنك تضمين سمات (attribute) الـ models المرتبطة بصيغة النقاط (dot notation)، والقيم داخل أعمدة JSON باستخدام معامل العملية (operator) `->`:
 
 ```php
 <?php
@@ -264,11 +264,11 @@ class Post extends Model
 }
 ```
 
-ستحتوي المصفوفة القابلة للبحث لهذا النموذج على `title` و`body` الخاصين بالمنشور، والقيمة `subtitle` داخل عمود JSON المسمى `meta`، واسم كاتبه، وقائمة بأسماء وسومه. وسيحمّل Scout علاقتَي `author` و`tags` تحميلًا مبكرًا (eager loading) قبل فهرسة النماذج. وعند استخدام [محرك قاعدة البيانات](#database-engine)، يُبحث في الحقول المرتبطة باستعلام «where exists» على جدول النموذج المرتبط.
+ستحتوي المصفوفة القابلة للبحث لهذا الـ model على `title` و`body` الخاصين بالمنشور، والقيمة `subtitle` داخل عمود JSON المسمى `meta`، واسم كاتبه، وقائمة بأسماء وسومه. وسيحمّل Scout علاقتَي (relationship) `author` و`tags` بأسلوب eager قبل فهرسة الـ models. وعند استخدام [محرك قاعدة البيانات](#database-engine)، يُبحث في الحقول المرتبطة باستخدام query «where exists» على جدول الـ model المرتبط.
 
-وسمة PHP `SearchUsing` موروثة، لذا فإن النماذج التي توسّع `Post` سيُبحث فيها بالحقول نفسها.
+وسمة PHP `SearchUsing` موروثة، لذا فإن الـ models التي توسّع `Post` سيُبحث فيها بالحقول نفسها.
 
-تُفهرس الحقول المرتبطة وحقول JSON على شكل كائنات متداخلة، لذا تحتوي المصفوفة القابلة للبحث أعلاه على كائن `author` فيه المفتاح `name`. وإذا أردت فهرسة حقل تحت اسم مسطّح بدلًا من ذلك، فامنحه اسمًا مستعارًا (alias) باستخدام مفتاح نصي:
+تُفهرس الحقول المرتبطة وحقول JSON على شكل كائنات (object) متداخلة (nested)، لذا تحتوي المصفوفة القابلة للبحث أعلاه على كائن `author` فيه المفتاح `name`. وإذا أردت فهرسة حقل تحت اسم مسطّح بدلًا من ذلك، فامنحه اسمًا مستعارًا (alias) باستخدام مفتاح نصي:
 
 ```php
 #[SearchUsing(['title', 'body', 'subtitle' => 'meta->subtitle', 'author' => 'author.name', 'tags' => 'tags.name'])]
@@ -278,19 +278,19 @@ class Post extends Model
 }
 ```
 
-يُفهرس الحقل ذو الاسم المستعار تحت اسمه المستعار، لذا تحتوي المصفوفة القابلة للبحث لهذا النموذج على المفاتيح `subtitle` و`author` و`tags`. ويمكنك استخدام الاسم المستعار في [عبارات Where](#where-clauses) على جميع المحركات، وفي أي موضع يقبل مسار الحقل، مثل سمة PHP `SearchUsingPrefix`. وعند استخدام محركَي database أو collection، يترجم Scout عبارة where المكتوبة على اسم مستعار إلى استعلام على النموذج المرتبط أو على عمود JSON:
+يُفهرس الحقل ذو الاسم المستعار تحت اسمه المستعار، لذا تحتوي المصفوفة القابلة للبحث لهذا الـ model على المفاتيح `subtitle` و`author` و`tags`. ويمكنك استخدام الاسم المستعار في [عبارات Where](#where-clauses) على جميع المحركات، وفي أي موضع يقبل مسار الحقل، مثل سمة PHP `SearchUsingPrefix`. وعند استخدام محركَي database أو collection، يترجم Scout عبارة where المكتوبة على اسم مستعار إلى query على الـ model المرتبط أو على عمود JSON:
 
 ```php
 $posts = Post::search('Laravel')->where('author', 'Taylor Otwell')->get();
 ```
 
 > [!NOTE]
-> لا تستطيع المحركات الخارجية التصفية إلا على الحقول الموجودة في المصفوفة القابلة للبحث للنموذج، لذا يجب إدراج أي حقل تصفّي به في سمة PHP `SearchUsing`.
+> لا تستطيع المحركات الخارجية التصفية إلا على الحقول الموجودة في المصفوفة القابلة للبحث للـ model، لذا يجب إدراج أي حقل تصفّي به في سمة PHP `SearchUsing`.
 
 <a name="configuring-search-engines-per-model"></a>
-#### ضبط محرك كل نموذج
+#### ضبط محركات الـ models
 
-عند البحث، يستخدم Scout عادةً محرك البحث الافتراضي المحدد في ملف الإعدادات `scout` بتطبيقك. لكن يمكن تغيير محرك البحث لنموذج معيّن بتجاوز التابع `searchableUsing` في النموذج:
+عند البحث، يستخدم Scout عادةً محرك البحث الافتراضي المحدد في ملف الإعدادات `scout` بتطبيقك. لكن يمكن تغيير محرك البحث لـ model معيّن بتجاوز (override) الدالة `searchableUsing` في الـ model:
 
 ```php
 <?php
@@ -317,7 +317,7 @@ class User extends Model
 ```
 
 <a name="database-and-collection-engines"></a>
-## محركا قاعدة البيانات والمجموعة
+## محركا قاعدة البيانات والـ collection
 
 <a name="database-engine"></a>
 ### محرك قاعدة البيانات
@@ -325,20 +325,20 @@ class User extends Model
 > [!WARNING]
 > يدعم محرك قاعدة البيانات حاليًا MySQL وPostgreSQL، وكلاهما يوفّر فهرسة سريعة للنص الكامل في الأعمدة.
 
-يستخدم المحرك `database` فهارس النص الكامل في MySQL / PostgreSQL وعبارات `LIKE` للبحث مباشرة في قاعدة بياناتك الحالية. وهو في كثير من التطبيقات أبسط الطرق وأكثرها عملية لإضافة البحث، دون الحاجة إلى خدمة خارجية أو بنية تحتية إضافية.
+يستخدم المحرك `database` فهارس (index) النص الكامل في MySQL / PostgreSQL وعبارات `LIKE` للبحث مباشرة في قاعدة بياناتك الحالية. وهو في كثير من التطبيقات أبسط الطرق وأكثرها عملية لإضافة البحث، دون الحاجة إلى خدمة خارجية أو بنية تحتية إضافية.
 
-لاستخدام محرك قاعدة البيانات، اضبط متغير البيئة `SCOUT_DRIVER` على `database`:
+لاستخدام محرك قاعدة البيانات، اضبط متغير البيئة (environment variable) `SCOUT_DRIVER` على `database`:
 
 ```ini
 SCOUT_DRIVER=database
 ```
 
-بعد الإعداد، يمكنك [تعريف بياناتك القابلة للبحث](#configuring-searchable-data) والبدء في [تنفيذ استعلامات البحث](#searching) على نماذجك. وعلى عكس المحركات الخارجية، لا يحتاج محرك قاعدة البيانات إلى خطوة فهرسة منفصلة، فهو يبحث في جداول قاعدة بياناتك مباشرة.
+بعد الإعداد، يمكنك [تعريف بياناتك القابلة للبحث](#configuring-searchable-data) والبدء في [تنفيذ queries البحث](#searching) على الـ models لديك. وعلى عكس المحركات الخارجية، لا يحتاج محرك قاعدة البيانات إلى خطوة فهرسة منفصلة، فهو يبحث في جداول قاعدة بياناتك مباشرة.
 
 <a name="database-semantic-and-hybrid-search"></a>
 #### البحث الدلالي والهجين
 
-يدعم محرك قاعدة البيانات البحث الدلالي والهجين عند استخدام PostgreSQL مع الامتداد `pgvector`. للبدء، أضف إلى جدول نموذجك عمودًا متجهيًا يقبل القيمة `null` وفهرس نص كامل. ويجب أن يقبل العمود المتجهي القيمة `null` لأن Scout يخزّن التضمين (embedding) بعد حفظ النموذج:
+يدعم محرك قاعدة البيانات البحث الدلالي والهجين عند استخدام PostgreSQL مع الامتداد `pgvector`. للبدء، أضف إلى جدول الـ model لديك عمودًا متجهيًا يقبل القيمة `null` وفهرس (index) نص كامل. ويجب أن يقبل العمود المتجهي القيمة `null` لأن Scout يخزّن الـ embedding بعد حفظ الـ model:
 
 ```php
 Schema::ensureVectorExtensionExists();
@@ -352,13 +352,13 @@ Schema::table('articles', function (Blueprint $table) {
 });
 ```
 
-بعد ذلك، عرّف التابع `toSearchableEmbedding` في النموذج. يمكن لهذا التابع أن يُرجع النص المصدر الذي ينبغي لـScout تضمينه، أو مصفوفة تضمين محسوبة مسبقًا. ويخزّن Scout التضمينات افتراضيًا في العمود `embedding`؛ ولاستخدام عمود آخر، عرّف التابع `searchableEmbeddingColumn` في النموذج.
+بعد ذلك، عرّف الدالة `toSearchableEmbedding` في الـ model. يمكن لهذه الدالة أن تُرجع النص المصدر الذي ينبغي لـ Scout أن يولّد له الـ embedding، أو مصفوفة (array) embedding محسوبة مسبقًا. ويخزّن Scout الـ embeddings افتراضيًا في العمود `embedding`؛ ولاستخدام عمود آخر، عرّف الدالة `searchableEmbeddingColumn` في الـ model.
 
 #### تخصيص استراتيجيات البحث في قاعدة البيانات
 
-افتراضيًا، ينفّذ محرك قاعدة البيانات استعلام `LIKE` على كل سمة في النموذج [ضبطتها قابلة للبحث](#configuring-searchable-data). لكن يمكنك إسناد استراتيجيات بحث أكثر كفاءة إلى أعمدة محددة. فسمة PHP `SearchUsingFullText` تستخدم فهرس النص الكامل في قاعدة بياناتك لذلك العمود، بينما تطابق `SearchUsingPrefix` بداية النصوص فقط (`example%`) بدلًا من البحث داخل النص كله (`%example%`).
+افتراضيًا، ينفّذ محرك قاعدة البيانات query `LIKE` على كل سمة (attribute) في الـ model [ضبطتها قابلة للبحث](#configuring-searchable-data). لكن يمكنك إسناد استراتيجيات بحث أكثر كفاءة إلى أعمدة محددة. فسمة PHP `SearchUsingFullText` تستخدم فهرس (index) النص الكامل في قاعدة بياناتك لذلك العمود، بينما تطابق `SearchUsingPrefix` بداية السلاسل النصية (string) فقط (`example%`) بدلًا من البحث داخل النص كله (`%example%`).
 
-لتعريف هذا السلوك، أسند سمات PHP (attributes) إلى التابع `toSearchableArray` في نموذجك. وتستمر الأعمدة التي لا تحمل سمة في استخدام الاستراتيجية الافتراضية `LIKE`:
+لتعريف هذا السلوك، أسند سمات PHP إلى الدالة `toSearchableArray` في الـ model لديك. وتستمر الأعمدة التي لا تحمل سمة في استخدام الاستراتيجية الافتراضية `LIKE`:
 
 ```php
 use Laravel\Scout\Attributes\SearchUsingFullText;
@@ -382,7 +382,7 @@ public function toSearchableArray(): array
 }
 ```
 
-ويمكن أيضًا إسناد هذه السمات إلى صنف النموذج نفسه، إلى جانب سمة PHP [SearchUsing](#configuring-searchable-data). وعندما تُسنَد السمة نفسها إلى التابع `toSearchableArray`، تكون الأولوية للسمة المسندة إلى التابع:
+ويمكن أيضًا إسناد هذه السمات إلى صنف (class) الـ model نفسه، إلى جانب سمة PHP [SearchUsing](#configuring-searchable-data). وعندما تُسنَد السمة نفسها إلى الدالة `toSearchableArray`، تكون الأولوية للسمة المسندة إلى الدالة:
 
 ```php
 use Laravel\Scout\Attributes\SearchUsing;
@@ -398,15 +398,15 @@ class User extends Model
 }
 ```
 
-وعند البحث في حقل مرتبط، مثل `company.name`، يستخدم Scout استراتيجيات البحث الخاصة بالنموذج المرتبط. فمثلًا، إذا أسند النموذج `Company` سمة PHP `SearchUsingFullText` إلى عموده `name`، فسيُبحث في الحقل `company.name` باستخدام فهرس النص الكامل. ويمكنك أيضًا إسناد سمة PHP `SearchUsingPrefix` إلى حقل مرتبط مباشرةً.
+وعند البحث في حقل مرتبط، مثل `company.name`، يستخدم Scout استراتيجيات البحث الخاصة بالـ model المرتبط. فمثلًا، إذا أسند الـ model `Company` سمة PHP `SearchUsingFullText` إلى عموده `name`، فسيُبحث في الحقل `company.name` باستخدام فهرس النص الكامل. ويمكنك أيضًا إسناد سمة PHP `SearchUsingPrefix` إلى حقل مرتبط مباشرةً.
 
 > [!WARNING]
-> قبل تحديد أن عمودًا ما يجب أن يستخدم قيود استعلام النص الكامل، تأكد من أنه مُسنَد إليه [فهرس نص كامل](/docs/{{version}}/migrations#available-index-types).
+> قبل تحديد أن عمودًا ما يجب أن يستخدم قيود (constraint) الـ query للنص الكامل، تأكد من أنه مُسنَد إليه [فهرس نص كامل](/docs/{{version}}/migrations#available-index-types).
 
 <a name="postgresql-full-text-search"></a>
 #### البحث النصي الكامل في PostgreSQL
 
-عند استخدام PostgreSQL، يستطيع Scout البحث في أعمدة `tsvector` المخزّنة لإجراء بحث نصي كامل مفهرس وموزون. للبدء، استخدم التابع `searchable` في تهجير (migration) لإضافة العمود المولَّد `search_vector` وفهرس GIN الخاص به:
+عند استخدام PostgreSQL، يستطيع Scout البحث في أعمدة `tsvector` المخزّنة لإجراء بحث نصي كامل مفهرس وموزون. للبدء، استخدم الدالة `searchable` في migration لإضافة العمود المولَّد `search_vector` وفهرس (index) GIN الخاص به:
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -419,7 +419,7 @@ Schema::table('posts', function (Blueprint $table) {
 
 تتراوح أوزان الأعمدة من `A` (الأعلى) إلى `D` (الأدنى). ويمكنك أيضًا تمرير قائمة بأسماء الأعمدة دون أوزان، مثل `['title', 'body']`، لإسناد الوزن الافتراضي `D` إلى كل عمود. ويحدّث PostgreSQL العمود المولَّد تلقائيًا عند تغيّر الأعمدة المصدر.
 
-بعد ذلك، طبّق سمة PHP `SearchUsingFullText` على التابع `toSearchableArray` في نموذجك، مع ضبط الخيار `vector` على `true`:
+بعد ذلك، طبّق سمة PHP `SearchUsingFullText` على الدالة `toSearchableArray` في الـ model لديك، مع ضبط الخيار `vector` على `true`:
 
 ```php
 use Laravel\Scout\Attributes\SearchUsingFullText;
@@ -436,9 +436,9 @@ public function toSearchableArray(): array
 }
 ```
 
-يكفي اسم العمود فقط؛ إذ يبحث Scout في القيمة المخزّنة مباشرة. أرجِع عمود المتجه وحده لتجنّب إضافة عبارات `LIKE` لسمات أخرى، لأنها قد تمنع PostgreSQL من استخدام فهرس GIN.
+يكفي اسم العمود فقط؛ إذ يبحث Scout في القيمة المخزّنة مباشرة. أرجِع عمود المتجه وحده لتجنّب إضافة عبارات `LIKE` لسمات (attribute) أخرى، لأنها قد تمنع PostgreSQL من استخدام فهرس GIN.
 
-ويقبل التابع `searchable` أيضًا إعداد البحث النصي، وأعمدة فهارس trigram، واسمًا مخصصًا لعمود المتجه:
+وتقبل الدالة `searchable` أيضًا إعداد البحث النصي، وأعمدة فهارس trigram، واسمًا مخصصًا لعمود المتجه:
 
 ```php
 $table->searchable(
@@ -449,7 +449,7 @@ $table->searchable(
 );
 ```
 
-ولإزالة العمود المولَّد وفهارسه عند التراجع عن تهجير، استخدم التابع `dropSearchable` مع تمرير أعمدة trigram نفسها واسم عمود المتجه نفسه:
+ولإزالة العمود المولَّد وفهارسه عند التراجع عن migration، استخدم الدالة `dropSearchable` مع تمرير أعمدة trigram نفسها واسم عمود المتجه نفسه:
 
 ```php
 Schema::table('posts', function (Blueprint $table) {
@@ -459,20 +459,20 @@ Schema::table('posts', function (Blueprint $table) {
 
 #### خيارات البحث في PostgreSQL
 
-يمكنك تخصيص البحث النصي الكامل في PostgreSQL باستخدام الوسيط الثاني لسمة PHP `SearchUsingFullText`:
+يمكنك تخصيص البحث النصي الكامل في PostgreSQL باستخدام الوسيط (argument) الثاني لسمة PHP `SearchUsingFullText`:
 
 | الخيار | الوصف | الافتراضي |
 | --- | --- | --- |
 | `vector` | هل أعمدة النص الكامل هي أعمدة `tsvector` مخزّنة. | `false` |
 | `language` | إعداد البحث النصي، مثل `english` أو `public.english_unaccent`. | `english` |
-| `mode` | صياغة الاستعلام: `plain` أو `phrase` أو `websearch` أو `raw`. | `plain` |
-| `rank` | دالة الترتيب: `ts_rank` أو `ts_rank_cd`. | `ts_rank` |
-| `trigram` | اسم عمود أو مصفوفة أعمدة للمطابقة المتسامحة مع الأخطاء الإملائية. | لا شيء |
+| `mode` | صياغة (syntax) الـ query: `plain` أو `phrase` أو `websearch` أو `raw`. | `plain` |
+| `rank` | دالة (function) الترتيب: `ts_rank` أو `ts_rank_cd`. | `ts_rank` |
+| `trigram` | اسم عمود أو مصفوفة (array) أعمدة للمطابقة المتسامحة مع الأخطاء الإملائية. | لا شيء |
 | `trigram_mode` | هل تُستخدم مطابقة trigram احتياطيًا (`fallback`) أم تُمزج مع نتائج النص الكامل باستخدام `blend`. | `fallback` |
 
-يبحث الوضع `plain` عن جميع مصطلحات الاستعلام، بينما يطابق الوضع `phrase` المصطلحات بالترتيب. ويدعم الوضع `websearch` صياغة البحث على الويب، مثل العبارات بين علامات الاقتباس والمصطلحات المستبعدة، ويقبل الوضع `raw` صياغة `tsquery` الخاصة بـPostgreSQL. وعند البحث في عمود متجه مخزّن، يجب أن يطابق `language` إعداد البحث النصي المستخدم في توليد العمود.
+يبحث الوضع `plain` عن جميع مصطلحات الـ query، بينما يطابق الوضع `phrase` المصطلحات بالترتيب. ويدعم الوضع `websearch` صياغة البحث على الويب، مثل العبارات بين علامات الاقتباس والمصطلحات المستبعدة، ويقبل الوضع `raw` صياغة `tsquery` الخاصة بـ PostgreSQL. وعند البحث في عمود متجه مخزّن، يجب أن يطابق `language` إعداد البحث النصي المستخدم في توليد العمود.
 
-ولتفعيل التسامح مع الأخطاء الإملائية، حدّد أعمدة trigram في التهجير وفي خيارات السمة معًا:
+ولتفعيل التسامح مع الأخطاء الإملائية، حدّد أعمدة trigram في الـ migration وفي خيارات السمة (attribute) معًا:
 
 ```php
 #[SearchUsingFullText(['search_vector'], ['vector' => true, 'trigram' => ['title']])]
@@ -485,30 +485,30 @@ public function toSearchableArray(): array
 افتراضيًا، لا يعيد Scout محاولة البحث بمطابقة trigram إلا عندما لا يُرجع البحث الأولي أي نتائج. اضبط `trigram_mode` على `blend` لتضمين مطابقات trigram مع مطابقات النص الكامل وإدخال تشابه trigram في ترتيب الصلة.
 
 > [!WARNING]
-> تتطلب مطابقة trigram أن يكون الامتداد `pg_trgm` متاحًا في مسار البحث الخاص بالاتصال. وعند تحديد أعمدة trigram، ينشئ تابع التهجير `searchable` هذا الامتداد، لذا يجب أن يملك مستخدم قاعدة البيانات الذي ينفّذ التهجيرات صلاحية إنشائه.
+> تتطلب مطابقة trigram أن يكون الامتداد `pg_trgm` متاحًا في مسار البحث الخاص بالاتصال. وعند تحديد أعمدة trigram، تنشئ الدالة `searchable` في الـ migration هذا الامتداد، لذا يجب أن يملك مستخدم قاعدة البيانات الذي ينفّذ الـ migrations صلاحية (permission) إنشائه.
 
-ويمكنك تجاوز الخيارات `mode` و`language` و`rank` و`trigram` و`trigram_mode` لعملية بحث واحدة باستخدام التابع `options`:
+ويمكنك تجاوز (override) الخيارات `mode` و`language` و`rank` و`trigram` و`trigram_mode` لعملية بحث واحدة باستخدام الدالة `options`:
 
 ```php
 $posts = Post::search('"laravel scout"')->options(['mode' => 'websearch'])->get();
 ```
 
 <a name="collection-engine"></a>
-### محرك المجموعة
+### محرك الـ collection
 
-صُمّم المحرك «collection» للنماذج الأولية السريعة، ومجموعات البيانات الصغيرة جدًا (بضع مئات من السجلات)، أو لتشغيل الاختبارات. فهو يجلب جميع السجلات الممكنة من قاعدة بياناتك ويستخدم الدالة المساعدة `Str::is` في Laravel لتصفيتها في PHP، لذا لا يتطلب أي فهرسة أو ميزات خاصة بقاعدة بيانات معيّنة. وفيما يتجاوز الحالات البسيطة، ينبغي استخدام [محرك قاعدة البيانات](#database-engine) بدلًا منه.
+صُمّم المحرك «collection» للنماذج الأولية السريعة، ومجموعات البيانات الصغيرة جدًا (بضع مئات من السجلات)، أو لتشغيل الاختبارات. فهو يجلب جميع السجلات الممكنة من قاعدة بياناتك ويستخدم الـ helper `Str::is` في Laravel لتصفيتها في PHP، لذا لا يتطلب أي فهرسة أو ميزات خاصة بقاعدة بيانات معيّنة. وفيما يتجاوز الحالات البسيطة، ينبغي استخدام [محرك قاعدة البيانات](#database-engine) بدلًا منه.
 
-لاستخدام محرك المجموعة، يمكنك ببساطة ضبط قيمة متغير البيئة `SCOUT_DRIVER` على `collection`، أو تحديد المشغّل `collection` مباشرة في ملف الإعدادات `scout` بتطبيقك:
+لاستخدام محرك الـ collection، يمكنك ببساطة ضبط قيمة متغير البيئة (environment variable) `SCOUT_DRIVER` على `collection`، أو تحديد الـ driver `collection` مباشرة في ملف الإعدادات `scout` بتطبيقك:
 
 ```ini
 SCOUT_DRIVER=collection
 ```
 
-بعد تحديد مشغّل المجموعة مشغّلًا مفضلًا، يمكنك البدء في [تنفيذ استعلامات البحث](#searching) على نماذجك. ولا حاجة إلى فهرسة محرك البحث عند استخدام محرك المجموعة، مثل الفهرسة اللازمة لتعبئة فهارس Algolia أو Meilisearch أو Typesense.
+بعد تحديد الـ collection driver بوصفه الـ driver المفضل لديك، يمكنك البدء في [تنفيذ queries البحث](#searching) على الـ models لديك. ولا حاجة إلى فهرسة محرك البحث عند استخدام محرك الـ collection، مثل الفهرسة اللازمة لتعبئة الفهارس (index) في Algolia أو Meilisearch أو Typesense.
 
 #### الفروق عن محرك قاعدة البيانات
 
-يستخدم محرك قاعدة البيانات فهارس النص الكامل وعبارات `LIKE` للعثور على السجلات المطابقة بكفاءة، بينما يجلب محرك المجموعة جميع السجلات ويصفّيها في PHP. ومحرك المجموعة هو الخيار الأكثر قابلية للنقل لأنه يعمل مع جميع قواعد البيانات العلائقية التي يدعمها Laravel (بما فيها SQLite وSQL Server)؛ لكنه أقل كفاءة بكثير من محرك قاعدة البيانات ولا ينبغي استخدامه مع مجموعات البيانات الكبيرة.
+يستخدم محرك قاعدة البيانات فهارس (index) النص الكامل وعبارات `LIKE` للعثور على السجلات المطابقة بكفاءة، بينما يجلب محرك الـ collection جميع السجلات ويصفّيها في PHP. ومحرك الـ collection هو الخيار الأكثر قابلية للنقل لأنه يعمل مع جميع قواعد البيانات العلائقية التي يدعمها Laravel (بما فيها SQLite وSQL Server)؛ لكنه أقل كفاءة بكثير من محرك قاعدة البيانات ولا ينبغي استخدامه مع مجموعات البيانات الكبيرة.
 
 <a name="third-party-engine-configuration"></a>
 ## إعدادات المحركات الخارجية
@@ -516,9 +516,9 @@ SCOUT_DRIVER=collection
 لا تنطبق خيارات الإعداد التالية إلا عند استخدام محرك بحث خارجي مثل Algolia أو Meilisearch أو Typesense. وإذا كنت تستخدم [محرك قاعدة البيانات](#database-engine)، فيمكنك تخطي هذا القسم.
 
 <a name="configuring-model-indexes"></a>
-### ضبط فهارس النماذج
+### ضبط فهارس الـ models
 
-عند استخدام محرك خارجي، يُزامَن كل نموذج Eloquent مع «فهرس» بحث معيّن يحتوي جميع السجلات القابلة للبحث لذلك النموذج. افتراضيًا، يُحفظ كل نموذج في فهرس يطابق اسم «الجدول» المعتاد للنموذج. وعادةً يكون ذلك صيغة الجمع لاسم النموذج؛ لكن يمكنك تخصيص فهرس النموذج بتجاوز التابع `searchableAs` فيه:
+عند استخدام محرك خارجي، يُزامَن كل Eloquent model مع فهرس (index) بحث معيّن يحتوي جميع السجلات القابلة للبحث لذلك الـ model. افتراضيًا، يُحفظ كل model في فهرس يطابق اسم «الجدول» المعتاد للـ model. وعادةً يكون ذلك صيغة الجمع لاسم الـ model؛ لكن يمكنك تخصيص فهرس الـ model بتجاوز (override) الدالة `searchableAs` فيه:
 
 ```php
 <?php
@@ -542,7 +542,7 @@ class Post extends Model
 }
 ```
 
-أو يمكنك تحديد فهرس النموذج باستخدام سمة PHP `SearchableAs`. وعند استخدام هذه السمة، تظل البادئة `prefix` المعرَّفة في ملف الإعدادات `scout` بتطبيقك تُضاف إلى بداية اسم الفهرس:
+أو يمكنك تحديد فهرس الـ model باستخدام سمة PHP `SearchableAs`. وعند استخدام هذه السمة (attribute)، تظل البادئة `prefix` المعرَّفة في ملف الإعدادات `scout` بتطبيقك تُضاف إلى بداية اسم الفهرس:
 
 ```php
 <?php
@@ -561,12 +561,12 @@ class Post extends Model
 ```
 
 > [!NOTE]
-> لا يكون للتابع `searchableAs` ولا لسمة PHP `SearchableAs` أي تأثير عند استخدام محرك قاعدة البيانات، لأنه يبحث دائمًا في جدول النموذج في قاعدة البيانات مباشرة.
+> لا يكون للدالة `searchableAs` ولا لسمة PHP `SearchableAs` أي تأثير عند استخدام محرك قاعدة البيانات، لأنه يبحث دائمًا في جدول الـ model في قاعدة البيانات مباشرة.
 
 <a name="configuring-the-model-id"></a>
-#### ضبط معرّف النموذج
+#### ضبط معرّف الـ model
 
-افتراضيًا، يستخدم Scout المفتاح الأساسي للنموذج بوصفه المعرّف / المفتاح الفريد للنموذج المخزَّن في فهرس البحث. وإذا احتجت إلى تخصيص هذا السلوك عند استخدام محرك خارجي، فيمكنك تجاوز التوابع `getScoutKey` و`getScoutKeyName` و`getScoutKeyType` في النموذج. ويخبر التابع `getScoutKeyType` Scout بكيفية الاستعلام عن النماذج المطابقة لنتائج بحثك، لذا ينبغي أن يُرجع `string` عندما لا يكون مفتاحك المخصص عددًا صحيحًا:
+افتراضيًا، يستخدم Scout المفتاح الأساسي (primary key) للـ model بوصفه المعرّف / المفتاح الفريد للـ model المخزَّن في فهرس (index) البحث. وإذا احتجت إلى تخصيص هذا السلوك عند استخدام محرك خارجي، فيمكنك تجاوز (override) الدوال `getScoutKey` و`getScoutKeyName` و`getScoutKeyType` في الـ model. وتخبر الدالة `getScoutKeyType` Scout بكيفية تنفيذ الـ query لجلب الـ models المطابقة لنتائج بحثك، لذا ينبغي أن يُرجع `string` عندما لا يكون مفتاحك المخصص عددًا صحيحًا (integer):
 
 ```php
 <?php
@@ -612,9 +612,9 @@ class User extends Model
 <a name="algolia-index-settings"></a>
 #### إعدادات الفهرس
 
-قد ترغب أحيانًا في ضبط إعدادات إضافية لفهارس Algolia. ورغم أنه يمكنك إدارة هذه الإعدادات عبر واجهة Algolia، فإن إدارة الحالة المطلوبة لإعدادات الفهرس مباشرةً من ملف الإعدادات `config/scout.php` في تطبيقك تكون أحيانًا أكثر كفاءة.
+قد ترغب أحيانًا في ضبط إعدادات إضافية للفهارس (index) في Algolia. ورغم أنه يمكنك إدارة هذه الإعدادات عبر واجهة Algolia، فإن إدارة الحالة (state) المطلوبة لإعدادات الفهرس مباشرةً من ملف الإعدادات `config/scout.php` في تطبيقك تكون أحيانًا أكثر كفاءة.
 
-يتيح لك هذا الأسلوب نشر هذه الإعدادات عبر مسار النشر الآلي في تطبيقك، فتتجنب الإعداد اليدوي وتضمن الاتساق بين البيئات المتعددة. ويمكنك ضبط السمات القابلة للتصفية، والترتيب، والتقسيم إلى أوجه (faceting)، أو [أي إعدادات أخرى مدعومة](https://www.algolia.com/doc/rest-api/search/#tag/Indices/operation/setSettings).
+يتيح لك هذا الأسلوب نشر هذه الإعدادات عبر مسار النشر الآلي في تطبيقك، فتتجنب الإعداد اليدوي وتضمن الاتساق بين البيئات المتعددة. ويمكنك ضبط السمات (attribute) القابلة للتصفية، والترتيب، والتقسيم إلى أوجه (faceting)، أو [أي إعدادات أخرى مدعومة](https://www.algolia.com/doc/rest-api/search/#tag/Indices/operation/setSettings).
 
 للبدء، أضف إعدادات كل فهرس إلى ملف الإعدادات `config/scout.php` في تطبيقك:
 
@@ -638,7 +638,7 @@ use App\Models\Flight;
 ],
 ```
 
-وإذا كان النموذج الذي يقوم عليه فهرس معيّن يدعم الحذف الناعم (soft delete) وكان مضمَّنًا في المصفوفة `index-settings`، فسيضيف Scout تلقائيًا دعم التقسيم إلى أوجه للنماذج المحذوفة حذفًا ناعمًا في ذلك الفهرس. وإذا لم تكن لديك سمات أخرى للتقسيم إلى أوجه لتعرّفها لفهرس نموذج يدعم الحذف الناعم، فيمكنك ببساطة إضافة إدخال فارغ لذلك النموذج في المصفوفة `index-settings`:
+وإذا كان الـ model الذي يقوم عليه فهرس معيّن يدعم soft delete وكان مضمَّنًا في المصفوفة `index-settings`، فسيضيف Scout تلقائيًا دعم التقسيم إلى أوجه للـ models المحذوفة بأسلوب soft delete في ذلك الفهرس. وإذا لم تكن لديك سمات أخرى للتقسيم إلى أوجه لتعرّفها لفهرس model يدعم soft delete، فيمكنك ببساطة إضافة إدخال فارغ لذلك الـ model في المصفوفة `index-settings`:
 
 ```php
 'index-settings' => [
@@ -655,13 +655,13 @@ php artisan scout:sync-index-settings
 <a name="algolia-identifying-users"></a>
 #### تعريف المستخدمين
 
-يتيح لك Scout تعريف المستخدمين تلقائيًا عند استخدام Algolia. وقد يفيد ربط المستخدم المصادَق عليه بعمليات البحث عند الاطلاع على تحليلات البحث في لوحة تحكم Algolia. ويمكنك تفعيل تعريف المستخدمين بتعريف متغير البيئة `SCOUT_IDENTIFY` بالقيمة `true` في ملف `.env` بتطبيقك:
+يتيح لك Scout تعريف المستخدمين تلقائيًا عند استخدام Algolia. وقد يفيد ربط المستخدم المصادَق عليه بعمليات البحث عند الاطلاع على تحليلات البحث في لوحة تحكم Algolia. ويمكنك تفعيل تعريف المستخدمين بتعريف متغير البيئة (environment variable) `SCOUT_IDENTIFY` بالقيمة `true` في ملف `.env` بتطبيقك:
 
 ```ini
 SCOUT_IDENTIFY=true
 ```
 
-وسيؤدي تفعيل هذه الميزة أيضًا إلى تمرير عنوان IP الخاص بالطلب والمعرّف الأساسي للمستخدم المصادَق عليه إلى Algolia، ليرتبط هذان المعطيان بأي طلب بحث يجريه المستخدم.
+وسيؤدي تفعيل هذه الميزة أيضًا إلى تمرير عنوان IP الخاص بالطلب (request) والمعرّف الأساسي للمستخدم المصادَق عليه إلى Algolia، ليرتبط هذان المعطيان بأي طلب بحث يجريه المستخدم.
 
 <a name="meilisearch-configuration"></a>
 ### Meilisearch
@@ -669,9 +669,9 @@ SCOUT_IDENTIFY=true
 <a name="meilisearch-index-settings"></a>
 #### إعدادات الفهرس
 
-يتطلب Meilisearch منك تعريف إعدادات البحث في الفهرس مسبقًا، مثل السمات القابلة للتصفية والسمات القابلة للفرز، و[حقول الإعدادات الأخرى المدعومة](https://docs.meilisearch.com/reference/api/settings.html).
+يتطلب Meilisearch منك تعريف إعدادات البحث في الفهرس (index) مسبقًا، مثل السمات (attribute) القابلة للتصفية والسمات القابلة للفرز، و[حقول الإعدادات الأخرى المدعومة](https://docs.meilisearch.com/reference/api/settings.html).
 
-السمات القابلة للتصفية (filterable attributes) هي أي سمات تنوي التصفية عليها عند استدعاء التابع `where` في Scout، بينما السمات القابلة للفرز هي أي سمات تنوي الفرز بها عند استدعاء التابع `orderBy` في Scout. ولتعريف إعدادات الفهرس، عدّل الجزء `index-settings` من مدخل الإعداد `meilisearch` في ملف الإعدادات `scout` بتطبيقك:
+السمات القابلة للتصفية هي أي سمات تنوي التصفية عليها عند استدعاء الدالة `where` في Scout، بينما السمات القابلة للفرز هي أي سمات تنوي الفرز بها عند استدعاء الدالة `orderBy` في Scout. ولتعريف إعدادات الفهرس، عدّل الجزء `index-settings` من مدخل الإعداد `meilisearch` في ملف الإعدادات `scout` بتطبيقك:
 
 ```php
 use App\Models\User;
@@ -694,7 +694,7 @@ use App\Models\Flight;
 ],
 ```
 
-وإذا كان النموذج الذي يقوم عليه فهرس معيّن يدعم الحذف الناعم وكان مضمَّنًا في المصفوفة `index-settings`، فسيضيف Scout تلقائيًا دعم التصفية على النماذج المحذوفة حذفًا ناعمًا في ذلك الفهرس. وإذا لم تكن لديك سمات أخرى قابلة للتصفية أو الفرز لتعرّفها لفهرس نموذج يدعم الحذف الناعم، فيمكنك ببساطة إضافة إدخال فارغ لذلك النموذج في المصفوفة `index-settings`:
+وإذا كان الـ model الذي يقوم عليه فهرس معيّن يدعم soft delete وكان مضمَّنًا في المصفوفة `index-settings`، فسيضيف Scout تلقائيًا دعم التصفية على الـ models المحذوفة بأسلوب soft delete في ذلك الفهرس. وإذا لم تكن لديك سمات أخرى قابلة للتصفية أو الفرز لتعرّفها لفهرس model يدعم soft delete، فيمكنك ببساطة إضافة إدخال فارغ لذلك الـ model في المصفوفة `index-settings`:
 
 ```php
 'index-settings' => [
@@ -711,7 +711,7 @@ php artisan scout:sync-index-settings
 <a name="meilisearch-semantic-and-hybrid-search"></a>
 #### البحث الدلالي والهجين
 
-لاستخدام البحث الدلالي أو الهجين مع Meilisearch، اضبط مُضمِّنًا (embedder) في إعدادات الفهرس، وإعدادات التضمين لكل نموذج قابل للبحث:
+لاستخدام البحث الدلالي أو الهجين مع Meilisearch، اضبط مُضمِّنًا (embedder) في إعدادات الفهرس (index)، وإعدادات الـ embedding لكل model قابل للبحث:
 
 ```php
 'meilisearch' => [
@@ -737,9 +737,9 @@ php artisan scout:sync-index-settings
 ],
 ```
 
-يمكن للتابع `toSearchableEmbedding` في النموذج أن يُرجع نصًا مصدرًا يضمّنه Scout باستخدام [Laravel AI SDK](/docs/{{version}}/ai-sdk)، أو مصفوفة تضمين محسوبة مسبقًا. وبعد تحديث الإعدادات، نفّذ الأمر `scout:sync-index-settings`.
+يمكن للدالة `toSearchableEmbedding` في الـ model أن تُرجع نصًا مصدرًا يحوّله Scout إلى embedding باستخدام [Laravel AI SDK](/docs/{{version}}/ai-sdk)، أو مصفوفة (array) embedding محسوبة مسبقًا. وبعد تحديث الإعدادات، نفّذ الأمر `scout:sync-index-settings`.
 
-أو يمكنك استخدام التضمينات الأصلية في Meilisearch بضبط `driver` الخاص بالتضمين على `meilisearch`. في هذا الوضع، يولّد Meilisearch تضمينات المستندات والاستعلامات باستخدام المُضمِّن المضبوط، لذا لا حاجة إلى الخيار `dimensions` ولا إلى التابع `toSearchableEmbedding`:
+أو يمكنك استخدام الـ embeddings الأصلية في Meilisearch بضبط `driver` الخاص بالـ embedding على `meilisearch`. في هذا الوضع، يولّد Meilisearch embeddings للمستندات والـ queries باستخدام المُضمِّن المضبوط، لذا لا حاجة إلى الخيار `dimensions` ولا إلى الدالة `toSearchableEmbedding`:
 
 ```php
 'meilisearch' => [
@@ -766,14 +766,14 @@ php artisan scout:sync-index-settings
 ],
 ```
 
-وعند استخدام التضمينات الأصلية، لا يولّد Scout متجهات ولا يضيفها إلى المستندات المفهرسة. ويمكنك مع ذلك تقديم متجه استعلام محسوب مسبقًا باستخدام خيار البحث `vector`. وكما في إعدادات الفهرس الأخرى، نفّذ الأمر `scout:sync-index-settings` بعد تحديث إعدادات المُضمِّن.
+وعند استخدام الـ embeddings الأصلية، لا يولّد Scout متجهات ولا يضيفها إلى المستندات المفهرسة. ويمكنك مع ذلك تقديم متجه query محسوب مسبقًا باستخدام خيار البحث `vector`. وكما في إعدادات الفهرس الأخرى، نفّذ الأمر `scout:sync-index-settings` بعد تحديث إعدادات المُضمِّن.
 
 لمزيد من المعلومات حول مصادر المُضمِّنات المتاحة وخياراتها، راجع [توثيق البحث الهجين في Meilisearch](https://www.meilisearch.com/docs/capabilities/hybrid_search/getting_started).
 
 <a name="meilisearch-data-types"></a>
 #### أنواع البيانات القابلة للبحث
 
-لا ينفّذ Meilisearch عمليات التصفية (`>` و`<` وغيرها) إلا على البيانات ذات النوع الصحيح. لذا عند تخصيص بياناتك القابلة للبحث، تأكد من تحويل القيم الرقمية إلى نوعها الصحيح:
+لا ينفّذ Meilisearch عمليات التصفية (`>` و`<` وغيرها) إلا على البيانات ذات النوع (type) الصحيح. لذا عند تخصيص بياناتك القابلة للبحث، تأكد من تحويل القيم الرقمية إلى نوعها الصحيح:
 
 ```php
 public function toSearchableArray()
@@ -792,7 +792,7 @@ public function toSearchableArray()
 <a name="typesense-searchable-data"></a>
 #### تجهيز البيانات القابلة للبحث
 
-عند استخدام Typesense، يجب أن تعرّف نماذجك القابلة للبحث التابع `toSearchableArray` الذي يحوّل المفتاح الأساسي للنموذج إلى سلسلة نصية وتاريخ الإنشاء إلى طابع زمني بصيغة UNIX:
+عند استخدام Typesense، يجب أن تعرّف الـ models القابلة للبحث لديك الدالة `toSearchableArray` التي تحوّل المفتاح الأساسي (primary key) للـ model إلى سلسلة نصية (string) وتاريخ الإنشاء إلى طابع زمني بصيغة UNIX:
 
 ```php
 /**
@@ -809,11 +809,11 @@ public function toSearchableArray(): array
 }
 ```
 
-وينبغي لك أيضًا تعريف مخططات مجموعات Typesense (collection schemas) في ملف `config/scout.php` بتطبيقك. يصف مخطط المجموعة أنواع البيانات لكل حقل قابل للبحث عبر Typesense. ولمزيد من المعلومات عن جميع خيارات المخطط المتاحة، راجع [توثيق Typesense](https://typesense.org/docs/latest/api/collections.html#schema-parameters).
+وينبغي لك أيضًا تعريف الـ schemas الخاصة بالـ collections في Typesense ضمن ملف `config/scout.php` بتطبيقك. يصف الـ schema الخاص بالـ collection أنواع (type) البيانات لكل حقل قابل للبحث عبر Typesense. ولمزيد من المعلومات عن جميع خيارات الـ schema المتاحة، راجع [توثيق Typesense](https://typesense.org/docs/latest/api/collections.html#schema-parameters).
 
-وإذا احتجت إلى تغيير مخطط مجموعة Typesense بعد تعريفه، فيمكنك تنفيذ `scout:flush` ثم `scout:import`، وسيحذف ذلك جميع البيانات المفهرسة الحالية ويعيد إنشاء المخطط. أو يمكنك استخدام واجهة Typesense البرمجية (API) لتعديل مخطط المجموعة دون إزالة أي بيانات مفهرسة.
+وإذا احتجت إلى تغيير الـ schema الخاص بالـ collection في Typesense بعد تعريفه، فيمكنك تنفيذ `scout:flush` ثم `scout:import`، وسيحذف ذلك جميع البيانات المفهرسة الحالية ويعيد إنشاء الـ schema. أو يمكنك استخدام الـ API الخاص بـ Typesense لتعديل الـ schema الخاص بالـ collection دون إزالة أي بيانات مفهرسة.
 
-وإذا كان نموذجك القابل للبحث يدعم الحذف الناعم، فعرّف الحقل `__soft_deleted` في مخطط Typesense المقابل للنموذج داخل ملف الإعدادات `config/scout.php` بتطبيقك:
+وإذا كان الـ model القابل للبحث لديك يدعم soft delete، فعرّف الحقل `__soft_deleted` في الـ schema المقابل للـ model في Typesense داخل ملف الإعدادات `config/scout.php` بتطبيقك:
 
 ```php
 User::class => [
@@ -831,9 +831,9 @@ User::class => [
 ```
 
 <a name="typesense-embeddings"></a>
-#### التضمينات
+#### الـ embeddings
 
-لتفعيل البحث الدلالي والهجين، عرّف الإعداد `embedding` وحقل المتجه في إعدادات Typesense الخاصة بالنموذج. افتراضيًا، يستخدم Scout [Laravel AI SDK](/docs/{{version}}/ai-sdk) لتوليد التضمينات:
+لتفعيل البحث الدلالي والهجين، عرّف الإعداد `embedding` وحقل المتجه في إعدادات Typesense الخاصة بالـ model. افتراضيًا، يستخدم Scout [Laravel AI SDK](/docs/{{version}}/ai-sdk) لتوليد الـ embeddings:
 
 ```php
 use App\Models\Article;
@@ -855,7 +855,7 @@ use App\Models\Article;
 ],
 ```
 
-وينبغي أن يُرجع التابع `toSearchableEmbedding` في نموذجك النص المصدر الذي يجب أن يضمّنه Scout، أو مصفوفة تضمين محسوبة مسبقًا:
+وينبغي أن تُرجع الدالة `toSearchableEmbedding` في الـ model لديك النص المصدر الذي يجب أن يولّد له Scout الـ embedding، أو مصفوفة (array) embedding محسوبة مسبقًا:
 
 ```php
 public function toSearchableEmbedding(): string|array
@@ -867,7 +867,7 @@ public function toSearchableEmbedding(): string|array
 <a name="typesense-dynamic-search-parameters"></a>
 #### معاملات البحث الديناميكية
 
-يتيح لك Typesense تعديل [معاملات البحث](https://typesense.org/docs/latest/api/search.html#search-parameters) ديناميكيًا عند تنفيذ عملية البحث عبر التابع `options`:
+يتيح لك Typesense تعديل [معاملات (parameter) البحث](https://typesense.org/docs/latest/api/search.html#search-parameters) ديناميكيًا عند تنفيذ عملية البحث عبر الدالة `options`:
 
 ```php
 use App\Models\Todo;
@@ -880,7 +880,7 @@ Todo::search('Groceries')->options([
 <a name="turbopuffer-configuration"></a>
 ### Turbopuffer
 
-يتطلب Turbopuffer مخططًا وسمات قابلة للبحث لكل نموذج. عرّفها في المصفوفة `model-settings` ضمن إعدادات `turbopuffer` في ملف الإعدادات `scout`:
+يتطلب Turbopuffer schema وسمات (attribute) قابلة للبحث لكل model. عرّفها في المصفوفة `model-settings` ضمن إعدادات `turbopuffer` في ملف الإعدادات `scout`:
 
 ```php
 use App\Models\Article;
@@ -905,7 +905,7 @@ use App\Models\Article;
 
 القيم الرقمية المسندة إلى `searchable-attributes` هي أوزان BM25 نسبية. ففي المثال أعلاه، تسهم المطابقات في عنوان المقال بثلاثة أضعاف ما تسهم به المطابقات في المتن.
 
-ولتفعيل البحث الدلالي والهجين، أضف الإعداد `embedding` ومخطط المتجه إلى إعدادات النموذج:
+ولتفعيل البحث الدلالي والهجين، أضف الإعداد `embedding` وschema المتجه إلى إعدادات الـ model:
 
 ```php
 'turbopuffer' => [
@@ -930,9 +930,9 @@ use App\Models\Article;
 ],
 ```
 
-وينبغي أن يُرجع التابع `toSearchableEmbedding` في نموذجك النص المصدر الذي يجب أن يضمّنه Scout، أو مصفوفة تضمين محسوبة مسبقًا. ويولّد Scout تضمينات النص المصدر باستخدام [Laravel AI SDK](/docs/{{version}}/ai-sdk).
+وينبغي أن تُرجع الدالة `toSearchableEmbedding` في الـ model لديك النص المصدر الذي يجب أن يولّد له Scout الـ embedding، أو مصفوفة (array) embedding محسوبة مسبقًا. ويولّد Scout الـ embeddings للنص المصدر باستخدام [Laravel AI SDK](/docs/{{version}}/ai-sdk).
 
-أو يمكنك استخدام التضمينات الأصلية في Turbopuffer دون تثبيت Laravel AI SDK ودون تعريف التابع `toSearchableEmbedding`. اضبط مشغّل التضمين على `turbopuffer` وعرّف مخططًا `embed` على السمة المصدر القابلة للبحث:
+أو يمكنك استخدام الـ embeddings الأصلية في Turbopuffer دون تثبيت Laravel AI SDK ودون تعريف الدالة `toSearchableEmbedding`. اضبط driver الـ embedding على `turbopuffer` وعرّف schema `embed` على السمة المصدر القابلة للبحث:
 
 ```php
 'embedding' => [
@@ -953,39 +953,39 @@ use App\Models\Article;
 ],
 ```
 
-ويجب تضمين السمة المصدر في مخرجات `toSearchableArray` للنموذج.
+ويجب تضمين السمة المصدر في مخرجات `toSearchableArray` للـ model.
 
 <a name="indexing"></a>
 ## فهرسة المحركات الخارجية
 
 > [!NOTE]
-> ميزات الفهرسة الموصوفة في هذا القسم تهمّ بالدرجة الأولى عند استخدام محرك خارجي (Algolia أو Meilisearch أو Typesense أو Turbopuffer). أما محرك قاعدة البيانات فيبحث في جداول قاعدة بياناتك مباشرة، فلا يحتاج إلى إدارة فهارس يدوية.
+> ميزات الفهرسة الموصوفة في هذا القسم تهمّ بالدرجة الأولى عند استخدام محرك خارجي (Algolia أو Meilisearch أو Typesense أو Turbopuffer). أما محرك قاعدة البيانات فيبحث في جداول قاعدة بياناتك مباشرة، فلا يحتاج إلى إدارة فهارس (index) يدوية.
 
 <a name="batch-import"></a>
-### الاستيراد الدفعي
+### الاستيراد في batches
 
-إذا كنت تثبّت Scout في مشروع قائم، فقد تكون لديك أصلًا سجلات في قاعدة البيانات تحتاج إلى استيرادها إلى فهارسك. يوفّر Scout أمر Artisan المسمى `scout:import` الذي يمكنك استخدامه لاستيراد جميع سجلاتك الحالية إلى فهارس البحث:
+إذا كنت تثبّت Scout في مشروع قائم، فقد تكون لديك أصلًا سجلات في قاعدة البيانات تحتاج إلى استيرادها إلى فهارسك (index). يوفّر Scout أمر Artisan المسمى `scout:import` الذي يمكنك استخدامه لاستيراد جميع سجلاتك الحالية إلى فهارس البحث:
 
 ```shell
 php artisan scout:import "App\Models\Post"
 ```
 
-ويمكن استخدام الأمر `scout:queue-import` لاستيراد جميع سجلاتك الحالية عبر [مهام في قائمة الانتظار](/docs/{{version}}/queues):
+ويمكن استخدام الأمر `scout:queue-import` لاستيراد جميع سجلاتك الحالية عبر [jobs في الـ queue](/docs/{{version}}/queues):
 
 ```shell
 php artisan scout:queue-import "App\Models\Post" --chunk=500
 ```
 
-ويمكن استخدام الأمر `flush` لإزالة جميع سجلات نموذج ما من فهارس البحث:
+ويمكن استخدام الأمر `flush` لإزالة جميع سجلات model ما من فهارس البحث:
 
 ```shell
 php artisan scout:flush "App\Models\Post"
 ```
 
 <a name="modifying-the-import-query"></a>
-#### تعديل استعلام الاستيراد
+#### تعديل query الاستيراد
 
-إذا أردت تعديل الاستعلام المستخدم لجلب جميع نماذجك في الاستيراد الدفعي، فيمكنك تعريف التابع `makeAllSearchableUsing` في نموذجك. وهو مكان مناسب لإضافة أي تحميل مبكر للعلاقات قد يلزم قبل استيراد نماذجك:
+إذا أردت تعديل الـ query المستخدم لجلب جميع الـ models لديك لاستيرادها في batches، فيمكنك تعريف الدالة `makeAllSearchableUsing` في الـ model لديك. وهو مكان مناسب لإضافة أي تحميل للعلاقات (relationship) بأسلوب eager قد يلزم قبل استيراد الـ models لديك:
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1000,12 +1000,12 @@ protected function makeAllSearchableUsing(Builder $query): Builder
 ```
 
 > [!WARNING]
-> عند استخدام قائمة انتظار لاستيراد النماذج دفعيًا، تُجلَب العلاقات المحمَّلة تحميلًا مبكرًا بواسطة التابع `makeAllSearchableUsing` [مرة أخرى بالكامل](/docs/{{version}}/queues#handling-relationships) عند معالجة المهمة، لذا تضيع أي قيود طُبّقت عليها. وإذا احتجت إلى تقييد علاقة، فحمّلها تحميلًا مبكرًا في التابع [`makeSearchableUsing`](#modifying-records-before-importing) بدلًا من ذلك، لأنه يعمل داخل المهمة.
+> عند استخدام queue لاستيراد الـ models في batches، تُجلَب العلاقات المحمَّلة بأسلوب eager بواسطة الدالة `makeAllSearchableUsing` [مرة أخرى بالكامل](/docs/{{version}}/queues#handling-relationships) عند معالجة الـ job، لذا تضيع أي قيود (constraint) طُبّقت عليها. وإذا احتجت إلى تقييد علاقة، فحمّلها بأسلوب eager في الدالة [`makeSearchableUsing`](#modifying-records-before-importing) بدلًا من ذلك، لأنها تعمل داخل الـ job.
 
 <a name="adding-records"></a>
 ### إضافة السجلات
 
-بعد إضافة السمة (trait) `Laravel\Scout\Searchable` إلى نموذج، كل ما عليك فعله هو حفظ نسخة من النموذج (`save`) أو إنشاؤها (`create`)، وستُضاف تلقائيًا إلى فهرس البحث. وإذا ضبطت Scout [لاستخدام قوائم الانتظار](#queueing)، فسينفّذ عامل قائمة الانتظار هذه العملية في الخلفية:
+بعد إضافة الـ trait `Laravel\Scout\Searchable` إلى model، كل ما عليك فعله هو حفظ نسخة (instance) من الـ model (`save`) أو إنشائها (`create`)، وستُضاف تلقائيًا إلى فهرس (index) البحث. وإذا ضبطت Scout [لاستخدام الـ queues](#queueing)، فسينفّذ الـ queue worker هذه العملية في الخلفية:
 
 ```php
 use App\Models\Order;
@@ -1018,9 +1018,9 @@ $order->save();
 ```
 
 <a name="adding-records-via-query"></a>
-#### إضافة السجلات عبر استعلام
+#### إضافة السجلات عبر query
 
-إذا أردت إضافة مجموعة من النماذج إلى فهرس البحث عبر استعلام Eloquent، فيمكنك إلحاق استدعاء التابع `searchable` باستعلام Eloquent. سيقسّم التابع `searchable` [نتائج الاستعلام إلى دفعات](/docs/{{version}}/eloquent#chunking-results) ويضيف السجلات إلى فهرس البحث. ومرة أخرى، إذا ضبطت Scout لاستخدام قوائم الانتظار، فستُستورَد جميع الدفعات في الخلفية بواسطة عمّال قوائم الانتظار:
+إذا أردت إضافة collection من الـ models إلى فهرس (index) البحث عبر query Eloquent، فيمكنك إلحاق استدعاء الدالة `searchable` بـ query Eloquent. ستقسّم الدالة `searchable` [نتائج الـ query إلى chunks](/docs/{{version}}/eloquent#chunking-results) وتضيف السجلات إلى فهرس البحث. ومرة أخرى، إذا ضبطت Scout لاستخدام الـ queues، فستُستورَد جميع الـ chunks في الخلفية بواسطة الـ queue workers:
 
 ```php
 use App\Models\Order;
@@ -1028,25 +1028,25 @@ use App\Models\Order;
 Order::where('price', '>', 100)->searchable();
 ```
 
-ويمكنك أيضًا استدعاء التابع `searchable` على نسخة من علاقة Eloquent:
+ويمكنك أيضًا استدعاء الدالة `searchable` على نسخة (instance) من علاقة (relationship) Eloquent:
 
 ```php
 $user->orders()->searchable();
 ```
 
-أو، إذا كانت لديك مجموعة من نماذج Eloquent في الذاكرة بالفعل، فيمكنك استدعاء التابع `searchable` على نسخة المجموعة لإضافة نسخ النماذج إلى الفهرس المقابل:
+أو، إذا كان لديك collection من Eloquent models في الذاكرة بالفعل، فيمكنك استدعاء الدالة `searchable` على نسخة الـ collection لإضافة نسخ الـ models إلى الفهرس المقابل:
 
 ```php
 $orders->searchable();
 ```
 
 > [!NOTE]
-> يمكن اعتبار التابع `searchable` عملية «upsert»، أي أنه إذا كان سجل النموذج موجودًا في الفهرس فسيُحدَّث، وإذا لم يكن موجودًا في فهرس البحث فسيُضاف إليه.
+> يمكن اعتبار الدالة `searchable` عملية «upsert»، أي أنه إذا كان سجل الـ model موجودًا في الفهرس فسيُحدَّث، وإذا لم يكن موجودًا في فهرس البحث فسيُضاف إليه.
 
 <a name="updating-records"></a>
 ### تحديث السجلات
 
-لتحديث نموذج قابل للبحث، يكفي أن تحدّث خصائص نسخة النموذج وتحفظه (`save`) في قاعدة بياناتك. وسيحفظ Scout التغييرات تلقائيًا في فهرس البحث:
+لتحديث model قابل للبحث، يكفي أن تحدّث خصائص (property) نسخة (instance) الـ model وتحفظه (`save`) في قاعدة بياناتك. وسيحفظ Scout التغييرات تلقائيًا في فهرس (index) البحث:
 
 ```php
 use App\Models\Order;
@@ -1058,19 +1058,19 @@ $order = Order::find(1);
 $order->save();
 ```
 
-ويمكنك أيضًا استدعاء التابع `searchable` على نسخة من استعلام Eloquent لتحديث مجموعة من النماذج. وإذا لم تكن النماذج موجودة في فهرس البحث، فستُنشأ:
+ويمكنك أيضًا استدعاء الدالة `searchable` على نسخة من query Eloquent لتحديث collection من الـ models. وإذا لم تكن الـ models موجودة في فهرس البحث، فستُنشأ:
 
 ```php
 Order::where('price', '>', 100)->searchable();
 ```
 
-وإذا أردت تحديث سجلات فهرس البحث لجميع النماذج في علاقة ما، فيمكنك استدعاء `searchable` على نسخة العلاقة:
+وإذا أردت تحديث سجلات فهرس البحث لجميع الـ models في علاقة (relationship) ما، فيمكنك استدعاء `searchable` على نسخة العلاقة:
 
 ```php
 $user->orders()->searchable();
 ```
 
-أو، إذا كانت لديك مجموعة من نماذج Eloquent في الذاكرة بالفعل، فيمكنك استدعاء التابع `searchable` على نسخة المجموعة لتحديث نسخ النماذج في الفهرس المقابل:
+أو، إذا كان لديك collection من Eloquent models في الذاكرة بالفعل، فيمكنك استدعاء الدالة `searchable` على نسخة الـ collection لتحديث نسخ الـ models في الفهرس المقابل:
 
 ```php
 $orders->searchable();
@@ -1079,7 +1079,7 @@ $orders->searchable();
 <a name="modifying-records-before-importing"></a>
 #### تعديل السجلات قبل الاستيراد
 
-قد تحتاج أحيانًا إلى تجهيز مجموعة النماذج قبل جعلها قابلة للبحث. فمثلًا، قد ترغب في تحميل علاقة تحميلًا مبكرًا لتُضاف بيانات العلاقة إلى فهرس البحث بكفاءة. ولتحقيق ذلك، عرّف التابع `makeSearchableUsing` في النموذج المقابل:
+قد تحتاج أحيانًا إلى تجهيز collection من الـ models قبل جعلها قابلة للبحث. فمثلًا، قد ترغب في تحميل علاقة (relationship) بأسلوب eager لتُضاف بيانات العلاقة إلى فهرس (index) البحث بكفاءة. ولتحقيق ذلك، عرّف الدالة `makeSearchableUsing` في الـ model المقابل:
 
 ```php
 use Illuminate\Database\Eloquent\Collection;
@@ -1096,7 +1096,7 @@ public function makeSearchableUsing(Collection $models): Collection
 <a name="conditionally-updating-the-search-index"></a>
 #### تحديث فهرس البحث بشروط
 
-افتراضيًا، يعيد Scout فهرسة النموذج المحدَّث بغض النظر عن السمات التي تغيّرت. وإذا أردت تخصيص هذا السلوك، فيمكنك تعريف التابع `searchIndexShouldBeUpdated` في نموذجك:
+افتراضيًا، يعيد Scout فهرسة الـ model المحدَّث بغض النظر عن السمات (attribute) التي تغيّرت. وإذا أردت تخصيص هذا السلوك، فيمكنك تعريف الدالة `searchIndexShouldBeUpdated` في الـ model لديك:
 
 ```php
 /**
@@ -1111,7 +1111,7 @@ public function searchIndexShouldBeUpdated(): bool
 <a name="removing-records"></a>
 ### إزالة السجلات
 
-لإزالة سجل من فهرسك، يكفي أن تحذف (`delete`) النموذج من قاعدة البيانات. ويمكن فعل ذلك حتى لو كنت تستخدم نماذج [محذوفة حذفًا ناعمًا](/docs/{{version}}/eloquent#soft-deleting):
+لإزالة سجل من فهرسك (index)، يكفي أن تحذف (`delete`) الـ model من قاعدة البيانات. ويمكن فعل ذلك حتى لو كنت تستخدم [الـ models ذات الـ soft delete](/docs/{{version}}/eloquent#soft-deleting):
 
 ```php
 use App\Models\Order;
@@ -1121,25 +1121,25 @@ $order = Order::find(1);
 $order->delete();
 ```
 
-وإذا كنت لا تريد جلب النموذج قبل حذف السجل، فيمكنك استخدام التابع `unsearchable` على نسخة من استعلام Eloquent:
+وإذا كنت لا تريد جلب الـ model قبل حذف السجل، فيمكنك استخدام الدالة `unsearchable` على نسخة (instance) من query Eloquent:
 
 ```php
 Order::where('price', '>', 100)->unsearchable();
 ```
 
-وإذا أردت إزالة سجلات فهرس البحث لجميع النماذج في علاقة ما، فيمكنك استدعاء `unsearchable` على نسخة العلاقة:
+وإذا أردت إزالة سجلات فهرس البحث لجميع الـ models في علاقة (relationship) ما، فيمكنك استدعاء `unsearchable` على نسخة العلاقة:
 
 ```php
 $user->orders()->unsearchable();
 ```
 
-أو، إذا كانت لديك مجموعة من نماذج Eloquent في الذاكرة بالفعل، فيمكنك استدعاء التابع `unsearchable` على نسخة المجموعة لإزالة نسخ النماذج من الفهرس المقابل:
+أو، إذا كان لديك collection من Eloquent models في الذاكرة بالفعل، فيمكنك استدعاء الدالة `unsearchable` على نسخة الـ collection لإزالة نسخ الـ models من الفهرس المقابل:
 
 ```php
 $orders->unsearchable();
 ```
 
-ولإزالة جميع سجلات النموذج من فهرسه المقابل، يمكنك استدعاء التابع `removeAllFromSearch`:
+ولإزالة جميع سجلات الـ model من فهرسه المقابل، يمكنك استدعاء الدالة `removeAllFromSearch`:
 
 ```php
 Order::removeAllFromSearch();
@@ -1148,7 +1148,7 @@ Order::removeAllFromSearch();
 <a name="pausing-indexing"></a>
 ### إيقاف الفهرسة مؤقتًا
 
-قد تحتاج أحيانًا إلى تنفيذ مجموعة من عمليات Eloquent على نموذج دون مزامنة بياناته مع فهرس البحث. يمكنك فعل ذلك باستخدام التابع `withoutSyncingToSearch`. يقبل هذا التابع دالة مغلقة (closure) واحدة تُنفَّذ فورًا. ولا تُزامَن أي عمليات على النموذج تجري داخل الدالة المغلقة مع فهرس النموذج:
+قد تحتاج أحيانًا إلى تنفيذ batch من عمليات Eloquent على model دون مزامنة بياناته مع فهرس (index) البحث. يمكنك فعل ذلك باستخدام الدالة `withoutSyncingToSearch`. تقبل هذه الدالة closure واحدًا يُنفَّذ فورًا. ولا تُزامَن أي عمليات على الـ model تجري داخل الـ closure مع فهرس الـ model:
 
 ```php
 use App\Models\Order;
@@ -1159,9 +1159,9 @@ Order::withoutSyncingToSearch(function () {
 ```
 
 <a name="conditionally-searchable-model-instances"></a>
-### نسخ النماذج القابلة للبحث بشروط
+### نُسخ الـ models القابلة للبحث بشروط
 
-قد تحتاج أحيانًا إلى جعل النموذج قابلًا للبحث في ظروف معينة فقط. فمثلًا، تخيّل أن لديك النموذج `App\Models\Post` الذي قد يكون في إحدى حالتين: «مسودة» و«منشور». وقد ترغب في السماح بالبحث في المنشورات «المنشورة» فقط. ولتحقيق ذلك، يمكنك تعريف التابع `shouldBeSearchable` في نموذجك:
+قد تحتاج أحيانًا إلى جعل الـ model قابلًا للبحث في ظروف معينة فقط. فمثلًا، تخيّل أن لديك الـ model `App\Models\Post` الذي قد يكون في إحدى حالتين: «مسودة» و«منشور». وقد ترغب في السماح بالبحث في المنشورات «المنشورة» فقط. ولتحقيق ذلك، يمكنك تعريف الدالة `shouldBeSearchable` في الـ model لديك:
 
 ```php
 /**
@@ -1173,15 +1173,15 @@ public function shouldBeSearchable(): bool
 }
 ```
 
-لا يُطبَّق التابع `shouldBeSearchable` إلا عند معالجة النماذج عبر التابعين `save` و`create` أو الاستعلامات أو العلاقات. أما جعل النماذج أو المجموعات قابلة للبحث مباشرةً باستخدام التابع `searchable` فيتجاوز نتيجة التابع `shouldBeSearchable`.
+لا تُطبَّق الدالة `shouldBeSearchable` إلا عند معالجة الـ models عبر الدالتين `save` و`create` أو الـ queries أو العلاقات (relationship). أما جعل الـ models أو الـ collections قابلة للبحث مباشرةً باستخدام الدالة `searchable` فيتجاوز نتيجة الدالة `shouldBeSearchable`.
 
 > [!WARNING]
-> لا ينطبق التابع `shouldBeSearchable` عند استخدام محرك «database» في Scout، لأن جميع البيانات القابلة للبحث تُخزَّن دائمًا في قاعدة البيانات. ولتحقيق سلوك مماثل عند استخدام محرك قاعدة البيانات، استخدم [عبارات Where](#where-clauses) بدلًا من ذلك.
+> لا تنطبق الدالة `shouldBeSearchable` عند استخدام محرك «database» في Scout، لأن جميع البيانات القابلة للبحث تُخزَّن دائمًا في قاعدة البيانات. ولتحقيق سلوك مماثل عند استخدام محرك قاعدة البيانات، استخدم [عبارات Where](#where-clauses) بدلًا من ذلك.
 
 <a name="searching"></a>
 ## البحث
 
-يمكنك بدء البحث في نموذج باستخدام التابع `search`. يقبل التابع `search` سلسلة نصية واحدة تُستخدم للبحث في نماذجك. ثم ألحق استدعاء التابع `get` باستعلام البحث لجلب نماذج Eloquent المطابقة لاستعلام البحث المعطى:
+يمكنك بدء البحث في model باستخدام الدالة `search`. تقبل الدالة `search` سلسلة نصية (string) واحدة تُستخدم للبحث في الـ models لديك. ثم ألحق استدعاء الدالة `get` بـ query البحث لجلب الـ Eloquent models المطابقة للـ query المعطى:
 
 ```php
 use App\Models\Order;
@@ -1189,7 +1189,7 @@ use App\Models\Order;
 $orders = Order::search('Star Trek')->get();
 ```
 
-ولأن عمليات البحث في Scout تُرجع مجموعة من نماذج Eloquent، يمكنك حتى إرجاع النتائج مباشرةً من مسار أو متحكّم وستُحوَّل تلقائيًا إلى JSON:
+ولأن عمليات البحث في Scout تُرجع collection من الـ Eloquent models، يمكنك حتى إرجاع النتائج مباشرةً من route أو controller وستُحوَّل تلقائيًا إلى JSON:
 
 ```php
 use App\Models\Order;
@@ -1200,7 +1200,7 @@ Route::get('/search', function (Request $request) {
 });
 ```
 
-وإذا أردت الحصول على نتائج البحث الخام قبل تحويلها إلى نماذج Eloquent، فيمكنك استخدام التابع `raw`:
+وإذا أردت الحصول على نتائج البحث الخام قبل تحويلها إلى Eloquent models، فيمكنك استخدام الدالة `raw`:
 
 ```php
 $orders = Order::search('Star Trek')->raw();
@@ -1209,9 +1209,9 @@ $orders = Order::search('Star Trek')->raw();
 <a name="semantic-search"></a>
 ### البحث الدلالي
 
-تدعم محركات database وMeilisearch وTypesense وTurbopuffer البحث الدلالي، وهو يطابق السجلات بحسب معنى الاستعلام. وعندما يولّد Scout التضمينات، يتطلب البحث الدلالي والهجين [Laravel AI SDK](/docs/{{version}}/ai-sdk). أما [التضمينات الأصلية في Typesense](#typesense-embeddings) و[التضمينات الأصلية في Turbopuffer](#turbopuffer-configuration) ومتجهات الاستعلام المحسوبة مسبقًا فلا تتطلب Laravel AI SDK.
+تدعم محركات database وMeilisearch وTypesense وTurbopuffer البحث الدلالي، وهو يطابق السجلات بحسب معنى الـ query. وعندما يولّد Scout الـ embeddings، يتطلب البحث الدلالي والهجين [Laravel AI SDK](/docs/{{version}}/ai-sdk). أما [الـ embeddings الأصلية في Typesense](#typesense-embeddings) و[الـ embeddings الأصلية في Turbopuffer](#turbopuffer-configuration) ومتجهات الـ queries المحسوبة مسبقًا فلا تتطلب Laravel AI SDK.
 
-بعد ضبط التضمينات للمحرك المختار، استدعِ التابع `semantic` على استعلام البحث:
+بعد ضبط الـ embeddings للمحرك المختار، استدعِ الدالة `semantic` على query البحث:
 
 ```php
 $articles = Article::search('staying cool in the summer')
@@ -1227,7 +1227,7 @@ $articles = Article::search('renewable energy storage')
     ->get();
 ```
 
-وللجمع بين البحث النصي الكامل والبحث الدلالي، استخدم التابع `hybrid`. ويتحكم وسيطاه الأولان في الأوزان النسبية للنتائج النصية والدلالية:
+وللجمع بين البحث النصي الكامل والبحث الدلالي، استخدم الدالة `hybrid`. وتتحكم وسيطاها (argument) الأولان في الأوزان النسبية للنتائج النصية والدلالية:
 
 ```php
 $articles = Article::search('renewable energy storage')
@@ -1238,7 +1238,7 @@ $articles = Article::search('renewable energy storage')
 <a name="custom-indexes"></a>
 #### الفهارس المخصصة
 
-عند البحث باستخدام محركات خارجية، تُنفَّذ استعلامات البحث عادةً على الفهرس الذي يحدده التابع [searchableAs](#configuring-model-indexes) في النموذج. لكن يمكنك استخدام التابع `within` لتحديد فهرس مخصص يُبحث فيه بدلًا من ذلك:
+عند البحث باستخدام محركات خارجية، تُنفَّذ queries البحث عادةً على الفهرس (index) الذي تحدده الدالة [searchableAs](#configuring-model-indexes) في الـ model. لكن يمكنك استخدام الدالة `within` لتحديد فهرس مخصص يُبحث فيه بدلًا من ذلك:
 
 ```php
 $orders = Order::search('Star Trek')
@@ -1249,7 +1249,7 @@ $orders = Order::search('Star Trek')
 <a name="where-clauses"></a>
 ### عبارات Where
 
-يتيح لك Scout إضافة عبارات «where» إلى استعلامات البحث. فمثلًا، تفيد فحوص المساواة البسيطة في حصر استعلامات البحث بمعرّف المالك:
+يتيح لك Scout إضافة عبارات «where» إلى queries البحث. فمثلًا، تفيد فحوص المساواة البسيطة في حصر queries البحث بمعرّف المالك:
 
 ```php
 use App\Models\Order;
@@ -1257,7 +1257,7 @@ use App\Models\Order;
 $orders = Order::search('Star Trek')->where('user_id', 1)->get();
 ```
 
-ويمكنك أيضًا استخدام معاملات المقارنة (operators) `=` و`!=` و`<` و`>` و`>=` و`<=` لبناء استعلامات أكثر تقدمًا:
+ويمكنك أيضًا استخدام معاملات المقارنة (operator) `=` و`!=` و`<` و`>` و`>=` و`<=` لبناء queries أكثر تقدمًا:
 
 ```php
 Order::search('Star Trek')
@@ -1270,7 +1270,7 @@ Order::search('Star Trek')
   ->get();
 ```
 
-وإضافة إلى ذلك، يمكن استخدام التابع `whereIn` للتحقق من أن قيمة عمود ما موجودة ضمن المصفوفة المعطاة:
+وإضافة إلى ذلك، يمكن استخدام الدالة `whereIn` للتحقق من أن قيمة عمود ما موجودة ضمن المصفوفة (array) المعطاة:
 
 ```php
 $orders = Order::search('Star Trek')->whereIn(
@@ -1278,7 +1278,7 @@ $orders = Order::search('Star Trek')->whereIn(
 )->get();
 ```
 
-ويتحقق التابع `whereNotIn` من أن قيمة العمود المعطى غير موجودة في المصفوفة المعطاة:
+وتتحقق الدالة `whereNotIn` من أن قيمة العمود المعطى غير موجودة في المصفوفة المعطاة:
 
 ```php
 $orders = Order::search('Star Trek')->whereNotIn(
@@ -1287,12 +1287,12 @@ $orders = Order::search('Star Trek')->whereNotIn(
 ```
 
 > [!WARNING]
-> إذا كان تطبيقك يستخدم Meilisearch، فيجب أن تضبط [السمات القابلة للتصفية](#meilisearch-index-settings) في تطبيقك قبل استخدام عبارات «where» في Scout.
+> إذا كان تطبيقك يستخدم Meilisearch، فيجب أن تضبط [السمات (attribute) القابلة للتصفية](#meilisearch-index-settings) في تطبيقك قبل استخدام عبارات «where» في Scout.
 
 <a name="customizing-the-eloquent-results-query"></a>
-#### تخصيص استعلام نتائج Eloquent
+#### تخصيص query نتائج Eloquent
 
-بعد أن يجلب Scout قائمة بنماذج Eloquent المطابقة من محرك البحث في تطبيقك، يُستخدم Eloquent لجلب جميع النماذج المطابقة بمفاتيحها الأساسية. ويمكنك تخصيص هذا الاستعلام باستدعاء التابع `query`. يقبل التابع `query` دالة مغلقة تستقبل نسخة منشئ استعلامات Eloquent وسيطًا:
+بعد أن يجلب Scout قائمة بالـ Eloquent models المطابقة من محرك البحث في تطبيقك، يُستخدم Eloquent لجلب جميع الـ models المطابقة بمفاتيحها الأساسية (primary key). ويمكنك تخصيص هذا الـ query باستدعاء الدالة `query`. تقبل الدالة `query` closure يستقبل نسخة (instance) من الـ query builder في Eloquent وسيطًا (argument):
 
 ```php
 use App\Models\Order;
@@ -1303,12 +1303,12 @@ $orders = Order::search('Star Trek')
     ->get();
 ```
 
-وعند استخدام محرك خارجي، تُستدعى هذه الدالة بعد أن تكون النماذج المعنية قد جُلبت بالفعل من محرك البحث، لذا لا ينبغي استخدامها في «تصفية» النتائج؛ استخدم [عبارات where في Scout](#where-clauses) بدلًا من ذلك. أما عند استخدام محرك قاعدة البيانات، فتُطبَّق قيود التابع `query` مباشرةً على استعلام قاعدة البيانات، لذا يمكنك استخدامه للتصفية أيضًا.
+وعند استخدام محرك خارجي، يُستدعى هذا الـ callback بعد أن تكون الـ models المعنية قد جُلبت بالفعل من محرك البحث، لذا لا ينبغي استخدامه في «تصفية» النتائج؛ استخدم [عبارات where في Scout](#where-clauses) بدلًا من ذلك. أما عند استخدام محرك قاعدة البيانات، فتُطبَّق قيود (constraint) الدالة `query` مباشرةً على query قاعدة البيانات، لذا يمكنك استخدامها للتصفية أيضًا.
 
 <a name="pagination"></a>
-### التقسيم إلى صفحات
+### الـ pagination
 
-إضافة إلى جلب مجموعة من النماذج، يمكنك تقسيم نتائج البحث إلى صفحات باستخدام التابع `paginate`. يُرجع هذا التابع نسخة من `Illuminate\Pagination\LengthAwarePaginator` تمامًا كما لو [قسّمت استعلام Eloquent تقليديًا إلى صفحات](/docs/{{version}}/pagination):
+إضافة إلى جلب collection من الـ models، يمكنك تقسيم نتائج البحث إلى صفحات باستخدام الدالة `paginate`. تُرجع هذه الدالة نسخة (instance) من `Illuminate\Pagination\LengthAwarePaginator` تمامًا كما لو [قسّمت query Eloquent تقليديًا إلى صفحات](/docs/{{version}}/pagination):
 
 ```php
 use App\Models\Order;
@@ -1316,19 +1316,19 @@ use App\Models\Order;
 $orders = Order::search('Star Trek')->paginate();
 ```
 
-ويمكنك تحديد عدد النماذج المطلوب جلبها في كل صفحة بتمرير العدد وسيطًا أول إلى التابع `paginate`:
+ويمكنك تحديد عدد الـ models المطلوب جلبها في كل صفحة بتمرير العدد وسيطًا (argument) أول إلى الدالة `paginate`:
 
 ```php
 $orders = Order::search('Star Trek')->paginate(15);
 ```
 
-وعند استخدام محرك قاعدة البيانات، يمكنك أيضًا استخدام التابع `simplePaginate`. فعلى عكس `paginate` الذي يجلب العدد الإجمالي للسجلات المطابقة ليتمكن من عرض أرقام الصفحات، يكتفي `simplePaginate` بتحديد ما إذا كانت هناك نتائج أخرى بعد الصفحة الحالية، مما يجعله أكثر كفاءة مع مجموعات البيانات الكبيرة التي تحتاج فيها إلى رابطي «السابق» و«التالي» فقط:
+وعند استخدام محرك قاعدة البيانات، يمكنك أيضًا استخدام الدالة `simplePaginate`. فعلى عكس `paginate` الذي يجلب العدد الإجمالي للسجلات المطابقة لتتمكن من عرض أرقام الصفحات، يكتفي `simplePaginate` بتحديد ما إذا كانت هناك نتائج أخرى بعد الصفحة الحالية، مما يجعله أكثر كفاءة مع مجموعات البيانات الكبيرة التي تحتاج فيها إلى رابطي «السابق» و«التالي» فقط:
 
 ```php
 $orders = Order::search('Star Trek')->simplePaginate(15);
 ```
 
-وبعد جلب النتائج، يمكنك عرضها وتصيير روابط الصفحات باستخدام [Blade](/docs/{{version}}/blade) تمامًا كما لو قسّمت استعلام Eloquent تقليديًا إلى صفحات:
+وبعد جلب النتائج، يمكنك عرضها وإظهار روابط الصفحات باستخدام [Blade](/docs/{{version}}/blade) تمامًا كما لو قسّمت query Eloquent تقليديًا إلى صفحات:
 
 ```html
 <div class="container">
@@ -1340,7 +1340,7 @@ $orders = Order::search('Star Trek')->simplePaginate(15);
 {{ $orders->links() }}
 ```
 
-وبالطبع، إذا أردت جلب نتائج التقسيم إلى صفحات بصيغة JSON، فيمكنك إرجاع نسخة المقسِّم (paginator) مباشرةً من مسار أو متحكّم:
+وبالطبع، إذا أردت جلب نتائج الـ pagination بصيغة JSON، فيمكنك إرجاع نسخة الـ paginator مباشرةً من route أو controller:
 
 ```php
 use App\Models\Order;
@@ -1352,18 +1352,18 @@ Route::get('/orders', function (Request $request) {
 ```
 
 > [!WARNING]
-> بما أن محركات البحث لا تعرف تعريفات النطاقات العامة (global scopes) في نماذج Eloquent، فلا ينبغي استخدام النطاقات العامة في التطبيقات التي تستخدم التقسيم إلى صفحات في Scout. وإلا فأعد إنشاء قيود النطاق العام عند البحث عبر Scout.
+> بما أن محركات البحث لا تعرف تعريفات الـ global scopes في الـ Eloquent models لديك، فلا ينبغي استخدام الـ global scopes في التطبيقات التي تستخدم الـ pagination في Scout. وإلا فأعد إنشاء قيود (constraint) الـ global scope عند البحث عبر Scout.
 
 <a name="soft-deleting"></a>
-### الحذف الناعم
+### الـ soft delete
 
-إذا كانت نماذجك المفهرسة تدعم [الحذف الناعم](/docs/{{version}}/eloquent#soft-deleting) وتحتاج إلى البحث في النماذج المحذوفة حذفًا ناعمًا، فاضبط الخيار `soft_delete` في ملف الإعدادات `config/scout.php` على `true`:
+إذا كانت الـ models المفهرسة لديك [تستخدم الـ soft delete](/docs/{{version}}/eloquent#soft-deleting) وتحتاج إلى البحث في الـ models المحذوفة بأسلوب soft delete، فاضبط الخيار `soft_delete` في ملف الإعدادات `config/scout.php` على `true`:
 
 ```php
 'soft_delete' => true,
 ```
 
-وعندما يكون خيار الإعداد هذا `true`، لا يزيل Scout النماذج المحذوفة حذفًا ناعمًا من فهرس البحث. بل يضبط سمة مخفية اسمها `__soft_deleted` على السجل المفهرس. وعندئذٍ يمكنك استخدام التابع `withTrashed` أو `onlyTrashed` لجلب السجلات المحذوفة حذفًا ناعمًا عند البحث:
+وعندما يكون خيار الإعداد هذا `true`، لا يزيل Scout الـ models المحذوفة بأسلوب soft delete من فهرس (index) البحث. بل يضبط سمة (attribute) مخفية اسمها `__soft_deleted` على السجل المفهرس. وعندئذٍ يمكنك استخدام الدالة `withTrashed` أو `onlyTrashed` لجلب السجلات المحذوفة بأسلوب soft delete عند البحث:
 
 ```php
 use App\Models\Order;
@@ -1376,12 +1376,12 @@ $orders = Order::search('Star Trek')->onlyTrashed()->get();
 ```
 
 > [!NOTE]
-> عندما تستخدم `forceDelete` لتحذف نهائيًا نموذجًا سبق حذفه حذفًا ناعمًا، يزيله Scout من فهرس البحث تلقائيًا.
+> عندما تستخدم `forceDelete` لتحذف نهائيًا model سبق حذفه بأسلوب soft delete، يزيله Scout من فهرس البحث تلقائيًا.
 
 <a name="customizing-engine-searches"></a>
 ### تخصيص عمليات بحث المحرك
 
-إذا احتجت إلى تخصيص متقدم لسلوك البحث في محرك ما، فيمكنك تمرير دالة مغلقة وسيطًا ثانيًا إلى التابع `search`. فمثلًا، يمكنك استخدام دالة رد النداء هذه لإضافة بيانات الموقع الجغرافي إلى خيارات البحث قبل تمرير استعلام البحث إلى Algolia:
+إذا احتجت إلى تخصيص متقدم لسلوك البحث في محرك ما، فيمكنك تمرير closure وسيطًا (argument) ثانيًا إلى الدالة `search`. فمثلًا، يمكنك استخدام هذا الـ callback لإضافة بيانات الموقع الجغرافي إلى خيارات البحث قبل تمرير query البحث إلى Algolia:
 
 ```php
 use Algolia\AlgoliaSearch\SearchIndex;
@@ -1406,7 +1406,7 @@ Order::search(
 <a name="writing-the-engine"></a>
 #### كتابة المحرك
 
-إذا لم يلبِّ أيٌّ من محركات البحث المدمجة في Scout احتياجاتك، فيمكنك كتابة محركك المخصص وتسجيله لدى Scout. ينبغي أن يوسّع محركك الصنف المجرّد `Laravel\Scout\Engines\Engine`. ويحتوي هذا الصنف المجرّد على ثمانية توابع يجب أن ينفّذها محركك المخصص:
+إذا لم يلبِّ أيٌّ من محركات البحث المدمجة في Scout احتياجاتك، فيمكنك كتابة محركك المخصص وتسجيله لدى Scout. ينبغي أن يوسّع محركك الصنف (class) المجرّد `Laravel\Scout\Engines\Engine`. ويحتوي هذا الصنف المجرّد على ثماني دوال (method) يجب أن ينفّذها (implement) محركك المخصص:
 
 ```php
 use Laravel\Scout\Builder;
@@ -1421,12 +1421,12 @@ abstract public function getTotalCount($results);
 abstract public function flush($model);
 ```
 
-وقد يفيدك الاطلاع على تنفيذ هذه التوابع في الصنف `Laravel\Scout\Engines\AlgoliaEngine`. سيمنحك هذا الصنف نقطة انطلاق جيدة لتعلّم كيفية تنفيذ كل تابع منها في محركك الخاص.
+وقد يفيدك الاطلاع على تنفيذ هذه الدوال في الصنف `Laravel\Scout\Engines\AlgoliaEngine`. سيمنحك هذا الصنف نقطة انطلاق جيدة لتعلّم كيفية تنفيذ كل دالة منها في محركك الخاص.
 
 <a name="registering-the-engine"></a>
 #### تسجيل المحرك
 
-بعد كتابة محركك المخصص، يمكنك تسجيله لدى Scout باستخدام التابع `extend` في مدير محركات Scout. ويمكن استخراج مدير محركات Scout من حاوية الخدمات (service container) في Laravel. استدعِ التابع `extend` من التابع `boot` في الصنف `App\Providers\AppServiceProvider` أو في أي مزوّد خدمة آخر يستخدمه تطبيقك:
+بعد كتابة محركك المخصص، يمكنك تسجيله لدى Scout باستخدام الدالة `extend` في مدير محركات Scout. ويمكن استخراج مدير محركات Scout من الـ service container في Laravel. استدعِ الدالة `extend` من الدالة `boot` في الصنف `App\Providers\AppServiceProvider` أو في أي service provider آخر يستخدمه تطبيقك:
 
 ```php
 use App\ScoutExtensions\MySqlSearchEngine;
@@ -1443,7 +1443,7 @@ public function boot(): void
 }
 ```
 
-وبعد تسجيل محركك، يمكنك تحديده بوصفه `driver` الافتراضي لـScout في ملف الإعدادات `config/scout.php` بتطبيقك:
+وبعد تسجيل محركك، يمكنك تحديده بوصفه `driver` الافتراضي لـ Scout في ملف الإعدادات `config/scout.php` بتطبيقك:
 
 ```php
 'driver' => 'mysql',
