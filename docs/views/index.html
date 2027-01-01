@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>العروض | توثيق Laravel بالعربية</title>
-<meta name="description" content="بالطبع، ليس من العملي إرجاع مستندات HTML كاملة على شكل سلاسل نصية مباشرةً من المسارات (routes) والمتحكّمات (controllers). لحسن الحظ، توفّر العروض (views) طريقة مريحة…">
+<title>الـ views | توثيق Laravel بالعربية</title>
+<meta name="description" content="بالطبع، ليس من العملي إرجاع مستندات HTML كاملة على شكل سلاسل نصية (string) مباشرةً من الـ routes والـ controllers. لحسن الحظ، توفّر الـ views طريقة مريحة لوضع كل شيفرة…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/views/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/views/">
-<meta property="og:title" content="العروض | توثيق Laravel بالعربية">
-<meta property="og:description" content="بالطبع، ليس من العملي إرجاع مستندات HTML كاملة على شكل سلاسل نصية مباشرةً من المسارات (routes) والمتحكّمات (controllers). لحسن الحظ، توفّر العروض (views) طريقة مريحة…">
+<meta property="og:title" content="الـ views | توثيق Laravel بالعربية">
+<meta property="og:description" content="بالطبع، ليس من العملي إرجاع مستندات HTML كاملة على شكل سلاسل نصية (string) مباشرةً من الـ routes والـ controllers. لحسن الحظ، توفّر الـ views طريقة مريحة لوضع كل شيفرة…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,27 +28,27 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details open><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/" aria-current="page">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details open><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/" aria-current="page">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore>الأساسيات</p>
 <article data-pagefind-body data-pagefind-meta="section:الأساسيات">
-<h1>العروض</h1>
+<h1>الـ views</h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a>
 <ul>
-<li><a href="#writing-views-in-react-svelte-or-vue">كتابة العروض باستخدام React أو Svelte أو Vue</a></li>
+<li><a href="#writing-views-in-react-svelte-or-vue">كتابة الـ views باستخدام React أو Svelte أو Vue</a></li>
 </ul>
 </li>
-<li><a href="#creating-and-rendering-views">إنشاء العروض وتصييرها</a>
+<li><a href="#creating-and-rendering-views">إنشاء الـ views وعمل render لها</a>
 <ul>
-<li><a href="#nested-view-directories">مجلدات العروض المتداخلة</a></li>
-<li><a href="#creating-the-first-available-view">إنشاء أول عرض متاح</a></li>
-<li><a href="#determining-if-a-view-exists">التحقق من وجود عرض</a></li>
+<li><a href="#nested-view-directories">مجلدات الـ views المتداخلة</a></li>
+<li><a href="#creating-the-first-available-view">إنشاء أول view متاح</a></li>
+<li><a href="#determining-if-a-view-exists">التحقق من وجود view</a></li>
 </ul>
 </li>
-<li><a href="#passing-data-to-views">تمرير البيانات إلى العروض</a>
+<li><a href="#passing-data-to-views">تمرير البيانات إلى الـ views</a>
 <ul>
-<li><a href="#sharing-data-with-all-views">مشاركة البيانات مع جميع العروض</a></li>
+<li><a href="#sharing-data-with-all-views">مشاركة البيانات مع جميع الـ views</a></li>
 </ul>
 </li>
 <li><a href="#view-composers">مُركِّبات العروض</a>
@@ -56,14 +56,14 @@
 <li><a href="#view-creators">مُنشِئات العروض</a></li>
 </ul>
 </li>
-<li><a href="#optimizing-views">تحسين العروض</a></li>
+<li><a href="#optimizing-views">تحسين الـ views</a></li>
 </ul></details>
 
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>بالطبع، ليس من العملي إرجاع مستندات HTML كاملة على شكل سلاسل نصية مباشرةً من المسارات (routes) والمتحكّمات (controllers). لحسن الحظ، توفّر العروض (views) طريقة مريحة لوضع كل شيفرة HTML الخاصة بنا في ملفات منفصلة.</p>
-<p>تفصل العروض منطق المتحكّم / التطبيق عن منطق العرض والتقديم، وتُخزَّن في المجلد <code dir="ltr">resources/views</code>. عند استخدام Laravel، تُكتب قوالب العروض عادةً بلغة القوالب <a href="/php-docs-ar/docs/blade/" dir="ltr">Blade</a>. قد يبدو العرض البسيط على النحو التالي:</p>
+<p>بالطبع، ليس من العملي إرجاع مستندات HTML كاملة على شكل سلاسل نصية (string) مباشرةً من الـ routes والـ controllers. لحسن الحظ، توفّر الـ views طريقة مريحة لوضع كل شيفرة HTML الخاصة بنا في ملفات منفصلة.</p>
+<p>تفصل الـ views منطق الـ controller / التطبيق عن منطق العرض والتقديم، وتُخزَّن في المجلد <code dir="ltr">resources/views</code>. عند استخدام Laravel، تُكتب الـ templates الخاصة بالـ views عادةً بلغة الـ templating <a href="/php-docs-ar/docs/blade/" dir="ltr">Blade</a>. قد يبدو الـ view البسيط على النحو التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">&#x3C;!-- View stored in resources/views/greeting.blade.php --></span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">html</span><span class="k2">></span></span>
@@ -71,64 +71,64 @@
 <span class="line"><span class="k2">        &#x3C;</span><span class="k6">h1</span><span class="k2">>Hello, </span><span class="k1">{{</span><span class="k2"> $name </span><span class="k1">}}</span><span class="k2">&#x3C;/</span><span class="k6">h1</span><span class="k2">></span></span>
 <span class="line"><span class="k2">    &#x3C;/</span><span class="k6">body</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">html</span><span class="k2">></span></span></code></pre></div>
-<p>بما أن هذا العرض مخزَّن في <code dir="ltr">resources/views/greeting.blade.php</code>، يمكننا إرجاعه باستخدام الدالة المساعدة (helper) العامة <code dir="ltr">view</code> هكذا:</p>
+<p>بما أن هذا الـ view مخزَّن في <code dir="ltr">resources/views/greeting.blade.php</code>، يمكننا إرجاعه باستخدام الـ helper العام <code dir="ltr">view</code> هكذا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'greeting'</span><span class="k2">, [</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'James'</span><span class="k2">]);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>هل تبحث عن مزيد من المعلومات حول كتابة قوالب Blade؟ اطّلع على <a href="/php-docs-ar/docs/blade/">توثيق Blade</a> الكامل للبدء.</p>
+<p>هل تبحث عن مزيد من المعلومات حول كتابة الـ Blade templates؟ اطّلع على <a href="/php-docs-ar/docs/blade/">توثيق Blade</a> الكامل للبدء.</p>
 </div>
 
-<h3 id="writing-views-in-react-svelte-or-vue">كتابة العروض باستخدام React أو Svelte أو Vue<a class="anchor" href="#writing-views-in-react-svelte-or-vue" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بدلًا من كتابة قوالب الواجهة الأمامية بلغة PHP عبر Blade، أصبح كثير من المطورين يفضّلون كتابتها باستخدام React أو Svelte أو Vue. يجعل Laravel ذلك سهلًا بفضل <a href="https://inertiajs.com/" dir="ltr">Inertia</a>، وهي مكتبة تتيح ربط واجهتك الأمامية المبنية بـReact / Svelte / Vue بالواجهة الخلفية في Laravel بسهولة، ودون التعقيدات المعتادة في بناء تطبيقات الصفحة الواحدة (SPA).</p>
-<p>توفّر <a href="/php-docs-ar/docs/starter-kits/">حزم البداية (starter kits) الخاصة بـReact وSvelte وVue</a> نقطة انطلاق ممتازة لتطبيق Laravel القادم المدعوم بـInertia.</p>
+<h3 id="writing-views-in-react-svelte-or-vue">كتابة الـ views باستخدام React أو Svelte أو Vue<a class="anchor" href="#writing-views-in-react-svelte-or-vue" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بدلًا من كتابة الـ templates الخاصة بالـ frontend بلغة PHP عبر Blade، أصبح كثير من المطورين يفضّلون كتابتها باستخدام React أو Svelte أو Vue. يجعل Laravel ذلك سهلًا بفضل <a href="https://inertiajs.com/" dir="ltr">Inertia</a>، وهي مكتبة تتيح ربط الـ frontend المبني بـ React / Svelte / Vue بالـ backend في Laravel بسهولة، ودون التعقيدات المعتادة في بناء تطبيقات الصفحة الواحدة (SPA).</p>
+<p>توفّر <a href="/php-docs-ar/docs/starter-kits/">الـ starter kits الخاصة بتطبيقات React وSvelte وVue</a> نقطة انطلاق ممتازة لتطبيق Laravel القادم المدعوم بـ Inertia.</p>
 
-<h2 id="creating-and-rendering-views">إنشاء العروض وتصييرها<a class="anchor" href="#creating-and-rendering-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكنك إنشاء عرض بوضع ملف بالامتداد <code dir="ltr">.blade.php</code> في المجلد <code dir="ltr">resources/views</code> في تطبيقك، أو باستخدام أمر Artisan المسمى <code dir="ltr">make:view</code>:</p>
+<h2 id="creating-and-rendering-views">إنشاء الـ views وعمل render لها<a class="anchor" href="#creating-and-rendering-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك إنشاء view بوضع ملف بالامتداد <code dir="ltr">.blade.php</code> في المجلد <code dir="ltr">resources/views</code> في تطبيقك، أو باستخدام أمر Artisan المسمى <code dir="ltr">make:view</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:view</span><span class="k4"> greeting</span></span></code></pre></div>
-<p>يُعلم الامتداد <code dir="ltr">.blade.php</code> إطار العمل بأن الملف يحتوي على <a href="/php-docs-ar/docs/blade/">قالب Blade</a>. تحتوي قوالب Blade على HTML إضافةً إلى توجيهات (directives) Blade التي تتيح لك بسهولة طباعة القيم، وإنشاء عبارات «if»، والتكرار على البيانات، وغير ذلك.</p>
-<p>بعد إنشاء العرض، يمكنك إرجاعه من أحد مسارات تطبيقك أو متحكّماته باستخدام الدالة المساعدة العامة <code dir="ltr">view</code>:</p>
+<p>يُعلم الامتداد <code dir="ltr">.blade.php</code> إطار العمل (framework) بأن الملف يحتوي على <a href="/php-docs-ar/docs/blade/" dir="ltr">Blade template</a>. تحتوي الـ Blade templates على HTML إضافةً إلى الـ Blade directives التي تتيح لك بسهولة طباعة القيم، وإنشاء عبارات «if»، والتكرار على البيانات، وغير ذلك.</p>
+<p>بعد إنشاء الـ view، يمكنك إرجاعه من أحد الـ routes أو الـ controllers في تطبيقك باستخدام الـ helper العام <code dir="ltr">view</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'greeting'</span><span class="k2">, [</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'James'</span><span class="k2">]);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>يمكن أيضًا إرجاع العروض باستخدام الواجهة الساكنة (facade) المسماة <code dir="ltr">View</code>:</p>
+<p>يمكن أيضًا إرجاع الـ views باستخدام الـ facade <code dir="ltr">View</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\View</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k1"> View</span><span class="k0">::</span><span class="k3">make</span><span class="k2">(</span><span class="k4">'greeting'</span><span class="k2">, [</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'James'</span><span class="k2">]);</span></span></code></pre></div>
-<p>كما ترى، يقابل الوسيط الأول الممرَّر إلى الدالة المساعدة <code dir="ltr">view</code> اسم ملف العرض في المجلد <code dir="ltr">resources/views</code>. أما الوسيط الثاني فهو مصفوفة من البيانات التي يجب إتاحتها للعرض. في هذه الحالة نمرّر المتغير <code dir="ltr">name</code>، الذي يُعرض داخل العرض باستخدام <a href="/php-docs-ar/docs/blade/">صياغة Blade</a>.</p>
+<p>كما ترى، يقابل الوسيط (argument) الأول الممرَّر إلى الـ helper <code dir="ltr">view</code> اسم ملف الـ view في المجلد <code dir="ltr">resources/views</code>. أما الوسيط الثاني فهو مصفوفة (array) من البيانات التي يجب إتاحتها للـ view. في هذه الحالة نمرّر المتغير (variable) <code dir="ltr">name</code>، الذي يُعرض داخل الـ view باستخدام <a href="/php-docs-ar/docs/blade/">صياغة (syntax) Blade</a>.</p>
 
-<h3 id="nested-view-directories">مجلدات العروض المتداخلة<a class="anchor" href="#nested-view-directories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن أيضًا وضع العروض داخل مجلدات فرعية من المجلد <code dir="ltr">resources/views</code>. ويمكن استخدام صيغة «النقاط» (dot notation) للإشارة إلى العروض المتداخلة. فمثلًا، إذا كان عرضك مخزَّنًا في <code dir="ltr">resources/views/admin/profile.blade.php</code>، يمكنك إرجاعه من أحد مسارات تطبيقك / متحكّماته هكذا:</p>
+<h3 id="nested-view-directories">مجلدات الـ views المتداخلة<a class="anchor" href="#nested-view-directories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن أيضًا وضع الـ views داخل مجلدات فرعية من المجلد <code dir="ltr">resources/views</code>. ويمكن استخدام صيغة «النقاط» (dot notation) للإشارة إلى الـ views المتداخلة (nested). فمثلًا، إذا كان الـ view مخزَّنًا في <code dir="ltr">resources/views/admin/profile.blade.php</code>، يمكنك إرجاعه من أحد الـ routes / الـ controllers في تطبيقك هكذا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'admin.profile'</span><span class="k2">, $data);</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يجب ألا تحتوي أسماء مجلدات العروض على المحرف <code dir="ltr">.</code>.</p>
+<p>يجب ألا تحتوي أسماء مجلدات الـ views على المحرف <code dir="ltr">.</code>.</p>
 </div>
 
-<h3 id="creating-the-first-available-view">إنشاء أول عرض متاح<a class="anchor" href="#creating-the-first-available-view" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>باستخدام التابع <code dir="ltr">first</code> في الواجهة الساكنة <code dir="ltr">View</code>، يمكنك إنشاء أول عرض موجود ضمن مصفوفة معيّنة من العروض. قد يفيد ذلك إذا كنت تسمح في تطبيقك أو حزمتك بتخصيص العروض أو استبدالها:</p>
+<h3 id="creating-the-first-available-view">إنشاء أول view متاح<a class="anchor" href="#creating-the-first-available-view" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>باستخدام الدالة <code dir="ltr">first</code> في الـ facade <code dir="ltr">View</code>، يمكنك إنشاء أول view موجود ضمن مصفوفة (array) معيّنة من الـ views. قد يفيد ذلك إذا كنت تسمح في تطبيقك أو الـ package بتخصيص الـ views أو استبدالها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\View</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k1"> View</span><span class="k0">::</span><span class="k3">first</span><span class="k2">([</span><span class="k4">'custom.admin'</span><span class="k2">, </span><span class="k4">'admin'</span><span class="k2">], $data);</span></span></code></pre></div>
 
-<h3 id="determining-if-a-view-exists">التحقق من وجود عرض<a class="anchor" href="#determining-if-a-view-exists" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا احتجت إلى معرفة ما إذا كان العرض موجودًا، يمكنك استخدام الواجهة الساكنة <code dir="ltr">View</code>. يُرجع التابع <code dir="ltr">exists</code> القيمة <code dir="ltr">true</code> إذا كان العرض موجودًا:</p>
+<h3 id="determining-if-a-view-exists">التحقق من وجود view<a class="anchor" href="#determining-if-a-view-exists" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا احتجت إلى معرفة ما إذا كان الـ view موجودًا، يمكنك استخدام الـ facade <code dir="ltr">View</code>. تُرجع الدالة <code dir="ltr">exists</code> القيمة <code dir="ltr">true</code> إذا كان الـ view موجودًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\View</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">View</span><span class="k0">::</span><span class="k3">exists</span><span class="k2">(</span><span class="k4">'admin.profile'</span><span class="k2">)) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="passing-data-to-views">تمرير البيانات إلى العروض<a class="anchor" href="#passing-data-to-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>كما رأيت في الأمثلة السابقة، يمكنك تمرير مصفوفة من البيانات إلى العروض لإتاحتها داخل العرض:</p>
+<h2 id="passing-data-to-views">تمرير البيانات إلى الـ views<a class="anchor" href="#passing-data-to-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>كما رأيت في الأمثلة السابقة، يمكنك تمرير مصفوفة (array) من البيانات إلى الـ views لإتاحتها داخل الـ view:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'greetings'</span><span class="k2">, [</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'Victoria'</span><span class="k2">]);</span></span></code></pre></div>
-<p>عند تمرير المعلومات بهذه الطريقة، يجب أن تكون البيانات مصفوفة من أزواج مفتاح / قيمة. وبعد تزويد العرض بالبيانات، يمكنك الوصول إلى كل قيمة داخل العرض باستخدام مفاتيحها، مثل <code dir="ltr">&lt;?php echo $name; ?></code>.</p>
-<p>بدلًا من تمرير مصفوفة بيانات كاملة إلى الدالة المساعدة <code dir="ltr">view</code>، يمكنك استخدام التابع <code dir="ltr">with</code> لإضافة البيانات إلى العرض عنصرًا عنصرًا. يُرجع التابع <code dir="ltr">with</code> نسخة من كائن العرض، بحيث يمكنك متابعة تسلسل الاستدعاءات قبل إرجاع العرض:</p>
+<p>عند تمرير المعلومات بهذه الطريقة، يجب أن تكون البيانات مصفوفة من أزواج مفتاح / قيمة. وبعد تزويد الـ view بالبيانات، يمكنك الوصول إلى كل قيمة داخل الـ view باستخدام مفاتيحها، مثل <code dir="ltr">&lt;?php echo $name; ?></code>.</p>
+<p>بدلًا من تمرير مصفوفة بيانات كاملة إلى الدالة المساعدة <code dir="ltr">view</code>، يمكنك استخدام الدالة <code dir="ltr">with</code> لإضافة البيانات إلى الـ view عنصرًا عنصرًا. تُرجع الدالة <code dir="ltr">with</code> نسخة (instance) من كائن (object) الـ view، بحيث يمكنك متابعة تسلسل الاستدعاءات قبل إرجاع الـ view:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'greeting'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'Victoria'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'occupation'</span><span class="k2">, </span><span class="k4">'Astronaut'</span><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="sharing-data-with-all-views">مشاركة البيانات مع جميع العروض<a class="anchor" href="#sharing-data-with-all-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد تحتاج أحيانًا إلى مشاركة بيانات مع جميع العروض التي يصيّرها تطبيقك. يمكنك ذلك باستخدام التابع <code dir="ltr">share</code> في الواجهة الساكنة <code dir="ltr">View</code>. وعادةً ما ينبغي وضع استدعاءات <code dir="ltr">share</code> داخل التابع <code dir="ltr">boot</code> في مزوّد الخدمة (service provider). ولك حرية إضافتها إلى الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> أو إنشاء مزوّد خدمة مستقل لاحتوائها:</p>
+<h3 id="sharing-data-with-all-views">مشاركة البيانات مع جميع الـ views<a class="anchor" href="#sharing-data-with-all-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تحتاج أحيانًا إلى مشاركة بيانات مع جميع الـ views التي يعمل تطبيقك render لها. يمكنك ذلك باستخدام الدالة <code dir="ltr">share</code> في الـ facade <code dir="ltr">View</code>. وعادةً ما ينبغي وضع استدعاءات <code dir="ltr">share</code> داخل الدالة <code dir="ltr">boot</code> في الـ service provider. ولك حرية إضافتها إلى الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> أو إنشاء service provider مستقل لاحتوائها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -156,9 +156,9 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h2 id="view-composers">مُركِّبات العروض<a class="anchor" href="#view-composers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>مُركِّبات العروض (view composers) هي دوال رد نداء (callbacks) أو توابع في أصناف تُستدعى عند تصيير العرض. إذا كانت لديك بيانات تريد ربطها بعرض ما في كل مرة يُصيَّر فيها، فيمكن لمُركِّب العرض أن يساعدك في تنظيم هذا المنطق في مكان واحد. وقد تكون مُركِّبات العروض مفيدة خصوصًا إذا كان العرض نفسه يُرجَع من عدة مسارات أو متحكّمات في تطبيقك ويحتاج دائمًا إلى بيانات معيّنة.</p>
-<p>عادةً ما تُسجَّل مُركِّبات العروض داخل أحد <a href="/php-docs-ar/docs/providers/">مزوّدي الخدمات</a> في تطبيقك. في هذا المثال، سنفترض أن الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> سيحتوي هذا المنطق.</p>
-<p>سنستخدم التابع <code dir="ltr">composer</code> في الواجهة الساكنة <code dir="ltr">View</code> لتسجيل مُركِّب العرض. لا يتضمن Laravel مجلدًا افتراضيًا لمُركِّبات العروض المبنية على الأصناف، لذا لك حرية تنظيمها كما تشاء. فمثلًا، يمكنك إنشاء المجلد <code dir="ltr">app/View/Composers</code> لاحتواء جميع مُركِّبات العروض في تطبيقك:</p>
+<p>مُركِّبات العروض (view composers) هي callbacks أو دوال في أصناف (class) تُستدعى عند عمل render للـ view. إذا كانت لديك بيانات تريد ربطها بـ view ما في كل مرة يُعمل فيها render له، فيمكن لمُركِّب العرض أن يساعدك في تنظيم هذا المنطق في مكان واحد. وقد تكون مُركِّبات العروض مفيدة خصوصًا إذا كان الـ view نفسه يُرجَع من عدة routes أو controllers في تطبيقك ويحتاج دائمًا إلى بيانات معيّنة.</p>
+<p>عادةً ما تُسجَّل مُركِّبات العروض داخل أحد <a href="/php-docs-ar/docs/providers/">الـ service providers</a> في تطبيقك. في هذا المثال، سنفترض أن الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> سيحتوي هذا المنطق.</p>
+<p>سنستخدم الدالة <code dir="ltr">composer</code> في الـ facade <code dir="ltr">View</code> لتسجيل مُركِّب العرض. لا يتضمن Laravel مجلدًا افتراضيًا لمُركِّبات العروض المبنية على الأصناف، لذا لك حرية تنظيمها كما تشاء. فمثلًا، يمكنك إنشاء المجلد <code dir="ltr">app/View/Composers</code> لاحتواء جميع مُركِّبات العروض في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -196,7 +196,7 @@
 <span class="line"><span class="k2">        });</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>الآن بعد أن سجّلنا المُركِّب، سيُنفَّذ التابع <code dir="ltr">compose</code> في الصنف <code dir="ltr">App\View\Composers\ProfileComposer</code> في كل مرة يُصيَّر فيها العرض <code dir="ltr">profile</code>. لنلقِ نظرة على مثال لصنف المُركِّب:</p>
+<p>الآن بعد أن سجّلنا المُركِّب، ستُنفَّذ الدالة <code dir="ltr">compose</code> في الصنف <code dir="ltr">App\View\Composers\ProfileComposer</code> في كل مرة يُعمل فيها render للـ view <code dir="ltr">profile</code>. لنلقِ نظرة على مثال لصنف المُركِّب:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\View\Composers</span><span class="k2">;</span></span>
@@ -221,10 +221,10 @@
 <span class="line"><span class="k2">        $view</span><span class="k0">-></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'count'</span><span class="k2">, </span><span class="k1">$this</span><span class="k0">-></span><span class="k2">users</span><span class="k0">-></span><span class="k3">count</span><span class="k2">());</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>كما ترى، تُستخرج جميع مُركِّبات العروض عبر <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a> (service container)، لذا يمكنك تحديد نوع (type-hint) أي تبعيات تحتاج إليها في الدالة البانية (constructor) الخاصة بالمُركِّب.</p>
+<p>كما ترى، تُستخرج جميع مُركِّبات العروض عبر <a href="/php-docs-ar/docs/container/">الـ service container</a>، لذا يمكنك تحديد نوع (type-hint) أي dependencies تحتاج إليها في الـ constructor الخاص بالمُركِّب.</p>
 
-<h4 id="attaching-a-composer-to-multiple-views">ربط مُركِّب بعدة عروض<a class="anchor" href="#attaching-a-composer-to-multiple-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك ربط مُركِّب عرض بعدة عروض دفعة واحدة بتمرير مصفوفة من العروض وسيطًا أول إلى التابع <code dir="ltr">composer</code>:</p>
+<h4 id="attaching-a-composer-to-multiple-views">ربط مُركِّب بعدة views<a class="anchor" href="#attaching-a-composer-to-multiple-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك ربط مُركِّب عرض (view composer) بعدة views دفعة واحدة بتمرير مصفوفة (array) من الـ views وسيطًا (argument) أول إلى الدالة <code dir="ltr">composer</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Views\Composers\MultiComposer</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\View</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -232,7 +232,7 @@
 <span class="line"><span class="k2">    [</span><span class="k4">'profile'</span><span class="k2">, </span><span class="k4">'dashboard'</span><span class="k2">],</span></span>
 <span class="line"><span class="k1">    MultiComposer</span><span class="k0">::class</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>يقبل التابع <code dir="ltr">composer</code> أيضًا المحرف <code dir="ltr">*</code> كمحرف بديل (wildcard)، مما يتيح لك ربط المُركِّب بجميع العروض:</p>
+<p>تقبل الدالة <code dir="ltr">composer</code> أيضًا المحرف <code dir="ltr">*</code> كمحرف بديل (wildcard)، مما يتيح لك ربط المُركِّب بجميع الـ views:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\View\View</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -241,37 +241,37 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h3 id="view-creators">مُنشِئات العروض<a class="anchor" href="#view-creators" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تشبه «مُنشِئات» العروض (view creators) مُركِّبات العروض كثيرًا، لكنها تُنفَّذ مباشرةً بعد إنشاء نسخة العرض، بدلًا من انتظار اللحظة التي يوشك فيها العرض أن يُصيَّر. لتسجيل مُنشِئ عرض، استخدم التابع <code dir="ltr">creator</code>:</p>
+<p>تشبه «مُنشِئات» العروض (view creators) مُركِّبات العروض (view composers) كثيرًا، لكنها تُنفَّذ مباشرةً بعد إنشاء نسخة (instance) من الـ view، بدلًا من انتظار اقتراب لحظة عمل render للـ view. لتسجيل مُنشِئ عرض، استخدم الدالة <code dir="ltr">creator</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\View\Creators\ProfileCreator</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\View</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">View</span><span class="k0">::</span><span class="k3">creator</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">, </span><span class="k1">ProfileCreator</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
 
-<h2 id="optimizing-views">تحسين العروض<a class="anchor" href="#optimizing-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>افتراضيًا، تُصرَّف (compile) عروض قوالب Blade عند الطلب. فعند تنفيذ طلب يصيّر عرضًا، يتحقق Laravel مما إذا كانت هناك نسخة مصرَّفة من العرض. وإذا كان الملف موجودًا، يتحقق بعدها مما إذا كان العرض غير المصرَّف قد عُدّل بعد النسخة المصرَّفة. وإذا كان العرض المصرَّف غير موجود، أو كان العرض غير المصرَّف قد عُدّل، يعيد Laravel تصريف العرض.</p>
-<p>قد يؤثر تصريف العروض أثناء الطلب تأثيرًا سلبيًا طفيفًا في الأداء، لذلك يوفّر Laravel أمر Artisan المسمى <code dir="ltr">view:cache</code> لتصريف جميع العروض التي يستخدمها تطبيقك مسبقًا. ولأداء أفضل، قد ترغب في تشغيل هذا الأمر ضمن عملية النشر:</p>
+<h2 id="optimizing-views">تحسين الـ views<a class="anchor" href="#optimizing-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>افتراضيًا، تُصرَّف (compile) الـ views المبنية على Blade templates عند الطلب. فعند تنفيذ طلب (request) يعمل render لـ view، يتحقق Laravel مما إذا كانت هناك نسخة مصرَّفة من الـ view. وإذا كان الملف موجودًا، يتحقق بعدها مما إذا كان الـ view غير المصرَّف قد عُدّل بعد الـ view المصرَّف. وإذا كان الـ view المصرَّف غير موجود، أو كان الـ view غير المصرَّف قد عُدّل، يعيد Laravel تصريف الـ view.</p>
+<p>قد يؤثر تصريف الـ views أثناء الطلب تأثيرًا سلبيًا طفيفًا في الأداء، لذلك يوفّر Laravel أمر Artisan المسمى <code dir="ltr">view:cache</code> لتصريف جميع الـ views التي يستخدمها تطبيقك مسبقًا. ولأداء أفضل، قد ترغب في تشغيل هذا الأمر ضمن عملية النشر:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> view:cache</span></span></code></pre></div>
-<p>يمكنك استخدام الأمر <code dir="ltr">view:clear</code> لمسح ذاكرة التخزين المؤقت للعروض:</p>
+<p>يمكنك استخدام الأمر <code dir="ltr">view:clear</code> لمسح الـ cache الخاص بالـ views:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> view:clear</span></span></code></pre></div>
 </article>
-<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/responses/"><small>السابق</small>استجابات HTTP</a><a class="next" href="/php-docs-ar/docs/blade/"><small>التالي</small>قوالب Blade</a></nav>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/responses/"><small>السابق</small>استجابات HTTP</a><a class="next" href="/php-docs-ar/docs/blade/"><small>التالي</small>الـ Blade templates</a></nav>
 </main>
 <nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
 <li><a href="#introduction">مقدمة</a>
 <ul>
-<li><a href="#writing-views-in-react-svelte-or-vue">كتابة العروض باستخدام React أو Svelte أو Vue</a></li>
+<li><a href="#writing-views-in-react-svelte-or-vue">كتابة الـ views باستخدام React أو Svelte أو Vue</a></li>
 </ul>
 </li>
-<li><a href="#creating-and-rendering-views">إنشاء العروض وتصييرها</a>
+<li><a href="#creating-and-rendering-views">إنشاء الـ views وعمل render لها</a>
 <ul>
-<li><a href="#nested-view-directories">مجلدات العروض المتداخلة</a></li>
-<li><a href="#creating-the-first-available-view">إنشاء أول عرض متاح</a></li>
-<li><a href="#determining-if-a-view-exists">التحقق من وجود عرض</a></li>
+<li><a href="#nested-view-directories">مجلدات الـ views المتداخلة</a></li>
+<li><a href="#creating-the-first-available-view">إنشاء أول view متاح</a></li>
+<li><a href="#determining-if-a-view-exists">التحقق من وجود view</a></li>
 </ul>
 </li>
-<li><a href="#passing-data-to-views">تمرير البيانات إلى العروض</a>
+<li><a href="#passing-data-to-views">تمرير البيانات إلى الـ views</a>
 <ul>
-<li><a href="#sharing-data-with-all-views">مشاركة البيانات مع جميع العروض</a></li>
+<li><a href="#sharing-data-with-all-views">مشاركة البيانات مع جميع الـ views</a></li>
 </ul>
 </li>
 <li><a href="#view-composers">مُركِّبات العروض</a>
@@ -279,12 +279,12 @@
 <li><a href="#view-creators">مُنشِئات العروض</a></li>
 </ul>
 </li>
-<li><a href="#optimizing-views">تحسين العروض</a></li>
+<li><a href="#optimizing-views">تحسين الـ views</a></li>
 </ul></div></nav>
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

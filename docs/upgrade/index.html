@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دليل الترقية | توثيق Laravel بالعربية</title>
-<meta name="description" content="يمكنك أتمتة الترقية باستخدام Laravel Boost. Boost خادم MCP رسمي يزوّد مساعد الذكاء الاصطناعي لديك بموجّهات نصية (prompts) إرشادية للترقية. بعد تثبيته في أي تطبيق Laravel…">
+<meta name="description" content="يمكنك أتمتة الترقية باستخدام Laravel Boost. Boost خادم (server) MCP رسمي يزوّد مساعد الذكاء الاصطناعي لديك بـ prompts إرشادية للترقية. بعد تثبيته في أي تطبيق Laravel 12،…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/upgrade/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/upgrade/">
 <meta property="og:title" content="دليل الترقية | توثيق Laravel بالعربية">
-<meta property="og:description" content="يمكنك أتمتة الترقية باستخدام Laravel Boost. Boost خادم MCP رسمي يزوّد مساعد الذكاء الاصطناعي لديك بموجّهات نصية (prompts) إرشادية للترقية. بعد تثبيته في أي تطبيق Laravel…">
+<meta property="og:description" content="يمكنك أتمتة الترقية باستخدام Laravel Boost. Boost خادم (server) MCP رسمي يزوّد مساعد الذكاء الاصطناعي لديك بـ prompts إرشادية للترقية. بعد تثبيته في أي تطبيق Laravel 12،…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details open><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/" aria-current="page">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details open><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/" aria-current="page">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore>مدخل</p>
 <article data-pagefind-body data-pagefind-meta="section:مدخل">
@@ -46,7 +46,7 @@
 <h2 id="high-impact-changes">تغييرات عالية التأثير<a class="anchor" href="#high-impact-changes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="content-list" markdown="1">
 <ul>
-<li><a href="#updating-dependencies">تحديث التبعيات</a></li>
+<li><a href="#updating-dependencies">تحديث الـ dependencies</a></li>
 <li><a href="#updating-the-laravel-installer">تحديث مثبّت Laravel</a></li>
 <li><a href="#request-forgery-protection">الحماية من تزوير الطلبات</a></li>
 </ul>
@@ -55,42 +55,42 @@
 <h2 id="medium-impact-changes">تغييرات متوسطة التأثير<a class="anchor" href="#medium-impact-changes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="content-list" markdown="1">
 <ul>
-<li><a href="#cache-serializable_classes-configuration">إعداد <code dir="ltr">serializable_classes</code> في التخزين المؤقت</a></li>
-<li><a href="#database-upsert-mariadb-mysql">التابع <code dir="ltr">upsert</code> في قاعدة البيانات مع MySQL أو MariaDB</a></li>
+<li><a href="#cache-serializable_classes-configuration">إعداد <code dir="ltr">serializable_classes</code> في الـ cache</a></li>
+<li><a href="#database-upsert-mariadb-mysql">الدالة <code dir="ltr">upsert</code> في قاعدة البيانات مع MySQL أو MariaDB</a></li>
 </ul>
 </div>
 
 <h2 id="low-impact-changes">تغييرات منخفضة التأثير<a class="anchor" href="#low-impact-changes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="content-list" markdown="1">
 <ul>
-<li><a href="#cache-prefixes-and-session-cookie-names">بادئات التخزين المؤقت وأسماء ملفات تعريف الارتباط للجلسة</a></li>
-<li><a href="#collection-model-serialization-restores-eager-loaded-relations">تسلسل مجموعات النماذج يستعيد العلاقات المحمّلة تحميلًا مبكرًا</a></li>
-<li><a href="#containercall-and-nullable-class-defaults">التابع <code dir="ltr">Container::call</code> والقيم الافتراضية للأصناف التي تقبل null</a></li>
-<li><a href="#domain-route-registration-precedence">أسبقية تسجيل المسارات ذات النطاق (domain)</a></li>
-<li><a href="#global-scope-removal-in-nested-where-conditions">إزالة النطاق العام في شروط where المتداخلة</a></li>
-<li><a href="#jobattempted-event-exception-payload">حمولة الاستثناء في الحدث <code dir="ltr">JobAttempted</code></a></li>
-<li><a href="#manager-extend-callback-binding">ربط دالة رد النداء في <code dir="ltr">extend</code> الخاصة بالمدير</a></li>
-<li><a href="#mysql-delete-queries-with-join-order-by-and-limit">استعلامات <code dir="ltr">DELETE</code> في MySQL مع <code dir="ltr">JOIN</code> و<code dir="ltr">ORDER BY</code> و<code dir="ltr">LIMIT</code></a></li>
-<li><a href="#pagination-bootstrap-view-names">أسماء عروض تقسيم الصفحات في Bootstrap</a></li>
-<li><a href="#polymorphic-pivot-table-name-generation">توليد اسم الجدول الوسيط للعلاقات متعددة الأشكال</a></li>
+<li><a href="#cache-prefixes-and-session-cookie-names">بادئات الـ cache وأسماء الـ session cookies</a></li>
+<li><a href="#collection-model-serialization-restores-eager-loaded-relations">الـ serialization للـ model collections يستعيد العلاقات المحمّلة بأسلوب eager</a></li>
+<li><a href="#containercall-and-nullable-class-defaults">الدالة <code dir="ltr">Container::call</code> والقيم الافتراضية للأصناف التي تقبل null</a></li>
+<li><a href="#domain-route-registration-precedence">أسبقية تسجيل الـ routes ذات النطاق</a></li>
+<li><a href="#global-scope-removal-in-nested-where-conditions">إزالة الـ global scope في شروط where المتداخلة</a></li>
+<li><a href="#jobattempted-event-exception-payload">الـ payload الخاص بالاستثناء في الحدث <code dir="ltr">JobAttempted</code></a></li>
+<li><a href="#manager-extend-callback-binding">ربط الـ callbacks في <code dir="ltr">extend</code> الخاصة بالمدير</a></li>
+<li><a href="#mysql-delete-queries-with-join-order-by-and-limit">الـ queries من نوع <code dir="ltr">DELETE</code> في MySQL مع <code dir="ltr">JOIN</code> و<code dir="ltr">ORDER BY</code> و<code dir="ltr">LIMIT</code></a></li>
+<li><a href="#pagination-bootstrap-view-names">أسماء الـ views الخاصة بالـ pagination في Bootstrap</a></li>
+<li><a href="#polymorphic-pivot-table-name-generation">توليد اسم جدول الـ pivot للعلاقات polymorphic</a></li>
 <li><a href="#queuebusy-event-property-rename">إعادة تسمية خاصية الحدث <code dir="ltr">QueueBusy</code></a></li>
-<li><a href="#session-serialization-configuration">إعداد <code dir="ltr">serialization</code> للجلسة</a></li>
-<li><a href="#str-factories-reset-between-tests">إعادة ضبط مصانع <code dir="ltr">Str</code> بين الاختبارات</a></li>
+<li><a href="#session-serialization-configuration">إعداد <code dir="ltr">serialization</code> للـ session</a></li>
+<li><a href="#str-factories-reset-between-tests">إعادة ضبط الـ factories الخاصة بـ <code dir="ltr">Str</code> بين الاختبارات</a></li>
 </ul>
 </div>
 
 <h2 id="upgrade-13.0">الترقية إلى 13.0 من 12.x<a class="anchor" href="#upgrade-13.0" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <h4>الوقت التقديري للترقية: 10 دقائق</h4>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>نحاول توثيق كل تغيير كاسر (breaking change) محتمل. ولأن بعض هذه التغييرات الكاسرة يقع في أجزاء غير شائعة من إطار العمل، فقد يؤثر جزء منها فقط على تطبيقك فعلًا. ولتوفير الوقت، يمكنك استخدام <a href="https://laravelshift.com" dir="ltr">Shift</a>. Shift خدمة يديرها المجتمع تؤتمت ترقيات Laravel.</p>
+<p>نحاول توثيق كل تغيير كاسر (breaking change) محتمل. ولأن بعض هذه التغييرات الكاسرة يقع في أجزاء غير شائعة من إطار العمل (framework)، فقد يؤثر جزء منها فقط على تطبيقك فعلًا. ولتوفير الوقت، يمكنك استخدام <a href="https://laravelshift.com" dir="ltr">Shift</a>. Shift خدمة يديرها المجتمع تؤتمت ترقيات Laravel.</p>
 </div>
 
 <h3 id="upgrading-using-ai">الترقية باستخدام الذكاء الاصطناعي<a class="anchor" href="#upgrading-using-ai" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك أتمتة الترقية باستخدام <a href="https://github.com/laravel/boost" dir="ltr">Laravel Boost</a>. Boost خادم MCP رسمي يزوّد مساعد الذكاء الاصطناعي لديك بموجّهات نصية (prompts) إرشادية للترقية. بعد تثبيته في أي تطبيق Laravel 12، استخدم أمر الشرطة المائلة <code dir="ltr">/upgrade-laravel-v13</code> في Claude Code أو Cursor أو OpenCode أو Gemini أو VS Code لبدء الترقية إلى Laravel 13. يتطلب هذا الأمر Laravel Boost بالإصدار <code dir="ltr">^2.0</code>.</p>
+<p>يمكنك أتمتة الترقية باستخدام <a href="https://github.com/laravel/boost" dir="ltr">Laravel Boost</a>. Boost خادم (server) MCP رسمي يزوّد مساعد الذكاء الاصطناعي لديك بـ prompts إرشادية للترقية. بعد تثبيته في أي تطبيق Laravel 12، استخدم أمر الشرطة المائلة <code dir="ltr">/upgrade-laravel-v13</code> في Claude Code أو Cursor أو OpenCode أو Gemini أو VS Code لبدء الترقية إلى Laravel 13. يتطلب هذا الأمر Laravel Boost بالإصدار <code dir="ltr">^2.0</code>.</p>
 
-<h3 id="updating-dependencies">تحديث التبعيات<a class="anchor" href="#updating-dependencies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="updating-dependencies">تحديث الـ dependencies<a class="anchor" href="#updating-dependencies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 <p><strong>احتمال التأثير: مرتفع</strong></p>
-<p>يجب أن تحدّث التبعيات التالية في ملف <code dir="ltr">composer.json</code> الخاص بتطبيقك:</p>
+<p>يجب أن تحدّث الـ dependencies التالية في ملف <code dir="ltr">composer.json</code> الخاص بتطبيقك:</p>
 <div class="content-list" markdown="1">
 <ul>
 <li><code dir="ltr">laravel/framework</code> إلى <code dir="ltr">^13.0</code></li>
@@ -102,18 +102,18 @@
 </div>
 
 <h3 id="updating-the-laravel-installer">تحديث مثبّت Laravel<a class="anchor" href="#updating-the-laravel-installer" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كنت تستخدم أداة سطر الأوامر الخاصة بمثبّت Laravel (Laravel installer) لإنشاء تطبيقات Laravel جديدة، فيجب أن تحدّث المثبّت ليتوافق مع Laravel 13.x.</p>
+<p>إذا كنت تستخدم أداة الـ CLI الخاصة بمثبّت Laravel (Laravel installer) لإنشاء تطبيقات Laravel جديدة، فيجب أن تحدّث المثبّت ليتوافق مع Laravel 13.x.</p>
 <p>إذا كنت قد ثبّتّ المثبّت عبر <code dir="ltr">composer global require</code>، فيمكنك تحديثه باستخدام <code dir="ltr">composer global update</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> global</span><span class="k4"> update</span><span class="k4"> laravel/installer</span></span></code></pre></div>
 <p>أو، إذا كنت تستخدم النسخة المضمّنة من مثبّت Laravel في <a href="https://herd.laravel.com" dir="ltr">Laravel Herd</a>، فيجب أن تحدّث Herd إلى أحدث إصدار.</p>
 
-<h3 id="cache">التخزين المؤقت<a class="anchor" href="#cache" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="cache">الـ cache<a class="anchor" href="#cache" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="cache-prefixes-and-session-cookie-names">بادئات التخزين المؤقت وأسماء ملفات تعريف الارتباط للجلسة<a class="anchor" href="#cache-prefixes-and-session-cookie-names" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="cache-prefixes-and-session-cookie-names">بادئات الـ cache وأسماء الـ session cookies<a class="anchor" href="#cache-prefixes-and-session-cookie-names" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>تستخدم البادئات الافتراضية لمفاتيح التخزين المؤقت وRedis في Laravel الآن لواحق مكتوبة بالشرطة (-).</p>
-<p>لن ينطبق هذا التغيير على معظم التطبيقات، لأن ملفات الإعدادات على مستوى التطبيق تعرّف هذه القيم أصلًا. ويؤثر أساسًا في التطبيقات التي تعتمد على الإعدادات الاحتياطية على مستوى إطار العمل عند غياب قيم الإعدادات المقابلة في التطبيق.</p>
-<p>إذا كان تطبيقك يعتمد على هذه القيم الافتراضية المولَّدة، فقد تتغير مفاتيح التخزين المؤقت وأسماء ملفات تعريف الارتباط للجلسة بعد الترقية:</p>
+<p>تستخدم البادئات الافتراضية لمفاتيح الـ cache وRedis في Laravel الآن لواحق مكتوبة بالشرطة (-).</p>
+<p>لن ينطبق هذا التغيير على معظم التطبيقات، لأن ملفات الإعدادات على مستوى التطبيق تعرّف هذه القيم أصلًا. ويؤثر أساسًا في التطبيقات التي تعتمد على الإعدادات الاحتياطية على مستوى إطار العمل (framework) عند غياب قيم الإعدادات المقابلة في التطبيق.</p>
+<p>إذا كان تطبيقك يعتمد على هذه القيم الافتراضية المولَّدة، فقد تتغير مفاتيح الـ cache وأسماء الـ session cookies بعد الترقية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Laravel &#x3C;= 12.x</span></span>
 <span class="line"><span class="k1">Str</span><span class="k0">::</span><span class="k3">slug</span><span class="k2">((</span><span class="k0">string</span><span class="k2">) </span><span class="k3">env</span><span class="k2">(</span><span class="k4">'APP_NAME'</span><span class="k2">, </span><span class="k4">'laravel'</span><span class="k2">), </span><span class="k4">'_'</span><span class="k2">)</span><span class="k0">.</span><span class="k4">'_cache_'</span><span class="k2">;</span></span>
 <span class="line"><span class="k1">Str</span><span class="k0">::</span><span class="k3">slug</span><span class="k2">((</span><span class="k0">string</span><span class="k2">) </span><span class="k3">env</span><span class="k2">(</span><span class="k4">'APP_NAME'</span><span class="k2">, </span><span class="k4">'laravel'</span><span class="k2">), </span><span class="k4">'_'</span><span class="k2">)</span><span class="k0">.</span><span class="k4">'_database_'</span><span class="k2">;</span></span>
@@ -125,69 +125,69 @@
 <span class="line"><span class="k1">Str</span><span class="k0">::</span><span class="k3">slug</span><span class="k2">((</span><span class="k0">string</span><span class="k2">) </span><span class="k3">env</span><span class="k2">(</span><span class="k4">'APP_NAME'</span><span class="k2">, </span><span class="k4">'laravel'</span><span class="k2">))</span><span class="k0">.</span><span class="k4">'-session'</span><span class="k2">;</span></span></code></pre></div>
 <p>للإبقاء على السلوك السابق، اضبط <code dir="ltr">CACHE_PREFIX</code> و<code dir="ltr">REDIS_PREFIX</code> و<code dir="ltr">SESSION_COOKIE</code> صراحةً في بيئتك.</p>
 
-<h4 id="store-and-repository-contracts-touch">العقدان <code dir="ltr">Store</code> و<code dir="ltr">Repository</code>: التابع <code dir="ltr">touch</code><a class="anchor" href="#store-and-repository-contracts-touch" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="store-and-repository-contracts-touch">الـ contracts <code dir="ltr">Store</code> و<code dir="ltr">Repository</code>: الدالة <code dir="ltr">touch</code><a class="anchor" href="#store-and-repository-contracts-touch" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض جدًا</strong></p>
-<p>تتضمن عقود التخزين المؤقت الآن التابع <code dir="ltr">touch</code> لتمديد مدة البقاء (TTL) للعناصر. إذا كانت لديك تنفيذات مخصصة لمخازن التخزين المؤقت، فعليك إضافة هذا التابع:</p>
+<p>تتضمن الـ contracts الخاصة بالـ cache الآن الدالة <code dir="ltr">touch</code> لتمديد الـ TTL للعناصر. إذا كانت لديك تنفيذات مخصصة للـ cache stores، فعليك إضافة هذه الدالة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Illuminate\Contracts\Cache\Store</span></span>
 <span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> touch</span><span class="k2">($key, $seconds);</span></span></code></pre></div>
 
-<h4 id="cache-serializable_classes-configuration">إعداد <code dir="ltr">serializable_classes</code> في التخزين المؤقت<a class="anchor" href="#cache-serializable_classes-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="cache-serializable_classes-configuration">إعداد <code dir="ltr">serializable_classes</code> في الـ cache<a class="anchor" href="#cache-serializable_classes-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: متوسط</strong></p>
-<p>يتضمن إعداد <code dir="ltr">cache</code> الافتراضي للتطبيق الآن الخيار <code dir="ltr">serializable_classes</code> مضبوطًا على <code dir="ltr">false</code>. يشدّد هذا سلوك فك التسلسل (unserialization) في التخزين المؤقت للمساعدة في منع هجمات سلاسل الأدوات (gadget chain) المعتمدة على فك تسلسل PHP إذا تسرّب <code dir="ltr">APP_KEY</code> الخاص بتطبيقك. إذا كان تطبيقك يخزّن كائنات PHP في ذاكرة التخزين المؤقت عمدًا، فعليك أن تسرد صراحةً الأصناف التي يجوز فك تسلسلها:</p>
+<p>يتضمن إعداد <code dir="ltr">cache</code> الافتراضي للتطبيق الآن الخيار <code dir="ltr">serializable_classes</code> مضبوطًا على <code dir="ltr">false</code>. يشدّد هذا سلوك الـ unserialization في الـ cache للمساعدة في منع هجمات سلاسل الأدوات (gadget chain) المعتمدة على deserialization في PHP إذا تسرّب <code dir="ltr">APP_KEY</code> الخاص بتطبيقك. إذا كان تطبيقك يخزّن كائنات (object) PHP في الـ cache عمدًا، فعليك أن تسرد صراحةً الأصناف (class) التي يجوز عمل unserialization لها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'serializable_classes'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    App\Data\CachedDashboardStats</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k1">    App\Support\CachedPricingSnapshot</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>إذا كان تطبيقك يعتمد سابقًا على فك تسلسل أي كائنات مخزّنة مؤقتًا دون تحديد أصنافها، فعليك نقل هذا الاستخدام إلى قوائم سماح صريحة بالأصناف أو إلى حمولات تخزين مؤقت لا تحتوي كائنات (مثل المصفوفات).</p>
+<p>إذا كان تطبيقك يعتمد سابقًا على عمل unserialization لأي كائنات محفوظة في الـ cache دون تحديد أصنافها، فعليك نقل هذا الاستخدام إلى قوائم سماح صريحة بالأصناف أو إلى payloads الـ cache التي لا تحتوي كائنات، مثل المصفوفات (array).</p>
 
-<h3 id="container">الحاوية<a class="anchor" href="#container" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="container">الـ service container<a class="anchor" href="#container" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="containercall-and-nullable-class-defaults">التابع <code dir="ltr">Container::call</code> والقيم الافتراضية للأصناف التي تقبل null<a class="anchor" href="#containercall-and-nullable-class-defaults" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="containercall-and-nullable-class-defaults">الدالة <code dir="ltr">Container::call</code> والقيم الافتراضية للأصناف التي تقبل null<a class="anchor" href="#containercall-and-nullable-class-defaults" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>تحترم <code dir="ltr">Container::call</code> الآن القيم الافتراضية للمعاملات التي نوعها صنف وتقبل null عندما لا يوجد ربط، بما يطابق سلوك الحقن عبر الدالة البانية (constructor) الذي أُدخل في Laravel 12:</p>
+<p>تحترم <code dir="ltr">Container::call</code> الآن القيم الافتراضية للمعاملات (parameter) التي نوعها صنف (class) وتقبل null عندما لا يوجد binding، بما يطابق سلوك الحقن عبر الـ constructor الذي أُدخل في Laravel 12:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$container</span><span class="k0">-></span><span class="k3">call</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k0">?</span><span class="k1">Carbon</span><span class="k2"> $date </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $date;</span></span>
 <span class="line"><span class="k2">});</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// Laravel &#x3C;= 12.x: Carbon instance</span></span>
 <span class="line"><span class="k5">// Laravel >= 13.x: null</span></span></code></pre></div>
-<p>إذا كان منطق حقن استدعاء التوابع لديك يعتمد على السلوك السابق، فقد تحتاج إلى تحديثه.</p>
+<p>إذا كان منطق حقن استدعاء الدوال لديك يعتمد على السلوك السابق، فقد تحتاج إلى تحديثه.</p>
 
-<h3 id="contracts">العقود<a class="anchor" href="#contracts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="contracts">الـ contracts<a class="anchor" href="#contracts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="dispatcher-contract-dispatchafterresponse">العقد <code dir="ltr">Dispatcher</code>: التابع <code dir="ltr">dispatchAfterResponse</code><a class="anchor" href="#dispatcher-contract-dispatchafterresponse" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="dispatcher-contract-dispatchafterresponse">الـ contract <code dir="ltr">Dispatcher</code>: الدالة <code dir="ltr">dispatchAfterResponse</code><a class="anchor" href="#dispatcher-contract-dispatchafterresponse" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض جدًا</strong></p>
-<p>يتضمن العقد <code dir="ltr">Illuminate\Contracts\Bus\Dispatcher</code> الآن التابع <code dir="ltr">dispatchAfterResponse($command, $handler = null)</code>.</p>
-<p>إذا كان لديك تنفيذ مخصص للمرسِل (dispatcher)، فأضف هذا التابع إلى صنفك.</p>
+<p>يتضمن الـ contract <code dir="ltr">Illuminate\Contracts\Bus\Dispatcher</code> الآن الدالة <code dir="ltr">dispatchAfterResponse($command, $handler = null)</code>.</p>
+<p>إذا كان لديك تنفيذ مخصص للمرسِل (dispatcher)، فأضف هذه الدالة إلى صنفك (class).</p>
 
-<h4 id="responsefactory-contract-eventstream">العقد <code dir="ltr">ResponseFactory</code>: التابع <code dir="ltr">eventStream</code><a class="anchor" href="#responsefactory-contract-eventstream" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="responsefactory-contract-eventstream">الـ contract <code dir="ltr">ResponseFactory</code>: الدالة <code dir="ltr">eventStream</code><a class="anchor" href="#responsefactory-contract-eventstream" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض جدًا</strong></p>
-<p>يتضمن العقد <code dir="ltr">Illuminate\Contracts\Routing\ResponseFactory</code> الآن توقيع التابع <code dir="ltr">eventStream</code>.</p>
-<p>إذا كان لديك تنفيذ مخصص لهذا العقد، فعليك إضافة هذا التابع.</p>
+<p>يتضمن الـ contract <code dir="ltr">Illuminate\Contracts\Routing\ResponseFactory</code> الآن توقيع الدالة <code dir="ltr">eventStream</code>.</p>
+<p>إذا كان لديك تنفيذ مخصص لهذا الـ contract، فعليك إضافة هذه الدالة.</p>
 
-<h4 id="mustverifyemail-contract-markemailasunverified">العقد <code dir="ltr">MustVerifyEmail</code>: التابع <code dir="ltr">markEmailAsUnverified</code><a class="anchor" href="#mustverifyemail-contract-markemailasunverified" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="mustverifyemail-contract-markemailasunverified">الـ contract <code dir="ltr">MustVerifyEmail</code>: الدالة <code dir="ltr">markEmailAsUnverified</code><a class="anchor" href="#mustverifyemail-contract-markemailasunverified" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض جدًا</strong></p>
-<p>يتضمن العقد <code dir="ltr">Illuminate\Contracts\Auth\MustVerifyEmail</code> الآن التابع <code dir="ltr">markEmailAsUnverified()</code>.</p>
-<p>إذا كنت توفّر تنفيذًا مخصصًا لهذا العقد، فأضف هذا التابع ليبقى متوافقًا.</p>
+<p>يتضمن الـ contract <code dir="ltr">Illuminate\Contracts\Auth\MustVerifyEmail</code> الآن الدالة <code dir="ltr">markEmailAsUnverified()</code>.</p>
+<p>إذا كنت توفّر تنفيذًا مخصصًا لهذا الـ contract، فأضف هذه الدالة ليبقى متوافقًا.</p>
 
 <h3 id="database">قاعدة البيانات<a class="anchor" href="#database" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="database-upsert-mariadb-mysql">التابع <code dir="ltr">upsert</code> في قاعدة البيانات مع MySQL أو MariaDB<a class="anchor" href="#database-upsert-mariadb-mysql" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="database-upsert-mariadb-mysql">الدالة <code dir="ltr">upsert</code> في قاعدة البيانات مع MySQL أو MariaDB<a class="anchor" href="#database-upsert-mariadb-mysql" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: متوسط</strong></p>
 <p>يتحقق Laravel الآن من أن المستدعي يوفّر قيمة غير فارغة للوسيط <code dir="ltr">uniqueBy</code>، ويرمي الاستثناء <code dir="ltr">InvalidArgumentException</code> بدلًا من توليد SQL غير صالح.</p>
-<p>مع أن مشغّلي (drivers) قواعد البيانات MariaDB وMySQL يتجاهلان قيمة <code dir="ltr">uniqueBy</code> ويستخدمان دائمًا الفهارس الأساسية والفريدة للجدول لاكتشاف السجلات الموجودة، فإن التحقق يظل ساريًا. وسيُرمى الاستثناء <code dir="ltr">InvalidArgumentException</code> إذا كانت <code dir="ltr">uniqueBy</code> فارغة.</p>
+<p>مع أن الـ drivers الخاصة بقواعد البيانات MariaDB وMySQL تتجاهل قيمة <code dir="ltr">uniqueBy</code> وتستخدم دائمًا الفهارس (index) الأساسية والفريدة للجدول لاكتشاف السجلات الموجودة، فإن التحقق (validation) يظل ساريًا. وسيُرمى الاستثناء <code dir="ltr">InvalidArgumentException</code> إذا كانت <code dir="ltr">uniqueBy</code> فارغة.</p>
 
-<h4 id="mysql-delete-queries-with-join-order-by-and-limit">استعلامات <code dir="ltr">DELETE</code> في MySQL مع <code dir="ltr">JOIN</code> و<code dir="ltr">ORDER BY</code> و<code dir="ltr">LIMIT</code><a class="anchor" href="#mysql-delete-queries-with-join-order-by-and-limit" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="mysql-delete-queries-with-join-order-by-and-limit">الـ queries من نوع <code dir="ltr">DELETE</code> في MySQL مع <code dir="ltr">JOIN</code> و<code dir="ltr">ORDER BY</code> و<code dir="ltr">LIMIT</code><a class="anchor" href="#mysql-delete-queries-with-join-order-by-and-limit" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>صار Laravel يصرّف (compile) استعلامات <code dir="ltr">DELETE ... JOIN</code> كاملةً بما فيها <code dir="ltr">ORDER BY</code> و<code dir="ltr">LIMIT</code> في صياغة MySQL.</p>
-<p>في الإصدارات السابقة، كان من الممكن تجاهل العبارتين <code dir="ltr">ORDER BY</code> / <code dir="ltr">LIMIT</code> بصمت في عمليات الحذف المرتبطة بـjoin. أما في Laravel 13 فتُضمَّن هاتان العبارتان في SQL المولَّد. ونتيجة لذلك، قد ترمي محركات قواعد البيانات التي لا تدعم هذه الصياغة (MySQL، وMariaDB قبل الإصدار 11.8.1) الآن الاستثناء <code dir="ltr">QueryException</code> بدلًا من تنفيذ حذف غير محدود.</p>
+<p>صار Laravel يصرّف (compile) الـ queries <code dir="ltr">DELETE ... JOIN</code> كاملةً بما فيها <code dir="ltr">ORDER BY</code> و<code dir="ltr">LIMIT</code> في صياغة (syntax) MySQL.</p>
+<p>في الإصدارات السابقة، كان من الممكن تجاهل العبارتين <code dir="ltr">ORDER BY</code> / <code dir="ltr">LIMIT</code> بصمت في عمليات الحذف المرتبطة بـ join. أما في Laravel 13 فتُضمَّن هاتان العبارتان في SQL المولَّد. ونتيجة لذلك، قد ترمي محركات قواعد البيانات التي لا تدعم هذه الصياغة (MySQL، وMariaDB قبل الإصدار 11.8.1) الآن الاستثناء <code dir="ltr">QueryException</code> بدلًا من تنفيذ حذف غير محدود.</p>
 
 <h3 id="eloquent"><bdi dir="ltr">Eloquent</bdi><a class="anchor" href="#eloquent" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="model-booting-and-nested-instantiation">إقلاع النموذج والإنشاء المتداخل للنسخ<a class="anchor" href="#model-booting-and-nested-instantiation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="model-booting-and-nested-instantiation">إقلاع الـ model والإنشاء المتداخل للنسخ<a class="anchor" href="#model-booting-and-nested-instantiation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض جدًا</strong></p>
-<p>لم يعد مسموحًا بإنشاء نسخة جديدة من نموذج بينما هذا النموذج لا يزال في طور الإقلاع (booting)، ويُرمى الآن الاستثناء <code dir="ltr">LogicException</code>.</p>
-<p>يؤثر هذا في الشيفرة التي تنشئ نسخ نماذج من داخل توابع <code dir="ltr">boot</code> في النموذج أو توابع <code dir="ltr">boot*</code> في السمات (traits):</p>
+<p>لم يعد مسموحًا بإنشاء نسخة (instance) جديدة من الـ model بينما لا يزال هذا الـ model في طور الإقلاع (booting)، ويُرمى الآن الاستثناء <code dir="ltr">LogicException</code>.</p>
+<p>يؤثر هذا في الشيفرة التي تنشئ نسخًا من الـ models من داخل دوال <code dir="ltr">boot</code> في الـ model أو دوال <code dir="ltr">boot*</code> في الـ traits:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">protected</span><span class="k0"> static</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span></span>
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    parent::</span><span class="k3">boot</span><span class="k2">();</span></span>
@@ -195,26 +195,26 @@
 <span class="line"><span class="k5">    // No longer allowed during booting...</span></span>
 <span class="line"><span class="k2">    (</span><span class="k0">new</span><span class="k0"> static</span><span class="k2">())</span><span class="k0">-></span><span class="k3">getTable</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>انقل هذا المنطق خارج دورة الإقلاع لتجنب الإقلاع المتداخل.</p>
+<p>انقل هذا المنطق خارج دورة الإقلاع لتجنب الإقلاع المتداخل (nested).</p>
 
-<h4 id="polymorphic-pivot-table-name-generation">توليد اسم الجدول الوسيط للعلاقات متعددة الأشكال<a class="anchor" href="#polymorphic-pivot-table-name-generation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="polymorphic-pivot-table-name-generation">توليد اسم جدول الـ pivot للعلاقات polymorphic<a class="anchor" href="#polymorphic-pivot-table-name-generation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>عندما تُستنتج أسماء الجداول لنماذج الجداول الوسيطة (pivot) متعددة الأشكال التي تستخدم أصناف نماذج وسيطة مخصصة، يولّد Laravel الآن أسماء بصيغة الجمع.</p>
-<p>إذا كان تطبيقك يعتمد على الأسماء المفردة المستنتجة سابقًا لجداول morph الوسيطة ويستخدم أصنافًا وسيطة مخصصة، فعليك تعريف اسم الجدول صراحةً في نموذجك الوسيط.</p>
+<p>عندما تُستنتج أسماء الجداول للـ pivot models في العلاقات polymorphic التي تستخدم أصناف (class) pivot models مخصصة، يولّد Laravel الآن أسماء بصيغة الجمع.</p>
+<p>إذا كان تطبيقك يعتمد على الأسماء المفردة المستنتجة سابقًا لجداول morph pivot ويستخدم أصناف pivot مخصصة، فعليك تعريف اسم الجدول صراحةً في الـ pivot model.</p>
 
-<h4 id="collection-model-serialization-restores-eager-loaded-relations">تسلسل مجموعات النماذج يستعيد العلاقات المحمّلة تحميلًا مبكرًا<a class="anchor" href="#collection-model-serialization-restores-eager-loaded-relations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="collection-model-serialization-restores-eager-loaded-relations">الـ serialization للـ model collections يستعيد العلاقات المحمّلة بأسلوب eager<a class="anchor" href="#collection-model-serialization-restores-eager-loaded-relations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>عندما تُسلسَل مجموعات نماذج Eloquent (collections) وتُستعاد (كما في المهام المضافة إلى قائمة الانتظار)، تُستعاد الآن العلاقات المحمّلة تحميلًا مبكرًا (eager loading) لنماذج المجموعة.</p>
-<p>إذا كانت شيفرتك تعتمد على عدم وجود العلاقات بعد فك التسلسل، فقد تحتاج إلى تعديل هذا المنطق.</p>
+<p>عندما يُعمل serialization للـ model collections الخاصة بـ Eloquent وتُستعاد (كما في الـ jobs المضافة إلى الـ queue)، تُستعاد الآن العلاقات (relationship) المحمّلة بأسلوب eager للـ models الموجودة في الـ collection.</p>
+<p>إذا كانت شيفرتك تعتمد على عدم وجود العلاقات بعد deserialization، فقد تحتاج إلى تعديل هذا المنطق.</p>
 
 <h3 id="http-client">عميل HTTP<a class="anchor" href="#http-client" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="http-client-response-throw-and-throwif-signatures">توقيعا <code dir="ltr">Response::throw</code> و<code dir="ltr">throwIf</code> في عميل HTTP<a class="anchor" href="#http-client-response-throw-and-throwif-signatures" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض جدًا</strong></p>
-<p>تصرّح توابع استجابة عميل HTTP الآن بمعاملات دوال رد النداء (callbacks) في توقيعات التوابع:</p>
+<p>تصرّح دوال استجابة (response) عميل (client) HTTP الآن بمعاملات (parameter) الـ callbacks في توقيعات الدوال:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> throw</span><span class="k2">($callback </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">);</span></span>
 <span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> throwIf</span><span class="k2">($condition, $callback </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">);</span></span></code></pre></div>
-<p>إذا كنت تتجاوز (override) هذه التوابع في أصناف استجابة مخصصة، فتأكد من توافق توقيعات توابعك.</p>
+<p>إذا كنت تتجاوز (override) هذه الدوال في أصناف (class) استجابة مخصصة، فتأكد من توافق توقيعات دوالك.</p>
 
 <h3 id="notifications">الإشعارات<a class="anchor" href="#notifications" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
@@ -226,34 +226,34 @@
 <span class="line"><span></span></span>
 <span class="line"><span>// Laravel >= 13.x</span></span>
 <span class="line"><span>Reset your password</span></span></code></pre></div>
-<p>إذا كانت اختباراتك أو تأكيداتها (assertions) أو تجاوزاتك للترجمة تعتمد على النص الافتراضي السابق، فحدّثها وفقًا لذلك.</p>
+<p>إذا كانت اختباراتك أو الـ assertions الخاصة بها أو تجاوزاتك للترجمة تعتمد على النص الافتراضي السابق، فحدّثها وفقًا لذلك.</p>
 
-<h4 id="queued-notifications-and-missing-models">الإشعارات المضافة إلى قائمة الانتظار والنماذج المفقودة<a class="anchor" href="#queued-notifications-and-missing-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="queued-notifications-and-missing-models">الإشعارات المضافة إلى الـ queue والـ models المفقودة<a class="anchor" href="#queued-notifications-and-missing-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض جدًا</strong></p>
-<p>تحترم الإشعارات المضافة إلى قائمة الانتظار الآن السمة <code dir="ltr">#[DeleteWhenMissingModels]</code> والخاصية <code dir="ltr">$deleteWhenMissingModels</code> المعرّفتين في صنف الإشعار.</p>
-<p>في الإصدارات السابقة، كان من الممكن أن تتسبب النماذج المفقودة في فشل مهام الإشعارات المضافة إلى قائمة الانتظار في حالات كنت تتوقع فيها حذفها.</p>
+<p>تحترم الإشعارات المضافة إلى الـ queue الآن السمة <code dir="ltr">#[DeleteWhenMissingModels]</code> والخاصية <code dir="ltr">$deleteWhenMissingModels</code> المعرّفتين في صنف (class) الإشعار.</p>
+<p>في الإصدارات السابقة، كان من الممكن أن تتسبب الـ models المفقودة في فشل الـ jobs الخاصة بالإشعارات المضافة إلى الـ queue في حالات كنت تتوقع فيها حذفها.</p>
 
-<h3 id="queue">قائمة الانتظار<a class="anchor" href="#queue" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="queue">الـ queue<a class="anchor" href="#queue" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="jobattempted-event-exception-payload">حمولة الاستثناء في الحدث <code dir="ltr">JobAttempted</code><a class="anchor" href="#jobattempted-event-exception-payload" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="jobattempted-event-exception-payload">الـ payload الخاص بالاستثناء في الحدث <code dir="ltr">JobAttempted</code><a class="anchor" href="#jobattempted-event-exception-payload" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>يتيح الحدث <code dir="ltr">Illuminate\Queue\Events\JobAttempted</code> الآن كائن الاستثناء (أو <code dir="ltr">null</code>) عبر <code dir="ltr">$exception</code>، بدلًا من الخاصية المنطقية السابقة <code dir="ltr">$exceptionOccurred</code>:</p>
+<p>يتيح الحدث (event) <code dir="ltr">Illuminate\Queue\Events\JobAttempted</code> الآن كائن (object) الاستثناء (exception)، أو <code dir="ltr">null</code>، عبر <code dir="ltr">$exception</code>، بدلًا من الخاصية (property) المنطقية (boolean) السابقة <code dir="ltr">$exceptionOccurred</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Laravel &#x3C;= 12.x</span></span>
 <span class="line"><span class="k2">$event</span><span class="k0">-></span><span class="k2">exceptionOccurred;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// Laravel >= 13.x</span></span>
 <span class="line"><span class="k2">$event</span><span class="k0">-></span><span class="k2">exception;</span></span></code></pre></div>
-<p>إذا كنت تستمع إلى هذا الحدث، فحدّث شيفرة المستمع وفقًا لذلك.</p>
+<p>إذا كنت تستمع إلى هذا الحدث، فحدّث شيفرة الـ listener وفقًا لذلك.</p>
 
 <h4 id="queuebusy-event-property-rename">إعادة تسمية خاصية الحدث <code dir="ltr">QueueBusy</code><a class="anchor" href="#queuebusy-event-property-rename" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>أُعيدت تسمية الخاصية <code dir="ltr">$connection</code> في الحدث <code dir="ltr">Illuminate\Queue\Events\QueueBusy</code> إلى <code dir="ltr">$connectionName</code> للاتساق مع أحداث قائمة الانتظار الأخرى.</p>
-<p>إذا كانت شيفرة المستمعين لديك تشير إلى <code dir="ltr">$connection</code>، فحدّثها لتستخدم <code dir="ltr">$connectionName</code>.</p>
+<p>أُعيدت تسمية الخاصية <code dir="ltr">$connection</code> في الحدث <code dir="ltr">Illuminate\Queue\Events\QueueBusy</code> إلى <code dir="ltr">$connectionName</code> للاتساق مع أحداث (event) الـ queue الأخرى.</p>
+<p>إذا كانت شيفرة الـ listeners لديك تشير إلى <code dir="ltr">$connection</code>، فحدّثها لتستخدم <code dir="ltr">$connectionName</code>.</p>
 
-<h4 id="queue-contract-method-additions">توابع جديدة في العقد <code dir="ltr">Queue</code><a class="anchor" href="#queue-contract-method-additions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="queue-contract-method-additions">دوال جديدة في الـ contract <code dir="ltr">Queue</code><a class="anchor" href="#queue-contract-method-additions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض جدًا</strong></p>
-<p>يتضمن العقد <code dir="ltr">Illuminate\Contracts\Queue\Queue</code> الآن توابع لفحص حجم قائمة الانتظار كانت مصرَّحًا بها سابقًا في تعليقات docblock فقط.</p>
-<p>إذا كانت لديك مشغّلات قوائم انتظار مخصصة تنفّذ هذا العقد، فأضف إليها تنفيذات لما يلي:</p>
+<p>يتضمن الـ contract <code dir="ltr">Illuminate\Contracts\Queue\Queue</code> الآن دوالًا لفحص حجم الـ queue كانت مصرَّحًا بها سابقًا في تعليقات docblock فقط.</p>
+<p>إذا كانت لديك تنفيذات مخصصة للـ queue drivers لهذا الـ contract، فأضف إليها تنفيذات لما يلي:</p>
 <div class="content-list" markdown="1">
 <ul>
 <li><code dir="ltr">pendingSize</code></li>
@@ -263,34 +263,34 @@
 </ul>
 </div>
 
-<h3 id="routing">التوجيه<a class="anchor" href="#routing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="routing">الـ routing<a class="anchor" href="#routing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="domain-route-registration-precedence">أسبقية تسجيل المسارات ذات النطاق (domain)<a class="anchor" href="#domain-route-registration-precedence" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="domain-route-registration-precedence">أسبقية تسجيل الـ routes ذات النطاق<a class="anchor" href="#domain-route-registration-precedence" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>تُعطى المسارات التي تحدد نطاقًا (domain) صراحةً الأولوية الآن على المسارات غير المحددة لنطاق عند مطابقة المسارات.</p>
-<p>يتيح هذا للمسارات الشاملة للنطاقات الفرعية أن تعمل بشكل متسق حتى لو سُجّلت مسارات بلا نطاق قبلها. إذا كان تطبيقك يعتمد على أسبقية التسجيل السابقة بين المسارات ذات النطاق والمسارات بلا نطاق، فراجع سلوك مطابقة المسارات.</p>
+<p>تُعطى الـ routes التي تحدد نطاقًا (domain) صراحةً الأولوية الآن على الـ routes غير المحددة لنطاق عند مطابقة الـ routes.</p>
+<p>يتيح هذا للـ routes الشاملة للنطاقات الفرعية أن تعمل بشكل متسق حتى لو سُجّلت routes بلا نطاق قبلها. إذا كان تطبيقك يعتمد على أسبقية التسجيل السابقة بين الـ routes ذات النطاق والـ routes بلا نطاق، فراجع سلوك مطابقة الـ routes.</p>
 
-<h3 id="session">الجلسة<a class="anchor" href="#session" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="session">الـ session<a class="anchor" href="#session" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="session-serialization-configuration">إعداد <code dir="ltr">serialization</code> للجلسة<a class="anchor" href="#session-serialization-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="session-serialization-configuration">إعداد <code dir="ltr">serialization</code> للـ session<a class="anchor" href="#session-serialization-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>للمساعدة في منع هجمات سلاسل الأدوات المعتمدة على فك تسلسل PHP، يضبط الهيكل الافتراضي للتطبيق الآن الخيار <code dir="ltr">serialization</code> للجلسة على <code dir="ltr">json</code> في الملف <code dir="ltr">config/session.php</code>.</p>
-<p>إذا كنت ترقّي تطبيقًا موجودًا وتزامن ملفات إعداداتك مع هيكل Laravel 13، فإن تغيير هذه القيمة من <code dir="ltr">php</code> إلى <code dir="ltr">json</code> سيُبطل جميع جلسات المستخدمين النشطة.</p>
-<p>وإذا أردت الحفاظ على الجلسات النشطة بسلاسة أثناء الترقية، فتأكد من بقاء هذه القيمة <code dir="ltr">php</code>. أما إذا كان تطبيقك لا يخزّن كائنات PHP في الجلسة وكنت مرتاحًا لإلزام مستخدميك بتسجيل الدخول من جديد، فنوصي بتغيير القيمة إلى <code dir="ltr">json</code> لتحسين الأمان.</p>
+<p>للمساعدة في منع هجمات سلاسل الأدوات (gadget chain) المعتمدة على deserialization في PHP، يضبط الهيكل الافتراضي للتطبيق الآن الخيار <code dir="ltr">serialization</code> للـ session على <code dir="ltr">json</code> في الملف <code dir="ltr">config/session.php</code>.</p>
+<p>إذا كنت ترقّي تطبيقًا موجودًا وتزامن ملفات إعداداتك مع هيكل Laravel 13، فإن تغيير هذه القيمة من <code dir="ltr">php</code> إلى <code dir="ltr">json</code> سيُبطل جميع الـ sessions النشطة للمستخدمين.</p>
+<p>وإذا أردت الحفاظ على الـ sessions النشطة بسلاسة أثناء الترقية، فتأكد من بقاء هذه القيمة <code dir="ltr">php</code>. أما إذا كان تطبيقك لا يخزّن كائنات (object) PHP في الـ session وكنت مرتاحًا لإلزام مستخدميك بتسجيل الدخول من جديد، فنوصي بتغيير القيمة إلى <code dir="ltr">json</code> لتحسين الأمان.</p>
 
 <h3 id="scheduling">الجدولة<a class="anchor" href="#scheduling" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="withscheduling-registration-timing">توقيت التسجيل في <code dir="ltr">withScheduling</code><a class="anchor" href="#withscheduling-registration-timing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض جدًا</strong></p>
-<p>تُؤجَّل الآن الجداول المسجّلة عبر <code dir="ltr">ApplicationBuilder::withScheduling()</code> إلى أن يُستخرج <code dir="ltr">Schedule</code> من الحاوية.</p>
-<p>إذا كان تطبيقك يعتمد على توقيت تسجيل الجدول الفوري أثناء تهيئة التطبيق (bootstrap)، فقد تحتاج إلى تعديل هذا المنطق.</p>
+<p>تُؤجَّل الآن الجداول المسجّلة عبر <code dir="ltr">ApplicationBuilder::withScheduling()</code> إلى أن يُستخرج <code dir="ltr">Schedule</code> من الـ service container.</p>
+<p>إذا كان تطبيقك يعتمد على توقيت تسجيل الجدول الفوري أثناء عمل bootstrap للتطبيق، فقد تحتاج إلى تعديل هذا المنطق.</p>
 
 <h3 id="security">الأمان<a class="anchor" href="#security" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="request-forgery-protection">الحماية من تزوير الطلبات<a class="anchor" href="#request-forgery-protection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: مرتفع</strong></p>
-<p>أُعيدت تسمية برمجية CSRF الوسيطة (middleware) في Laravel من <code dir="ltr">VerifyCsrfToken</code> إلى <code dir="ltr">PreventRequestForgery</code>، وصارت تتضمن التحقق من مصدر الطلب باستخدام الترويسة <code dir="ltr">Sec-Fetch-Site</code>.</p>
-<p>ما زال <code dir="ltr">VerifyCsrfToken</code> و<code dir="ltr">ValidateCsrfToken</code> موجودَين بوصفهما اسمين مستعارين مهملين، لكن ينبغي تحديث الإشارات المباشرة إليهما لتستخدم <code dir="ltr">PreventRequestForgery</code>، خصوصًا عند استثناء البرمجية الوسيطة في الاختبارات أو في تعريفات المسارات:</p>
+<p>أُعيدت تسمية الـ middleware الخاص بـ CSRF في Laravel من <code dir="ltr">VerifyCsrfToken</code> إلى <code dir="ltr">PreventRequestForgery</code>، وصار يتضمن التحقق من مصدر الطلب (request) باستخدام الـ header <code dir="ltr">Sec-Fetch-Site</code>.</p>
+<p>ما زال <code dir="ltr">VerifyCsrfToken</code> و<code dir="ltr">ValidateCsrfToken</code> موجودَين بوصفهما اسمين مستعارين (alias) مهملين (deprecated)، لكن ينبغي تحديث الإشارات المباشرة إليهما لتستخدم <code dir="ltr">PreventRequestForgery</code>، خصوصًا عند استثناء الـ middleware في الاختبارات أو في تعريفات الـ routes:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Http\Middleware\PreventRequestForgery</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Http\Middleware\VerifyCsrfToken</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -299,43 +299,43 @@
 <span class="line"></span>
 <span class="line"><span class="k5">// Laravel >= 13.x</span></span>
 <span class="line"><span class="k0">-></span><span class="k3">withoutMiddleware</span><span class="k2">([</span><span class="k1">PreventRequestForgery</span><span class="k0">::class</span><span class="k2">]);</span></span></code></pre></div>
-<p>وتوفّر واجهة إعداد البرمجيات الوسيطة الآن أيضًا التابع <code dir="ltr">preventRequestForgery(...)</code>.</p>
+<p>ويوفّر الـ API الخاص بإعداد الـ middleware الآن أيضًا الدالة <code dir="ltr">preventRequestForgery(...)</code>.</p>
 
-<h3 id="support">المكوّن Support<a class="anchor" href="#support" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="support">الـ component Support<a class="anchor" href="#support" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="manager-extend-callback-binding">ربط دالة رد النداء في <code dir="ltr">extend</code> الخاصة بالمدير<a class="anchor" href="#manager-extend-callback-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="manager-extend-callback-binding">ربط الـ callbacks في <code dir="ltr">extend</code> الخاصة بالمدير<a class="anchor" href="#manager-extend-callback-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>تُربط الآن الدوال المغلقة (closures) الخاصة بالمشغّلات المخصصة والمسجّلة عبر توابع <code dir="ltr">extend</code> في المدير (manager) بنسخة المدير.</p>
-<p>إذا كنت تعتمد سابقًا على كائن آخر مربوط (مثل نسخة مزوّد الخدمة) على أنه <code dir="ltr">$this</code> داخل دوال رد النداء هذه، فعليك نقل هذه القيم إلى المتغيرات الملتقَطة في الدالة المغلقة باستخدام <code dir="ltr">use (...)</code>.</p>
+<p>تُربط الآن الـ closures الخاصة بالـ drivers المخصصة والمسجّلة عبر دوال <code dir="ltr">extend</code> في المدير (manager) بنسخة (instance) المدير.</p>
+<p>إذا كنت تعتمد سابقًا على كائن (object) آخر مربوط (مثل نسخة الـ service provider) على أنه <code dir="ltr">$this</code> داخل هذه الـ callbacks، فعليك نقل هذه القيم إلى المتغيرات الملتقَطة في الـ closure باستخدام <code dir="ltr">use (...)</code>.</p>
 
-<h4 id="str-factories-reset-between-tests">إعادة ضبط مصانع <code dir="ltr">Str</code> بين الاختبارات<a class="anchor" href="#str-factories-reset-between-tests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="str-factories-reset-between-tests">إعادة ضبط الـ factories الخاصة بـ <code dir="ltr">Str</code> بين الاختبارات<a class="anchor" href="#str-factories-reset-between-tests" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>يعيد Laravel الآن ضبط مصانع <code dir="ltr">Str</code> المخصصة عند إنهاء الاختبار.</p>
-<p>إذا كانت اختباراتك تعتمد على بقاء مصانع UUID / ULID / السلاسل النصية العشوائية المخصصة بين توابع الاختبار، فعليك ضبطها في كل اختبار معني أو في خطاف الإعداد.</p>
+<p>يعيد Laravel الآن ضبط الـ factories الخاصة بـ <code dir="ltr">Str</code> عند إنهاء الاختبار.</p>
+<p>إذا كانت اختباراتك تعتمد على بقاء الـ factories المخصصة لـ UUID / ULID / السلاسل النصية (string) العشوائية بين دوال الاختبار، فعليك ضبطها في كل اختبار معني أو في hook الإعداد.</p>
 
-<h4 id="jsfrom-uses-unescaped-unicode-by-default">التابع <code dir="ltr">Js::from</code> يستخدم Unicode غير مهرَّب افتراضيًا<a class="anchor" href="#jsfrom-uses-unescaped-unicode-by-default" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="jsfrom-uses-unescaped-unicode-by-default">الدالة <code dir="ltr">Js::from</code> تستخدم Unicode غير مهرَّب افتراضيًا<a class="anchor" href="#jsfrom-uses-unescaped-unicode-by-default" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض جدًا</strong></p>
 <p>يستخدم <code dir="ltr">Illuminate\Support\Js::from</code> الآن <code dir="ltr">JSON_UNESCAPED_UNICODE</code> افتراضيًا.</p>
-<p>إذا كانت اختباراتك أو مقارنات مخرجات الواجهة الأمامية تعتمد على متتاليات Unicode المهرَّبة (مثل <code dir="ltr">\u00e8</code>)، فحدّث توقعاتك.</p>
+<p>إذا كانت اختباراتك أو مقارنات مخرجات الـ frontend تعتمد على متتاليات Unicode المهرَّبة (مثل <code dir="ltr">\u00e8</code>)، فحدّث توقعاتك.</p>
 
 <h3 id="utilities">الأدوات المساعدة<a class="anchor" href="#utilities" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="symfony-polyfill">حزمة Symfony PHP 8.5 Polyfill وتعارض الدوال العامة<a class="anchor" href="#symfony-polyfill" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="symfony-polyfill">الـ package Symfony PHP 8.5 Polyfill وتعارض الدوال العامة<a class="anchor" href="#symfony-polyfill" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>يُدخل Laravel 13 تبعية على <code dir="ltr">symfony/polyfill-php85</code>. في إصدارات PHP الأقدم من 8.5، تعرّف هذه الحزمة دوال عامة مثل <code dir="ltr">array_first()</code> و<code dir="ltr">array_last()</code> ما لم تكن معرّفة مسبقًا أثناء تهيئة التطبيق (bootstrap).</p>
-<p>قد تتعارض هذه الدوال مع حزم الدوال المساعدة القديمة مثل <code dir="ltr">laravel/helpers</code> أو مع دوال مساعدة عامة مخصصة تحمل الأسماء نفسها. فمثلًا، كانت الدالة المساعدة القديمة <code dir="ltr">array_first()</code> تقبل دالة رد نداء لإرجاع أول عنصر مطابق، بينما لا تُرجع نسخة الـpolyfill إلا أول عنصر في المصفوفة.</p>
-<p>لتجنب التعارض وضمان سلوك متسق عبر إصدارات PHP، ننصحك باستخدام توابع <code dir="ltr">Illuminate\Support\Arr</code>:</p>
+<p>يُدخل Laravel 13 dependency على <code dir="ltr">symfony/polyfill-php85</code>. في إصدارات PHP الأقدم من 8.5، يعرّف هذا الـ package دوال (function) عامة مثل <code dir="ltr">array_first()</code> و<code dir="ltr">array_last()</code> ما لم تكن معرّفة مسبقًا أثناء عمل bootstrap.</p>
+<p>قد تتعارض هذه الدوال مع الـ packages القديمة للدوال المساعدة مثل <code dir="ltr">laravel/helpers</code> أو مع دوال مساعدة عامة مخصصة تحمل الأسماء نفسها. فمثلًا، كانت الدالة المساعدة القديمة <code dir="ltr">array_first()</code> تقبل callback لإرجاع أول عنصر مطابق، بينما لا تُرجع نسخة الـ polyfill إلا أول عنصر في المصفوفة (array).</p>
+<p>لتجنب التعارض وضمان سلوك متسق عبر إصدارات PHP، ننصحك باستخدام دوال <code dir="ltr">Illuminate\Support\Arr</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Arr</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Arr</span><span class="k0">::</span><span class="k3">first</span><span class="k2">($array, </span><span class="k0">function</span><span class="k2"> ($value) {</span></span>
 <span class="line"><span class="k0">  return</span><span class="k5"> /* condition */</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="views">العروض<a class="anchor" href="#views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="views">الـ views<a class="anchor" href="#views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="pagination-bootstrap-view-names">أسماء عروض تقسيم الصفحات في Bootstrap<a class="anchor" href="#pagination-bootstrap-view-names" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="pagination-bootstrap-view-names">أسماء الـ views الخاصة بالـ pagination في Bootstrap<a class="anchor" href="#pagination-bootstrap-view-names" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>أصبحت أسماء عروض تقسيم الصفحات الداخلية الافتراضية الخاصة بـBootstrap 3 صريحة الآن:</p>
+<p>أصبحت أسماء الـ views الداخلية الافتراضية للـ pagination الخاصة بـ Bootstrap 3 صريحة الآن:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>// Laravel &#x3C;= 12.x</span></span>
 <span class="line"><span>pagination::default</span></span>
 <span class="line"><span>pagination::simple-default</span></span>
@@ -343,20 +343,20 @@
 <span class="line"><span>// Laravel >= 13.x</span></span>
 <span class="line"><span>pagination::bootstrap-3</span></span>
 <span class="line"><span>pagination::simple-bootstrap-3</span></span></code></pre></div>
-<p>إذا كان تطبيقك يشير مباشرةً إلى أسماء عروض تقسيم الصفحات القديمة، فحدّث هذه الإشارات.</p>
+<p>إذا كان تطبيقك يشير مباشرةً إلى الأسماء القديمة للـ views الخاصة بالـ pagination، فحدّث هذه الإشارات.</p>
 
-<h3 id="eloquent-global-scopes">النطاقات العامة في Eloquent<a class="anchor" href="#eloquent-global-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="eloquent-global-scopes">الـ global scopes في Eloquent<a class="anchor" href="#eloquent-global-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="global-scope-removal-in-nested-where-conditions">إزالة النطاق العام في شروط where المتداخلة<a class="anchor" href="#global-scope-removal-in-nested-where-conditions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="global-scope-removal-in-nested-where-conditions">إزالة الـ global scope في شروط where المتداخلة<a class="anchor" href="#global-scope-removal-in-nested-where-conditions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p><strong>احتمال التأثير: منخفض</strong></p>
-<p>إزالة النطاقات العامة (global scopes) داخل دالة <code dir="ltr">where</code> مغلقة متداخلة تسري الآن على الاستعلام كله. في الإصدارات السابقة، كان Laravel يتجاهل هذه الإزالة بصمت ويظل يطبّق النطاق على الاستعلام الخارجي. يؤثر هذا في الدوال المغلقة الممرَّرة إلى <code dir="ltr">where</code> و<code dir="ltr">orWhere</code> و<code dir="ltr">whereNot</code> و<code dir="ltr">orWhereNot</code> والتي تستدعي <code dir="ltr">withoutGlobalScope</code> أو <code dir="ltr">withoutGlobalScopes</code> أو نطاقًا محليًا يزيل نطاقًا عامًا، مثل <code dir="ltr">onlyTrashed</code>:</p>
+<p>إزالة الـ global scopes داخل closure متداخل (nested) يُمرَّر إلى <code dir="ltr">where</code> تسري الآن على الـ query كله. في الإصدارات السابقة، كان Laravel يتجاهل هذه الإزالة بصمت ويظل يطبّق الـ scope على الـ query الخارجي. يؤثر هذا في الـ closures الممرَّرة إلى <code dir="ltr">where</code> و<code dir="ltr">orWhere</code> و<code dir="ltr">whereNot</code> و<code dir="ltr">orWhereNot</code> والتي تستدعي <code dir="ltr">withoutGlobalScope</code> أو <code dir="ltr">withoutGlobalScopes</code> أو scope محلي يزيل scope عامًا، مثل <code dir="ltr">onlyTrashed</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">User</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> ($query) {</span></span>
 <span class="line"><span class="k2">    $query</span><span class="k0">-></span><span class="k3">withoutGlobalScope</span><span class="k2">(</span><span class="k4">'active'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// Laravel &#x3C;= 12.x: the "active" scope is still applied</span></span>
 <span class="line"><span class="k5">// Laravel >= 13.x: the "active" scope is removed from the entire query</span></span></code></pre></div>
-<p>ولأن النطاق لم يعد يُطبَّق على الاستعلام الخارجي، فقد تُرجع هذه الاستعلامات الآن سجلات كانت تستبعدها سابقًا. إذا كان تطبيقك يعتمد على السلوك القديم، فاحذف إزالة النطاق من الدالة المغلقة المتداخلة. وإذا كنت تقصد فعلًا إزالة النطاق، فاستدعِها على منشئ الاستعلامات الخارجي بدلًا من ذلك، مثل <code dir="ltr">User::withoutGlobalScope('active')->where(...)</code>.</p>
+<p>ولأن الـ scope لم يعد يُطبَّق على الـ query الخارجي، فقد تُرجع هذه الـ queries الآن سجلات كانت تستبعدها سابقًا. إذا كان تطبيقك يعتمد على السلوك القديم، فاحذف إزالة الـ scope من الـ closure المتداخل. وإذا كنت تقصد فعلًا إزالة الـ scope، فاستدعِها على الـ query builder الخارجي بدلًا من ذلك، مثل <code dir="ltr">User::withoutGlobalScope('active')->where(...)</code>.</p>
 
 <h3 id="miscellaneous">متنوعة<a class="anchor" href="#miscellaneous" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 <p>ننصحك أيضًا بالاطلاع على التغييرات في <a href="https://github.com/laravel/laravel">مستودع GitHub</a> الخاص بـ<code dir="ltr">laravel/laravel</code>. مع أن كثيرًا من هذه التغييرات ليس مطلوبًا، فقد ترغب في إبقاء هذه الملفات متزامنة مع تطبيقك. سيُغطّى بعض هذه التغييرات في دليل الترقية هذا، أما غيرها، مثل التغييرات في ملفات الإعدادات أو التعليقات، فلن يُغطّى. يمكنك بسهولة الاطلاع على التغييرات باستخدام <a href="https://github.com/laravel/laravel/compare/12.x...13.x">أداة المقارنة في GitHub</a> واختيار التحديثات المهمة لك.</p>
@@ -373,7 +373,7 @@
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

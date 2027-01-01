@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laravel Pennant | توثيق Laravel بالعربية</title>
-<meta name="description" content="Laravel Pennant حزمة بسيطة وخفيفة الوزن لأعلام الميزات (feature flags)، بلا أي تعقيدات زائدة. تتيح لك أعلام الميزات طرح ميزات التطبيق الجديدة تدريجيًا بثقة، واختبار…">
+<meta name="description" content="Laravel Pennant package بسيط وخفيف الوزن للـ feature flags، بلا أي تعقيدات زائدة. تتيح لك الـ feature flags طرح ميزات التطبيق الجديدة تدريجيًا بثقة، واختبار تصاميم…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/pennant/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/pennant/">
 <meta property="og:title" content="Laravel Pennant | توثيق Laravel بالعربية">
-<meta property="og:description" content="Laravel Pennant حزمة بسيطة وخفيفة الوزن لأعلام الميزات (feature flags)، بلا أي تعقيدات زائدة. تتيح لك أعلام الميزات طرح ميزات التطبيق الجديدة تدريجيًا بثقة، واختبار…">
+<meta property="og:description" content="Laravel Pennant package بسيط وخفيف الوزن للـ feature flags، بلا أي تعقيدات زائدة. تتيح لك الـ feature flags طرح ميزات التطبيق الجديدة تدريجيًا بثقة، واختبار تصاميم…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,10 +28,10 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/" aria-current="page"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details open><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/" aria-current="page"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
-<p class="crumb" data-pagefind-ignore>الحزم</p>
-<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<p class="crumb" data-pagefind-ignore>الـ packages</p>
+<article data-pagefind-body data-pagefind-meta="section:الـ packages">
 <h1><bdi dir="ltr">Laravel Pennant</bdi></h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
@@ -45,26 +45,26 @@
 <li><a href="#checking-features">فحص الميزات</a>
 <ul>
 <li><a href="#conditional-execution">التنفيذ الشرطي</a></li>
-<li><a href="#the-has-features-trait">السمة (Trait) <code dir="ltr">HasFeatures</code></a></li>
-<li><a href="#blade-directive">توجيه Blade</a></li>
-<li><a href="#middleware">البرمجيات الوسيطة</a></li>
+<li><a href="#the-has-features-trait">الـ trait <code dir="ltr">HasFeatures</code></a></li>
+<li><a href="#blade-directive">الـ Blade directive</a></li>
+<li><a href="#middleware">الـ middleware</a></li>
 <li><a href="#intercepting-feature-checks">اعتراض فحوصات الميزات</a></li>
-<li><a href="#in-memory-cache">ذاكرة التخزين المؤقت داخل الذاكرة</a></li>
+<li><a href="#in-memory-cache">الـ cache داخل الذاكرة</a></li>
 </ul>
 </li>
-<li><a href="#scope">النطاق</a>
+<li><a href="#scope">الـ scope</a>
 <ul>
-<li><a href="#specifying-the-scope">تحديد النطاق</a></li>
-<li><a href="#global-scope">النطاق العام</a></li>
-<li><a href="#default-scope">النطاق الافتراضي</a></li>
-<li><a href="#nullable-scope">النطاق القابل لأن يكون null</a></li>
-<li><a href="#identifying-scope">تعريف النطاق</a></li>
-<li><a href="#serializing-scope">تسلسل النطاق</a></li>
+<li><a href="#specifying-the-scope">تحديد الـ scope</a></li>
+<li><a href="#global-scope">الـ scope العام</a></li>
+<li><a href="#default-scope">الـ scope الافتراضي</a></li>
+<li><a href="#nullable-scope">الـ scope القابل لأن يكون null</a></li>
+<li><a href="#identifying-scope">تعريف الـ scope</a></li>
+<li><a href="#serializing-scope">تسلسل الـ scope</a></li>
 </ul>
 </li>
 <li><a href="#rich-feature-values">قيم الميزات الغنية</a></li>
 <li><a href="#retrieving-multiple-features">جلب عدة ميزات</a></li>
-<li><a href="#eager-loading">التحميل المبكر</a></li>
+<li><a href="#eager-loading">الـ eager loading</a></li>
 <li><a href="#updating-values">تحديث القيم</a>
 <ul>
 <li><a href="#bulk-updates">التحديثات الجماعية</a></li>
@@ -72,10 +72,10 @@
 </ul>
 </li>
 <li><a href="#testing">الاختبار</a></li>
-<li><a href="#adding-custom-pennant-drivers">إضافة مشغّلات Pennant مخصصة</a>
+<li><a href="#adding-custom-pennant-drivers">إضافة drivers مخصصة إلى Pennant</a>
 <ul>
-<li><a href="#implementing-the-driver">تنفيذ المشغّل</a></li>
-<li><a href="#registering-the-driver">تسجيل المشغّل</a></li>
+<li><a href="#implementing-the-driver">تنفيذ الـ driver</a></li>
+<li><a href="#registering-the-driver">تسجيل الـ driver</a></li>
 <li><a href="#defining-features-externally">تعريف الميزات خارجيًا</a></li>
 </ul>
 </li>
@@ -85,23 +85,23 @@
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p><a href="https://github.com/laravel/pennant" dir="ltr">Laravel Pennant</a> حزمة بسيطة وخفيفة الوزن لأعلام الميزات (feature flags)، بلا أي تعقيدات زائدة. تتيح لك أعلام الميزات طرح ميزات التطبيق الجديدة تدريجيًا بثقة، واختبار تصاميم الواجهات الجديدة اختبار A/B، ودعم استراتيجية التطوير القائمة على الفرع الرئيسي (trunk-based development)، وغير ذلك الكثير.</p>
+<p><a href="https://github.com/laravel/pennant" dir="ltr">Laravel Pennant</a> package بسيط وخفيف الوزن للـ feature flags، بلا أي تعقيدات زائدة. تتيح لك الـ feature flags طرح ميزات التطبيق الجديدة تدريجيًا بثقة، واختبار تصاميم الواجهات الجديدة اختبار A/B، ودعم استراتيجية التطوير القائمة على الفرع الرئيسي (trunk-based development)، وغير ذلك الكثير.</p>
 
 <h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>أولًا، ثبّت Pennant في مشروعك باستخدام مدير الحزم Composer:</p>
+<p>أولًا، ثبّت Pennant في مشروعك باستخدام Composer، مدير الـ packages:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/pennant</span></span></code></pre></div>
-<p>بعد ذلك، عليك نشر ملفات إعدادات Pennant وملفات التهجير (migration) الخاصة به باستخدام أمر Artisan المسمى <code dir="ltr">vendor:publish</code>:</p>
+<p>بعد ذلك، عليك نشر ملفات إعدادات Pennant وملفات الـ migration الخاصة به باستخدام أمر Artisan المسمى <code dir="ltr">vendor:publish</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --provider=</span><span class="k4">"Laravel\Pennant\PennantServiceProvider"</span></span></code></pre></div>
-<p>وأخيرًا، عليك تشغيل تهجيرات قاعدة بيانات تطبيقك. سيُنشئ ذلك الجدول <code dir="ltr">features</code> الذي يستخدمه Pennant لتشغيل مشغّل <code dir="ltr">database</code>:</p>
+<p>وأخيرًا، عليك تشغيل الـ migrations الخاصة بقاعدة بيانات تطبيقك. سيُنشئ ذلك الجدول <code dir="ltr">features</code> الذي يستخدمه Pennant لتشغيل الـ driver <code dir="ltr">database</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span></span></code></pre></div>
 
 <h2 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>بعد نشر ملفات Pennant، سيكون ملف الإعدادات الخاص به في <code dir="ltr">config/pennant.php</code>. يتيح لك هذا الملف تحديد آلية التخزين الافتراضية التي يستخدمها Pennant لتخزين القيم المستخرجة لأعلام الميزات.</p>
-<p>يدعم Pennant تخزين القيم المستخرجة لأعلام الميزات في مصفوفة داخل الذاكرة عبر المشغّل (driver) <code dir="ltr">array</code>. أو يمكنه تخزينها بصورة دائمة في قاعدة بيانات علائقية عبر المشغّل <code dir="ltr">database</code>، وهو آلية التخزين الافتراضية في Pennant.</p>
+<p>بعد نشر ملفات Pennant، سيكون ملف الإعدادات الخاص به في <code dir="ltr">config/pennant.php</code>. يتيح لك هذا الملف تحديد آلية التخزين الافتراضية التي يستخدمها Pennant لتخزين القيم المستخرجة للـ feature flags.</p>
+<p>يدعم Pennant تخزين القيم المستخرجة للـ feature flags في مصفوفة (array) داخل الذاكرة عبر الـ driver <code dir="ltr">array</code>. أو يمكنه تخزينها بصورة دائمة في قاعدة بيانات علائقية عبر الـ driver <code dir="ltr">database</code>، وهو آلية التخزين الافتراضية في Pennant.</p>
 
 <h2 id="defining-features">تعريف الميزات<a class="anchor" href="#defining-features" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>لتعريف ميزة، يمكنك استخدام التابع <code dir="ltr">define</code> الذي توفّره الواجهة الساكنة (facade) <code dir="ltr">Feature</code>. ستحتاج إلى تزويده باسم للميزة، وبدالة مغلقة (closure) تُستدعى لاستخراج القيمة الأولية للميزة.</p>
-<p>عادةً، تُعرَّف الميزات في مزوّد خدمة (service provider) باستخدام الواجهة الساكنة <code dir="ltr">Feature</code>. وتتلقى الدالة المغلقة «النطاق» (scope) الخاص بفحص الميزة. وغالبًا ما يكون النطاق هو المستخدم المصادَق عليه حاليًا. في هذا المثال، سنعرّف ميزة لطرح واجهة API جديدة تدريجيًا على مستخدمي تطبيقنا:</p>
+<p>لتعريف ميزة، يمكنك استخدام الدالة <code dir="ltr">define</code> التي يوفّرها الـ facade <code dir="ltr">Feature</code>. ستحتاج إلى تزويده باسم للميزة، وبـ closure يُستدعى لاستخراج القيمة الأولية للميزة.</p>
+<p>عادةً، تُعرَّف الميزات في service provider باستخدام الـ facade <code dir="ltr">Feature</code>. ويتلقى الـ closure الـ scope الخاص بفحص الميزة. وغالبًا ما يكون الـ scope هو المستخدم المصادَق عليه حاليًا. في هذا المثال، سنعرّف ميزة لطرح API جديد تدريجيًا على مستخدمي تطبيقنا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -127,18 +127,18 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <p>كما ترى، لدينا القواعد التالية لميزتنا:</p>
 <ul>
-<li>يجب أن يستخدم جميع أعضاء الفريق الداخلي واجهة API الجديدة.</li>
-<li>يجب ألا يستخدم أي عملاء ذوي حركة مرور عالية واجهة API الجديدة.</li>
+<li>يجب أن يستخدم جميع أعضاء الفريق الداخلي الـ API الجديد.</li>
+<li>يجب ألا يستخدم أي عملاء ذوي حركة مرور عالية الـ API الجديد.</li>
 <li>وفيما عدا ذلك، تُسند الميزة عشوائيًا إلى المستخدمين باحتمال 1 من 100 أن تكون مفعّلة.</li>
 </ul>
-<p>عند فحص الميزة <code dir="ltr">new-api</code> لأول مرة لمستخدم معيّن، يخزّن مشغّل التخزين نتيجة الدالة المغلقة. وفي المرة التالية التي تُفحص فيها الميزة للمستخدم نفسه، تُجلب القيمة من التخزين ولا تُستدعى الدالة المغلقة.</p>
-<p>وللتسهيل، إذا كان تعريف الميزة يُرجع يانصيبًا (lottery) فقط، فيمكنك حذف الدالة المغلقة تمامًا:</p>
+<p>عند فحص الميزة <code dir="ltr">new-api</code> لأول مرة لمستخدم معيّن، يخزّن driver التخزين نتيجة الـ closure. وفي المرة التالية التي تُفحص فيها الميزة للمستخدم نفسه، تُجلب القيمة من التخزين ولا يُستدعى الـ closure.</p>
+<p>وللتسهيل، إذا كان تعريف الميزة يُرجع يانصيبًا (lottery) فقط، فيمكنك حذف الـ closure تمامًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>Feature::define('site-redesign', Lottery::odds(1, 1000));</span></span></code></pre></div>
 
 <h3 id="class-based-features">الميزات المبنية على الأصناف<a class="anchor" href="#class-based-features" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتيح لك Pennant أيضًا تعريف ميزات مبنية على الأصناف. وخلافًا لتعريفات الميزات المبنية على الدوال المغلقة، لا حاجة إلى تسجيل الميزة المبنية على صنف في مزوّد خدمة. ولإنشاء ميزة مبنية على صنف، يمكنك استدعاء أمر Artisan المسمى <code dir="ltr">pennant:feature</code>. افتراضيًا، سيوضع صنف الميزة في المجلد <code dir="ltr">app/Features</code> في تطبيقك:</p>
+<p>يتيح لك Pennant أيضًا تعريف ميزات مبنية على الأصناف (class). وخلافًا لتعريفات الميزات المبنية على الـ closures، لا حاجة إلى تسجيل الميزة المبنية على صنف في service provider. ولإنشاء ميزة مبنية على صنف، يمكنك استدعاء أمر Artisan المسمى <code dir="ltr">pennant:feature</code>. افتراضيًا، سيوضع صنف الميزة في المجلد <code dir="ltr">app/Features</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> pennant:feature</span><span class="k4"> NewApi</span></span></code></pre></div>
-<p>عند كتابة صنف ميزة، تحتاج فقط إلى تعريف التابع <code dir="ltr">resolve</code>، الذي يُستدعى لاستخراج القيمة الأولية للميزة لنطاق معيّن. ومرة أخرى، يكون النطاق عادةً هو المستخدم المصادَق عليه حاليًا:</p>
+<p>عند كتابة صنف ميزة، تحتاج فقط إلى تعريف الدالة <code dir="ltr">resolve</code>، التي تُستدعى لاستخراج القيمة الأولية للميزة لـ scope معيّن. ومرة أخرى، يكون الـ scope عادةً هو المستخدم المصادَق عليه حاليًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Features</span><span class="k2">;</span></span>
@@ -160,16 +160,16 @@
 <span class="line"><span class="k2">        };</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وإذا أردت استخراج نسخة من ميزة مبنية على صنف يدويًا، فيمكنك استدعاء التابع <code dir="ltr">instance</code> على الواجهة الساكنة <code dir="ltr">Feature</code>:</p>
+<p>وإذا أردت استخراج نسخة (instance) من ميزة مبنية على صنف يدويًا، فيمكنك استدعاء الدالة <code dir="ltr">instance</code> على الـ facade <code dir="ltr">Feature</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Features\NewApi</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$instance </span><span class="k0">=</span><span class="k1"> Feature</span><span class="k0">::</span><span class="k3">instance</span><span class="k2">(</span><span class="k1">NewApi</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>تُستخرج أصناف الميزات عبر <a href="/php-docs-ar/docs/container/">الحاوية (container)</a>، لذا يمكنك حقن التبعيات في الدالة البانية (constructor) لصنف الميزة عند الحاجة.</p>
+<p>تُستخرج أصناف الميزات عبر <a href="/php-docs-ar/docs/container/">الـ service container</a>، لذا يمكنك حقن الـ dependencies في الـ constructor الخاص بصنف الميزة عند الحاجة.</p>
 </div>
 <h4>تخصيص اسم الميزة المخزَّن</h4>
-<p>افتراضيًا، سيخزّن Pennant الاسم الكامل المؤهَّل (fully qualified) لصنف الميزة. وإذا أردت فصل اسم الميزة المخزَّن عن البنية الداخلية لتطبيقك، فيمكنك إضافة سمة PHP (attribute) <code dir="ltr">Name</code> إلى صنف الميزة. وستُخزَّن قيمة هذه السمة بدلًا من اسم الصنف:</p>
+<p>افتراضيًا، سيخزّن Pennant الاسم الكامل المؤهَّل (fully qualified) لصنف (class) الميزة. وإذا أردت فصل اسم الميزة المخزَّن عن البنية الداخلية لتطبيقك، فيمكنك إضافة سمة PHP (attribute) <code dir="ltr">Name</code> إلى صنف الميزة. وستُخزَّن قيمة هذه السمة بدلًا من اسم الصنف:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Features</span><span class="k2">;</span></span>
@@ -183,7 +183,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h2 id="checking-features">فحص الميزات<a class="anchor" href="#checking-features" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>لمعرفة ما إذا كانت ميزة مفعّلة، يمكنك استخدام التابع <code dir="ltr">active</code> على الواجهة الساكنة <code dir="ltr">Feature</code>. افتراضيًا، تُفحص الميزات بالنسبة إلى المستخدم المصادَق عليه حاليًا:</p>
+<p>لمعرفة ما إذا كانت ميزة مفعّلة، يمكنك استخدام الدالة <code dir="ltr">active</code> على الـ facade <code dir="ltr">Feature</code>. افتراضيًا، تُفحص الميزات بالنسبة إلى المستخدم المصادَق عليه حاليًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
@@ -206,11 +206,11 @@
 <span class="line"></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ورغم أن الميزات تُفحص افتراضيًا بالنسبة إلى المستخدم المصادَق عليه حاليًا، يمكنك بسهولة فحص الميزة بالنسبة إلى مستخدم آخر أو <a href="#scope">نطاق</a> آخر. ولتحقيق ذلك، استخدم التابع <code dir="ltr">for</code> الذي توفّره الواجهة الساكنة <code dir="ltr">Feature</code>:</p>
+<p>ورغم أن الميزات تُفحص افتراضيًا بالنسبة إلى المستخدم المصادَق عليه حاليًا، يمكنك بسهولة فحص الميزة بالنسبة إلى مستخدم آخر أو <a href="#scope" dir="ltr">scope</a> آخر. ولتحقيق ذلك، استخدم الدالة <code dir="ltr">for</code> التي يوفّرها الـ facade <code dir="ltr">Feature</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Feature</span><span class="k0">::</span><span class="k3">for</span><span class="k2">($user)</span><span class="k0">-></span><span class="k3">active</span><span class="k2">(</span><span class="k4">'new-api'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    ?</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">resolveNewApiResponse</span><span class="k2">($request)</span></span>
 <span class="line"><span class="k0">    :</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">resolveLegacyApiResponse</span><span class="k2">($request);</span></span></code></pre></div>
-<p>ويوفّر Pennant أيضًا بعض التوابع المريحة الإضافية التي قد تفيدك عند تحديد ما إذا كانت الميزة مفعّلة أم لا:</p>
+<p>ويوفّر Pennant أيضًا بعض الدوال المريحة الإضافية التي قد تفيدك عند تحديد ما إذا كانت الميزة مفعّلة أم لا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Determine if all of the given features are active...</span></span>
 <span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">allAreActive</span><span class="k2">([</span><span class="k4">'new-api'</span><span class="k2">, </span><span class="k4">'site-redesign'</span><span class="k2">]);</span></span>
 <span class="line"></span>
@@ -226,11 +226,11 @@
 <span class="line"><span class="k5">// Determine if any of the given features are inactive...</span></span>
 <span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">someAreInactive</span><span class="k2">([</span><span class="k4">'new-api'</span><span class="k2">, </span><span class="k4">'site-redesign'</span><span class="k2">]);</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>عند استخدام Pennant خارج سياق HTTP، كما في أمر Artisan أو مهمة (job) في قائمة الانتظار، ينبغي عادةً أن <a href="#specifying-the-scope">تحدد نطاق الميزة صراحةً</a>. وبدلًا من ذلك، يمكنك تعريف <a href="#default-scope">نطاق افتراضي</a> يراعي سياقات HTTP المصادَق عليها والسياقات غير المصادَق عليها معًا.</p>
+<p>عند استخدام Pennant خارج سياق HTTP، كما في أمر Artisan أو job في الـ queue، ينبغي عادةً أن <a href="#specifying-the-scope">تحدد الـ scope الخاص بالميزة صراحةً</a>. وبدلًا من ذلك، يمكنك تعريف <a href="#default-scope">scope افتراضي</a> يراعي سياقات HTTP المصادَق عليها والسياقات غير المصادَق عليها معًا.</p>
 </div>
 
 <h4 id="checking-class-based-features">فحص الميزات المبنية على الأصناف<a class="anchor" href="#checking-class-based-features" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بالنسبة إلى الميزات المبنية على الأصناف، ينبغي أن تمرّر اسم الصنف عند فحص الميزة:</p>
+<p>بالنسبة إلى الميزات المبنية على الأصناف (class)، ينبغي أن تمرّر اسم الصنف عند فحص الميزة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
@@ -256,7 +256,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="conditional-execution">التنفيذ الشرطي<a class="anchor" href="#conditional-execution" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن استخدام التابع <code dir="ltr">when</code> لتنفيذ دالة مغلقة معيّنة بصورة سلسة (fluent) إذا كانت الميزة مفعّلة. وبالإضافة إلى ذلك، يمكن تمرير دالة مغلقة ثانية تُنفَّذ إذا كانت الميزة غير مفعّلة:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">when</code> لتنفيذ closure معيّن بصورة سلسة (fluent) إذا كانت الميزة مفعّلة. وبالإضافة إلى ذلك، يمكن تمرير closure ثانٍ يُنفَّذ إذا كانت الميزة غير مفعّلة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
@@ -281,14 +281,14 @@
 <span class="line"></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ويعمل التابع <code dir="ltr">unless</code> عكس التابع <code dir="ltr">when</code>، إذ ينفّذ الدالة المغلقة الأولى إذا كانت الميزة غير مفعّلة:</p>
+<p>وتعمل الدالة <code dir="ltr">unless</code> عكس الدالة <code dir="ltr">when</code>، إذ تنفّذ الـ closure الأول إذا كانت الميزة غير مفعّلة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Feature</span><span class="k0">::</span><span class="k3">unless</span><span class="k2">(</span><span class="k1">NewApi</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k0">    fn</span><span class="k2"> () => </span><span class="k1">$this</span><span class="k0">-></span><span class="k3">resolveLegacyApiResponse</span><span class="k2">($request),</span></span>
 <span class="line"><span class="k0">    fn</span><span class="k2"> () => </span><span class="k1">$this</span><span class="k0">-></span><span class="k3">resolveNewApiResponse</span><span class="k2">($request),</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="the-has-features-trait">السمة (Trait) <code dir="ltr">HasFeatures</code><a class="anchor" href="#the-has-features-trait" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن إضافة السمة (trait) <code dir="ltr">HasFeatures</code> الخاصة بـPennant إلى النموذج <code dir="ltr">User</code> في تطبيقك (أو أي نموذج آخر له ميزات)، لتوفير طريقة سلسة ومريحة لفحص الميزات مباشرةً من النموذج:</p>
+<h3 id="the-has-features-trait">الـ trait <code dir="ltr">HasFeatures</code><a class="anchor" href="#the-has-features-trait" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن إضافة الـ trait <code dir="ltr">HasFeatures</code> الخاص بـ Pennant إلى الـ model <code dir="ltr">User</code> في تطبيقك (أو أي model آخر له ميزات)، لتوفير طريقة سلسة (fluent) ومريحة لفحص الميزات مباشرةً من الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -302,11 +302,11 @@
 <span class="line"></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وبعد إضافة السمة (trait) إلى نموذجك، يمكنك بسهولة فحص الميزات باستدعاء التابع <code dir="ltr">features</code>:</p>
+<p>وبعد إضافة الـ trait إلى الـ model، يمكنك بسهولة فحص الميزات باستدعاء الدالة <code dir="ltr">features</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> ($user</span><span class="k0">-></span><span class="k3">features</span><span class="k2">()</span><span class="k0">-></span><span class="k3">active</span><span class="k2">(</span><span class="k4">'new-api'</span><span class="k2">)) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وبالطبع، يتيح لك التابع <code dir="ltr">features</code> الوصول إلى كثير من التوابع المريحة الأخرى للتعامل مع الميزات:</p>
+<p>وبالطبع، تتيح لك الدالة <code dir="ltr">features</code> الوصول إلى كثير من الدوال المريحة الأخرى للتعامل مع الميزات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Values...</span></span>
 <span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k2"> $user</span><span class="k0">-></span><span class="k3">features</span><span class="k2">()</span><span class="k0">-></span><span class="k3">value</span><span class="k2">(</span><span class="k4">'purchase-button'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">$values </span><span class="k0">=</span><span class="k2"> $user</span><span class="k0">-></span><span class="k3">features</span><span class="k2">()</span><span class="k0">-></span><span class="k3">values</span><span class="k2">([</span><span class="k4">'new-api'</span><span class="k2">, </span><span class="k4">'purchase-button'</span><span class="k2">]);</span></span>
@@ -331,8 +331,8 @@
 <span class="line"><span class="k0">    fn</span><span class="k2"> () => </span><span class="k5">/* ... */</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="blade-directive">توجيه Blade<a class="anchor" href="#blade-directive" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لجعل فحص الميزات في Blade تجربة سلسة، يوفّر Pennant التوجيهين (directives) <code dir="ltr">@feature</code> و<code dir="ltr">@featureany</code>:</p>
+<h3 id="blade-directive">الـ Blade directive<a class="anchor" href="#blade-directive" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لجعل فحص الميزات في Blade تجربة سلسة، يوفّر Pennant الـ Blade directives <code dir="ltr">@feature</code> و<code dir="ltr">@featureany</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">@feature</span><span class="k2">(</span><span class="k4">'site-redesign'</span><span class="k2">)</span></span>
 <span class="line"><span class="k5">    &#x3C;!-- 'site-redesign' is active --></span></span>
 <span class="line"><span class="k0">@else</span></span>
@@ -343,8 +343,8 @@
 <span class="line"><span class="k5">    &#x3C;!-- 'site-redesign' or `beta` is active --></span></span>
 <span class="line"><span class="k3">@endfeatureany</span></span></code></pre></div>
 
-<h3 id="middleware">البرمجيات الوسيطة<a class="anchor" href="#middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتضمن Pennant أيضًا <a href="/php-docs-ar/docs/middleware/">برمجية وسيطة (middleware)</a> يمكن استخدامها للتحقق من أن المستخدم المصادَق عليه حاليًا يملك حق الوصول إلى ميزة ما قبل استدعاء المسار (route) أصلًا. يمكنك إسناد البرمجية الوسيطة إلى مسار وتحديد الميزات المطلوبة للوصول إليه. وإذا كانت أي من الميزات المحددة غير مفعّلة للمستخدم المصادَق عليه حاليًا، فسيُرجع المسار استجابة HTTP برمز <code dir="ltr">400 Bad Request</code>. ويمكن تمرير عدة ميزات إلى التابع الساكن <code dir="ltr">using</code>.</p>
+<h3 id="middleware">الـ middleware<a class="anchor" href="#middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتضمن Pennant أيضًا <a href="/php-docs-ar/docs/middleware/" dir="ltr">middleware</a> يمكن استخدامه للتحقق من أن المستخدم المصادَق عليه حاليًا يملك حق الوصول إلى ميزة ما قبل استدعاء الـ route أصلًا. يمكنك إسناد الـ middleware إلى route وتحديد الميزات المطلوبة للوصول إليه. وإذا كانت أي من الميزات المحددة غير مفعّلة للمستخدم المصادَق عليه حاليًا، فسيُرجع الـ route استجابة (response) HTTP برمز <code dir="ltr">400 Bad Request</code>. ويمكن تمرير عدة ميزات إلى الدالة الثابتة (static) <code dir="ltr">using</code>.</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Middleware\EnsureFeaturesAreActive</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -353,7 +353,7 @@
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k1">EnsureFeaturesAreActive</span><span class="k0">::</span><span class="k3">using</span><span class="k2">(</span><span class="k4">'new-api'</span><span class="k2">, </span><span class="k4">'servers-api'</span><span class="k2">));</span></span></code></pre></div>
 
 <h4 id="customizing-the-response">تخصيص الاستجابة<a class="anchor" href="#customizing-the-response" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تخصيص الاستجابة التي تُرجعها البرمجية الوسيطة عندما تكون إحدى الميزات المدرجة غير مفعّلة، فيمكنك استخدام التابع <code dir="ltr">whenInactive</code> الذي توفّره البرمجية الوسيطة <code dir="ltr">EnsureFeaturesAreActive</code>. وعادةً ما ينبغي استدعاء هذا التابع داخل التابع <code dir="ltr">boot</code> في أحد مزوّدي الخدمات في تطبيقك:</p>
+<p>إذا أردت تخصيص الاستجابة (response) التي يُرجعها الـ middleware عندما تكون إحدى الميزات المدرجة غير مفعّلة، فيمكنك استخدام الدالة <code dir="ltr">whenInactive</code> التي يوفّرها الـ middleware <code dir="ltr">EnsureFeaturesAreActive</code>. وعادةً ما ينبغي استدعاء هذه الدالة داخل الدالة <code dir="ltr">boot</code> في أحد الـ service providers في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Response</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Middleware\EnsureFeaturesAreActive</span><span class="k2">;</span></span>
@@ -373,8 +373,8 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="intercepting-feature-checks">اعتراض فحوصات الميزات<a class="anchor" href="#intercepting-feature-checks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد يكون من المفيد أحيانًا إجراء بعض الفحوصات داخل الذاكرة قبل جلب القيمة المخزَّنة لميزة معيّنة. تخيّل أنك تطوّر واجهة API جديدة خلف علم ميزة، وتريد القدرة على تعطيلها دون فقدان أي من القيم المستخرجة للميزة في التخزين. فإذا لاحظت خطأً في واجهة API الجديدة، يمكنك بسهولة تعطيلها للجميع باستثناء أعضاء الفريق الداخلي، ثم إصلاح الخطأ، ثم إعادة تفعيل واجهة API الجديدة للمستخدمين الذين كانوا يملكون حق الوصول إلى الميزة سابقًا.</p>
-<p>يمكنك تحقيق ذلك عبر التابع <code dir="ltr">before</code> في <a href="#class-based-features">الميزة المبنية على صنف</a>. عند وجوده، يُشغَّل التابع <code dir="ltr">before</code> دائمًا داخل الذاكرة قبل جلب القيمة من التخزين. وإذا أرجع التابع قيمة غير <code dir="ltr">null</code>، فستُستخدم بدلًا من القيمة المخزَّنة للميزة طوال مدة الطلب:</p>
+<p>قد يكون من المفيد أحيانًا إجراء بعض الفحوصات داخل الذاكرة قبل جلب القيمة المخزَّنة لميزة معيّنة. تخيّل أنك تطوّر API جديدًا خلف feature flag، وتريد القدرة على تعطيله دون فقدان أي من القيم المستخرجة للميزة في التخزين. فإذا لاحظت خطأً في الـ API الجديد، يمكنك بسهولة تعطيله للجميع باستثناء أعضاء الفريق الداخلي، ثم إصلاح الخطأ، ثم إعادة تفعيل الـ API الجديد للمستخدمين الذين كانوا يملكون حق الوصول إلى الميزة سابقًا.</p>
+<p>يمكنك تحقيق ذلك عبر الدالة <code dir="ltr">before</code> في <a href="#class-based-features">الميزة المبنية على صنف (class)</a>. عند وجودها، تُشغَّل الدالة <code dir="ltr">before</code> دائمًا داخل الذاكرة قبل جلب القيمة من التخزين. وإذا أرجعت الدالة قيمة غير <code dir="ltr">null</code>، فستُستخدم بدلًا من القيمة المخزَّنة للميزة طوال مدة الطلب (request):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Features</span><span class="k2">;</span></span>
@@ -407,7 +407,7 @@
 <span class="line"><span class="k2">        };</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ويمكنك أيضًا استخدام هذه الإمكانية لجدولة الطرح العام لميزة كانت سابقًا خلف علم ميزة:</p>
+<p>ويمكنك أيضًا استخدام هذه الإمكانية لجدولة الطرح العام لميزة كانت سابقًا خلف feature flag:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Features</span><span class="k2">;</span></span>
@@ -434,19 +434,19 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="in-memory-cache">ذاكرة التخزين المؤقت داخل الذاكرة<a class="anchor" href="#in-memory-cache" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند فحص ميزة، سينشئ Pennant ذاكرة تخزين مؤقت داخل الذاكرة (in-memory) للنتيجة. وإذا كنت تستخدم المشغّل <code dir="ltr">database</code>، فهذا يعني أن إعادة فحص علم الميزة نفسه ضمن طلب واحد لن تؤدي إلى استعلامات إضافية على قاعدة البيانات. كما يضمن ذلك أن تكون نتيجة الميزة متسقة طوال مدة الطلب.</p>
-<p>وإذا احتجت إلى تفريغ ذاكرة التخزين المؤقت داخل الذاكرة يدويًا، فيمكنك استخدام التابع <code dir="ltr">flushCache</code> الذي توفّره الواجهة الساكنة <code dir="ltr">Feature</code>:</p>
+<h3 id="in-memory-cache">الـ cache داخل الذاكرة<a class="anchor" href="#in-memory-cache" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند فحص ميزة، سينشئ Pennant cache داخل الذاكرة (in-memory) للنتيجة. وإذا كنت تستخدم الـ driver <code dir="ltr">database</code>، فهذا يعني أن إعادة فحص الـ feature flag نفسه ضمن طلب (request) واحد لن تؤدي إلى queries إضافية على قاعدة البيانات. كما يضمن ذلك أن تكون نتيجة الميزة متسقة طوال مدة الطلب.</p>
+<p>وإذا احتجت إلى تفريغ الـ cache داخل الذاكرة يدويًا، فيمكنك استخدام الدالة <code dir="ltr">flushCache</code> التي يوفّرها الـ facade <code dir="ltr">Feature</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">flushCache</span><span class="k2">();</span></span></code></pre></div>
 
-<h2 id="scope">النطاق<a class="anchor" href="#scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="scope">الـ scope<a class="anchor" href="#scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h3 id="specifying-the-scope">تحديد النطاق<a class="anchor" href="#specifying-the-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>كما ذكرنا، تُفحص الميزات عادةً بالنسبة إلى المستخدم المصادَق عليه حاليًا. لكن ذلك قد لا يناسب احتياجاتك دائمًا. لذلك يمكنك تحديد النطاق الذي تريد فحص ميزة معيّنة بالنسبة إليه عبر التابع <code dir="ltr">for</code> في الواجهة الساكنة <code dir="ltr">Feature</code>:</p>
+<h3 id="specifying-the-scope">تحديد الـ scope<a class="anchor" href="#specifying-the-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>كما ذكرنا، تُفحص الميزات عادةً بالنسبة إلى المستخدم المصادَق عليه حاليًا. لكن ذلك قد لا يناسب احتياجاتك دائمًا. لذلك يمكنك تحديد الـ scope الذي تريد فحص ميزة معيّنة بالنسبة إليه عبر الدالة <code dir="ltr">for</code> في الـ facade <code dir="ltr">Feature</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Feature</span><span class="k0">::</span><span class="k3">for</span><span class="k2">($user)</span><span class="k0">-></span><span class="k3">active</span><span class="k2">(</span><span class="k4">'new-api'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    ?</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">resolveNewApiResponse</span><span class="k2">($request)</span></span>
 <span class="line"><span class="k0">    :</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">resolveLegacyApiResponse</span><span class="k2">($request);</span></span></code></pre></div>
-<p>وبالطبع، لا تقتصر نطاقات الميزات على «المستخدمين». تخيّل أنك بنيت تجربة فوترة جديدة تطرحها لفرق كاملة بدلًا من مستخدمين أفراد. وربما تريد أن يكون الطرح للفرق الأقدم أبطأ منه للفرق الأحدث. قد تبدو الدالة المغلقة التي تستخرج قيمة الميزة كما يلي:</p>
+<p>وبالطبع، لا تقتصر الـ scopes الخاصة بالميزات على «المستخدمين». تخيّل أنك بنيت تجربة فوترة جديدة تطرحها لفرق كاملة بدلًا من مستخدمين أفراد. وربما تريد أن يكون الطرح للفرق الأقدم أبطأ منه للفرق الأحدث. قد يبدو الـ closure الذي يستخرج قيمة الميزة كما يلي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Team</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Carbon</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Lottery</span><span class="k2">;</span></span>
@@ -463,21 +463,21 @@
 <span class="line"></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> Lottery</span><span class="k0">::</span><span class="k3">odds</span><span class="k2">(</span><span class="k1">1</span><span class="k0"> /</span><span class="k1"> 1000</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>ستلاحظ أن الدالة المغلقة التي عرّفناها لا تتوقع <code dir="ltr">User</code>، بل تتوقع نموذج <code dir="ltr">Team</code>. ولمعرفة ما إذا كانت هذه الميزة مفعّلة لفريق مستخدم ما، ينبغي أن تمرّر الفريق إلى التابع <code dir="ltr">for</code> الذي توفّره الواجهة الساكنة <code dir="ltr">Feature</code>:</p>
+<p>ستلاحظ أن الـ closure الذي عرّفناه لا يتوقع <code dir="ltr">User</code>، بل يتوقع الـ model <code dir="ltr">Team</code>. ولمعرفة ما إذا كانت هذه الميزة مفعّلة لفريق مستخدم ما، ينبغي أن تمرّر الفريق إلى الدالة <code dir="ltr">for</code> التي يوفّرها الـ facade <code dir="ltr">Feature</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Feature</span><span class="k0">::</span><span class="k3">for</span><span class="k2">($user</span><span class="k0">-></span><span class="k2">team)</span><span class="k0">-></span><span class="k3">active</span><span class="k2">(</span><span class="k4">'billing-v2'</span><span class="k2">)) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'/billing/v2'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// ...</span></span></code></pre></div>
 
-<h3 id="global-scope">النطاق العام<a class="anchor" href="#global-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لفحص ميزة أو التعامل معها باستخدام نطاق عام، بغضّ النظر عن مستخرج النطاق الافتراضي المضبوط، استخدم التابع <code dir="ltr">globally</code>. ويفيد ذلك في أعلام الميزات على مستوى التطبيق كله، مثل تفعيل سلوك الصيانة مؤقتًا أو طرح ميزة لكل المستخدمين:</p>
+<h3 id="global-scope">الـ scope العام<a class="anchor" href="#global-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لفحص ميزة أو التعامل معها باستخدام scope عام، بغضّ النظر عن مستخرج الـ scope الافتراضي المضبوط، استخدم الدالة <code dir="ltr">globally</code>. ويفيد ذلك في الـ feature flags على مستوى التطبيق كله، مثل تفعيل سلوك الصيانة مؤقتًا أو طرح ميزة لكل المستخدمين:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">globally</span><span class="k2">()</span><span class="k0">-></span><span class="k3">active</span><span class="k2">(</span><span class="k4">'new-api'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">globally</span><span class="k2">()</span><span class="k0">-></span><span class="k3">activate</span><span class="k2">(</span><span class="k4">'new-api'</span><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="default-scope">النطاق الافتراضي<a class="anchor" href="#default-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك أيضًا تخصيص النطاق الافتراضي الذي يستخدمه Pennant لفحص الميزات. فمثلًا، قد تُفحص جميع ميزاتك بالنسبة إلى فريق المستخدم المصادَق عليه حاليًا بدلًا من المستخدم نفسه. وبدلًا من استدعاء <code dir="ltr">Feature::for($user->team)</code> في كل مرة تفحص فيها ميزة، يمكنك تحديد الفريق نطاقًا افتراضيًا. وعادةً ما ينبغي فعل ذلك في أحد مزوّدي الخدمات في تطبيقك:</p>
+<h3 id="default-scope">الـ scope الافتراضي<a class="anchor" href="#default-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك أيضًا تخصيص الـ scope الافتراضي الذي يستخدمه Pennant لفحص الميزات. فمثلًا، قد تُفحص جميع ميزاتك بالنسبة إلى فريق المستخدم المصادَق عليه حاليًا بدلًا من المستخدم نفسه. وبدلًا من استدعاء <code dir="ltr">Feature::for($user->team)</code> في كل مرة تفحص فيها ميزة، يمكنك تحديد الفريق بوصفه الـ scope الافتراضي. وعادةً ما ينبغي فعل ذلك في أحد الـ service providers في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -498,17 +498,17 @@
 <span class="line"><span class="k5">        // ...</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وإذا لم يُحدَّد نطاق صراحةً عبر التابع <code dir="ltr">for</code>، فسيستخدم فحص الميزة الآن فريق المستخدم المصادَق عليه حاليًا نطاقًا افتراضيًا:</p>
+<p>وإذا لم يُحدَّد scope صراحةً عبر الدالة <code dir="ltr">for</code>، فسيستخدم فحص الميزة الآن فريق المستخدم المصادَق عليه حاليًا بوصفه الـ scope الافتراضي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">active</span><span class="k2">(</span><span class="k4">'billing-v2'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// Is now equivalent to...</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">for</span><span class="k2">($user</span><span class="k0">-></span><span class="k2">team)</span><span class="k0">-></span><span class="k3">active</span><span class="k2">(</span><span class="k4">'billing-v2'</span><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="nullable-scope">النطاق القابل لأن يكون null<a class="anchor" href="#nullable-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كان النطاق الذي تمرّره عند فحص ميزة هو <code dir="ltr">null</code>، ولم يكن تعريف الميزة يدعم <code dir="ltr">null</code> عبر نوع يقبل <code dir="ltr">null</code> أو بتضمين <code dir="ltr">null</code> في نوع اتحادي (union type)، فسيُرجع Pennant تلقائيًا <code dir="ltr">false</code> قيمةً لنتيجة الميزة.</p>
-<p>لذا، إذا كان النطاق الذي تمرّره إلى ميزة قد يكون <code dir="ltr">null</code> وتريد أن يُستدعى مستخرج قيمة الميزة، فعليك مراعاة ذلك في تعريف الميزة. وقد يظهر نطاق <code dir="ltr">null</code> إذا فحصت ميزة داخل أمر Artisan أو مهمة في قائمة الانتظار أو مسار غير مصادَق عليه. وبما أنه لا يوجد عادةً مستخدم مصادَق عليه في هذه السياقات، فسيكون النطاق الافتراضي <code dir="ltr">null</code>.</p>
-<p>وإذا كنت لا <a href="#specifying-the-scope">تحدد نطاق الميزة صراحةً</a> في كل مرة، فعليك التأكد من أن نوع النطاق «يقبل null» ومعالجة قيمة النطاق <code dir="ltr">null</code> داخل منطق تعريف الميزة:</p>
+<h3 id="nullable-scope">الـ scope القابل لأن يكون null<a class="anchor" href="#nullable-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان الـ scope الذي تمرّره عند فحص ميزة هو <code dir="ltr">null</code>، ولم يكن تعريف الميزة يدعم <code dir="ltr">null</code> عبر نوع (type) يقبل <code dir="ltr">null</code> أو بتضمين <code dir="ltr">null</code> في نوع اتحادي (union type)، فسيُرجع Pennant تلقائيًا <code dir="ltr">false</code> قيمةً لنتيجة الميزة.</p>
+<p>لذا، إذا كان الـ scope الذي تمرّره إلى ميزة قد يكون <code dir="ltr">null</code> وتريد أن يُستدعى مستخرج قيمة الميزة، فعليك مراعاة ذلك في تعريف الميزة. وقد يظهر scope <code dir="ltr">null</code> إذا فحصت ميزة داخل أمر Artisan أو job في الـ queue أو route غير مصادَق عليه. وبما أنه لا يوجد عادةً مستخدم مصادَق عليه في هذه السياقات، فسيكون الـ scope الافتراضي <code dir="ltr">null</code>.</p>
+<p>وإذا كنت لا <a href="#specifying-the-scope">تحدد الـ scope الخاص بميزتك صراحةً</a> في كل مرة، فعليك التأكد من أن نوع الـ scope «يقبل null» ومعالجة قيمة الـ scope <code dir="ltr">null</code> داخل منطق تعريف الميزة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Lottery</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
@@ -521,10 +521,10 @@
 <span class="line"><span class="k0">    default</span><span class="k0"> =></span><span class="k1"> Lottery</span><span class="k0">::</span><span class="k3">odds</span><span class="k2">(</span><span class="k1">1</span><span class="k0"> /</span><span class="k1"> 100</span><span class="k2">),</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="identifying-scope">تعريف النطاق<a class="anchor" href="#identifying-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يعرف مشغّلا التخزين المدمجان <code dir="ltr">array</code> و<code dir="ltr">database</code> في Pennant كيف يخزّنان معرّفات النطاق بالشكل الصحيح لجميع أنواع بيانات PHP ولنماذج Eloquent. لكن إذا كان تطبيقك يستخدم مشغّل Pennant من طرف ثالث، فقد لا يعرف ذلك المشغّل كيف يخزّن معرّفًا لنموذج Eloquent أو لأنواع مخصصة أخرى في تطبيقك.</p>
-<p>ولهذا، يتيح لك Pennant تنسيق قيم النطاق للتخزين بتنفيذ العقد (contract) <code dir="ltr">FeatureScopeable</code> في الكائنات التي تُستخدم نطاقاتٍ في Pennant داخل تطبيقك.</p>
-<p>فعلى سبيل المثال، تخيّل أنك تستخدم مشغّلين مختلفين للميزات في تطبيق واحد: المشغّل المدمج <code dir="ltr">database</code> ومشغّلًا من طرف ثالث اسمه «Flag Rocket». لا يعرف مشغّل «Flag Rocket» كيف يخزّن نموذج Eloquent، بل يتطلب نسخة من <code dir="ltr">FlagRocketUser</code>. وبتنفيذ التابع <code dir="ltr">toFeatureIdentifier</code> المعرَّف في العقد <code dir="ltr">FeatureScopeable</code>، يمكننا تخصيص قيمة النطاق القابلة للتخزين المقدَّمة إلى كل مشغّل يستخدمه تطبيقنا:</p>
+<h3 id="identifying-scope">تعريف الـ scope<a class="anchor" href="#identifying-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تعرف الـ drivers المدمجة للتخزين <code dir="ltr">array</code> و<code dir="ltr">database</code> في Pennant كيف تخزّن معرّفات الـ scope بالشكل الصحيح لجميع أنواع بيانات PHP وللـ Eloquent models. لكن إذا كان تطبيقك يستخدم driver Pennant من طرف ثالث، فقد لا يعرف ذلك الـ driver كيف يخزّن معرّفًا لـ Eloquent model أو لأنواع مخصصة أخرى في تطبيقك.</p>
+<p>ولهذا، يتيح لك Pennant تنسيق قيم الـ scope للتخزين بتنفيذ (implement) الـ contract <code dir="ltr">FeatureScopeable</code> على الكائنات (object) في تطبيقك التي تُستخدم بوصفها scopes في Pennant.</p>
+<p>فعلى سبيل المثال، تخيّل أنك تستخدم اثنين من الـ drivers المختلفة للميزات في تطبيق واحد: الـ driver المدمج <code dir="ltr">database</code> وdriver من طرف ثالث اسمه «Flag Rocket». لا يعرف driver «Flag Rocket» كيف يخزّن Eloquent model، بل يتطلب نسخة (instance) من <code dir="ltr">FlagRocketUser</code>. وبتنفيذ الدالة <code dir="ltr">toFeatureIdentifier</code> المعرَّفة في الـ contract <code dir="ltr">FeatureScopeable</code>، يمكننا تخصيص قيمة الـ scope القابلة للتخزين المقدَّمة إلى كل driver يستخدمه تطبيقنا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -547,9 +547,9 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="serializing-scope">تسلسل النطاق<a class="anchor" href="#serializing-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، سيستخدم Pennant الاسم الكامل المؤهَّل للصنف عند تخزين ميزة مرتبطة بنموذج Eloquent. وإذا كنت تستخدم بالفعل <a href="/php-docs-ar/docs/eloquent-relationships/#custom-polymorphic-types">خريطة الأنواع متعددة الأشكال (morph map) في Eloquent</a>، فيمكنك أن تجعل Pennant يستخدمها أيضًا لفصل الميزة المخزَّنة عن بنية تطبيقك.</p>
-<p>ولتحقيق ذلك، بعد تعريف خريطة الأنواع متعددة الأشكال في Eloquent داخل مزوّد خدمة، يمكنك استدعاء التابع <code dir="ltr">useMorphMap</code> في الواجهة الساكنة <code dir="ltr">Feature</code>:</p>
+<h3 id="serializing-scope">تسلسل الـ scope<a class="anchor" href="#serializing-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، سيستخدم Pennant الاسم الكامل المؤهَّل لصنف (class) عند تخزين ميزة مرتبطة بـ Eloquent model. وإذا كنت تستخدم بالفعل <a href="/php-docs-ar/docs/eloquent-relationships/#custom-polymorphic-types">خريطة الأنواع متعددة الأشكال (morph map) في Eloquent</a>، فيمكنك أن تجعل Pennant يستخدمها أيضًا لفصل الميزة المخزَّنة عن بنية تطبيقك.</p>
+<p>ولتحقيق ذلك، بعد تعريف خريطة الأنواع متعددة الأشكال في Eloquent داخل service provider، يمكنك استدعاء الدالة <code dir="ltr">useMorphMap</code> في الـ facade <code dir="ltr">Feature</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Relations\Relation</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -561,8 +561,8 @@
 <span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">useMorphMap</span><span class="k2">();</span></span></code></pre></div>
 
 <h2 id="rich-feature-values">قيم الميزات الغنية<a class="anchor" href="#rich-feature-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>حتى الآن، عرضنا الميزات في الأساس على أنها ذات حالة ثنائية، أي أنها إما «مفعّلة» أو «غير مفعّلة»، لكن Pennant يتيح لك أيضًا تخزين قيم غنية (rich values).</p>
-<p>فعلى سبيل المثال، تخيّل أنك تختبر ثلاثة ألوان جديدة لزر «اشترِ الآن» في تطبيقك. وبدلًا من إرجاع <code dir="ltr">true</code> أو <code dir="ltr">false</code> من تعريف الميزة، يمكنك إرجاع سلسلة نصية:</p>
+<p>حتى الآن، عرضنا الميزات في الأساس على أنها ذات حالة (state) ثنائية، أي أنها إما «مفعّلة» أو «غير مفعّلة»، لكن Pennant يتيح لك أيضًا تخزين قيم غنية (rich values).</p>
+<p>فعلى سبيل المثال، تخيّل أنك تختبر ثلاثة ألوان جديدة لزر «اشترِ الآن» في تطبيقك. وبدلًا من إرجاع <code dir="ltr">true</code> أو <code dir="ltr">false</code> من تعريف الميزة، يمكنك إرجاع سلسلة نصية (string):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Arr</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -571,9 +571,9 @@
 <span class="line"><span class="k4">    'seafoam-green'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'tart-orange'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]));</span></span></code></pre></div>
-<p>ويمكنك جلب قيمة الميزة <code dir="ltr">purchase-button</code> باستخدام التابع <code dir="ltr">value</code>:</p>
+<p>ويمكنك جلب قيمة الميزة <code dir="ltr">purchase-button</code> باستخدام الدالة <code dir="ltr">value</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$color </span><span class="k0">=</span><span class="k1"> Feature</span><span class="k0">::</span><span class="k3">value</span><span class="k2">(</span><span class="k4">'purchase-button'</span><span class="k2">);</span></span></code></pre></div>
-<p>كما يسهّل توجيه Blade المضمَّن في Pennant عرض المحتوى بصورة شرطية بناءً على القيمة الحالية للميزة:</p>
+<p>كما يسهّل الـ Blade directive المضمَّن في Pennant عرض المحتوى بصورة شرطية بناءً على القيمة الحالية للميزة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">@feature</span><span class="k2">(</span><span class="k4">'purchase-button'</span><span class="k2">, </span><span class="k4">'blue-sapphire'</span><span class="k2">)</span></span>
 <span class="line"><span class="k5">    &#x3C;!-- 'blue-sapphire' is active --></span></span>
 <span class="line"><span class="k3">@elsefeature</span><span class="k2">(</span><span class="k4">'purchase-button'</span><span class="k2">, </span><span class="k4">'seafoam-green'</span><span class="k2">)</span></span>
@@ -584,26 +584,26 @@
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
 <p>عند استخدام القيم الغنية، من المهم أن تعرف أن الميزة تُعدّ «مفعّلة» عندما تكون لها أي قيمة غير <code dir="ltr">false</code>.</p>
 </div>
-<p>وعند استدعاء التابع الشرطي <a href="#conditional-execution"><code dir="ltr">when</code></a>، ستُمرَّر القيمة الغنية للميزة إلى الدالة المغلقة الأولى:</p>
+<p>وعند استدعاء الدالة الشرطية <a href="#conditional-execution"><code dir="ltr">when</code></a>، ستُمرَّر القيمة الغنية للميزة إلى الـ closure الأول:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">when</span><span class="k2">(</span><span class="k4">'purchase-button'</span><span class="k2">,</span></span>
 <span class="line"><span class="k0">    fn</span><span class="k2"> ($color) => </span><span class="k5">/* ... */</span><span class="k2">,</span></span>
 <span class="line"><span class="k0">    fn</span><span class="k2"> () => </span><span class="k5">/* ... */</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>وبالمثل، عند استدعاء التابع الشرطي <code dir="ltr">unless</code>، ستُمرَّر القيمة الغنية للميزة إلى الدالة المغلقة الثانية الاختيارية:</p>
+<p>وبالمثل، عند استدعاء الدالة الشرطية <code dir="ltr">unless</code>، ستُمرَّر القيمة الغنية للميزة إلى الـ closure الثاني الاختياري:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">unless</span><span class="k2">(</span><span class="k4">'purchase-button'</span><span class="k2">,</span></span>
 <span class="line"><span class="k0">    fn</span><span class="k2"> () => </span><span class="k5">/* ... */</span><span class="k2">,</span></span>
 <span class="line"><span class="k0">    fn</span><span class="k2"> ($color) => </span><span class="k5">/* ... */</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
 <h2 id="retrieving-multiple-features">جلب عدة ميزات<a class="anchor" href="#retrieving-multiple-features" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يتيح التابع <code dir="ltr">values</code> جلب عدة ميزات لنطاق معيّن:</p>
+<p>تتيح الدالة <code dir="ltr">values</code> جلب عدة ميزات لـ scope معيّن:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">values</span><span class="k2">([</span><span class="k4">'billing-v2'</span><span class="k2">, </span><span class="k4">'purchase-button'</span><span class="k2">]);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// [</span></span>
 <span class="line"><span class="k5">//     'billing-v2' => false,</span></span>
 <span class="line"><span class="k5">//     'purchase-button' => 'blue-sapphire',</span></span>
 <span class="line"><span class="k5">// ]</span></span></code></pre></div>
-<p>أو يمكنك استخدام التابع <code dir="ltr">all</code> لجلب قيم جميع الميزات المعرَّفة لنطاق معيّن:</p>
+<p>أو يمكنك استخدام الدالة <code dir="ltr">all</code> لجلب قيم جميع الميزات المعرَّفة لـ scope معيّن:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">all</span><span class="k2">();</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// [</span></span>
@@ -611,8 +611,8 @@
 <span class="line"><span class="k5">//     'purchase-button' => 'blue-sapphire',</span></span>
 <span class="line"><span class="k5">//     'site-redesign' => true,</span></span>
 <span class="line"><span class="k5">// ]</span></span></code></pre></div>
-<p>لكن الميزات المبنية على الأصناف تُسجَّل ديناميكيًا ولا يعرفها Pennant حتى تُفحص صراحةً. وهذا يعني أن الميزات المبنية على الأصناف في تطبيقك قد لا تظهر في النتائج التي يُرجعها التابع <code dir="ltr">all</code> إذا لم تُفحص بعد خلال الطلب الحالي.</p>
-<p>وإذا أردت التأكد من تضمين أصناف الميزات دائمًا عند استخدام التابع <code dir="ltr">all</code>، فيمكنك استخدام إمكانيات اكتشاف الميزات (feature discovery) في Pennant. وللبدء، استدعِ التابع <code dir="ltr">discover</code> في أحد مزوّدي الخدمات في تطبيقك:</p>
+<p>لكن الميزات المبنية على الأصناف (class) تُسجَّل ديناميكيًا ولا يعرفها Pennant حتى تُفحص صراحةً. وهذا يعني أن الميزات المبنية على الأصناف في تطبيقك قد لا تظهر في النتائج التي تُرجعها الدالة <code dir="ltr">all</code> إذا لم تُفحص بعد خلال الطلب (request) الحالي.</p>
+<p>وإذا أردت التأكد من تضمين أصناف الميزات دائمًا عند استخدام الدالة <code dir="ltr">all</code>، فيمكنك استخدام إمكانيات اكتشاف الميزات (feature discovery) في Pennant. وللبدء، استدعِ الدالة <code dir="ltr">discover</code> في أحد الـ service providers في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -632,7 +632,7 @@
 <span class="line"><span class="k5">        // ...</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>سيسجّل التابع <code dir="ltr">discover</code> جميع أصناف الميزات الموجودة في المجلد <code dir="ltr">app/Features</code> في تطبيقك. وسيضم التابع <code dir="ltr">all</code> هذه الأصناف الآن في نتائجه، سواء فُحصت خلال الطلب الحالي أم لا:</p>
+<p>ستسجّل الدالة <code dir="ltr">discover</code> جميع أصناف الميزات الموجودة في المجلد <code dir="ltr">app/Features</code> في تطبيقك. وستضم الدالة <code dir="ltr">all</code> هذه الأصناف الآن في نتائجها، سواء فُحصت خلال الطلب الحالي أم لا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">all</span><span class="k2">();</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// [</span></span>
@@ -642,8 +642,8 @@
 <span class="line"><span class="k5">//     'site-redesign' => true,</span></span>
 <span class="line"><span class="k5">// ]</span></span></code></pre></div>
 
-<h2 id="eager-loading">التحميل المبكر<a class="anchor" href="#eager-loading" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>رغم أن Pennant يحتفظ بذاكرة تخزين مؤقت داخل الذاكرة لجميع الميزات المستخرجة ضمن طلب واحد، فقد تظل تواجه مشكلات في الأداء. ولتخفيف ذلك، يتيح Pennant تحميل قيم الميزات تحميلًا مبكرًا (eager loading).</p>
+<h2 id="eager-loading">الـ eager loading<a class="anchor" href="#eager-loading" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>رغم أن Pennant يحتفظ بـ cache داخل الذاكرة لجميع الميزات المستخرجة ضمن طلب (request) واحد، فقد تظل تواجه مشكلات في الأداء. ولتخفيف ذلك، يتيح Pennant تحميل قيم الميزات بأسلوب eager.</p>
 <p>ولتوضيح ذلك، تخيّل أننا نفحص ما إذا كانت ميزة مفعّلة داخل حلقة تكرارية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -652,7 +652,7 @@
 <span class="line"><span class="k2">        $user</span><span class="k0">-></span><span class="k3">notify</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> RegistrationSuccess</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بافتراض أننا نستخدم مشغّل قاعدة البيانات، ستنفّذ هذه الشيفرة استعلامًا على قاعدة البيانات لكل مستخدم في الحلقة، أي ربما مئات الاستعلامات. لكن باستخدام التابع <code dir="ltr">load</code> في Pennant، يمكننا إزالة هذا الاختناق المحتمل في الأداء بتحميل قيم الميزات تحميلًا مبكرًا لمجموعة (collection) من المستخدمين أو النطاقات:</p>
+<p>بافتراض أننا نستخدم الـ driver الخاص بقاعدة البيانات، ستنفّذ هذه الشيفرة query على قاعدة البيانات لكل مستخدم في الحلقة، أي ربما مئات الـ queries. لكن باستخدام الدالة <code dir="ltr">load</code> في Pennant، يمكننا إزالة هذا الاختناق المحتمل في الأداء بتحميل قيم الميزات بأسلوب eager لـ collection من المستخدمين أو الـ scopes:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">for</span><span class="k2">($users)</span><span class="k0">-></span><span class="k3">load</span><span class="k2">([</span><span class="k4">'notifications-beta'</span><span class="k2">]);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">foreach</span><span class="k2"> ($users </span><span class="k0">as</span><span class="k2"> $user) {</span></span>
@@ -660,18 +660,18 @@
 <span class="line"><span class="k2">        $user</span><span class="k0">-></span><span class="k3">notify</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> RegistrationSuccess</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ولتحميل قيم الميزات فقط عندما لا تكون محمَّلة بعد، يمكنك استخدام التابع <code dir="ltr">loadMissing</code>:</p>
+<p>ولتحميل قيم الميزات فقط عندما لا تكون محمَّلة بعد، يمكنك استخدام الدالة <code dir="ltr">loadMissing</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">for</span><span class="k2">($users)</span><span class="k0">-></span><span class="k3">loadMissing</span><span class="k2">([</span></span>
 <span class="line"><span class="k4">    'new-api'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'purchase-button'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'notifications-beta'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]);</span></span></code></pre></div>
-<p>ويمكنك تحميل جميع الميزات المعرَّفة باستخدام التابع <code dir="ltr">loadAll</code>:</p>
+<p>ويمكنك تحميل جميع الميزات المعرَّفة باستخدام الدالة <code dir="ltr">loadAll</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">for</span><span class="k2">($users)</span><span class="k0">-></span><span class="k3">loadAll</span><span class="k2">();</span></span></code></pre></div>
 
 <h2 id="updating-values">تحديث القيم<a class="anchor" href="#updating-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>عندما تُستخرج قيمة ميزة للمرة الأولى، يخزّن المشغّل الأساسي النتيجة في التخزين. وكثيرًا ما يكون ذلك ضروريًا لضمان تجربة متسقة لمستخدميك عبر الطلبات. لكنك قد ترغب أحيانًا في تحديث القيمة المخزَّنة للميزة يدويًا.</p>
-<p>ولتحقيق ذلك، يمكنك استخدام التابعين <code dir="ltr">activate</code> و<code dir="ltr">deactivate</code> لتبديل الميزة إلى حالة «التشغيل» أو «الإيقاف»:</p>
+<p>عندما تُستخرج قيمة ميزة للمرة الأولى، يخزّن الـ driver الأساسي النتيجة في التخزين. وكثيرًا ما يكون ذلك ضروريًا لضمان تجربة متسقة لمستخدميك عبر الطلبات (request). لكنك قد ترغب أحيانًا في تحديث القيمة المخزَّنة للميزة يدويًا.</p>
+<p>ولتحقيق ذلك، يمكنك استخدام الدالتين <code dir="ltr">activate</code> و<code dir="ltr">deactivate</code> لتبديل الميزة إلى حالة «التشغيل» أو «الإيقاف»:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// Activate the feature for the default scope...</span></span>
@@ -679,13 +679,13 @@
 <span class="line"></span>
 <span class="line"><span class="k5">// Deactivate the feature for the given scope...</span></span>
 <span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">for</span><span class="k2">($user</span><span class="k0">-></span><span class="k2">team)</span><span class="k0">-></span><span class="k3">deactivate</span><span class="k2">(</span><span class="k4">'billing-v2'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك أيضًا تعيين قيمة غنية للميزة يدويًا بتمرير وسيط ثانٍ إلى التابع <code dir="ltr">activate</code>:</p>
+<p>ويمكنك أيضًا تعيين قيمة غنية للميزة يدويًا بتمرير وسيط (argument) ثانٍ إلى الدالة <code dir="ltr">activate</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">activate</span><span class="k2">(</span><span class="k4">'purchase-button'</span><span class="k2">, </span><span class="k4">'seafoam-green'</span><span class="k2">);</span></span></code></pre></div>
-<p>ولتوجيه Pennant إلى نسيان القيمة المخزَّنة لميزة ما، يمكنك استخدام التابع <code dir="ltr">forget</code>. وعند فحص الميزة مرة أخرى، سيستخرج Pennant قيمتها من تعريف الميزة:</p>
+<p>ولتوجيه Pennant إلى نسيان القيمة المخزَّنة لميزة ما، يمكنك استخدام الدالة <code dir="ltr">forget</code>. وعند فحص الميزة مرة أخرى، سيستخرج Pennant قيمتها من تعريف الميزة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">forget</span><span class="k2">(</span><span class="k4">'purchase-button'</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="bulk-updates">التحديثات الجماعية<a class="anchor" href="#bulk-updates" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لتحديث قيم الميزات المخزَّنة جماعيًا، يمكنك استخدام التابعين <code dir="ltr">activateForEveryone</code> و<code dir="ltr">deactivateForEveryone</code>.</p>
+<p>لتحديث قيم الميزات المخزَّنة جماعيًا، يمكنك استخدام الدالتين <code dir="ltr">activateForEveryone</code> و<code dir="ltr">deactivateForEveryone</code>.</p>
 <p>فعلى سبيل المثال، تخيّل أنك صرت واثقًا من استقرار الميزة <code dir="ltr">new-api</code> وانتهيت إلى أفضل لون للزر <code dir="ltr">'purchase-button'</code> في مسار الدفع (checkout) لديك، فيمكنك تحديث القيمة المخزَّنة لجميع المستخدمين وفقًا لذلك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -695,18 +695,18 @@
 <p>وبدلًا من ذلك، يمكنك تعطيل الميزة لجميع المستخدمين:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">deactivateForEveryone</span><span class="k2">(</span><span class="k4">'new-api'</span><span class="k2">);</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>سيحدّث ذلك فقط قيم الميزات المستخرجة التي خزّنها مشغّل التخزين في Pennant. وستحتاج أيضًا إلى تحديث تعريف الميزة في تطبيقك.</p>
+<p>سيحدّث ذلك فقط قيم الميزات المستخرجة التي خزّنها driver التخزين في Pennant. وستحتاج أيضًا إلى تحديث تعريف الميزة في تطبيقك.</p>
 </div>
 
 <h3 id="purging-features">إزالة الميزات<a class="anchor" href="#purging-features" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 <p>قد يكون من المفيد أحيانًا إزالة ميزة كاملة من التخزين (purge). وغالبًا ما يلزم ذلك إذا أزلت الميزة من تطبيقك، أو أجريت تعديلات على تعريف الميزة تريد طرحها لجميع المستخدمين.</p>
-<p>يمكنك إزالة جميع القيم المخزَّنة لميزة ما باستخدام التابع <code dir="ltr">purge</code>:</p>
+<p>يمكنك إزالة جميع القيم المخزَّنة لميزة ما باستخدام الدالة <code dir="ltr">purge</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Purging a single feature...</span></span>
 <span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">purge</span><span class="k2">(</span><span class="k4">'new-api'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// Purging multiple features...</span></span>
 <span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">purge</span><span class="k2">([</span><span class="k4">'new-api'</span><span class="k2">, </span><span class="k4">'purchase-button'</span><span class="k2">]);</span></span></code></pre></div>
-<p>وإذا أردت إزالة <em>جميع</em> الميزات من التخزين، فيمكنك استدعاء التابع <code dir="ltr">purge</code> دون أي وسائط:</p>
+<p>وإذا أردت إزالة <em>جميع</em> الميزات من التخزين، فيمكنك استدعاء الدالة <code dir="ltr">purge</code> دون أي وسائط (argument):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Feature</span><span class="k0">::</span><span class="k3">purge</span><span class="k2">();</span></span></code></pre></div>
 <p>ولأن إزالة الميزات قد يكون مفيدًا ضمن خط النشر (deployment pipeline) الخاص بتطبيقك، يتضمن Pennant أمر Artisan المسمى <code dir="ltr">pennant:purge</code> الذي يزيل الميزات المحددة من التخزين:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> pennant:purge</span><span class="k4"> new-api</span></span>
@@ -714,11 +714,11 @@
 <span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> pennant:purge</span><span class="k4"> new-api</span><span class="k4"> purchase-button</span></span></code></pre></div>
 <p>ويمكنك أيضًا إزالة جميع الميزات <em>باستثناء</em> الميزات الواردة في قائمة معيّنة. فمثلًا، تخيّل أنك تريد إزالة جميع الميزات مع الإبقاء على قيم الميزتين «new-api» و«purchase-button» في التخزين. ولتحقيق ذلك، يمكنك تمرير أسماء هاتين الميزتين إلى الخيار <code dir="ltr">--except</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> pennant:purge</span><span class="k1"> --except=new-api</span><span class="k1"> --except=purchase-button</span></span></code></pre></div>
-<p>وللتسهيل، يدعم الأمر <code dir="ltr">pennant:purge</code> أيضًا الراية (flag) <code dir="ltr">--except-registered</code>. تشير هذه الراية إلى أنه ينبغي إزالة جميع الميزات باستثناء تلك المسجَّلة صراحةً في مزوّد خدمة:</p>
+<p>وللتسهيل، يدعم الأمر <code dir="ltr">pennant:purge</code> أيضًا خيار سطر الأوامر (flag) <code dir="ltr">--except-registered</code>. يشير هذا الخيار إلى أنه ينبغي إزالة جميع الميزات باستثناء تلك المسجَّلة صراحةً في service provider:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> pennant:purge</span><span class="k1"> --except-registered</span></span></code></pre></div>
 
 <h2 id="testing">الاختبار<a class="anchor" href="#testing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>عند اختبار الشيفرة التي تتعامل مع أعلام الميزات، فإن أسهل طريقة للتحكم في القيمة التي يُرجعها علم الميزة في اختباراتك هي إعادة تعريف الميزة ببساطة. فعلى سبيل المثال، تخيّل أن لديك الميزة التالية معرَّفة في أحد مزوّدي الخدمات في تطبيقك:</p>
+<p>عند اختبار الشيفرة التي تتعامل مع الـ feature flags، فإن أسهل طريقة للتحكم في القيمة التي يُرجعها الـ feature flag في اختباراتك هي إعادة تعريف الميزة ببساطة. فعلى سبيل المثال، تخيّل أن لديك الميزة التالية معرَّفة في أحد الـ service providers في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Arr</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -727,7 +727,7 @@
 <span class="line"><span class="k4">    'seafoam-green'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'tart-orange'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]));</span></span></code></pre></div>
-<p>ولتعديل القيمة التي تُرجعها الميزة في اختباراتك، يمكنك إعادة تعريف الميزة في بداية الاختبار. وسينجح الاختبار التالي دائمًا، رغم أن تنفيذ <code dir="ltr">Arr::random()</code> لا يزال موجودًا في مزوّد الخدمة:</p>
+<p>ولتعديل القيمة التي تُرجعها الميزة في اختباراتك، يمكنك إعادة تعريف الميزة في بداية الاختبار. وسينجح الاختبار التالي دائمًا، رغم أن تنفيذ <code dir="ltr">Arr::random()</code> لا يزال موجودًا في الـ service provider:</p>
 <div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c114t0" aria-controls="c114p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c114t1" aria-controls="c114p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c114p0" aria-labelledby="c114t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'it can control feature values'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
@@ -742,7 +742,7 @@
 <span class="line"></span>
 <span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">assertSame</span><span class="k2">(</span><span class="k4">'seafoam-green'</span><span class="k2">, </span><span class="k1">Feature</span><span class="k0">::</span><span class="k3">value</span><span class="k2">(</span><span class="k4">'purchase-button'</span><span class="k2">));</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div></div>
-<p>ويمكن استخدام الأسلوب نفسه للميزات المبنية على الأصناف:</p>
+<p>ويمكن استخدام الأسلوب نفسه للميزات المبنية على الأصناف (class):</p>
 <div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c115t0" aria-controls="c115p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c115t1" aria-controls="c115p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c115p0" aria-labelledby="c115t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Feature</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'it can control feature values'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
@@ -758,10 +758,10 @@
 <span class="line"></span>
 <span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">assertTrue</span><span class="k2">(</span><span class="k1">Feature</span><span class="k0">::</span><span class="k3">value</span><span class="k2">(</span><span class="k1">NewApi</span><span class="k0">::class</span><span class="k2">));</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div></div>
-<p>وإذا كانت ميزتك تُرجع نسخة من <code dir="ltr">Lottery</code>، فهناك عدد من <a href="/php-docs-ar/docs/helpers/#testing-lotteries">دوال الاختبار المساعدة المتاحة</a>.</p>
+<p>وإذا كانت ميزتك تُرجع نسخة (instance) من <code dir="ltr">Lottery</code>، فهناك عدد من <a href="/php-docs-ar/docs/helpers/#testing-lotteries">الـ helpers المفيدة المتاحة للاختبار</a>.</p>
 
 <h4 id="store-configuration">إعدادات المخزن<a class="anchor" href="#store-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك ضبط المخزن الذي سيستخدمه Pennant أثناء الاختبار بتعريف متغير البيئة <code dir="ltr">PENNANT_STORE</code> في الملف <code dir="ltr">phpunit.xml</code> الخاص بتطبيقك:</p>
+<p>يمكنك ضبط المخزن الذي سيستخدمه Pennant أثناء الاختبار بتعريف متغير البيئة (environment variable) <code dir="ltr">PENNANT_STORE</code> في الملف <code dir="ltr">phpunit.xml</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;?</span><span class="k6">xml</span><span class="k3"> version</span><span class="k2">=</span><span class="k4">"1.0"</span><span class="k3"> encoding</span><span class="k2">=</span><span class="k4">"UTF-8"</span><span class="k2">?></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">phpunit</span><span class="k3"> colors</span><span class="k2">=</span><span class="k4">"true"</span><span class="k2">></span></span>
 <span class="line"><span class="k5">    &#x3C;!-- ... --></span></span>
@@ -771,10 +771,10 @@
 <span class="line"><span class="k2">    &#x3C;/</span><span class="k6">php</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">phpunit</span><span class="k2">></span></span></code></pre></div>
 
-<h2 id="adding-custom-pennant-drivers">إضافة مشغّلات Pennant مخصصة<a class="anchor" href="#adding-custom-pennant-drivers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="adding-custom-pennant-drivers">إضافة drivers مخصصة إلى Pennant<a class="anchor" href="#adding-custom-pennant-drivers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h4 id="implementing-the-driver">تنفيذ المشغّل<a class="anchor" href="#implementing-the-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا لم يناسب أي من مشغّلات التخزين الموجودة في Pennant احتياجات تطبيقك، فيمكنك كتابة مشغّل تخزين خاص بك. ينبغي أن ينفّذ مشغّلك المخصص الواجهة (interface) <code dir="ltr">Laravel\Pennant\Contracts\Driver</code>:</p>
+<h4 id="implementing-the-driver">تنفيذ الـ driver<a class="anchor" href="#implementing-the-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا لم يناسب أي من الـ drivers الموجودة للتخزين في Pennant احتياجات تطبيقك، فيمكنك كتابة driver تخزين خاص بك. ينبغي أن ينفّذ (implement) الـ driver المخصص لديك الواجهة <code dir="ltr">Laravel\Pennant\Contracts\Driver</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Extensions</span><span class="k2">;</span></span>
@@ -792,13 +792,13 @@
 <span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> delete</span><span class="k2">(</span><span class="k0">string</span><span class="k2"> $feature, </span><span class="k0">mixed</span><span class="k2"> $scope)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {}</span></span>
 <span class="line"><span class="k0">    public</span><span class="k0"> function</span><span class="k3"> purge</span><span class="k2">(</span><span class="k0">array</span><span class="k2">|</span><span class="k0">null</span><span class="k2"> $features)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {}</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>والآن، كل ما علينا هو تنفيذ كل من هذه التوابع باستخدام اتصال Redis. وللاطلاع على مثال لكيفية تنفيذ كل من هذه التوابع، ألقِ نظرة على <code dir="ltr">Laravel\Pennant\Drivers\DatabaseDriver</code> في <a href="https://github.com/laravel/pennant/blob/1.x/src/Drivers/DatabaseDriver.php">الشيفرة المصدرية لـPennant</a></p>
+<p>والآن، كل ما علينا هو تنفيذ كل من هذه الدوال باستخدام اتصال Redis. وللاطلاع على مثال لكيفية تنفيذ كل من هذه الدوال، ألقِ نظرة على <code dir="ltr">Laravel\Pennant\Drivers\DatabaseDriver</code> في <a href="https://github.com/laravel/pennant/blob/1.x/src/Drivers/DatabaseDriver.php">الشيفرة المصدرية لـ Pennant</a></p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
 <p>لا يأتي Laravel مع مجلد مخصص لاحتواء امتداداتك. ولك حرية وضعها في أي مكان تشاء. في هذا المثال، أنشأنا مجلد <code dir="ltr">Extensions</code> ليضم <code dir="ltr">RedisFeatureDriver</code>.</p>
 </div>
 
-<h4 id="registering-the-driver">تسجيل المشغّل<a class="anchor" href="#registering-the-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد تنفيذ مشغّلك، تكون جاهزًا لتسجيله في Laravel. ولإضافة مشغّلات إضافية إلى Pennant، يمكنك استخدام التابع <code dir="ltr">extend</code> الذي توفّره الواجهة الساكنة <code dir="ltr">Feature</code>. وينبغي أن تستدعي التابع <code dir="ltr">extend</code> من التابع <code dir="ltr">boot</code> في أحد <a href="/php-docs-ar/docs/providers/">مزوّدي الخدمات</a> في تطبيقك:</p>
+<h4 id="registering-the-driver">تسجيل الـ driver<a class="anchor" href="#registering-the-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد تنفيذ (implement) الـ driver، تكون جاهزًا لتسجيله في Laravel. ولإضافة drivers إضافية إلى Pennant، يمكنك استخدام الدالة <code dir="ltr">extend</code> التي يوفّرها الـ facade <code dir="ltr">Feature</code>. وينبغي أن تستدعي الدالة <code dir="ltr">extend</code> من الدالة <code dir="ltr">boot</code> في أحد <a href="/php-docs-ar/docs/providers/">الـ service providers</a> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -828,7 +828,7 @@
 <span class="line"><span class="k2">        });</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وبعد تسجيل المشغّل، يمكنك استخدام المشغّل <code dir="ltr">redis</code> في ملف الإعدادات <code dir="ltr">config/pennant.php</code> الخاص بتطبيقك:</p>
+<p>وبعد تسجيل الـ driver، يمكنك استخدام الـ driver <code dir="ltr">redis</code> في ملف الإعدادات <code dir="ltr">config/pennant.php</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'stores'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"></span>
 <span class="line"><span class="k4">    'redis'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -841,7 +841,7 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="defining-features-externally">تعريف الميزات خارجيًا<a class="anchor" href="#defining-features-externally" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كان مشغّلك غلافًا (wrapper) حول منصة أعلام ميزات من طرف ثالث، فمن المرجح أنك ستعرّف الميزات على تلك المنصة بدلًا من استخدام التابع <code dir="ltr">Feature::define</code> في Pennant. وفي هذه الحالة، ينبغي أن ينفّذ مشغّلك المخصص أيضًا الواجهة <code dir="ltr">Laravel\Pennant\Contracts\DefinesFeaturesExternally</code>:</p>
+<p>إذا كان الـ driver wrapper حول منصة feature flags من طرف ثالث، فمن المرجح أنك ستعرّف الميزات على تلك المنصة بدلًا من استخدام الدالة <code dir="ltr">Feature::define</code> في Pennant. وفي هذه الحالة، ينبغي أن ينفّذ (implement) الـ driver المخصص الواجهة <code dir="ltr">Laravel\Pennant\Contracts\DefinesFeaturesExternally</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Extensions</span><span class="k2">;</span></span>
@@ -858,16 +858,16 @@
 <span class="line"></span>
 <span class="line"><span class="k5">    /* ... */</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ينبغي أن يُرجع التابع <code dir="ltr">definedFeaturesForScope</code> قائمة بأسماء الميزات المعرَّفة للنطاق المقدَّم.</p>
+<p>ينبغي أن تُرجع الدالة <code dir="ltr">definedFeaturesForScope</code> قائمة بأسماء الميزات المعرَّفة للـ scope المقدَّم.</p>
 
 <h2 id="events">الأحداث<a class="anchor" href="#events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يطلق Pennant مجموعة متنوعة من الأحداث التي قد تفيد في تتبّع أعلام الميزات في أنحاء تطبيقك.</p>
+<p>يعمل Pennant dispatch لمجموعة متنوعة من الأحداث (event) التي قد تفيد في تتبّع الـ feature flags في أنحاء تطبيقك.</p>
 <h3><code dir="ltr">Laravel\Pennant\Events\FeatureRetrieved</code></h3>
-<p>يُطلَق هذا الحدث كلما <a href="#checking-features">فُحصت ميزة</a>. وقد يفيد هذا الحدث في إنشاء مقاييس وتتبّعها لاستخدام علم ميزة في أنحاء تطبيقك.</p>
+<p>يُعمل dispatch لهذا الحدث (event) كلما <a href="#checking-features">فُحصت ميزة</a>. وقد يفيد هذا الحدث في إنشاء مقاييس وتتبّعها لاستخدام feature flag في أنحاء تطبيقك.</p>
 <h3><code dir="ltr">Laravel\Pennant\Events\FeatureResolved</code></h3>
-<p>يُطلَق هذا الحدث عند استخراج قيمة ميزة لأول مرة لنطاق معيّن.</p>
+<p>يُعمل dispatch لهذا الحدث (event) عند استخراج قيمة ميزة لأول مرة لـ scope معيّن.</p>
 <h3><code dir="ltr">Laravel\Pennant\Events\UnknownFeatureResolved</code></h3>
-<p>يُطلَق هذا الحدث عند استخراج ميزة غير معروفة لأول مرة لنطاق معيّن. وقد يفيد الاستماع إلى هذا الحدث إذا كنت قد نويت إزالة علم ميزة لكنك تركت عن غير قصد إشارات متفرقة إليه في أنحاء تطبيقك:</p>
+<p>يُعمل dispatch لهذا الحدث (event) عند استخراج ميزة غير معروفة لأول مرة لـ scope معيّن. وقد يفيد الاستماع إلى هذا الحدث إذا كنت قد نويت إزالة feature flag لكنك تركت عن غير قصد إشارات متفرقة إليه في أنحاء تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -890,10 +890,10 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <h3><code dir="ltr">Laravel\Pennant\Events\DynamicallyRegisteringFeatureClass</code></h3>
-<p>يُطلَق هذا الحدث عندما تُفحص <a href="#class-based-features">ميزة مبنية على صنف</a> ديناميكيًا لأول مرة خلال طلب.</p>
+<p>يُعمل dispatch لهذا الحدث (event) عندما تُفحص <a href="#class-based-features">ميزة مبنية على صنف (class)</a> ديناميكيًا لأول مرة خلال طلب (request).</p>
 <h3><code dir="ltr">Laravel\Pennant\Events\UnexpectedNullScopeEncountered</code></h3>
-<p>يُطلَق هذا الحدث عندما يُمرَّر نطاق <code dir="ltr">null</code> إلى تعريف ميزة <a href="#nullable-scope">لا يدعم null</a>.</p>
-<p>يُعالَج هذا الوضع بسلاسة وستُرجع الميزة <code dir="ltr">false</code>. لكن إذا أردت الاستغناء عن هذا السلوك الافتراضي السلس، فيمكنك تسجيل مستمع لهذا الحدث في التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<p>يُعمل dispatch لهذا الحدث (event) عندما يُمرَّر scope <code dir="ltr">null</code> إلى تعريف ميزة <a href="#nullable-scope">لا يدعم null</a>.</p>
+<p>يُعالَج هذا الوضع بسلاسة وستُرجع الميزة <code dir="ltr">false</code>. لكن إذا أردت الاستغناء عن هذا السلوك الافتراضي السلس الخاص بالميزة، فيمكنك تسجيل listener لهذا الحدث في الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Log</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Pennant\Events\UnexpectedNullScopeEncountered</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -905,15 +905,15 @@
 <span class="line"><span class="k1">    Event</span><span class="k0">::</span><span class="k3">listen</span><span class="k2">(</span><span class="k1">UnexpectedNullScopeEncountered</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">fn</span><span class="k2"> () => </span><span class="k3">abort</span><span class="k2">(</span><span class="k1">500</span><span class="k2">));</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <h3><code dir="ltr">Laravel\Pennant\Events\FeatureUpdated</code></h3>
-<p>يُطلَق هذا الحدث عند تحديث ميزة لنطاق معيّن، وعادةً ما يكون ذلك باستدعاء <code dir="ltr">activate</code> أو <code dir="ltr">deactivate</code>.</p>
+<p>يُعمل dispatch لهذا الحدث (event) عند تحديث ميزة لـ scope معيّن، وعادةً ما يكون ذلك باستدعاء <code dir="ltr">activate</code> أو <code dir="ltr">deactivate</code>.</p>
 <h3><code dir="ltr">Laravel\Pennant\Events\FeatureUpdatedForAllScopes</code></h3>
-<p>يُطلَق هذا الحدث عند تحديث ميزة لجميع النطاقات، وعادةً ما يكون ذلك باستدعاء <code dir="ltr">activateForEveryone</code> أو <code dir="ltr">deactivateForEveryone</code>.</p>
+<p>يُعمل dispatch لهذا الحدث (event) عند تحديث ميزة لجميع الـ scopes، وعادةً ما يكون ذلك باستدعاء <code dir="ltr">activateForEveryone</code> أو <code dir="ltr">deactivateForEveryone</code>.</p>
 <h3><code dir="ltr">Laravel\Pennant\Events\FeatureDeleted</code></h3>
-<p>يُطلَق هذا الحدث عند حذف ميزة لنطاق معيّن، وعادةً ما يكون ذلك باستدعاء <code dir="ltr">forget</code>.</p>
+<p>يُعمل dispatch لهذا الحدث (event) عند حذف ميزة لـ scope معيّن، وعادةً ما يكون ذلك باستدعاء <code dir="ltr">forget</code>.</p>
 <h3><code dir="ltr">Laravel\Pennant\Events\FeaturesPurged</code></h3>
-<p>يُطلَق هذا الحدث عند إزالة ميزات محددة.</p>
+<p>يُعمل dispatch لهذا الحدث (event) عند إزالة ميزات محددة.</p>
 <h3><code dir="ltr">Laravel\Pennant\Events\AllFeaturesPurged</code></h3>
-<p>يُطلَق هذا الحدث عند إزالة جميع الميزات.</p>
+<p>يُعمل dispatch لهذا الحدث (event) عند إزالة جميع الميزات.</p>
 </article>
 <nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/passport/"><small>السابق</small><bdi dir="ltr">Laravel Passport</bdi></a><a class="next" href="/php-docs-ar/docs/pint/"><small>التالي</small><bdi dir="ltr">Laravel Pint</bdi></a></nav>
 </main>
@@ -929,26 +929,26 @@
 <li><a href="#checking-features">فحص الميزات</a>
 <ul>
 <li><a href="#conditional-execution">التنفيذ الشرطي</a></li>
-<li><a href="#the-has-features-trait">السمة (Trait) <code dir="ltr">HasFeatures</code></a></li>
-<li><a href="#blade-directive">توجيه Blade</a></li>
-<li><a href="#middleware">البرمجيات الوسيطة</a></li>
+<li><a href="#the-has-features-trait">الـ trait <code dir="ltr">HasFeatures</code></a></li>
+<li><a href="#blade-directive">الـ Blade directive</a></li>
+<li><a href="#middleware">الـ middleware</a></li>
 <li><a href="#intercepting-feature-checks">اعتراض فحوصات الميزات</a></li>
-<li><a href="#in-memory-cache">ذاكرة التخزين المؤقت داخل الذاكرة</a></li>
+<li><a href="#in-memory-cache">الـ cache داخل الذاكرة</a></li>
 </ul>
 </li>
-<li><a href="#scope">النطاق</a>
+<li><a href="#scope">الـ scope</a>
 <ul>
-<li><a href="#specifying-the-scope">تحديد النطاق</a></li>
-<li><a href="#global-scope">النطاق العام</a></li>
-<li><a href="#default-scope">النطاق الافتراضي</a></li>
-<li><a href="#nullable-scope">النطاق القابل لأن يكون null</a></li>
-<li><a href="#identifying-scope">تعريف النطاق</a></li>
-<li><a href="#serializing-scope">تسلسل النطاق</a></li>
+<li><a href="#specifying-the-scope">تحديد الـ scope</a></li>
+<li><a href="#global-scope">الـ scope العام</a></li>
+<li><a href="#default-scope">الـ scope الافتراضي</a></li>
+<li><a href="#nullable-scope">الـ scope القابل لأن يكون null</a></li>
+<li><a href="#identifying-scope">تعريف الـ scope</a></li>
+<li><a href="#serializing-scope">تسلسل الـ scope</a></li>
 </ul>
 </li>
 <li><a href="#rich-feature-values">قيم الميزات الغنية</a></li>
 <li><a href="#retrieving-multiple-features">جلب عدة ميزات</a></li>
-<li><a href="#eager-loading">التحميل المبكر</a></li>
+<li><a href="#eager-loading">الـ eager loading</a></li>
 <li><a href="#updating-values">تحديث القيم</a>
 <ul>
 <li><a href="#bulk-updates">التحديثات الجماعية</a></li>
@@ -956,10 +956,10 @@
 </ul>
 </li>
 <li><a href="#testing">الاختبار</a></li>
-<li><a href="#adding-custom-pennant-drivers">إضافة مشغّلات Pennant مخصصة</a>
+<li><a href="#adding-custom-pennant-drivers">إضافة drivers مخصصة إلى Pennant</a>
 <ul>
-<li><a href="#implementing-the-driver">تنفيذ المشغّل</a></li>
-<li><a href="#registering-the-driver">تسجيل المشغّل</a></li>
+<li><a href="#implementing-the-driver">تنفيذ الـ driver</a></li>
+<li><a href="#registering-the-driver">تسجيل الـ driver</a></li>
 <li><a href="#defining-features-externally">تعريف الميزات خارجيًا</a></li>
 </ul>
 </li>
@@ -968,7 +968,7 @@
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

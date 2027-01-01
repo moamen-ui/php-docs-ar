@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>البرمجيات الوسيطة (Middleware) | توثيق Laravel بالعربية</title>
-<meta name="description" content="توفّر البرمجيات الوسيطة (middleware) آلية مريحة لفحص طلبات HTTP الداخلة إلى تطبيقك وتصفيتها. فعلى سبيل المثال، يتضمن Laravel برمجية وسيطة تتحقق من أن مستخدم تطبيقك…">
+<title>الـ middleware | توثيق Laravel بالعربية</title>
+<meta name="description" content="توفّر الـ middleware آلية مريحة لفحص طلبات (request) HTTP الداخلة إلى تطبيقك وتصفيتها. فعلى سبيل المثال، يتضمن Laravel middleware يتحقق من أن مستخدم تطبيقك مصادَق عليه.…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/middleware/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/middleware/">
-<meta property="og:title" content="البرمجيات الوسيطة (Middleware) | توثيق Laravel بالعربية">
-<meta property="og:description" content="توفّر البرمجيات الوسيطة (middleware) آلية مريحة لفحص طلبات HTTP الداخلة إلى تطبيقك وتصفيتها. فعلى سبيل المثال، يتضمن Laravel برمجية وسيطة تتحقق من أن مستخدم تطبيقك…">
+<meta property="og:title" content="الـ middleware | توثيق Laravel بالعربية">
+<meta property="og:description" content="توفّر الـ middleware آلية مريحة لفحص طلبات (request) HTTP الداخلة إلى تطبيقك وتصفيتها. فعلى سبيل المثال، يتضمن Laravel middleware يتحقق من أن مستخدم تطبيقك مصادَق عليه.…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,37 +28,37 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details open><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/" aria-current="page">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details open><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/" aria-current="page">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore>الأساسيات</p>
 <article data-pagefind-body data-pagefind-meta="section:الأساسيات">
-<h1>البرمجيات الوسيطة (Middleware)</h1>
+<h1>الـ middleware</h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
-<li><a href="#defining-middleware">تعريف البرمجيات الوسيطة</a></li>
-<li><a href="#registering-middleware">تسجيل البرمجيات الوسيطة</a>
+<li><a href="#defining-middleware">تعريف الـ middleware</a></li>
+<li><a href="#registering-middleware">تسجيل الـ middleware</a>
 <ul>
-<li><a href="#global-middleware">البرمجيات الوسيطة العامة</a></li>
-<li><a href="#assigning-middleware-to-routes">تعيين البرمجيات الوسيطة للمسارات</a></li>
-<li><a href="#middleware-groups">مجموعات البرمجيات الوسيطة</a></li>
-<li><a href="#middleware-aliases">الأسماء المستعارة للبرمجيات الوسيطة</a></li>
-<li><a href="#sorting-middleware">ترتيب البرمجيات الوسيطة</a></li>
+<li><a href="#global-middleware">الـ middleware العام</a></li>
+<li><a href="#assigning-middleware-to-routes">تعيين الـ middleware للـ routes</a></li>
+<li><a href="#middleware-groups">الـ middleware groups</a></li>
+<li><a href="#middleware-aliases">الأسماء المستعارة للـ middleware</a></li>
+<li><a href="#sorting-middleware">ترتيب الـ middleware</a></li>
 </ul>
 </li>
-<li><a href="#middleware-parameters">معاملات البرمجيات الوسيطة</a></li>
-<li><a href="#terminable-middleware">البرمجيات الوسيطة القابلة للإنهاء</a></li>
+<li><a href="#middleware-parameters">معاملات الـ middleware</a></li>
+<li><a href="#terminable-middleware">الـ middleware القابل للإنهاء</a></li>
 </ul></details>
 
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>توفّر البرمجيات الوسيطة (middleware) آلية مريحة لفحص طلبات HTTP الداخلة إلى تطبيقك وتصفيتها. فعلى سبيل المثال، يتضمن Laravel برمجية وسيطة تتحقق من أن مستخدم تطبيقك مصادَق عليه. فإذا لم يكن المستخدم مصادَقًا عليه، فإن البرمجية الوسيطة ستعيد توجيهه إلى شاشة تسجيل الدخول في تطبيقك. أما إذا كان مصادَقًا عليه، فستسمح البرمجية الوسيطة للطلب بمتابعة طريقه داخل التطبيق.</p>
-<p>يمكن كتابة برمجيات وسيطة إضافية لأداء مهام متنوعة غير المصادقة. فمثلًا، قد تدوّن برمجية وسيطة خاصة بالسجلات (logging) جميع الطلبات الواردة إلى تطبيقك. ويتضمن Laravel عددًا من البرمجيات الوسيطة، منها برمجيات المصادقة والحماية من CSRF؛ أما البرمجيات الوسيطة التي يعرّفها المستخدم فتوجد عادةً في المجلد <code dir="ltr">app/Http/Middleware</code> في تطبيقك.</p>
+<p>توفّر الـ middleware آلية مريحة لفحص طلبات (request) HTTP الداخلة إلى تطبيقك وتصفيتها. فعلى سبيل المثال، يتضمن Laravel middleware يتحقق من أن مستخدم تطبيقك مصادَق عليه. فإذا لم يكن المستخدم مصادَقًا عليه، فإن الـ middleware سيعمل redirect للمستخدم إلى شاشة تسجيل الدخول في تطبيقك. أما إذا كان مصادَقًا عليه، فسيسمح الـ middleware للطلب بمتابعة طريقه داخل التطبيق.</p>
+<p>يمكن كتابة middleware إضافية لأداء مهام متنوعة غير المصادقة (authentication). فمثلًا، قد يدوّن middleware خاص بالسجلات جميع الطلبات الواردة إلى تطبيقك. ويتضمن Laravel عددًا من الـ middleware، منها الـ middleware الخاصة بالمصادقة والحماية من CSRF؛ أما الـ middleware التي يعرّفها المستخدم فتوجد عادةً في المجلد <code dir="ltr">app/Http/Middleware</code> في تطبيقك.</p>
 
-<h2 id="defining-middleware">تعريف البرمجيات الوسيطة<a class="anchor" href="#defining-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>لإنشاء برمجية وسيطة جديدة، استخدم أمر Artisan <code dir="ltr">make:middleware</code>:</p>
+<h2 id="defining-middleware">تعريف الـ middleware<a class="anchor" href="#defining-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لإنشاء middleware جديد، استخدم أمر Artisan <code dir="ltr">make:middleware</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:middleware</span><span class="k4"> EnsureTokenIsValid</span></span></code></pre></div>
-<p>سيضع هذا الأمر صنفًا جديدًا باسم <code dir="ltr">EnsureTokenIsValid</code> في المجلد <code dir="ltr">app/Http/Middleware</code>. في هذه البرمجية الوسيطة، لن نسمح بالوصول إلى المسار (route) إلا إذا طابق المدخل <code dir="ltr">token</code> المرسل قيمة محددة. وإلا فسنعيد توجيه المستخدمين إلى URI <code dir="ltr">/home</code>:</p>
+<p>سيضع هذا الأمر صنفًا (class) جديدًا باسم <code dir="ltr">EnsureTokenIsValid</code> في المجلد <code dir="ltr">app/Http/Middleware</code>. في هذا الـ middleware، لن نسمح بالوصول إلى الـ route إلا إذا طابق المدخل <code dir="ltr">token</code> المرسل قيمة محددة. وإلا فسنعمل redirect للمستخدمين إلى الـ URI <code dir="ltr">/home</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Middleware</span><span class="k2">;</span></span>
@@ -83,14 +83,14 @@
 <span class="line"><span class="k0">        return</span><span class="k2"> $next($request);</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>كما ترى، إذا لم يطابق <code dir="ltr">token</code> المعطى رمزنا السري، فإن البرمجية الوسيطة ستُرجع إعادة توجيه HTTP إلى العميل؛ وإلا فسيتابع الطلب طريقه داخل التطبيق. ولتمرير الطلب إلى الطبقات الأعمق في التطبيق (أي السماح للبرمجية الوسيطة بـ«المرور»)، يجب أن تستدعي دالة رد النداء (callback) <code dir="ltr">$next</code> وتمرّر إليها <code dir="ltr">$request</code>.</p>
-<p>من الأفضل تخيّل البرمجية الوسيطة على أنها سلسلة من «الطبقات» التي يجب أن تعبرها طلبات HTTP قبل أن تصل إلى تطبيقك. ويمكن لكل طبقة أن تفحص الطلب، بل أن ترفضه كليًا.</p>
+<p>كما ترى، إذا لم يطابق <code dir="ltr">token</code> المعطى الـ token السري الخاص بنا، فإن الـ middleware سيُرجع HTTP redirect إلى العميل (client)؛ وإلا فسيتابع الطلب (request) طريقه داخل التطبيق. ولتمرير الطلب إلى الطبقات الأعمق في التطبيق (أي السماح للـ middleware بـ«المرور»)، يجب أن تستدعي الـ callback <code dir="ltr">$next</code> وتمرّر إليه <code dir="ltr">$request</code>.</p>
+<p>من الأفضل تخيّل الـ middleware على أنه سلسلة من «الطبقات» التي يجب أن تعبرها طلبات HTTP قبل أن تصل إلى تطبيقك. ويمكن لكل طبقة أن تفحص الطلب، بل أن ترفضه كليًا.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>تُستخرج جميع البرمجيات الوسيطة عبر <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a> (service container)، لذا يمكنك تحديد نوع (type-hint) أي تبعيات تحتاج إليها في الدالة البانية (constructor) لأي برمجية وسيطة.</p>
+<p>تُستخرج جميع الـ middleware من الـ <a href="/php-docs-ar/docs/container/" dir="ltr">service container</a>، لذا يمكنك تحديد نوع (type-hint) أي dependencies تحتاج إليها في الـ constructor الخاص بأي middleware.</p>
 </div>
 
-<h4 id="middleware-and-responses">البرمجيات الوسيطة والاستجابات<a class="anchor" href="#middleware-and-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بالطبع، يمكن للبرمجية الوسيطة أن تؤدي مهام قبل تمرير الطلب إلى الطبقات الأعمق في التطبيق أو بعده. فعلى سبيل المثال، ستؤدي البرمجية الوسيطة التالية مهمة ما <strong>قبل</strong> أن يعالج التطبيق الطلب:</p>
+<h4 id="middleware-and-responses">الـ middleware والاستجابات<a class="anchor" href="#middleware-and-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بالطبع، يمكن للـ middleware أن يؤدي مهام قبل تمرير الطلب (request) إلى الطبقات الأعمق في التطبيق أو بعده. فعلى سبيل المثال، سيؤدي الـ middleware التالي مهمة ما <strong>قبل</strong> أن يعالج التطبيق الطلب:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Middleware</span><span class="k2">;</span></span>
@@ -108,7 +108,7 @@
 <span class="line"><span class="k0">        return</span><span class="k2"> $next($request);</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>أما هذه البرمجية الوسيطة فستؤدي مهمتها <strong>بعد</strong> أن يعالج التطبيق الطلب:</p>
+<p>أما هذا الـ middleware فسيؤدي مهمته <strong>بعد</strong> أن يعالج التطبيق الطلب:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Middleware</span><span class="k2">;</span></span>
@@ -129,17 +129,17 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="registering-middleware">تسجيل البرمجيات الوسيطة<a class="anchor" href="#registering-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="registering-middleware">تسجيل الـ middleware<a class="anchor" href="#registering-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h3 id="global-middleware">البرمجيات الوسيطة العامة<a class="anchor" href="#global-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا أردت أن تعمل برمجية وسيطة في كل طلب HTTP إلى تطبيقك، فيمكنك إضافتها إلى مكدّس البرمجيات الوسيطة العامة في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
+<h3 id="global-middleware">الـ middleware العام<a class="anchor" href="#global-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت أن يعمل middleware في كل طلب (request) HTTP إلى تطبيقك، فيمكنك إضافته إلى الـ stack الخاص بالـ middleware العام في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\EnsureTokenIsValid</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
 <span class="line"><span class="k2">     $middleware</span><span class="k0">-></span><span class="k3">append</span><span class="k2">(</span><span class="k1">EnsureTokenIsValid</span><span class="k0">::class</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
-<p>الكائن <code dir="ltr">$middleware</code> الذي تتلقاه الدالة المغلقة (closure) الممرَّرة إلى <code dir="ltr">withMiddleware</code> هو نسخة من <code dir="ltr">Illuminate\Foundation\Configuration\Middleware</code>، وهو مسؤول عن إدارة البرمجيات الوسيطة المعيّنة لمسارات تطبيقك. يضيف التابع <code dir="ltr">append</code> البرمجية الوسيطة إلى نهاية قائمة البرمجيات الوسيطة العامة. وإذا أردت إضافة برمجية وسيطة إلى بداية القائمة، فاستخدم التابع <code dir="ltr">prepend</code>.</p>
-<p>وإذا احتاجت برمجية وسيطة إلى العمل عند موضع محدد في مكدّس البرمجيات الوسيطة العامة الافتراضي في Laravel، فيمكنك استخدام التابعين <code dir="ltr">insertBefore</code> و<code dir="ltr">insertAfter</code>. يقبل كلا التابعين البرمجية الوسيطة الموجودة في المكدّس التي تريد تحديد الموضع بالنسبة إليها، متبوعةً بالبرمجية الوسيطة التي تريد إدراجها:</p>
+<p>الكائن <code dir="ltr">$middleware</code> الذي يتلقاه الـ closure الممرَّر إلى <code dir="ltr">withMiddleware</code> هو نسخة (instance) من <code dir="ltr">Illuminate\Foundation\Configuration\Middleware</code>، وهو مسؤول عن إدارة الـ middleware المعيّنة للـ routes في تطبيقك. تضيف الدالة <code dir="ltr">append</code> الـ middleware إلى نهاية قائمة الـ middleware العام. وإذا أردت إضافة middleware إلى بداية القائمة، فاستخدم الدالة <code dir="ltr">prepend</code>.</p>
+<p>وإذا احتاج middleware إلى العمل عند موضع محدد في الـ stack الافتراضي الخاص بالـ middleware العام في Laravel، فيمكنك استخدام الدالتين <code dir="ltr">insertBefore</code> و<code dir="ltr">insertAfter</code>. تقبل كلتا الدالتين الـ middleware الموجود في الـ stack الذي تريد تحديد الموضع بالنسبة إليه، متبوعًا بالـ middleware الذي تريد إدراجه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\SanitizeInput</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\StripCrossOriginReferer</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Http\Middleware\TrimStrings</span><span class="k2">;</span></span>
@@ -150,13 +150,13 @@
 <span class="line"></span>
 <span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">insertBefore</span><span class="k2">(</span><span class="k1">TrimStrings</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">SanitizeInput</span><span class="k0">::class</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
-<p>ويمكنك أيضًا تمرير مصفوفة من البرمجيات الوسيطة وسيطًا ثانيًا لأي من التابعين.</p>
+<p>ويمكنك أيضًا تمرير مصفوفة (array) من الـ middleware وسيطًا (argument) ثانيًا لأي من الدالتين.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>إذا لم تكن البرمجية الوسيطة التي تحدد الموضع بالنسبة إليها جزءًا من مكدّس البرمجيات الوسيطة العامة، فلن يُدرَج شيء.</p>
+<p>إذا لم يكن الـ middleware الذي تحدد الموضع بالنسبة إليه جزءًا من الـ stack الخاص بالـ middleware العام، فلن يُدرَج شيء.</p>
 </div>
 
-<h4 id="manually-managing-laravels-default-global-middleware">إدارة البرمجيات الوسيطة العامة الافتراضية في Laravel يدويًا<a class="anchor" href="#manually-managing-laravels-default-global-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت إدارة مكدّس البرمجيات الوسيطة العامة في Laravel يدويًا، فيمكنك تمرير المكدّس الافتراضي للبرمجيات الوسيطة العامة في Laravel إلى التابع <code dir="ltr">use</code>. بعد ذلك يمكنك تعديل المكدّس الافتراضي حسب الحاجة:</p>
+<h4 id="manually-managing-laravels-default-global-middleware">إدارة الـ middleware العام الافتراضي في Laravel يدويًا<a class="anchor" href="#manually-managing-laravels-default-global-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت إدارة الـ stack الخاص بالـ middleware العام في Laravel يدويًا، فيمكنك تمرير الـ stack الافتراضي للـ middleware العام في Laravel إلى الدالة <code dir="ltr">use</code>. بعد ذلك يمكنك تعديل الـ stack الافتراضي حسب الحاجة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
 <span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">use</span><span class="k2">([</span></span>
 <span class="line"><span class="k1">        \Illuminate\Http\Middleware\ValidatePathEncoding</span><span class="k0">::class</span><span class="k2">,</span></span>
@@ -171,20 +171,20 @@
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
 
-<h3 id="assigning-middleware-to-routes">تعيين البرمجيات الوسيطة للمسارات<a class="anchor" href="#assigning-middleware-to-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا أردت تعيين برمجيات وسيطة لمسارات محددة، فيمكنك استدعاء التابع <code dir="ltr">middleware</code> عند تعريف المسار:</p>
+<h3 id="assigning-middleware-to-routes">تعيين الـ middleware للـ routes<a class="anchor" href="#assigning-middleware-to-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت تعيين middleware لـ routes محددة، فيمكنك استدعاء الدالة <code dir="ltr">middleware</code> عند تعريف الـ route:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\EnsureTokenIsValid</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/profile'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k1">EnsureTokenIsValid</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك تعيين عدة برمجيات وسيطة للمسار بتمرير مصفوفة من أسماء البرمجيات الوسيطة إلى التابع <code dir="ltr">middleware</code>:</p>
+<p>ويمكنك تعيين عدة middleware للـ route بتمرير مصفوفة (array) من أسماء الـ middleware إلى الدالة <code dir="ltr">middleware</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">([</span><span class="k1">First</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">Second</span><span class="k0">::class</span><span class="k2">]);</span></span></code></pre></div>
 
-<h4 id="excluding-middleware">استثناء البرمجيات الوسيطة<a class="anchor" href="#excluding-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند تعيين برمجيات وسيطة لمجموعة مسارات، قد تحتاج أحيانًا إلى منع تطبيق البرمجية الوسيطة على مسار بعينه داخل المجموعة. ويمكنك ذلك باستخدام التابع <code dir="ltr">withoutMiddleware</code>:</p>
+<h4 id="excluding-middleware">استثناء الـ middleware<a class="anchor" href="#excluding-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند تعيين middleware لمجموعة routes، قد تحتاج أحيانًا إلى منع تطبيق الـ middleware على route بعينه داخل المجموعة. ويمكنك ذلك باستخدام الدالة <code dir="ltr">withoutMiddleware</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\EnsureTokenIsValid</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">middleware</span><span class="k2">([</span><span class="k1">EnsureTokenIsValid</span><span class="k0">::class</span><span class="k2">])</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
@@ -196,7 +196,7 @@
 <span class="line"><span class="k5">        // ...</span></span>
 <span class="line"><span class="k2">    })</span><span class="k0">-></span><span class="k3">withoutMiddleware</span><span class="k2">([</span><span class="k1">EnsureTokenIsValid</span><span class="k0">::class</span><span class="k2">]);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>ويمكنك أيضًا استثناء مجموعة معيّنة من البرمجيات الوسيطة من <a href="/php-docs-ar/docs/routing/#route-groups">مجموعة</a> كاملة من تعريفات المسارات:</p>
+<p>ويمكنك أيضًا استثناء مجموعة معيّنة من الـ middleware من <a href="/php-docs-ar/docs/routing/#route-groups">مجموعة</a> كاملة من تعريفات الـ routes:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\EnsureTokenIsValid</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">withoutMiddleware</span><span class="k2">([</span><span class="k1">EnsureTokenIsValid</span><span class="k0">::class</span><span class="k2">])</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
@@ -204,10 +204,10 @@
 <span class="line"><span class="k5">        // ...</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>لا يستطيع التابع <code dir="ltr">withoutMiddleware</code> إلا إزالة البرمجيات الوسيطة الخاصة بالمسارات، ولا ينطبق على <a href="#global-middleware">البرمجيات الوسيطة العامة</a>.</p>
+<p>لا تستطيع الدالة <code dir="ltr">withoutMiddleware</code> إلا إزالة الـ middleware الخاصة بالـ routes، ولا تنطبق على <a href="#global-middleware">الـ middleware العام</a>.</p>
 
-<h3 id="middleware-groups">مجموعات البرمجيات الوسيطة<a class="anchor" href="#middleware-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد ترغب أحيانًا في تجميع عدة برمجيات وسيطة تحت مفتاح واحد ليسهل تعيينها للمسارات. ويمكنك ذلك باستخدام التابع <code dir="ltr">appendToGroup</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
+<h3 id="middleware-groups">الـ middleware groups<a class="anchor" href="#middleware-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في تجميع عدة middleware تحت مفتاح واحد ليسهل تعيينها للـ routes. ويمكنك ذلك باستخدام الدالة <code dir="ltr">appendToGroup</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\First</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\Second</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -222,7 +222,7 @@
 <span class="line"><span class="k1">        Second</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
-<p>يمكن تعيين مجموعات البرمجيات الوسيطة للمسارات وإجراءات المتحكّمات (controllers) بالصياغة نفسها المستخدمة مع البرمجيات الوسيطة الفردية:</p>
+<p>يمكن تعيين الـ middleware groups للـ routes والـ controller actions بالصياغة (syntax) نفسها المستخدمة مع الـ middleware الفردية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'group-name'</span><span class="k2">);</span></span>
@@ -231,13 +231,13 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h4 id="laravels-default-middleware-groups">مجموعات البرمجيات الوسيطة الافتراضية في Laravel<a class="anchor" href="#laravels-default-middleware-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يتضمن Laravel مجموعتين جاهزتين من البرمجيات الوسيطة هما <code dir="ltr">web</code> و<code dir="ltr">api</code>، وتحتويان على برمجيات وسيطة شائعة قد ترغب في تطبيقها على مسارات الويب ومسارات API. تذكّر أن Laravel يطبّق هاتين المجموعتين تلقائيًا على الملفين المقابلين <code dir="ltr">routes/web.php</code> و<code dir="ltr">routes/api.php</code>:</p>
+<h4 id="laravels-default-middleware-groups">الـ middleware groups الافتراضية في Laravel<a class="anchor" href="#laravels-default-middleware-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتضمن Laravel middleware groups جاهزة هي <code dir="ltr">web</code> و<code dir="ltr">api</code>، وتحتوي على middleware شائعة قد ترغب في تطبيقها على الـ routes الخاصة بالويب والـ API. تذكّر أن Laravel يطبّق هذه الـ middleware groups تلقائيًا على الملفين المقابلين <code dir="ltr">routes/web.php</code> و<code dir="ltr">routes/api.php</code>:</p>
 
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th>مجموعة البرمجيات الوسيطة <code dir="ltr">web</code></th>
+<th>الـ middleware group <code dir="ltr">web</code></th>
 </tr>
 </thead>
 <tbody>
@@ -266,7 +266,7 @@
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th>مجموعة البرمجيات الوسيطة <code dir="ltr">api</code></th>
+<th>الـ middleware group <code dir="ltr">api</code></th>
 </tr>
 </thead>
 <tbody>
@@ -276,7 +276,7 @@
 </tbody>
 </table></div>
 
-<p>إذا أردت إضافة برمجيات وسيطة إلى نهاية هاتين المجموعتين أو بدايتهما، فيمكنك استخدام التابعين <code dir="ltr">web</code> و<code dir="ltr">api</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك. والتابعان <code dir="ltr">web</code> و<code dir="ltr">api</code> بديلان مريحان للتابع <code dir="ltr">appendToGroup</code>:</p>
+<p>إذا أردت إضافة middleware إلى نهاية هذه الـ middleware groups أو بدايتها، فيمكنك استخدام الدالتين <code dir="ltr">web</code> و<code dir="ltr">api</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك. والدالتان <code dir="ltr">web</code> و<code dir="ltr">api</code> بديلتان مريحتان للدالة <code dir="ltr">appendToGroup</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\EnsureTokenIsValid</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\EnsureUserIsSubscribed</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -289,25 +289,25 @@
 <span class="line"><span class="k1">        EnsureTokenIsValid</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
-<p>بل يمكنك استبدال أحد عناصر مجموعات البرمجيات الوسيطة الافتراضية في Laravel ببرمجية وسيطة مخصصة كتبتها بنفسك:</p>
+<p>بل يمكنك استبدال أحد عناصر الـ middleware groups الافتراضية في Laravel بـ middleware مخصص كتبته بنفسك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\StartCustomSession</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Session\Middleware\StartSession</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$middleware</span><span class="k0">-></span><span class="k3">web</span><span class="k2">(</span><span class="k3">replace</span><span class="k2">: [</span></span>
 <span class="line"><span class="k1">    StartSession</span><span class="k0">::class</span><span class="k0"> =></span><span class="k1"> StartCustomSession</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]);</span></span></code></pre></div>
-<p>أو يمكنك إزالة برمجية وسيطة بالكامل:</p>
+<p>أو يمكنك إزالة middleware بالكامل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$middleware</span><span class="k0">-></span><span class="k3">web</span><span class="k2">(</span><span class="k3">remove</span><span class="k2">: [</span></span>
 <span class="line"><span class="k1">    StartSession</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]);</span></span></code></pre></div>
-<p>وإذا احتجت إلى أن تعمل برمجية وسيطة عند موضع معيّن داخل مجموعة، فيمكنك استخدام التابعين <code dir="ltr">insertBeforeInGroup</code> و<code dir="ltr">insertAfterInGroup</code>:</p>
+<p>وإذا احتجت إلى أن يعمل middleware عند موضع معيّن داخل مجموعة، فيمكنك استخدام الدالتين <code dir="ltr">insertBeforeInGroup</code> و<code dir="ltr">insertAfterInGroup</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\EnsureUserIsSubscribed</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Session\Middleware\StartSession</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$middleware</span><span class="k0">-></span><span class="k3">insertAfterInGroup</span><span class="k2">(</span><span class="k4">'web'</span><span class="k2">, </span><span class="k1">StartSession</span><span class="k0">::class</span><span class="k2">, </span><span class="k1">EnsureUserIsSubscribed</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
 
-<h4 id="manually-managing-laravels-default-middleware-groups">إدارة مجموعات البرمجيات الوسيطة الافتراضية في Laravel يدويًا<a class="anchor" href="#manually-managing-laravels-default-middleware-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت إدارة جميع البرمجيات الوسيطة داخل مجموعتي <code dir="ltr">web</code> و<code dir="ltr">api</code> الافتراضيتين في Laravel يدويًا، فيمكنك إعادة تعريف المجموعتين بالكامل. يعرّف المثال أدناه مجموعتي <code dir="ltr">web</code> و<code dir="ltr">api</code> ببرمجياتهما الوسيطة الافتراضية، مما يتيح لك تخصيصها حسب الحاجة:</p>
+<h4 id="manually-managing-laravels-default-middleware-groups">إدارة الـ middleware groups الافتراضية في Laravel يدويًا<a class="anchor" href="#manually-managing-laravels-default-middleware-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت إدارة جميع الـ middleware داخل الـ middleware groups الافتراضية <code dir="ltr">web</code> و<code dir="ltr">api</code> في Laravel يدويًا، فيمكنك إعادة تعريف المجموعتين بالكامل. يعرّف المثال أدناه الـ middleware groups <code dir="ltr">web</code> و<code dir="ltr">api</code> بالـ middleware الافتراضية الخاصة بهما، مما يتيح لك تخصيصها حسب الحاجة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
 <span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k4">'web'</span><span class="k2">, [</span></span>
 <span class="line"><span class="k1">        \Illuminate\Cookie\Middleware\EncryptCookies</span><span class="k0">::class</span><span class="k2">,</span></span>
@@ -326,11 +326,11 @@
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>افتراضيًا، يطبّق الملف <code dir="ltr">bootstrap/app.php</code> مجموعتي <code dir="ltr">web</code> و<code dir="ltr">api</code> تلقائيًا على الملفين المقابلين <code dir="ltr">routes/web.php</code> و<code dir="ltr">routes/api.php</code> في تطبيقك.</p>
+<p>افتراضيًا، يطبّق الملف <code dir="ltr">bootstrap/app.php</code> الـ middleware groups <code dir="ltr">web</code> و<code dir="ltr">api</code> تلقائيًا على الملفين المقابلين <code dir="ltr">routes/web.php</code> و<code dir="ltr">routes/api.php</code> في تطبيقك.</p>
 </div>
 
-<h3 id="middleware-aliases">الأسماء المستعارة للبرمجيات الوسيطة<a class="anchor" href="#middleware-aliases" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك تعيين أسماء مستعارة للبرمجيات الوسيطة في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك. تتيح لك الأسماء المستعارة تعريف اسم مستعار قصير لصنف برمجية وسيطة معيّنة، وهو أمر مفيد خاصةً للبرمجيات الوسيطة ذات أسماء الأصناف الطويلة:</p>
+<h3 id="middleware-aliases">الأسماء المستعارة للـ middleware<a class="anchor" href="#middleware-aliases" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تعيين أسماء مستعارة (alias) للـ middleware في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك. تتيح لك الأسماء المستعارة تعريف اسم مستعار قصير لصنف (class) middleware معيّن، وهو أمر مفيد خاصةً للـ middleware ذات أسماء الأصناف الطويلة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\EnsureUserIsSubscribed</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
@@ -338,17 +338,17 @@
 <span class="line"><span class="k4">        'subscribed'</span><span class="k0"> =></span><span class="k1"> EnsureUserIsSubscribed</span><span class="k0">::class</span></span>
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
-<p>وبعد تعريف الاسم المستعار للبرمجية الوسيطة في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك، يمكنك استخدامه عند تعيين البرمجية الوسيطة للمسارات:</p>
+<p>وبعد تعريف الاسم المستعار للـ middleware في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك، يمكنك استخدامه عند تعيين الـ middleware للـ routes:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/profile'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'subscribed'</span><span class="k2">);</span></span></code></pre></div>
-<p>لتسهيل الاستخدام، لبعض البرمجيات الوسيطة المضمّنة في Laravel أسماء مستعارة افتراضيًا. فمثلًا، البرمجية الوسيطة <code dir="ltr">auth</code> هي اسم مستعار للبرمجية الوسيطة <code dir="ltr">Illuminate\Auth\Middleware\Authenticate</code>. وفيما يلي قائمة بالأسماء المستعارة الافتراضية للبرمجيات الوسيطة:</p>
+<p>لتسهيل الاستخدام، لبعض الـ middleware المضمّنة في Laravel أسماء مستعارة افتراضيًا. فمثلًا، الـ middleware <code dir="ltr">auth</code> هو اسم مستعار للـ middleware <code dir="ltr">Illuminate\Auth\Middleware\Authenticate</code>. وفيما يلي قائمة بالأسماء المستعارة الافتراضية للـ middleware:</p>
 
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
 <th>الاسم المستعار</th>
-<th>البرمجية الوسيطة</th>
+<th>الـ middleware</th>
 </tr>
 </thead>
 <tbody>
@@ -404,8 +404,8 @@
 </table></div>
 
 
-<h3 id="sorting-middleware">ترتيب البرمجيات الوسيطة<a class="anchor" href="#sorting-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>في حالات نادرة، قد تحتاج إلى أن تُنفَّذ برمجياتك الوسيطة بترتيب معيّن بينما لا يمكنك التحكم في ترتيبها عند تعيينها للمسار. في هذه الحالات، يمكنك تحديد أولوية برمجياتك الوسيطة باستخدام التابع <code dir="ltr">priority</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
+<h3 id="sorting-middleware">ترتيب الـ middleware<a class="anchor" href="#sorting-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>في حالات نادرة، قد تحتاج إلى أن تُنفَّذ الـ middleware لديك بترتيب معيّن بينما لا يمكنك التحكم في ترتيبها عند تعيينها للـ route. في هذه الحالات، يمكنك تحديد أولوية الـ middleware لديك باستخدام الدالة <code dir="ltr">priority</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
 <span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">priority</span><span class="k2">([</span></span>
 <span class="line"><span class="k1">        \Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests</span><span class="k0">::class</span><span class="k2">,</span></span>
@@ -422,7 +422,7 @@
 <span class="line"><span class="k1">        \Illuminate\Auth\Middleware\Authorize</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
-<p>وإذا أردت إضافة برمجيات وسيطة إلى قائمة الأولويات الحالية دون استبدالها، فيمكنك استخدام التابع <code dir="ltr">prependToPriorityList</code> أو <code dir="ltr">appendToPriorityList</code>. يُدرج التابع <code dir="ltr">prependToPriorityList</code> البرمجية الوسيطة المعطاة قبل برمجية وسيطة أخرى، بينما يُدرجها التابع <code dir="ltr">appendToPriorityList</code> بعد برمجية وسيطة أخرى:</p>
+<p>وإذا أردت إضافة middleware إلى قائمة الأولويات الحالية دون استبدالها، فيمكنك استخدام الدالة <code dir="ltr">prependToPriorityList</code> أو <code dir="ltr">appendToPriorityList</code>. تُدرج الدالة <code dir="ltr">prependToPriorityList</code> الـ middleware المعطى قبل middleware آخر، بينما تُدرجه الدالة <code dir="ltr">appendToPriorityList</code> بعد middleware آخر:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
 <span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">prependToPriorityList</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">        before</span><span class="k2">: </span><span class="k1">\Illuminate\Routing\Middleware\SubstituteBindings</span><span class="k0">::class</span><span class="k2">,</span></span>
@@ -434,11 +434,11 @@
 <span class="line"><span class="k3">        append</span><span class="k2">: </span><span class="k1">\App\Http\Middleware\EnsureUserIsSubscribed</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    );</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
-<p>ويمكن أيضًا أن يكون كل من الوسيطين <code dir="ltr">before</code> و<code dir="ltr">after</code> مصفوفة من أصناف البرمجيات الوسيطة.</p>
+<p>ويمكن أيضًا أن يكون كل من الوسيطين (argument) <code dir="ltr">before</code> و<code dir="ltr">after</code> مصفوفة (array) من أصناف (class) الـ middleware.</p>
 
-<h2 id="middleware-parameters">معاملات البرمجيات الوسيطة<a class="anchor" href="#middleware-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكن للبرمجيات الوسيطة أيضًا أن تستقبل معاملات إضافية. فمثلًا، إذا احتاج تطبيقك إلى التحقق من أن المستخدم المصادَق عليه يملك «دورًا» معيّنًا قبل تنفيذ إجراء معيّن، فيمكنك إنشاء برمجية وسيطة <code dir="ltr">EnsureUserHasRole</code> تستقبل اسم الدور وسيطًا إضافيًا.</p>
-<p>تُمرَّر معاملات البرمجية الوسيطة الإضافية إلى البرمجية الوسيطة بعد الوسيط <code dir="ltr">$next</code>:</p>
+<h2 id="middleware-parameters">معاملات الـ middleware<a class="anchor" href="#middleware-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكن للـ middleware أيضًا أن تستقبل معاملات (parameter) إضافية. فمثلًا، إذا احتاج تطبيقك إلى التحقق من أن المستخدم المصادَق عليه يملك «دورًا» معيّنًا قبل تنفيذ إجراء معيّن، فيمكنك إنشاء middleware <code dir="ltr">EnsureUserHasRole</code> يستقبل اسم الدور وسيطًا (argument) إضافيًا.</p>
+<p>تُمرَّر معاملات الـ middleware الإضافية إلى الـ middleware بعد الوسيط <code dir="ltr">$next</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Middleware</span><span class="k2">;</span></span>
@@ -463,7 +463,7 @@
 <span class="line"><span class="k0">        return</span><span class="k2"> $next($request);</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ويمكن تحديد معاملات البرمجية الوسيطة عند تعريف المسار بفصل اسم البرمجية الوسيطة عن المعاملات بالنقطتين <code dir="ltr">:</code>:</p>
+<p>ويمكن تحديد معاملات الـ middleware عند تعريف الـ route بفصل اسم الـ middleware عن المعاملات بالنقطتين <code dir="ltr">:</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\EnsureUserHasRole</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'/post/{id}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $id) {</span></span>
@@ -474,8 +474,8 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k1">EnsureUserHasRole</span><span class="k0">::class</span><span class="k0">.</span><span class="k4">':editor,publisher'</span><span class="k2">);</span></span></code></pre></div>
 
-<h2 id="terminable-middleware">البرمجيات الوسيطة القابلة للإنهاء<a class="anchor" href="#terminable-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>قد تحتاج البرمجية الوسيطة أحيانًا إلى أداء عمل ما بعد إرسال استجابة HTTP إلى المتصفح. فإذا عرّفت التابع <code dir="ltr">terminate</code> في برمجيتك الوسيطة وكان خادم الويب لديك يستخدم <a href="https://www.php.net/manual/en/install.fpm.php" dir="ltr">FastCGI</a>، فسيُستدعى التابع <code dir="ltr">terminate</code> تلقائيًا بعد إرسال الاستجابة إلى المتصفح:</p>
+<h2 id="terminable-middleware">الـ middleware القابل للإنهاء<a class="anchor" href="#terminable-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد يحتاج الـ middleware أحيانًا إلى أداء عمل ما بعد إرسال استجابة (response) HTTP إلى المتصفح. فإذا عرّفت الدالة <code dir="ltr">terminate</code> في الـ middleware لديك وكان خادم (server) الويب لديك يستخدم <a href="https://www.php.net/manual/en/install.fpm.php" dir="ltr">FastCGI</a>، فستُستدعى الدالة <code dir="ltr">terminate</code> تلقائيًا بعد إرسال الاستجابة إلى المتصفح:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Middleware</span><span class="k2">;</span></span>
@@ -504,8 +504,8 @@
 <span class="line"><span class="k5">        // ...</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يجب أن يستقبل التابع <code dir="ltr">terminate</code> الطلب والاستجابة معًا. وبعد تعريف برمجية وسيطة قابلة للإنهاء، ينبغي أن تضيفها إلى قائمة المسارات أو إلى البرمجيات الوسيطة العامة في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك.</p>
-<p>وعند استدعاء التابع <code dir="ltr">terminate</code> في برمجيتك الوسيطة، سيستخرج Laravel نسخة جديدة من البرمجية الوسيطة من <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a>. وإذا أردت استخدام نسخة البرمجية الوسيطة نفسها عند استدعاء التابعين <code dir="ltr">handle</code> و<code dir="ltr">terminate</code>، فسجّل البرمجية الوسيطة في الحاوية باستخدام التابع <code dir="ltr">singleton</code> الخاص بها. وينبغي عادةً فعل ذلك في التابع <code dir="ltr">register</code> في <code dir="ltr">AppServiceProvider</code>:</p>
+<p>يجب أن تستقبل الدالة <code dir="ltr">terminate</code> الطلب (request) والاستجابة معًا. وبعد تعريف middleware قابل للإنهاء (terminable)، ينبغي أن تضيفه إلى قائمة الـ routes أو إلى الـ middleware العام في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك.</p>
+<p>وعند استدعاء الدالة <code dir="ltr">terminate</code> في الـ middleware لديك، سيستخرج Laravel نسخة (instance) جديدة من الـ middleware من الـ <a href="/php-docs-ar/docs/container/" dir="ltr">service container</a>. وإذا أردت استخدام نسخة الـ middleware نفسها عند استدعاء الدالتين <code dir="ltr">handle</code> و<code dir="ltr">terminate</code>، فسجّل الـ middleware في الـ container باستخدام الدالة <code dir="ltr">singleton</code> الخاصة به. وينبغي عادةً فعل ذلك في الدالة <code dir="ltr">register</code> في <code dir="ltr">AppServiceProvider</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Middleware\TerminatingMiddleware</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -516,27 +516,27 @@
 <span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">singleton</span><span class="k2">(</span><span class="k1">TerminatingMiddleware</span><span class="k0">::class</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 </article>
-<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/routing/"><small>السابق</small>التوجيه</a><a class="next" href="/php-docs-ar/docs/csrf/"><small>التالي</small>الحماية من CSRF</a></nav>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/routing/"><small>السابق</small>الـ routing</a><a class="next" href="/php-docs-ar/docs/csrf/"><small>التالي</small>الحماية من CSRF</a></nav>
 </main>
 <nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
 <li><a href="#introduction">مقدمة</a></li>
-<li><a href="#defining-middleware">تعريف البرمجيات الوسيطة</a></li>
-<li><a href="#registering-middleware">تسجيل البرمجيات الوسيطة</a>
+<li><a href="#defining-middleware">تعريف الـ middleware</a></li>
+<li><a href="#registering-middleware">تسجيل الـ middleware</a>
 <ul>
-<li><a href="#global-middleware">البرمجيات الوسيطة العامة</a></li>
-<li><a href="#assigning-middleware-to-routes">تعيين البرمجيات الوسيطة للمسارات</a></li>
-<li><a href="#middleware-groups">مجموعات البرمجيات الوسيطة</a></li>
-<li><a href="#middleware-aliases">الأسماء المستعارة للبرمجيات الوسيطة</a></li>
-<li><a href="#sorting-middleware">ترتيب البرمجيات الوسيطة</a></li>
+<li><a href="#global-middleware">الـ middleware العام</a></li>
+<li><a href="#assigning-middleware-to-routes">تعيين الـ middleware للـ routes</a></li>
+<li><a href="#middleware-groups">الـ middleware groups</a></li>
+<li><a href="#middleware-aliases">الأسماء المستعارة للـ middleware</a></li>
+<li><a href="#sorting-middleware">ترتيب الـ middleware</a></li>
 </ul>
 </li>
-<li><a href="#middleware-parameters">معاملات البرمجيات الوسيطة</a></li>
-<li><a href="#terminable-middleware">البرمجيات الوسيطة القابلة للإنهاء</a></li>
+<li><a href="#middleware-parameters">معاملات الـ middleware</a></li>
+<li><a href="#terminable-middleware">الـ middleware القابل للإنهاء</a></li>
 </ul></div></nav>
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laravel Horizon | توثيق Laravel بالعربية</title>
-<meta name="description" content="يوفّر Laravel Horizon لوحة تحكم جميلة وإعدادات قائمة على الشيفرة لـقوائم انتظار Redis في تطبيقات Laravel. ويتيح لك Horizon مراقبة المقاييس الرئيسية لنظام قوائم الانتظار…">
+<meta name="description" content="يوفّر Laravel Horizon لوحة تحكم جميلة وإعدادات قائمة على الشيفرة لـRedis queues في تطبيقات Laravel. ويتيح لك Horizon مراقبة المقاييس الرئيسية لنظام الـ queue بسهولة، مثل…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/horizon/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/horizon/">
 <meta property="og:title" content="Laravel Horizon | توثيق Laravel بالعربية">
-<meta property="og:description" content="يوفّر Laravel Horizon لوحة تحكم جميلة وإعدادات قائمة على الشيفرة لـقوائم انتظار Redis في تطبيقات Laravel. ويتيح لك Horizon مراقبة المقاييس الرئيسية لنظام قوائم الانتظار…">
+<meta property="og:description" content="يوفّر Laravel Horizon لوحة تحكم جميلة وإعدادات قائمة على الشيفرة لـRedis queues في تطبيقات Laravel. ويتيح لك Horizon مراقبة المقاييس الرئيسية لنظام الـ queue بسهولة، مثل…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,10 +28,10 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/" aria-current="page"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details open><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/" aria-current="page"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
-<p class="crumb" data-pagefind-ignore>الحزم</p>
-<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<p class="crumb" data-pagefind-ignore>الـ packages</p>
+<article data-pagefind-body data-pagefind-meta="section:الـ packages">
 <h1><bdi dir="ltr">Laravel Horizon</bdi></h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
@@ -39,11 +39,11 @@
 <ul>
 <li><a href="#configuration">الإعدادات</a></li>
 <li><a href="#dashboard-authorization">تفويض الوصول إلى لوحة التحكم</a></li>
-<li><a href="#max-job-attempts">الحد الأقصى لمحاولات المهمة</a></li>
-<li><a href="#job-timeout">مهلة المهمة</a></li>
-<li><a href="#job-backoff">مهلة التراجع للمهمة</a></li>
-<li><a href="#other-worker-options">خيارات أخرى للعمّال</a></li>
-<li><a href="#silenced-jobs">المهام المكتومة</a></li>
+<li><a href="#max-job-attempts">الحد الأقصى لمحاولات الـ job</a></li>
+<li><a href="#job-timeout">الـ timeout للـ job</a></li>
+<li><a href="#job-backoff">الـ backoff للـ job</a></li>
+<li><a href="#other-worker-options">خيارات أخرى للـ workers</a></li>
+<li><a href="#silenced-jobs">الـ jobs المكتومة</a></li>
 </ul>
 </li>
 <li><a href="#balancing-strategies">استراتيجيات الموازنة</a>
@@ -62,37 +62,37 @@
 <li><a href="#tags">الوسوم</a></li>
 <li><a href="#notifications">الإشعارات</a></li>
 <li><a href="#metrics">المقاييس</a></li>
-<li><a href="#deleting-failed-jobs">حذف المهام الفاشلة</a></li>
-<li><a href="#clearing-jobs-from-queues">تفريغ المهام من قوائم الانتظار</a></li>
+<li><a href="#deleting-failed-jobs">حذف الـ jobs الفاشلة</a></li>
+<li><a href="#clearing-jobs-from-queues">تفريغ الـ jobs من الـ queues</a></li>
 </ul></details>
 
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>قبل التعمّق في Laravel Horizon، ينبغي أن تتعرف على <a href="/php-docs-ar/docs/queues/">خدمات قوائم الانتظار</a> الأساسية في Laravel. يعزّز Horizon قائمة الانتظار (queue) في Laravel بميزات إضافية قد تبدو مربكة إن لم تكن مطلعًا مسبقًا على ميزات قوائم الانتظار الأساسية التي يوفرها Laravel.</p>
+<p>قبل التعمّق في Laravel Horizon، ينبغي أن تتعرف على <a href="/php-docs-ar/docs/queues/">خدمات الـ queue</a> الأساسية في Laravel. يعزّز Horizon الـ queue في Laravel بميزات إضافية قد تبدو مربكة إن لم تكن مطلعًا مسبقًا على ميزات الـ queue الأساسية التي يوفرها Laravel.</p>
 </div>
-<p>يوفّر <a href="https://github.com/laravel/horizon" dir="ltr">Laravel Horizon</a> لوحة تحكم جميلة وإعدادات قائمة على الشيفرة لـ<a href="/php-docs-ar/docs/queues/">قوائم انتظار Redis</a> في تطبيقات Laravel. ويتيح لك Horizon مراقبة المقاييس الرئيسية لنظام قوائم الانتظار بسهولة، مثل معدل إنجاز المهام (job throughput) ومدة تشغيلها وإخفاقاتها.</p>
-<p>عند استخدام Horizon، تُخزَّن جميع إعدادات عمّال قوائم الانتظار (queue workers) في ملف إعدادات واحد وبسيط. وبتعريف إعدادات العمّال في ملف خاضع للتحكم بالإصدارات، يمكنك بسهولة تغيير عدد عمّال قوائم الانتظار في تطبيقك أو تعديل إعداداتهم عند نشره.</p>
+<p>يوفّر <a href="https://github.com/laravel/horizon" dir="ltr">Laravel Horizon</a> لوحة تحكم جميلة وإعدادات قائمة على الشيفرة لـ<a href="/php-docs-ar/docs/queues/" dir="ltr">Redis queues</a> في تطبيقات Laravel. ويتيح لك Horizon مراقبة المقاييس الرئيسية لنظام الـ queue بسهولة، مثل معدل إنجاز الـ jobs (throughput) ووقت تشغيلها (runtime) وإخفاقاتها.</p>
+<p>عند استخدام Horizon، تُخزَّن جميع إعدادات الـ queue workers في ملف إعدادات واحد وبسيط. وبتعريف إعدادات الـ workers في ملف خاضع للتحكم بالإصدارات، يمكنك بسهولة تغيير عدد الـ queue workers في تطبيقك أو تعديل إعداداتها عند نشره.</p>
 <img src="https://laravel.com/img/docs/horizon-example.png" loading="lazy" alt="لقطة شاشة: Laravel Horizon">
 
 <h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يتطلب Laravel Horizon استخدام <a href="https://redis.io" dir="ltr">Redis</a> لتشغيل قائمة الانتظار. لذا تأكد من ضبط اتصال قائمة الانتظار على <code dir="ltr">redis</code> في ملف الإعدادات <code dir="ltr">config/queue.php</code> في تطبيقك. وHorizon غير متوافق مع Redis Cluster حاليًا.</p>
+<p>يتطلب Laravel Horizon استخدام <a href="https://redis.io" dir="ltr">Redis</a> لتشغيل الـ queue. لذا تأكد من ضبط اتصال الـ queue على <code dir="ltr">redis</code> في ملف الإعدادات <code dir="ltr">config/queue.php</code> في تطبيقك. وHorizon غير متوافق مع Redis Cluster حاليًا.</p>
 </div>
-<p>يمكنك تثبيت Horizon في مشروعك باستخدام مدير الحزم Composer:</p>
+<p>يمكنك تثبيت Horizon في مشروعك باستخدام مدير الـ packages Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/horizon</span></span></code></pre></div>
 <p>بعد تثبيت Horizon، انشر أصوله باستخدام أمر Artisan <code dir="ltr">horizon:install</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:install</span></span></code></pre></div>
 
 <h3 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بعد نشر أصول Horizon، سيوجد ملف إعداداته الرئيسي في <code dir="ltr">config/horizon.php</code>. يتيح لك ملف الإعدادات هذا ضبط خيارات عمّال قوائم الانتظار في تطبيقك. ويتضمن كل خيار وصفًا لغرضه، فاحرص على استكشاف هذا الملف بدقة.</p>
+<p>بعد نشر أصول Horizon، سيوجد ملف إعداداته الرئيسي في <code dir="ltr">config/horizon.php</code>. يتيح لك ملف الإعدادات هذا ضبط خيارات الـ queue workers في تطبيقك. ويتضمن كل خيار وصفًا لغرضه، فاحرص على استكشاف هذا الملف بدقة.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
 <p>يستخدم Horizon داخليًا اتصال Redis باسم <code dir="ltr">horizon</code>. اسم اتصال Redis هذا محجوز، ولا ينبغي تعيينه لاتصال Redis آخر في ملف الإعدادات <code dir="ltr">database.php</code> ولا استخدامه قيمةً للخيار <code dir="ltr">use</code> في ملف الإعدادات <code dir="ltr">horizon.php</code>.</p>
 </div>
 
-<h4 id="content-security-policy-csp-nonce">قيمة nonce لسياسة أمان المحتوى (CSP)<a class="anchor" href="#content-security-policy-csp-nonce" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت استخدام <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce">السمة nonce</a> على وسوم script وstyle المستخدمة في عروض Horizon ضمن <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP">سياسة أمان المحتوى</a> (Content Security Policy)، فيمكنك استخدام التابع <code dir="ltr">Horizon::cspNonce</code> لتحديد قيمة nonce المستخدمة. وينبغي عادةً استدعاء هذا التابع داخل برمجية وسيطة (middleware) ليُعيَّن nonce جديد لكل طلب:</p>
+<h4 id="content-security-policy-csp-nonce">قيمة nonce لسياسة أمان المحتوى<a class="anchor" href="#content-security-policy-csp-nonce" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت استخدام <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce">السمة (attribute) nonce</a> على وسوم script وstyle المستخدمة في الـ views الخاصة بـ Horizon ضمن <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP">سياسة أمان المحتوى</a> (Content Security Policy)، فيمكنك استخدام الدالة <code dir="ltr">Horizon::cspNonce</code> لتحديد قيمة nonce المستخدمة. وينبغي عادةً استدعاء هذه الدالة داخل middleware ليُعيَّن nonce جديد لكل طلب (request):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Closure</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Horizon\Horizon</span><span class="k2">;</span></span>
@@ -104,14 +104,14 @@
 <span class="line"></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $next($request);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ويمكنك إضافة هذه البرمجية الوسيطة إلى الخيار <code dir="ltr">middleware</code> في ملف الإعدادات <code dir="ltr">config/horizon.php</code> في تطبيقك:</p>
+<p>ويمكنك إضافة هذا الـ middleware إلى الخيار <code dir="ltr">middleware</code> في ملف الإعدادات <code dir="ltr">config/horizon.php</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'middleware'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'web'</span><span class="k2">,</span></span>
 <span class="line"><span class="k1">    App\Http\Middleware\AddHorizonCspNonce</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h4 id="environments">البيئات<a class="anchor" href="#environments" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد التثبيت، ينبغي أن تتعرف على خيار الإعدادات الرئيسي في Horizon، وهو <code dir="ltr">environments</code>. هذا الخيار مصفوفة من البيئات التي يعمل عليها تطبيقك، ويحدد خيارات عمليات العمّال لكل بيئة. افتراضيًا، يحتوي هذا الإدخال على بيئتي <code dir="ltr">production</code> و<code dir="ltr">local</code>. ومع ذلك، يمكنك إضافة بيئات أخرى حسب الحاجة:</p>
+<p>بعد التثبيت، ينبغي أن تتعرف على خيار الإعدادات الرئيسي في Horizon، وهو <code dir="ltr">environments</code>. هذا الخيار مصفوفة (array) من البيئات التي يعمل عليها تطبيقك، ويحدد خيارات عمليات الـ workers لكل بيئة. افتراضيًا، يحتوي هذا الإدخال على بيئتي <code dir="ltr">production</code> و<code dir="ltr">local</code>. ومع ذلك، يمكنك إضافة بيئات أخرى حسب الحاجة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -137,17 +137,17 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>عند تشغيل Horizon، سيستخدم خيارات إعدادات عمليات العمّال الخاصة بالبيئة التي يعمل عليها تطبيقك. وتُحدَّد البيئة عادةً بقيمة <a href="/php-docs-ar/docs/configuration/#determining-the-current-environment">متغير البيئة</a> <code dir="ltr">APP_ENV</code>. فعلى سبيل المثال، تُضبط بيئة <code dir="ltr">local</code> الافتراضية في Horizon لتشغيل ثلاث عمليات عمّال وموازنة عدد العمليات المخصصة لكل قائمة انتظار تلقائيًا. أما بيئة <code dir="ltr">production</code> الافتراضية فتُضبط لتشغيل 10 عمليات عمّال كحد أقصى وموازنة عدد العمليات المخصصة لكل قائمة انتظار تلقائيًا.</p>
+<p>عند تشغيل Horizon، سيستخدم خيارات إعدادات عمليات الـ workers الخاصة بالبيئة التي يعمل عليها تطبيقك. وتُحدَّد البيئة عادةً بقيمة <a href="/php-docs-ar/docs/configuration/#determining-the-current-environment">متغير البيئة</a> <code dir="ltr">APP_ENV</code>. فعلى سبيل المثال، تُضبط بيئة <code dir="ltr">local</code> الافتراضية في Horizon لتشغيل ثلاث عمليات للـ workers وموازنة عدد عمليات الـ workers المخصصة لكل queue تلقائيًا. أما بيئة <code dir="ltr">production</code> الافتراضية فتُضبط لتشغيل 10 عمليات للـ workers كحد أقصى وموازنة عدد عمليات الـ workers المخصصة لكل queue تلقائيًا.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
 <p>تأكد من أن الجزء <code dir="ltr">environments</code> في ملف إعدادات <code dir="ltr">horizon</code> يحتوي على إدخال لكل <a href="/php-docs-ar/docs/configuration/#environment-configuration">بيئة</a> تنوي تشغيل Horizon عليها.</p>
 </div>
 
 <h4 id="supervisors">المشرفون<a class="anchor" href="#supervisors" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>كما ترى في ملف الإعدادات الافتراضي لـHorizon، يمكن أن تحتوي كل بيئة على «مشرف» (supervisor) واحد أو أكثر. افتراضيًا، يعرّف ملف الإعدادات هذا المشرف باسم <code dir="ltr">supervisor-1</code>؛ ومع ذلك، يمكنك تسمية مشرفيك بما تشاء. ويتولى كل مشرف مهمة «الإشراف» على مجموعة من عمليات العمّال، ويهتم بموازنة هذه العمليات بين قوائم الانتظار.</p>
-<p>يمكنك إضافة مشرفين آخرين إلى بيئة معيّنة إذا أردت تعريف مجموعة جديدة من عمليات العمّال تعمل في تلك البيئة. وقد تفعل ذلك إذا أردت تحديد استراتيجية موازنة أو عدد عمليات مختلفين لقائمة انتظار معيّنة يستخدمها تطبيقك.</p>
+<p>كما ترى في ملف الإعدادات الافتراضي لـ Horizon، يمكن أن تحتوي كل بيئة على «مشرف» (supervisor) واحد أو أكثر. افتراضيًا، يعرّف ملف الإعدادات هذا المشرف باسم <code dir="ltr">supervisor-1</code>؛ ومع ذلك، يمكنك تسمية مشرفيك بما تشاء. ويتولى كل مشرف مهمة «الإشراف» على مجموعة من عمليات الـ workers، ويهتم بموازنة هذه العمليات بين الـ queues.</p>
+<p>يمكنك إضافة مشرفين آخرين إلى بيئة معيّنة إذا أردت تعريف مجموعة جديدة من عمليات الـ workers تعمل في تلك البيئة. وقد تفعل ذلك إذا أردت تحديد استراتيجية موازنة أو عدد عمليات مختلفين لـ queue معيّن يستخدمه تطبيقك.</p>
 
 <h4 id="maintenance-mode">وضع الصيانة<a class="anchor" href="#maintenance-mode" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عندما يكون تطبيقك في <a href="/php-docs-ar/docs/configuration/#maintenance-mode">وضع الصيانة</a>، لن يعالج Horizon المهام الموضوعة في قوائم الانتظار ما لم يُضبط الخيار <code dir="ltr">force</code> الخاص بالمشرف على <code dir="ltr">true</code> في ملف إعدادات Horizon:</p>
+<p>عندما يكون تطبيقك في <a href="/php-docs-ar/docs/configuration/#maintenance-mode">وضع الصيانة</a>، لن يعالج Horizon الـ jobs الموضوعة في الـ queue ما لم يُضبط الخيار <code dir="ltr">force</code> الخاص بالمشرف على <code dir="ltr">true</code> في ملف إعدادات Horizon:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -158,10 +158,10 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h4 id="default-values">القيم الافتراضية<a class="anchor" href="#default-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>ستلاحظ في ملف الإعدادات الافتراضي لـHorizon خيارًا باسم <code dir="ltr">defaults</code>. يحدد هذا الخيار القيم الافتراضية لـ<a href="#supervisors">المشرفين</a> في تطبيقك. وتُدمج قيم إعدادات المشرف الافتراضية في إعدادات المشرف لكل بيئة، مما يتيح لك تجنّب التكرار غير الضروري عند تعريف مشرفيك.</p>
+<p>ستلاحظ في ملف الإعدادات الافتراضي لـ Horizon خيارًا باسم <code dir="ltr">defaults</code>. يحدد هذا الخيار القيم الافتراضية لـ<a href="#supervisors">المشرفين</a> في تطبيقك. وتُدمج قيم إعدادات المشرف الافتراضية في إعدادات المشرف لكل بيئة، مما يتيح لك تجنّب التكرار غير الضروري عند تعريف مشرفيك.</p>
 
 <h3 id="dashboard-authorization">تفويض الوصول إلى لوحة التحكم<a class="anchor" href="#dashboard-authorization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن الوصول إلى لوحة تحكم Horizon عبر المسار <code dir="ltr">/horizon</code>. افتراضيًا، لن تتمكن من الوصول إلى هذه اللوحة إلا في بيئة <code dir="ltr">local</code>. ومع ذلك، يوجد في الملف <code dir="ltr">app/Providers/HorizonServiceProvider.php</code> تعريف <a href="/php-docs-ar/docs/authorization/#gates">بوابة تفويض</a> (gate). تتحكم هذه البوابة في الوصول إلى Horizon في البيئات <strong>غير المحلية</strong>. ويمكنك تعديل هذه البوابة حسب الحاجة لتقييد الوصول إلى تثبيت Horizon لديك:</p>
+<p>يمكن الوصول إلى لوحة تحكم Horizon عبر الـ route <code dir="ltr">/horizon</code>. افتراضيًا، لن تتمكن من الوصول إلى هذه اللوحة إلا في بيئة <code dir="ltr">local</code>. ومع ذلك، يوجد في الملف <code dir="ltr">app/Providers/HorizonServiceProvider.php</code> تعريف <a href="/php-docs-ar/docs/authorization/#gates">gate للتفويض (authorization)</a>. يتحكم هذا الـ gate في الوصول إلى Horizon في البيئات <strong>غير المحلية</strong>. ويمكنك تعديل هذا الـ gate حسب الحاجة لتقييد الوصول إلى تثبيت Horizon لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Register the Horizon gate.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -177,13 +177,13 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h4 id="alternative-authentication-strategies">استراتيجيات مصادقة بديلة<a class="anchor" href="#alternative-authentication-strategies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تذكّر أن Laravel يحقن المستخدم المصادَق عليه تلقائيًا في الدالة المغلقة (closure) الخاصة بالبوابة. وإذا كان تطبيقك يوفّر حماية Horizon بطريقة أخرى، مثل تقييد عناوين IP، فقد لا يحتاج مستخدمو Horizon إلى «تسجيل الدخول». لذلك ستحتاج إلى تغيير توقيع الدالة المغلقة <code dir="ltr">function (User $user)</code> أعلاه إلى <code dir="ltr">function (User $user = null)</code> لإجبار Laravel على عدم اشتراط المصادقة.</p>
+<p>تذكّر أن Laravel يحقن المستخدم المصادَق عليه تلقائيًا في الـ closure الخاص بالـ gate. وإذا كان تطبيقك يوفّر حماية Horizon بطريقة أخرى، مثل تقييد عناوين IP، فقد لا يحتاج مستخدمو Horizon إلى «تسجيل الدخول». لذلك ستحتاج إلى تغيير توقيع الـ closure <code dir="ltr">function (User $user)</code> أعلاه إلى <code dir="ltr">function (User $user = null)</code> لإجبار Laravel على عدم اشتراط المصادقة (authentication).</p>
 
-<h3 id="max-job-attempts">الحد الأقصى لمحاولات المهمة<a class="anchor" href="#max-job-attempts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="max-job-attempts">الحد الأقصى لمحاولات الـ job<a class="anchor" href="#max-job-attempts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>قبل ضبط هذه الخيارات بدقة، تأكد من إلمامك بـ<a href="/php-docs-ar/docs/queues/#max-job-attempts-and-timeout">خدمات قوائم الانتظار</a> الافتراضية في Laravel ومفهوم «المحاولات» (attempts).</p>
+<p>قبل ضبط هذه الخيارات بدقة، تأكد من إلمامك بـ<a href="/php-docs-ar/docs/queues/#max-job-attempts-and-timeout">خدمات الـ queue</a> الافتراضية في Laravel ومفهوم «المحاولات» (attempts).</p>
 </div>
-<p>يمكنك تحديد الحد الأقصى لعدد المحاولات التي يمكن أن تستهلكها المهمة ضمن إعدادات المشرف:</p>
+<p>يمكنك تحديد الحد الأقصى لعدد المحاولات التي يمكن أن يستهلكها الـ job ضمن إعدادات المشرف:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -193,14 +193,14 @@
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>هذا الخيار مشابه للخيار <code dir="ltr">--tries</code> عند استخدام أمر Artisan لمعالجة قوائم الانتظار.</p>
+<p>هذا الخيار مشابه للخيار <code dir="ltr">--tries</code> عند استخدام أمر Artisan لمعالجة الـ queues.</p>
 </div>
-<p>يُعدّ ضبط الخيار <code dir="ltr">tries</code> أمرًا أساسيًا عند استخدام برمجيات وسيطة مثل <code dir="ltr">WithoutOverlapping</code> أو <code dir="ltr">RateLimited</code> لأنها تستهلك المحاولات. وللتعامل مع ذلك، اضبط قيمة الإعداد <code dir="ltr">tries</code> إما على مستوى المشرف أو بتعريف الخاصية <code dir="ltr">$tries</code> في صنف المهمة.</p>
-<p>وإذا لم تضبط الخيار <code dir="ltr">tries</code>، فإن Horizon يستخدم محاولة واحدة افتراضيًا، ما لم يعرّف صنف المهمة الخاصية <code dir="ltr">$tries</code>، إذ تكون لها الأولوية على إعدادات Horizon.</p>
-<p>ويسمح ضبط <code dir="ltr">tries</code> أو <code dir="ltr">$tries</code> على 0 بعدد غير محدود من المحاولات، وهو مثالي عندما يكون عدد المحاولات غير مؤكد. ولمنع الإخفاقات اللانهائية، يمكنك تحديد عدد الاستثناءات المسموح بها بضبط الخاصية <code dir="ltr">$maxExceptions</code> في صنف المهمة.</p>
+<p>يُعدّ ضبط الخيار <code dir="ltr">tries</code> أمرًا أساسيًا عند استخدام الـ middleware مثل <code dir="ltr">WithoutOverlapping</code> أو <code dir="ltr">RateLimited</code> لأنها تستهلك المحاولات. وللتعامل مع ذلك، اضبط قيمة الإعداد <code dir="ltr">tries</code> إما على مستوى المشرف أو بتعريف الخاصية <code dir="ltr">$tries</code> في صنف (class) الـ job.</p>
+<p>وإذا لم تضبط الخيار <code dir="ltr">tries</code>، فإن Horizon يستخدم محاولة واحدة افتراضيًا، ما لم يعرّف صنف الـ job الخاصية <code dir="ltr">$tries</code>، إذ تكون لها الأولوية على إعدادات Horizon.</p>
+<p>ويسمح ضبط <code dir="ltr">tries</code> أو <code dir="ltr">$tries</code> على 0 بعدد غير محدود من المحاولات، وهو مثالي عندما يكون عدد المحاولات غير مؤكد. ولمنع الإخفاقات اللانهائية، يمكنك تحديد عدد الاستثناءات (exception) المسموح بها بضبط الخاصية <code dir="ltr">$maxExceptions</code> في صنف الـ job.</p>
 
-<h3 id="job-timeout">مهلة المهمة<a class="anchor" href="#job-timeout" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>وبالمثل، يمكنك ضبط قيمة <code dir="ltr">timeout</code> على مستوى المشرف، وهي تحدد عدد الثواني التي يمكن أن تشغّل فيها عملية العامل مهمةً قبل إنهائها قسرًا. وبعد إنهائها، ستُعاد محاولة المهمة أو تُعلَّم بأنها فاشلة، بحسب إعدادات قائمة الانتظار لديك:</p>
+<h3 id="job-timeout">الـ timeout للـ job<a class="anchor" href="#job-timeout" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>وبالمثل، يمكنك ضبط قيمة <code dir="ltr">timeout</code> على مستوى المشرف، وهي تحدد عدد الثواني التي يمكن أن تشغّل فيها عملية الـ worker الـ job قبل إنهائها قسرًا. وبعد إنهائها، ستُعاد محاولة الـ job أو سيُعلَّم بأنه فاشل، بحسب إعدادات الـ queue لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -210,11 +210,11 @@
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>عند استخدام استراتيجية الموازنة <code dir="ltr">auto</code>، سيعدّ Horizon العمّال الذين لا يزالون يعملون «عالقين» ويُنهيهم قسرًا بعد انتهاء مهلة Horizon أثناء تقليص عدد العمّال. احرص دائمًا على أن تكون مهلة Horizon أكبر من أي مهلة على مستوى المهمة، وإلا فقد تُنهى المهام أثناء تنفيذها. بالإضافة إلى ذلك، ينبغي أن تكون قيمة <code dir="ltr">timeout</code> دائمًا أقصر بعدة ثوانٍ على الأقل من قيمة <code dir="ltr">retry_after</code> المعرَّفة في ملف الإعدادات <code dir="ltr">config/queue.php</code>. وإلا فقد تُعالَج مهامك مرتين.</p>
+<p>عند استخدام استراتيجية الموازنة <code dir="ltr">auto</code>، سيعدّ Horizon الـ workers التي لا تزال تعمل «عالقة» ويُنهيها قسرًا بعد انتهاء الـ timeout الخاص بـ Horizon أثناء تقليص عدد الـ workers. احرص دائمًا على أن يكون الـ timeout الخاص بـ Horizon أكبر من أي timeout على مستوى الـ job، وإلا فقد تُنهى الـ jobs أثناء تنفيذها. بالإضافة إلى ذلك، ينبغي أن تكون قيمة <code dir="ltr">timeout</code> دائمًا أقصر بعدة ثوانٍ على الأقل من قيمة <code dir="ltr">retry_after</code> المعرَّفة في ملف الإعدادات <code dir="ltr">config/queue.php</code>. وإلا فقد تُعالَج الـ jobs مرتين.</p>
 </div>
 
-<h3 id="job-backoff">مهلة التراجع للمهمة<a class="anchor" href="#job-backoff" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك تعريف القيمة <code dir="ltr">backoff</code> على مستوى المشرف لتحديد المدة التي ينتظرها Horizon قبل إعادة محاولة مهمة واجهت استثناءً غير معالَج:</p>
+<h3 id="job-backoff">الـ backoff للـ job<a class="anchor" href="#job-backoff" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تعريف القيمة <code dir="ltr">backoff</code> على مستوى المشرف لتحديد المدة التي ينتظرها Horizon قبل إعادة محاولة الـ job الذي واجه استثناءً (exception) غير معالَج:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -223,7 +223,7 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>ويمكنك أيضًا ضبط مهل تراجع «أسّية» باستخدام مصفوفة للقيمة <code dir="ltr">backoff</code>. في هذا المثال، ستكون مهلة إعادة المحاولة ثانية واحدة قبل إعادة المحاولة الأولى، و5 ثوانٍ قبل الثانية، و10 ثوانٍ قبل الثالثة، و10 ثوانٍ قبل كل إعادة محاولة لاحقة إذا بقيت محاولات متاحة:</p>
+<p>ويمكنك أيضًا ضبط backoff «أسّي» باستخدام مصفوفة (array) للقيمة <code dir="ltr">backoff</code>. في هذا المثال، ستكون مهلة إعادة المحاولة ثانية واحدة قبل إعادة المحاولة الأولى، و5 ثوانٍ قبل الثانية، و10 ثوانٍ قبل الثالثة، و10 ثوانٍ قبل كل إعادة محاولة لاحقة إذا بقيت محاولات متاحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -233,8 +233,8 @@
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
-<h3 id="other-worker-options">خيارات أخرى للعمّال<a class="anchor" href="#other-worker-options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بالإضافة إلى <code dir="ltr">tries</code> و<code dir="ltr">timeout</code> و<code dir="ltr">backoff</code>، يقبل كل مشرف عدة خيارات أخرى تتحكم في سلوك عمليات العمّال التابعة له ومتى يُعاد تشغيلها تلقائيًا. وإعادة تشغيل العمّال دوريًا ممارسة جيدة للعمليات طويلة التشغيل، لأنها تساعد في الحماية من تسرّب الذاكرة:</p>
+<h3 id="other-worker-options">خيارات أخرى للـ workers<a class="anchor" href="#other-worker-options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بالإضافة إلى <code dir="ltr">tries</code> و<code dir="ltr">timeout</code> و<code dir="ltr">backoff</code>، يقبل كل مشرف عدة خيارات أخرى تتحكم في سلوك عمليات الـ workers التابعة له ومتى يُعاد تشغيلها تلقائيًا. وإعادة تشغيل الـ workers دوريًا ممارسة جيدة للعمليات طويلة التشغيل، لأنها تساعد في الحماية من تسرّب الذاكرة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -250,25 +250,25 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 <div class="content-list" markdown="1">
 <ul>
-<li>يحدد <code dir="ltr">memory</code> الحد الأقصى لمقدار الذاكرة، بالميغابايت، الذي يمكن أن تستهلكه عملية عامل واحدة قبل إعادة تشغيلها. وقيمته افتراضيًا <code dir="ltr">128</code>.</li>
-<li>يحدد <code dir="ltr">maxJobs</code> عدد المهام التي ينبغي أن يعالجها العامل قبل إعادة تشغيله. وتعني القيمة <code dir="ltr">0</code> أن العمّال لا يُعاد تشغيلهم بحسب عدد المهام المعالَجة. وقيمته افتراضيًا <code dir="ltr">0</code>.</li>
-<li>يحدد <code dir="ltr">maxTime</code> عدد الثواني التي ينبغي أن يعملها العامل قبل إعادة تشغيله. وتعني القيمة <code dir="ltr">0</code> أن العمّال لا يُعاد تشغيلهم بحسب الزمن. وقيمته افتراضيًا <code dir="ltr">0</code>.</li>
-<li>يحدد <code dir="ltr">sleep</code> عدد الثواني التي ينتظرها العامل عند عدم توفر أي مهمة قبل أن يستطلع قائمة الانتظار مجددًا بحثًا عن مهام جديدة. وقيمته افتراضيًا <code dir="ltr">3</code>.</li>
-<li>يحدد <code dir="ltr">rest</code> عدد الثواني التي تُوقَف فيها المعالجة بين كل مهمة وأخرى. وقيمته افتراضيًا <code dir="ltr">0</code>.</li>
-<li>يحدد <code dir="ltr">nice</code> قيمة «اللطافة» (nice، أي أولوية الجدولة) لعمليات العمّال. وتمنح القيمة الأعلى العملية أولوية أقل. وقيمته افتراضيًا <code dir="ltr">0</code>.</li>
+<li>يحدد <code dir="ltr">memory</code> الحد الأقصى لمقدار الذاكرة، بالميغابايت، الذي يمكن أن تستهلكه عملية worker واحدة قبل إعادة تشغيلها. وقيمته افتراضيًا <code dir="ltr">128</code>.</li>
+<li>يحدد <code dir="ltr">maxJobs</code> عدد الـ jobs التي ينبغي أن يعالجها الـ worker قبل إعادة تشغيله. وتعني القيمة <code dir="ltr">0</code> أن الـ workers لا يُعاد تشغيلها بحسب عدد الـ jobs المعالَجة. وقيمته افتراضيًا <code dir="ltr">0</code>.</li>
+<li>يحدد <code dir="ltr">maxTime</code> عدد الثواني التي ينبغي أن يعملها الـ worker قبل إعادة تشغيله. وتعني القيمة <code dir="ltr">0</code> أن الـ workers لا يُعاد تشغيلها بحسب الزمن. وقيمته افتراضيًا <code dir="ltr">0</code>.</li>
+<li>يحدد <code dir="ltr">sleep</code> عدد الثواني التي ينتظرها الـ worker عند عدم توفر أي job قبل أن يستطلع الـ queue مجددًا بحثًا عن jobs جديدة. وقيمته افتراضيًا <code dir="ltr">3</code>.</li>
+<li>يحدد <code dir="ltr">rest</code> عدد الثواني التي تُوقَف فيها المعالجة بين كل job وآخر. وقيمته افتراضيًا <code dir="ltr">0</code>.</li>
+<li>يحدد <code dir="ltr">nice</code> قيمة «اللطافة» (nice، أي أولوية الجدولة) لعمليات الـ workers. وتمنح القيمة الأعلى العملية أولوية أقل. وقيمته افتراضيًا <code dir="ltr">0</code>.</li>
 </ul>
 </div>
 
-<h3 id="silenced-jobs">المهام المكتومة<a class="anchor" href="#silenced-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد لا ترغب أحيانًا في عرض بعض المهام التي يرسلها تطبيقك أو حزم الأطراف الثالثة. وبدلًا من أن تشغل هذه المهام مساحة في قائمة «المهام المكتملة»، يمكنك كتمها. وللبدء، أضف اسم صنف المهمة إلى خيار الإعدادات <code dir="ltr">silenced</code> في ملف إعدادات <code dir="ltr">horizon</code> في تطبيقك:</p>
+<h3 id="silenced-jobs">الـ jobs المكتومة<a class="anchor" href="#silenced-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد لا ترغب أحيانًا في عرض بعض الـ jobs التي يعمل لها تطبيقك أو الـ packages الخارجية dispatch. وبدلًا من أن تشغل هذه الـ jobs مساحة في قائمة «الـ jobs المكتملة»، يمكنك كتمها. وللبدء، أضف اسم صنف (class) الـ job إلى خيار الإعدادات <code dir="ltr">silenced</code> في ملف إعدادات <code dir="ltr">horizon</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'silenced'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    App\Jobs\ProcessPodcast</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وبالإضافة إلى كتم أصناف مهام فردية، يدعم Horizon أيضًا كتم المهام بحسب <a href="#tags">الوسوم</a>. وقد يفيد ذلك إذا أردت إخفاء عدة مهام تشترك في وسم واحد:</p>
+<p>وبالإضافة إلى كتم أصناف الـ jobs الفردية، يدعم Horizon أيضًا كتم الـ jobs بحسب <a href="#tags">الوسوم</a>. وقد يفيد ذلك إذا أردت إخفاء عدة jobs تشترك في وسم واحد:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'silenced_tags'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'notifications'</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وبدلًا من ذلك، يمكن للمهمة التي تريد كتمها أن تنفّذ (implement) الواجهة <code dir="ltr">Laravel\Horizon\Contracts\Silenced</code>. وإذا نفّذت المهمة هذه الواجهة، فستُكتم تلقائيًا، حتى لو لم تكن موجودة في مصفوفة الإعدادات <code dir="ltr">silenced</code>:</p>
+<p>وبدلًا من ذلك، يمكن للـ job الذي تريد كتمه أن ينفّذ (implement) الواجهة <code dir="ltr">Laravel\Horizon\Contracts\Silenced</code>. وإذا نفّذ الـ job هذه الواجهة (interface)، فسيُكتم تلقائيًا، حتى لو لم يكن موجودًا في مصفوفة الإعدادات <code dir="ltr">silenced</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Horizon\Contracts\Silenced</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">class</span><span class="k3"> ProcessPodcast</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span><span class="k2">, </span><span class="k3">Silenced</span></span>
@@ -279,18 +279,18 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h2 id="balancing-strategies">استراتيجيات الموازنة<a class="anchor" href="#balancing-strategies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكن لكل مشرف معالجة قائمة انتظار واحدة أو أكثر، ولكن على خلاف نظام قوائم الانتظار الافتراضي في Laravel، يتيح لك Horizon الاختيار بين ثلاث استراتيجيات لموازنة العمّال: <code dir="ltr">auto</code> و<code dir="ltr">simple</code> و<code dir="ltr">false</code>.</p>
+<p>يمكن لكل مشرف معالجة queue واحد أو أكثر، ولكن على خلاف نظام الـ queue الافتراضي في Laravel، يتيح لك Horizon الاختيار بين ثلاث استراتيجيات لموازنة الـ workers: <code dir="ltr">auto</code> و<code dir="ltr">simple</code> و<code dir="ltr">false</code>.</p>
 
 <h3 id="auto-balancing">الموازنة التلقائية<a class="anchor" href="#auto-balancing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تضبط الاستراتيجية <code dir="ltr">auto</code>، وهي الاستراتيجية الافتراضية، عدد عمليات العمّال لكل قائمة انتظار بحسب حمل العمل الحالي على القائمة. فمثلًا، إذا كانت قائمة <code dir="ltr">notifications</code> تحتوي على 1,000 مهمة معلّقة بينما قائمة <code dir="ltr">default</code> فارغة، فسيخصص Horizon مزيدًا من العمّال لقائمة <code dir="ltr">notifications</code> إلى أن تفرغ.</p>
+<p>تضبط الاستراتيجية <code dir="ltr">auto</code>، وهي الاستراتيجية الافتراضية، عدد عمليات الـ workers لكل queue بحسب حمل العمل الحالي على الـ queue. فمثلًا، إذا كان الـ queue <code dir="ltr">notifications</code> يحتوي على 1,000 jobs معلّقة بينما الـ queue <code dir="ltr">default</code> فارغ، فسيخصص Horizon مزيدًا من الـ workers للـ queue <code dir="ltr">notifications</code> إلى أن يفرغ.</p>
 <p>وعند استخدام الاستراتيجية <code dir="ltr">auto</code>، يمكنك أيضًا ضبط خياري الإعدادات <code dir="ltr">minProcesses</code> و<code dir="ltr">maxProcesses</code>:</p>
 <div class="content-list" markdown="1">
 <ul>
-<li>يحدد <code dir="ltr">minProcesses</code> الحد الأدنى لعدد عمليات العمّال لكل قائمة انتظار. ويجب أن تكون هذه القيمة أكبر من أو تساوي 1.</li>
-<li>يحدد <code dir="ltr">maxProcesses</code> الحد الأقصى الإجمالي لعدد عمليات العمّال التي يمكن أن يصل إليها Horizon عبر جميع قوائم الانتظار. وينبغي عادةً أن تكون هذه القيمة أكبر من عدد قوائم الانتظار مضروبًا في القيمة <code dir="ltr">minProcesses</code>. ولمنع المشرف من إنشاء أي عمليات، يمكنك ضبط هذه القيمة على 0.</li>
+<li>يحدد <code dir="ltr">minProcesses</code> الحد الأدنى لعدد عمليات الـ workers لكل queue. ويجب أن تكون هذه القيمة أكبر من أو تساوي 1.</li>
+<li>يحدد <code dir="ltr">maxProcesses</code> الحد الأقصى الإجمالي لعدد عمليات الـ workers التي يمكن أن يصل إليها Horizon عبر جميع الـ queues. وينبغي عادةً أن تكون هذه القيمة أكبر من عدد الـ queues مضروبًا في القيمة <code dir="ltr">minProcesses</code>. ولمنع المشرف من إنشاء أي عمليات، يمكنك ضبط هذه القيمة على 0.</li>
 </ul>
 </div>
-<p>فعلى سبيل المثال، يمكنك ضبط Horizon للحفاظ على عملية واحدة على الأقل لكل قائمة انتظار والتوسع حتى 10 عمليات عمّال في المجموع:</p>
+<p>فعلى سبيل المثال، يمكنك ضبط Horizon للحفاظ على عملية واحدة على الأقل لكل queue والتوسع حتى 10 عمليات للـ workers في المجموع:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -305,19 +305,19 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>يحدد خيار الإعدادات <code dir="ltr">autoScalingStrategy</code> كيف يخصص Horizon مزيدًا من عمليات العمّال لقوائم الانتظار. ويمكنك الاختيار بين ثلاث استراتيجيات:</p>
+<p>يحدد خيار الإعدادات <code dir="ltr">autoScalingStrategy</code> كيف يخصص Horizon مزيدًا من عمليات الـ workers للـ queues. ويمكنك الاختيار بين ثلاث استراتيجيات:</p>
 <div class="content-list" markdown="1">
 <ul>
-<li>تخصص الاستراتيجية <code dir="ltr">time</code> العمّال بحسب إجمالي الزمن المقدَّر لتفريغ قائمة الانتظار.</li>
-<li>تخصص الاستراتيجية <code dir="ltr">size</code> العمّال بحسب إجمالي عدد المهام في قائمة الانتظار.</li>
-<li>تخصص الاستراتيجية <code dir="ltr">log</code> العمّال بحسب لوغاريتم عدد المهام في قائمة الانتظار. ويمنع ذلك قائمة أكبر بكثير من غيرها من الحصول على حصة كبيرة من العمّال لا تتناسب مع حجمها.</li>
+<li>تخصص الاستراتيجية <code dir="ltr">time</code> الـ workers بحسب إجمالي الزمن المقدَّر لتفريغ الـ queue.</li>
+<li>تخصص الاستراتيجية <code dir="ltr">size</code> الـ workers بحسب إجمالي عدد الـ jobs في الـ queue.</li>
+<li>تخصص الاستراتيجية <code dir="ltr">log</code> الـ workers بحسب لوغاريتم عدد الـ jobs في الـ queue. ويمنع ذلك queue أكبر بكثير من غيره من الحصول على حصة كبيرة من الـ workers لا تتناسب مع حجمه.</li>
 </ul>
 </div>
-<p>تحدد قيمتا الإعدادات <code dir="ltr">balanceMaxShift</code> و<code dir="ltr">balanceCooldown</code> سرعة توسع Horizon لتلبية الطلب على العمّال. ففي المثال أعلاه، ستُنشأ عملية جديدة واحدة كحد أقصى أو تُنهى كل ثلاث ثوانٍ. ويمكنك تعديل هذه القيم حسب الحاجة وفق احتياجات تطبيقك.</p>
+<p>تحدد قيمتا الإعدادات <code dir="ltr">balanceMaxShift</code> و<code dir="ltr">balanceCooldown</code> سرعة توسع Horizon لتلبية الطلب على الـ workers. ففي المثال أعلاه، ستُنشأ عملية جديدة واحدة كحد أقصى أو تُنهى كل ثلاث ثوانٍ. ويمكنك تعديل هذه القيم حسب الحاجة وفق احتياجات تطبيقك.</p>
 
-<h4 id="auto-queue-priorities">أولويات قوائم الانتظار والموازنة التلقائية<a class="anchor" href="#auto-queue-priorities" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند استخدام استراتيجية الموازنة <code dir="ltr">auto</code>، لا يفرض Horizon أولوية صارمة بين قوائم الانتظار. فترتيب قوائم الانتظار في إعدادات المشرف لا يؤثر في كيفية تخصيص عمليات العمّال. وبدلًا من ذلك، يعتمد Horizon على <code dir="ltr">autoScalingStrategy</code> المحددة لتوزيع عمليات العمّال ديناميكيًا بحسب حمل القوائم.</p>
-<p>فمثلًا، في الإعدادات التالية، لا تُعطى قائمة high أولوية على قائمة default رغم أنها تظهر أولًا في القائمة:</p>
+<h4 id="auto-queue-priorities">أولويات الـ queues والموازنة التلقائية<a class="anchor" href="#auto-queue-priorities" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استخدام استراتيجية الموازنة <code dir="ltr">auto</code>، لا يفرض Horizon أولوية صارمة بين الـ queues. فترتيب الـ queues في إعدادات المشرف لا يؤثر في كيفية تخصيص عمليات الـ workers. وبدلًا من ذلك، يعتمد Horizon على <code dir="ltr">autoScalingStrategy</code> المحددة لتوزيع عمليات الـ workers ديناميكيًا بحسب حمل الـ queues.</p>
+<p>فمثلًا، في الإعدادات التالية، لا يُعطى الـ queue high أولوية على الـ queue default رغم أنه يظهر أولًا في القائمة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -328,7 +328,7 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وإذا احتجت إلى فرض أولوية نسبية بين قوائم الانتظار، فيمكنك تعريف عدة مشرفين وتخصيص موارد المعالجة لكل منهم صراحةً:</p>
+<p>وإذا احتجت إلى فرض أولوية نسبية بين الـ queues، فيمكنك تعريف عدة مشرفين وتخصيص موارد المعالجة لكل منهم صراحةً:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -345,13 +345,13 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>في هذا المثال، يمكن لقائمة الانتظار الافتراضية <code dir="ltr">queue</code> أن تتوسع حتى 10 عمليات، بينما تقتصر قائمة <code dir="ltr">images</code> على عملية واحدة. وتضمن هذه الإعدادات أن تتوسع قوائم الانتظار لديك باستقلالية.</p>
+<p>في هذا المثال، يمكن للـ queue الافتراضي <code dir="ltr">queue</code> أن يتوسع حتى 10 عمليات، بينما يقتصر الـ queue <code dir="ltr">images</code> على عملية واحدة. وتضمن هذه الإعدادات أن تتوسع الـ queues لديك باستقلالية.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>عند إرسال مهام تستهلك موارد كثيرة، يكون من الأفضل أحيانًا تخصيصها لقائمة انتظار مستقلة بقيمة <code dir="ltr">maxProcesses</code> محدودة. وإلا فقد تستهلك هذه المهام موارد المعالج بإفراط وتُثقل نظامك.</p>
+<p>عند عمل dispatch للـ jobs التي تستهلك موارد كثيرة، يكون من الأفضل أحيانًا تخصيصها لـ queue مستقل بقيمة <code dir="ltr">maxProcesses</code> محدودة. وإلا فقد تستهلك هذه الـ jobs موارد المعالج بإفراط وتُثقل نظامك.</p>
 </div>
 
 <h3 id="simple-balancing">الموازنة البسيطة<a class="anchor" href="#simple-balancing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>توزّع الاستراتيجية <code dir="ltr">simple</code> عمليات العمّال بالتساوي على قوائم الانتظار المحددة. ومع هذه الاستراتيجية، لا يغيّر Horizon عدد عمليات العمّال تلقائيًا، بل يستخدم عددًا ثابتًا من العمليات:</p>
+<p>توزّع الاستراتيجية <code dir="ltr">simple</code> عمليات الـ workers بالتساوي على الـ queues المحددة. ومع هذه الاستراتيجية، لا يغيّر Horizon عدد عمليات الـ workers تلقائيًا، بل يستخدم عددًا ثابتًا من العمليات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -362,8 +362,8 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>في المثال أعلاه، سيخصص Horizon 5 عمليات لكل قائمة انتظار، مقسّمًا المجموع وهو 10 بالتساوي.</p>
-<p>وإذا أردت التحكم في عدد عمليات العمّال المخصصة لكل قائمة انتظار على حدة، فيمكنك تعريف عدة مشرفين:</p>
+<p>في المثال أعلاه، سيخصص Horizon 5 عمليات لكل queue، مقسّمًا المجموع وهو 10 بالتساوي.</p>
+<p>وإذا أردت التحكم في عدد عمليات الـ workers المخصصة لكل queue على حدة، فيمكنك تعريف عدة مشرفين:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -380,10 +380,10 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>ومع هذه الإعدادات، سيخصص Horizon 10 عمليات لقائمة <code dir="ltr">default</code> وعمليتين لقائمة <code dir="ltr">notifications</code>.</p>
+<p>ومع هذه الإعدادات، سيخصص Horizon 10 عمليات للـ queue <code dir="ltr">default</code> وعمليتين للـ queue <code dir="ltr">notifications</code>.</p>
 
 <h3 id="no-balancing">دون موازنة<a class="anchor" href="#no-balancing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عندما يُضبط الخيار <code dir="ltr">balance</code> على <code dir="ltr">false</code>، يعالج Horizon قوائم الانتظار بالترتيب الذي كُتبت به تمامًا، على غرار نظام قوائم الانتظار الافتراضي في Laravel. ومع ذلك، سيظل يغيّر عدد عمليات العمّال إذا بدأت المهام بالتراكم:</p>
+<p>عندما يُضبط الخيار <code dir="ltr">balance</code> على <code dir="ltr">false</code>، يعالج Horizon الـ queues بالترتيب الذي كُتبت به تمامًا، على غرار نظام الـ queue الافتراضي في Laravel. ومع ذلك، سيظل يغيّر عدد عمليات الـ workers إذا بدأت الـ jobs بالتراكم:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'environments'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'production'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'supervisor-1'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -395,12 +395,12 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>في المثال أعلاه، تُعطى المهام في قائمة <code dir="ltr">default</code> الأولوية دائمًا على المهام في قائمة <code dir="ltr">notifications</code>. فمثلًا، إذا كان هناك 1,000 مهمة في <code dir="ltr">default</code> و10 فقط في <code dir="ltr">notifications</code>، فسيعالج Horizon جميع مهام <code dir="ltr">default</code> بالكامل قبل أن ينتقل إلى أي مهمة من <code dir="ltr">notifications</code>.</p>
-<p>ويمكنك التحكم في قدرة Horizon على تغيير عدد عمليات العمّال باستخدام الخيارين <code dir="ltr">minProcesses</code> و<code dir="ltr">maxProcesses</code>:</p>
+<p>في المثال أعلاه، تُعطى الـ jobs في الـ queue <code dir="ltr">default</code> الأولوية دائمًا على الـ jobs في الـ queue <code dir="ltr">notifications</code>. فمثلًا، إذا كان هناك 1,000 jobs في <code dir="ltr">default</code> و10 فقط في <code dir="ltr">notifications</code>، فسيعالج Horizon جميع الـ jobs في <code dir="ltr">default</code> بالكامل قبل أن ينتقل إلى أي job من <code dir="ltr">notifications</code>.</p>
+<p>ويمكنك التحكم في قدرة Horizon على تغيير عدد عمليات الـ workers باستخدام الخيارين <code dir="ltr">minProcesses</code> و<code dir="ltr">maxProcesses</code>:</p>
 <div class="content-list" markdown="1">
 <ul>
-<li>يحدد <code dir="ltr">minProcesses</code> الحد الأدنى لعدد عمليات العمّال في المجموع. ويجب أن تكون هذه القيمة أكبر من أو تساوي 1.</li>
-<li>يحدد <code dir="ltr">maxProcesses</code> الحد الأقصى الإجمالي لعدد عمليات العمّال التي يمكن أن يصل إليها Horizon.</li>
+<li>يحدد <code dir="ltr">minProcesses</code> الحد الأدنى لعدد عمليات الـ workers في المجموع. ويجب أن تكون هذه القيمة أكبر من أو تساوي 1.</li>
+<li>يحدد <code dir="ltr">maxProcesses</code> الحد الأقصى الإجمالي لعدد عمليات الـ workers التي يمكن أن يصل إليها Horizon.</li>
 </ul>
 </div>
 
@@ -408,9 +408,9 @@
 <p>عند الترقية إلى إصدار رئيسي جديد من Horizon، من المهم أن تراجع <a href="https://github.com/laravel/horizon/blob/master/UPGRADE.md">دليل الترقية</a> بعناية.</p>
 
 <h2 id="running-horizon">تشغيل Horizon<a class="anchor" href="#running-horizon" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>بعد ضبط المشرفين والعمّال في ملف الإعدادات <code dir="ltr">config/horizon.php</code> في تطبيقك، يمكنك تشغيل Horizon باستخدام أمر Artisan <code dir="ltr">horizon</code>. سيشغّل هذا الأمر الواحد جميع عمليات العمّال المضبوطة للبيئة الحالية:</p>
+<p>بعد ضبط المشرفين والـ workers في ملف الإعدادات <code dir="ltr">config/horizon.php</code> في تطبيقك، يمكنك تشغيل Horizon باستخدام أمر Artisan <code dir="ltr">horizon</code>. سيشغّل هذا الأمر الواحد جميع عمليات الـ workers المضبوطة للبيئة الحالية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon</span></span></code></pre></div>
-<p>ويمكنك إيقاف عملية Horizon مؤقتًا ثم توجيهها لمتابعة معالجة المهام باستخدام أمري Artisan <code dir="ltr">horizon:pause</code> و<code dir="ltr">horizon:continue</code>:</p>
+<p>ويمكنك إيقاف عملية Horizon مؤقتًا ثم توجيهها لمتابعة معالجة الـ jobs باستخدام أمري Artisan <code dir="ltr">horizon:pause</code> و<code dir="ltr">horizon:continue</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:pause</span></span>
 <span class="line"></span>
 <span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:continue</span></span></code></pre></div>
@@ -422,7 +422,7 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:status</span></span></code></pre></div>
 <p>ويمكنك التحقق من الحالة الحالية لـ<a href="#supervisors">مشرف</a> محدد في Horizon باستخدام أمر Artisan <code dir="ltr">horizon:supervisor-status</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:supervisor-status</span><span class="k4"> supervisor-1</span></span></code></pre></div>
-<p>ويمكنك إنهاء عملية Horizon إنهاءً سلسًا باستخدام أمر Artisan <code dir="ltr">horizon:terminate</code>. ستكتمل أي مهام قيد المعالجة حاليًا ثم يتوقف Horizon عن العمل:</p>
+<p>ويمكنك إنهاء عملية Horizon إنهاءً سلسًا باستخدام أمر Artisan <code dir="ltr">horizon:terminate</code>. ستكتمل أي jobs قيد المعالجة حاليًا ثم يتوقف Horizon عن العمل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:terminate</span></span></code></pre></div>
 
 <h4 id="automatically-restarting-horizon">إعادة تشغيل Horizon تلقائيًا<a class="anchor" href="#automatically-restarting-horizon" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
@@ -446,19 +446,19 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="deploying-horizon">نشر Horizon<a class="anchor" href="#deploying-horizon" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عندما تكون جاهزًا لنشر Horizon على الخادم الفعلي لتطبيقك، ينبغي أن تضبط مراقب عمليات (process monitor) يراقب الأمر <code dir="ltr">php artisan horizon</code> ويعيد تشغيله إذا توقف بشكل غير متوقع. لا تقلق، سنناقش كيفية تثبيت مراقب العمليات أدناه.</p>
+<p>عندما تكون جاهزًا لنشر Horizon على الخادم (server) الفعلي لتطبيقك، ينبغي أن تضبط مراقب عمليات (process monitor) يراقب الأمر <code dir="ltr">php artisan horizon</code> ويعيد تشغيله إذا توقف بشكل غير متوقع. لا تقلق، سنناقش كيفية تثبيت مراقب العمليات أدناه.</p>
 <p>وأثناء عملية نشر تطبيقك، ينبغي أن تطلب من عملية Horizon أن تنتهي ليعيد مراقب العمليات تشغيلها فتتلقى تغييرات شيفرتك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:terminate</span></span></code></pre></div>
 
 <h4 id="installing-supervisor">تثبيت Supervisor<a class="anchor" href="#installing-supervisor" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>Supervisor هو مراقب عمليات لنظام التشغيل Linux، وسيعيد تشغيل عملية <code dir="ltr">horizon</code> تلقائيًا إذا توقفت عن العمل. ولتثبيت Supervisor على Ubuntu، يمكنك استخدام الأمر التالي. وإذا كنت لا تستخدم Ubuntu، فمن المرجح أنك تستطيع تثبيت Supervisor باستخدام مدير الحزم في نظام التشغيل لديك:</p>
+<p>Supervisor هو مراقب عمليات لنظام التشغيل Linux، وسيعيد تشغيل عملية <code dir="ltr">horizon</code> تلقائيًا إذا توقفت عن العمل. ولتثبيت Supervisor على Ubuntu، يمكنك استخدام الأمر التالي. وإذا كنت لا تستخدم Ubuntu، فمن المرجح أنك تستطيع تثبيت Supervisor باستخدام مدير الـ packages في نظام التشغيل لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">sudo</span><span class="k4"> apt-get</span><span class="k4"> install</span><span class="k4"> supervisor</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
 <p>إذا بدا لك ضبط Supervisor بنفسك مرهقًا، ففكّر في استخدام <a href="https://cloud.laravel.com" dir="ltr">Laravel Cloud</a>، الذي يمكنه إدارة العمليات الخلفية لتطبيقات Laravel الخاصة بك.</p>
 </div>
 
 <h4 id="supervisor-configuration">إعدادات Supervisor<a class="anchor" href="#supervisor-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تُخزَّن ملفات إعدادات Supervisor عادةً في المجلد <code dir="ltr">/etc/supervisor/conf.d</code> على خادمك. وفي هذا المجلد، يمكنك إنشاء أي عدد من ملفات الإعدادات التي تحدد لـSupervisor كيفية مراقبة عملياتك. فعلى سبيل المثال، لننشئ ملف <code dir="ltr">horizon.conf</code> يشغّل عملية <code dir="ltr">horizon</code> ويراقبها:</p>
+<p>تُخزَّن ملفات إعدادات Supervisor عادةً في المجلد <code dir="ltr">/etc/supervisor/conf.d</code> على خادمك (server). وفي هذا المجلد، يمكنك إنشاء أي عدد من ملفات الإعدادات التي تحدد لـ Supervisor كيفية مراقبة عملياتك. فعلى سبيل المثال، لننشئ ملف <code dir="ltr">horizon.conf</code> يشغّل عملية <code dir="ltr">horizon</code> ويراقبها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">[program:horizon]</span></span>
 <span class="line"><span class="k0">process_name</span><span class="k2">=%(program_name)s</span></span>
 <span class="line"><span class="k0">command</span><span class="k2">=php /home/forge/example.com/artisan horizon</span></span>
@@ -468,7 +468,7 @@
 <span class="line"><span class="k0">redirect_stderr</span><span class="k2">=true</span></span>
 <span class="line"><span class="k0">stdout_logfile</span><span class="k2">=/home/forge/example.com/horizon.log</span></span>
 <span class="line"><span class="k0">stopwaitsecs</span><span class="k2">=3600</span></span></code></pre></div>
-<p>وعند تعريف إعدادات Supervisor، ينبغي أن تتأكد من أن قيمة <code dir="ltr">stopwaitsecs</code> أكبر من عدد الثواني التي تستغرقها أطول مهمة لديك. وإلا فقد يُنهي Supervisor المهمة قبل أن تكتمل معالجتها.</p>
+<p>وعند تعريف إعدادات Supervisor، ينبغي أن تتأكد من أن قيمة <code dir="ltr">stopwaitsecs</code> أكبر من عدد الثواني التي تستغرقها أطول job لديك. وإلا فقد يُنهي Supervisor الـ job قبل أن تكتمل معالجته.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
 <p>رغم أن الأمثلة أعلاه صالحة للخوادم المبنية على Ubuntu، فقد يختلف موقع ملفات إعدادات Supervisor وامتدادها المتوقع بين أنظمة تشغيل الخوادم الأخرى. يُرجى مراجعة توثيق خادمك لمزيد من المعلومات.</p>
 </div>
@@ -485,7 +485,7 @@
 </div>
 
 <h2 id="tags">الوسوم<a class="anchor" href="#tags" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يتيح لك Horizon تعيين «وسوم» للمهام، بما فيها أصناف البريد (mailables) والأحداث المبثوثة والإشعارات ومستمعو الأحداث الموضوعون في قوائم الانتظار. وفي الواقع، سيضع Horizon الوسوم لمعظم المهام بذكاء وبصورة تلقائية بحسب نماذج Eloquent المرتبطة بالمهمة. فمثلًا، لنلقِ نظرة على المهمة التالية:</p>
+<p>يتيح لك Horizon تعيين «وسوم» للـ jobs، بما فيها الـ mailables والأحداث (event) التي يعمل لها broadcast والإشعارات والـ listeners التي تعمل في الـ queue. وفي الواقع، سيضع Horizon الوسوم لمعظم الـ jobs بذكاء وبصورة تلقائية بحسب الـ Eloquent models المرتبطة بالـ job. فمثلًا، لنلقِ نظرة على الـ job التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Jobs</span><span class="k2">;</span></span>
@@ -513,7 +513,7 @@
 <span class="line"><span class="k5">        // ...</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>إذا وُضعت هذه المهمة في قائمة الانتظار مع نسخة من <code dir="ltr">App\Models\Video</code> قيمة سمتها <code dir="ltr">id</code> تساوي <code dir="ltr">1</code>، فستحصل تلقائيًا على الوسم <code dir="ltr">App\Models\Video:1</code>. وذلك لأن Horizon يبحث في خصائص المهمة عن أي نماذج Eloquent. وإذا وجد نماذج Eloquent، فسيضع للمهمة وسمًا بذكاء باستخدام اسم صنف النموذج ومفتاحه الأساسي:</p>
+<p>إذا وُضع هذا الـ job في الـ queue مع نسخة (instance) من <code dir="ltr">App\Models\Video</code> قيمة سمتها <code dir="ltr">id</code> تساوي <code dir="ltr">1</code>، فسيحصل تلقائيًا على الوسم <code dir="ltr">App\Models\Video:1</code>. وذلك لأن Horizon يبحث في خصائص (property) الـ job عن أي Eloquent models. وإذا وجد Eloquent models، فسيضع للـ job وسمًا بذكاء باستخدام اسم صنف (class) الـ model ومفتاحه الأساسي (primary key):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Jobs\RenderVideo</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\Video</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -521,8 +521,8 @@
 <span class="line"></span>
 <span class="line"><span class="k1">RenderVideo</span><span class="k0">::</span><span class="k3">dispatch</span><span class="k2">($video);</span></span></code></pre></div>
 
-<h4 id="manually-tagging-jobs">وضع وسوم المهام يدويًا<a class="anchor" href="#manually-tagging-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تعريف الوسوم يدويًا لأحد الكائنات القابلة لوضعها في قوائم الانتظار، فيمكنك تعريف التابع <code dir="ltr">tags</code> في الصنف:</p>
+<h4 id="manually-tagging-jobs">وضع وسوم الـ jobs يدويًا<a class="anchor" href="#manually-tagging-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تعريف الوسوم يدويًا لأحد الكائنات (object) القابلة لوضعها في الـ queue، فيمكنك تعريف الدالة <code dir="ltr">tags</code> في الصنف (class):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">class</span><span class="k3"> RenderVideo</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k5">    /**</span></span>
@@ -536,8 +536,8 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="manually-tagging-event-listeners">وضع وسوم مستمعي الأحداث يدويًا<a class="anchor" href="#manually-tagging-event-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند جلب وسوم مستمع حدث موضوع في قائمة الانتظار، سيمرّر Horizon نسخة الحدث تلقائيًا إلى التابع <code dir="ltr">tags</code>، مما يتيح لك إضافة بيانات الحدث إلى الوسوم:</p>
+<h4 id="manually-tagging-event-listeners">وضع وسوم الـ event listeners يدويًا<a class="anchor" href="#manually-tagging-event-listeners" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند جلب وسوم الـ listener الذي يعمل في الـ queue، سيمرّر Horizon نسخة (instance) الحدث (event) تلقائيًا إلى الدالة <code dir="ltr">tags</code>، مما يتيح لك إضافة بيانات الحدث إلى الوسوم:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">class</span><span class="k3"> SendRenderNotifications</span><span class="k0"> implements</span><span class="k3"> ShouldQueue</span></span>
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k5">    /**</span></span>
@@ -553,9 +553,9 @@
 
 <h2 id="notifications">الإشعارات<a class="anchor" href="#notifications" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>عند ضبط Horizon لإرسال إشعارات Slack أو الرسائل النصية SMS، ينبغي أن تراجع <a href="/php-docs-ar/docs/notifications/">المتطلبات المسبقة لقناة الإشعارات المعنية</a>.</p>
+<p>عند ضبط Horizon لإرسال إشعارات Slack أو الرسائل النصية SMS، ينبغي أن تراجع <a href="/php-docs-ar/docs/notifications/">المتطلبات المسبقة لـ notification channel المعني</a>.</p>
 </div>
-<p>إذا أردت أن تُشعَر عندما تكون مدة الانتظار طويلة في إحدى قوائم الانتظار لديك، فيمكنك استخدام التوابع <code dir="ltr">Horizon::routeMailNotificationsTo</code> و<code dir="ltr">Horizon::routeSlackNotificationsTo</code> و<code dir="ltr">Horizon::routeSmsNotificationsTo</code>. ويمكنك استدعاء هذه التوابع من التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\HorizonServiceProvider</code> في تطبيقك:</p>
+<p>إذا أردت أن تُشعَر عندما تكون مدة الانتظار طويلة في إحدى الـ queues لديك، فيمكنك استخدام الدوال <code dir="ltr">Horizon::routeMailNotificationsTo</code> و<code dir="ltr">Horizon::routeSlackNotificationsTo</code> و<code dir="ltr">Horizon::routeSmsNotificationsTo</code>. ويمكنك استدعاء هذه الدوال من الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\HorizonServiceProvider</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -569,20 +569,20 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h4 id="configuring-notification-wait-time-thresholds">ضبط حدود مدة الانتظار للإشعارات<a class="anchor" href="#configuring-notification-wait-time-thresholds" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك ضبط عدد الثواني التي تُعدّ «انتظارًا طويلًا» في ملف الإعدادات <code dir="ltr">config/horizon.php</code> في تطبيقك. يتيح لك خيار الإعدادات <code dir="ltr">waits</code> في هذا الملف التحكم في حد الانتظار الطويل لكل توليفة من الاتصال وقائمة الانتظار. وأي توليفة اتصال / قائمة انتظار غير معرّفة سيكون حد الانتظار الطويل لها افتراضيًا 60 ثانية:</p>
+<p>يمكنك ضبط عدد الثواني التي تُعدّ «انتظارًا طويلًا» في ملف الإعدادات <code dir="ltr">config/horizon.php</code> في تطبيقك. يتيح لك خيار الإعدادات <code dir="ltr">waits</code> في هذا الملف التحكم في حد الانتظار الطويل لكل توليفة من الاتصال والـ queue. وأي توليفة اتصال / queue غير معرّفة سيكون حد الانتظار الطويل لها افتراضيًا 60 ثانية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'waits'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'redis:critical'</span><span class="k0"> =></span><span class="k1"> 30</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'redis:default'</span><span class="k0"> =></span><span class="k1"> 60</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'redis:batch'</span><span class="k0"> =></span><span class="k1"> 120</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وضبط حد قائمة انتظار على <code dir="ltr">0</code> يعطّل إشعارات الانتظار الطويل لتلك القائمة.</p>
+<p>وضبط حد الـ queue على <code dir="ltr">0</code> يعطّل إشعارات الانتظار الطويل لذلك الـ queue.</p>
 
 <h2 id="metrics">المقاييس<a class="anchor" href="#metrics" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يتضمن Horizon لوحة مقاييس توفّر معلومات عن أزمنة انتظار المهام وقوائم الانتظار ومعدل إنجازها. ولتعبئة هذه اللوحة بالبيانات، ينبغي أن تضبط أمر Artisan <code dir="ltr">snapshot</code> الخاص بـHorizon ليعمل كل خمس دقائق في الملف <code dir="ltr">routes/console.php</code> في تطبيقك:</p>
+<p>يتضمن Horizon لوحة مقاييس توفّر معلومات عن أزمنة انتظار الـ jobs والـ queues ومعدل إنجازها. ولتعبئة هذه اللوحة بالبيانات، ينبغي أن تضبط أمر Artisan <code dir="ltr">snapshot</code> الخاص بـ Horizon ليعمل كل خمس دقائق في الملف <code dir="ltr">routes/console.php</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'horizon:snapshot'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">everyFiveMinutes</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك ضبط عدد اللقطات (snapshots) التي يحتفظ بها Horizon لرسومه البيانية للمقاييس باستخدام الخيار <code dir="ltr">metrics.trim_snapshots</code> في ملف الإعدادات <code dir="ltr">config/horizon.php</code> في تطبيقك. ولأن هذا الخيار يحدّ من عدد اللقطات لا من عمرها، فإن مدة الاحتفاظ تعتمد على عدد مرات تشغيل الأمر <code dir="ltr">horizon:snapshot</code>:</p>
+<p>ويمكنك ضبط عدد اللقطات (snapshot) التي يحتفظ بها Horizon لرسومه البيانية للمقاييس باستخدام الخيار <code dir="ltr">metrics.trim_snapshots</code> في ملف الإعدادات <code dir="ltr">config/horizon.php</code> في تطبيقك. ولأن هذا الخيار يحدّ من عدد اللقطات لا من عمرها، فإن مدة الاحتفاظ تعتمد على عدد مرات تشغيل الأمر <code dir="ltr">horizon:snapshot</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'metrics'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'trim_snapshots'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'job'</span><span class="k0"> =></span><span class="k1"> 24</span><span class="k2">,</span></span>
@@ -592,16 +592,16 @@
 <p>وإذا أردت حذف جميع بيانات المقاييس، فيمكنك استدعاء أمر Artisan <code dir="ltr">horizon:clear-metrics</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:clear-metrics</span></span></code></pre></div>
 
-<h2 id="deleting-failed-jobs">حذف المهام الفاشلة<a class="anchor" href="#deleting-failed-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>إذا أردت حذف مهمة فاشلة، فيمكنك استخدام الأمر <code dir="ltr">horizon:forget</code>. يقبل الأمر <code dir="ltr">horizon:forget</code> معرّف المهمة الفاشلة (ID) أو UUID الخاص بها وسيطًا وحيدًا:</p>
+<h2 id="deleting-failed-jobs">حذف الـ jobs الفاشلة<a class="anchor" href="#deleting-failed-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إذا أردت حذف job فاشل، فيمكنك استخدام الأمر <code dir="ltr">horizon:forget</code>. يقبل الأمر <code dir="ltr">horizon:forget</code> معرّف الـ job الفاشل (ID) أو UUID الخاص به وسيطًا (argument) وحيدًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:forget</span><span class="k1"> 5</span></span></code></pre></div>
-<p>وإذا أردت حذف جميع المهام الفاشلة، فيمكنك تمرير الخيار <code dir="ltr">--all</code> إلى الأمر <code dir="ltr">horizon:forget</code>:</p>
+<p>وإذا أردت حذف جميع الـ jobs الفاشلة، فيمكنك تمرير الخيار <code dir="ltr">--all</code> إلى الأمر <code dir="ltr">horizon:forget</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:forget</span><span class="k1"> --all</span></span></code></pre></div>
 
-<h2 id="clearing-jobs-from-queues">تفريغ المهام من قوائم الانتظار<a class="anchor" href="#clearing-jobs-from-queues" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>إذا أردت حذف جميع المهام من قائمة الانتظار الافتراضية لتطبيقك، فيمكنك ذلك باستخدام أمر Artisan <code dir="ltr">horizon:clear</code>:</p>
+<h2 id="clearing-jobs-from-queues">تفريغ الـ jobs من الـ queues<a class="anchor" href="#clearing-jobs-from-queues" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>إذا أردت حذف جميع الـ jobs من الـ queue الافتراضي لتطبيقك، فيمكنك ذلك باستخدام أمر Artisan <code dir="ltr">horizon:clear</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:clear</span></span></code></pre></div>
-<p>ويمكنك تمرير الخيار <code dir="ltr">queue</code> لحذف المهام من قائمة انتظار محددة:</p>
+<p>ويمكنك تمرير الخيار <code dir="ltr">queue</code> لحذف الـ jobs من queue محدد:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> horizon:clear</span><span class="k1"> --queue=emails</span></span></code></pre></div>
 </article>
 <nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/homestead/"><small>السابق</small><bdi dir="ltr">Laravel Homestead</bdi></a><a class="next" href="/php-docs-ar/docs/mix/"><small>التالي</small><bdi dir="ltr">Laravel Mix</bdi></a></nav>
@@ -612,11 +612,11 @@
 <ul>
 <li><a href="#configuration">الإعدادات</a></li>
 <li><a href="#dashboard-authorization">تفويض الوصول إلى لوحة التحكم</a></li>
-<li><a href="#max-job-attempts">الحد الأقصى لمحاولات المهمة</a></li>
-<li><a href="#job-timeout">مهلة المهمة</a></li>
-<li><a href="#job-backoff">مهلة التراجع للمهمة</a></li>
-<li><a href="#other-worker-options">خيارات أخرى للعمّال</a></li>
-<li><a href="#silenced-jobs">المهام المكتومة</a></li>
+<li><a href="#max-job-attempts">الحد الأقصى لمحاولات الـ job</a></li>
+<li><a href="#job-timeout">الـ timeout للـ job</a></li>
+<li><a href="#job-backoff">الـ backoff للـ job</a></li>
+<li><a href="#other-worker-options">خيارات أخرى للـ workers</a></li>
+<li><a href="#silenced-jobs">الـ jobs المكتومة</a></li>
 </ul>
 </li>
 <li><a href="#balancing-strategies">استراتيجيات الموازنة</a>
@@ -635,13 +635,13 @@
 <li><a href="#tags">الوسوم</a></li>
 <li><a href="#notifications">الإشعارات</a></li>
 <li><a href="#metrics">المقاييس</a></li>
-<li><a href="#deleting-failed-jobs">حذف المهام الفاشلة</a></li>
-<li><a href="#clearing-jobs-from-queues">تفريغ المهام من قوائم الانتظار</a></li>
+<li><a href="#deleting-failed-jobs">حذف الـ jobs الفاشلة</a></li>
+<li><a href="#clearing-jobs-from-queues">تفريغ الـ jobs من الـ queues</a></li>
 </ul></div></nav>
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

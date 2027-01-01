@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تخزين الملفات | توثيق Laravel بالعربية</title>
-<meta name="description" content="يوفّر Laravel طبقة تجريد قوية لنظام الملفات بفضل حزمة PHP الرائعة Flysystem من Frank de Jonge. يوفّر تكامل Laravel مع Flysystem مشغّلات (drivers) بسيطة للتعامل مع أنظمة…">
+<meta name="description" content="يوفّر Laravel طبقة تجريد قوية لنظام الملفات بفضل الـ PHP package الرائع Flysystem من Frank de Jonge. يوفّر تكامل Laravel مع Flysystem drivers بسيطة للتعامل مع أنظمة…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/filesystem/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/filesystem/">
 <meta property="og:title" content="تخزين الملفات | توثيق Laravel بالعربية">
-<meta property="og:description" content="يوفّر Laravel طبقة تجريد قوية لنظام الملفات بفضل حزمة PHP الرائعة Flysystem من Frank de Jonge. يوفّر تكامل Laravel مع Flysystem مشغّلات (drivers) بسيطة للتعامل مع أنظمة…">
+<meta property="og:description" content="يوفّر Laravel طبقة تجريد قوية لنظام الملفات بفضل الـ PHP package الرائع Flysystem من Frank de Jonge. يوفّر تكامل Laravel مع Flysystem drivers بسيطة للتعامل مع أنظمة…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/" aria-current="page">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/" aria-current="page">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore>التعمّق</p>
 <article data-pagefind-body data-pagefind-meta="section:التعمّق">
@@ -37,16 +37,16 @@
 <li><a href="#introduction">مقدمة</a></li>
 <li><a href="#configuration">الإعدادات</a>
 <ul>
-<li><a href="#the-local-driver">المشغّل المحلي</a></li>
-<li><a href="#the-public-disk">القرص العام</a></li>
-<li><a href="#driver-prerequisites">المتطلبات المسبقة للمشغّلات</a></li>
+<li><a href="#the-local-driver">الـ driver المحلي</a></li>
+<li><a href="#the-public-disk">الـ disk العام</a></li>
+<li><a href="#driver-prerequisites">المتطلبات المسبقة للـ drivers</a></li>
 <li><a href="#scoped-and-read-only-filesystems">أنظمة الملفات المحصورة وأنظمة القراءة فقط والقراءة التمريرية</a></li>
 <li><a href="#amazon-s3-compatible-filesystems">أنظمة الملفات المتوافقة مع Amazon S3</a></li>
 </ul>
 </li>
-<li><a href="#obtaining-disk-instances">الحصول على نسخ الأقراص</a>
+<li><a href="#obtaining-disk-instances">الحصول على نسخ الـ disks</a>
 <ul>
-<li><a href="#on-demand-disks">الأقراص عند الطلب</a></li>
+<li><a href="#on-demand-disks">الـ disks عند الطلب</a></li>
 </ul>
 </li>
 <li><a href="#retrieving-files">جلب الملفات</a>
@@ -54,14 +54,14 @@
 <li><a href="#downloading-files">تنزيل الملفات</a></li>
 <li><a href="#file-urls">روابط URL للملفات</a></li>
 <li><a href="#temporary-urls">روابط URL المؤقتة</a></li>
-<li><a href="#file-metadata">البيانات الوصفية للملف</a></li>
+<li><a href="#file-metadata">الـ metadata الخاص بالملف</a></li>
 </ul>
 </li>
 <li><a href="#storing-files">تخزين الملفات</a>
 <ul>
 <li><a href="#prepending-appending-to-files">الإضافة في بداية الملفات ونهايتها</a></li>
 <li><a href="#copying-moving-files">نسخ الملفات ونقلها</a></li>
-<li><a href="#automatic-streaming">الدفق التلقائي</a></li>
+<li><a href="#automatic-streaming">الـ streaming التلقائي</a></li>
 <li><a href="#file-uploads">رفع الملفات</a></li>
 <li><a href="#file-visibility">رؤية الملفات</a></li>
 <li><a href="#image-manipulation">معالجة الصور</a></li>
@@ -76,24 +76,24 @@
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يوفّر Laravel طبقة تجريد قوية لنظام الملفات بفضل حزمة PHP الرائعة <a href="https://github.com/thephpleague/flysystem" dir="ltr">Flysystem</a> من Frank de Jonge. يوفّر تكامل Laravel مع Flysystem مشغّلات (drivers) بسيطة للتعامل مع أنظمة الملفات المحلية وSFTP وAmazon S3. والأفضل من ذلك أن التبديل بين خيارات التخزين هذه بين جهاز التطوير المحلي وخادم الإنتاج بسيط للغاية، لأن واجهة API تبقى نفسها لكل نظام.</p>
+<p>يوفّر Laravel طبقة تجريد قوية لنظام الملفات بفضل الـ PHP package الرائع <a href="https://github.com/thephpleague/flysystem" dir="ltr">Flysystem</a> من Frank de Jonge. يوفّر تكامل Laravel مع Flysystem drivers بسيطة للتعامل مع أنظمة الملفات المحلية وSFTP وAmazon S3. والأفضل من ذلك أن التبديل بين خيارات التخزين هذه بين جهاز التطوير المحلي وخادم (server) الإنتاج بسيط للغاية، لأن الـ API يبقى نفسه لكل نظام.</p>
 
 <h2 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يقع ملف إعدادات نظام الملفات في Laravel في <code dir="ltr">config/filesystems.php</code>. ويمكنك في هذا الملف ضبط جميع «أقراص» (disks) نظام الملفات لديك. يمثّل كل قرص مشغّل تخزين معيّنًا وموقع تخزين معيّنًا. ويتضمن ملف الإعدادات أمثلة على إعدادات كل مشغّل مدعوم، فيمكنك تعديلها لتعكس تفضيلات التخزين وبيانات الاعتماد الخاصة بك.</p>
-<p>يتعامل المشغّل <code dir="ltr">local</code> مع الملفات المخزّنة محليًا على الخادم الذي يشغّل تطبيق Laravel، بينما يُستخدم مشغّل التخزين <code dir="ltr">sftp</code> لبروتوكول FTP المعتمد على مفاتيح SSH. ويُستخدم المشغّل <code dir="ltr">s3</code> للكتابة إلى خدمة التخزين السحابي Amazon S3.</p>
+<p>يقع ملف إعدادات نظام الملفات في Laravel في <code dir="ltr">config/filesystems.php</code>. ويمكنك في هذا الملف ضبط جميع الـ disks في نظام الملفات لديك. يمثّل كل disk driver تخزين معيّنًا وموقع تخزين معيّنًا. ويتضمن ملف الإعدادات أمثلة على إعدادات كل driver مدعوم، فيمكنك تعديلها لتعكس تفضيلات التخزين وبيانات الاعتماد الخاصة بك.</p>
+<p>يتعامل الـ driver <code dir="ltr">local</code> مع الملفات المخزّنة محليًا على الخادم (server) الذي يشغّل تطبيق Laravel، بينما يُستخدم الـ storage driver <code dir="ltr">sftp</code> لبروتوكول FTP المعتمد على مفاتيح SSH. ويُستخدم الـ driver <code dir="ltr">s3</code> للكتابة إلى خدمة التخزين السحابي Amazon S3.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>يمكنك ضبط ما تشاء من الأقراص، بل يمكن أن تكون لديك عدة أقراص تستخدم المشغّل نفسه.</p>
+<p>يمكنك ضبط ما تشاء من الـ disks، بل يمكن أن تكون لديك عدة disks تستخدم الـ driver نفسه.</p>
 </div>
 
-<h3 id="the-local-driver">المشغّل المحلي<a class="anchor" href="#the-local-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند استخدام المشغّل <code dir="ltr">local</code>، تُنفَّذ جميع عمليات الملفات نسبةً إلى المجلد <code dir="ltr">root</code> المعرّف في ملف إعدادات <code dir="ltr">filesystems</code>. افتراضيًا، تُضبط هذه القيمة على المجلد <code dir="ltr">storage/app/private</code>. لذلك سيكتب التابع التالي إلى <code dir="ltr">storage/app/private/example.txt</code>:</p>
+<h3 id="the-local-driver">الـ driver المحلي<a class="anchor" href="#the-local-driver" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند استخدام الـ driver <code dir="ltr">local</code>، تُنفَّذ جميع عمليات الملفات نسبةً إلى المجلد <code dir="ltr">root</code> المعرّف في ملف إعدادات <code dir="ltr">filesystems</code>. افتراضيًا، تُضبط هذه القيمة على المجلد <code dir="ltr">storage/app/private</code>. لذلك سيكتب الاستدعاء التالي إلى <code dir="ltr">storage/app/private/example.txt</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'local'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span><span class="k4">'example.txt'</span><span class="k2">, </span><span class="k4">'Contents'</span><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="the-public-disk">القرص العام<a class="anchor" href="#the-public-disk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>القرص <code dir="ltr">public</code> المضمَّن في ملف إعدادات <code dir="ltr">filesystems</code> لتطبيقك مخصص للملفات التي ستكون متاحة للعموم. افتراضيًا، يستخدم القرص <code dir="ltr">public</code> المشغّل <code dir="ltr">local</code> ويخزّن ملفاته في <code dir="ltr">storage/app/public</code>.</p>
-<p>وإذا كان قرصك <code dir="ltr">public</code> يستخدم المشغّل <code dir="ltr">local</code> وأردت جعل هذه الملفات متاحة من الويب، فينبغي أن تنشئ رابطًا رمزيًا من المجلد المصدر <code dir="ltr">storage/app/public</code> إلى المجلد الهدف <code dir="ltr">public/storage</code>:</p>
+<h3 id="the-public-disk">الـ disk العام<a class="anchor" href="#the-public-disk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>الـ disk <code dir="ltr">public</code> المضمَّن في ملف إعدادات <code dir="ltr">filesystems</code> لتطبيقك مخصص للملفات التي ستكون متاحة للعموم. افتراضيًا، يستخدم الـ disk <code dir="ltr">public</code> الـ driver <code dir="ltr">local</code> ويخزّن ملفاته في <code dir="ltr">storage/app/public</code>.</p>
+<p>وإذا كان الـ disk <code dir="ltr">public</code> يستخدم الـ driver <code dir="ltr">local</code> وأردت جعل هذه الملفات متاحة من الويب، فينبغي أن تنشئ رابطًا رمزيًا من المجلد المصدر <code dir="ltr">storage/app/public</code> إلى المجلد الهدف <code dir="ltr">public/storage</code>:</p>
 <p>ولإنشاء الرابط الرمزي، يمكنك استخدام أمر Artisan <code dir="ltr">storage:link</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> storage:link</span></span></code></pre></div>
 <p>بعد تخزين ملف وإنشاء الرابط الرمزي، يمكنك إنشاء رابط URL للملفات باستخدام الدالة المساعدة <code dir="ltr">asset</code>:</p>
@@ -106,12 +106,12 @@
 <p>ويمكن استخدام الأمر <code dir="ltr">storage:unlink</code> لإزالة الروابط الرمزية المضبوطة لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> storage:unlink</span></span></code></pre></div>
 
-<h3 id="driver-prerequisites">المتطلبات المسبقة للمشغّلات<a class="anchor" href="#driver-prerequisites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="driver-prerequisites">المتطلبات المسبقة للـ drivers<a class="anchor" href="#driver-prerequisites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="s3-driver-configuration">إعدادات مشغّل S3<a class="anchor" href="#s3-driver-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قبل استخدام مشغّل S3، ستحتاج إلى تثبيت حزمة Flysystem S3 عبر مدير الحزم Composer:</p>
+<h4 id="s3-driver-configuration">إعدادات الـ driver S3<a class="anchor" href="#s3-driver-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قبل استخدام الـ driver S3، ستحتاج إلى تثبيت الـ package Flysystem S3 عبر الـ package manager Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> league/flysystem-aws-s3-v3</span><span class="k4"> "^3.0"</span><span class="k1"> --with-all-dependencies</span></span></code></pre></div>
-<p>توجد مصفوفة إعدادات قرص S3 في ملف الإعدادات <code dir="ltr">config/filesystems.php</code>. وعادةً ينبغي أن تضبط معلومات S3 وبيانات الاعتماد باستخدام متغيرات البيئة التالية التي يشير إليها ملف الإعدادات <code dir="ltr">config/filesystems.php</code>:</p>
+<p>توجد مصفوفة (array) إعدادات الـ disk S3 في ملف الإعدادات <code dir="ltr">config/filesystems.php</code>. وعادةً ينبغي أن تضبط معلومات S3 وبيانات الاعتماد باستخدام متغيرات البيئة (environment variable) التالية التي يشير إليها ملف الإعدادات <code dir="ltr">config/filesystems.php</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">AWS_ACCESS_KEY_ID</span><span class="k2">=&#x3C;your-key-id></span></span>
 <span class="line"><span class="k0">AWS_SECRET_ACCESS_KEY</span><span class="k2">=&#x3C;your-secret-access-key></span></span>
 <span class="line"><span class="k0">AWS_DEFAULT_REGION</span><span class="k2">=us-east-1</span></span>
@@ -119,10 +119,10 @@
 <span class="line"><span class="k0">AWS_USE_PATH_STYLE_ENDPOINT</span><span class="k2">=false</span></span></code></pre></div>
 <p>ولراحتك، تطابق متغيرات البيئة هذه اصطلاح التسمية المستخدم في AWS CLI.</p>
 
-<h4 id="ftp-driver-configuration">إعدادات مشغّل FTP<a class="anchor" href="#ftp-driver-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قبل استخدام مشغّل FTP، ستحتاج إلى تثبيت حزمة Flysystem FTP عبر مدير الحزم Composer:</p>
+<h4 id="ftp-driver-configuration">إعدادات الـ driver FTP<a class="anchor" href="#ftp-driver-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قبل استخدام الـ driver FTP، ستحتاج إلى تثبيت الـ package Flysystem FTP عبر الـ package manager Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> league/flysystem-ftp</span><span class="k4"> "^3.0"</span></span></code></pre></div>
-<p>يعمل تكامل Laravel مع Flysystem بشكل ممتاز مع FTP؛ إلا أن ملف الإعدادات الافتراضي <code dir="ltr">config/filesystems.php</code> في إطار العمل لا يتضمن نموذجًا لهذه الإعدادات. وإذا احتجت إلى ضبط نظام ملفات FTP، فيمكنك استخدام مثال الإعدادات أدناه:</p>
+<p>يعمل تكامل Laravel مع Flysystem بشكل ممتاز مع FTP؛ إلا أن ملف الإعدادات الافتراضي <code dir="ltr">config/filesystems.php</code> في إطار العمل (framework) لا يتضمن نموذجًا لهذه الإعدادات. وإذا احتجت إلى ضبط نظام ملفات FTP، فيمكنك استخدام مثال الإعدادات أدناه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'ftp'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'ftp'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'host'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'FTP_HOST'</span><span class="k2">),</span></span>
@@ -137,10 +137,10 @@
 <span class="line"><span class="k5">    // 'timeout' => 30,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
-<h4 id="sftp-driver-configuration">إعدادات مشغّل SFTP<a class="anchor" href="#sftp-driver-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قبل استخدام مشغّل SFTP، ستحتاج إلى تثبيت حزمة Flysystem SFTP عبر مدير الحزم Composer:</p>
+<h4 id="sftp-driver-configuration">إعدادات الـ driver SFTP<a class="anchor" href="#sftp-driver-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قبل استخدام الـ driver SFTP، ستحتاج إلى تثبيت الـ package Flysystem SFTP عبر الـ package manager Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> league/flysystem-sftp-v3</span><span class="k4"> "^3.0"</span></span></code></pre></div>
-<p>يعمل تكامل Laravel مع Flysystem بشكل ممتاز مع SFTP؛ إلا أن ملف الإعدادات الافتراضي <code dir="ltr">config/filesystems.php</code> في إطار العمل لا يتضمن نموذجًا لهذه الإعدادات. وإذا احتجت إلى ضبط نظام ملفات SFTP، فيمكنك استخدام مثال الإعدادات أدناه:</p>
+<p>يعمل تكامل Laravel مع Flysystem بشكل ممتاز مع SFTP؛ إلا أن ملف الإعدادات الافتراضي <code dir="ltr">config/filesystems.php</code> في إطار العمل (framework) لا يتضمن نموذجًا لهذه الإعدادات. وإذا احتجت إلى ضبط نظام ملفات SFTP، فيمكنك استخدام مثال الإعدادات أدناه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'sftp'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'sftp'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'host'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'SFTP_HOST'</span><span class="k2">),</span></span>
@@ -168,45 +168,45 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="scoped-and-read-only-filesystems">أنظمة الملفات المحصورة وأنظمة القراءة فقط والقراءة التمريرية<a class="anchor" href="#scoped-and-read-only-filesystems" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تتيح لك الأقراص المحصورة (scoped) تعريف نظام ملفات تُسبق فيه جميع المسارات تلقائيًا ببادئة مسار معيّنة. وقبل إنشاء قرص نظام ملفات محصور، ستحتاج إلى تثبيت حزمة Flysystem إضافية عبر مدير الحزم Composer:</p>
+<p>تتيح لك الـ disks المحصورة (scoped) تعريف نظام ملفات تُسبق فيه جميع المسارات تلقائيًا ببادئة مسار معيّنة. وقبل إنشاء disk لنظام ملفات محصور، ستحتاج إلى تثبيت package إضافي من Flysystem عبر الـ package manager Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> league/flysystem-path-prefixing</span><span class="k4"> "^3.0"</span></span></code></pre></div>
-<p>يمكنك إنشاء نسخة محصورة بمسار من أي قرص نظام ملفات موجود، وذلك بتعريف قرص يستخدم المشغّل <code dir="ltr">scoped</code>. فمثلًا، يمكنك إنشاء قرص يحصر قرصك <code dir="ltr">s3</code> الحالي في بادئة مسار محددة، وعندها ستستخدم كل عملية ملفات عبر قرصك المحصور البادئة المحددة:</p>
+<p>يمكنك إنشاء نسخة (instance) محصورة بمسار من أي disk نظام ملفات موجود، وذلك بتعريف disk يستخدم الـ driver <code dir="ltr">scoped</code>. فمثلًا، يمكنك إنشاء disk يحصر الـ disk <code dir="ltr">s3</code> الحالي في بادئة مسار محددة، وعندها ستستخدم كل عملية ملفات عبر الـ disk المحصور البادئة المحددة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'s3-videos'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'scoped'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'disk'</span><span class="k0"> =></span><span class="k4"> 's3'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'prefix'</span><span class="k0"> =></span><span class="k4"> 'path/to/videos'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>تتيح لك أقراص «القراءة فقط» (read-only) إنشاء أقراص نظام ملفات لا تسمح بعمليات الكتابة. وقبل استخدام خيار الإعدادات <code dir="ltr">read-only</code>، ستحتاج إلى تثبيت حزمة Flysystem إضافية عبر مدير الحزم Composer:</p>
+<p>تتيح لك الـ disks «القراءة فقط» (read-only) إنشاء disks لنظام الملفات لا تسمح بعمليات الكتابة. وقبل استخدام خيار الإعدادات <code dir="ltr">read-only</code>، ستحتاج إلى تثبيت package إضافي من Flysystem عبر الـ package manager Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> league/flysystem-read-only</span><span class="k4"> "^3.0"</span></span></code></pre></div>
-<p>بعد ذلك، يمكنك تضمين خيار الإعدادات <code dir="ltr">read-only</code> في مصفوفة إعدادات قرص واحد أو أكثر من أقراصك:</p>
+<p>بعد ذلك، يمكنك تضمين خيار الإعدادات <code dir="ltr">read-only</code> في مصفوفة (array) إعدادات disk واحد أو أكثر من الـ disks لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'s3-videos'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 's3'</span><span class="k2">,</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k4">    'read-only'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>تتيح لك أقراص القراءة التمريرية (read-through) نقل الملفات بين الأقراص دون توقف. وعند قراءة ملف، يتحقق Laravel من القرص الأساسي أولًا. وإذا كان الملف موجودًا على القرص الاحتياطي فقط، فإن Laravel يقرأ الملف من القرص الاحتياطي وينسخه إلى القرص الأساسي للطلبات المستقبلية:</p>
+<p>تتيح لك الـ disks القراءة التمريرية (read-through) نقل الملفات بين الـ disks دون توقف. وعند قراءة ملف، يتحقق Laravel من الـ disk الأساسي أولًا. وإذا كان الملف موجودًا على الـ disk الاحتياطي فقط، فإن Laravel يقرأ الملف من الـ disk الاحتياطي وينسخه إلى الـ disk الأساسي للطلبات (request) المستقبلية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'assets'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'read-through'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'primary'</span><span class="k0"> =></span><span class="k4"> 's3'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'fallback'</span><span class="k0"> =></span><span class="k4"> 'legacy-s3'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>تستهدف عمليات الكتابة وقوائم المجلدات القرص الأساسي. أما عمليات التحقق من وجود الملف وبياناته الوصفية فتستخدم أيًّا من القرصين دون نسخ الملفات إلى القرص الأساسي. وإذا فشل نسخ ملف احتياطي إلى القرص الأساسي، فإن عملية القراءة تنجح مع ذلك افتراضيًا. ولرمي استثناء بدلًا من ذلك، اضبط خيار الإعدادات <code dir="ltr">throw_on_promotion_failure</code> على <code dir="ltr">true</code>.</p>
+<p>تستهدف عمليات الكتابة وقوائم المجلدات الـ disk الأساسي. أما عمليات التحقق من وجود الملف وبياناته الوصفية فتستخدم أيًّا من الـ disks دون نسخ الملفات إلى الـ disk الأساسي. وإذا فشل نسخ ملف احتياطي إلى الـ disk الأساسي، فإن عملية القراءة تنجح مع ذلك افتراضيًا. ولرمي استثناء (exception) بدلًا من ذلك، اضبط خيار الإعدادات <code dir="ltr">throw_on_promotion_failure</code> على <code dir="ltr">true</code>.</p>
 
 <h3 id="amazon-s3-compatible-filesystems">أنظمة الملفات المتوافقة مع Amazon S3<a class="anchor" href="#amazon-s3-compatible-filesystems" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، يحتوي ملف إعدادات <code dir="ltr">filesystems</code> في تطبيقك على إعدادات القرص <code dir="ltr">s3</code>. وإضافةً إلى استخدام هذا القرص للتعامل مع <a href="https://aws.amazon.com/s3/" dir="ltr">Amazon S3</a>، يمكنك استخدامه للتعامل مع أي خدمة تخزين ملفات متوافقة مع S3 مثل <a href="https://github.com/rustfs/rustfs" dir="ltr">RustFS</a> أو <a href="https://www.digitalocean.com/products/spaces/" dir="ltr">DigitalOcean Spaces</a> أو <a href="https://www.vultr.com/products/object-storage/" dir="ltr">Vultr Object Storage</a> أو <a href="https://www.cloudflare.com/developer-platform/products/r2/" dir="ltr">Cloudflare R2</a> أو <a href="https://www.hetzner.com/storage/object-storage/" dir="ltr">Hetzner Cloud Storage</a>.</p>
-<p>وعادةً، بعد تحديث بيانات اعتماد القرص لتطابق بيانات اعتماد الخدمة التي تنوي استخدامها، لن تحتاج إلا إلى تحديث قيمة خيار الإعدادات <code dir="ltr">endpoint</code>. وتُعرَّف قيمة هذا الخيار عادةً عبر متغير البيئة <code dir="ltr">AWS_ENDPOINT</code>:</p>
+<p>افتراضيًا، يحتوي ملف إعدادات <code dir="ltr">filesystems</code> في تطبيقك على إعدادات الـ disk <code dir="ltr">s3</code>. وإضافةً إلى استخدام هذا الـ disk للتعامل مع <a href="https://aws.amazon.com/s3/" dir="ltr">Amazon S3</a>، يمكنك استخدامه للتعامل مع أي خدمة تخزين ملفات متوافقة مع S3 مثل <a href="https://github.com/rustfs/rustfs" dir="ltr">RustFS</a> أو <a href="https://www.digitalocean.com/products/spaces/" dir="ltr">DigitalOcean Spaces</a> أو <a href="https://www.vultr.com/products/object-storage/" dir="ltr">Vultr Object Storage</a> أو <a href="https://www.cloudflare.com/developer-platform/products/r2/" dir="ltr">Cloudflare R2</a> أو <a href="https://www.hetzner.com/storage/object-storage/" dir="ltr">Hetzner Cloud Storage</a>.</p>
+<p>وعادةً، بعد تحديث بيانات اعتماد الـ disk لتطابق بيانات اعتماد الخدمة التي تنوي استخدامها، لن تحتاج إلا إلى تحديث قيمة خيار الإعدادات <code dir="ltr">endpoint</code>. وتُعرَّف قيمة هذا الخيار عادةً عبر متغير البيئة <code dir="ltr">AWS_ENDPOINT</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'endpoint'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'AWS_ENDPOINT'</span><span class="k2">, </span><span class="k4">'https://rustfs:9000'</span><span class="k2">),</span></span></code></pre></div>
 
-<h2 id="obtaining-disk-instances">الحصول على نسخ الأقراص<a class="anchor" href="#obtaining-disk-instances" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكن استخدام الواجهة الساكنة (facade) <code dir="ltr">Storage</code> للتعامل مع أي من الأقراص المضبوطة لديك. فمثلًا، يمكنك استخدام التابع <code dir="ltr">put</code> في الواجهة الساكنة لتخزين صورة رمزية على القرص الافتراضي. وإذا استدعيت توابع الواجهة الساكنة <code dir="ltr">Storage</code> دون استدعاء التابع <code dir="ltr">disk</code> أولًا، فسيُمرَّر الاستدعاء تلقائيًا إلى القرص الافتراضي:</p>
+<h2 id="obtaining-disk-instances">الحصول على نسخ الـ disks<a class="anchor" href="#obtaining-disk-instances" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكن استخدام الـ facade <code dir="ltr">Storage</code> للتعامل مع أي من الـ disks المضبوطة لديك. فمثلًا، يمكنك استخدام الدالة <code dir="ltr">put</code> في الـ facade لتخزين صورة رمزية على الـ disk الافتراضي. وإذا استدعيت أي دالة في الـ facade <code dir="ltr">Storage</code> دون استدعاء الدالة <code dir="ltr">disk</code> أولًا، فسيُمرَّر الاستدعاء تلقائيًا إلى الـ disk الافتراضي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'avatars/1'</span><span class="k2">, $content);</span></span></code></pre></div>
-<p>وإذا كان تطبيقك يتعامل مع عدة أقراص، فيمكنك استخدام التابع <code dir="ltr">disk</code> في الواجهة الساكنة <code dir="ltr">Storage</code> للعمل مع الملفات على قرص معيّن:</p>
+<p>وإذا كان تطبيقك يتعامل مع عدة disks، فيمكنك استخدام الدالة <code dir="ltr">disk</code> في الـ facade <code dir="ltr">Storage</code> للعمل مع الملفات على disk معيّن:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span><span class="k4">'avatars/1'</span><span class="k2">, $content);</span></span></code></pre></div>
 
-<h3 id="on-demand-disks">الأقراص عند الطلب<a class="anchor" href="#on-demand-disks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد ترغب أحيانًا في إنشاء قرص أثناء التشغيل باستخدام إعدادات معيّنة دون أن تكون تلك الإعدادات موجودة فعليًا في ملف إعدادات <code dir="ltr">filesystems</code> لتطبيقك. ولتحقيق ذلك، يمكنك تمرير مصفوفة إعدادات إلى التابع <code dir="ltr">build</code> في الواجهة الساكنة <code dir="ltr">Storage</code>:</p>
+<h3 id="on-demand-disks">الـ disks عند الطلب<a class="anchor" href="#on-demand-disks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في إنشاء disk في وقت التشغيل (runtime) باستخدام إعدادات معيّنة دون أن تكون تلك الإعدادات موجودة فعليًا في ملف إعدادات <code dir="ltr">filesystems</code> لتطبيقك. ولتحقيق ذلك، يمكنك تمرير مصفوفة (array) إعدادات إلى الدالة <code dir="ltr">build</code> في الـ facade <code dir="ltr">Storage</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$disk </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">build</span><span class="k2">([</span></span>
@@ -217,37 +217,37 @@
 <span class="line"><span class="k2">$disk</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span><span class="k4">'image.jpg'</span><span class="k2">, $content);</span></span></code></pre></div>
 
 <h2 id="retrieving-files">جلب الملفات<a class="anchor" href="#retrieving-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكن استخدام التابع <code dir="ltr">get</code> لجلب محتويات ملف. ويُرجع التابع المحتويات الخام للملف على شكل سلسلة نصية. تذكّر أن جميع مسارات الملفات ينبغي تحديدها نسبةً إلى موقع «الجذر» (root) للقرص:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">get</code> لجلب محتويات ملف. وتُرجع الدالة المحتويات الخام للملف على شكل سلسلة نصية (string). تذكّر أن جميع مسارات الملفات ينبغي تحديدها نسبةً إلى موقع «الجذر» (root) للـ disk:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$contents </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">);</span></span></code></pre></div>
-<p>وإذا كان الملف الذي تجلبه يحتوي على JSON، فيمكنك استخدام التابع <code dir="ltr">json</code> لجلب الملف وفك ترميز محتوياته:</p>
+<p>وإذا كان الملف الذي تجلبه يحتوي على JSON، فيمكنك استخدام الدالة <code dir="ltr">json</code> لجلب الملف وفك ترميز محتوياته:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">json</span><span class="k2">(</span><span class="k4">'orders.json'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">exists</code> لمعرفة ما إذا كان الملف موجودًا على القرص:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">exists</code> لمعرفة ما إذا كان الملف موجودًا على الـ disk:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">exists</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">)) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">missing</code> لمعرفة ما إذا كان الملف غائبًا عن القرص:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">missing</code> لمعرفة ما إذا كان الملف غائبًا عن الـ disk:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k1">Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">missing</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">)) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="downloading-files">تنزيل الملفات<a class="anchor" href="#downloading-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن استخدام التابع <code dir="ltr">download</code> لتوليد استجابة تُجبر متصفح المستخدم على تنزيل الملف في المسار المحدد. يقبل التابع <code dir="ltr">download</code> اسم ملف وسيطًا ثانيًا، وسيحدد هذا الاسم اسم الملف الذي يراه المستخدم الذي ينزّل الملف. وأخيرًا، يمكنك تمرير مصفوفة من ترويسات HTTP وسيطًا ثالثًا للتابع:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">download</code> لتوليد استجابة (response) تُجبر متصفح المستخدم على تنزيل الملف في المسار المحدد. تقبل الدالة <code dir="ltr">download</code> اسم ملف وسيطًا (argument) ثانيًا، وسيحدد هذا الاسم اسم الملف الذي يراه المستخدم الذي ينزّل الملف. وأخيرًا، يمكنك تمرير مصفوفة (array) من الـ HTTP headers وسيطًا ثالثًا للدالة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">download</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">download</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">, $name, $headers);</span></span></code></pre></div>
 
 <h3 id="file-urls">روابط URL للملفات<a class="anchor" href="#file-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك استخدام التابع <code dir="ltr">url</code> للحصول على رابط URL لملف معيّن. وإذا كنت تستخدم المشغّل <code dir="ltr">local</code>، فسيضيف هذا عادةً <code dir="ltr">/storage</code> إلى بداية المسار المحدد ويُرجع رابط URL نسبيًا إلى الملف. وإذا كنت تستخدم المشغّل <code dir="ltr">s3</code>، فسيُرجَع رابط URL البعيد الكامل:</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">url</code> للحصول على رابط URL لملف معيّن. وإذا كنت تستخدم الـ driver <code dir="ltr">local</code>، فسيضيف هذا عادةً <code dir="ltr">/storage</code> إلى بداية المسار المحدد ويُرجع رابط URL نسبيًا إلى الملف. وإذا كنت تستخدم الـ driver <code dir="ltr">s3</code>، فسيُرجَع رابط URL البعيد الكامل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$url </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">url</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">);</span></span></code></pre></div>
-<p>عند استخدام المشغّل <code dir="ltr">local</code>، ينبغي وضع جميع الملفات التي يجب أن تكون متاحة للعموم في المجلد <code dir="ltr">storage/app/public</code>. وعلاوة على ذلك، ينبغي أن <a href="#the-public-disk">تنشئ رابطًا رمزيًا</a> في <code dir="ltr">public/storage</code> يشير إلى المجلد <code dir="ltr">storage/app/public</code>.</p>
+<p>عند استخدام الـ driver <code dir="ltr">local</code>، ينبغي وضع جميع الملفات التي يجب أن تكون متاحة للعموم في المجلد <code dir="ltr">storage/app/public</code>. وعلاوة على ذلك، ينبغي أن <a href="#the-public-disk">تنشئ رابطًا رمزيًا</a> في <code dir="ltr">public/storage</code> يشير إلى المجلد <code dir="ltr">storage/app/public</code>.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>عند استخدام المشغّل <code dir="ltr">local</code>، لا تكون القيمة المُرجَعة من <code dir="ltr">url</code> مرمَّزة بترميز URL. ولهذا السبب ننصح بتخزين ملفاتك دائمًا بأسماء تنتج روابط URL صالحة.</p>
+<p>عند استخدام الـ driver <code dir="ltr">local</code>، لا تكون القيمة المُرجَعة من <code dir="ltr">url</code> مرمَّزة بترميز URL. ولهذا السبب ننصح بتخزين ملفاتك دائمًا بأسماء تنتج روابط URL صالحة.</p>
 </div>
 
 <h4 id="url-host-customization">تخصيص مضيف رابط URL<a class="anchor" href="#url-host-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تعديل المضيف في روابط URL المولَّدة باستخدام الواجهة الساكنة <code dir="ltr">Storage</code>، فيمكنك إضافة الخيار <code dir="ltr">url</code> إلى مصفوفة إعدادات القرص أو تغييره:</p>
+<p>إذا أردت تعديل المضيف في روابط URL المولَّدة باستخدام الـ facade <code dir="ltr">Storage</code>، فيمكنك إضافة الخيار <code dir="ltr">url</code> إلى مصفوفة (array) إعدادات الـ disk أو تغييره:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'public'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'local'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'root'</span><span class="k0"> =></span><span class="k3"> storage_path</span><span class="k2">(</span><span class="k4">'app/public'</span><span class="k2">),</span></span>
@@ -257,7 +257,7 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="temporary-urls">روابط URL المؤقتة<a class="anchor" href="#temporary-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>باستخدام التابع <code dir="ltr">temporaryUrl</code>، يمكنك إنشاء روابط URL مؤقتة للملفات المخزّنة باستخدام المشغّلين <code dir="ltr">local</code> و<code dir="ltr">s3</code>. يقبل هذا التابع مسارًا ونسخة من <code dir="ltr">DateTime</code> تحدد وقت انتهاء صلاحية الرابط:</p>
+<p>باستخدام الدالة <code dir="ltr">temporaryUrl</code>، يمكنك إنشاء روابط URL مؤقتة للملفات المخزّنة باستخدام الـ drivers <code dir="ltr">local</code> و<code dir="ltr">s3</code>. تقبل هذه الدالة مسارًا ونسخة (instance) من <code dir="ltr">DateTime</code> تحدد وقت انتهاء صلاحية الرابط:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$url </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">temporaryUrl</span><span class="k2">(</span></span>
@@ -265,7 +265,7 @@
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="enabling-local-temporary-urls">تفعيل روابط URL المؤقتة المحلية<a class="anchor" href="#enabling-local-temporary-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا بدأت تطوير تطبيقك قبل إضافة دعم روابط URL المؤقتة إلى المشغّل <code dir="ltr">local</code>، فقد تحتاج إلى تفعيل روابط URL المؤقتة المحلية. ولفعل ذلك، أضف الخيار <code dir="ltr">serve</code> إلى مصفوفة إعدادات قرصك <code dir="ltr">local</code> في ملف الإعدادات <code dir="ltr">config/filesystems.php</code>:</p>
+<p>إذا بدأت تطوير تطبيقك قبل إضافة دعم روابط URL المؤقتة إلى الـ driver <code dir="ltr">local</code>، فقد تحتاج إلى تفعيل روابط URL المؤقتة المحلية. ولفعل ذلك، أضف الخيار <code dir="ltr">serve</code> إلى مصفوفة (array) إعدادات الـ disk <code dir="ltr">local</code> في ملف الإعدادات <code dir="ltr">config/filesystems.php</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k4">'local'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'local'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'root'</span><span class="k0"> =></span><span class="k3"> storage_path</span><span class="k2">(</span><span class="k4">'app/private'</span><span class="k2">),</span></span>
@@ -274,7 +274,7 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h4 id="s3-request-parameters">معاملات طلب S3<a class="anchor" href="#s3-request-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا احتجت إلى تحديد <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectGET.html#RESTObjectGET-requests">معاملات طلب S3</a> إضافية، فيمكنك تمرير مصفوفة معاملات الطلب وسيطًا ثالثًا للتابع <code dir="ltr">temporaryUrl</code>:</p>
+<p>إذا احتجت إلى تحديد <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectGET.html#RESTObjectGET-requests">معاملات (parameter) طلب (request) S3</a> إضافية، فيمكنك تمرير مصفوفة (array) معاملات الطلب وسيطًا (argument) ثالثًا للدالة <code dir="ltr">temporaryUrl</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$url </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">temporaryUrl</span><span class="k2">(</span></span>
 <span class="line"><span class="k4">    'file.jpg'</span><span class="k2">,</span></span>
 <span class="line"><span class="k3">    now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">minutes</span><span class="k2">: </span><span class="k1">5</span><span class="k2">),</span></span>
@@ -285,7 +285,7 @@
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="customizing-temporary-urls">تخصيص روابط URL المؤقتة<a class="anchor" href="#customizing-temporary-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا احتجت إلى تخصيص كيفية إنشاء روابط URL المؤقتة لقرص تخزين معيّن، فيمكنك استخدام التابع <code dir="ltr">buildTemporaryUrlsUsing</code>. فمثلًا، قد يفيد ذلك إذا كان لديك متحكّم (controller) يتيح لك تنزيل ملفات مخزّنة عبر قرص لا يدعم روابط URL المؤقتة عادةً. وعادةً ينبغي استدعاء هذا التابع من التابع <code dir="ltr">boot</code> في مزوّد خدمة (service provider):</p>
+<p>إذا احتجت إلى تخصيص كيفية إنشاء روابط URL المؤقتة لـ disk تخزين معيّن، فيمكنك استخدام الدالة <code dir="ltr">buildTemporaryUrlsUsing</code>. فمثلًا، قد يفيد ذلك إذا كان لديك controller يتيح لك تنزيل ملفات مخزّنة عبر disk لا يدعم روابط URL المؤقتة عادةً. وعادةً ينبغي استدعاء هذه الدالة من الدالة <code dir="ltr">boot</code> في service provider:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -316,34 +316,34 @@
 
 <h4 id="temporary-upload-urls">روابط URL المؤقتة للرفع<a class="anchor" href="#temporary-upload-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>القدرة على توليد روابط URL مؤقتة للرفع مدعومة فقط في المشغّلين <code dir="ltr">s3</code> و<code dir="ltr">local</code>.</p>
+<p>القدرة على توليد روابط URL مؤقتة للرفع مدعومة فقط في الـ drivers <code dir="ltr">s3</code> و<code dir="ltr">local</code>.</p>
 </div>
-<p>إذا احتجت إلى توليد رابط URL مؤقت يمكن استخدامه لرفع ملف مباشرةً من تطبيق جهة العميل، فيمكنك استخدام التابع <code dir="ltr">temporaryUploadUrl</code>. يقبل هذا التابع مسارًا ونسخة من <code dir="ltr">DateTime</code> تحدد وقت انتهاء صلاحية الرابط. ويُرجع التابع <code dir="ltr">temporaryUploadUrl</code> مصفوفة ترابطية يمكن تفكيكها إلى رابط URL للرفع والترويسات التي ينبغي تضمينها مع طلب الرفع:</p>
+<p>إذا احتجت إلى توليد رابط URL مؤقت يمكن استخدامه لرفع ملف مباشرةً من تطبيق جهة العميل (client)، فيمكنك استخدام الدالة <code dir="ltr">temporaryUploadUrl</code>. تقبل هذه الدالة مسارًا ونسخة (instance) من <code dir="ltr">DateTime</code> تحدد وقت انتهاء صلاحية الرابط. وتُرجع الدالة <code dir="ltr">temporaryUploadUrl</code> مصفوفة ترابطية (associative array) يمكن تفكيكها إلى رابط URL للرفع والـ headers التي ينبغي تضمينها مع طلب (request) الرفع:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">[</span><span class="k4">'url'</span><span class="k0"> =></span><span class="k2"> $url, </span><span class="k4">'headers'</span><span class="k0"> =></span><span class="k2"> $headers] </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">temporaryUploadUrl</span><span class="k2">(</span></span>
 <span class="line"><span class="k4">    'file.jpg'</span><span class="k2">, </span><span class="k3">now</span><span class="k2">()</span><span class="k0">-></span><span class="k3">plus</span><span class="k2">(</span><span class="k3">minutes</span><span class="k2">: </span><span class="k1">5</span><span class="k2">)</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>يفيد هذا التابع بصورة أساسية في البيئات بلا خادم (serverless) التي تتطلب أن يرفع تطبيق جهة العميل الملفات مباشرةً إلى نظام تخزين سحابي مثل Amazon S3.</p>
+<p>تفيد هذه الدالة بصورة أساسية في بيئات الـ serverless التي تتطلب أن يرفع تطبيق جهة العميل الملفات مباشرةً إلى نظام تخزين سحابي مثل Amazon S3.</p>
 
-<h3 id="file-metadata">البيانات الوصفية للملف<a class="anchor" href="#file-metadata" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إضافةً إلى قراءة الملفات وكتابتها، يمكن لـLaravel أيضًا تزويدك بمعلومات عن الملفات نفسها. فمثلًا، يمكن استخدام التابع <code dir="ltr">size</code> للحصول على حجم الملف بالبايت:</p>
+<h3 id="file-metadata">الـ metadata الخاص بالملف<a class="anchor" href="#file-metadata" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إضافةً إلى قراءة الملفات وكتابتها، يمكن لـ Laravel أيضًا تزويدك بمعلومات عن الملفات نفسها. فمثلًا، يمكن استخدام الدالة <code dir="ltr">size</code> للحصول على حجم الملف بالبايت:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$size </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">size</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويُرجع التابع <code dir="ltr">lastModified</code> الطابع الزمني بنظام UNIX لآخر مرة عُدّل فيها الملف:</p>
+<p>وتُرجع الدالة <code dir="ltr">lastModified</code> الطابع الزمني بنظام UNIX لآخر مرة عُدّل فيها الملف:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$time </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">lastModified</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن الحصول على نوع MIME لملف معيّن عبر التابع <code dir="ltr">mimeType</code>:</p>
+<p>ويمكن الحصول على نوع MIME لملف معيّن عبر الدالة <code dir="ltr">mimeType</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$mime </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">mimeType</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="file-paths">مسارات الملفات<a class="anchor" href="#file-paths" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك استخدام التابع <code dir="ltr">path</code> للحصول على مسار ملف معيّن. وإذا كنت تستخدم المشغّل <code dir="ltr">local</code>، فسيُرجع التابع المسار المطلق للملف. وإذا كنت تستخدم المشغّل <code dir="ltr">s3</code>، فسيُرجع هذا التابع المسار النسبي للملف في حاوية S3 (bucket):</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">path</code> للحصول على مسار ملف معيّن. وإذا كنت تستخدم الـ driver <code dir="ltr">local</code>، فستُرجع الدالة المسار المطلق للملف. وإذا كنت تستخدم الـ driver <code dir="ltr">s3</code>، فستُرجع هذه الدالة المسار النسبي للملف في حاوية S3 (bucket):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">path</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">);</span></span></code></pre></div>
 
 <h2 id="storing-files">تخزين الملفات<a class="anchor" href="#storing-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكن استخدام التابع <code dir="ltr">put</code> لتخزين محتويات ملف على قرص. ويمكنك أيضًا تمرير <code dir="ltr">resource</code> من PHP إلى التابع <code dir="ltr">put</code>، وسيستخدم عندها دعم الدفق (stream) الأساسي في Flysystem. تذكّر أن جميع مسارات الملفات ينبغي تحديدها نسبةً إلى موقع «الجذر» المضبوط للقرص:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">put</code> لتخزين محتويات ملف على disk. ويمكنك أيضًا تمرير <code dir="ltr">resource</code> من PHP إلى الدالة <code dir="ltr">put</code>، وسيستخدم عندها دعم الـ stream الأساسي في Flysystem. تذكّر أن جميع مسارات الملفات ينبغي تحديدها نسبةً إلى موقع «الجذر» المضبوط للـ disk:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">, $contents);</span></span>
@@ -351,42 +351,42 @@
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">, $resource);</span></span></code></pre></div>
 
 <h4 id="failed-writes">فشل الكتابة<a class="anchor" href="#failed-writes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا تعذّر على التابع <code dir="ltr">put</code> (أو عمليات «الكتابة» الأخرى) كتابة الملف إلى القرص، فسيُرجَع <code dir="ltr">false</code>:</p>
+<p>إذا تعذّر على الدالة <code dir="ltr">put</code> (أو عمليات «الكتابة» الأخرى) كتابة الملف إلى الـ disk، فسيُرجَع <code dir="ltr">false</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> (</span><span class="k0">!</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">, $contents)) {</span></span>
 <span class="line"><span class="k5">    // The file could not be written to disk...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وإذا رغبت في ذلك، يمكنك تعريف الخيار <code dir="ltr">throw</code> داخل مصفوفة إعدادات قرص نظام الملفات لديك. وعندما يُعرَّف هذا الخيار بالقيمة <code dir="ltr">true</code>، سترمي توابع «الكتابة» مثل <code dir="ltr">put</code> نسخة من <code dir="ltr">League\Flysystem\UnableToWriteFile</code> عند فشل عمليات الكتابة:</p>
+<p>وإذا رغبت في ذلك، يمكنك تعريف الخيار <code dir="ltr">throw</code> داخل مصفوفة (array) إعدادات disk نظام الملفات لديك. وعندما يُعرَّف هذا الخيار بالقيمة <code dir="ltr">true</code>، سترمي دوال «الكتابة» مثل <code dir="ltr">put</code> نسخة (instance) من <code dir="ltr">League\Flysystem\UnableToWriteFile</code> عند فشل عمليات الكتابة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'public'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'local'</span><span class="k2">,</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k4">    'throw'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وبدلًا من ذلك، يمكنك تعريف الخيار <code dir="ltr">report</code> داخل مصفوفة إعدادات قرص نظام الملفات لديك. وعندما يُعرَّف هذا الخيار بالقيمة <code dir="ltr">true</code>، سيسجّل Laravel الاستثناء الأساسي باستخدام معالج الاستثناءات في تطبيقك عند فشل عملية «كتابة»، دون رمي الاستثناء ودون التأثير في القيمة المُرجَعة من عملية الكتابة:</p>
+<p>وبدلًا من ذلك، يمكنك تعريف الخيار <code dir="ltr">report</code> داخل مصفوفة إعدادات disk نظام الملفات لديك. وعندما يُعرَّف هذا الخيار بالقيمة <code dir="ltr">true</code>، سيسجّل Laravel الاستثناء (exception) الأساسي باستخدام معالج الاستثناءات في تطبيقك عند فشل عملية «كتابة»، دون رمي الاستثناء ودون التأثير في القيمة المُرجَعة من عملية الكتابة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'public'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'local'</span><span class="k2">,</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k4">    'report'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وإذا لم يُعرَّف أيٌّ من الخيارين <code dir="ltr">throw</code> و<code dir="ltr">report</code>، فسيُرجع القرص <code dir="ltr">false</code> بصمت عند الفشل، ولن يُرمى الاستثناء الأساسي ولن يُسجَّل.</p>
+<p>وإذا لم يُعرَّف أيٌّ من الخيارين <code dir="ltr">throw</code> و<code dir="ltr">report</code>، فسيُرجع الـ disk <code dir="ltr">false</code> بصمت عند الفشل، ولن يُرمى الاستثناء الأساسي ولن يُسجَّل.</p>
 
 <h3 id="prepending-appending-to-files">الإضافة في بداية الملفات ونهايتها<a class="anchor" href="#prepending-appending-to-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتيح لك التابعان <code dir="ltr">prepend</code> و<code dir="ltr">append</code> الكتابة في بداية الملف أو نهايته:</p>
+<p>تتيح لك الدالتان <code dir="ltr">prepend</code> و<code dir="ltr">append</code> الكتابة في بداية الملف أو نهايته:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">prepend</span><span class="k2">(</span><span class="k4">'file.log'</span><span class="k2">, </span><span class="k4">'Prepended Text'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">append</span><span class="k2">(</span><span class="k4">'file.log'</span><span class="k2">, </span><span class="k4">'Appended Text'</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="copying-moving-files">نسخ الملفات ونقلها<a class="anchor" href="#copying-moving-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن استخدام التابع <code dir="ltr">copy</code> لنسخ ملف موجود إلى موقع جديد على القرص، بينما يمكن استخدام التابع <code dir="ltr">move</code> لإعادة تسمية ملف موجود أو نقله إلى موقع جديد:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">copy</code> لنسخ ملف موجود إلى موقع جديد على الـ disk، بينما يمكن استخدام الدالة <code dir="ltr">move</code> لإعادة تسمية ملف موجود أو نقله إلى موقع جديد:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">copy</span><span class="k2">(</span><span class="k4">'old/file.jpg'</span><span class="k2">, </span><span class="k4">'new/file.jpg'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">move</span><span class="k2">(</span><span class="k4">'old/file.jpg'</span><span class="k2">, </span><span class="k4">'new/file.jpg'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك استخدام التابعين <code dir="ltr">copyToDisk</code> و<code dir="ltr">moveToDisk</code> لنسخ ملف أو نقله إلى قرص آخر. وسيُستخدم مسار الملف المصدر على القرص الوجهة ما لم تمرّر وسيطًا ثالثًا:</p>
+<p>ويمكنك استخدام الدالتين <code dir="ltr">copyToDisk</code> و<code dir="ltr">moveToDisk</code> لنسخ ملف أو نقله إلى disk آخر. وسيُستخدم مسار الملف المصدر على الـ disk الوجهة ما لم تمرّر وسيطًا (argument) ثالثًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'local'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">copyToDisk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">, </span><span class="k4">'reports/report.csv'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'local'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">moveToDisk</span><span class="k2">(</span></span>
 <span class="line"><span class="k4">    's3'</span><span class="k2">, </span><span class="k4">'reports/report.csv'</span><span class="k2">, </span><span class="k4">'archive/report.csv'</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>وإذا احتجت إلى تحديد <a href="#file-visibility">الرؤية</a> أو خيارات خاصة بالمشغّل، مثل ترويسة <code dir="ltr">CacheControl</code> في S3، للملف على القرص الوجهة، فيمكنك تمريرها وسيطًا رابعًا. ويمكنك تمرير سلسلة نصية لتحديد الرؤية فقط، أو مصفوفة من الخيارات:</p>
+<p>وإذا احتجت إلى تحديد <a href="#file-visibility">الرؤية</a> أو خيارات خاصة بالـ driver، مثل الـ header <code dir="ltr">CacheControl</code> في S3، للملف على الـ disk الوجهة، فيمكنك تمريرها وسيطًا رابعًا. ويمكنك تمرير سلسلة نصية (string) لتحديد الرؤية فقط، أو مصفوفة (array) من الخيارات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'local'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">moveToDisk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">, </span><span class="k4">'tmp/avatar.jpg'</span><span class="k2">, </span><span class="k4">'avatars/1.jpg'</span><span class="k2">, </span><span class="k4">'public'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'local'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">copyToDisk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">, </span><span class="k4">'tmp/report.pdf'</span><span class="k2">, </span><span class="k4">'reports/report.pdf'</span><span class="k2">, [</span></span>
@@ -394,8 +394,8 @@
 <span class="line"><span class="k4">    'CacheControl'</span><span class="k0"> =></span><span class="k4"> 'max-age=31536000'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]);</span></span></code></pre></div>
 
-<h3 id="automatic-streaming">الدفق التلقائي<a class="anchor" href="#automatic-streaming" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يقلّل دفق الملفات إلى موقع التخزين استهلاك الذاكرة بدرجة كبيرة. وإذا أردت أن يتولى Laravel تلقائيًا إدارة دفق ملف معيّن إلى موقع التخزين لديك، فيمكنك استخدام التابع <code dir="ltr">putFile</code> أو <code dir="ltr">putFileAs</code>. يقبل هذا التابع نسخة من <code dir="ltr">Illuminate\Http\File</code> أو <code dir="ltr">Illuminate\Http\UploadedFile</code>، وسيدفق الملف تلقائيًا إلى الموقع الذي تريده:</p>
+<h3 id="automatic-streaming">الـ streaming التلقائي<a class="anchor" href="#automatic-streaming" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يقلّل الـ streaming للملفات إلى موقع التخزين استهلاك الذاكرة بدرجة كبيرة. وإذا أردت أن يتولى Laravel تلقائيًا إدارة الـ streaming لملف معيّن إلى موقع التخزين لديك، فيمكنك استخدام الدالة <code dir="ltr">putFile</code> أو <code dir="ltr">putFileAs</code>. تقبل هذه الدالة نسخة (instance) من <code dir="ltr">Illuminate\Http\File</code> أو <code dir="ltr">Illuminate\Http\UploadedFile</code>، وسيعمل streaming للملف تلقائيًا إلى الموقع الذي تريده:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\File</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -404,12 +404,12 @@
 <span class="line"></span>
 <span class="line"><span class="k5">// Manually specify a filename...</span></span>
 <span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">putFileAs</span><span class="k2">(</span><span class="k4">'photos'</span><span class="k2">, </span><span class="k0">new</span><span class="k1"> File</span><span class="k2">(</span><span class="k4">'/path/to/photo'</span><span class="k2">), </span><span class="k4">'photo.jpg'</span><span class="k2">);</span></span></code></pre></div>
-<p>هناك بعض الأمور المهمة التي ينبغي ملاحظتها بشأن التابع <code dir="ltr">putFile</code>. لاحظ أننا حدّدنا اسم مجلد فقط وليس اسم ملف. افتراضيًا، سيولّد التابع <code dir="ltr">putFile</code> معرّفًا فريدًا ليكون اسم الملف. وسيُحدَّد امتداد الملف بفحص نوع MIME للملف. ويُرجع التابع <code dir="ltr">putFile</code> مسار الملف، حتى تتمكن من تخزين المسار، بما فيه اسم الملف المولَّد، في قاعدة بياناتك.</p>
-<p>ويقبل التابعان <code dir="ltr">putFile</code> و<code dir="ltr">putFileAs</code> أيضًا وسيطًا لتحديد «رؤية» (visibility) الملف المخزّن. ويفيد ذلك خصوصًا إذا كنت تخزّن الملف على قرص سحابي مثل Amazon S3 وتريد أن يكون الملف متاحًا للعموم عبر روابط URL المولَّدة:</p>
+<p>هناك بعض الأمور المهمة التي ينبغي ملاحظتها بشأن الدالة <code dir="ltr">putFile</code>. لاحظ أننا حدّدنا اسم مجلد فقط وليس اسم ملف. افتراضيًا، ستولّد الدالة <code dir="ltr">putFile</code> معرّفًا فريدًا ليكون اسم الملف. وسيُحدَّد امتداد الملف بفحص نوع MIME للملف. وتُرجع الدالة <code dir="ltr">putFile</code> مسار الملف، حتى تتمكن من تخزين المسار، بما فيه اسم الملف المولَّد، في قاعدة بياناتك.</p>
+<p>وتقبل الدالتان <code dir="ltr">putFile</code> و<code dir="ltr">putFileAs</code> أيضًا وسيطًا (argument) لتحديد «رؤية» (visibility) الملف المخزّن. ويفيد ذلك خصوصًا إذا كنت تخزّن الملف على disk سحابي مثل Amazon S3 وتريد أن يكون الملف متاحًا للعموم عبر روابط URL المولَّدة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">putFile</span><span class="k2">(</span><span class="k4">'photos'</span><span class="k2">, </span><span class="k0">new</span><span class="k1"> File</span><span class="k2">(</span><span class="k4">'/path/to/photo'</span><span class="k2">), </span><span class="k4">'public'</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="file-uploads">رفع الملفات<a class="anchor" href="#file-uploads" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>في تطبيقات الويب، من أكثر حالات استخدام تخزين الملفات شيوعًا تخزين الملفات التي يرفعها المستخدمون مثل الصور والمستندات. يجعل Laravel تخزين الملفات المرفوعة سهلًا للغاية باستخدام التابع <code dir="ltr">store</code> في نسخة الملف المرفوع. استدعِ التابع <code dir="ltr">store</code> ومرّر إليه المسار الذي تريد تخزين الملف المرفوع فيه:</p>
+<p>في تطبيقات الويب، من أكثر حالات استخدام تخزين الملفات شيوعًا تخزين الملفات التي يرفعها المستخدمون مثل الصور والمستندات. يجعل Laravel تخزين الملفات المرفوعة سهلًا للغاية باستخدام الدالة <code dir="ltr">store</code> في نسخة (instance) الملف المرفوع. استدعِ الدالة <code dir="ltr">store</code> ومرّر إليها المسار الذي تريد تخزين الملف المرفوع فيه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
@@ -428,16 +428,16 @@
 <span class="line"><span class="k0">        return</span><span class="k2"> $path;</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>هناك بعض الأمور المهمة التي ينبغي ملاحظتها بشأن هذا المثال. لاحظ أننا حدّدنا اسم مجلد فقط وليس اسم ملف. افتراضيًا، سيولّد التابع <code dir="ltr">store</code> معرّفًا فريدًا ليكون اسم الملف. وسيُحدَّد امتداد الملف بفحص نوع MIME للملف. ويُرجع التابع <code dir="ltr">store</code> مسار الملف، حتى تتمكن من تخزين المسار، بما فيه اسم الملف المولَّد، في قاعدة بياناتك.</p>
-<p>ويمكنك أيضًا استدعاء التابع <code dir="ltr">putFile</code> في الواجهة الساكنة <code dir="ltr">Storage</code> لتنفيذ عملية تخزين الملف نفسها كما في المثال أعلاه:</p>
+<p>هناك بعض الأمور المهمة التي ينبغي ملاحظتها بشأن هذا المثال. لاحظ أننا حدّدنا اسم مجلد فقط وليس اسم ملف. افتراضيًا، ستولّد الدالة <code dir="ltr">store</code> معرّفًا فريدًا ليكون اسم الملف. وسيُحدَّد امتداد الملف بفحص نوع MIME للملف. وتُرجع الدالة <code dir="ltr">store</code> مسار الملف، حتى تتمكن من تخزين المسار، بما فيه اسم الملف المولَّد، في قاعدة بياناتك.</p>
+<p>ويمكنك أيضًا استدعاء الدالة <code dir="ltr">putFile</code> في الـ facade <code dir="ltr">Storage</code> لتنفيذ عملية تخزين الملف نفسها كما في المثال أعلاه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">putFile</span><span class="k2">(</span><span class="k4">'avatars'</span><span class="k2">, $request</span><span class="k0">-></span><span class="k3">file</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">));</span></span></code></pre></div>
 
 <h4 id="specifying-a-file-name">تحديد اسم الملف<a class="anchor" href="#specifying-a-file-name" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كنت لا تريد أن يُسند اسم ملف تلقائيًا إلى ملفك المخزّن، فيمكنك استخدام التابع <code dir="ltr">storeAs</code>، الذي يستقبل المسار واسم الملف والقرص (اختياري) وسائطَ له:</p>
+<p>إذا كنت لا تريد أن يُسند اسم ملف تلقائيًا إلى ملفك المخزّن، فيمكنك استخدام الدالة <code dir="ltr">storeAs</code>، التي تستقبل المسار واسم الملف والـ disk (اختياري) وسائطَ (argument) لها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">file</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">storeAs</span><span class="k2">(</span></span>
 <span class="line"><span class="k4">    'avatars'</span><span class="k2">, $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k2">id</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك أيضًا استخدام التابع <code dir="ltr">putFileAs</code> في الواجهة الساكنة <code dir="ltr">Storage</code>، الذي سينفّذ عملية تخزين الملف نفسها كما في المثال أعلاه:</p>
+<p>ويمكنك أيضًا استخدام الدالة <code dir="ltr">putFileAs</code> في الـ facade <code dir="ltr">Storage</code>، التي ستنفّذ عملية تخزين الملف نفسها كما في المثال أعلاه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">putFileAs</span><span class="k2">(</span></span>
 <span class="line"><span class="k4">    'avatars'</span><span class="k2">, $request</span><span class="k0">-></span><span class="k3">file</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">), $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k2">id</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
@@ -445,15 +445,15 @@
 <p>لا تشتق أبدًا وسيط اسم الملف في <code dir="ltr">storeAs</code> أو <code dir="ltr">putFileAs</code> من مدخلات يقدّمها المستخدم. فقد يقدّم مهاجم اسمًا مثل <code dir="ltr">shell.php</code>، فيُنفَّذ الملف المخزّن بوصفه PHP إذا كان متاحًا عبر الويب. استخدم <code dir="ltr">hashName()</code> أو معرّفًا يولّده النظام لاسم الملف المخزّن، واحفظ الاسم الأصلي بشكل منفصل إذا احتجت إلى عرضه.</p>
 </div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>ستُزال المحارف غير القابلة للطباعة ومحارف Unicode غير الصالحة تلقائيًا من مسارات الملفات. لذلك قد ترغب في تنقية مسارات ملفاتك قبل تمريرها إلى توابع تخزين الملفات في Laravel. وتُوحَّد مسارات الملفات باستخدام التابع <code dir="ltr">League\Flysystem\WhitespacePathNormalizer::normalizePath</code>.</p>
+<p>ستُزال المحارف غير القابلة للطباعة ومحارف Unicode غير الصالحة تلقائيًا من مسارات الملفات. لذلك قد ترغب في تنقية مسارات ملفاتك قبل تمريرها إلى دوال تخزين الملفات في Laravel. وتُوحَّد مسارات الملفات باستخدام الدالة <code dir="ltr">League\Flysystem\WhitespacePathNormalizer::normalizePath</code>.</p>
 </div>
 
-<h4 id="specifying-a-disk">تحديد قرص<a class="anchor" href="#specifying-a-disk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>افتراضيًا، سيستخدم التابع <code dir="ltr">store</code> في هذا الملف المرفوع قرصك الافتراضي. وإذا أردت تحديد قرص آخر، فمرّر اسم القرص وسيطًا ثانيًا إلى التابع <code dir="ltr">store</code>:</p>
+<h4 id="specifying-a-disk">تحديد disk<a class="anchor" href="#specifying-a-disk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، ستستخدم الدالة <code dir="ltr">store</code> في هذا الملف المرفوع الـ disk الافتراضي لديك. وإذا أردت تحديد disk آخر، فمرّر اسم الـ disk وسيطًا (argument) ثانيًا إلى الدالة <code dir="ltr">store</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">file</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">store</span><span class="k2">(</span></span>
 <span class="line"><span class="k4">    'avatars/'</span><span class="k0">.</span><span class="k2">$request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k2">id, </span><span class="k4">'s3'</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>وإذا كنت تستخدم التابع <code dir="ltr">storeAs</code>، فيمكنك تمرير اسم القرص وسيطًا ثالثًا للتابع:</p>
+<p>وإذا كنت تستخدم الدالة <code dir="ltr">storeAs</code>، فيمكنك تمرير اسم الـ disk وسيطًا ثالثًا للدالة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">file</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">storeAs</span><span class="k2">(</span></span>
 <span class="line"><span class="k4">    'avatars'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k2">id,</span></span>
@@ -461,28 +461,28 @@
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="other-uploaded-file-information">معلومات أخرى عن الملف المرفوع<a class="anchor" href="#other-uploaded-file-information" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت الحصول على الاسم الأصلي للملف المرفوع وامتداده، فيمكنك ذلك باستخدام التابعين <code dir="ltr">getClientOriginalName</code> و<code dir="ltr">getClientOriginalExtension</code>:</p>
+<p>إذا أردت الحصول على الاسم الأصلي للملف المرفوع وامتداده، فيمكنك ذلك باستخدام الدالتين <code dir="ltr">getClientOriginalName</code> و<code dir="ltr">getClientOriginalExtension</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$file </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">file</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k2"> $file</span><span class="k0">-></span><span class="k3">getClientOriginalName</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">$extension </span><span class="k0">=</span><span class="k2"> $file</span><span class="k0">-></span><span class="k3">getClientOriginalExtension</span><span class="k2">();</span></span></code></pre></div>
-<p>ومع ذلك، ضع في اعتبارك أن التابعين <code dir="ltr">getClientOriginalName</code> و<code dir="ltr">getClientOriginalExtension</code> يُعدّان غير آمنين، إذ قد يعبث مستخدم خبيث باسم الملف وامتداده. ولهذا السبب ينبغي عادةً تفضيل التابعين <code dir="ltr">hashName</code> و<code dir="ltr">extension</code> للحصول على اسم الملف المرفوع وامتداده:</p>
+<p>ومع ذلك، ضع في اعتبارك أن الدالتين <code dir="ltr">getClientOriginalName</code> و<code dir="ltr">getClientOriginalExtension</code> تُعدّان غير آمنتين، إذ قد يعبث مستخدم خبيث باسم الملف وامتداده. ولهذا السبب ينبغي عادةً تفضيل الدالتين <code dir="ltr">hashName</code> و<code dir="ltr">extension</code> للحصول على اسم الملف المرفوع وامتداده:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$file </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">file</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k2"> $file</span><span class="k0">-></span><span class="k3">hashName</span><span class="k2">(); </span><span class="k5">// Generate a unique, random name...</span></span>
 <span class="line"><span class="k2">$extension </span><span class="k0">=</span><span class="k2"> $file</span><span class="k0">-></span><span class="k3">extension</span><span class="k2">(); </span><span class="k5">// Determine the file's extension based on the file's MIME type...</span></span></code></pre></div>
 
 <h3 id="file-visibility">رؤية الملفات<a class="anchor" href="#file-visibility" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>في تكامل Laravel مع Flysystem، «الرؤية» (visibility) هي طبقة تجريد لصلاحيات الملفات عبر منصات متعددة. ويمكن تعريف الملفات إما <code dir="ltr">public</code> أو <code dir="ltr">private</code>. وعندما يُعرَّف ملف بأنه <code dir="ltr">public</code>، فأنت تشير إلى أن الملف ينبغي أن يكون متاحًا للآخرين عمومًا. فمثلًا، عند استخدام مشغّل S3، يمكنك جلب روابط URL للملفات <code dir="ltr">public</code>.</p>
-<p>يمكنك ضبط الرؤية عند كتابة الملف عبر التابع <code dir="ltr">put</code>:</p>
+<p>في تكامل Laravel مع Flysystem، «الرؤية» (visibility) هي طبقة تجريد لصلاحيات (permission) الملفات عبر منصات متعددة. ويمكن تعريف الملفات إما <code dir="ltr">public</code> أو <code dir="ltr">private</code>. وعندما يُعرَّف ملف بأنه <code dir="ltr">public</code>، فأنت تشير إلى أن الملف ينبغي أن يكون متاحًا للآخرين عمومًا. فمثلًا، عند استخدام الـ driver S3، يمكنك جلب روابط URL للملفات <code dir="ltr">public</code>.</p>
+<p>يمكنك ضبط الرؤية عند كتابة الملف عبر الدالة <code dir="ltr">put</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">put</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">, $contents, </span><span class="k4">'public'</span><span class="k2">);</span></span></code></pre></div>
-<p>وإذا كان الملف مخزّنًا بالفعل، فيمكن جلب رؤيته وضبطها عبر التابعين <code dir="ltr">getVisibility</code> و<code dir="ltr">setVisibility</code>:</p>
+<p>وإذا كان الملف مخزّنًا بالفعل، فيمكن جلب رؤيته وضبطها عبر الدالتين <code dir="ltr">getVisibility</code> و<code dir="ltr">setVisibility</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$visibility </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">getVisibility</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">setVisibility</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">, </span><span class="k4">'public'</span><span class="k2">);</span></span></code></pre></div>
-<p>وعند التعامل مع الملفات المرفوعة، يمكنك استخدام التابعين <code dir="ltr">storePublicly</code> و<code dir="ltr">storePubliclyAs</code> لتخزين الملف المرفوع برؤية <code dir="ltr">public</code>:</p>
+<p>وعند التعامل مع الملفات المرفوعة، يمكنك استخدام الدالتين <code dir="ltr">storePublicly</code> و<code dir="ltr">storePubliclyAs</code> لتخزين الملف المرفوع برؤية <code dir="ltr">public</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">file</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">storePublicly</span><span class="k2">(</span><span class="k4">'avatars'</span><span class="k2">, </span><span class="k4">'s3'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$path </span><span class="k0">=</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">file</span><span class="k2">(</span><span class="k4">'avatar'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">storePubliclyAs</span><span class="k2">(</span></span>
@@ -497,11 +497,11 @@
 <span class="line"><span class="k0">    -></span><span class="k3">cover</span><span class="k2">(</span><span class="k1">400</span><span class="k2">, </span><span class="k1">400</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">toWebp</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">storePublicly</span><span class="k2">(</span><span class="k4">'avatars'</span><span class="k2">, </span><span class="k4">'public'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك أيضًا إنشاء نسخة صورة من ملف مخزّن بالفعل على أحد أقراص نظام الملفات لديك:</p>
+<p>ويمكنك أيضًا إنشاء نسخة (instance) صورة من ملف مخزّن بالفعل على أحد الـ disks في نظام الملفات لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$image </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'public'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">image</span><span class="k2">(</span><span class="k4">'avatars/photo.jpg'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="local-files-and-visibility">الملفات المحلية والرؤية<a class="anchor" href="#local-files-and-visibility" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند استخدام المشغّل <code dir="ltr">local</code>، تُترجَم <a href="#file-visibility">الرؤية</a> <code dir="ltr">public</code> إلى الصلاحيات <code dir="ltr">0755</code> للمجلدات والصلاحيات <code dir="ltr">0644</code> للملفات. ويمكنك تعديل مطابقات الصلاحيات في ملف إعدادات <code dir="ltr">filesystems</code> لتطبيقك:</p>
+<p>عند استخدام الـ driver <code dir="ltr">local</code>، تُترجَم <a href="#file-visibility">الرؤية</a> <code dir="ltr">public</code> إلى الصلاحيات (permission) <code dir="ltr">0755</code> للمجلدات والصلاحيات <code dir="ltr">0644</code> للملفات. ويمكنك تعديل مطابقات الصلاحيات في ملف إعدادات <code dir="ltr">filesystems</code> لتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'local'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'local'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'root'</span><span class="k0"> =></span><span class="k3"> storage_path</span><span class="k2">(</span><span class="k4">'app'</span><span class="k2">),</span></span>
@@ -519,13 +519,13 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h2 id="deleting-files">حذف الملفات<a class="anchor" href="#deleting-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يقبل التابع <code dir="ltr">delete</code> اسم ملف واحد أو مصفوفة من الملفات المراد حذفها:</p>
+<p>تقبل الدالة <code dir="ltr">delete</code> اسم ملف واحد أو مصفوفة (array) من الملفات المراد حذفها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">delete</span><span class="k2">(</span><span class="k4">'file.jpg'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">delete</span><span class="k2">([</span><span class="k4">'file.jpg'</span><span class="k2">, </span><span class="k4">'file2.jpg'</span><span class="k2">]);</span></span></code></pre></div>
-<p>وإذا لزم الأمر، يمكنك تحديد القرص الذي ينبغي حذف الملف منه:</p>
+<p>وإذا لزم الأمر، يمكنك تحديد الـ disk الذي ينبغي حذف الملف منه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'s3'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">delete</span><span class="k2">(</span><span class="k4">'path/file.jpg'</span><span class="k2">);</span></span></code></pre></div>
@@ -533,7 +533,7 @@
 <h2 id="directories">المجلدات<a class="anchor" href="#directories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h4 id="get-all-files-within-a-directory">جلب جميع الملفات داخل مجلد<a class="anchor" href="#get-all-files-within-a-directory" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يُرجع التابع <code dir="ltr">files</code> مصفوفة بجميع الملفات داخل مجلد معيّن. وإذا أردت جلب قائمة بجميع الملفات داخل مجلد معيّن، بما فيها ملفات المجلدات الفرعية، فيمكنك استخدام التابع <code dir="ltr">allFiles</code>:</p>
+<p>تُرجع الدالة <code dir="ltr">files</code> مصفوفة (array) بجميع الملفات داخل مجلد معيّن. وإذا أردت جلب قائمة بجميع الملفات داخل مجلد معيّن، بما فيها ملفات المجلدات الفرعية، فيمكنك استخدام الدالة <code dir="ltr">allFiles</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Storage</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$files </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">files</span><span class="k2">($directory);</span></span>
@@ -541,21 +541,21 @@
 <span class="line"><span class="k2">$files </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">allFiles</span><span class="k2">($directory);</span></span></code></pre></div>
 
 <h4 id="get-all-directories-within-a-directory">جلب جميع المجلدات داخل مجلد<a class="anchor" href="#get-all-directories-within-a-directory" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يُرجع التابع <code dir="ltr">directories</code> مصفوفة بجميع المجلدات داخل مجلد معيّن. وإذا أردت جلب قائمة بجميع المجلدات داخل مجلد معيّن بما فيها المجلدات الفرعية، فيمكنك استخدام التابع <code dir="ltr">allDirectories</code>:</p>
+<p>تُرجع الدالة <code dir="ltr">directories</code> مصفوفة (array) بجميع المجلدات داخل مجلد معيّن. وإذا أردت جلب قائمة بجميع المجلدات داخل مجلد معيّن بما فيها المجلدات الفرعية، فيمكنك استخدام الدالة <code dir="ltr">allDirectories</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$directories </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">directories</span><span class="k2">($directory);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$directories </span><span class="k0">=</span><span class="k1"> Storage</span><span class="k0">::</span><span class="k3">allDirectories</span><span class="k2">($directory);</span></span></code></pre></div>
 
 <h4 id="create-a-directory">إنشاء مجلد<a class="anchor" href="#create-a-directory" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>سينشئ التابع <code dir="ltr">makeDirectory</code> المجلد المحدد، بما في ذلك أي مجلدات فرعية لازمة:</p>
+<p>ستنشئ الدالة <code dir="ltr">makeDirectory</code> المجلد المحدد، بما في ذلك أي مجلدات فرعية لازمة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">makeDirectory</span><span class="k2">($directory);</span></span></code></pre></div>
 
 <h4 id="delete-a-directory">حذف مجلد<a class="anchor" href="#delete-a-directory" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>وأخيرًا، يمكن استخدام التابع <code dir="ltr">deleteDirectory</code> لإزالة مجلد وجميع ملفاته:</p>
+<p>وأخيرًا، يمكن استخدام الدالة <code dir="ltr">deleteDirectory</code> لإزالة مجلد وجميع ملفاته:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Storage</span><span class="k0">::</span><span class="k3">deleteDirectory</span><span class="k2">($directory);</span></span></code></pre></div>
 
 <h2 id="testing">الاختبار<a class="anchor" href="#testing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يتيح لك التابع <code dir="ltr">fake</code> في الواجهة الساكنة <code dir="ltr">Storage</code> توليد قرص وهمي (fake) بسهولة، وهو مع أدوات توليد الملفات في الصنف <code dir="ltr">Illuminate\Http\UploadedFile</code> يبسّط اختبار رفع الملفات بدرجة كبيرة. فمثلًا:</p>
+<p>تتيح لك الدالة <code dir="ltr">fake</code> في الـ facade <code dir="ltr">Storage</code> توليد fake disk بسهولة، وهي مع أدوات توليد الملفات في الصنف <code dir="ltr">Illuminate\Http\UploadedFile</code> تبسّط اختبار رفع الملفات بدرجة كبيرة. فمثلًا:</p>
 <div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c34t0" aria-controls="c34p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c34t1" aria-controls="c34p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c34p0" aria-labelledby="c34t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\UploadedFile</span><span class="k2">;</span></span>
@@ -622,16 +622,16 @@
 <span class="line"><span class="k1">        Storage</span><span class="k0">::</span><span class="k3">disk</span><span class="k2">(</span><span class="k4">'photos'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">assertEmpty</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div></div>
-<p>افتراضيًا، سيحذف التابع <code dir="ltr">fake</code> جميع الملفات في مجلده المؤقت. وإذا أردت الاحتفاظ بهذه الملفات، فيمكنك استخدام التابع «persistentFake» بدلًا منه. ولمزيد من المعلومات حول اختبار رفع الملفات، يمكنك الرجوع إلى <a href="/php-docs-ar/docs/http-tests/#testing-file-uploads">المعلومات المتعلقة برفع الملفات في توثيق اختبارات HTTP</a>.</p>
+<p>افتراضيًا، ستحذف الدالة <code dir="ltr">fake</code> جميع الملفات في مجلدها المؤقت. وإذا أردت الاحتفاظ بهذه الملفات، فيمكنك استخدام الدالة «persistentFake» بدلًا منها. ولمزيد من المعلومات حول اختبار رفع الملفات، يمكنك الرجوع إلى <a href="/php-docs-ar/docs/http-tests/#testing-file-uploads">المعلومات المتعلقة برفع الملفات في توثيق اختبارات HTTP</a>.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يتطلب التابع <code dir="ltr">image</code> <a href="https://www.php.net/manual/en/book.image.php">امتداد GD</a>.</p>
+<p>تتطلب الدالة <code dir="ltr">image</code> <a href="https://www.php.net/manual/en/book.image.php">امتداد GD</a>.</p>
 </div>
 
 <h2 id="custom-filesystems">أنظمة الملفات المخصصة<a class="anchor" href="#custom-filesystems" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يوفّر تكامل Laravel مع Flysystem دعمًا لعدة «مشغّلات» دون إعداد مسبق؛ غير أن Flysystem لا يقتصر عليها، إذ لديه محوّلات (adapters) لكثير من أنظمة التخزين الأخرى. ويمكنك إنشاء مشغّل مخصص إذا أردت استخدام أحد هذه المحوّلات الإضافية في تطبيق Laravel الخاص بك.</p>
+<p>يوفّر تكامل Laravel مع Flysystem دعمًا لعدة drivers دون إعداد مسبق؛ غير أن Flysystem لا يقتصر عليها، إذ لديه محوّلات (adapters) لكثير من أنظمة التخزين الأخرى. ويمكنك إنشاء driver مخصص إذا أردت استخدام أحد هذه المحوّلات الإضافية في تطبيق Laravel الخاص بك.</p>
 <p>لتعريف نظام ملفات مخصص ستحتاج إلى محوّل Flysystem. لنضف محوّل Dropbox الذي يصونه المجتمع إلى مشروعنا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> spatie/flysystem-dropbox</span></span></code></pre></div>
-<p>بعد ذلك، يمكنك تسجيل المشغّل داخل التابع <code dir="ltr">boot</code> في أحد <a href="/php-docs-ar/docs/providers/">مزوّدي الخدمات</a> في تطبيقك. ولتحقيق ذلك، ينبغي أن تستخدم التابع <code dir="ltr">extend</code> في الواجهة الساكنة <code dir="ltr">Storage</code>:</p>
+<p>بعد ذلك، يمكنك تسجيل الـ driver داخل الدالة <code dir="ltr">boot</code> في أحد <a href="/php-docs-ar/docs/providers/">الـ service providers</a> في تطبيقك. ولتحقيق ذلك، ينبغي أن تستخدم الدالة <code dir="ltr">extend</code> في الـ facade <code dir="ltr">Storage</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -672,8 +672,8 @@
 <span class="line"><span class="k2">        });</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>الوسيط الأول للتابع <code dir="ltr">extend</code> هو اسم المشغّل، والثاني دالة مغلقة (closure) تستقبل المتغيرين <code dir="ltr">$app</code> و<code dir="ltr">$config</code>. ويجب أن تُرجع الدالة المغلقة نسخة من <code dir="ltr">Illuminate\Filesystem\FilesystemAdapter</code>. ويحتوي المتغير <code dir="ltr">$config</code> على القيم المعرّفة في <code dir="ltr">config/filesystems.php</code> للقرص المحدد.</p>
-<p>بعد إنشاء مزوّد الخدمة الخاص بهذا التوسيع وتسجيله، يمكنك استخدام المشغّل <code dir="ltr">dropbox</code> في ملف الإعدادات <code dir="ltr">config/filesystems.php</code>.</p>
+<p>الوسيط (argument) الأول للدالة <code dir="ltr">extend</code> هو اسم الـ driver، والثاني closure يستقبل المتغيرين <code dir="ltr">$app</code> و<code dir="ltr">$config</code>. ويجب أن يُرجع الـ closure نسخة (instance) من <code dir="ltr">Illuminate\Filesystem\FilesystemAdapter</code>. ويحتوي المتغير <code dir="ltr">$config</code> على القيم المعرّفة في <code dir="ltr">config/filesystems.php</code> للـ disk المحدد.</p>
+<p>بعد إنشاء الـ service provider الخاص بهذا التوسيع وتسجيله، يمكنك استخدام الـ driver <code dir="ltr">dropbox</code> في ملف الإعدادات <code dir="ltr">config/filesystems.php</code>.</p>
 </article>
 <nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/events/"><small>السابق</small>الأحداث</a><a class="next" href="/php-docs-ar/docs/helpers/"><small>التالي</small>الدوال المساعدة</a></nav>
 </main>
@@ -681,16 +681,16 @@
 <li><a href="#introduction">مقدمة</a></li>
 <li><a href="#configuration">الإعدادات</a>
 <ul>
-<li><a href="#the-local-driver">المشغّل المحلي</a></li>
-<li><a href="#the-public-disk">القرص العام</a></li>
-<li><a href="#driver-prerequisites">المتطلبات المسبقة للمشغّلات</a></li>
+<li><a href="#the-local-driver">الـ driver المحلي</a></li>
+<li><a href="#the-public-disk">الـ disk العام</a></li>
+<li><a href="#driver-prerequisites">المتطلبات المسبقة للـ drivers</a></li>
 <li><a href="#scoped-and-read-only-filesystems">أنظمة الملفات المحصورة وأنظمة القراءة فقط والقراءة التمريرية</a></li>
 <li><a href="#amazon-s3-compatible-filesystems">أنظمة الملفات المتوافقة مع Amazon S3</a></li>
 </ul>
 </li>
-<li><a href="#obtaining-disk-instances">الحصول على نسخ الأقراص</a>
+<li><a href="#obtaining-disk-instances">الحصول على نسخ الـ disks</a>
 <ul>
-<li><a href="#on-demand-disks">الأقراص عند الطلب</a></li>
+<li><a href="#on-demand-disks">الـ disks عند الطلب</a></li>
 </ul>
 </li>
 <li><a href="#retrieving-files">جلب الملفات</a>
@@ -698,14 +698,14 @@
 <li><a href="#downloading-files">تنزيل الملفات</a></li>
 <li><a href="#file-urls">روابط URL للملفات</a></li>
 <li><a href="#temporary-urls">روابط URL المؤقتة</a></li>
-<li><a href="#file-metadata">البيانات الوصفية للملف</a></li>
+<li><a href="#file-metadata">الـ metadata الخاص بالملف</a></li>
 </ul>
 </li>
 <li><a href="#storing-files">تخزين الملفات</a>
 <ul>
 <li><a href="#prepending-appending-to-files">الإضافة في بداية الملفات ونهايتها</a></li>
 <li><a href="#copying-moving-files">نسخ الملفات ونقلها</a></li>
-<li><a href="#automatic-streaming">الدفق التلقائي</a></li>
+<li><a href="#automatic-streaming">الـ streaming التلقائي</a></li>
 <li><a href="#file-uploads">رفع الملفات</a></li>
 <li><a href="#file-visibility">رؤية الملفات</a></li>
 <li><a href="#image-manipulation">معالجة الصور</a></li>
@@ -719,7 +719,7 @@
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

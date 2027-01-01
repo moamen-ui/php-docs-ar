@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تطوير الحزم | توثيق Laravel بالعربية</title>
-<meta name="description" content="الحزم (packages) هي الوسيلة الأساسية لإضافة الوظائف إلى Laravel. وقد تكون الحزمة أي شيء، من أداة ممتازة للتعامل مع التواريخ مثل Carbon، إلى حزمة تتيح ربط الملفات بنماذج…">
+<title>تطوير الـ packages | توثيق Laravel بالعربية</title>
+<meta name="description" content="الـ packages هي الوسيلة الأساسية لإضافة الوظائف إلى Laravel. وقد يكون الـ package أي شيء، من أداة ممتازة للتعامل مع التواريخ مثل Carbon، إلى package يتيح ربط الملفات…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/packages/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/packages/">
-<meta property="og:title" content="تطوير الحزم | توثيق Laravel بالعربية">
-<meta property="og:description" content="الحزم (packages) هي الوسيلة الأساسية لإضافة الوظائف إلى Laravel. وقد تكون الحزمة أي شيء، من أداة ممتازة للتعامل مع التواريخ مثل Carbon، إلى حزمة تتيح ربط الملفات بنماذج…">
+<meta property="og:title" content="تطوير الـ packages | توثيق Laravel بالعربية">
+<meta property="og:description" content="الـ packages هي الوسيلة الأساسية لإضافة الوظائف إلى Laravel. وقد يكون الـ package أي شيء، من أداة ممتازة للتعامل مع التواريخ مثل Carbon، إلى package يتيح ربط الملفات…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,28 +28,28 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/" aria-current="page">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details open><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/" aria-current="page">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore>التعمّق</p>
 <article data-pagefind-body data-pagefind-meta="section:التعمّق">
-<h1>تطوير الحزم</h1>
+<h1>تطوير الـ packages</h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a>
 <ul>
-<li><a href="#creating-a-package">إنشاء حزمة</a></li>
-<li><a href="#a-note-on-facades">ملاحظة حول الواجهات الساكنة</a></li>
+<li><a href="#creating-a-package">إنشاء package</a></li>
+<li><a href="#a-note-on-facades">ملاحظة حول الـ facades</a></li>
 </ul>
 </li>
-<li><a href="#package-discovery">اكتشاف الحزم</a></li>
-<li><a href="#service-providers">مزوّدو الخدمات</a></li>
+<li><a href="#package-discovery">اكتشاف الـ packages</a></li>
+<li><a href="#service-providers">الـ service providers</a></li>
 <li><a href="#resources">الموارد</a>
 <ul>
 <li><a href="#configuration">الإعدادات</a></li>
-<li><a href="#routes">المسارات</a></li>
-<li><a href="#migrations">التهجيرات</a></li>
+<li><a href="#routes">الـ routes</a></li>
+<li><a href="#migrations">الـ migrations</a></li>
 <li><a href="#language-files">ملفات اللغة</a></li>
-<li><a href="#views">العروض</a></li>
-<li><a href="#view-components">مكوّنات العروض</a></li>
+<li><a href="#views">الـ views</a></li>
+<li><a href="#view-components">الـ view components</a></li>
 <li><a href="#about-artisan-command">أمر Artisan المسمّى «about»</a></li>
 </ul>
 </li>
@@ -66,20 +66,20 @@
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>الحزم (packages) هي الوسيلة الأساسية لإضافة الوظائف إلى Laravel. وقد تكون الحزمة أي شيء، من أداة ممتازة للتعامل مع التواريخ مثل <a href="https://github.com/briannesbitt/Carbon" dir="ltr">Carbon</a>، إلى حزمة تتيح ربط الملفات بنماذج Eloquent مثل <a href="https://github.com/spatie/laravel-medialibrary" dir="ltr">Laravel Media Library</a> من Spatie.</p>
-<p>هناك أنواع مختلفة من الحزم. بعضها مستقل، أي أنه يعمل مع أي إطار عمل PHP. وتُعدّ Carbon وPest مثالين على الحزم المستقلة. ويمكن استخدام أي من هذه الحزم مع Laravel بإضافتها إلى المتطلبات في ملف <code dir="ltr">composer.json</code>.</p>
-<p>وفي المقابل، هناك حزم مخصصة للاستخدام مع Laravel تحديدًا. قد تحتوي هذه الحزم على مسارات (routes) ومتحكّمات (controllers) وعروض (views) وإعدادات مخصصة لتحسين تطبيق Laravel. يتناول هذا الدليل بصورة أساسية تطوير الحزم الخاصة بـLaravel.</p>
+<p>الـ packages هي الوسيلة الأساسية لإضافة الوظائف إلى Laravel. وقد يكون الـ package أي شيء، من أداة ممتازة للتعامل مع التواريخ مثل <a href="https://github.com/briannesbitt/Carbon" dir="ltr">Carbon</a>، إلى package يتيح ربط الملفات بالـ models في Eloquent مثل <a href="https://github.com/spatie/laravel-medialibrary" dir="ltr">Laravel Media Library</a> من Spatie.</p>
+<p>هناك أنواع مختلفة من الـ packages. بعضها مستقل، أي أنه يعمل مع أي إطار عمل (framework) PHP. وتُعدّ Carbon وPest مثالين على الـ packages المستقلة. ويمكن استخدام أي من هذه الـ packages مع Laravel بإضافتها إلى المتطلبات في ملف <code dir="ltr">composer.json</code>.</p>
+<p>وفي المقابل، هناك packages مخصصة للاستخدام مع Laravel تحديدًا. قد تحتوي هذه الـ packages على routes وcontrollers وviews وإعدادات مخصصة لتحسين تطبيق Laravel. يتناول هذا الدليل بصورة أساسية تطوير الـ packages الخاصة بـ Laravel.</p>
 
-<h3 id="creating-a-package">إنشاء حزمة<a class="anchor" href="#creating-a-package" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>أسهل طريقة لبدء بناء حزمة Laravel جديدة هي استخدام <a href="https://github.com/laravel/package-skeleton">الهيكل الرسمي لحزم Laravel (package skeleton)</a>. يوفّر هذا الهيكل كل ما تحتاجه لبناء حزمة Laravel، بما في ذلك مزوّد خدمة (service provider)، والاختبار عبر Pest، والتحليل الساكن عبر Larastan، وتنسيق الشيفرة عبر Pint، وتطبيق workbench لتطوير الحزمة وتجربتها من البداية إلى النهاية. يمكنك إنشاء حزمة جديدة باستخدام الأمر <code dir="ltr">package</code> من <a href="/php-docs-ar/docs/installation/#creating-a-laravel-project">أداة تثبيت Laravel (Laravel installer CLI)</a>:</p>
+<h3 id="creating-a-package">إنشاء package<a class="anchor" href="#creating-a-package" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>أسهل طريقة لبدء بناء package جديد في Laravel هي استخدام <a href="https://github.com/laravel/package-skeleton">الهيكل الرسمي لـ package في Laravel (package skeleton)</a>. يوفّر هذا الهيكل كل ما تحتاجه لبناء package في Laravel، بما في ذلك الـ service provider، والاختبار عبر Pest، والتحليل الساكن عبر Larastan، وتنسيق الشيفرة عبر Pint، وتطبيق workbench لتطوير الـ package وتجربته من البداية إلى النهاية. يمكنك إنشاء package جديد باستخدام الأمر <code dir="ltr">package</code> من <a href="/php-docs-ar/docs/installation/#creating-a-laravel-project" dir="ltr">Laravel installer CLI</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">laravel</span><span class="k4"> package</span><span class="k4"> my-package</span></span></code></pre></div>
-<p>سيعمل سكربت إعداد تفاعلي على تخصيص الهيكل لحزمتك، فيضبط مساحة الأسماء (namespace) ومزوّد الخدمة، ويضيف فقط الميزات التي تحتاجها، مثل ملفات الإعدادات والمسارات والعروض والترجمات والتهجيرات (migrations) والأصول والأوامر والواجهة الساكنة (facade).</p>
+<p>سيعمل سكربت إعداد تفاعلي على تخصيص الهيكل للـ package، فيضبط مساحة الأسماء (namespace) والـ service provider، ويضيف فقط الميزات التي تحتاجها، مثل ملفات الإعدادات والـ routes والـ views والترجمات والـ migrations والأصول والأوامر والـ facade.</p>
 
-<h3 id="a-note-on-facades">ملاحظة حول الواجهات الساكنة<a class="anchor" href="#a-note-on-facades" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند كتابة تطبيق Laravel، لا يهمّ عمومًا ما إذا كنت تستخدم العقود (contracts) أو الواجهات الساكنة (facades)، فكلاهما يوفّر المستوى نفسه تقريبًا من قابلية الاختبار. أما عند كتابة الحزم، فلن تتوفر لحزمتك عادةً جميع دوال Laravel المساعدة الخاصة بالاختبار. وإذا أردت أن تكتب اختبارات حزمتك كما لو كانت الحزمة مثبّتة داخل تطبيق Laravel عادي، فيمكنك استخدام حزمة <a href="https://github.com/orchestral/testbench" dir="ltr">Orchestral Testbench</a>.</p>
+<h3 id="a-note-on-facades">ملاحظة حول الـ facades<a class="anchor" href="#a-note-on-facades" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند كتابة تطبيق Laravel، لا يهمّ عمومًا ما إذا كنت تستخدم الـ contracts أو الـ facades، فكلاهما يوفّر المستوى نفسه تقريبًا من قابلية الاختبار. أما عند كتابة الـ packages، فلن تتوفر للـ package عادةً جميع الـ helpers الخاصة بالاختبار في Laravel. وإذا أردت أن تكتب اختبارات الـ package كما لو كان مثبّتًا داخل تطبيق Laravel عادي، فيمكنك استخدام الـ package <a href="https://github.com/orchestral/testbench" dir="ltr">Orchestral Testbench</a>.</p>
 
-<h2 id="package-discovery">اكتشاف الحزم<a class="anchor" href="#package-discovery" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يحتوي الملف <code dir="ltr">bootstrap/providers.php</code> في تطبيق Laravel على قائمة مزوّدي الخدمات التي ينبغي أن يحمّلها Laravel. لكن بدلًا من مطالبة المستخدمين بإضافة مزوّد الخدمة الخاص بك إلى القائمة يدويًا، يمكنك تعريف المزوّد في القسم <code dir="ltr">extra</code> من ملف <code dir="ltr">composer.json</code> الخاص بحزمتك ليحمّله Laravel تلقائيًا. وإضافة إلى مزوّدي الخدمات، يمكنك أيضًا إدراج أي <a href="/php-docs-ar/docs/facades/">واجهات ساكنة</a> تريد تسجيلها:</p>
+<h2 id="package-discovery">اكتشاف الـ packages<a class="anchor" href="#package-discovery" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يحتوي الملف <code dir="ltr">bootstrap/providers.php</code> في تطبيق Laravel على قائمة الـ service providers التي ينبغي أن يحمّلها Laravel. لكن بدلًا من مطالبة المستخدمين بإضافة الـ service provider إلى القائمة يدويًا، يمكنك تعريف الـ provider في القسم <code dir="ltr">extra</code> من ملف <code dir="ltr">composer.json</code> الخاص بالـ package ليحمّله Laravel تلقائيًا. وإضافة إلى الـ service providers، يمكنك أيضًا إدراج أي <a href="/php-docs-ar/docs/facades/" dir="ltr">facades</a> تريد تسجيلها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">"extra"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">    "laravel"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">        "providers"</span><span class="k2">: [</span></span>
@@ -90,10 +90,10 @@
 <span class="line"><span class="k2">        }</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">},</span></span></code></pre></div>
-<p>بعد إعداد حزمتك للاكتشاف التلقائي، سيسجّل Laravel مزوّدي الخدمات والواجهات الساكنة الخاصة بها تلقائيًا عند تثبيتها، مما يوفّر لمستخدمي حزمتك تجربة تثبيت مريحة.</p>
+<p>بعد إعداد الـ package للاكتشاف التلقائي، سيسجّل Laravel الـ service providers والـ facades الخاصة به تلقائيًا عند تثبيته، مما يوفّر لمستخدمي الـ package تجربة تثبيت مريحة.</p>
 
-<h4 id="opting-out-of-package-discovery">إيقاف اكتشاف الحزم<a class="anchor" href="#opting-out-of-package-discovery" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كنت مستخدمًا لحزمة وتريد تعطيل اكتشافها التلقائي، فيمكنك إدراج اسم الحزمة في القسم <code dir="ltr">extra</code> من ملف <code dir="ltr">composer.json</code> الخاص بتطبيقك:</p>
+<h4 id="opting-out-of-package-discovery">إيقاف اكتشاف الـ packages<a class="anchor" href="#opting-out-of-package-discovery" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت مستخدمًا لـ package وتريد تعطيل اكتشافه التلقائي، فيمكنك إدراج اسم الـ package في القسم <code dir="ltr">extra</code> من ملف <code dir="ltr">composer.json</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">"extra"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">    "laravel"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">        "dont-discover"</span><span class="k2">: [</span></span>
@@ -101,7 +101,7 @@
 <span class="line"><span class="k2">        ]</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">},</span></span></code></pre></div>
-<p>ويمكنك تعطيل الاكتشاف التلقائي لجميع الحزم باستخدام المحرف <code dir="ltr">*</code> داخل التوجيه <code dir="ltr">dont-discover</code> في تطبيقك:</p>
+<p>ويمكنك تعطيل الاكتشاف التلقائي لجميع الـ packages باستخدام المحرف <code dir="ltr">*</code> داخل الـ directive <code dir="ltr">dont-discover</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">"extra"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">    "laravel"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">        "dont-discover"</span><span class="k2">: [</span></span>
@@ -110,14 +110,14 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">},</span></span></code></pre></div>
 
-<h2 id="service-providers">مزوّدو الخدمات<a class="anchor" href="#service-providers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a> هم نقطة الربط بين حزمتك وLaravel. ويتولى مزوّد الخدمة ربط الأشياء في <a href="/php-docs-ar/docs/container/">حاوية الخدمات (service container)</a> الخاصة بـLaravel، وإبلاغ Laravel بمكان تحميل موارد الحزمة مثل العروض والإعدادات وملفات اللغة.</p>
-<p>يوسّع مزوّد الخدمة الصنف <code dir="ltr">Illuminate\Support\ServiceProvider</code> ويحتوي على تابعين هما <code dir="ltr">register</code> و<code dir="ltr">boot</code>. يوجد الصنف الأساسي <code dir="ltr">ServiceProvider</code> في حزمة Composer المسمّاة <code dir="ltr">illuminate/support</code>، التي ينبغي أن تضيفها إلى تبعيات حزمتك. وللمزيد حول بنية مزوّدي الخدمات والغاية منهم، راجع <a href="/php-docs-ar/docs/providers/">توثيقهم</a>.</p>
+<h2 id="service-providers">الـ service providers<a class="anchor" href="#service-providers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p><a href="/php-docs-ar/docs/providers/">الـ service providers</a> هي نقطة الربط بين الـ package وLaravel. ويتولى الـ service provider ربط الأشياء في <a href="/php-docs-ar/docs/container/">الـ service container</a> الخاص بـ Laravel، وإبلاغ Laravel بمكان تحميل موارد الـ package مثل الـ views والإعدادات وملفات اللغة.</p>
+<p>يوسّع الـ service provider الصنف (class) <code dir="ltr">Illuminate\Support\ServiceProvider</code> ويحتوي على الدالتين <code dir="ltr">register</code> و<code dir="ltr">boot</code>. يوجد الصنف الأساسي <code dir="ltr">ServiceProvider</code> في الـ package المسمّى <code dir="ltr">illuminate/support</code> من Composer، الذي ينبغي أن تضيفه إلى الـ dependencies الخاصة بالـ package. وللمزيد حول بنية الـ service providers والغاية منها، راجع <a href="/php-docs-ar/docs/providers/">توثيقها</a>.</p>
 
 <h2 id="resources">الموارد<a class="anchor" href="#resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h3 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>ستحتاج عادةً إلى نشر ملف إعدادات حزمتك إلى المجلد <code dir="ltr">config</code> في التطبيق. يتيح هذا لمستخدمي حزمتك تجاوز خيارات الإعدادات الافتراضية بسهولة. ولكي يصبح ممكنًا نشر ملفات الإعدادات، استدعِ التابع <code dir="ltr">publishes</code> من التابع <code dir="ltr">boot</code> في مزوّد الخدمة:</p>
+<p>ستحتاج عادةً إلى نشر ملف إعدادات الـ package إلى المجلد <code dir="ltr">config</code> في التطبيق. يتيح هذا لمستخدمي الـ package تجاوز (override) خيارات الإعدادات الافتراضية بسهولة. ولكي يصبح ممكنًا نشر ملفات الإعدادات، استدعِ الدالة <code dir="ltr">publishes</code> من الدالة <code dir="ltr">boot</code> في الـ service provider:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -127,15 +127,15 @@
 <span class="line"><span class="k1">        __DIR__</span><span class="k0">.</span><span class="k4">'/../config/courier.php'</span><span class="k0"> =></span><span class="k3"> config_path</span><span class="k2">(</span><span class="k4">'courier.php'</span><span class="k2">),</span></span>
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>الآن، عندما ينفّذ مستخدمو حزمتك الأمر <code dir="ltr">vendor:publish</code> من Laravel، سيُنسخ ملفك إلى موقع النشر المحدد. وبعد نشر الإعدادات، يمكن الوصول إلى قيمها مثل أي ملف إعدادات آخر:</p>
+<p>الآن، عندما ينفّذ مستخدمو الـ package الأمر <code dir="ltr">vendor:publish</code> من Laravel، سيُنسخ ملفك إلى موقع النشر المحدد. وبعد نشر الإعدادات، يمكن الوصول إلى قيمها مثل أي ملف إعدادات آخر:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k3"> config</span><span class="k2">(</span><span class="k4">'courier.option'</span><span class="k2">);</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يجب ألا تعرّف دوالًا مغلقة (closures) في ملفات الإعدادات، إذ لا يمكن تسلسلها (serialize) على نحو صحيح عندما ينفّذ المستخدمون أمر Artisan المسمّى <code dir="ltr">config:cache</code>.</p>
+<p>يجب ألا تعرّف closures في ملفات الإعدادات، إذ لا يمكن عمل serialization لها على نحو صحيح عندما ينفّذ المستخدمون أمر Artisan المسمّى <code dir="ltr">config:cache</code>.</p>
 </div>
 
-<h4 id="default-package-configuration">الإعدادات الافتراضية للحزمة<a class="anchor" href="#default-package-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك أيضًا دمج ملف إعدادات حزمتك مع النسخة المنشورة في التطبيق. يتيح هذا لمستخدميك تعريف الخيارات التي يريدون تجاوزها فقط في النسخة المنشورة من ملف الإعدادات. ولدمج قيم ملف الإعدادات، استخدم التابع <code dir="ltr">mergeConfigFrom</code> داخل التابع <code dir="ltr">register</code> في مزوّد الخدمة.</p>
-<p>يقبل التابع <code dir="ltr">mergeConfigFrom</code> مسار ملف إعدادات حزمتك وسيطًا أول، واسم نسخة التطبيق من ملف الإعدادات وسيطًا ثانيًا:</p>
+<h4 id="default-package-configuration">الإعدادات الافتراضية للـ package<a class="anchor" href="#default-package-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك أيضًا دمج ملف إعدادات الـ package مع النسخة المنشورة في التطبيق. يتيح هذا لمستخدميك تعريف الخيارات التي يريدون تجاوزها (override) فقط في النسخة المنشورة من ملف الإعدادات. ولدمج قيم ملف الإعدادات، استخدم الدالة <code dir="ltr">mergeConfigFrom</code> داخل الدالة <code dir="ltr">register</code> في الـ service provider.</p>
+<p>تقبل الدالة <code dir="ltr">mergeConfigFrom</code> مسار ملف إعدادات الـ package وسيطًا (argument) أول، واسم نسخة التطبيق من ملف الإعدادات وسيطًا ثانيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Register any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -146,11 +146,11 @@
 <span class="line"><span class="k2">    );</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يدمج هذا التابع المستوى الأول فقط من مصفوفة الإعدادات. وإذا عرّف مستخدموك جزءًا فقط من مصفوفة إعدادات متعددة الأبعاد، فلن تُدمج الخيارات الناقصة.</p>
+<p>تدمج هذه الدالة المستوى الأول فقط من مصفوفة (array) الإعدادات. وإذا عرّف مستخدموك جزءًا فقط من مصفوفة إعدادات متعددة الأبعاد، فلن تُدمج الخيارات الناقصة.</p>
 </div>
 
-<h3 id="routes">المسارات<a class="anchor" href="#routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كانت حزمتك تحتوي على مسارات، فيمكنك تحميلها باستخدام التابع <code dir="ltr">loadRoutesFrom</code>. يحدد هذا التابع تلقائيًا ما إذا كانت مسارات التطبيق مخزّنة مؤقتًا، ولن يحمّل ملف مساراتك إذا كانت المسارات قد خُزّنت مؤقتًا بالفعل:</p>
+<h3 id="routes">الـ routes<a class="anchor" href="#routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان الـ package يحتوي على routes، فيمكنك تحميلها باستخدام الدالة <code dir="ltr">loadRoutesFrom</code>. تحدد هذه الدالة تلقائيًا ما إذا كانت الـ routes الخاصة بالتطبيق محفوظة في الـ cache، ولن تحمّل ملف الـ routes إذا كانت الـ routes قد حُفظت في الـ cache بالفعل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -159,8 +159,8 @@
 <span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">loadRoutesFrom</span><span class="k2">(</span><span class="k1">__DIR__</span><span class="k0">.</span><span class="k4">'/../routes/web.php'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="migrations">التهجيرات<a class="anchor" href="#migrations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كانت حزمتك تحتوي على <a href="/php-docs-ar/docs/migrations/">تهجيرات قاعدة البيانات</a>، فيمكنك استخدام التابع <code dir="ltr">publishesMigrations</code> لإبلاغ Laravel بأن المجلد أو الملف المعطى يحتوي على تهجيرات. وعندما ينشر Laravel التهجيرات، سيحدّث تلقائيًا الطابع الزمني (timestamp) في أسماء ملفاتها ليعكس التاريخ والوقت الحاليين:</p>
+<h3 id="migrations">الـ migrations<a class="anchor" href="#migrations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان الـ package يحتوي على <a href="/php-docs-ar/docs/migrations/">الـ migrations الخاصة بقاعدة البيانات</a>، فيمكنك استخدام الدالة <code dir="ltr">publishesMigrations</code> لإبلاغ Laravel بأن المجلد أو الملف المعطى يحتوي على migrations. وعندما ينشر Laravel الـ migrations، سيحدّث تلقائيًا الطابع الزمني (timestamp) في أسماء ملفاتها ليعكس التاريخ والوقت الحاليين:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -172,7 +172,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="language-files">ملفات اللغة<a class="anchor" href="#language-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كانت حزمتك تحتوي على <a href="/php-docs-ar/docs/localization/">ملفات لغة</a>، فيمكنك استخدام التابع <code dir="ltr">loadTranslationsFrom</code> لإبلاغ Laravel بكيفية تحميلها. فمثلًا، إذا كان اسم حزمتك <code dir="ltr">courier</code>، فأضف الشيفرة التالية إلى التابع <code dir="ltr">boot</code> في مزوّد الخدمة:</p>
+<p>إذا كان الـ package يحتوي على <a href="/php-docs-ar/docs/localization/">ملفات لغة</a>، فيمكنك استخدام الدالة <code dir="ltr">loadTranslationsFrom</code> لإبلاغ Laravel بكيفية تحميلها. فمثلًا، إذا كان اسم الـ package هو <code dir="ltr">courier</code>، فأضف الشيفرة التالية إلى الدالة <code dir="ltr">boot</code> في الـ service provider:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -180,9 +180,9 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">loadTranslationsFrom</span><span class="k2">(</span><span class="k1">__DIR__</span><span class="k0">.</span><span class="k4">'/../lang'</span><span class="k2">, </span><span class="k4">'courier'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يُشار إلى نصوص ترجمة الحزمة باستخدام الصيغة <code dir="ltr">package::file.line</code>. وهكذا يمكنك تحميل النص <code dir="ltr">welcome</code> من حزمة <code dir="ltr">courier</code> من الملف <code dir="ltr">messages</code> على النحو التالي:</p>
+<p>يُشار إلى نصوص ترجمة الـ package باستخدام الصياغة <code dir="ltr">package::file.line</code>. وهكذا يمكنك تحميل النص <code dir="ltr">welcome</code> من الـ package <code dir="ltr">courier</code> من الملف <code dir="ltr">messages</code> على النحو التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">echo</span><span class="k3"> trans</span><span class="k2">(</span><span class="k4">'courier::messages.welcome'</span><span class="k2">);</span></span></code></pre></div>
-<p>يمكنك تسجيل ملفات ترجمة JSON لحزمتك باستخدام التابع <code dir="ltr">loadJsonTranslationsFrom</code>. يقبل هذا التابع مسار المجلد الذي يحتوي على ملفات ترجمة JSON الخاصة بحزمتك:</p>
+<p>يمكنك تسجيل ملفات ترجمة JSON للـ package باستخدام الدالة <code dir="ltr">loadJsonTranslationsFrom</code>. تقبل هذه الدالة مسار المجلد الذي يحتوي على ملفات ترجمة JSON الخاصة بالـ package:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -192,7 +192,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h4 id="publishing-language-files">نشر ملفات اللغة<a class="anchor" href="#publishing-language-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت نشر ملفات لغة حزمتك إلى المجلد <code dir="ltr">lang/vendor</code> في التطبيق، فيمكنك استخدام التابع <code dir="ltr">publishes</code> في مزوّد الخدمة. يقبل التابع <code dir="ltr">publishes</code> مصفوفة من مسارات الحزمة ومواقع النشر المطلوبة لها. فمثلًا، لنشر ملفات اللغة الخاصة بحزمة <code dir="ltr">courier</code>، يمكنك فعل التالي:</p>
+<p>إذا أردت نشر ملفات لغة الـ package إلى المجلد <code dir="ltr">lang/vendor</code> في التطبيق، فيمكنك استخدام الدالة <code dir="ltr">publishes</code> في الـ service provider. تقبل الدالة <code dir="ltr">publishes</code> مصفوفة (array) من مسارات الـ package ومواقع النشر المطلوبة لها. فمثلًا، لنشر ملفات اللغة الخاصة بالـ package <code dir="ltr">courier</code>، يمكنك فعل التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -204,10 +204,10 @@
 <span class="line"><span class="k1">        __DIR__</span><span class="k0">.</span><span class="k4">'/../lang'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">langPath</span><span class="k2">(</span><span class="k4">'vendor/courier'</span><span class="k2">),</span></span>
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>الآن، عندما ينفّذ مستخدمو حزمتك أمر Artisan المسمّى <code dir="ltr">vendor:publish</code> من Laravel، ستُنشر ملفات لغة حزمتك إلى موقع النشر المحدد.</p>
+<p>الآن، عندما ينفّذ مستخدمو الـ package أمر Artisan المسمّى <code dir="ltr">vendor:publish</code> من Laravel، ستُنشر ملفات لغة الـ package إلى موقع النشر المحدد.</p>
 
-<h3 id="views">العروض<a class="anchor" href="#views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لتسجيل <a href="/php-docs-ar/docs/views/">عروض (views)</a> حزمتك في Laravel، عليك إبلاغ Laravel بمكان وجودها. يمكنك فعل ذلك باستخدام التابع <code dir="ltr">loadViewsFrom</code> في مزوّد الخدمة. يقبل هذا التابع وسيطين: مسار قوالب العروض، واسم حزمتك. فمثلًا، إذا كان اسم حزمتك <code dir="ltr">courier</code>، فأضف ما يلي إلى التابع <code dir="ltr">boot</code> في مزوّد الخدمة:</p>
+<h3 id="views">الـ views<a class="anchor" href="#views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لتسجيل <a href="/php-docs-ar/docs/views/">الـ views</a> الخاصة بالـ package في Laravel، عليك إبلاغ Laravel بمكان وجودها. يمكنك فعل ذلك باستخدام الدالة <code dir="ltr">loadViewsFrom</code> في الـ service provider. تقبل هذه الدالة وسيطين (argument): مسار الـ view templates، واسم الـ package. فمثلًا، إذا كان اسم الـ package هو <code dir="ltr">courier</code>، فأضف ما يلي إلى الدالة <code dir="ltr">boot</code> في الـ service provider:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -215,16 +215,16 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">loadViewsFrom</span><span class="k2">(</span><span class="k1">__DIR__</span><span class="k0">.</span><span class="k4">'/../resources/views'</span><span class="k2">, </span><span class="k4">'courier'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يُشار إلى عروض الحزمة باستخدام الصيغة <code dir="ltr">package::view</code>. وهكذا، بعد تسجيل مسار العروض في مزوّد الخدمة، يمكنك تحميل العرض <code dir="ltr">dashboard</code> من حزمة <code dir="ltr">courier</code> على النحو التالي:</p>
+<p>يُشار إلى الـ views الخاصة بالـ package باستخدام الصياغة <code dir="ltr">package::view</code>. وهكذا، بعد تسجيل مسار الـ views في الـ service provider، يمكنك تحميل الـ view <code dir="ltr">dashboard</code> من الـ package <code dir="ltr">courier</code> على النحو التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/dashboard'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'courier::dashboard'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h4 id="overriding-package-views">تجاوز عروض الحزمة<a class="anchor" href="#overriding-package-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند استخدام التابع <code dir="ltr">loadViewsFrom</code>، يسجّل Laravel في الواقع موقعين لعروضك: المجلد <code dir="ltr">resources/views/vendor</code> في التطبيق، والمجلد الذي تحدده. فبأخذ حزمة <code dir="ltr">courier</code> مثالًا، سيتحقق Laravel أولًا مما إذا كان المطوّر قد وضع نسخة مخصصة من العرض في المجلد <code dir="ltr">resources/views/vendor/courier</code>. ثم، إن لم يكن العرض قد خُصّص، سيبحث Laravel في مجلد عروض الحزمة الذي حدّدته في استدعاء <code dir="ltr">loadViewsFrom</code>. وهذا يسهّل على مستخدمي الحزمة تخصيص عروضها أو تجاوزها.</p>
+<h4 id="overriding-package-views">تجاوز الـ views الخاصة بالـ package<a class="anchor" href="#overriding-package-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند استخدام الدالة <code dir="ltr">loadViewsFrom</code>، يسجّل Laravel في الواقع موقعين للـ views: المجلد <code dir="ltr">resources/views/vendor</code> في التطبيق، والمجلد الذي تحدده. فبأخذ الـ package <code dir="ltr">courier</code> مثالًا، سيتحقق Laravel أولًا مما إذا كان المطوّر قد وضع نسخة مخصصة من الـ view في المجلد <code dir="ltr">resources/views/vendor/courier</code>. ثم، إن لم يكن الـ view قد خُصّص، سيبحث Laravel في مجلد الـ views الخاص بالـ package الذي حدّدته في استدعاء <code dir="ltr">loadViewsFrom</code>. وهذا يسهّل على مستخدمي الـ package تخصيص الـ views الخاصة به أو تجاوزها (override).</p>
 
-<h4 id="publishing-views">نشر العروض<a class="anchor" href="#publishing-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت إتاحة عروضك للنشر إلى المجلد <code dir="ltr">resources/views/vendor</code> في التطبيق، فيمكنك استخدام التابع <code dir="ltr">publishes</code> في مزوّد الخدمة. يقبل التابع <code dir="ltr">publishes</code> مصفوفة من مسارات عروض الحزمة ومواقع النشر المطلوبة لها:</p>
+<h4 id="publishing-views">نشر الـ views<a class="anchor" href="#publishing-views" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت إتاحة الـ views للنشر إلى المجلد <code dir="ltr">resources/views/vendor</code> في التطبيق، فيمكنك استخدام الدالة <code dir="ltr">publishes</code> في الـ service provider. تقبل الدالة <code dir="ltr">publishes</code> مصفوفة (array) من مسارات الـ views الخاصة بالـ package ومواقع النشر المطلوبة لها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap the package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -236,10 +236,10 @@
 <span class="line"><span class="k1">        __DIR__</span><span class="k0">.</span><span class="k4">'/../resources/views'</span><span class="k0"> =></span><span class="k3"> resource_path</span><span class="k2">(</span><span class="k4">'views/vendor/courier'</span><span class="k2">),</span></span>
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>الآن، عندما ينفّذ مستخدمو حزمتك أمر Artisan المسمّى <code dir="ltr">vendor:publish</code> من Laravel، ستُنسخ عروض حزمتك إلى موقع النشر المحدد.</p>
+<p>الآن، عندما ينفّذ مستخدمو الـ package أمر Artisan المسمّى <code dir="ltr">vendor:publish</code> من Laravel، ستُنسخ الـ views الخاصة بالـ package إلى موقع النشر المحدد.</p>
 
-<h3 id="view-components">مكوّنات العروض<a class="anchor" href="#view-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كنت تبني حزمة تستخدم مكوّنات (components) Blade، أو تضع المكوّنات في مجلدات غير تقليدية، فعليك تسجيل صنف المكوّن واسمه المستعار كوسم HTML يدويًا ليعرف Laravel مكان العثور على المكوّن. وينبغي عادةً تسجيل مكوّناتك في التابع <code dir="ltr">boot</code> في مزوّد خدمة حزمتك:</p>
+<h3 id="view-components">الـ view components<a class="anchor" href="#view-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كنت تبني package يستخدم الـ Blade components، أو تضع الـ components في مجلدات غير تقليدية، فعليك تسجيل صنف (class) الـ component واسمه المستعار (alias) كوسم HTML يدويًا ليعرف Laravel مكان العثور على الـ component. وينبغي عادةً تسجيل الـ components في الدالة <code dir="ltr">boot</code> في الـ service provider الخاص بالـ package:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Blade</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> VendorPackage\View\Components\AlertComponent</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -250,11 +250,11 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    Blade</span><span class="k0">::</span><span class="k3">component</span><span class="k2">(</span><span class="k4">'package-alert'</span><span class="k2">, </span><span class="k1">AlertComponent</span><span class="k0">::class</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد تسجيل المكوّن، يمكن تصييره (render) باستخدام اسمه المستعار كوسم:</p>
+<p>بعد تسجيل الـ component، يمكن عمل render له باستخدام اسمه المستعار كوسم:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-package-alert</span><span class="k2">/></span></span></code></pre></div>
 
-<h4 id="autoloading-package-components">التحميل التلقائي لمكوّنات الحزم<a class="anchor" href="#autoloading-package-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>وبدلًا من ذلك، يمكنك استخدام التابع <code dir="ltr">componentNamespace</code> لتحميل أصناف المكوّنات تلقائيًا وفق اصطلاح التسمية. فمثلًا، قد تحتوي حزمة <code dir="ltr">Nightshade</code> على المكوّنين <code dir="ltr">Calendar</code> و<code dir="ltr">ColorPicker</code> الموجودين في مساحة الأسماء <code dir="ltr">Nightshade\Views\Components</code>:</p>
+<h4 id="autoloading-package-components">التحميل التلقائي للـ components الخاصة بالـ packages<a class="anchor" href="#autoloading-package-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>وبدلًا من ذلك، يمكنك استخدام الدالة <code dir="ltr">componentNamespace</code> لتحميل أصناف (class) الـ components تلقائيًا وفق اصطلاح التسمية. فمثلًا، قد يحتوي الـ package <code dir="ltr">Nightshade</code> على الـ components <code dir="ltr">Calendar</code> و<code dir="ltr">ColorPicker</code> الموجودة في مساحة الأسماء <code dir="ltr">Nightshade\Views\Components</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Blade</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -264,17 +264,17 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    Blade</span><span class="k0">::</span><span class="k3">componentNamespace</span><span class="k2">(</span><span class="k4">'Nightshade</span><span class="k1">\\</span><span class="k4">Views</span><span class="k1">\\</span><span class="k4">Components'</span><span class="k2">, </span><span class="k4">'nightshade'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>سيتيح هذا استخدام مكوّنات الحزمة عبر مساحة أسماء المزوّد (vendor) باستخدام الصيغة <code dir="ltr">package-name::</code>:</p>
+<p>سيتيح هذا استخدام الـ components الخاصة بالـ package عبر مساحة الأسماء (namespace) الخاصة بالـ vendor باستخدام الصياغة <code dir="ltr">package-name::</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-nightshade::calendar</span><span class="k2"> /></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">x-nightshade::color-picker</span><span class="k2"> /></span></span></code></pre></div>
-<p>سيكتشف Blade تلقائيًا الصنف المرتبط بهذا المكوّن عبر تحويل اسم المكوّن إلى صيغة PascalCase. كما تُدعم المجلدات الفرعية باستخدام صيغة النقاط (dot notation).</p>
+<p>سيكتشف Blade تلقائيًا الصنف المرتبط بهذا الـ component عبر تحويل اسم الـ component إلى صيغة PascalCase. كما تُدعم المجلدات الفرعية باستخدام صيغة النقاط (dot notation).</p>
 
-<h4 id="anonymous-components">المكوّنات المجهولة<a class="anchor" href="#anonymous-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كانت حزمتك تحتوي على مكوّنات مجهولة (anonymous components)، فيجب وضعها داخل مجلد <code dir="ltr">components</code> في مجلد «views» الخاص بحزمتك (كما يحدّده <a href="#views">التابع loadViewsFrom</a>). عندها يمكنك تصييرها بإضافة مساحة أسماء عروض الحزمة بادئةً لاسم المكوّن:</p>
+<h4 id="anonymous-components">الـ components المجهولة<a class="anchor" href="#anonymous-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان الـ package يحتوي على components مجهولة (anonymous)، فيجب وضعها داخل مجلد <code dir="ltr">components</code> في مجلد «views» الخاص بالـ package (كما تحدّده <a href="#views">الدالة loadViewsFrom</a>). عندها يمكنك عمل render لها بإضافة مساحة أسماء (namespace) الـ views الخاصة بالـ package بادئةً لاسم الـ component:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">x-courier::alert</span><span class="k2"> /></span></span></code></pre></div>
 
 <h3 id="about-artisan-command">أمر Artisan المسمّى «about»<a class="anchor" href="#about-artisan-command" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يوفّر أمر Artisan المضمّن <code dir="ltr">about</code> ملخصًا لبيئة التطبيق وإعداداته. ويمكن للحزم إدراج معلومات إضافية في مخرجات هذا الأمر عبر الصنف <code dir="ltr">AboutCommand</code>. وتُضاف هذه المعلومات عادةً من التابع <code dir="ltr">boot</code> في مزوّد خدمة حزمتك:</p>
+<p>يوفّر أمر Artisan المضمّن <code dir="ltr">about</code> ملخصًا لبيئة التطبيق وإعداداته. ويمكن للـ packages إدراج معلومات إضافية في مخرجات هذا الأمر عبر الصنف <code dir="ltr">AboutCommand</code>. وتُضاف هذه المعلومات عادةً من الدالة <code dir="ltr">boot</code> في الـ service provider الخاص بالـ package:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Console\AboutCommand</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -286,7 +286,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h2 id="commands">الأوامر<a class="anchor" href="#commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>لتسجيل أوامر Artisan الخاصة بحزمتك في Laravel، يمكنك استخدام التابع <code dir="ltr">commands</code>. يتوقع هذا التابع مصفوفة من أسماء أصناف الأوامر. وبعد تسجيل الأوامر، يمكنك تنفيذها باستخدام <a href="/php-docs-ar/docs/artisan/">واجهة Artisan لسطر الأوامر</a>:</p>
+<p>لتسجيل أوامر Artisan الخاصة بالـ package في Laravel، يمكنك استخدام الدالة <code dir="ltr">commands</code>. تتوقع هذه الدالة مصفوفة (array) من أسماء أصناف (class) الأوامر. وبعد تسجيل الأوامر، يمكنك تنفيذها باستخدام <a href="/php-docs-ar/docs/artisan/" dir="ltr">Artisan CLI</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Courier\Console\Commands\InstallCommand</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Courier\Console\Commands\NetworkCommand</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -304,7 +304,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="optimize-commands">أوامر التحسين<a class="anchor" href="#optimize-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يخزّن <a href="/php-docs-ar/docs/deployment/#optimization">أمر التحسين (optimize)</a> في Laravel إعدادات التطبيق وأحداثه ومساراته وعروضه مؤقتًا. وباستخدام التابع <code dir="ltr">optimizes</code> يمكنك تسجيل أوامر Artisan الخاصة بحزمتك التي ينبغي استدعاؤها عند تنفيذ الأمرين <code dir="ltr">optimize</code> و<code dir="ltr">optimize:clear</code>:</p>
+<p>يحفظ <a href="/php-docs-ar/docs/deployment/#optimization">أمر التحسين (optimize)</a> في Laravel إعدادات التطبيق والأحداث (event) والـ routes والـ views الخاصة به في الـ cache. وباستخدام الدالة <code dir="ltr">optimizes</code> يمكنك تسجيل أوامر Artisan الخاصة بالـ package التي ينبغي استدعاؤها عند تنفيذ الأمرين <code dir="ltr">optimize</code> و<code dir="ltr">optimize:clear</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -319,7 +319,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="reload-commands">أوامر إعادة التحميل<a class="anchor" href="#reload-commands" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>ينهي <a href="/php-docs-ar/docs/deployment/#reloading-services">أمر إعادة التحميل (reload)</a> في Laravel أي خدمات قيد التشغيل ليعيد مراقب العمليات في النظام تشغيلها تلقائيًا. وباستخدام التابع <code dir="ltr">reloads</code> يمكنك تسجيل أوامر Artisan الخاصة بحزمتك التي ينبغي استدعاؤها عند تنفيذ الأمر <code dir="ltr">reload</code>:</p>
+<p>ينهي <a href="/php-docs-ar/docs/deployment/#reloading-services">أمر إعادة التحميل (reload)</a> في Laravel أي خدمات قيد التشغيل ليعيد مراقب العمليات في النظام تشغيلها تلقائيًا. وباستخدام الدالة <code dir="ltr">reloads</code> يمكنك تسجيل أوامر Artisan الخاصة بالـ package التي ينبغي استدعاؤها عند تنفيذ الأمر <code dir="ltr">reload</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -331,7 +331,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h2 id="public-assets">الأصول العامة<a class="anchor" href="#public-assets" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>قد تحتوي حزمتك على أصول (assets) مثل JavaScript وCSS والصور. ولنشر هذه الأصول إلى المجلد <code dir="ltr">public</code> في التطبيق، استخدم التابع <code dir="ltr">publishes</code> في مزوّد الخدمة. وفي هذا المثال سنضيف أيضًا وسم مجموعة أصول باسم <code dir="ltr">public</code>، يمكن استخدامه لنشر مجموعات الأصول المترابطة بسهولة:</p>
+<p>قد يحتوي الـ package على أصول (asset) مثل JavaScript وCSS والصور. ولنشر هذه الأصول إلى المجلد <code dir="ltr">public</code> في التطبيق، استخدم الدالة <code dir="ltr">publishes</code> في الـ service provider. وفي هذا المثال سنضيف أيضًا وسم مجموعة أصول باسم <code dir="ltr">public</code>، يمكن استخدامه لنشر مجموعات الأصول المترابطة بسهولة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -341,11 +341,11 @@
 <span class="line"><span class="k1">        __DIR__</span><span class="k0">.</span><span class="k4">'/../public'</span><span class="k0"> =></span><span class="k3"> public_path</span><span class="k2">(</span><span class="k4">'vendor/courier'</span><span class="k2">),</span></span>
 <span class="line"><span class="k2">    ], </span><span class="k4">'public'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>الآن، عندما ينفّذ مستخدمو حزمتك الأمر <code dir="ltr">vendor:publish</code>، ستُنسخ أصولك إلى موقع النشر المحدد. ولأن المستخدمين سيحتاجون عادةً إلى الكتابة فوق الأصول في كل مرة تُحدَّث فيها الحزمة، يمكنهم استخدام الراية (flag) <code dir="ltr">--force</code>:</p>
+<p>الآن، عندما ينفّذ مستخدمو الـ package الأمر <code dir="ltr">vendor:publish</code>، ستُنسخ أصولك إلى موقع النشر المحدد. ولأن المستخدمين سيحتاجون عادةً إلى الكتابة فوق الأصول في كل مرة يُحدَّث فيها الـ package، يمكنهم استخدام خيار سطر الأوامر <code dir="ltr">--force</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --tag=public</span><span class="k1"> --force</span></span></code></pre></div>
 
 <h2 id="publishing-file-groups">نشر مجموعات الملفات<a class="anchor" href="#publishing-file-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>قد ترغب في نشر مجموعات من أصول الحزمة ومواردها، كلٌّ على حدة. فمثلًا، قد تريد السماح لمستخدميك بنشر ملفات إعدادات حزمتك دون إجبارهم على نشر أصولها. ويمكنك فعل ذلك بـ«وسمها» (tagging) عند استدعاء التابع <code dir="ltr">publishes</code> من مزوّد خدمة الحزمة. فمثلًا، لنستخدم الوسوم لتعريف مجموعتي نشر لحزمة <code dir="ltr">courier</code> (هما <code dir="ltr">courier-config</code> و<code dir="ltr">courier-migrations</code>) في التابع <code dir="ltr">boot</code> في مزوّد خدمة الحزمة:</p>
+<p>قد ترغب في نشر مجموعات من أصول الـ package ومواردها، كلٌّ على حدة. فمثلًا، قد تريد السماح لمستخدميك بنشر ملفات إعدادات الـ package دون إجبارهم على نشر أصوله. ويمكنك فعل ذلك بـ«وسمها» (tagging) عند استدعاء الدالة <code dir="ltr">publishes</code> من الـ service provider الخاص بالـ package. فمثلًا، لنستخدم الوسوم لتعريف مجموعتي نشر للـ package <code dir="ltr">courier</code> (هما <code dir="ltr">courier-config</code> و<code dir="ltr">courier-migrations</code>) في الدالة <code dir="ltr">boot</code> في الـ service provider الخاص بالـ package:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any package services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -361,7 +361,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <p>الآن يمكن لمستخدميك نشر هذه المجموعات كلٌّ على حدة بالإشارة إلى وسمها عند تنفيذ الأمر <code dir="ltr">vendor:publish</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --tag=courier-config</span></span></code></pre></div>
-<p>ويمكن لمستخدميك أيضًا نشر جميع الملفات القابلة للنشر التي يعرّفها مزوّد خدمة حزمتك باستخدام الراية <code dir="ltr">--provider</code>:</p>
+<p>ويمكن لمستخدميك أيضًا نشر جميع الملفات القابلة للنشر التي يعرّفها الـ service provider الخاص بالـ package باستخدام خيار سطر الأوامر <code dir="ltr">--provider</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --provider=</span><span class="k4">"Your\Package\ServiceProvider"</span></span></code></pre></div>
 </article>
 <nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/notifications/"><small>السابق</small>الإشعارات</a><a class="next" href="/php-docs-ar/docs/processes/"><small>التالي</small>العمليات</a></nav>
@@ -369,20 +369,20 @@
 <nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
 <li><a href="#introduction">مقدمة</a>
 <ul>
-<li><a href="#creating-a-package">إنشاء حزمة</a></li>
-<li><a href="#a-note-on-facades">ملاحظة حول الواجهات الساكنة</a></li>
+<li><a href="#creating-a-package">إنشاء package</a></li>
+<li><a href="#a-note-on-facades">ملاحظة حول الـ facades</a></li>
 </ul>
 </li>
-<li><a href="#package-discovery">اكتشاف الحزم</a></li>
-<li><a href="#service-providers">مزوّدو الخدمات</a></li>
+<li><a href="#package-discovery">اكتشاف الـ packages</a></li>
+<li><a href="#service-providers">الـ service providers</a></li>
 <li><a href="#resources">الموارد</a>
 <ul>
 <li><a href="#configuration">الإعدادات</a></li>
-<li><a href="#routes">المسارات</a></li>
-<li><a href="#migrations">التهجيرات</a></li>
+<li><a href="#routes">الـ routes</a></li>
+<li><a href="#migrations">الـ migrations</a></li>
 <li><a href="#language-files">ملفات اللغة</a></li>
-<li><a href="#views">العروض</a></li>
-<li><a href="#view-components">مكوّنات العروض</a></li>
+<li><a href="#views">الـ views</a></li>
+<li><a href="#view-components">الـ view components</a></li>
 <li><a href="#about-artisan-command">أمر Artisan المسمّى «about»</a></li>
 </ul>
 </li>
@@ -398,7 +398,7 @@
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

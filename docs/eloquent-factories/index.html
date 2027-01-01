@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eloquent: المصانع (Factories) | توثيق Laravel بالعربية</title>
-<meta name="description" content="عند اختبار تطبيقك أو بذر قاعدة بياناتك (seeding)، قد تحتاج إلى إدراج بعض السجلات في قاعدة بياناتك. وبدلًا من تحديد قيمة كل عمود يدويًا، يتيح لك Laravel تعريف مجموعة من…">
+<title>Eloquent: الـ factories | توثيق Laravel بالعربية</title>
+<meta name="description" content="عند اختبار تطبيقك أو عمل seeding لقاعدة بياناتك، قد تحتاج إلى إدراج بعض السجلات في قاعدة بياناتك. وبدلًا من تحديد قيمة كل عمود يدويًا، يتيح لك Laravel تعريف مجموعة من…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/eloquent-factories/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/eloquent-factories/">
-<meta property="og:title" content="Eloquent: المصانع (Factories) | توثيق Laravel بالعربية">
-<meta property="og:description" content="عند اختبار تطبيقك أو بذر قاعدة بياناتك (seeding)، قد تحتاج إلى إدراج بعض السجلات في قاعدة بياناتك. وبدلًا من تحديد قيمة كل عمود يدويًا، يتيح لك Laravel تعريف مجموعة من…">
+<meta property="og:title" content="Eloquent: الـ factories | توثيق Laravel بالعربية">
+<meta property="og:description" content="عند اختبار تطبيقك أو عمل seeding لقاعدة بياناتك، قد تحتاج إلى إدراج بعض السجلات في قاعدة بياناتك. وبدلًا من تحديد قيمة كل عمود يدويًا، يتيح لك Laravel تعريف مجموعة من…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,35 +28,35 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details open><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/" aria-current="page">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details open><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/" aria-current="page">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore><bdi dir="ltr">Eloquent ORM</bdi></p>
 <article data-pagefind-body data-pagefind-meta="section:Eloquent ORM">
-<h1>Eloquent: المصانع (Factories)</h1>
+<h1>Eloquent: الـ factories</h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
-<li><a href="#defining-model-factories">تعريف مصانع النماذج</a>
+<li><a href="#defining-model-factories">تعريف الـ model factories</a>
 <ul>
-<li><a href="#generating-factories">توليد المصانع</a></li>
-<li><a href="#factory-states">حالات المصنع</a></li>
-<li><a href="#factory-callbacks">دوال رد النداء في المصنع</a></li>
+<li><a href="#generating-factories">توليد الـ factories</a></li>
+<li><a href="#factory-states">حالات الـ factory</a></li>
+<li><a href="#factory-callbacks">الـ callbacks في الـ factory</a></li>
 </ul>
 </li>
-<li><a href="#creating-models-using-factories">إنشاء النماذج باستخدام المصانع</a>
+<li><a href="#creating-models-using-factories">إنشاء الـ models باستخدام الـ factories</a>
 <ul>
-<li><a href="#instantiating-models">إنشاء نسخ من النماذج</a></li>
-<li><a href="#persisting-models">حفظ النماذج</a></li>
-<li><a href="#sequences">التسلسلات (Sequences)</a></li>
+<li><a href="#instantiating-models">إنشاء نسخ من الـ models</a></li>
+<li><a href="#persisting-models">حفظ الـ models</a></li>
+<li><a href="#sequences">التسلسلات</a></li>
 </ul>
 </li>
-<li><a href="#factory-relationships">العلاقات في المصانع</a>
+<li><a href="#factory-relationships">العلاقات في الـ factories</a>
 <ul>
-<li><a href="#has-many-relationships">علاقات واحد إلى متعدد (Has Many)</a></li>
-<li><a href="#belongs-to-relationships">علاقات الانتماء (Belongs To)</a></li>
-<li><a href="#many-to-many-relationships">علاقات متعدد إلى متعدد</a></li>
-<li><a href="#polymorphic-relationships">العلاقات متعددة الأشكال</a></li>
-<li><a href="#defining-relationships-within-factories">تعريف العلاقات داخل المصانع</a></li>
-<li><a href="#recycling-an-existing-model-for-relationships">إعادة استخدام نموذج موجود في العلاقات</a></li>
+<li><a href="#has-many-relationships">علاقات has many</a></li>
+<li><a href="#belongs-to-relationships">علاقات belongs to</a></li>
+<li><a href="#many-to-many-relationships">علاقات many to many</a></li>
+<li><a href="#polymorphic-relationships">علاقات polymorphic</a></li>
+<li><a href="#defining-relationships-within-factories">تعريف العلاقات داخل الـ factories</a></li>
+<li><a href="#recycling-an-existing-model-for-relationships">إعادة استخدام model موجود في العلاقات</a></li>
 </ul>
 </li>
 </ul></details>
@@ -64,8 +64,8 @@
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>عند اختبار تطبيقك أو بذر قاعدة بياناتك (seeding)، قد تحتاج إلى إدراج بعض السجلات في قاعدة بياناتك. وبدلًا من تحديد قيمة كل عمود يدويًا، يتيح لك Laravel تعريف مجموعة من السمات الافتراضية لكل نموذج من <a href="/php-docs-ar/docs/eloquent/">نماذج Eloquent</a> باستخدام مصانع النماذج (model factories).</p>
-<p>للاطلاع على مثال لكتابة مصنع، ألقِ نظرة على الملف <code dir="ltr">database/factories/UserFactory.php</code> في تطبيقك. يأتي هذا المصنع مع جميع تطبيقات Laravel الجديدة، ويحتوي على تعريف المصنع التالي:</p>
+<p>عند اختبار تطبيقك أو عمل seeding لقاعدة بياناتك، قد تحتاج إلى إدراج بعض السجلات في قاعدة بياناتك. وبدلًا من تحديد قيمة كل عمود يدويًا، يتيح لك Laravel تعريف مجموعة من السمات (attribute) الافتراضية لكل <a href="/php-docs-ar/docs/eloquent/" dir="ltr">Eloquent model</a> باستخدام الـ model factories.</p>
+<p>للاطلاع على مثال لكتابة factory، ألقِ نظرة على الملف <code dir="ltr">database/factories/UserFactory.php</code> في تطبيقك. يأتي هذا الـ factory مع جميع تطبيقات Laravel الجديدة، ويحتوي على تعريف الـ factory التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">namespace</span><span class="k3"> Database\Factories</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Factories\Factory</span><span class="k2">;</span></span>
@@ -108,22 +108,22 @@
 <span class="line"><span class="k2">        ]);</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>كما ترى، المصانع في أبسط صورها أصناف توسّع صنف المصنع الأساسي في Laravel وتعرّف التابع <code dir="ltr">definition</code>. يُرجع التابع <code dir="ltr">definition</code> مجموعة قيم السمات الافتراضية التي ينبغي تطبيقها عند إنشاء نموذج باستخدام المصنع.</p>
-<p>وعبر الدالة المساعدة <code dir="ltr">fake</code>، تستطيع المصانع الوصول إلى مكتبة PHP المسماة <a href="https://github.com/FakerPHP/Faker" dir="ltr">Faker</a>، التي تتيح لك توليد أنواع مختلفة من البيانات العشوائية بسهولة لأغراض الاختبار والبذر.</p>
+<p>كما ترى، الـ factories في أبسط صورها أصناف (class) توسّع صنف الـ factory الأساسي في Laravel وتعرّف الدالة <code dir="ltr">definition</code>. تُرجع الدالة <code dir="ltr">definition</code> مجموعة قيم السمات الافتراضية التي ينبغي تطبيقها عند إنشاء model باستخدام الـ factory.</p>
+<p>وعبر الدالة المساعدة <code dir="ltr">fake</code>، تستطيع الـ factories الوصول إلى مكتبة PHP المسماة <a href="https://github.com/FakerPHP/Faker" dir="ltr">Faker</a>، التي تتيح لك توليد أنواع مختلفة من البيانات العشوائية بسهولة لأغراض الاختبار والـ seeding.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
 <p>يمكنك تغيير اللغة المحلية (locale) لمكتبة Faker في تطبيقك بتحديث الخيار <code dir="ltr">faker_locale</code> في ملف الإعدادات <code dir="ltr">config/app.php</code>.</p>
 </div>
 
-<h2 id="defining-model-factories">تعريف مصانع النماذج<a class="anchor" href="#defining-model-factories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="defining-model-factories">تعريف الـ model factories<a class="anchor" href="#defining-model-factories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h3 id="generating-factories">توليد المصانع<a class="anchor" href="#generating-factories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لإنشاء مصنع، نفّذ <a href="/php-docs-ar/docs/artisan/">أمر Artisan</a> المسمى <code dir="ltr">make:factory</code>:</p>
+<h3 id="generating-factories">توليد الـ factories<a class="anchor" href="#generating-factories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإنشاء factory، نفّذ <a href="/php-docs-ar/docs/artisan/">أمر Artisan</a> المسمى <code dir="ltr">make:factory</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:factory</span><span class="k4"> PostFactory</span></span></code></pre></div>
-<p>سيوضع صنف المصنع الجديد في المجلد <code dir="ltr">database/factories</code>.</p>
+<p>سيوضع صنف (class) الـ factory الجديد في المجلد <code dir="ltr">database/factories</code>.</p>
 
-<h4 id="factory-and-model-discovery-conventions">أعراف اكتشاف النموذج والمصنع<a class="anchor" href="#factory-and-model-discovery-conventions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد تعريف مصانعك، يمكنك استخدام التابع الساكن <code dir="ltr">factory</code> الذي توفّره السمة (trait) <code dir="ltr">Illuminate\Database\Eloquent\Factories\HasFactory</code> لنماذجك، لإنشاء نسخة من المصنع الخاص بذلك النموذج.</p>
-<p>يعتمد التابع <code dir="ltr">factory</code> في السمة (trait) <code dir="ltr">HasFactory</code> على أعراف لتحديد المصنع المناسب للنموذج الذي أُسندت إليه السمة. وتحديدًا، سيبحث التابع عن مصنع في مساحة الأسماء (namespace) <code dir="ltr">Database\Factories</code> يطابق اسم صنفه اسمَ النموذج وينتهي باللاحقة <code dir="ltr">Factory</code>. إذا لم تنطبق هذه الأعراف على تطبيقك أو مصنعك، فيمكنك إضافة سمة PHP (attribute) <code dir="ltr">UseFactory</code> إلى النموذج لتحديد مصنعه يدويًا:</p>
+<h4 id="factory-and-model-discovery-conventions">أعراف اكتشاف الـ model والـ factory<a class="anchor" href="#factory-and-model-discovery-conventions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد تعريف الـ factories، يمكنك استخدام الدالة <code dir="ltr">factory</code> الثابتة (static) التي يوفّرها الـ trait <code dir="ltr">Illuminate\Database\Eloquent\Factories\HasFactory</code> للـ models، لإنشاء نسخة (instance) من الـ factory الخاص بذلك الـ model.</p>
+<p>تعتمد الدالة <code dir="ltr">factory</code> في الـ trait <code dir="ltr">HasFactory</code> على أعراف لتحديد الـ factory المناسب للـ model الذي أُسند إليه الـ trait. وتحديدًا، ستبحث الدالة عن factory في مساحة الأسماء (namespace) <code dir="ltr">Database\Factories</code> يطابق اسم صنفه (class) اسمَ الـ model وينتهي باللاحقة <code dir="ltr">Factory</code>. إذا لم تنطبق هذه الأعراف على تطبيقك أو الـ factory، فيمكنك إضافة سمة PHP <code dir="ltr">UseFactory</code> إلى الـ model لتحديد الـ factory الخاص به يدويًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Attributes\UseFactory</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Database\Factories\Administration\FlightFactory</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -132,7 +132,7 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وبدلًا من ذلك، يمكنك تجاوز (override) التابع <code dir="ltr">newFactory</code> في نموذجك ليُرجع مباشرةً نسخة من المصنع المقابل للنموذج:</p>
+<p>وبدلًا من ذلك، يمكنك تجاوز (override) الدالة <code dir="ltr">newFactory</code> في الـ model ليُرجع مباشرةً نسخة من الـ factory المقابل للـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Database\Factories\Administration\FlightFactory</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -142,7 +142,7 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> FlightFactory</span><span class="k0">::</span><span class="k3">new</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ثم استخدم سمة PHP <code dir="ltr">UseModel</code> في المصنع المقابل لتحديد النموذج:</p>
+<p>ثم استخدم سمة PHP <code dir="ltr">UseModel</code> في الـ factory المقابل لتحديد الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Administration\Flight</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Factories\Attributes\UseModel</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Factories\Factory</span><span class="k2">;</span></span>
@@ -153,9 +153,9 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="factory-states">حالات المصنع<a class="anchor" href="#factory-states" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تتيح لك توابع معالجة الحالة (state) تعريف تعديلات منفصلة يمكن تطبيقها على مصانع نماذجك بأي تركيبة. فمثلًا، قد يحتوي المصنع <code dir="ltr">Database\Factories\UserFactory</code> على تابع حالة باسم <code dir="ltr">suspended</code> يعدّل إحدى قيم السمات الافتراضية.</p>
-<p>عادةً تستدعي توابع تحويل الحالة التابع <code dir="ltr">state</code> الذي يوفّره صنف المصنع الأساسي في Laravel. يقبل التابع <code dir="ltr">state</code> دالة مغلقة (closure) تستقبل مصفوفة السمات الخام المعرّفة للمصنع، ويجب أن تُرجع مصفوفة بالسمات المراد تعديلها:</p>
+<h3 id="factory-states">حالات الـ factory<a class="anchor" href="#factory-states" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تتيح لك دوال معالجة الحالة (state) تعريف تعديلات منفصلة يمكن تطبيقها على الـ model factories بأي تركيبة. فمثلًا، قد يحتوي الـ factory <code dir="ltr">Database\Factories\UserFactory</code> على دالة حالة باسم <code dir="ltr">suspended</code> تعدّل إحدى قيم السمات (attribute) الافتراضية.</p>
+<p>عادةً تستدعي دوال تحويل الحالة الدالة <code dir="ltr">state</code> التي يوفّرها صنف (class) الـ factory الأساسي في Laravel. تقبل الدالة <code dir="ltr">state</code> closure يستقبل مصفوفة (array) السمات الخام المعرّفة للـ factory، ويجب أن يُرجع مصفوفة بالسمات المراد تعديلها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Factories\Factory</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -170,14 +170,14 @@
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="trashed-state">حالة «المحذوف» (Trashed)<a class="anchor" href="#trashed-state" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كان نموذج Eloquent لديك يدعم <a href="/php-docs-ar/docs/eloquent/#soft-deleting">الحذف الناعم</a> (soft delete)، فيمكنك استدعاء تابع الحالة المضمّن <code dir="ltr">trashed</code> للإشارة إلى أن النموذج المُنشأ ينبغي أن يكون «محذوفًا حذفًا ناعمًا» منذ البداية. ولا تحتاج إلى تعريف الحالة <code dir="ltr">trashed</code> يدويًا، إذ هي متاحة تلقائيًا لجميع المصانع:</p>
+<h4 id="trashed-state">حالة «trashed»<a class="anchor" href="#trashed-state" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان Eloquent model يدعم <a href="/php-docs-ar/docs/eloquent/#soft-deleting">الـ soft delete</a>، فيمكنك استدعاء دالة الحالة (state) المضمّنة <code dir="ltr">trashed</code> للإشارة إلى أن الـ model المُنشأ ينبغي أن يكون «soft deleted» منذ البداية. ولا تحتاج إلى تعريف الحالة <code dir="ltr">trashed</code> يدويًا، إذ هي متاحة تلقائيًا لجميع الـ factories:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">trashed</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h3 id="factory-callbacks">دوال رد النداء في المصنع<a class="anchor" href="#factory-callbacks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تُسجَّل دوال رد النداء (callbacks) الخاصة بالمصنع باستخدام التابعين <code dir="ltr">afterMaking</code> و<code dir="ltr">afterCreating</code>، وتتيح لك تنفيذ مهام إضافية بعد إنشاء النموذج في الذاكرة (making) أو بعد إنشائه وحفظه (creating). ينبغي أن تسجّل دوال رد النداء هذه بتعريف التابع <code dir="ltr">configure</code> في صنف المصنع. وسيستدعي Laravel هذا التابع تلقائيًا عند إنشاء نسخة من المصنع:</p>
+<h3 id="factory-callbacks">الـ callbacks في الـ factory<a class="anchor" href="#factory-callbacks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تُسجَّل الـ callbacks الخاصة بالـ factory باستخدام الدالتين <code dir="ltr">afterMaking</code> و<code dir="ltr">afterCreating</code>، وتتيح لك تنفيذ مهام إضافية بعد إنشاء الـ model في الذاكرة (making) أو بعد إنشائه وحفظه (creating). ينبغي أن تسجّل هذه الـ callbacks بتعريف الدالة <code dir="ltr">configure</code> في صنف (class) الـ factory. وسيستدعي Laravel هذه الدالة تلقائيًا عند إنشاء نسخة (instance) من الـ factory:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">namespace</span><span class="k3"> Database\Factories</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
@@ -199,7 +199,7 @@
 <span class="line"></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ويمكنك أيضًا تسجيل دوال رد النداء الخاصة بالمصنع داخل توابع الحالة لتنفيذ مهام إضافية خاصة بحالة معينة:</p>
+<p>ويمكنك أيضًا تسجيل الـ callbacks الخاصة بالـ factory داخل دوال الحالة (state) لتنفيذ مهام إضافية خاصة بحالة معينة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Factories\Factory</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -219,35 +219,35 @@
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="creating-models-using-factories">إنشاء النماذج باستخدام المصانع<a class="anchor" href="#creating-models-using-factories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="creating-models-using-factories">إنشاء الـ models باستخدام الـ factories<a class="anchor" href="#creating-models-using-factories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h3 id="instantiating-models">إنشاء نسخ من النماذج<a class="anchor" href="#instantiating-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بعد تعريف مصانعك، يمكنك استخدام التابع الساكن <code dir="ltr">factory</code> الذي توفّره السمة (trait) <code dir="ltr">Illuminate\Database\Eloquent\Factories\HasFactory</code> لنماذجك، لإنشاء نسخة من المصنع الخاص بذلك النموذج. لنلقِ نظرة على بعض أمثلة إنشاء النماذج. أولًا، سنستخدم التابع <code dir="ltr">make</code> لإنشاء نماذج دون حفظها في قاعدة البيانات:</p>
+<h3 id="instantiating-models">إنشاء نسخ من الـ models<a class="anchor" href="#instantiating-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد تعريف الـ factories، يمكنك استخدام الدالة <code dir="ltr">factory</code> الثابتة (static) التي يوفّرها الـ trait <code dir="ltr">Illuminate\Database\Eloquent\Factories\HasFactory</code> للـ models، لإنشاء نسخة (instance) من الـ factory الخاص بذلك الـ model. لنلقِ نظرة على بعض أمثلة إنشاء الـ models. أولًا، سنستخدم الدالة <code dir="ltr">make</code> لإنشاء models دون حفظها في قاعدة البيانات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">make</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك إنشاء مجموعة (collection) من عدة نماذج باستخدام التابع <code dir="ltr">count</code>:</p>
+<p>ويمكنك إنشاء collection من عدة models باستخدام الدالة <code dir="ltr">count</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">count</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span><span class="k0">-></span><span class="k3">make</span><span class="k2">();</span></span></code></pre></div>
 
 <h4 id="applying-states">تطبيق الحالات<a class="anchor" href="#applying-states" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك أيضًا تطبيق أي من <a href="#factory-states">الحالات</a> على النماذج. وإذا أردت تطبيق عدة تحويلات حالة على النماذج، فيمكنك ببساطة استدعاء توابع تحويل الحالة مباشرةً:</p>
+<p>يمكنك أيضًا تطبيق أي من <a href="#factory-states">الحالات (state)</a> على الـ models. وإذا أردت تطبيق عدة تحويلات حالة على الـ models، فيمكنك ببساطة استدعاء دوال تحويل الحالة مباشرةً:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">count</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">suspended</span><span class="k2">()</span><span class="k0">-></span><span class="k3">make</span><span class="k2">();</span></span></code></pre></div>
 
 <h4 id="overriding-attributes">تجاوز السمات<a class="anchor" href="#overriding-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تجاوز بعض القيم الافتراضية لنماذجك، فيمكنك تمرير مصفوفة قيم إلى التابع <code dir="ltr">make</code>. ستُستبدل السمات المحددة فقط، بينما تبقى بقية السمات على قيمها الافتراضية كما حددها المصنع:</p>
+<p>إذا أردت تجاوز (override) بعض القيم الافتراضية للـ models، فيمكنك تمرير مصفوفة (array) قيم إلى الدالة <code dir="ltr">make</code>. ستُستبدل السمات (attribute) المحددة فقط، بينما تبقى بقية السمات على قيمها الافتراضية كما حددها الـ factory:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">make</span><span class="k2">([</span></span>
 <span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Abigail Otwell'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]);</span></span></code></pre></div>
-<p>وبدلًا من ذلك، يمكن استدعاء التابع <code dir="ltr">state</code> مباشرةً على نسخة المصنع لتنفيذ تحويل حالة ضمن السطر نفسه:</p>
+<p>وبدلًا من ذلك، يمكن استدعاء الدالة <code dir="ltr">state</code> مباشرةً على نسخة (instance) الـ factory لتنفيذ تحويل حالة (state) ضمن السطر نفسه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">state</span><span class="k2">([</span></span>
 <span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Abigail Otwell'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">make</span><span class="k2">();</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>تُعطَّل <a href="/php-docs-ar/docs/eloquent/#mass-assignment">حماية الإسناد الجماعي</a> تلقائيًا عند إنشاء النماذج باستخدام المصانع.</p>
+<p>تُعطَّل <a href="/php-docs-ar/docs/eloquent/#mass-assignment">حماية الـ mass assignment</a> تلقائيًا عند إنشاء الـ models باستخدام الـ factories.</p>
 </div>
 
-<h3 id="persisting-models">حفظ النماذج<a class="anchor" href="#persisting-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>ينشئ التابع <code dir="ltr">create</code> نسخًا من النماذج ويحفظها في قاعدة البيانات باستخدام التابع <code dir="ltr">save</code> في Eloquent:</p>
+<h3 id="persisting-models">حفظ الـ models<a class="anchor" href="#persisting-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تنشئ الدالة <code dir="ltr">create</code> نسخًا (instance) من الـ models وتحفظها في قاعدة البيانات باستخدام الدالة <code dir="ltr">save</code> في Eloquent:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// Create a single App\Models\User instance...</span></span>
@@ -255,13 +255,13 @@
 <span class="line"></span>
 <span class="line"><span class="k5">// Create three App\Models\User instances...</span></span>
 <span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">count</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك تجاوز سمات النموذج الافتراضية في المصنع بتمرير مصفوفة سمات إلى التابع <code dir="ltr">create</code>:</p>
+<p>ويمكنك تجاوز (override) سمات (attribute) الـ model الافتراضية في الـ factory بتمرير مصفوفة (array) سمات إلى الدالة <code dir="ltr">create</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">([</span></span>
 <span class="line"><span class="k4">    'name'</span><span class="k0"> =></span><span class="k4"> 'Abigail'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]);</span></span></code></pre></div>
 
-<h3 id="sequences">التسلسلات (Sequences)<a class="anchor" href="#sequences" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد ترغب أحيانًا في تبديل قيمة سمة معينة من سمات النموذج لكل نموذج يُنشأ. يمكنك تحقيق ذلك بتعريف تحويل حالة على شكل تسلسل. فمثلًا، قد ترغب في تبديل قيمة العمود <code dir="ltr">admin</code> بين <code dir="ltr">Y</code> و<code dir="ltr">N</code> لكل مستخدم يُنشأ:</p>
+<h3 id="sequences">التسلسلات<a class="anchor" href="#sequences" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في تبديل قيمة سمة (attribute) معينة من سمات الـ model لكل model يُنشأ. يمكنك تحقيق ذلك بتعريف تحويل حالة (state) على شكل تسلسل (sequence). فمثلًا، قد ترغب في تبديل قيمة العمود <code dir="ltr">admin</code> بين <code dir="ltr">Y</code> و<code dir="ltr">N</code> لكل مستخدم يُنشأ:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Factories\Sequence</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -273,7 +273,7 @@
 <span class="line"><span class="k2">    ))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 <p>في هذا المثال، سيُنشأ خمسة مستخدمين بقيمة <code dir="ltr">admin</code> تساوي <code dir="ltr">Y</code>، وخمسة مستخدمين بقيمة <code dir="ltr">admin</code> تساوي <code dir="ltr">N</code>.</p>
-<p>وإذا لزم الأمر، يمكنك تضمين دالة مغلقة قيمةً في التسلسل. ستُستدعى الدالة المغلقة في كل مرة يحتاج فيها التسلسل إلى قيمة جديدة:</p>
+<p>وإذا لزم الأمر، يمكنك تضمين closure قيمةً في التسلسل. سيُستدعى الـ closure في كل مرة يحتاج فيها التسلسل إلى قيمة جديدة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Factories\Sequence</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
@@ -282,14 +282,14 @@
 <span class="line"><span class="k0">        fn</span><span class="k2"> (</span><span class="k1">Sequence</span><span class="k2"> $sequence) => [</span><span class="k4">'role'</span><span class="k0"> =></span><span class="k1"> UserRoles</span><span class="k0">::</span><span class="k3">all</span><span class="k2">()</span><span class="k0">-></span><span class="k3">random</span><span class="k2">()],</span></span>
 <span class="line"><span class="k2">    ))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>داخل الدالة المغلقة للتسلسل، يمكنك الوصول إلى الخاصية <code dir="ltr">$index</code> في نسخة التسلسل التي تُحقن في الدالة المغلقة. تحتوي الخاصية <code dir="ltr">$index</code> على عدد مرات التكرار التي مرّ بها التسلسل حتى الآن:</p>
+<p>داخل الـ closure الخاص بالتسلسل، يمكنك الوصول إلى الخاصية <code dir="ltr">$index</code> في نسخة (instance) التسلسل التي تُحقن في الـ closure. تحتوي الخاصية <code dir="ltr">$index</code> على عدد مرات التكرار التي مرّ بها التسلسل حتى الآن:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">count</span><span class="k2">(</span><span class="k1">10</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">state</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> Sequence</span><span class="k2">(</span></span>
 <span class="line"><span class="k0">        fn</span><span class="k2"> (</span><span class="k1">Sequence</span><span class="k2"> $sequence) => [</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'Name '</span><span class="k0">.</span><span class="k2">$sequence</span><span class="k0">-></span><span class="k2">index],</span></span>
 <span class="line"><span class="k2">    ))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>وللتسهيل، يمكن أيضًا تطبيق التسلسلات باستخدام التابع <code dir="ltr">sequence</code>، الذي يستدعي التابع <code dir="ltr">state</code> داخليًا. يقبل التابع <code dir="ltr">sequence</code> دالة مغلقة أو مصفوفات من السمات المتسلسلة:</p>
+<p>وللتسهيل، يمكن أيضًا تطبيق التسلسلات باستخدام الدالة <code dir="ltr">sequence</code>، التي تستدعي الدالة <code dir="ltr">state</code> داخليًا. تقبل الدالة <code dir="ltr">sequence</code> closure أو مصفوفات (array) من السمات المتسلسلة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">count</span><span class="k2">(</span><span class="k1">2</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">sequence</span><span class="k2">(</span></span>
@@ -298,21 +298,21 @@
 <span class="line"><span class="k2">    )</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h2 id="factory-relationships">العلاقات في المصانع<a class="anchor" href="#factory-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="factory-relationships">العلاقات في الـ factories<a class="anchor" href="#factory-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h3 id="has-many-relationships">علاقات واحد إلى متعدد (Has Many)<a class="anchor" href="#has-many-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لننتقل الآن إلى بناء علاقات نماذج Eloquent باستخدام توابع المصانع السلسة (fluent) في Laravel. أولًا، لنفترض أن تطبيقنا يحتوي على النموذجين <code dir="ltr">App\Models\User</code> و<code dir="ltr">App\Models\Post</code>. ولنفترض أيضًا أن النموذج <code dir="ltr">User</code> يعرّف علاقة <code dir="ltr">hasMany</code> مع <code dir="ltr">Post</code>. يمكننا إنشاء مستخدم لديه ثلاثة منشورات باستخدام التابع <code dir="ltr">has</code> الذي توفّره مصانع Laravel. يقبل التابع <code dir="ltr">has</code> نسخة من مصنع:</p>
+<h3 id="has-many-relationships">علاقات has many<a class="anchor" href="#has-many-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لننتقل الآن إلى بناء علاقات (relationship) الـ Eloquent models باستخدام دوال الـ factories السلسة (fluent) في Laravel. أولًا، لنفترض أن تطبيقنا يحتوي على الـ model <code dir="ltr">App\Models\User</code> والـ model <code dir="ltr">App\Models\Post</code>. ولنفترض أيضًا أن الـ model <code dir="ltr">User</code> يعرّف علاقة <code dir="ltr">hasMany</code> مع <code dir="ltr">Post</code>. يمكننا إنشاء مستخدم لديه ثلاثة منشورات باستخدام الدالة <code dir="ltr">has</code> التي توفّرها الـ factories في Laravel. تقبل الدالة <code dir="ltr">has</code> نسخة (instance) من factory:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">has</span><span class="k2">(</span><span class="k1">Post</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">count</span><span class="k2">(</span><span class="k1">3</span><span class="k2">))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>وفق الأعراف، عند تمرير نموذج <code dir="ltr">Post</code> إلى التابع <code dir="ltr">has</code>، سيفترض Laravel أن النموذج <code dir="ltr">User</code> لا بد أن يحتوي على تابع <code dir="ltr">posts</code> يعرّف العلاقة. وإذا لزم الأمر، يمكنك تحديد اسم العلاقة التي تريد التعامل معها صراحةً:</p>
+<p>وفق الأعراف، عند تمرير model <code dir="ltr">Post</code> إلى الدالة <code dir="ltr">has</code>، سيفترض Laravel أن الـ model <code dir="ltr">User</code> لا بد أن يحتوي على دالة <code dir="ltr">posts</code> تعرّف العلاقة. وإذا لزم الأمر، يمكنك تحديد اسم العلاقة التي تريد التعامل معها صراحةً:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">has</span><span class="k2">(</span><span class="k1">Post</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">count</span><span class="k2">(</span><span class="k1">3</span><span class="k2">), </span><span class="k4">'posts'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>وبالطبع، يمكنك تطبيق تعديلات الحالة على النماذج المرتبطة. بالإضافة إلى ذلك، يمكنك تمرير تحويل حالة قائم على دالة مغلقة إذا كان تغيير الحالة يتطلب الوصول إلى النموذج الأب:</p>
+<p>وبالطبع، يمكنك تطبيق تعديلات الحالة (state) على الـ models المرتبطة. بالإضافة إلى ذلك، يمكنك تمرير تحويل حالة قائم على closure إذا كان تغيير الحالة يتطلب الوصول إلى الـ model الأب (parent):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">has</span><span class="k2">(</span></span>
 <span class="line"><span class="k1">        Post</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
@@ -323,18 +323,18 @@
 <span class="line"><span class="k2">    )</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h4 id="has-many-relationships-using-magic-methods">استخدام التوابع السحرية<a class="anchor" href="#has-many-relationships-using-magic-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>للتسهيل، يمكنك استخدام توابع علاقات المصنع السحرية (magic methods) في Laravel لبناء العلاقات. فمثلًا، سيعتمد المثال التالي على الأعراف ليحدّد أن النماذج المرتبطة ينبغي إنشاؤها عبر تابع العلاقة <code dir="ltr">posts</code> في النموذج <code dir="ltr">User</code>:</p>
+<h4 id="has-many-relationships-using-magic-methods">استخدام الدوال السحرية<a class="anchor" href="#has-many-relationships-using-magic-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>للتسهيل، يمكنك استخدام دوال علاقات الـ factory السحرية (magic methods) في Laravel لبناء العلاقات (relationship). فمثلًا، سيعتمد المثال التالي على الأعراف ليحدّد أن الـ models المرتبطة ينبغي إنشاؤها عبر دالة العلاقة <code dir="ltr">posts</code> في الـ model <code dir="ltr">User</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">hasPosts</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>عند استخدام التوابع السحرية لإنشاء علاقات المصنع، يمكنك تمرير مصفوفة سمات لتجاوزها في النماذج المرتبطة:</p>
+<p>عند استخدام الدوال السحرية لإنشاء علاقات الـ factory، يمكنك تمرير مصفوفة (array) سمات (attribute) لتجاوزها (override) في الـ models المرتبطة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">hasPosts</span><span class="k2">(</span><span class="k1">3</span><span class="k2">, [</span></span>
 <span class="line"><span class="k4">        'published'</span><span class="k0"> =></span><span class="k1"> false</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ])</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك أيضًا تمرير عدة مصفوفات سمات لإنشاء نماذج مرتبطة بحالة خاصة بكل نموذج. سيطبّق Laravel كل مصفوفة بالترتيب:</p>
+<p>ويمكنك أيضًا تمرير عدة مصفوفات سمات لإنشاء models مرتبطة بحالة (state) خاصة بكل model. سيطبّق Laravel كل مصفوفة بالترتيب:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">hasPosts</span><span class="k2">(</span></span>
 <span class="line"><span class="k2">        [</span><span class="k4">'title'</span><span class="k0"> =></span><span class="k4"> 'First Post'</span><span class="k2">],</span></span>
@@ -342,15 +342,15 @@
 <span class="line"><span class="k2">        [</span><span class="k4">'title'</span><span class="k0"> =></span><span class="k4"> 'Third Post'</span><span class="k2">],</span></span>
 <span class="line"><span class="k2">    )</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك تمرير تحويل حالة قائم على دالة مغلقة إذا كان تغيير الحالة يتطلب الوصول إلى النموذج الأب:</p>
+<p>ويمكنك تمرير تحويل حالة قائم على closure إذا كان تغيير الحالة يتطلب الوصول إلى الـ model الأب (parent):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">hasPosts</span><span class="k2">(</span><span class="k1">3</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">array</span><span class="k2"> $attributes, </span><span class="k1">User</span><span class="k2"> $user) {</span></span>
 <span class="line"><span class="k0">        return</span><span class="k2"> [</span><span class="k4">'user_type'</span><span class="k0"> =></span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">type];</span></span>
 <span class="line"><span class="k2">    })</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h3 id="belongs-to-relationships">علاقات الانتماء (Belongs To)<a class="anchor" href="#belongs-to-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بعد أن استعرضنا كيفية بناء علاقات «واحد إلى متعدد» (has many) باستخدام المصانع، لنستعرض العلاقة العكسية. يمكن استخدام التابع <code dir="ltr">for</code> لتحديد النموذج الأب الذي تنتمي إليه النماذج التي ينشئها المصنع. فمثلًا، يمكننا إنشاء ثلاث نسخ من النموذج <code dir="ltr">App\Models\Post</code> تنتمي إلى مستخدم واحد:</p>
+<h3 id="belongs-to-relationships">علاقات belongs to<a class="anchor" href="#belongs-to-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد أن استعرضنا كيفية بناء علاقات (relationship) «has many» باستخدام الـ factories، لنستعرض العلاقة العكسية. يمكن استخدام الدالة <code dir="ltr">for</code> لتحديد الـ model الأب (parent) الذي تنتمي إليه الـ models التي ينشئها الـ factory. فمثلًا، يمكننا إنشاء ثلاث نسخ (instance) من الـ model <code dir="ltr">App\Models\Post</code> تنتمي إلى مستخدم واحد:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -360,7 +360,7 @@
 <span class="line"><span class="k4">        'name'</span><span class="k0"> =></span><span class="k4"> 'Jessica Archer'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ]))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>وإذا كانت لديك بالفعل نسخة من النموذج الأب ينبغي ربطها بالنماذج التي تنشئها، فيمكنك تمرير نسخة النموذج إلى التابع <code dir="ltr">for</code>:</p>
+<p>وإذا كانت لديك بالفعل نسخة من الـ model الأب ينبغي ربطها بالـ models التي تنشئها، فيمكنك تمرير نسخة الـ model إلى الدالة <code dir="ltr">for</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$posts </span><span class="k0">=</span><span class="k1"> Post</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
@@ -368,8 +368,8 @@
 <span class="line"><span class="k0">    -></span><span class="k3">for</span><span class="k2">($user)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h4 id="belongs-to-relationships-using-magic-methods">استخدام التوابع السحرية<a class="anchor" href="#belongs-to-relationships-using-magic-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>للتسهيل، يمكنك استخدام توابع علاقات المصنع السحرية في Laravel لتعريف علاقات «الانتماء» (belongs to). فمثلًا، سيعتمد المثال التالي على الأعراف ليحدّد أن المنشورات الثلاثة ينبغي أن تنتمي إلى علاقة <code dir="ltr">user</code> في النموذج <code dir="ltr">Post</code>:</p>
+<h4 id="belongs-to-relationships-using-magic-methods">استخدام الدوال السحرية<a class="anchor" href="#belongs-to-relationships-using-magic-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>للتسهيل، يمكنك استخدام دوال علاقات الـ factory السحرية (magic methods) في Laravel لتعريف علاقات «belongs to» (relationship). فمثلًا، سيعتمد المثال التالي على الأعراف ليحدّد أن المنشورات الثلاثة ينبغي أن تنتمي إلى علاقة <code dir="ltr">user</code> في الـ model <code dir="ltr">Post</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$posts </span><span class="k0">=</span><span class="k1"> Post</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">count</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">forUser</span><span class="k2">([</span></span>
@@ -377,8 +377,8 @@
 <span class="line"><span class="k2">    ])</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h3 id="many-to-many-relationships">علاقات متعدد إلى متعدد<a class="anchor" href="#many-to-many-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>مثل <a href="#has-many-relationships">علاقات واحد إلى متعدد</a>، يمكن إنشاء علاقات «متعدد إلى متعدد» باستخدام التابع <code dir="ltr">has</code>:</p>
+<h3 id="many-to-many-relationships">علاقات many to many<a class="anchor" href="#many-to-many-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>مثل <a href="#has-many-relationships">علاقات (relationship) has many</a>، يمكن إنشاء علاقات «many to many» باستخدام الدالة <code dir="ltr">has</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Role</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -386,8 +386,8 @@
 <span class="line"><span class="k0">    -></span><span class="k3">has</span><span class="k2">(</span><span class="k1">Role</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">count</span><span class="k2">(</span><span class="k1">3</span><span class="k2">))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h4 id="pivot-table-attributes">سمات الجدول الوسيط<a class="anchor" href="#pivot-table-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا احتجت إلى تعريف سمات ينبغي تعيينها في الجدول الوسيط (pivot) الذي يربط بين النموذجين، فيمكنك استخدام التابع <code dir="ltr">hasAttached</code>. يقبل هذا التابع مصفوفة بأسماء سمات الجدول الوسيط وقيمها وسيطًا ثانيًا:</p>
+<h4 id="pivot-table-attributes">سمات جدول الـ pivot<a class="anchor" href="#pivot-table-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا احتجت إلى تعريف سمات (attribute) ينبغي تعيينها في جدول الـ pivot الذي يربط بين اثنين من الـ models، فيمكنك استخدام الدالة <code dir="ltr">hasAttached</code>. تقبل هذه الدالة مصفوفة (array) بأسماء سمات جدول الـ pivot وقيمها وسيطًا (argument) ثانيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Role</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -397,7 +397,7 @@
 <span class="line"><span class="k2">        [</span><span class="k4">'active'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">]</span></span>
 <span class="line"><span class="k2">    )</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك تمرير تحويل حالة قائم على دالة مغلقة إذا كان تغيير الحالة يتطلب الوصول إلى النموذج المرتبط:</p>
+<p>ويمكنك تمرير تحويل حالة (state) قائم على closure إذا كان تغيير الحالة يتطلب الوصول إلى الـ model المرتبط:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">hasAttached</span><span class="k2">(</span></span>
 <span class="line"><span class="k1">        Role</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
@@ -408,7 +408,7 @@
 <span class="line"><span class="k2">        [</span><span class="k4">'active'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">]</span></span>
 <span class="line"><span class="k2">    )</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك أيضًا تمرير مصفوفة من مصفوفات الجدول الوسيط لتوفير بيانات فريدة في الجدول الوسيط لكل نموذج مرتبط:</p>
+<p>ويمكنك أيضًا تمرير مصفوفة من مصفوفات جدول الـ pivot لتوفير بيانات فريدة في جدول الـ pivot لكل model مرتبط:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">hasAttached</span><span class="k2">(</span></span>
 <span class="line"><span class="k1">        Role</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">(),</span></span>
@@ -418,7 +418,7 @@
 <span class="line"><span class="k2">        ]</span></span>
 <span class="line"><span class="k2">    )</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>وإذا كانت لديك بالفعل نسخ من النماذج ترغب في إرفاقها بالنماذج التي تنشئها، فيمكنك تمرير نسخ النماذج إلى التابع <code dir="ltr">hasAttached</code>. في هذا المثال، ستُرفق الأدوار الثلاثة نفسها بالمستخدمين الثلاثة جميعًا:</p>
+<p>وإذا كانت لديك بالفعل نسخ (instance) من الـ models ترغب في إرفاقها بالـ models التي تنشئها، فيمكنك تمرير نسخ الـ models إلى الدالة <code dir="ltr">hasAttached</code>. في هذا المثال، ستُرفق الأدوار الثلاثة نفسها بالمستخدمين الثلاثة جميعًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$roles </span><span class="k0">=</span><span class="k1"> Role</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">count</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
@@ -426,28 +426,28 @@
 <span class="line"><span class="k0">    -></span><span class="k3">hasAttached</span><span class="k2">($roles, [</span><span class="k4">'active'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">])</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h4 id="many-to-many-relationships-using-magic-methods">استخدام التوابع السحرية<a class="anchor" href="#many-to-many-relationships-using-magic-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>للتسهيل، يمكنك استخدام توابع علاقات المصنع السحرية في Laravel لتعريف علاقات متعدد إلى متعدد. فمثلًا، سيعتمد المثال التالي على الأعراف ليحدّد أن النماذج المرتبطة ينبغي إنشاؤها عبر تابع العلاقة <code dir="ltr">roles</code> في النموذج <code dir="ltr">User</code>:</p>
+<h4 id="many-to-many-relationships-using-magic-methods">استخدام الدوال السحرية<a class="anchor" href="#many-to-many-relationships-using-magic-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>للتسهيل، يمكنك استخدام دوال علاقات الـ factory السحرية (magic methods) في Laravel لتعريف علاقات (relationship) «many to many». فمثلًا، سيعتمد المثال التالي على الأعراف ليحدّد أن الـ models المرتبطة ينبغي إنشاؤها عبر دالة العلاقة <code dir="ltr">roles</code> في الـ model <code dir="ltr">User</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">hasRoles</span><span class="k2">(</span><span class="k1">1</span><span class="k2">, [</span></span>
 <span class="line"><span class="k4">        'name'</span><span class="k0"> =></span><span class="k4"> 'Editor'</span></span>
 <span class="line"><span class="k2">    ])</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h3 id="polymorphic-relationships">العلاقات متعددة الأشكال<a class="anchor" href="#polymorphic-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن أيضًا إنشاء <a href="/php-docs-ar/docs/eloquent-relationships/#polymorphic-relationships">العلاقات متعددة الأشكال</a> (polymorphic) باستخدام المصانع. تُنشأ علاقات «morph many» متعددة الأشكال بالطريقة نفسها التي تُنشأ بها علاقات «واحد إلى متعدد» المعتادة. فمثلًا، إذا كان النموذج <code dir="ltr">App\Models\Post</code> يملك علاقة <code dir="ltr">morphMany</code> مع النموذج <code dir="ltr">App\Models\Comment</code>:</p>
+<h3 id="polymorphic-relationships">علاقات polymorphic<a class="anchor" href="#polymorphic-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن أيضًا إنشاء <a href="/php-docs-ar/docs/eloquent-relationships/#polymorphic-relationships">علاقات (relationship) polymorphic</a> باستخدام الـ factories. تُنشأ علاقات «morph many» بالطريقة نفسها التي تُنشأ بها علاقات «has many» المعتادة. فمثلًا، إذا كان الـ model <code dir="ltr">App\Models\Post</code> يملك علاقة <code dir="ltr">morphMany</code> مع الـ model <code dir="ltr">App\Models\Comment</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$post </span><span class="k0">=</span><span class="k1"> Post</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">hasComments</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h4 id="morph-to-relationships">علاقات Morph To<a class="anchor" href="#morph-to-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>لا يمكن استخدام التوابع السحرية لإنشاء علاقات <code dir="ltr">morphTo</code>. وبدلًا من ذلك، يجب استخدام التابع <code dir="ltr">for</code> مباشرةً مع تحديد اسم العلاقة صراحةً. فمثلًا، تخيّل أن النموذج <code dir="ltr">Comment</code> يحتوي على تابع <code dir="ltr">commentable</code> يعرّف علاقة <code dir="ltr">morphTo</code>. في هذه الحالة، يمكننا إنشاء ثلاثة تعليقات تنتمي إلى منشور واحد باستخدام التابع <code dir="ltr">for</code> مباشرةً:</p>
+<h4 id="morph-to-relationships">علاقات morph to<a class="anchor" href="#morph-to-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لا يمكن استخدام الدوال السحرية (magic methods) لإنشاء علاقات <code dir="ltr">morphTo</code>. وبدلًا من ذلك، يجب استخدام الدالة <code dir="ltr">for</code> مباشرةً مع تحديد اسم العلاقة (relationship) صراحةً. فمثلًا، تخيّل أن الـ model <code dir="ltr">Comment</code> يحتوي على دالة <code dir="ltr">commentable</code> تعرّف علاقة <code dir="ltr">morphTo</code>. في هذه الحالة، يمكننا إنشاء ثلاثة تعليقات تنتمي إلى منشور واحد باستخدام الدالة <code dir="ltr">for</code> مباشرةً:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$comments </span><span class="k0">=</span><span class="k1"> Comment</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">count</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span><span class="k0">-></span><span class="k3">for</span><span class="k2">(</span></span>
 <span class="line"><span class="k1">    Post</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">(), </span><span class="k4">'commentable'</span></span>
 <span class="line"><span class="k2">)</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h4 id="polymorphic-many-to-many-relationships">علاقات متعدد إلى متعدد متعددة الأشكال<a class="anchor" href="#polymorphic-many-to-many-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن إنشاء علاقات «متعدد إلى متعدد» متعددة الأشكال (<code dir="ltr">morphToMany</code> / <code dir="ltr">morphedByMany</code>) تمامًا مثل علاقات «متعدد إلى متعدد» غير متعددة الأشكال:</p>
+<h4 id="polymorphic-many-to-many-relationships">علاقات many to many polymorphic<a class="anchor" href="#polymorphic-many-to-many-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن إنشاء علاقات (relationship) «many to many» polymorphic (<code dir="ltr">morphToMany</code> / <code dir="ltr">morphedByMany</code>) تمامًا مثل علاقات «many to many» غير polymorphic:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Tag</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\Video</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -457,13 +457,13 @@
 <span class="line"><span class="k2">        [</span><span class="k4">'public'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">]</span></span>
 <span class="line"><span class="k2">    )</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>وبالطبع، يمكن أيضًا استخدام التابع السحري <code dir="ltr">has</code> لإنشاء علاقات «متعدد إلى متعدد» متعددة الأشكال:</p>
+<p>وبالطبع، يمكن أيضًا استخدام الدالة السحرية (magic method) <code dir="ltr">has</code> لإنشاء علاقات «many to many» polymorphic:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$video </span><span class="k0">=</span><span class="k1"> Video</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">hasTags</span><span class="k2">(</span><span class="k1">3</span><span class="k2">, [</span><span class="k4">'public'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">])</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 
-<h3 id="defining-relationships-within-factories">تعريف العلاقات داخل المصانع<a class="anchor" href="#defining-relationships-within-factories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لتعريف علاقة داخل مصنع النموذج، ستسند عادةً نسخة جديدة من مصنع إلى المفتاح الأجنبي للعلاقة. ويحدث هذا عادةً في العلاقات «العكسية» مثل <code dir="ltr">belongsTo</code> و<code dir="ltr">morphTo</code>. فمثلًا، إذا أردت إنشاء مستخدم جديد عند إنشاء منشور، فيمكنك فعل ما يلي:</p>
+<h3 id="defining-relationships-within-factories">تعريف العلاقات داخل الـ factories<a class="anchor" href="#defining-relationships-within-factories" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لتعريف علاقة (relationship) داخل الـ model factory، ستسند عادةً نسخة (instance) جديدة من factory إلى المفتاح الأجنبي (foreign key) للعلاقة. ويحدث هذا عادةً في العلاقات «العكسية» مثل <code dir="ltr">belongsTo</code> و<code dir="ltr">morphTo</code>. فمثلًا، إذا أردت إنشاء مستخدم جديد عند إنشاء منشور، فيمكنك فعل ما يلي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -479,7 +479,7 @@
 <span class="line"><span class="k4">        'content'</span><span class="k0"> =></span><span class="k3"> fake</span><span class="k2">()</span><span class="k0">-></span><span class="k3">paragraph</span><span class="k2">(),</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وإذا كانت أعمدة العلاقة تعتمد على المصنع الذي يعرّفها، فيمكنك إسناد دالة مغلقة إلى سمة. ستستقبل الدالة المغلقة مصفوفة سمات المصنع بعد تقييمها:</p>
+<p>وإذا كانت أعمدة العلاقة تعتمد على الـ factory الذي يعرّفها، فيمكنك إسناد closure إلى سمة (attribute). سيستقبل الـ closure مصفوفة (array) سمات الـ factory بعد تقييمها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Define the model's default state.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -497,51 +497,51 @@
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="recycling-an-existing-model-for-relationships">إعادة استخدام نموذج موجود في العلاقات<a class="anchor" href="#recycling-an-existing-model-for-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كانت لديك نماذج تشترك في علاقة مع نموذج آخر، فيمكنك استخدام التابع <code dir="ltr">recycle</code> لضمان إعادة استخدام نسخة واحدة من النموذج المرتبط في جميع العلاقات التي ينشئها المصنع.</p>
-<p>فمثلًا، تخيّل أن لديك النماذج <code dir="ltr">Airline</code> و<code dir="ltr">Flight</code> و<code dir="ltr">Ticket</code>، حيث تنتمي التذكرة إلى شركة طيران وإلى رحلة، وتنتمي الرحلة أيضًا إلى شركة طيران. عند إنشاء التذاكر، سترغب على الأرجح في أن تكون شركة الطيران نفسها للتذكرة وللرحلة، لذا يمكنك تمرير نسخة من شركة الطيران إلى التابع <code dir="ltr">recycle</code>:</p>
+<h3 id="recycling-an-existing-model-for-relationships">إعادة استخدام model موجود في العلاقات<a class="anchor" href="#recycling-an-existing-model-for-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كانت لديك models تشترك في علاقة (relationship) مع model آخر، فيمكنك استخدام الدالة <code dir="ltr">recycle</code> لضمان إعادة استخدام نسخة (instance) واحدة من الـ model المرتبط في جميع العلاقات التي ينشئها الـ factory.</p>
+<p>فمثلًا، تخيّل أن لديك الـ models <code dir="ltr">Airline</code> و<code dir="ltr">Flight</code> و<code dir="ltr">Ticket</code>، حيث تنتمي التذكرة إلى شركة طيران وإلى رحلة، وتنتمي الرحلة أيضًا إلى شركة طيران. عند إنشاء التذاكر، سترغب على الأرجح في أن تكون شركة الطيران نفسها للتذكرة وللرحلة، لذا يمكنك تمرير نسخة من شركة الطيران إلى الدالة <code dir="ltr">recycle</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Ticket</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">recycle</span><span class="k2">(</span><span class="k1">Airline</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span><span class="k0">-></span><span class="k3">create</span><span class="k2">())</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>قد تجد التابع <code dir="ltr">recycle</code> مفيدًا بصورة خاصة إذا كانت لديك نماذج تنتمي إلى مستخدم أو فريق مشترك.</p>
-<p>ويقبل التابع <code dir="ltr">recycle</code> أيضًا مجموعة من النماذج الموجودة. وعندما تُمرَّر مجموعة إلى التابع <code dir="ltr">recycle</code>، سيُختار نموذج عشوائي من المجموعة كلما احتاج المصنع إلى نموذج من ذلك النوع:</p>
+<p>قد تجد الدالة <code dir="ltr">recycle</code> مفيدة بصورة خاصة إذا كانت لديك models تنتمي إلى مستخدم أو فريق مشترك.</p>
+<p>وتقبل الدالة <code dir="ltr">recycle</code> أيضًا collection من الـ models الموجودة. وعندما يُمرَّر collection إلى الدالة <code dir="ltr">recycle</code>، سيُختار model عشوائي من الـ collection كلما احتاج الـ factory إلى model من ذلك النوع:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Ticket</span><span class="k0">::</span><span class="k3">factory</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">recycle</span><span class="k2">($airlines)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
 </article>
-<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/eloquent-serialization/"><small>السابق</small>Eloquent: التسلسل (Serialization)</a><a class="next" href="/php-docs-ar/docs/ai-getting-started/"><small>التالي</small>الذكاء الاصطناعي: البداية</a></nav>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/eloquent-serialization/"><small>السابق</small>Eloquent: الـ serialization</a><a class="next" href="/php-docs-ar/docs/ai-getting-started/"><small>التالي</small>الذكاء الاصطناعي: البداية</a></nav>
 </main>
 <nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
 <li><a href="#introduction">مقدمة</a></li>
-<li><a href="#defining-model-factories">تعريف مصانع النماذج</a>
+<li><a href="#defining-model-factories">تعريف الـ model factories</a>
 <ul>
-<li><a href="#generating-factories">توليد المصانع</a></li>
-<li><a href="#factory-states">حالات المصنع</a></li>
-<li><a href="#factory-callbacks">دوال رد النداء في المصنع</a></li>
+<li><a href="#generating-factories">توليد الـ factories</a></li>
+<li><a href="#factory-states">حالات الـ factory</a></li>
+<li><a href="#factory-callbacks">الـ callbacks في الـ factory</a></li>
 </ul>
 </li>
-<li><a href="#creating-models-using-factories">إنشاء النماذج باستخدام المصانع</a>
+<li><a href="#creating-models-using-factories">إنشاء الـ models باستخدام الـ factories</a>
 <ul>
-<li><a href="#instantiating-models">إنشاء نسخ من النماذج</a></li>
-<li><a href="#persisting-models">حفظ النماذج</a></li>
-<li><a href="#sequences">التسلسلات (Sequences)</a></li>
+<li><a href="#instantiating-models">إنشاء نسخ من الـ models</a></li>
+<li><a href="#persisting-models">حفظ الـ models</a></li>
+<li><a href="#sequences">التسلسلات</a></li>
 </ul>
 </li>
-<li><a href="#factory-relationships">العلاقات في المصانع</a>
+<li><a href="#factory-relationships">العلاقات في الـ factories</a>
 <ul>
-<li><a href="#has-many-relationships">علاقات واحد إلى متعدد (Has Many)</a></li>
-<li><a href="#belongs-to-relationships">علاقات الانتماء (Belongs To)</a></li>
-<li><a href="#many-to-many-relationships">علاقات متعدد إلى متعدد</a></li>
-<li><a href="#polymorphic-relationships">العلاقات متعددة الأشكال</a></li>
-<li><a href="#defining-relationships-within-factories">تعريف العلاقات داخل المصانع</a></li>
-<li><a href="#recycling-an-existing-model-for-relationships">إعادة استخدام نموذج موجود في العلاقات</a></li>
+<li><a href="#has-many-relationships">علاقات has many</a></li>
+<li><a href="#belongs-to-relationships">علاقات belongs to</a></li>
+<li><a href="#many-to-many-relationships">علاقات many to many</a></li>
+<li><a href="#polymorphic-relationships">علاقات polymorphic</a></li>
+<li><a href="#defining-relationships-within-factories">تعريف العلاقات داخل الـ factories</a></li>
+<li><a href="#recycling-an-existing-model-for-relationships">إعادة استخدام model موجود في العلاقات</a></li>
 </ul>
 </li>
 </ul></div></nav>
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

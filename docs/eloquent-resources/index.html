@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eloquent: موارد API | توثيق Laravel بالعربية</title>
-<meta name="description" content="عند بناء API، قد تحتاج إلى طبقة تحويل تقع بين نماذج Eloquent واستجابات JSON التي تُرجَع فعليًا إلى مستخدمي تطبيقك. فعلى سبيل المثال، قد ترغب في عرض سمات معيّنة لمجموعة…">
+<title>Eloquent: الـ API resources | توثيق Laravel بالعربية</title>
+<meta name="description" content="عند بناء API، قد تحتاج إلى طبقة تحويل تقع بين الـ Eloquent models واستجابات (response) JSON التي تُرجَع فعليًا إلى مستخدمي تطبيقك. فعلى سبيل المثال، قد ترغب في عرض سمات…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/eloquent-resources/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/eloquent-resources/">
-<meta property="og:title" content="Eloquent: موارد API | توثيق Laravel بالعربية">
-<meta property="og:description" content="عند بناء API، قد تحتاج إلى طبقة تحويل تقع بين نماذج Eloquent واستجابات JSON التي تُرجَع فعليًا إلى مستخدمي تطبيقك. فعلى سبيل المثال، قد ترغب في عرض سمات معيّنة لمجموعة…">
+<meta property="og:title" content="Eloquent: الـ API resources | توثيق Laravel بالعربية">
+<meta property="og:description" content="عند بناء API، قد تحتاج إلى طبقة تحويل تقع بين الـ Eloquent models واستجابات (response) JSON التي تُرجَع فعليًا إلى مستخدمي تطبيقك. فعلى سبيل المثال، قد ترغب في عرض سمات…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,63 +28,63 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details open><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/" aria-current="page">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details open><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/" aria-current="page">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore><bdi dir="ltr">Eloquent ORM</bdi></p>
 <article data-pagefind-body data-pagefind-meta="section:Eloquent ORM">
-<h1>Eloquent: موارد API</h1>
+<h1>Eloquent: الـ API resources</h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
-<li><a href="#generating-resources">إنشاء الموارد</a></li>
+<li><a href="#generating-resources">إنشاء الـ resources</a></li>
 <li><a href="#concept-overview">نظرة عامة على المفاهيم</a>
 <ul>
-<li><a href="#resource-collections">مجموعات الموارد</a></li>
+<li><a href="#resource-collections">الـ resource collections</a></li>
 </ul>
 </li>
-<li><a href="#writing-resources">كتابة الموارد</a>
+<li><a href="#writing-resources">كتابة الـ resources</a>
 <ul>
 <li><a href="#data-wrapping">تغليف البيانات</a></li>
-<li><a href="#pagination">التقسيم إلى صفحات</a></li>
+<li><a href="#pagination">الـ pagination</a></li>
 <li><a href="#conditional-attributes">السمات الشرطية</a></li>
 <li><a href="#conditional-relationships">العلاقات الشرطية</a></li>
-<li><a href="#adding-meta-data">إضافة البيانات الوصفية</a></li>
+<li><a href="#adding-meta-data">إضافة الـ metadata</a></li>
 </ul>
 </li>
-<li><a href="#jsonapi-resources">موارد JSON:API</a>
+<li><a href="#jsonapi-resources">الـ JSON:API resources</a>
 <ul>
-<li><a href="#generating-jsonapi-resources">إنشاء موارد JSON:API</a></li>
+<li><a href="#generating-jsonapi-resources">إنشاء الـ JSON:API resources</a></li>
 <li><a href="#defining-jsonapi-attributes">تعريف السمات</a></li>
 <li><a href="#defining-jsonapi-relationships">تعريف العلاقات</a></li>
-<li><a href="#jsonapi-resource-type-and-id">نوع المورد ومعرّفه</a></li>
+<li><a href="#jsonapi-resource-type-and-id">نوع الـ resource ومعرّفه</a></li>
 <li><a href="#jsonapi-sparse-fieldsets-and-includes">مجموعات الحقول الجزئية والتضمينات</a></li>
-<li><a href="#jsonapi-links-and-meta">الروابط والبيانات الوصفية</a></li>
+<li><a href="#jsonapi-links-and-meta">الروابط والـ metadata</a></li>
 </ul>
 </li>
-<li><a href="#resource-responses">استجابات الموارد</a></li>
+<li><a href="#resource-responses">استجابات الـ resources</a></li>
 </ul></details>
 
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>عند بناء API، قد تحتاج إلى طبقة تحويل تقع بين نماذج Eloquent واستجابات JSON التي تُرجَع فعليًا إلى مستخدمي تطبيقك. فعلى سبيل المثال، قد ترغب في عرض سمات معيّنة لمجموعة من المستخدمين دون غيرهم، أو قد ترغب في تضمين علاقات معيّنة دائمًا في تمثيل JSON لنماذجك. تتيح لك أصناف الموارد (resource classes) في Eloquent تحويل نماذجك ومجموعات النماذج إلى JSON بطريقة واضحة وسهلة.</p>
-<p>وبالطبع، يمكنك دائمًا تحويل نماذج Eloquent أو مجموعاتها إلى JSON باستخدام التابع <code dir="ltr">toJson</code>؛ لكن موارد Eloquent توفّر تحكّمًا أدق وأقوى في تسلسل (serialization) نماذجك وعلاقاتها إلى JSON.</p>
+<p>عند بناء API، قد تحتاج إلى طبقة تحويل تقع بين الـ Eloquent models واستجابات (response) JSON التي تُرجَع فعليًا إلى مستخدمي تطبيقك. فعلى سبيل المثال، قد ترغب في عرض سمات (attribute) معيّنة لمجموعة من المستخدمين دون غيرهم، أو قد ترغب في تضمين علاقات (relationship) معيّنة دائمًا في تمثيل JSON للـ models. تتيح لك أصناف (class) الـ resource في Eloquent تحويل الـ models والـ collections من الـ models إلى JSON بطريقة واضحة وسهلة.</p>
+<p>وبالطبع، يمكنك دائمًا تحويل الـ Eloquent models أو الـ collections إلى JSON باستخدام الدالة <code dir="ltr">toJson</code>؛ لكن الـ resources في Eloquent توفّر تحكّمًا أدق وأقوى في الـ serialization إلى JSON للـ models وعلاقاتها.</p>
 
-<h2 id="generating-resources">إنشاء الموارد<a class="anchor" href="#generating-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>لإنشاء صنف مورد، يمكنك استخدام أمر Artisan <code dir="ltr">make:resource</code>. وافتراضيًا، توضع الموارد في المجلد <code dir="ltr">app/Http/Resources</code> من تطبيقك. وتوسّع الموارد الصنف <code dir="ltr">Illuminate\Http\Resources\Json\JsonResource</code>:</p>
+<h2 id="generating-resources">إنشاء الـ resources<a class="anchor" href="#generating-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لإنشاء صنف (class) الـ resource، يمكنك استخدام أمر Artisan <code dir="ltr">make:resource</code>. وافتراضيًا، توضع الـ resources في المجلد <code dir="ltr">app/Http/Resources</code> من تطبيقك. وتوسّع الـ resources الصنف <code dir="ltr">Illuminate\Http\Resources\Json\JsonResource</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:resource</span><span class="k4"> UserResource</span></span></code></pre></div>
 
-<h4 id="generating-resource-collections">مجموعات الموارد<a class="anchor" href="#generating-resource-collections" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إضافة إلى إنشاء موارد تحوّل نماذج فردية، يمكنك إنشاء موارد مسؤولة عن تحويل مجموعات (collections) من النماذج. وهذا يتيح لاستجابات JSON أن تتضمن روابط ومعلومات وصفية (meta) أخرى ذات صلة بمجموعة كاملة من مورد معيّن.</p>
-<p>لإنشاء مجموعة موارد، ينبغي أن تستخدم الراية <code dir="ltr">--collection</code> عند إنشاء المورد. أو يمكنك تضمين الكلمة <code dir="ltr">Collection</code> في اسم المورد، وهذا يخبر Laravel بأنه ينبغي أن ينشئ مورد مجموعة. وتوسّع مجموعات الموارد الصنف <code dir="ltr">Illuminate\Http\Resources\Json\ResourceCollection</code>:</p>
+<h4 id="generating-resource-collections">الـ resource collections<a class="anchor" href="#generating-resource-collections" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إضافة إلى إنشاء الـ resources التي تحوّل models فردية، يمكنك إنشاء resources مسؤولة عن تحويل collections من الـ models. وهذا يتيح لاستجابات (response) JSON أن تتضمن روابط وmetadata أخرى ذات صلة بالـ collection بأكمله من resource معيّن.</p>
+<p>لإنشاء resource collection، ينبغي أن تستخدم خيار سطر الأوامر (flag) <code dir="ltr">--collection</code> عند إنشاء الـ resource. أو يمكنك تضمين الكلمة <code dir="ltr">Collection</code> في اسم الـ resource، وهذا يخبر Laravel بأنه ينبغي أن ينشئ resource collection. وتوسّع الـ resource collections الصنف <code dir="ltr">Illuminate\Http\Resources\Json\ResourceCollection</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:resource</span><span class="k4"> User</span><span class="k1"> --collection</span></span>
 <span class="line"></span>
 <span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:resource</span><span class="k4"> UserCollection</span></span></code></pre></div>
 
 <h2 id="concept-overview">نظرة عامة على المفاهيم<a class="anchor" href="#concept-overview" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>هذه نظرة عامة على الموارد ومجموعات الموارد. ننصحك بشدة بقراءة بقية أقسام هذا التوثيق لتكوّن فهمًا أعمق لما توفّره لك الموارد من قوة وإمكانيات للتخصيص.</p>
+<p>هذه نظرة عامة على الـ resources والـ resource collections. ننصحك بشدة بقراءة بقية أقسام هذا التوثيق لتكوّن فهمًا أعمق لما توفّره لك الـ resources من قوة وإمكانيات للتخصيص.</p>
 </div>
-<p>قبل الخوض في جميع الخيارات المتاحة عند كتابة الموارد، لنلقِ أولًا نظرة عامة على كيفية استخدام الموارد في Laravel. يمثّل صنف المورد نموذجًا واحدًا يحتاج إلى تحويله إلى بنية JSON. فعلى سبيل المثال، إليك صنف المورد البسيط <code dir="ltr">UserResource</code>:</p>
+<p>قبل الخوض في جميع الخيارات المتاحة عند كتابة الـ resources، لنلقِ أولًا نظرة عامة على كيفية استخدام الـ resources في Laravel. يمثّل صنف (class) الـ resource model واحدًا يحتاج إلى تحويله إلى بنية JSON. فعلى سبيل المثال، إليك صنف الـ resource البسيط <code dir="ltr">UserResource</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Resources</span><span class="k2">;</span></span>
@@ -110,18 +110,18 @@
 <span class="line"><span class="k2">        ];</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يعرّف كل صنف مورد تابعًا <code dir="ltr">toArray</code> يُرجع مصفوفة السمات التي ينبغي تحويلها إلى JSON عندما يُرجَع المورد استجابةً من مسار أو من تابع متحكّم.</p>
-<p>لاحظ أنه يمكننا الوصول إلى خصائص النموذج مباشرةً من المتغير <code dir="ltr">$this</code>. وذلك لأن صنف المورد يمرّر تلقائيًا الوصول إلى الخصائص والتوابع إلى النموذج الأساسي، لتسهيل الوصول. وبعد تعريف المورد، يمكن إرجاعه من مسار أو متحكّم. ويقبل المورد نسخة النموذج الأساسي عبر دالته البانية (constructor):</p>
+<p>يعرّف كل صنف resource الدالة <code dir="ltr">toArray</code> التي تُرجع مصفوفة (array) السمات (attribute) التي ينبغي تحويلها إلى JSON عندما يُرجَع الـ resource استجابةً (response) من route أو من دالة الصنف (method) في الـ controller.</p>
+<p>لاحظ أنه يمكننا الوصول إلى خصائص (property) الـ model مباشرةً من المتغير <code dir="ltr">$this</code>. وذلك لأن صنف الـ resource يمرّر تلقائيًا الوصول إلى الخصائص ودوال الصنف إلى الـ model الأساسي، لتسهيل الوصول. وبعد تعريف الـ resource، يمكن إرجاعه من route أو controller. ويقبل الـ resource نسخة (instance) الـ model الأساسي عبر الـ constructor الخاص به:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\UserResource</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $id) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> UserResource</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">findOrFail</span><span class="k2">($id));</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>للتسهيل، يمكنك استخدام التابع <code dir="ltr">toResource</code> الخاص بالنموذج، الذي يستخدم أعراف إطار العمل لاكتشاف المورد الأساسي للنموذج تلقائيًا:</p>
+<p>للتسهيل، يمكنك استخدام الدالة <code dir="ltr">toResource</code> الخاصة بالـ model، التي تستخدم أعراف إطار العمل (framework) لاكتشاف الـ resource الأساسي للـ model تلقائيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">findOrFail</span><span class="k2">($id)</span><span class="k0">-></span><span class="k3">toResource</span><span class="k2">();</span></span></code></pre></div>
-<p>عند استدعاء التابع <code dir="ltr">toResource</code>، سيحاول Laravel إيجاد مورد يطابق اسم النموذج، وقد يكون اسمه منتهيًا بالملحق <code dir="ltr">Resource</code>، وذلك ضمن مساحة الأسماء (namespace) <code dir="ltr">Http\Resources</code> الأقرب إلى مساحة أسماء النموذج.</p>
-<p>إذا كان صنف المورد لا يتبع هذا العرف في التسمية أو كان في مساحة أسماء مختلفة، فيمكنك تحديد المورد الافتراضي للنموذج باستخدام سمة PHP (attribute) <code dir="ltr">UseResource</code>:</p>
+<p>عند استدعاء الدالة <code dir="ltr">toResource</code>، سيحاول Laravel إيجاد resource يطابق اسم الـ model، وقد يكون اسمه منتهيًا بالملحق <code dir="ltr">Resource</code>، وذلك ضمن مساحة الأسماء (namespace) <code dir="ltr">Http\Resources</code> الأقرب إلى مساحة أسماء الـ model.</p>
+<p>إذا كان صنف الـ resource لا يتبع هذا العرف في التسمية أو كان في مساحة أسماء مختلفة، فيمكنك تحديد الـ resource الافتراضي للـ model باستخدام سمة PHP <code dir="ltr">UseResource</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -135,21 +135,21 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>أو يمكنك تحديد صنف المورد بتمريره إلى التابع <code dir="ltr">toResource</code>:</p>
+<p>أو يمكنك تحديد صنف الـ resource بتمريره إلى الدالة <code dir="ltr">toResource</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">findOrFail</span><span class="k2">($id)</span><span class="k0">-></span><span class="k3">toResource</span><span class="k2">(</span><span class="k1">CustomUserResource</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="resource-collections">مجموعات الموارد<a class="anchor" href="#resource-collections" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كنت تُرجع مجموعة من الموارد أو استجابة مقسّمة إلى صفحات، فينبغي أن تستخدم التابع <code dir="ltr">collection</code> الذي يوفّره صنف المورد عند إنشاء نسخة المورد في المسار أو المتحكّم:</p>
+<h3 id="resource-collections">الـ resource collections<a class="anchor" href="#resource-collections" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كنت تُرجع collection من الـ resources أو استجابة (response) تستخدم الـ pagination، فينبغي أن تستخدم الدالة <code dir="ltr">collection</code> التي يوفّرها صنف (class) الـ resource عند إنشاء نسخة (instance) الـ resource في الـ route أو الـ controller:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\UserResource</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> UserResource</span><span class="k0">::</span><span class="k3">collection</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">());</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>أو، للتسهيل، يمكنك استخدام التابع <code dir="ltr">toResourceCollection</code> الخاص بمجموعة Eloquent، الذي يستخدم أعراف إطار العمل لاكتشاف مجموعة الموارد الأساسية للنموذج تلقائيًا:</p>
+<p>أو، للتسهيل، يمكنك استخدام الدالة <code dir="ltr">toResourceCollection</code> الخاصة بالـ Eloquent collection، التي تستخدم أعراف إطار العمل (framework) لاكتشاف الـ resource collection الأساسي للـ model تلقائيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">()</span><span class="k0">-></span><span class="k3">toResourceCollection</span><span class="k2">();</span></span></code></pre></div>
-<p>عند استدعاء التابع <code dir="ltr">toResourceCollection</code>، سيحاول Laravel إيجاد مجموعة موارد تطابق اسم النموذج وتنتهي بالملحق <code dir="ltr">Collection</code>، وذلك ضمن مساحة الأسماء <code dir="ltr">Http\Resources</code> الأقرب إلى مساحة أسماء النموذج.</p>
-<p>إذا كان صنف مجموعة الموارد لا يتبع هذا العرف في التسمية أو كان في مساحة أسماء مختلفة، فيمكنك تحديد مجموعة الموارد الافتراضية للنموذج باستخدام سمة PHP <code dir="ltr">UseResourceCollection</code>:</p>
+<p>عند استدعاء الدالة <code dir="ltr">toResourceCollection</code>، سيحاول Laravel إيجاد resource collection يطابق اسم الـ model وينتهي بالملحق <code dir="ltr">Collection</code>، وذلك ضمن مساحة الأسماء (namespace) <code dir="ltr">Http\Resources</code> الأقرب إلى مساحة أسماء الـ model.</p>
+<p>إذا كان صنف الـ resource collection لا يتبع هذا العرف في التسمية أو كان في مساحة أسماء مختلفة، فيمكنك تحديد الـ resource collection الافتراضي للـ model باستخدام سمة PHP (attribute) <code dir="ltr">UseResourceCollection</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -163,13 +163,13 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>أو يمكنك تحديد صنف مجموعة الموارد بتمريره إلى التابع <code dir="ltr">toResourceCollection</code>:</p>
+<p>أو يمكنك تحديد صنف الـ resource collection بتمريره إلى الدالة <code dir="ltr">toResourceCollection</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">()</span><span class="k0">-></span><span class="k3">toResourceCollection</span><span class="k2">(</span><span class="k1">CustomUserCollection</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
 
-<h4 id="custom-resource-collections">مجموعات الموارد المخصصة<a class="anchor" href="#custom-resource-collections" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>افتراضيًا، لا تسمح مجموعات الموارد بإضافة أي بيانات وصفية (meta data) مخصصة قد تحتاج إلى إرجاعها مع مجموعتك. وإذا أردت تخصيص استجابة مجموعة الموارد، فيمكنك إنشاء مورد مخصص يمثّل المجموعة:</p>
+<h4 id="custom-resource-collections">الـ resource collections المخصصة<a class="anchor" href="#custom-resource-collections" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، لا تسمح الـ resource collections بإضافة أي metadata مخصص قد تحتاج إلى إرجاعه مع الـ collection. وإذا أردت تخصيص استجابة (response) الـ resource collection، فيمكنك إنشاء resource مخصص يمثّل الـ collection:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:resource</span><span class="k4"> UserCollection</span></span></code></pre></div>
-<p>بعد إنشاء صنف مجموعة الموارد، يمكنك بسهولة تعريف أي بيانات وصفية ينبغي تضمينها في الاستجابة:</p>
+<p>بعد إنشاء صنف (class) الـ resource collection، يمكنك بسهولة تعريف أي metadata ينبغي تضمينه في الاستجابة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Resources</span><span class="k2">;</span></span>
@@ -194,19 +194,19 @@
 <span class="line"><span class="k2">        ];</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد تعريف مجموعة الموارد، يمكن إرجاعها من مسار أو متحكّم:</p>
+<p>بعد تعريف الـ resource collection، يمكن إرجاعه من route أو controller:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\UserCollection</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> UserCollection</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">());</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>أو، للتسهيل، يمكنك استخدام التابع <code dir="ltr">toResourceCollection</code> الخاص بمجموعة Eloquent، الذي يستخدم أعراف إطار العمل لاكتشاف مجموعة الموارد الأساسية للنموذج تلقائيًا:</p>
+<p>أو، للتسهيل، يمكنك استخدام الدالة <code dir="ltr">toResourceCollection</code> الخاصة بالـ Eloquent collection، التي تستخدم أعراف إطار العمل (framework) لاكتشاف الـ resource collection الأساسي للـ model تلقائيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">()</span><span class="k0">-></span><span class="k3">toResourceCollection</span><span class="k2">();</span></span></code></pre></div>
-<p>عند استدعاء التابع <code dir="ltr">toResourceCollection</code>، سيحاول Laravel إيجاد مجموعة موارد تطابق اسم النموذج وتنتهي بالملحق <code dir="ltr">Collection</code>، وذلك ضمن مساحة الأسماء <code dir="ltr">Http\Resources</code> الأقرب إلى مساحة أسماء النموذج.</p>
+<p>عند استدعاء الدالة <code dir="ltr">toResourceCollection</code>، سيحاول Laravel إيجاد resource collection يطابق اسم الـ model وينتهي بالملحق <code dir="ltr">Collection</code>، وذلك ضمن مساحة الأسماء (namespace) <code dir="ltr">Http\Resources</code> الأقرب إلى مساحة أسماء الـ model.</p>
 
-<h4 id="preserving-collection-keys">الحفاظ على مفاتيح المجموعة<a class="anchor" href="#preserving-collection-keys" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند إرجاع مجموعة موارد من مسار، يعيد Laravel ضبط مفاتيح المجموعة بحيث تكون مرتبة ترتيبًا عدديًا. ومع ذلك، يمكنك استخدام سمة PHP <code dir="ltr">PreserveKeys</code> على صنف المورد لتحديد ما إذا كان ينبغي الحفاظ على المفاتيح الأصلية للمجموعة:</p>
+<h4 id="preserving-collection-keys">الحفاظ على مفاتيح الـ collection<a class="anchor" href="#preserving-collection-keys" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند إرجاع resource collection من route، يعيد Laravel ضبط مفاتيح الـ collection بحيث تكون مرتبة ترتيبًا عدديًا. ومع ذلك، يمكنك استخدام سمة PHP (attribute) <code dir="ltr">PreserveKeys</code> على صنف (class) الـ resource لتحديد ما إذا كان ينبغي الحفاظ على المفاتيح الأصلية للـ collection:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Resources</span><span class="k2">;</span></span>
@@ -219,7 +219,7 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>عندما تُضبط الخاصية <code dir="ltr">preserveKeys</code> على <code dir="ltr">true</code>، تُحفظ مفاتيح المجموعة عند إرجاعها من مسار أو متحكّم:</p>
+<p>عندما تُضبط الخاصية <code dir="ltr">preserveKeys</code> على <code dir="ltr">true</code>، تُحفظ مفاتيح الـ collection عند إرجاعه من route أو controller:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\UserResource</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -227,9 +227,9 @@
 <span class="line"><span class="k0">    return</span><span class="k1"> UserResource</span><span class="k0">::</span><span class="k3">collection</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">()</span><span class="k0">-></span><span class="k2">keyBy</span><span class="k0">-></span><span class="k2">id);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h4 id="customizing-the-underlying-resource-class">تخصيص صنف المورد الأساسي<a class="anchor" href="#customizing-the-underlying-resource-class" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عادةً، تُملأ الخاصية <code dir="ltr">$this->collection</code> في مجموعة الموارد تلقائيًا بنتيجة تحويل كل عنصر في المجموعة إلى صنف المورد المفرد الخاص به. ويُفترض أن صنف المورد المفرد هو اسم صنف المجموعة دون الجزء الأخير <code dir="ltr">Collection</code> من اسم الصنف. وبحسب تفضيلك الشخصي، قد ينتهي صنف المورد المفرد بالملحق <code dir="ltr">Resource</code> أو لا.</p>
-<p>فعلى سبيل المثال، سيحاول <code dir="ltr">UserCollection</code> تحويل نسخ المستخدمين المعطاة إلى المورد <code dir="ltr">UserResource</code>. ولتخصيص هذا السلوك، يمكنك استخدام سمة PHP <code dir="ltr">Collects</code> على مجموعة الموارد:</p>
+<h4 id="customizing-the-underlying-resource-class">تخصيص صنف الـ resource الأساسي<a class="anchor" href="#customizing-the-underlying-resource-class" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عادةً، تُملأ الخاصية <code dir="ltr">$this->collection</code> في الـ resource collection تلقائيًا بنتيجة تحويل كل عنصر في الـ collection إلى صنف (class) الـ resource المفرد الخاص به. ويُفترض أن صنف الـ resource المفرد هو اسم صنف الـ collection دون الجزء الأخير <code dir="ltr">Collection</code> من اسم الصنف. وبحسب تفضيلك الشخصي، قد ينتهي صنف الـ resource المفرد بالملحق <code dir="ltr">Resource</code> أو لا.</p>
+<p>فعلى سبيل المثال، سيحاول <code dir="ltr">UserCollection</code> تحويل نسخ (instance) المستخدمين المعطاة إلى الـ resource <code dir="ltr">UserResource</code>. ولتخصيص هذا السلوك، يمكنك استخدام سمة PHP (attribute) <code dir="ltr">Collects</code> على الـ resource collection:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Resources</span><span class="k2">;</span></span>
@@ -243,11 +243,11 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="writing-resources">كتابة الموارد<a class="anchor" href="#writing-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="writing-resources">كتابة الـ resources<a class="anchor" href="#writing-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
 <p>إذا لم تقرأ <a href="#concept-overview">النظرة العامة على المفاهيم</a>، فننصحك بشدة بقراءتها قبل متابعة هذا التوثيق.</p>
 </div>
-<p>لا تحتاج الموارد إلا إلى تحويل نموذج معيّن إلى مصفوفة. لذلك يحتوي كل مورد على تابع <code dir="ltr">toArray</code> يترجم سمات نموذجك إلى مصفوفة مناسبة لـAPI، يمكن إرجاعها من مسارات تطبيقك أو متحكّماته:</p>
+<p>لا تحتاج الـ resources إلا إلى تحويل model معيّن إلى مصفوفة (array). لذلك يحتوي كل resource على الدالة <code dir="ltr">toArray</code> التي تترجم سمات (attribute) الـ model إلى مصفوفة مناسبة للـ API، يمكن إرجاعها من الـ routes أو الـ controllers في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Resources</span><span class="k2">;</span></span>
@@ -273,7 +273,7 @@
 <span class="line"><span class="k2">        ];</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد تعريف المورد، يمكن إرجاعه مباشرةً من مسار أو متحكّم:</p>
+<p>بعد تعريف الـ resource، يمكن إرجاعه مباشرةً من route أو controller:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $id) {</span></span>
@@ -281,7 +281,7 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h4 id="relationships">العلاقات<a class="anchor" href="#relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تضمين موارد مرتبطة في استجابتك، فيمكنك إضافتها إلى المصفوفة التي يُرجعها التابع <code dir="ltr">toArray</code> في المورد. في هذا المثال، سنستخدم التابع <code dir="ltr">collection</code> في المورد <code dir="ltr">PostResource</code> لإضافة مقالات المدونة الخاصة بالمستخدم إلى استجابة المورد:</p>
+<p>إذا أردت تضمين resources مرتبطة في استجابتك (response)، فيمكنك إضافتها إلى المصفوفة (array) التي تُرجعها الدالة <code dir="ltr">toArray</code> في الـ resource. في هذا المثال، سنستخدم الدالة <code dir="ltr">collection</code> في الـ resource <code dir="ltr">PostResource</code> لإضافة مقالات المدونة الخاصة بالمستخدم إلى استجابة الـ resource:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\PostResource</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -302,17 +302,17 @@
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>إذا أردت تضمين العلاقات فقط عندما تكون قد حُمّلت بالفعل، فراجع التوثيق الخاص بـ<a href="#conditional-relationships">العلاقات الشرطية</a>.</p>
+<p>إذا أردت تضمين العلاقات (relationship) فقط عندما تكون قد حُمّلت بالفعل، فراجع التوثيق الخاص بـ<a href="#conditional-relationships">العلاقات الشرطية</a>.</p>
 </div>
 
-<h4 id="writing-resource-collections">مجموعات الموارد<a class="anchor" href="#writing-resource-collections" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بينما تحوّل الموارد نموذجًا واحدًا إلى مصفوفة، تحوّل مجموعات الموارد مجموعة من النماذج إلى مصفوفة. ومع ذلك، ليس من الضروري تمامًا تعريف صنف مجموعة موارد لكل نموذج من نماذجك، لأن جميع مجموعات نماذج Eloquent توفّر التابع <code dir="ltr">toResourceCollection</code> لإنشاء مجموعة موارد «مؤقتة» (ad-hoc) آنيًا عند الحاجة:</p>
+<h4 id="writing-resource-collections">الـ resource collections<a class="anchor" href="#writing-resource-collections" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بينما تحوّل الـ resources model واحدًا إلى مصفوفة (array)، تحوّل الـ resource collections collection من الـ models إلى مصفوفة. ومع ذلك، ليس من الضروري تمامًا تعريف صنف (class) resource collection لكل model لديك، لأن جميع الـ collections التي تضم Eloquent models توفّر الدالة <code dir="ltr">toResourceCollection</code> لإنشاء resource collection «مؤقت» (ad-hoc) آنيًا عند الحاجة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">()</span><span class="k0">-></span><span class="k3">toResourceCollection</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>لكن إذا احتجت إلى تخصيص البيانات الوصفية المُرجَعة مع المجموعة، فمن الضروري تعريف مجموعة الموارد الخاصة بك:</p>
+<p>لكن إذا احتجت إلى تخصيص الـ metadata المُرجَع مع الـ collection، فمن الضروري تعريف resource collection خاص بك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Resources</span><span class="k2">;</span></span>
@@ -337,19 +337,19 @@
 <span class="line"><span class="k2">        ];</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>كما هو الحال مع الموارد المفردة، يمكن إرجاع مجموعات الموارد مباشرةً من المسارات أو المتحكّمات:</p>
+<p>كما هو الحال مع الـ resources المفردة، يمكن إرجاع الـ resource collections مباشرةً من الـ routes أو الـ controllers:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\UserCollection</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> UserCollection</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">());</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>أو، للتسهيل، يمكنك استخدام التابع <code dir="ltr">toResourceCollection</code> الخاص بمجموعة Eloquent، الذي يستخدم أعراف إطار العمل لاكتشاف مجموعة الموارد الأساسية للنموذج تلقائيًا:</p>
+<p>أو، للتسهيل، يمكنك استخدام الدالة <code dir="ltr">toResourceCollection</code> الخاصة بالـ Eloquent collection، التي تستخدم أعراف إطار العمل (framework) لاكتشاف الـ resource collection الأساسي للـ model تلقائيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">()</span><span class="k0">-></span><span class="k3">toResourceCollection</span><span class="k2">();</span></span></code></pre></div>
-<p>عند استدعاء التابع <code dir="ltr">toResourceCollection</code>، سيحاول Laravel إيجاد مجموعة موارد تطابق اسم النموذج وتنتهي بالملحق <code dir="ltr">Collection</code>، وذلك ضمن مساحة الأسماء <code dir="ltr">Http\Resources</code> الأقرب إلى مساحة أسماء النموذج.</p>
+<p>عند استدعاء الدالة <code dir="ltr">toResourceCollection</code>، سيحاول Laravel إيجاد resource collection يطابق اسم الـ model وينتهي بالملحق <code dir="ltr">Collection</code>، وذلك ضمن مساحة الأسماء (namespace) <code dir="ltr">Http\Resources</code> الأقرب إلى مساحة أسماء الـ model.</p>
 
 <h3 id="data-wrapping">تغليف البيانات<a class="anchor" href="#data-wrapping" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، يُغلَّف المورد الخارجي (outermost) في المفتاح <code dir="ltr">data</code> عند تحويل استجابة المورد إلى JSON. فعلى سبيل المثال، تبدو استجابة مجموعة موارد نموذجية كما يلي:</p>
+<p>افتراضيًا، يُغلَّف الـ resource الخارجي (outermost) في المفتاح <code dir="ltr">data</code> عند تحويل استجابة (response) الـ resource إلى JSON. فعلى سبيل المثال، تبدو استجابة الـ resource collection النموذجية كما يلي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    "data"</span><span class="k2">: [</span></span>
 <span class="line"><span class="k2">        {</span></span>
@@ -364,7 +364,7 @@
 <span class="line"><span class="k2">        }</span></span>
 <span class="line"><span class="k2">    ]</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>إذا أردت تعطيل تغليف المورد الخارجي، فينبغي أن تستدعي التابع <code dir="ltr">withoutWrapping</code> على الصنف الأساسي <code dir="ltr">Illuminate\Http\Resources\Json\JsonResource</code>. وعادةً ينبغي استدعاء هذا التابع من <code dir="ltr">AppServiceProvider</code> أو من <a href="/php-docs-ar/docs/providers/">مزوّد خدمة (service provider)</a> آخر يُحمَّل مع كل طلب إلى تطبيقك:</p>
+<p>إذا أردت تعطيل تغليف الـ resource الخارجي، فينبغي أن تستدعي الدالة <code dir="ltr">withoutWrapping</code> على الصنف الأساسي <code dir="ltr">Illuminate\Http\Resources\Json\JsonResource</code>. وعادةً ينبغي استدعاء هذه الدالة من <code dir="ltr">AppServiceProvider</code> أو من <a href="/php-docs-ar/docs/providers/" dir="ltr">service provider</a> آخر يُحمَّل مع كل طلب (request) إلى تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -391,12 +391,12 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يؤثر التابع <code dir="ltr">withoutWrapping</code> في الاستجابة الخارجية فقط، ولن يزيل المفاتيح <code dir="ltr">data</code> التي تضيفها يدويًا إلى مجموعات الموارد الخاصة بك.</p>
+<p>تؤثر الدالة <code dir="ltr">withoutWrapping</code> في الاستجابة الخارجية فقط، ولن تزيل المفاتيح <code dir="ltr">data</code> التي تضيفها يدويًا إلى الـ resource collections الخاصة بك.</p>
 </div>
 
-<h4 id="wrapping-nested-resources">تغليف الموارد المتداخلة<a class="anchor" href="#wrapping-nested-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>لديك حرية كاملة في تحديد كيفية تغليف علاقات مواردك. وإذا أردت تغليف جميع مجموعات الموارد في المفتاح <code dir="ltr">data</code> بغض النظر عن مستوى تداخلها، فينبغي أن تعرّف صنف مجموعة موارد لكل مورد وأن تُرجع المجموعة داخل المفتاح <code dir="ltr">data</code>.</p>
-<p>وقد تتساءل عما إذا كان ذلك سيجعل المورد الخارجي مغلّفًا بمفتاحَي <code dir="ltr">data</code>. لا تقلق، فلن يسمح Laravel أبدًا بتغليف مواردك مرتين عن طريق الخطأ، لذلك لا داعي للقلق بشأن مستوى تداخل مجموعة الموارد التي تحوّلها:</p>
+<h4 id="wrapping-nested-resources">تغليف الـ resources المتداخلة<a class="anchor" href="#wrapping-nested-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لديك حرية كاملة في تحديد كيفية تغليف علاقات (relationship) الـ resources. وإذا أردت تغليف جميع الـ resource collections في المفتاح <code dir="ltr">data</code> بغض النظر عن مستوى تداخلها، فينبغي أن تعرّف صنف (class) resource collection لكل resource وأن تُرجع الـ collection داخل المفتاح <code dir="ltr">data</code>.</p>
+<p>وقد تتساءل عما إذا كان ذلك سيجعل الـ resource الخارجي مغلّفًا بمفتاحَي <code dir="ltr">data</code>. لا تقلق، فلن يسمح Laravel أبدًا بتغليف الـ resources مرتين عن طريق الخطأ، لذلك لا داعي للقلق بشأن مستوى تداخل الـ resource collection الذي تحوّله:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Resources</span><span class="k2">;</span></span>
@@ -416,8 +416,8 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="data-wrapping-and-pagination">تغليف البيانات والتقسيم إلى صفحات<a class="anchor" href="#data-wrapping-and-pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند إرجاع مجموعات مقسّمة إلى صفحات عبر استجابة مورد، يغلّف Laravel بيانات المورد في المفتاح <code dir="ltr">data</code> حتى لو استُدعي التابع <code dir="ltr">withoutWrapping</code>. وذلك لأن الاستجابات المقسّمة إلى صفحات تحتوي دائمًا على المفتاحين <code dir="ltr">meta</code> و<code dir="ltr">links</code> بمعلومات عن حالة أداة التقسيم (paginator):</p>
+<h4 id="data-wrapping-and-pagination">تغليف البيانات والـ pagination<a class="anchor" href="#data-wrapping-and-pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند إرجاع collections تستخدم الـ pagination عبر استجابة (response) resource، يغلّف Laravel بيانات الـ resource في المفتاح <code dir="ltr">data</code> حتى لو استُدعيت الدالة <code dir="ltr">withoutWrapping</code>. وذلك لأن الاستجابات التي تستخدم الـ pagination تحتوي دائمًا على المفتاحين <code dir="ltr">meta</code> و<code dir="ltr">links</code> بمعلومات عن حالة (state) الـ paginator:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    "data"</span><span class="k2">: [</span></span>
 <span class="line"><span class="k2">        {</span></span>
@@ -448,17 +448,17 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="pagination">التقسيم إلى صفحات<a class="anchor" href="#pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك تمرير نسخة من أداة التقسيم (paginator) في Laravel إلى التابع <code dir="ltr">collection</code> في المورد أو إلى مجموعة موارد مخصصة:</p>
+<h3 id="pagination">الـ pagination<a class="anchor" href="#pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تمرير نسخة (instance) من الـ paginator في Laravel إلى الدالة <code dir="ltr">collection</code> في الـ resource أو إلى resource collection مخصص:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\UserCollection</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> UserCollection</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">paginate</span><span class="k2">());</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>أو، للتسهيل، يمكنك استخدام التابع <code dir="ltr">toResourceCollection</code> الخاص بأداة التقسيم، الذي يستخدم أعراف إطار العمل لاكتشاف مجموعة الموارد الأساسية للنموذج المقسَّم إلى صفحات تلقائيًا:</p>
+<p>أو، للتسهيل، يمكنك استخدام الدالة <code dir="ltr">toResourceCollection</code> الخاصة بالـ paginator، التي تستخدم أعراف إطار العمل (framework) لاكتشاف الـ resource collection الأساسي للـ model الذي يشمله الـ paginator تلقائيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">paginate</span><span class="k2">()</span><span class="k0">-></span><span class="k3">toResourceCollection</span><span class="k2">();</span></span></code></pre></div>
-<p>تحتوي الاستجابات المقسّمة إلى صفحات دائمًا على المفتاحين <code dir="ltr">meta</code> و<code dir="ltr">links</code> بمعلومات عن حالة أداة التقسيم:</p>
+<p>تحتوي الاستجابات (response) التي تستخدم الـ pagination دائمًا على المفتاحين <code dir="ltr">meta</code> و<code dir="ltr">links</code> بمعلومات عن حالة (state) الـ paginator:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    "data"</span><span class="k2">: [</span></span>
 <span class="line"><span class="k2">        {</span></span>
@@ -489,8 +489,8 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="customizing-the-pagination-information">تخصيص معلومات التقسيم إلى صفحات<a class="anchor" href="#customizing-the-pagination-information" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تخصيص المعلومات المتضمَّنة في المفتاح <code dir="ltr">links</code> أو <code dir="ltr">meta</code> في استجابة التقسيم إلى صفحات، فيمكنك تعريف التابع <code dir="ltr">paginationInformation</code> في المورد. يتلقى هذا التابع البيانات <code dir="ltr">$paginated</code> ومصفوفة المعلومات الافتراضية <code dir="ltr">$default</code>، وهي مصفوفة تحتوي على المفتاحين <code dir="ltr">links</code> و<code dir="ltr">meta</code>:</p>
+<h4 id="customizing-the-pagination-information">تخصيص معلومات الـ pagination<a class="anchor" href="#customizing-the-pagination-information" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تخصيص المعلومات المتضمَّنة في المفتاح <code dir="ltr">links</code> أو <code dir="ltr">meta</code> في استجابة (response) الـ pagination، فيمكنك تعريف الدالة <code dir="ltr">paginationInformation</code> في الـ resource. تتلقى هذه الدالة البيانات <code dir="ltr">$paginated</code> ومصفوفة (array) المعلومات الافتراضية <code dir="ltr">$default</code>، وهي مصفوفة تحتوي على المفتاحين <code dir="ltr">links</code> و<code dir="ltr">meta</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Customize the pagination information for the resource.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -507,7 +507,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="conditional-attributes">السمات الشرطية<a class="anchor" href="#conditional-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد ترغب أحيانًا في تضمين سمة في استجابة المورد فقط عند تحقق شرط معيّن. فعلى سبيل المثال، قد ترغب في تضمين قيمة فقط إذا كان المستخدم الحالي «مديرًا». يوفّر Laravel مجموعة متنوعة من التوابع المساعدة لمساعدتك في هذه الحالة. يمكن استخدام التابع <code dir="ltr">when</code> لإضافة سمة إلى استجابة المورد بشكل شرطي:</p>
+<p>قد ترغب أحيانًا في تضمين سمة (attribute) في استجابة (response) الـ resource فقط عند تحقق شرط معيّن. فعلى سبيل المثال، قد ترغب في تضمين قيمة فقط إذا كان المستخدم الحالي «مديرًا». يوفّر Laravel مجموعة متنوعة من الدوال المساعدة (helper method) لمساعدتك في هذه الحالة. يمكن استخدام الدالة <code dir="ltr">when</code> لإضافة سمة إلى استجابة الـ resource بشكل شرطي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Transform the resource into an array.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -524,18 +524,18 @@
 <span class="line"><span class="k4">        'updated_at'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">updated_at,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>في هذا المثال، لن يُرجَع المفتاح <code dir="ltr">secret</code> في استجابة المورد النهائية إلا إذا أرجع التابع <code dir="ltr">isAdmin</code> للمستخدم المصادَق عليه القيمة <code dir="ltr">true</code>. وإذا أرجع التابع <code dir="ltr">false</code>، فسيُزال المفتاح <code dir="ltr">secret</code> من استجابة المورد قبل إرسالها إلى العميل. ويتيح لك التابع <code dir="ltr">when</code> تعريف مواردك بطريقة واضحة دون اللجوء إلى عبارات شرطية عند بناء المصفوفة.</p>
-<p>يقبل التابع <code dir="ltr">when</code> أيضًا دالة مغلقة (closure) وسيطًا ثانيًا، ما يتيح لك حساب القيمة الناتجة فقط إذا كان الشرط المعطى <code dir="ltr">true</code>:</p>
+<p>في هذا المثال، لن يُرجَع المفتاح <code dir="ltr">secret</code> في استجابة الـ resource النهائية إلا إذا أرجعت الدالة <code dir="ltr">isAdmin</code> للمستخدم المصادَق عليه القيمة <code dir="ltr">true</code>. وإذا أرجعت الدالة <code dir="ltr">false</code>، فسيُزال المفتاح <code dir="ltr">secret</code> من استجابة الـ resource قبل إرسالها إلى العميل (client). وتتيح لك الدالة <code dir="ltr">when</code> تعريف الـ resources بطريقة واضحة دون اللجوء إلى عبارات شرطية عند بناء المصفوفة (array).</p>
+<p>تقبل الدالة <code dir="ltr">when</code> أيضًا closure وسيطًا (argument) ثانيًا، ما يتيح لك حساب القيمة الناتجة فقط إذا كان الشرط المعطى <code dir="ltr">true</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'secret'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">when</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">isAdmin</span><span class="k2">(), </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k4"> 'secret-value'</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">}),</span></span></code></pre></div>
-<p>يمكن استخدام التابع <code dir="ltr">whenHas</code> لتضمين سمة إذا كانت موجودة فعلًا في النموذج الأساسي:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">whenHas</code> لتضمين سمة إذا كانت موجودة فعلًا في الـ model الأساسي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'name'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">whenHas</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">),</span></span></code></pre></div>
-<p>إضافة إلى ذلك، يمكن استخدام التابع <code dir="ltr">whenNotNull</code> لتضمين سمة في استجابة المورد إذا لم تكن قيمتها <code dir="ltr">null</code>:</p>
+<p>إضافة إلى ذلك، يمكن استخدام الدالة <code dir="ltr">whenNotNull</code> لتضمين سمة في استجابة الـ resource إذا لم تكن قيمتها <code dir="ltr">null</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'name'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">whenNotNull</span><span class="k2">(</span><span class="k1">$this</span><span class="k0">-></span><span class="k2">name),</span></span></code></pre></div>
 
 <h4 id="merging-conditional-attributes">دمج السمات الشرطية<a class="anchor" href="#merging-conditional-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد تكون لديك أحيانًا عدة سمات لا ينبغي تضمينها في استجابة المورد إلا بناءً على الشرط نفسه. في هذه الحالة، يمكنك استخدام التابع <code dir="ltr">mergeWhen</code> لتضمين السمات في الاستجابة فقط عندما يكون الشرط المعطى <code dir="ltr">true</code>:</p>
+<p>قد تكون لديك أحيانًا عدة سمات (attribute) لا ينبغي تضمينها في استجابة (response) الـ resource إلا بناءً على الشرط نفسه. في هذه الحالة، يمكنك استخدام الدالة <code dir="ltr">mergeWhen</code> لتضمين السمات في الاستجابة فقط عندما يكون الشرط المعطى <code dir="ltr">true</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Transform the resource into an array.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -555,14 +555,14 @@
 <span class="line"><span class="k4">        'updated_at'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">updated_at,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ومرة أخرى، إذا كان الشرط المعطى <code dir="ltr">false</code>، فستُزال هذه السمات من استجابة المورد قبل إرسالها إلى العميل.</p>
+<p>ومرة أخرى، إذا كان الشرط المعطى <code dir="ltr">false</code>، فستُزال هذه السمات من استجابة الـ resource قبل إرسالها إلى العميل (client).</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>لا ينبغي استخدام التابع <code dir="ltr">mergeWhen</code> داخل مصفوفات تخلط بين المفاتيح النصية والعددية. كما لا ينبغي استخدامه داخل مصفوفات ذات مفاتيح عددية غير مرتبة ترتيبًا تسلسليًا.</p>
+<p>لا ينبغي استخدام الدالة <code dir="ltr">mergeWhen</code> داخل مصفوفات (array) تخلط بين المفاتيح النصية (string) والعددية. كما لا ينبغي استخدامها داخل مصفوفات ذات مفاتيح عددية غير مرتبة ترتيبًا تسلسليًا.</p>
 </div>
 
 <h3 id="conditional-relationships">العلاقات الشرطية<a class="anchor" href="#conditional-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إضافة إلى تحميل السمات بشكل شرطي، يمكنك تضمين العلاقات في استجابات مواردك بشكل شرطي بناءً على ما إذا كانت العلاقة قد حُمّلت بالفعل في النموذج. وهذا يتيح للمتحكّم أن يحدّد العلاقات التي ينبغي تحميلها في النموذج، ويمكن لمواردك تضمينها بسهولة فقط عندما تكون قد حُمّلت فعلًا. وفي النهاية، يسهّل ذلك تجنّب مشكلات الاستعلامات «N+1» داخل مواردك.</p>
-<p>يمكن استخدام التابع <code dir="ltr">whenLoaded</code> لتحميل علاقة بشكل شرطي. ولتجنّب تحميل العلاقات دون داعٍ، يقبل هذا التابع اسم العلاقة بدلًا من العلاقة نفسها:</p>
+<p>إضافة إلى تحميل السمات (attribute) بشكل شرطي، يمكنك تضمين العلاقات (relationship) في استجابات (response) الـ resources بشكل شرطي بناءً على ما إذا كانت العلاقة قد حُمّلت بالفعل في الـ model. وهذا يتيح للـ controller أن يحدّد العلاقات التي ينبغي تحميلها في الـ model، ويمكن للـ resource تضمينها بسهولة فقط عندما تكون قد حُمّلت فعلًا. وفي النهاية، يسهّل ذلك تجنّب مشكلات الـ queries «N+1» داخل الـ resources.</p>
+<p>يمكن استخدام الدالة <code dir="ltr">whenLoaded</code> لتحميل علاقة بشكل شرطي. ولتجنّب تحميل العلاقات دون داعٍ، تقبل هذه الدالة اسم العلاقة بدلًا من العلاقة نفسها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\PostResource</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -581,12 +581,12 @@
 <span class="line"><span class="k4">        'updated_at'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">updated_at,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>في هذا المثال، إذا لم تكن العلاقة قد حُمّلت، فسيُزال المفتاح <code dir="ltr">posts</code> من استجابة المورد قبل إرسالها إلى العميل.</p>
+<p>في هذا المثال، إذا لم تكن العلاقة قد حُمّلت، فسيُزال المفتاح <code dir="ltr">posts</code> من استجابة الـ resource قبل إرسالها إلى العميل (client).</p>
 
 <h4 id="conditional-relationship-counts">أعداد العلاقات الشرطية<a class="anchor" href="#conditional-relationship-counts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إضافة إلى تضمين العلاقات بشكل شرطي، يمكنك تضمين «أعداد» العلاقات في استجابات مواردك بشكل شرطي بناءً على ما إذا كان عدد العلاقة قد حُمّل في النموذج:</p>
+<p>إضافة إلى تضمين العلاقات (relationship) بشكل شرطي، يمكنك تضمين «أعداد» العلاقات في استجابات (response) الـ resources بشكل شرطي بناءً على ما إذا كان عدد العلاقة قد حُمّل في الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">new</span><span class="k1"> UserResource</span><span class="k2">($user</span><span class="k0">-></span><span class="k3">loadCount</span><span class="k2">(</span><span class="k4">'posts'</span><span class="k2">));</span></span></code></pre></div>
-<p>يمكن استخدام التابع <code dir="ltr">whenCounted</code> لتضمين عدد العلاقة في استجابة المورد بشكل شرطي. ويتجنّب هذا التابع تضمين السمة دون داعٍ إذا لم يكن عدد العلاقة موجودًا:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">whenCounted</code> لتضمين عدد العلاقة في استجابة الـ resource بشكل شرطي. وتتجنّب هذه الدالة تضمين السمة (attribute) دون داعٍ إذا لم يكن عدد العلاقة موجودًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Transform the resource into an array.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -603,15 +603,15 @@
 <span class="line"><span class="k4">        'updated_at'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">updated_at,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>في هذا المثال، إذا لم يكن عدد العلاقة <code dir="ltr">posts</code> قد حُمّل، فسيُزال المفتاح <code dir="ltr">posts_count</code> من استجابة المورد قبل إرسالها إلى العميل.</p>
-<p>ويمكن أيضًا تحميل أنواع أخرى من الدوال التجميعية، مثل <code dir="ltr">avg</code> و<code dir="ltr">sum</code> و<code dir="ltr">min</code> و<code dir="ltr">max</code>، بشكل شرطي باستخدام التابع <code dir="ltr">whenAggregated</code>:</p>
+<p>في هذا المثال، إذا لم يكن عدد العلاقة <code dir="ltr">posts</code> قد حُمّل، فسيُزال المفتاح <code dir="ltr">posts_count</code> من استجابة الـ resource قبل إرسالها إلى العميل (client).</p>
+<p>ويمكن أيضًا تحميل أنواع أخرى من الدوال التجميعية، مثل <code dir="ltr">avg</code> و<code dir="ltr">sum</code> و<code dir="ltr">min</code> و<code dir="ltr">max</code>، بشكل شرطي باستخدام الدالة <code dir="ltr">whenAggregated</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'words_avg'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">whenAggregated</span><span class="k2">(</span><span class="k4">'posts'</span><span class="k2">, </span><span class="k4">'words'</span><span class="k2">, </span><span class="k4">'avg'</span><span class="k2">),</span></span>
 <span class="line"><span class="k4">'words_sum'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">whenAggregated</span><span class="k2">(</span><span class="k4">'posts'</span><span class="k2">, </span><span class="k4">'words'</span><span class="k2">, </span><span class="k4">'sum'</span><span class="k2">),</span></span>
 <span class="line"><span class="k4">'words_min'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">whenAggregated</span><span class="k2">(</span><span class="k4">'posts'</span><span class="k2">, </span><span class="k4">'words'</span><span class="k2">, </span><span class="k4">'min'</span><span class="k2">),</span></span>
 <span class="line"><span class="k4">'words_max'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">whenAggregated</span><span class="k2">(</span><span class="k4">'posts'</span><span class="k2">, </span><span class="k4">'words'</span><span class="k2">, </span><span class="k4">'max'</span><span class="k2">),</span></span></code></pre></div>
 
-<h4 id="conditional-pivot-information">معلومات الجدول الوسيط الشرطية<a class="anchor" href="#conditional-pivot-information" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إضافة إلى تضمين معلومات العلاقات في استجابات مواردك بشكل شرطي، يمكنك تضمين بيانات من الجداول الوسيطة (intermediate tables) في علاقات «متعدد إلى متعدد» بشكل شرطي باستخدام التابع <code dir="ltr">whenPivotLoaded</code>. يقبل التابع <code dir="ltr">whenPivotLoaded</code> اسم الجدول الوسيط (pivot) وسيطًا أول. أما الوسيط الثاني فينبغي أن يكون دالة مغلقة تُرجع القيمة التي ستُرجَع إذا كانت معلومات الجدول الوسيط متاحة في النموذج:</p>
+<h4 id="conditional-pivot-information">معلومات الـ pivot الشرطية<a class="anchor" href="#conditional-pivot-information" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إضافة إلى تضمين معلومات العلاقات (relationship) في استجابات (response) الـ resources بشكل شرطي، يمكنك تضمين بيانات من الجداول الوسيطة (intermediate table) في علاقات many to many بشكل شرطي باستخدام الدالة <code dir="ltr">whenPivotLoaded</code>. تقبل الدالة <code dir="ltr">whenPivotLoaded</code> اسم جدول الـ pivot وسيطًا (argument) أول. أما الوسيط الثاني فينبغي أن يكون closure يُرجع القيمة التي ستُرجَع إذا كانت معلومات الـ pivot متاحة في الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Transform the resource into an array.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -627,11 +627,11 @@
 <span class="line"><span class="k2">        }),</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>إذا كانت علاقتك تستخدم <a href="/php-docs-ar/docs/eloquent-relationships/#defining-custom-intermediate-table-models">نموذج جدول وسيط مخصصًا</a>، فيمكنك تمرير نسخة من نموذج الجدول الوسيط وسيطًا أول إلى التابع <code dir="ltr">whenPivotLoaded</code>:</p>
+<p>إذا كانت علاقتك تستخدم <a href="/php-docs-ar/docs/eloquent-relationships/#defining-custom-intermediate-table-models">model مخصصًا للجدول الوسيط</a>، فيمكنك تمرير نسخة (instance) من الـ model الخاص بالجدول الوسيط وسيطًا أول إلى الدالة <code dir="ltr">whenPivotLoaded</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'expires_at'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">whenPivotLoaded</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> Membership</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">pivot</span><span class="k0">-></span><span class="k2">expires_at;</span></span>
 <span class="line"><span class="k2">}),</span></span></code></pre></div>
-<p>إذا كان جدولك الوسيط يستخدم تابع وصول (accessor) غير <code dir="ltr">pivot</code>، فيمكنك استخدام التابع <code dir="ltr">whenPivotLoadedAs</code>:</p>
+<p>إذا كان جدولك الوسيط يستخدم accessor غير <code dir="ltr">pivot</code>، فيمكنك استخدام الدالة <code dir="ltr">whenPivotLoadedAs</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Transform the resource into an array.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -648,8 +648,8 @@
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="adding-meta-data">إضافة البيانات الوصفية<a class="anchor" href="#adding-meta-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تتطلب بعض معايير JSON API إضافة بيانات وصفية (meta data) إلى استجابات مواردك ومجموعات مواردك. وغالبًا ما يشمل ذلك أمورًا مثل <code dir="ltr">links</code> إلى المورد أو إلى موارد مرتبطة، أو بيانات وصفية عن المورد نفسه. وإذا احتجت إلى إرجاع بيانات وصفية إضافية عن مورد، فضمّنها في التابع <code dir="ltr">toArray</code>. فعلى سبيل المثال، قد تضمّن معلومات <code dir="ltr">links</code> عند تحويل مجموعة موارد:</p>
+<h3 id="adding-meta-data">إضافة الـ metadata<a class="anchor" href="#adding-meta-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تتطلب بعض معايير JSON API إضافة metadata إلى استجابات (response) الـ resources والـ resource collections. وغالبًا ما يشمل ذلك أمورًا مثل <code dir="ltr">links</code> إلى الـ resource أو إلى resources مرتبطة، أو metadata عن الـ resource نفسه. وإذا احتجت إلى إرجاع metadata إضافي عن resource، فضمّنه في الدالة <code dir="ltr">toArray</code>. فعلى سبيل المثال، قد تضمّن معلومات <code dir="ltr">links</code> عند تحويل resource collection:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Transform the resource into an array.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -664,10 +664,10 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>عند إرجاع بيانات وصفية إضافية من مواردك، لا داعي للقلق من أن تتجاوز عن طريق الخطأ المفتاحين <code dir="ltr">links</code> و<code dir="ltr">meta</code> اللذين يضيفهما Laravel تلقائيًا عند إرجاع الاستجابات المقسّمة إلى صفحات. وستُدمج أي <code dir="ltr">links</code> إضافية تعرّفها مع الروابط التي توفّرها أداة التقسيم.</p>
+<p>عند إرجاع metadata إضافي من الـ resources، لا داعي للقلق من أن تتجاوز (override) عن طريق الخطأ المفتاحين <code dir="ltr">links</code> و<code dir="ltr">meta</code> اللذين يضيفهما Laravel تلقائيًا عند إرجاع الاستجابات التي تستخدم الـ pagination. وستُدمج أي <code dir="ltr">links</code> إضافية تعرّفها مع الروابط التي يوفّرها الـ paginator.</p>
 
-<h4 id="top-level-meta-data">البيانات الوصفية للمستوى الأعلى<a class="anchor" href="#top-level-meta-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد ترغب أحيانًا في تضمين بيانات وصفية معيّنة مع استجابة المورد فقط إذا كان المورد هو المورد الخارجي الذي يُرجَع. وعادةً يشمل ذلك معلومات وصفية عن الاستجابة ككل. ولتعريف هذه البيانات الوصفية، أضف التابع <code dir="ltr">with</code> إلى صنف المورد. ينبغي أن يُرجع هذا التابع مصفوفة من البيانات الوصفية لتُضمَّن مع استجابة المورد فقط عندما يكون المورد هو المورد الخارجي الذي يجري تحويله:</p>
+<h4 id="top-level-meta-data">الـ metadata للمستوى الأعلى<a class="anchor" href="#top-level-meta-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد ترغب أحيانًا في تضمين metadata معيّن مع استجابة (response) الـ resource فقط إذا كان الـ resource هو الـ resource الخارجي الذي يُرجَع. وعادةً يشمل ذلك metadata عن الاستجابة ككل. ولتعريف هذا الـ metadata، أضف الدالة <code dir="ltr">with</code> إلى صنف (class) الـ resource. ينبغي أن تُرجع هذه الدالة مصفوفة (array) من الـ metadata لتُضمَّن مع استجابة الـ resource فقط عندما يكون الـ resource هو الـ resource الخارجي الذي يجري تحويله:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Resources</span><span class="k2">;</span></span>
@@ -701,8 +701,8 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="adding-meta-data-when-constructing-resources">إضافة البيانات الوصفية عند إنشاء الموارد<a class="anchor" href="#adding-meta-data-when-constructing-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك أيضًا إضافة بيانات للمستوى الأعلى عند إنشاء نسخ الموارد في المسار أو المتحكّم. يقبل التابع <code dir="ltr">additional</code>، المتاح في جميع الموارد، مصفوفة من البيانات التي ينبغي إضافتها إلى استجابة المورد:</p>
+<h4 id="adding-meta-data-when-constructing-resources">إضافة الـ metadata عند إنشاء الـ resources<a class="anchor" href="#adding-meta-data-when-constructing-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك أيضًا إضافة بيانات للمستوى الأعلى عند إنشاء نسخ (instance) الـ resources في الـ route أو الـ controller. تقبل الدالة <code dir="ltr">additional</code>، المتاحة في جميع الـ resources، مصفوفة (array) من البيانات التي ينبغي إضافتها إلى استجابة (response) الـ resource:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">load</span><span class="k2">(</span><span class="k4">'roles'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">toResourceCollection</span><span class="k2">()</span></span>
@@ -710,16 +710,16 @@
 <span class="line"><span class="k4">        'key'</span><span class="k0"> =></span><span class="k4"> 'value'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ]]);</span></span></code></pre></div>
 
-<h2 id="jsonapi-resources">موارد JSON:API<a class="anchor" href="#jsonapi-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يأتي Laravel مع <code dir="ltr">JsonApiResource</code>، وهو صنف مورد ينتج استجابات متوافقة مع <a href="https://jsonapi.org/">مواصفة JSON:API</a>. يوسّع هذا الصنف الصنف القياسي <code dir="ltr">JsonResource</code>، ويتولى تلقائيًا بنية كائن المورد والعلاقات ومجموعات الحقول الجزئية (sparse fieldsets) والتضمينات (includes) والتقييم الكسول للسمات، ويضبط الترويسة <code dir="ltr">Content-Type</code> على <code dir="ltr">application/vnd.api+json</code>.</p>
+<h2 id="jsonapi-resources">الـ JSON:API resources<a class="anchor" href="#jsonapi-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يأتي Laravel مع <code dir="ltr">JsonApiResource</code>، وهو صنف (class) resource ينتج استجابات (response) متوافقة مع <a href="https://jsonapi.org/">مواصفة JSON:API</a>. يوسّع هذا الصنف الصنف القياسي <code dir="ltr">JsonResource</code>، ويتولى تلقائيًا بنية كائن (object) الـ resource والعلاقات (relationship) ومجموعات الحقول الجزئية (sparse fieldsets) والتضمينات (include) والتقييم بأسلوب lazy للسمات (attribute)، ويضبط الـ header <code dir="ltr">Content-Type</code> على <code dir="ltr">application/vnd.api+json</code>.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>تتولى موارد JSON:API في Laravel تسلسل (serialization) استجاباتك. وإذا احتجت أيضًا إلى تحليل معاملات استعلام JSON:API الواردة، مثل عوامل التصفية والفرز، فإن <a href="https://spatie.be/docs/laravel-query-builder">Laravel Query Builder من Spatie</a> حزمة مرافقة رائعة.</p>
+<p>تتولى الـ JSON:API resources في Laravel الـ serialization لاستجاباتك. وإذا احتجت أيضًا إلى تحليل معاملات (parameter) الـ query الواردة في JSON:API، مثل عوامل التصفية والفرز، فإن <a href="https://spatie.be/docs/laravel-query-builder">Laravel Query Builder من Spatie</a> هو package مرافق رائع.</p>
 </div>
 
-<h3 id="generating-jsonapi-resources">إنشاء موارد JSON:API<a class="anchor" href="#generating-jsonapi-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لإنشاء مورد JSON:API، استخدم أمر Artisan <code dir="ltr">make:resource</code> مع الراية <code dir="ltr">--json-api</code>:</p>
+<h3 id="generating-jsonapi-resources">إنشاء الـ JSON:API resources<a class="anchor" href="#generating-jsonapi-resources" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإنشاء JSON:API resource، استخدم أمر Artisan <code dir="ltr">make:resource</code> مع خيار سطر الأوامر (flag) <code dir="ltr">--json-api</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:resource</span><span class="k4"> PostResource</span><span class="k1"> --json-api</span></span></code></pre></div>
-<p>سيوسّع الصنف المُنشأ الصنف <code dir="ltr">Illuminate\Http\Resources\JsonApi\JsonApiResource</code>، ويتضمن الخاصيتين <code dir="ltr">$attributes</code> و<code dir="ltr">$relationships</code> لتعرّفهما:</p>
+<p>سيوسّع الصنف (class) المُنشأ الصنف <code dir="ltr">Illuminate\Http\Resources\JsonApi\JsonApiResource</code>، ويتضمن الخاصيتين <code dir="ltr">$attributes</code> و<code dir="ltr">$relationships</code> لتعرّفهما:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Resources</span><span class="k2">;</span></span>
@@ -743,18 +743,18 @@
 <span class="line"><span class="k5">        // ...</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يمكن إرجاع موارد JSON:API من المسارات والمتحكّمات تمامًا مثل الموارد القياسية:</p>
+<p>يمكن إرجاع الـ JSON:API resources من الـ routes والـ controllers تمامًا مثل الـ resources القياسية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\PostResource</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/api/posts/{post}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> PostResource</span><span class="k2">($post);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>أو، للتسهيل، يمكنك استخدام التابع <code dir="ltr">toResource</code> الخاص بالنموذج:</p>
+<p>أو، للتسهيل، يمكنك استخدام الدالة <code dir="ltr">toResource</code> الخاصة بالـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/api/posts/{post}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $post</span><span class="k0">-></span><span class="k3">toResource</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>سينتج ذلك استجابة متوافقة مع JSON:API:</p>
+<p>سينتج ذلك استجابة (response) متوافقة مع JSON:API:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    "data"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">        "id"</span><span class="k2">: </span><span class="k4">"1"</span><span class="k2">,</span></span>
@@ -765,21 +765,21 @@
 <span class="line"><span class="k2">        }</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>لإرجاع مجموعة من موارد JSON:API، استخدم التابع <code dir="ltr">collection</code> أو التابع المساعد <code dir="ltr">toResourceCollection</code>:</p>
+<p>لإرجاع collection من الـ JSON:API resources، استخدم الدالة <code dir="ltr">collection</code> أو الدالة <code dir="ltr">toResourceCollection</code> المريحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k1"> PostResource</span><span class="k0">::</span><span class="k3">collection</span><span class="k2">(</span><span class="k1">Post</span><span class="k0">::</span><span class="k3">all</span><span class="k2">());</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k1"> Post</span><span class="k0">::</span><span class="k3">all</span><span class="k2">()</span><span class="k0">-></span><span class="k3">toResourceCollection</span><span class="k2">();</span></span></code></pre></div>
 
 <h3 id="defining-jsonapi-attributes">تعريف السمات<a class="anchor" href="#defining-jsonapi-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>هناك طريقتان لتحديد السمات المتضمَّنة في مورد JSON:API.</p>
-<p>أبسط طريقة هي تعريف الخاصية <code dir="ltr">$attributes</code> في المورد. ويمكنك سرد أسماء السمات قيمًا في المصفوفة، وستُقرأ مباشرةً من النموذج الأساسي:</p>
+<p>هناك طريقتان لتحديد السمات (attribute) المتضمَّنة في الـ JSON:API resource.</p>
+<p>أبسط طريقة هي تعريف الخاصية <code dir="ltr">$attributes</code> في الـ resource. ويمكنك سرد أسماء السمات قيمًا، وستُقرأ مباشرةً من الـ model الأساسي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">public</span><span class="k2"> $attributes </span><span class="k0">=</span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'title'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'body'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'created_at'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">];</span></span></code></pre></div>
-<p>إذا كان حساب سمة ما مكلفًا، فيمكنك إرجاعها من <code dir="ltr">toAttributes</code> على شكل دالة مغلقة (closure) بحيث لا تُقيَّم إلا عندما تكون السمة مطلوبة فعلًا في الاستجابة.</p>
-<p>أو، للتحكّم الكامل في سمات المورد، يمكنك تجاوز (override) التابع <code dir="ltr">toAttributes</code> في المورد:</p>
+<p>إذا كان حساب سمة ما مكلفًا، فيمكنك إرجاعها من <code dir="ltr">toAttributes</code> على شكل closure بحيث لا تُقيَّم إلا عندما تكون السمة مطلوبة فعلًا في الاستجابة (response).</p>
+<p>أو، للتحكّم الكامل في سمات الـ resource، يمكنك تجاوز (override) الدالة <code dir="ltr">toAttributes</code> في الـ resource:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the resource's attributes.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -797,21 +797,21 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="defining-jsonapi-relationships">تعريف العلاقات<a class="anchor" href="#defining-jsonapi-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تدعم موارد JSON:API تعريف العلاقات وفق مواصفة JSON:API. ولا تُسلسَل العلاقات إلا عندما يطلبها العميل عبر معامل الاستعلام <code dir="ltr">include</code>.</p>
+<p>تدعم الـ JSON:API resources تعريف العلاقات (relationship) وفق مواصفة JSON:API. ولا تخضع العلاقات للـ serialization إلا عندما يطلبها العميل (client) عبر معامل (parameter) الـ query <code dir="ltr">include</code>.</p>
 <h4>الخاصية <code dir="ltr">$relationships</code></h4>
-<p>يمكنك تعريف العلاقات القابلة للتضمين في موردك عبر الخاصية <code dir="ltr">$relationships</code> في المورد:</p>
+<p>يمكنك تعريف العلاقات (relationship) القابلة للتضمين في الـ resource عبر الخاصية <code dir="ltr">$relationships</code> فيه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">public</span><span class="k2"> $relationships </span><span class="k0">=</span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'author'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'comments'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">];</span></span></code></pre></div>
-<p>عند سرد اسم علاقة بوصفه قيمة، يستخرج Laravel علاقة Eloquent المقابلة ويكتشف تلقائيًا صنف المورد المناسب. وإذا احتجت إلى تحديد صنف المورد صراحةً، فيمكنك تعريف العلاقة على شكل زوج مفتاح / صنف:</p>
+<p>عند سرد اسم علاقة بوصفه قيمة، يستخرج Laravel علاقة Eloquent المقابلة ويكتشف تلقائيًا صنف (class) الـ resource المناسب. وإذا احتجت إلى تحديد صنف الـ resource صراحةً، فيمكنك تعريف العلاقة على شكل زوج مفتاح / صنف:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\UserResource</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">public</span><span class="k2"> $relationships </span><span class="k0">=</span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'author'</span><span class="k0"> =></span><span class="k1"> UserResource</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'comments'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">];</span></span></code></pre></div>
-<p>أو يمكنك تجاوز التابع <code dir="ltr">toRelationships</code> في المورد:</p>
+<p>أو يمكنك تجاوز (override) الدالة <code dir="ltr">toRelationships</code> في الـ resource:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the resource's relationships.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -826,11 +826,11 @@
 <span class="line"><span class="k2">        ),</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يمنحك استخدام الدوال المغلقة تحكّمًا أكبر في حمولة (payload) العلاقة، مع الاستمرار في عدم استخراج العلاقة إلا عندما يطلبها العميل.</p>
+<p>يمنحك استخدام الـ closures تحكّمًا أكبر في الـ payload الخاص بالعلاقة، مع الاستمرار في عدم استخراج العلاقة إلا عندما يطلبها العميل (client).</p>
 <h4>تضمين العلاقات</h4>
-<p>يمكن للعملاء طلب الموارد المرتبطة باستخدام معامل الاستعلام <code dir="ltr">include</code>:</p>
+<p>يمكن للعملاء (client) طلب الـ resources المرتبطة باستخدام معامل (parameter) الـ query <code dir="ltr">include</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>GET /api/posts/1?include=author,comments</span></span></code></pre></div>
-<p>ينتج ذلك استجابة تحتوي على كائنات معرّفات الموارد في المفتاح <code dir="ltr">relationships</code>، وكائنات الموارد الكاملة في المصفوفة <code dir="ltr">included</code> على المستوى الأعلى:</p>
+<p>ينتج ذلك استجابة (response) تحتوي على كائنات (object) معرّف الـ resource في المفتاح <code dir="ltr">relationships</code>، وكائنات الـ resources الكاملة في المصفوفة <code dir="ltr">included</code> على المستوى الأعلى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    "data"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">        "id"</span><span class="k2">: </span><span class="k4">"1"</span><span class="k2">,</span></span>
@@ -872,18 +872,18 @@
 <span class="line"><span class="k2">        }</span></span>
 <span class="line"><span class="k2">    ]</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يمكن تضمين العلاقات المتداخلة باستخدام صيغة النقاط (dot notation):</p>
+<p>يمكن تضمين العلاقات (relationship) المتداخلة (nested) باستخدام صيغة النقاط (dot notation):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>GET /api/posts/1?include=comments.author</span></span></code></pre></div>
 
 <h4 id="jsonapi-relationship-depth">عمق العلاقات<a class="anchor" href="#jsonapi-relationship-depth" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>افتراضيًا، يُقيَّد تضمين العلاقات المتداخلة بحد أقصى للعمق. ويمكنك تخصيص هذا الحد باستخدام التابع <code dir="ltr">maxRelationshipDepth</code>، عادةً في أحد مزوّدي الخدمات (service providers) في تطبيقك:</p>
+<p>افتراضيًا، يُقيَّد تضمين العلاقات (relationship) المتداخلة (nested) بحد أقصى للعمق. ويمكنك تخصيص هذا الحد باستخدام الدالة <code dir="ltr">maxRelationshipDepth</code>، عادةً في أحد الـ service providers في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Resources\JsonApi\JsonApiResource</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">JsonApiResource</span><span class="k0">::</span><span class="k3">maxRelationshipDepth</span><span class="k2">(</span><span class="k1">3</span><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="jsonapi-resource-type-and-id">نوع المورد ومعرّفه<a class="anchor" href="#jsonapi-resource-type-and-id" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، يُشتق <code dir="ltr">type</code> الخاص بالمورد من اسم صنف المورد. فعلى سبيل المثال، ينتج <code dir="ltr">PostResource</code> النوع <code dir="ltr">posts</code> وينتج <code dir="ltr">BlogPostResource</code> النوع <code dir="ltr">blog_posts</code>. ويُستخرج <code dir="ltr">id</code> المورد من المفتاح الأساسي للنموذج.</p>
-<p>وإذا احتجت إلى تخصيص هذه القيم، فيمكنك تجاوز التابعين <code dir="ltr">toType</code> و<code dir="ltr">toId</code> في المورد:</p>
+<h3 id="jsonapi-resource-type-and-id">نوع الـ resource ومعرّفه<a class="anchor" href="#jsonapi-resource-type-and-id" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، يُشتق <code dir="ltr">type</code> الخاص بالـ resource من اسم صنف (class) الـ resource. فعلى سبيل المثال، ينتج <code dir="ltr">PostResource</code> النوع <code dir="ltr">posts</code> وينتج <code dir="ltr">BlogPostResource</code> النوع <code dir="ltr">blog_posts</code>. ويُستخرج <code dir="ltr">id</code> الـ resource من المفتاح الأساسي (primary key) للـ model.</p>
+<p>وإذا احتجت إلى تخصيص هذه القيم، فيمكنك تجاوز (override) الدالتين <code dir="ltr">toType</code> و<code dir="ltr">toId</code> في الـ resource:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the resource's type.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -899,26 +899,26 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> (</span><span class="k0">string</span><span class="k2">) </span><span class="k1">$this</span><span class="k0">-></span><span class="k2">uuid;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وهذا مفيد بوجه خاص عندما ينبغي أن يختلف نوع المورد عن اسم صنفه، كأن يغلّف <code dir="ltr">AuthorResource</code> النموذج <code dir="ltr">User</code> وينبغي أن يُخرج النوع <code dir="ltr">authors</code>.</p>
+<p>وهذا مفيد بوجه خاص عندما ينبغي أن يختلف نوع (type) الـ resource عن اسم صنفه، كأن يغلّف <code dir="ltr">AuthorResource</code> الـ model <code dir="ltr">User</code> وينبغي أن يُخرج النوع <code dir="ltr">authors</code>.</p>
 
 <h3 id="jsonapi-sparse-fieldsets-and-includes">مجموعات الحقول الجزئية والتضمينات<a class="anchor" href="#jsonapi-sparse-fieldsets-and-includes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تدعم موارد JSON:API <a href="https://jsonapi.org/format/#fetching-sparse-fieldsets">مجموعات الحقول الجزئية (sparse fieldsets)</a>، ما يتيح للعملاء طلب سمات محددة فقط لكل نوع مورد باستخدام معامل الاستعلام <code dir="ltr">fields</code>:</p>
+<p>تدعم الـ JSON:API resources <a href="https://jsonapi.org/format/#fetching-sparse-fieldsets">مجموعات الحقول الجزئية (sparse fieldsets)</a>، ما يتيح للعملاء (client) طلب سمات (attribute) محددة فقط لكل نوع (type) resource باستخدام معامل (parameter) الـ query <code dir="ltr">fields</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>GET /api/posts?fields[posts]=title,created_at&#x26;fields[users]=name</span></span></code></pre></div>
-<p>سيتضمن ذلك السمتين <code dir="ltr">title</code> و<code dir="ltr">created_at</code> فقط لموارد <code dir="ltr">posts</code>، والسمة <code dir="ltr">name</code> لموارد <code dir="ltr">users</code>.</p>
+<p>سيتضمن ذلك السمتين <code dir="ltr">title</code> و<code dir="ltr">created_at</code> فقط للـ resources من نوع <code dir="ltr">posts</code>، والسمة <code dir="ltr">name</code> للـ resources من نوع <code dir="ltr">users</code>.</p>
 
-<h4 id="jsonapi-ignoring-query-string">تجاهل سلسلة الاستعلام<a class="anchor" href="#jsonapi-ignoring-query-string" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تعطيل تصفية مجموعات الحقول الجزئية لاستجابة مورد معيّنة، فيمكنك استدعاء التابع <code dir="ltr">ignoreFieldsAndIncludesInQueryString</code>:</p>
+<h4 id="jsonapi-ignoring-query-string">تجاهل الـ query string<a class="anchor" href="#jsonapi-ignoring-query-string" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تعطيل تصفية مجموعات الحقول الجزئية (sparse fieldset) لاستجابة (response) resource معيّنة، فيمكنك استدعاء الدالة <code dir="ltr">ignoreFieldsAndIncludesInQueryString</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k2"> $post</span><span class="k0">-></span><span class="k3">toResource</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">ignoreFieldsAndIncludesInQueryString</span><span class="k2">();</span></span></code></pre></div>
 
 <h4 id="jsonapi-including-previously-loaded-relationships">تضمين العلاقات المحمّلة مسبقًا<a class="anchor" href="#jsonapi-including-previously-loaded-relationships" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>افتراضيًا، لا تُضمَّن العلاقات في الاستجابة إلا عند طلبها عبر معامل الاستعلام <code dir="ltr">include</code>. وإذا أردت تضمين جميع العلاقات المحمّلة مسبقًا بالتحميل المبكر (eager loading) بغض النظر عن سلسلة الاستعلام، فيمكنك استدعاء التابع <code dir="ltr">includePreviouslyLoadedRelationships</code>:</p>
+<p>افتراضيًا، لا تُضمَّن العلاقات (relationship) في الاستجابة (response) إلا عند طلبها عبر معامل (parameter) الـ query <code dir="ltr">include</code>. وإذا أردت تضمين جميع العلاقات التي حُمّلت مسبقًا بأسلوب eager بغض النظر عن الـ query string، فيمكنك استدعاء الدالة <code dir="ltr">includePreviouslyLoadedRelationships</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">return</span><span class="k2"> $post</span><span class="k0">-></span><span class="k3">load</span><span class="k2">(</span><span class="k4">'author'</span><span class="k2">, </span><span class="k4">'comments'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">toResource</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">includePreviouslyLoadedRelationships</span><span class="k2">();</span></span></code></pre></div>
 
-<h3 id="jsonapi-links-and-meta">الروابط والبيانات الوصفية<a class="anchor" href="#jsonapi-links-and-meta" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك إضافة روابط ومعلومات وصفية إلى كائنات موارد JSON:API بتجاوز التابعين <code dir="ltr">toLinks</code> و<code dir="ltr">toMeta</code> في المورد:</p>
+<h3 id="jsonapi-links-and-meta">الروابط والـ metadata<a class="anchor" href="#jsonapi-links-and-meta" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك إضافة روابط وmetadata إلى كائنات (object) الـ JSON:API resources بتجاوز (override) الدالتين <code dir="ltr">toLinks</code> و<code dir="ltr">toMeta</code> في الـ resource:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the resource's links.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -938,7 +938,7 @@
 <span class="line"><span class="k4">        'readable_created_at'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">created_at</span><span class="k0">-></span><span class="k3">diffForHumans</span><span class="k2">(),</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>سيضيف ذلك المفتاحين <code dir="ltr">links</code> و<code dir="ltr">meta</code> إلى كائن المورد في الاستجابة:</p>
+<p>سيضيف ذلك المفتاحين <code dir="ltr">links</code> و<code dir="ltr">meta</code> إلى كائن الـ resource في الاستجابة (response):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    "data"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">        "id"</span><span class="k2">: </span><span class="k4">"1"</span><span class="k2">,</span></span>
@@ -955,14 +955,14 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="resource-responses">استجابات الموارد<a class="anchor" href="#resource-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>كما قرأت سابقًا، يمكن إرجاع الموارد مباشرةً من المسارات والمتحكّمات:</p>
+<h2 id="resource-responses">استجابات الـ resources<a class="anchor" href="#resource-responses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>كما قرأت سابقًا، يمكن إرجاع الـ resources مباشرةً من الـ routes والـ controllers:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $id) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">findOrFail</span><span class="k2">($id)</span><span class="k0">-></span><span class="k3">toResource</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>لكن قد تحتاج أحيانًا إلى تخصيص استجابة HTTP الصادرة قبل إرسالها إلى العميل. وهناك طريقتان لتحقيق ذلك. أولًا، يمكنك إلحاق استدعاء التابع <code dir="ltr">response</code> بالمورد. يُرجع هذا التابع نسخة من <code dir="ltr">Illuminate\Http\JsonResponse</code>، ما يمنحك تحكّمًا كاملًا في ترويسات الاستجابة:</p>
+<p>لكن قد تحتاج أحيانًا إلى تخصيص استجابة (response) HTTP الصادرة قبل إرسالها إلى العميل (client). وهناك طريقتان لتحقيق ذلك. أولًا، يمكنك إلحاق استدعاء الدالة <code dir="ltr">response</code> بالـ resource. تُرجع هذه الدالة نسخة (instance) من <code dir="ltr">Illuminate\Http\JsonResponse</code>، ما يمنحك تحكّمًا كاملًا في الـ headers الخاصة بالاستجابة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Resources\UserResource</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -972,7 +972,7 @@
 <span class="line"><span class="k0">        -></span><span class="k3">response</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">        -></span><span class="k3">header</span><span class="k2">(</span><span class="k4">'X-Value'</span><span class="k2">, </span><span class="k4">'True'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>أو يمكنك تعريف تابع <code dir="ltr">withResponse</code> داخل المورد نفسه. يُستدعى هذا التابع عندما يُرجَع المورد بوصفه المورد الخارجي في الاستجابة:</p>
+<p>أو يمكنك تعريف الدالة <code dir="ltr">withResponse</code> داخل الـ resource نفسه. تُستدعى هذه الدالة عندما يُرجَع الـ resource بوصفه الـ resource الخارجي في الاستجابة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Resources</span><span class="k2">;</span></span>
@@ -1004,41 +1004,41 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 </article>
-<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/eloquent-mutators/"><small>السابق</small>Eloquent: توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a><a class="next" href="/php-docs-ar/docs/eloquent-serialization/"><small>التالي</small>Eloquent: التسلسل (Serialization)</a></nav>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/eloquent-mutators/"><small>السابق</small>Eloquent: الـ mutators والـ casting</a><a class="next" href="/php-docs-ar/docs/eloquent-serialization/"><small>التالي</small>Eloquent: الـ serialization</a></nav>
 </main>
 <nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
 <li><a href="#introduction">مقدمة</a></li>
-<li><a href="#generating-resources">إنشاء الموارد</a></li>
+<li><a href="#generating-resources">إنشاء الـ resources</a></li>
 <li><a href="#concept-overview">نظرة عامة على المفاهيم</a>
 <ul>
-<li><a href="#resource-collections">مجموعات الموارد</a></li>
+<li><a href="#resource-collections">الـ resource collections</a></li>
 </ul>
 </li>
-<li><a href="#writing-resources">كتابة الموارد</a>
+<li><a href="#writing-resources">كتابة الـ resources</a>
 <ul>
 <li><a href="#data-wrapping">تغليف البيانات</a></li>
-<li><a href="#pagination">التقسيم إلى صفحات</a></li>
+<li><a href="#pagination">الـ pagination</a></li>
 <li><a href="#conditional-attributes">السمات الشرطية</a></li>
 <li><a href="#conditional-relationships">العلاقات الشرطية</a></li>
-<li><a href="#adding-meta-data">إضافة البيانات الوصفية</a></li>
+<li><a href="#adding-meta-data">إضافة الـ metadata</a></li>
 </ul>
 </li>
-<li><a href="#jsonapi-resources">موارد JSON:API</a>
+<li><a href="#jsonapi-resources">الـ JSON:API resources</a>
 <ul>
-<li><a href="#generating-jsonapi-resources">إنشاء موارد JSON:API</a></li>
+<li><a href="#generating-jsonapi-resources">إنشاء الـ JSON:API resources</a></li>
 <li><a href="#defining-jsonapi-attributes">تعريف السمات</a></li>
 <li><a href="#defining-jsonapi-relationships">تعريف العلاقات</a></li>
-<li><a href="#jsonapi-resource-type-and-id">نوع المورد ومعرّفه</a></li>
+<li><a href="#jsonapi-resource-type-and-id">نوع الـ resource ومعرّفه</a></li>
 <li><a href="#jsonapi-sparse-fieldsets-and-includes">مجموعات الحقول الجزئية والتضمينات</a></li>
-<li><a href="#jsonapi-links-and-meta">الروابط والبيانات الوصفية</a></li>
+<li><a href="#jsonapi-links-and-meta">الروابط والـ metadata</a></li>
 </ul>
 </li>
-<li><a href="#resource-responses">استجابات الموارد</a></li>
+<li><a href="#resource-responses">استجابات الـ resources</a></li>
 </ul></div></nav>
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

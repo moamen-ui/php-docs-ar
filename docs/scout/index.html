@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laravel Scout | توثيق Laravel بالعربية</title>
-<meta name="description" content="يوفّر Laravel Scout حلًا بسيطًا قائمًا على المشغّلات (drivers) لإضافة البحث النصي الكامل إلى نماذج Eloquent. وباستخدام مراقبي النماذج (model observers)، يُبقي Scout…">
+<meta name="description" content="يوفّر Laravel Scout حلًا بسيطًا قائمًا على الـ drivers لإضافة البحث النصي الكامل إلى الـ Eloquent models. وباستخدام observers للـ models، يُبقي Scout فهارس (index) البحث…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/scout/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/scout/">
 <meta property="og:title" content="Laravel Scout | توثيق Laravel بالعربية">
-<meta property="og:description" content="يوفّر Laravel Scout حلًا بسيطًا قائمًا على المشغّلات (drivers) لإضافة البحث النصي الكامل إلى نماذج Eloquent. وباستخدام مراقبي النماذج (model observers)، يُبقي Scout…">
+<meta property="og:description" content="يوفّر Laravel Scout حلًا بسيطًا قائمًا على الـ drivers لإضافة البحث النصي الكامل إلى الـ Eloquent models. وباستخدام observers للـ models، يُبقي Scout فهارس (index) البحث…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,19 +28,19 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/" aria-current="page"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details open><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/" aria-current="page"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
-<p class="crumb" data-pagefind-ignore>الحزم</p>
-<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<p class="crumb" data-pagefind-ignore>الـ packages</p>
+<article data-pagefind-body data-pagefind-meta="section:الـ packages">
 <h1><bdi dir="ltr">Laravel Scout</bdi></h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
 <li><a href="#installation">التثبيت</a>
 <ul>
-<li><a href="#queueing">استخدام قوائم الانتظار</a></li>
+<li><a href="#queueing">الـ queues</a></li>
 </ul>
 </li>
-<li><a href="#driver-prerequisites">المتطلبات المسبقة للمشغّلات</a>
+<li><a href="#driver-prerequisites">المتطلبات المسبقة للـ drivers</a>
 <ul>
 <li><bdi dir="ltr"><a href="#algolia" dir="ltr">Algolia</a></bdi></li>
 <li><bdi dir="ltr"><a href="#meilisearch" dir="ltr">Meilisearch</a></bdi></li>
@@ -53,15 +53,15 @@
 <li><a href="#configuring-searchable-data">ضبط البيانات القابلة للبحث</a></li>
 </ul>
 </li>
-<li><a href="#database-and-collection-engines">محركا قاعدة البيانات والمجموعة</a>
+<li><a href="#database-and-collection-engines">محركا قاعدة البيانات والـ collection</a>
 <ul>
 <li><a href="#database-engine">محرك قاعدة البيانات</a></li>
-<li><a href="#collection-engine">محرك المجموعة</a></li>
+<li><a href="#collection-engine">محرك الـ collection</a></li>
 </ul>
 </li>
 <li><a href="#third-party-engine-configuration">إعدادات المحركات الخارجية</a>
 <ul>
-<li><a href="#configuring-model-indexes">ضبط فهارس النماذج</a></li>
+<li><a href="#configuring-model-indexes">ضبط فهارس الـ models</a></li>
 <li><bdi dir="ltr"><a href="#algolia-configuration" dir="ltr">Algolia</a></bdi></li>
 <li><bdi dir="ltr"><a href="#meilisearch-configuration" dir="ltr">Meilisearch</a></bdi></li>
 <li><bdi dir="ltr"><a href="#typesense-configuration" dir="ltr">Typesense</a></bdi></li>
@@ -70,20 +70,20 @@
 </li>
 <li><a href="#indexing">فهرسة المحركات الخارجية</a>
 <ul>
-<li><a href="#batch-import">الاستيراد الدفعي</a></li>
+<li><a href="#batch-import">الاستيراد في batches</a></li>
 <li><a href="#adding-records">إضافة السجلات</a></li>
 <li><a href="#updating-records">تحديث السجلات</a></li>
 <li><a href="#removing-records">إزالة السجلات</a></li>
 <li><a href="#pausing-indexing">إيقاف الفهرسة مؤقتًا</a></li>
-<li><a href="#conditionally-searchable-model-instances">نسخ النماذج القابلة للبحث بشروط</a></li>
+<li><a href="#conditionally-searchable-model-instances">نُسخ الـ models القابلة للبحث بشروط</a></li>
 </ul>
 </li>
 <li><a href="#searching">البحث</a>
 <ul>
 <li><a href="#where-clauses">عبارات Where</a></li>
 <li><a href="#semantic-search">البحث الدلالي</a></li>
-<li><a href="#pagination">التقسيم إلى صفحات</a></li>
-<li><a href="#soft-deleting">الحذف الناعم</a></li>
+<li><a href="#pagination">الـ pagination</a></li>
+<li><a href="#soft-deleting">الـ soft delete</a></li>
 <li><a href="#customizing-engine-searches">تخصيص عمليات بحث المحرك</a></li>
 </ul>
 </li>
@@ -93,16 +93,16 @@
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يوفّر <a href="https://github.com/laravel/scout" dir="ltr">Laravel Scout</a> حلًا بسيطًا قائمًا على المشغّلات (drivers) لإضافة البحث النصي الكامل إلى <a href="/php-docs-ar/docs/eloquent/">نماذج Eloquent</a>. وباستخدام مراقبي النماذج (model observers)، يُبقي Scout فهارس البحث متزامنة تلقائيًا مع سجلات Eloquent.</p>
+<p>يوفّر <a href="https://github.com/laravel/scout" dir="ltr">Laravel Scout</a> حلًا بسيطًا قائمًا على الـ drivers لإضافة البحث النصي الكامل إلى <a href="/php-docs-ar/docs/eloquent/">الـ Eloquent models</a>. وباستخدام observers للـ models، يُبقي Scout فهارس (index) البحث متزامنة تلقائيًا مع سجلات Eloquent.</p>
 <p>يأتي Scout مع محرك <code dir="ltr">database</code> مدمج يستخدم فهارس النص الكامل في MySQL / PostgreSQL وعبارات <code dir="ltr">LIKE</code> للبحث في قاعدة بياناتك الحالية، دون الحاجة إلى أي خدمة خارجية. وهذا يكفي معظم التطبيقات. وللاطلاع على نظرة عامة على جميع خيارات البحث المتاحة في Laravel، راجع <a href="/php-docs-ar/docs/search/">توثيق البحث</a>.</p>
-<p>ويتضمن Scout أيضًا مشغّلات لـ<a href="https://www.algolia.com/" dir="ltr">Algolia</a> و<a href="https://www.meilisearch.com" dir="ltr">Meilisearch</a> و<a href="https://typesense.org" dir="ltr">Typesense</a> و<a href="https://turbopuffer.com" dir="ltr">Turbopuffer</a> لمن يحتاج إلى ميزات مثل التسامح مع الأخطاء الإملائية، أو التصفية بالأوجه (faceted filtering)، أو البحث المتجهي، أو البحث الجغرافي على نطاق واسع جدًا. كما يتوفر مشغّل «collection» للتطوير المحلي، ويمكنك كتابة <a href="#custom-engines">محركات مخصصة</a> أيضًا.</p>
+<p>ويتضمن Scout أيضًا drivers لـ<a href="https://www.algolia.com/" dir="ltr">Algolia</a> و<a href="https://www.meilisearch.com" dir="ltr">Meilisearch</a> و<a href="https://typesense.org" dir="ltr">Typesense</a> و<a href="https://turbopuffer.com" dir="ltr">Turbopuffer</a> لمن يحتاج إلى ميزات مثل التسامح مع الأخطاء الإملائية، أو التصفية بالأوجه (faceted filtering)، أو البحث المتجهي، أو البحث الجغرافي على نطاق واسع جدًا. كما يتوفر driver «collection» للتطوير المحلي، ويمكنك كتابة <a href="#custom-engines">محركات مخصصة</a> أيضًا.</p>
 
 <h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>ثبّت Scout أولًا عبر مدير الحزم Composer:</p>
+<p>ثبّت Scout أولًا عبر مدير الـ packages Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/scout</span></span></code></pre></div>
 <p>بعد تثبيت Scout، انشر ملف إعدادات Scout باستخدام أمر Artisan المسمى <code dir="ltr">vendor:publish</code>. سينشر هذا الأمر ملف الإعدادات <code dir="ltr">scout.php</code> في المجلد <code dir="ltr">config</code> بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --provider=</span><span class="k4">"Laravel\Scout\ScoutServiceProvider"</span></span></code></pre></div>
-<p>وأخيرًا، أضف السمة (trait) <code dir="ltr">Laravel\Scout\Searchable</code> إلى النموذج الذي تريد جعله قابلًا للبحث. تسجّل هذه السمة مراقب نموذج يُبقي النموذج متزامنًا تلقائيًا مع مشغّل البحث:</p>
+<p>وأخيرًا، أضف الـ trait <code dir="ltr">Laravel\Scout\Searchable</code> إلى الـ model الذي تريد جعله قابلًا للبحث. يسجّل هذا الـ trait observer للـ model يُبقي الـ model متزامنًا تلقائيًا مع driver البحث:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -115,49 +115,49 @@
 <span class="line"><span class="k0">    use</span><span class="k1"> Searchable</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="queueing">استخدام قوائم الانتظار<a class="anchor" href="#queueing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند استخدام محرك غير <code dir="ltr">database</code> أو <code dir="ltr">collection</code>، ننصحك بشدة بإعداد <a href="/php-docs-ar/docs/queues/">مشغّل قائمة انتظار</a> (queue driver) قبل استخدام المكتبة. فتشغيل عامل قائمة الانتظار (queue worker) يتيح لـScout وضع جميع العمليات التي تزامن بيانات نموذجك مع فهارس البحث في قائمة الانتظار، مما يحسّن أوقات استجابة واجهة الويب في تطبيقك كثيرًا.</p>
-<p>بعد إعداد مشغّل قائمة الانتظار، اضبط قيمة الخيار <code dir="ltr">queue</code> في ملف الإعدادات <code dir="ltr">config/scout.php</code> على <code dir="ltr">true</code>:</p>
+<h3 id="queueing">الـ queues<a class="anchor" href="#queueing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند استخدام محرك غير <code dir="ltr">database</code> أو <code dir="ltr">collection</code>، ننصحك بشدة بإعداد <a href="/php-docs-ar/docs/queues/" dir="ltr">queue driver</a> قبل استخدام المكتبة. فتشغيل الـ queue worker يتيح لـ Scout وضع جميع العمليات التي تزامن بيانات الـ model مع فهارس (index) البحث في الـ queue، مما يحسّن أوقات استجابة (response) واجهة الويب في تطبيقك كثيرًا.</p>
+<p>بعد إعداد الـ queue driver، اضبط قيمة الخيار <code dir="ltr">queue</code> في ملف الإعدادات <code dir="ltr">config/scout.php</code> على <code dir="ltr">true</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'queue'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span></code></pre></div>
-<p>وحتى عندما يكون الخيار <code dir="ltr">queue</code> مضبوطًا على <code dir="ltr">false</code>، تذكّر أن بعض مشغّلات Scout مثل Algolia وMeilisearch تفهرس السجلات بشكل غير متزامن دائمًا. أي أنه حتى لو اكتملت عملية الفهرسة داخل تطبيق Laravel، فقد لا يعكس محرك البحث نفسه السجلات الجديدة والمحدَّثة فورًا.</p>
-<p>ولتحديد الاتصال وقائمة الانتظار اللذين تستخدمهما مهام Scout، يمكنك تعريف خيار الإعداد <code dir="ltr">queue</code> على شكل مصفوفة:</p>
+<p>وحتى عندما يكون الخيار <code dir="ltr">queue</code> مضبوطًا على <code dir="ltr">false</code>، تذكّر أن بعض الـ drivers في Scout مثل Algolia وMeilisearch تفهرس السجلات بشكل غير متزامن (asynchronous) دائمًا. أي أنه حتى لو اكتملت عملية الفهرسة داخل تطبيق Laravel، فقد لا يعكس محرك البحث نفسه السجلات الجديدة والمحدَّثة فورًا.</p>
+<p>ولتحديد الاتصال والـ queue اللذين تستخدمهما الـ jobs الخاصة بـ Scout، يمكنك تعريف خيار الإعداد <code dir="ltr">queue</code> على شكل مصفوفة (array):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'queue'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'connection'</span><span class="k0"> =></span><span class="k4"> 'redis'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'queue'</span><span class="k0"> =></span><span class="k4"> 'scout'</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وبالطبع، إذا خصصت الاتصال وقائمة الانتظار اللذين تستخدمهما مهام Scout، فعليك تشغيل عامل قائمة انتظار لمعالجة المهام على ذلك الاتصال وتلك القائمة:</p>
+<p>وبالطبع، إذا خصصت الاتصال والـ queue اللذين تستخدمهما الـ jobs الخاصة بـ Scout، فعليك تشغيل queue worker لمعالجة الـ jobs على ذلك الاتصال وفي ذلك الـ queue:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> queue:work</span><span class="k4"> redis</span><span class="k1"> --queue=scout</span></span></code></pre></div>
 
-<h4 id="unique-jobs">المهام الفريدة<a class="anchor" href="#unique-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>في التطبيقات كثيرة عمليات الكتابة، قد ترغب في منع Scout من وضع مهام مكررة في قائمة الانتظار لسجلات النموذج نفسها. يمكنك تفعيل مهام الفهرسة الفريدة بتسجيل صنفَي المهام <code dir="ltr">MakeSearchableUniquely</code> و<code dir="ltr">RemoveFromSearchUniquely</code>، وعادةً ما يتم ذلك داخل التابع <code dir="ltr">boot</code> في مزوّد خدمة (service provider):</p>
+<h4 id="unique-jobs">الـ jobs الفريدة<a class="anchor" href="#unique-jobs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>في التطبيقات كثيرة عمليات الكتابة، قد ترغب في منع Scout من وضع jobs مكررة في الـ queue لسجلات الـ model نفسها. يمكنك تفعيل jobs الفهرسة الفريدة بتسجيل صنفَي (class) الـ jobs <code dir="ltr">MakeSearchableUniquely</code> و<code dir="ltr">RemoveFromSearchUniquely</code>، وعادةً ما يتم ذلك داخل الدالة <code dir="ltr">boot</code> في service provider:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\Jobs\MakeSearchableUniquely</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\Jobs\RemoveFromSearchUniquely</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\Scout</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Scout</span><span class="k0">::</span><span class="k3">makeSearchableUsing</span><span class="k2">(</span><span class="k1">MakeSearchableUniquely</span><span class="k0">::class</span><span class="k2">);</span></span>
 <span class="line"><span class="k1">Scout</span><span class="k0">::</span><span class="k3">removeFromSearchUsing</span><span class="k2">(</span><span class="k1">RemoveFromSearchUniquely</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
-<p>تستخدم هذه المهام <a href="/php-docs-ar/docs/queues/#unique-jobs">أقفال المهام الفريدة</a> في Laravel لتجنّب إرسال عمليات فهرسة مكررة إلى قائمة الانتظار لسجلات النموذج القابلة للبحث نفسها ما دامت مهمة مطابقة موجودة فيها بالفعل.</p>
+<p>تستخدم هذه الـ jobs <a href="/php-docs-ar/docs/queues/#unique-jobs">أقفال الـ jobs الفريدة</a> في Laravel لتجنّب عمل dispatch لعمليات فهرسة مكررة في الـ queue لسجلات الـ model القابلة للبحث نفسها ما دام job مطابق موجودًا في الـ queue بالفعل.</p>
 
-<h4 id="job-attempts-and-backoff">محاولات المهام ومهلة التراجع<a class="anchor" href="#job-attempts-and-backoff" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد تكون بعض محركات البحث غير متاحة أحيانًا أو بطيئة في الاستجابة، مما يتسبب في فشل مهام الفهرسة في Scout. ولمنح محرك البحث وقتًا ليتعافى، يمكنك ضبط <a href="/php-docs-ar/docs/queues/#max-attempts">الحد الأقصى للمحاولات</a> و<a href="/php-docs-ar/docs/queues/#dealing-with-failed-jobs">مهلة التراجع</a> (backoff) و<a href="/php-docs-ar/docs/queues/#max-exceptions">الحد الأقصى للاستثناءات</a> للمهمتين <code dir="ltr">MakeSearchable</code> و<code dir="ltr">RemoveFromSearch</code> بإضافة الخيار <code dir="ltr">jobs</code> إلى ملف الإعدادات <code dir="ltr">config/scout.php</code>:</p>
+<h4 id="job-attempts-and-backoff">محاولات الـ jobs والـ backoff<a class="anchor" href="#job-attempts-and-backoff" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد تكون بعض محركات البحث غير متاحة أحيانًا أو بطيئة في الاستجابة، مما يتسبب في فشل jobs الفهرسة في Scout. ولمنح محرك البحث وقتًا ليتعافى، يمكنك ضبط <a href="/php-docs-ar/docs/queues/#max-attempts">الحد الأقصى للمحاولات</a> و<a href="/php-docs-ar/docs/queues/#dealing-with-failed-jobs">الـ backoff</a> و<a href="/php-docs-ar/docs/queues/#max-exceptions">الحد الأقصى للاستثناءات</a> (exception) للـ jobs <code dir="ltr">MakeSearchable</code> و<code dir="ltr">RemoveFromSearch</code> بإضافة الخيار <code dir="ltr">jobs</code> إلى ملف الإعدادات <code dir="ltr">config/scout.php</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'jobs'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'tries'</span><span class="k0"> =></span><span class="k1"> 3</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'backoff'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k1">1</span><span class="k2">, </span><span class="k1">5</span><span class="k2">, </span><span class="k1">10</span><span class="k2">],</span></span>
 <span class="line"><span class="k4">    'max_exceptions'</span><span class="k0"> =></span><span class="k1"> 2</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وإذا سجلت أصناف مهام مخصصة باستخدام التابع <code dir="ltr">Scout::makeSearchableUsing</code> أو <code dir="ltr">Scout::removeFromSearchUsing</code>، فإن أي قيم لـ<code dir="ltr">tries</code> أو <code dir="ltr">backoff</code> أو <code dir="ltr">maxExceptions</code> تعرّفها تلك الأصناف تكون لها الأولوية على هذه الخيارات.</p>
+<p>وإذا سجلت أصناف (class) jobs مخصصة باستخدام الدالة <code dir="ltr">Scout::makeSearchableUsing</code> أو <code dir="ltr">Scout::removeFromSearchUsing</code>، فإن أي قيم لـ<code dir="ltr">tries</code> أو <code dir="ltr">backoff</code> أو <code dir="ltr">maxExceptions</code> تعرّفها تلك الأصناف تكون لها الأولوية على هذه الخيارات.</p>
 
-<h2 id="driver-prerequisites">المتطلبات المسبقة للمشغّلات<a class="anchor" href="#driver-prerequisites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="driver-prerequisites">المتطلبات المسبقة للـ drivers<a class="anchor" href="#driver-prerequisites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h3 id="algolia"><bdi dir="ltr">Algolia</bdi><a class="anchor" href="#algolia" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند استخدام مشغّل Algolia، اضبط بيانات اعتماد Algolia، أي <code dir="ltr">id</code> و<code dir="ltr">secret</code>، في ملف الإعدادات <code dir="ltr">config/scout.php</code>. وبعد ضبطها، ستحتاج أيضًا إلى تثبيت حزمة Algolia PHP SDK عبر مدير الحزم Composer:</p>
+<p>عند استخدام driver Algolia، اضبط بيانات اعتماد Algolia، أي <code dir="ltr">id</code> و<code dir="ltr">secret</code>، في ملف الإعدادات <code dir="ltr">config/scout.php</code>. وبعد ضبطها، ستحتاج أيضًا إلى تثبيت Algolia PHP SDK عبر مدير الـ packages Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> algolia/algoliasearch-client-php</span></span></code></pre></div>
 
 <h3 id="meilisearch"><bdi dir="ltr">Meilisearch</bdi><a class="anchor" href="#meilisearch" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 <p><a href="https://www.meilisearch.com" dir="ltr">Meilisearch</a> محرك بحث سريع ومفتوح المصدر يدعم البحث النصي الكامل والدلالي والهجين. وإذا لم تكن متأكدًا من كيفية تثبيت Meilisearch على جهازك المحلي، فيمكنك استخدام <a href="/php-docs-ar/docs/sail/#meilisearch" dir="ltr">Laravel Sail</a>، وهي بيئة التطوير المعتمدة رسميًا من Laravel والمبنية على Docker. أما في بيئة الإنتاج، فيمكنك <a href="https://www.meilisearch.com/docs/learn/self_hosted/getting_started_with_self_hosted_meilisearch">استضافة</a> Meilisearch بنفسك أو استخدام <a href="https://www.meilisearch.com/cloud" dir="ltr">Meilisearch Cloud</a>.</p>
-<p>عند استخدام مشغّل Meilisearch ستحتاج إلى تثبيت حزمة Meilisearch PHP SDK عبر مدير الحزم Composer:</p>
+<p>عند استخدام driver Meilisearch ستحتاج إلى تثبيت Meilisearch PHP SDK عبر مدير الـ packages Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> meilisearch/meilisearch-php</span><span class="k4"> http-interop/http-factory-guzzle</span></span></code></pre></div>
-<p>ثم اضبط متغير البيئة <code dir="ltr">SCOUT_DRIVER</code> وبيانات اعتماد Meilisearch، أي <code dir="ltr">host</code> و<code dir="ltr">key</code>، في ملف <code dir="ltr">.env</code> الخاص بتطبيقك:</p>
+<p>ثم اضبط متغير البيئة (environment variable) <code dir="ltr">SCOUT_DRIVER</code> وبيانات اعتماد Meilisearch، أي <code dir="ltr">host</code> و<code dir="ltr">key</code>، في ملف <code dir="ltr">.env</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">SCOUT_DRIVER</span><span class="k2">=meilisearch</span></span>
 <span class="line"><span class="k0">MEILISEARCH_HOST</span><span class="k2">=http://127.0.0.1:7700</span></span>
 <span class="line"><span class="k0">MEILISEARCH_KEY</span><span class="k2">=masterKey</span></span></code></pre></div>
@@ -166,9 +166,9 @@
 <h3 id="typesense"><bdi dir="ltr">Typesense</bdi><a class="anchor" href="#typesense" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 <p><a href="https://typesense.org" dir="ltr">Typesense</a> محرك بحث فائق السرعة ومفتوح المصدر، ويدعم البحث بالكلمات المفتاحية والبحث الدلالي والبحث الجغرافي والبحث المتجهي.</p>
 <p>يمكنك <a href="https://typesense.org/docs/guide/install-typesense.html#option-2-local-machine-self-hosting">استضافة</a> Typesense بنفسك أو استخدام <a href="https://cloud.typesense.org" dir="ltr">Typesense Cloud</a>.</p>
-<p>للبدء باستخدام Typesense مع Scout، ثبّت حزمة Typesense PHP SDK عبر مدير الحزم Composer:</p>
+<p>للبدء باستخدام Typesense مع Scout، ثبّت Typesense PHP SDK عبر مدير الـ packages Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> typesense/typesense-php</span></span></code></pre></div>
-<p>ثم اضبط متغير البيئة <code dir="ltr">SCOUT_DRIVER</code> وبيانات اعتماد Typesense، أي المضيف ومفتاح API، في ملف .env الخاص بتطبيقك:</p>
+<p>ثم اضبط متغير البيئة (environment variable) <code dir="ltr">SCOUT_DRIVER</code> وبيانات اعتماد Typesense، أي المضيف ومفتاح API، في ملف .env الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">SCOUT_DRIVER</span><span class="k2">=typesense</span></span>
 <span class="line"><span class="k0">TYPESENSE_API_KEY</span><span class="k2">=masterKey</span></span>
 <span class="line"><span class="k0">TYPESENSE_HOST</span><span class="k2">=localhost</span></span></code></pre></div>
@@ -176,10 +176,10 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">TYPESENSE_PORT</span><span class="k2">=8108</span></span>
 <span class="line"><span class="k0">TYPESENSE_PATH</span><span class="k2">=</span></span>
 <span class="line"><span class="k0">TYPESENSE_PROTOCOL</span><span class="k2">=http</span></span></code></pre></div>
-<p>يمكنك العثور على إعدادات إضافية وتعريفات المخطط (schema) لمجموعات Typesense (collections) في ملف الإعدادات <code dir="ltr">config/scout.php</code> بتطبيقك. ولمزيد من المعلومات حول Typesense، راجع <a href="https://typesense.org/docs/guide/#quick-start">توثيق Typesense</a>.</p>
+<p>يمكنك العثور على إعدادات إضافية وتعريفات الـ schema للـ collections في Typesense ضمن ملف الإعدادات <code dir="ltr">config/scout.php</code> بتطبيقك. ولمزيد من المعلومات حول Typesense، راجع <a href="https://typesense.org/docs/guide/#quick-start">توثيق Typesense</a>.</p>
 
 <h3 id="turbopuffer"><bdi dir="ltr">Turbopuffer</bdi><a class="anchor" href="#turbopuffer" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p><a href="https://turbopuffer.com" dir="ltr">Turbopuffer</a> محرك بحث يدعم البحث النصي الكامل والدلالي والهجين. لاستخدام مشغّل Turbopuffer، اضبط متغير البيئة <code dir="ltr">SCOUT_DRIVER</code> وحدّد مفتاح API الخاص بـTurbopuffer:</p>
+<p><a href="https://turbopuffer.com" dir="ltr">Turbopuffer</a> محرك بحث يدعم البحث النصي الكامل والدلالي والهجين. لاستخدام driver Turbopuffer، اضبط متغير البيئة (environment variable) <code dir="ltr">SCOUT_DRIVER</code> وحدّد مفتاح API الخاص بـ Turbopuffer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">SCOUT_DRIVER</span><span class="k2">=turbopuffer</span></span>
 <span class="line"><span class="k0">TURBOPUFFER_API_KEY</span><span class="k2">=tpuf_...</span></span>
 <span class="line"><span class="k0">TURBOPUFFER_REGION</span><span class="k2">=gcp-us-central1</span></span></code></pre></div>
@@ -188,7 +188,7 @@
 <h2 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h3 id="configuring-searchable-data">ضبط البيانات القابلة للبحث<a class="anchor" href="#configuring-searchable-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، تُحفظ الصيغة الكاملة الناتجة عن <code dir="ltr">toArray</code> للنموذج في فهرس البحث الخاص به. وإذا أردت تخصيص البيانات التي تُزامَن مع فهرس البحث، فيمكنك تجاوز (override) التابع <code dir="ltr">toSearchableArray</code> في النموذج:</p>
+<p>افتراضيًا، تُحفظ الصيغة الكاملة الناتجة عن <code dir="ltr">toArray</code> للـ model في فهرس (index) البحث الخاص به. وإذا أردت تخصيص البيانات التي تُزامَن مع فهرس البحث، فيمكنك تجاوز (override) الدالة <code dir="ltr">toSearchableArray</code> في الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -214,7 +214,7 @@
 <span class="line"><span class="k0">        return</span><span class="k2"> $array;</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>أو يمكنك سرد الحقول القابلة للبحث في النموذج باستخدام سمة PHP (attribute) <code dir="ltr">SearchUsing</code>. سيبني Scout المصفوفة القابلة للبحث للنموذج من هذه الحقول، فلا تحتاج إلى تعريف التابع <code dir="ltr">toSearchableArray</code>. ويمكنك تضمين سمات النماذج المرتبطة بصيغة «النقاط» (dot notation)، والقيم داخل أعمدة JSON باستخدام معامل العملية <code dir="ltr">-></code> (operator):</p>
+<p>أو يمكنك سرد الحقول القابلة للبحث في الـ model باستخدام سمة PHP <code dir="ltr">SearchUsing</code>. سيبني Scout المصفوفة (array) القابلة للبحث للـ model من هذه الحقول، فلا تحتاج إلى تعريف الدالة <code dir="ltr">toSearchableArray</code>. ويمكنك تضمين سمات (attribute) الـ models المرتبطة بصيغة النقاط (dot notation)، والقيم داخل أعمدة JSON باستخدام معامل العملية (operator) <code dir="ltr">-></code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -228,22 +228,22 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    use</span><span class="k1"> Searchable</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ستحتوي المصفوفة القابلة للبحث لهذا النموذج على <code dir="ltr">title</code> و<code dir="ltr">body</code> الخاصين بالمنشور، والقيمة <code dir="ltr">subtitle</code> داخل عمود JSON المسمى <code dir="ltr">meta</code>، واسم كاتبه، وقائمة بأسماء وسومه. وسيحمّل Scout علاقتَي <code dir="ltr">author</code> و<code dir="ltr">tags</code> تحميلًا مبكرًا (eager loading) قبل فهرسة النماذج. وعند استخدام <a href="#database-engine">محرك قاعدة البيانات</a>، يُبحث في الحقول المرتبطة باستعلام «where exists» على جدول النموذج المرتبط.</p>
-<p>وسمة PHP <code dir="ltr">SearchUsing</code> موروثة، لذا فإن النماذج التي توسّع <code dir="ltr">Post</code> سيُبحث فيها بالحقول نفسها.</p>
-<p>تُفهرس الحقول المرتبطة وحقول JSON على شكل كائنات متداخلة، لذا تحتوي المصفوفة القابلة للبحث أعلاه على كائن <code dir="ltr">author</code> فيه المفتاح <code dir="ltr">name</code>. وإذا أردت فهرسة حقل تحت اسم مسطّح بدلًا من ذلك، فامنحه اسمًا مستعارًا (alias) باستخدام مفتاح نصي:</p>
+<p>ستحتوي المصفوفة القابلة للبحث لهذا الـ model على <code dir="ltr">title</code> و<code dir="ltr">body</code> الخاصين بالمنشور، والقيمة <code dir="ltr">subtitle</code> داخل عمود JSON المسمى <code dir="ltr">meta</code>، واسم كاتبه، وقائمة بأسماء وسومه. وسيحمّل Scout علاقتَي (relationship) <code dir="ltr">author</code> و<code dir="ltr">tags</code> بأسلوب eager قبل فهرسة الـ models. وعند استخدام <a href="#database-engine">محرك قاعدة البيانات</a>، يُبحث في الحقول المرتبطة باستخدام query «where exists» على جدول الـ model المرتبط.</p>
+<p>وسمة PHP <code dir="ltr">SearchUsing</code> موروثة، لذا فإن الـ models التي توسّع <code dir="ltr">Post</code> سيُبحث فيها بالحقول نفسها.</p>
+<p>تُفهرس الحقول المرتبطة وحقول JSON على شكل كائنات (object) متداخلة (nested)، لذا تحتوي المصفوفة القابلة للبحث أعلاه على كائن <code dir="ltr">author</code> فيه المفتاح <code dir="ltr">name</code>. وإذا أردت فهرسة حقل تحت اسم مسطّح بدلًا من ذلك، فامنحه اسمًا مستعارًا (alias) باستخدام مفتاح نصي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">#[</span><span class="k1">SearchUsing</span><span class="k2">([</span><span class="k4">'title'</span><span class="k2">, </span><span class="k4">'body'</span><span class="k2">, </span><span class="k4">'subtitle'</span><span class="k0"> =></span><span class="k4"> 'meta->subtitle'</span><span class="k2">, </span><span class="k4">'author'</span><span class="k0"> =></span><span class="k4"> 'author.name'</span><span class="k2">, </span><span class="k4">'tags'</span><span class="k0"> =></span><span class="k4"> 'tags.name'</span><span class="k2">])]</span></span>
 <span class="line"><span class="k0">class</span><span class="k3"> Post</span><span class="k0"> extends</span><span class="k3"> Model</span></span>
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    use</span><span class="k1"> Searchable</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يُفهرس الحقل ذو الاسم المستعار تحت اسمه المستعار، لذا تحتوي المصفوفة القابلة للبحث لهذا النموذج على المفاتيح <code dir="ltr">subtitle</code> و<code dir="ltr">author</code> و<code dir="ltr">tags</code>. ويمكنك استخدام الاسم المستعار في <a href="#where-clauses">عبارات Where</a> على جميع المحركات، وفي أي موضع يقبل مسار الحقل، مثل سمة PHP <code dir="ltr">SearchUsingPrefix</code>. وعند استخدام محركَي database أو collection، يترجم Scout عبارة where المكتوبة على اسم مستعار إلى استعلام على النموذج المرتبط أو على عمود JSON:</p>
+<p>يُفهرس الحقل ذو الاسم المستعار تحت اسمه المستعار، لذا تحتوي المصفوفة القابلة للبحث لهذا الـ model على المفاتيح <code dir="ltr">subtitle</code> و<code dir="ltr">author</code> و<code dir="ltr">tags</code>. ويمكنك استخدام الاسم المستعار في <a href="#where-clauses">عبارات Where</a> على جميع المحركات، وفي أي موضع يقبل مسار الحقل، مثل سمة PHP <code dir="ltr">SearchUsingPrefix</code>. وعند استخدام محركَي database أو collection، يترجم Scout عبارة where المكتوبة على اسم مستعار إلى query على الـ model المرتبط أو على عمود JSON:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$posts </span><span class="k0">=</span><span class="k1"> Post</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Laravel'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'author'</span><span class="k2">, </span><span class="k4">'Taylor Otwell'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>لا تستطيع المحركات الخارجية التصفية إلا على الحقول الموجودة في المصفوفة القابلة للبحث للنموذج، لذا يجب إدراج أي حقل تصفّي به في سمة PHP <code dir="ltr">SearchUsing</code>.</p>
+<p>لا تستطيع المحركات الخارجية التصفية إلا على الحقول الموجودة في المصفوفة القابلة للبحث للـ model، لذا يجب إدراج أي حقل تصفّي به في سمة PHP <code dir="ltr">SearchUsing</code>.</p>
 </div>
 
-<h4 id="configuring-search-engines-per-model">ضبط محرك كل نموذج<a class="anchor" href="#configuring-search-engines-per-model" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند البحث، يستخدم Scout عادةً محرك البحث الافتراضي المحدد في ملف الإعدادات <code dir="ltr">scout</code> بتطبيقك. لكن يمكن تغيير محرك البحث لنموذج معيّن بتجاوز التابع <code dir="ltr">searchableUsing</code> في النموذج:</p>
+<h4 id="configuring-search-engines-per-model">ضبط محركات الـ models<a class="anchor" href="#configuring-search-engines-per-model" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند البحث، يستخدم Scout عادةً محرك البحث الافتراضي المحدد في ملف الإعدادات <code dir="ltr">scout</code> بتطبيقك. لكن يمكن تغيير محرك البحث لـ model معيّن بتجاوز (override) الدالة <code dir="ltr">searchableUsing</code> في الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -266,19 +266,19 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="database-and-collection-engines">محركا قاعدة البيانات والمجموعة<a class="anchor" href="#database-and-collection-engines" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="database-and-collection-engines">محركا قاعدة البيانات والـ collection<a class="anchor" href="#database-and-collection-engines" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h3 id="database-engine">محرك قاعدة البيانات<a class="anchor" href="#database-engine" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
 <p>يدعم محرك قاعدة البيانات حاليًا MySQL وPostgreSQL، وكلاهما يوفّر فهرسة سريعة للنص الكامل في الأعمدة.</p>
 </div>
-<p>يستخدم المحرك <code dir="ltr">database</code> فهارس النص الكامل في MySQL / PostgreSQL وعبارات <code dir="ltr">LIKE</code> للبحث مباشرة في قاعدة بياناتك الحالية. وهو في كثير من التطبيقات أبسط الطرق وأكثرها عملية لإضافة البحث، دون الحاجة إلى خدمة خارجية أو بنية تحتية إضافية.</p>
-<p>لاستخدام محرك قاعدة البيانات، اضبط متغير البيئة <code dir="ltr">SCOUT_DRIVER</code> على <code dir="ltr">database</code>:</p>
+<p>يستخدم المحرك <code dir="ltr">database</code> فهارس (index) النص الكامل في MySQL / PostgreSQL وعبارات <code dir="ltr">LIKE</code> للبحث مباشرة في قاعدة بياناتك الحالية. وهو في كثير من التطبيقات أبسط الطرق وأكثرها عملية لإضافة البحث، دون الحاجة إلى خدمة خارجية أو بنية تحتية إضافية.</p>
+<p>لاستخدام محرك قاعدة البيانات، اضبط متغير البيئة (environment variable) <code dir="ltr">SCOUT_DRIVER</code> على <code dir="ltr">database</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">SCOUT_DRIVER</span><span class="k2">=database</span></span></code></pre></div>
-<p>بعد الإعداد، يمكنك <a href="#configuring-searchable-data">تعريف بياناتك القابلة للبحث</a> والبدء في <a href="#searching">تنفيذ استعلامات البحث</a> على نماذجك. وعلى عكس المحركات الخارجية، لا يحتاج محرك قاعدة البيانات إلى خطوة فهرسة منفصلة، فهو يبحث في جداول قاعدة بياناتك مباشرة.</p>
+<p>بعد الإعداد، يمكنك <a href="#configuring-searchable-data">تعريف بياناتك القابلة للبحث</a> والبدء في <a href="#searching">تنفيذ queries البحث</a> على الـ models لديك. وعلى عكس المحركات الخارجية، لا يحتاج محرك قاعدة البيانات إلى خطوة فهرسة منفصلة، فهو يبحث في جداول قاعدة بياناتك مباشرة.</p>
 
 <h4 id="database-semantic-and-hybrid-search">البحث الدلالي والهجين<a class="anchor" href="#database-semantic-and-hybrid-search" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يدعم محرك قاعدة البيانات البحث الدلالي والهجين عند استخدام PostgreSQL مع الامتداد <code dir="ltr">pgvector</code>. للبدء، أضف إلى جدول نموذجك عمودًا متجهيًا يقبل القيمة <code dir="ltr">null</code> وفهرس نص كامل. ويجب أن يقبل العمود المتجهي القيمة <code dir="ltr">null</code> لأن Scout يخزّن التضمين (embedding) بعد حفظ النموذج:</p>
+<p>يدعم محرك قاعدة البيانات البحث الدلالي والهجين عند استخدام PostgreSQL مع الامتداد <code dir="ltr">pgvector</code>. للبدء، أضف إلى جدول الـ model لديك عمودًا متجهيًا يقبل القيمة <code dir="ltr">null</code> وفهرس (index) نص كامل. ويجب أن يقبل العمود المتجهي القيمة <code dir="ltr">null</code> لأن Scout يخزّن الـ embedding بعد حفظ الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">ensureVectorExtensionExists</span><span class="k2">();</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'articles'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
@@ -288,10 +288,10 @@
 <span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">vectorIndex</span><span class="k2">(</span><span class="k4">'embedding'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">fullText</span><span class="k2">([</span><span class="k4">'title'</span><span class="k2">, </span><span class="k4">'body'</span><span class="k2">]);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>بعد ذلك، عرّف التابع <code dir="ltr">toSearchableEmbedding</code> في النموذج. يمكن لهذا التابع أن يُرجع النص المصدر الذي ينبغي لـScout تضمينه، أو مصفوفة تضمين محسوبة مسبقًا. ويخزّن Scout التضمينات افتراضيًا في العمود <code dir="ltr">embedding</code>؛ ولاستخدام عمود آخر، عرّف التابع <code dir="ltr">searchableEmbeddingColumn</code> في النموذج.</p>
+<p>بعد ذلك، عرّف الدالة <code dir="ltr">toSearchableEmbedding</code> في الـ model. يمكن لهذه الدالة أن تُرجع النص المصدر الذي ينبغي لـ Scout أن يولّد له الـ embedding، أو مصفوفة (array) embedding محسوبة مسبقًا. ويخزّن Scout الـ embeddings افتراضيًا في العمود <code dir="ltr">embedding</code>؛ ولاستخدام عمود آخر، عرّف الدالة <code dir="ltr">searchableEmbeddingColumn</code> في الـ model.</p>
 <h4>تخصيص استراتيجيات البحث في قاعدة البيانات</h4>
-<p>افتراضيًا، ينفّذ محرك قاعدة البيانات استعلام <code dir="ltr">LIKE</code> على كل سمة في النموذج <a href="#configuring-searchable-data">ضبطتها قابلة للبحث</a>. لكن يمكنك إسناد استراتيجيات بحث أكثر كفاءة إلى أعمدة محددة. فسمة PHP <code dir="ltr">SearchUsingFullText</code> تستخدم فهرس النص الكامل في قاعدة بياناتك لذلك العمود، بينما تطابق <code dir="ltr">SearchUsingPrefix</code> بداية النصوص فقط (<code dir="ltr">example%</code>) بدلًا من البحث داخل النص كله (<code dir="ltr">%example%</code>).</p>
-<p>لتعريف هذا السلوك، أسند سمات PHP (attributes) إلى التابع <code dir="ltr">toSearchableArray</code> في نموذجك. وتستمر الأعمدة التي لا تحمل سمة في استخدام الاستراتيجية الافتراضية <code dir="ltr">LIKE</code>:</p>
+<p>افتراضيًا، ينفّذ محرك قاعدة البيانات query <code dir="ltr">LIKE</code> على كل سمة (attribute) في الـ model <a href="#configuring-searchable-data">ضبطتها قابلة للبحث</a>. لكن يمكنك إسناد استراتيجيات بحث أكثر كفاءة إلى أعمدة محددة. فسمة PHP <code dir="ltr">SearchUsingFullText</code> تستخدم فهرس (index) النص الكامل في قاعدة بياناتك لذلك العمود، بينما تطابق <code dir="ltr">SearchUsingPrefix</code> بداية السلاسل النصية (string) فقط (<code dir="ltr">example%</code>) بدلًا من البحث داخل النص كله (<code dir="ltr">%example%</code>).</p>
+<p>لتعريف هذا السلوك، أسند سمات PHP إلى الدالة <code dir="ltr">toSearchableArray</code> في الـ model لديك. وتستمر الأعمدة التي لا تحمل سمة في استخدام الاستراتيجية الافتراضية <code dir="ltr">LIKE</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\Attributes\SearchUsingFullText</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\Attributes\SearchUsingPrefix</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -311,7 +311,7 @@
 <span class="line"><span class="k4">        'bio'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">bio,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ويمكن أيضًا إسناد هذه السمات إلى صنف النموذج نفسه، إلى جانب سمة PHP <a href="#configuring-searchable-data" dir="ltr">SearchUsing</a>. وعندما تُسنَد السمة نفسها إلى التابع <code dir="ltr">toSearchableArray</code>، تكون الأولوية للسمة المسندة إلى التابع:</p>
+<p>ويمكن أيضًا إسناد هذه السمات إلى صنف (class) الـ model نفسه، إلى جانب سمة PHP <a href="#configuring-searchable-data" dir="ltr">SearchUsing</a>. وعندما تُسنَد السمة نفسها إلى الدالة <code dir="ltr">toSearchableArray</code>، تكون الأولوية للسمة المسندة إلى الدالة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\Attributes\SearchUsing</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\Attributes\SearchUsingFullText</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\Attributes\SearchUsingPrefix</span><span class="k2">;</span></span>
@@ -323,13 +323,13 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    use</span><span class="k1"> Searchable</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وعند البحث في حقل مرتبط، مثل <code dir="ltr">company.name</code>، يستخدم Scout استراتيجيات البحث الخاصة بالنموذج المرتبط. فمثلًا، إذا أسند النموذج <code dir="ltr">Company</code> سمة PHP <code dir="ltr">SearchUsingFullText</code> إلى عموده <code dir="ltr">name</code>، فسيُبحث في الحقل <code dir="ltr">company.name</code> باستخدام فهرس النص الكامل. ويمكنك أيضًا إسناد سمة PHP <code dir="ltr">SearchUsingPrefix</code> إلى حقل مرتبط مباشرةً.</p>
+<p>وعند البحث في حقل مرتبط، مثل <code dir="ltr">company.name</code>، يستخدم Scout استراتيجيات البحث الخاصة بالـ model المرتبط. فمثلًا، إذا أسند الـ model <code dir="ltr">Company</code> سمة PHP <code dir="ltr">SearchUsingFullText</code> إلى عموده <code dir="ltr">name</code>، فسيُبحث في الحقل <code dir="ltr">company.name</code> باستخدام فهرس النص الكامل. ويمكنك أيضًا إسناد سمة PHP <code dir="ltr">SearchUsingPrefix</code> إلى حقل مرتبط مباشرةً.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>قبل تحديد أن عمودًا ما يجب أن يستخدم قيود استعلام النص الكامل، تأكد من أنه مُسنَد إليه <a href="/php-docs-ar/docs/migrations/#available-index-types">فهرس نص كامل</a>.</p>
+<p>قبل تحديد أن عمودًا ما يجب أن يستخدم قيود (constraint) الـ query للنص الكامل، تأكد من أنه مُسنَد إليه <a href="/php-docs-ar/docs/migrations/#available-index-types">فهرس نص كامل</a>.</p>
 </div>
 
 <h4 id="postgresql-full-text-search">البحث النصي الكامل في PostgreSQL<a class="anchor" href="#postgresql-full-text-search" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند استخدام PostgreSQL، يستطيع Scout البحث في أعمدة <code dir="ltr">tsvector</code> المخزّنة لإجراء بحث نصي كامل مفهرس وموزون. للبدء، استخدم التابع <code dir="ltr">searchable</code> في تهجير (migration) لإضافة العمود المولَّد <code dir="ltr">search_vector</code> وفهرس GIN الخاص به:</p>
+<p>عند استخدام PostgreSQL، يستطيع Scout البحث في أعمدة <code dir="ltr">tsvector</code> المخزّنة لإجراء بحث نصي كامل مفهرس وموزون. للبدء، استخدم الدالة <code dir="ltr">searchable</code> في migration لإضافة العمود المولَّد <code dir="ltr">search_vector</code> وفهرس (index) GIN الخاص به:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Schema\Blueprint</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schema</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -337,7 +337,7 @@
 <span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">searchable</span><span class="k2">([</span><span class="k4">'title'</span><span class="k0"> =></span><span class="k4"> 'A'</span><span class="k2">, </span><span class="k4">'body'</span><span class="k0"> =></span><span class="k4"> 'D'</span><span class="k2">]);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 <p>تتراوح أوزان الأعمدة من <code dir="ltr">A</code> (الأعلى) إلى <code dir="ltr">D</code> (الأدنى). ويمكنك أيضًا تمرير قائمة بأسماء الأعمدة دون أوزان، مثل <code dir="ltr">['title', 'body']</code>، لإسناد الوزن الافتراضي <code dir="ltr">D</code> إلى كل عمود. ويحدّث PostgreSQL العمود المولَّد تلقائيًا عند تغيّر الأعمدة المصدر.</p>
-<p>بعد ذلك، طبّق سمة PHP <code dir="ltr">SearchUsingFullText</code> على التابع <code dir="ltr">toSearchableArray</code> في نموذجك، مع ضبط الخيار <code dir="ltr">vector</code> على <code dir="ltr">true</code>:</p>
+<p>بعد ذلك، طبّق سمة PHP <code dir="ltr">SearchUsingFullText</code> على الدالة <code dir="ltr">toSearchableArray</code> في الـ model لديك، مع ضبط الخيار <code dir="ltr">vector</code> على <code dir="ltr">true</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\Attributes\SearchUsingFullText</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -350,20 +350,20 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> [</span><span class="k4">'search_vector'</span><span class="k0"> =></span><span class="k1"> null</span><span class="k2">];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يكفي اسم العمود فقط؛ إذ يبحث Scout في القيمة المخزّنة مباشرة. أرجِع عمود المتجه وحده لتجنّب إضافة عبارات <code dir="ltr">LIKE</code> لسمات أخرى، لأنها قد تمنع PostgreSQL من استخدام فهرس GIN.</p>
-<p>ويقبل التابع <code dir="ltr">searchable</code> أيضًا إعداد البحث النصي، وأعمدة فهارس trigram، واسمًا مخصصًا لعمود المتجه:</p>
+<p>يكفي اسم العمود فقط؛ إذ يبحث Scout في القيمة المخزّنة مباشرة. أرجِع عمود المتجه وحده لتجنّب إضافة عبارات <code dir="ltr">LIKE</code> لسمات (attribute) أخرى، لأنها قد تمنع PostgreSQL من استخدام فهرس GIN.</p>
+<p>وتقبل الدالة <code dir="ltr">searchable</code> أيضًا إعداد البحث النصي، وأعمدة فهارس trigram، واسمًا مخصصًا لعمود المتجه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$table</span><span class="k0">-></span><span class="k3">searchable</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">    columns</span><span class="k2">: [</span><span class="k4">'title'</span><span class="k0"> =></span><span class="k4"> 'A'</span><span class="k2">, </span><span class="k4">'body'</span><span class="k0"> =></span><span class="k4"> 'D'</span><span class="k2">],</span></span>
 <span class="line"><span class="k3">    language</span><span class="k2">: </span><span class="k4">'english'</span><span class="k2">,</span></span>
 <span class="line"><span class="k3">    trigram</span><span class="k2">: [</span><span class="k4">'title'</span><span class="k2">],</span></span>
 <span class="line"><span class="k3">    tsvector</span><span class="k2">: </span><span class="k4">'search_vector'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>ولإزالة العمود المولَّد وفهارسه عند التراجع عن تهجير، استخدم التابع <code dir="ltr">dropSearchable</code> مع تمرير أعمدة trigram نفسها واسم عمود المتجه نفسه:</p>
+<p>ولإزالة العمود المولَّد وفهارسه عند التراجع عن migration، استخدم الدالة <code dir="ltr">dropSearchable</code> مع تمرير أعمدة trigram نفسها واسم عمود المتجه نفسه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'posts'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Blueprint</span><span class="k2"> $table) {</span></span>
 <span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">dropSearchable</span><span class="k2">(</span><span class="k3">trigram</span><span class="k2">: [</span><span class="k4">'title'</span><span class="k2">], </span><span class="k3">tsvector</span><span class="k2">: </span><span class="k4">'search_vector'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 <h4>خيارات البحث في PostgreSQL</h4>
-<p>يمكنك تخصيص البحث النصي الكامل في PostgreSQL باستخدام الوسيط الثاني لسمة PHP <code dir="ltr">SearchUsingFullText</code>:</p>
+<p>يمكنك تخصيص البحث النصي الكامل في PostgreSQL باستخدام الوسيط (argument) الثاني لسمة PHP <code dir="ltr">SearchUsingFullText</code>:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -385,17 +385,17 @@
 </tr>
 <tr>
 <td><code dir="ltr">mode</code></td>
-<td>صياغة الاستعلام: <code dir="ltr">plain</code> أو <code dir="ltr">phrase</code> أو <code dir="ltr">websearch</code> أو <code dir="ltr">raw</code>.</td>
+<td>صياغة (syntax) الـ query: <code dir="ltr">plain</code> أو <code dir="ltr">phrase</code> أو <code dir="ltr">websearch</code> أو <code dir="ltr">raw</code>.</td>
 <td><code dir="ltr">plain</code></td>
 </tr>
 <tr>
 <td><code dir="ltr">rank</code></td>
-<td>دالة الترتيب: <code dir="ltr">ts_rank</code> أو <code dir="ltr">ts_rank_cd</code>.</td>
+<td>دالة (function) الترتيب: <code dir="ltr">ts_rank</code> أو <code dir="ltr">ts_rank_cd</code>.</td>
 <td><code dir="ltr">ts_rank</code></td>
 </tr>
 <tr>
 <td><code dir="ltr">trigram</code></td>
-<td>اسم عمود أو مصفوفة أعمدة للمطابقة المتسامحة مع الأخطاء الإملائية.</td>
+<td>اسم عمود أو مصفوفة (array) أعمدة للمطابقة المتسامحة مع الأخطاء الإملائية.</td>
 <td>لا شيء</td>
 </tr>
 <tr>
@@ -405,8 +405,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>يبحث الوضع <code dir="ltr">plain</code> عن جميع مصطلحات الاستعلام، بينما يطابق الوضع <code dir="ltr">phrase</code> المصطلحات بالترتيب. ويدعم الوضع <code dir="ltr">websearch</code> صياغة البحث على الويب، مثل العبارات بين علامات الاقتباس والمصطلحات المستبعدة، ويقبل الوضع <code dir="ltr">raw</code> صياغة <code dir="ltr">tsquery</code> الخاصة بـPostgreSQL. وعند البحث في عمود متجه مخزّن، يجب أن يطابق <code dir="ltr">language</code> إعداد البحث النصي المستخدم في توليد العمود.</p>
-<p>ولتفعيل التسامح مع الأخطاء الإملائية، حدّد أعمدة trigram في التهجير وفي خيارات السمة معًا:</p>
+<p>يبحث الوضع <code dir="ltr">plain</code> عن جميع مصطلحات الـ query، بينما يطابق الوضع <code dir="ltr">phrase</code> المصطلحات بالترتيب. ويدعم الوضع <code dir="ltr">websearch</code> صياغة البحث على الويب، مثل العبارات بين علامات الاقتباس والمصطلحات المستبعدة، ويقبل الوضع <code dir="ltr">raw</code> صياغة <code dir="ltr">tsquery</code> الخاصة بـ PostgreSQL. وعند البحث في عمود متجه مخزّن، يجب أن يطابق <code dir="ltr">language</code> إعداد البحث النصي المستخدم في توليد العمود.</p>
+<p>ولتفعيل التسامح مع الأخطاء الإملائية، حدّد أعمدة trigram في الـ migration وفي خيارات السمة (attribute) معًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">#[</span><span class="k1">SearchUsingFullText</span><span class="k2">([</span><span class="k4">'search_vector'</span><span class="k2">], [</span><span class="k4">'vector'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">, </span><span class="k4">'trigram'</span><span class="k0"> =></span><span class="k2"> [</span><span class="k4">'title'</span><span class="k2">]])]</span></span>
 <span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> toSearchableArray</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
 <span class="line"><span class="k2">{</span></span>
@@ -414,24 +414,24 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <p>افتراضيًا، لا يعيد Scout محاولة البحث بمطابقة trigram إلا عندما لا يُرجع البحث الأولي أي نتائج. اضبط <code dir="ltr">trigram_mode</code> على <code dir="ltr">blend</code> لتضمين مطابقات trigram مع مطابقات النص الكامل وإدخال تشابه trigram في ترتيب الصلة.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>تتطلب مطابقة trigram أن يكون الامتداد <code dir="ltr">pg_trgm</code> متاحًا في مسار البحث الخاص بالاتصال. وعند تحديد أعمدة trigram، ينشئ تابع التهجير <code dir="ltr">searchable</code> هذا الامتداد، لذا يجب أن يملك مستخدم قاعدة البيانات الذي ينفّذ التهجيرات صلاحية إنشائه.</p>
+<p>تتطلب مطابقة trigram أن يكون الامتداد <code dir="ltr">pg_trgm</code> متاحًا في مسار البحث الخاص بالاتصال. وعند تحديد أعمدة trigram، تنشئ الدالة <code dir="ltr">searchable</code> في الـ migration هذا الامتداد، لذا يجب أن يملك مستخدم قاعدة البيانات الذي ينفّذ الـ migrations صلاحية (permission) إنشائه.</p>
 </div>
-<p>ويمكنك تجاوز الخيارات <code dir="ltr">mode</code> و<code dir="ltr">language</code> و<code dir="ltr">rank</code> و<code dir="ltr">trigram</code> و<code dir="ltr">trigram_mode</code> لعملية بحث واحدة باستخدام التابع <code dir="ltr">options</code>:</p>
+<p>ويمكنك تجاوز (override) الخيارات <code dir="ltr">mode</code> و<code dir="ltr">language</code> و<code dir="ltr">rank</code> و<code dir="ltr">trigram</code> و<code dir="ltr">trigram_mode</code> لعملية بحث واحدة باستخدام الدالة <code dir="ltr">options</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$posts </span><span class="k0">=</span><span class="k1"> Post</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'"laravel scout"'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">options</span><span class="k2">([</span><span class="k4">'mode'</span><span class="k0"> =></span><span class="k4"> 'websearch'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
 
-<h3 id="collection-engine">محرك المجموعة<a class="anchor" href="#collection-engine" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>صُمّم المحرك «collection» للنماذج الأولية السريعة، ومجموعات البيانات الصغيرة جدًا (بضع مئات من السجلات)، أو لتشغيل الاختبارات. فهو يجلب جميع السجلات الممكنة من قاعدة بياناتك ويستخدم الدالة المساعدة <code dir="ltr">Str::is</code> في Laravel لتصفيتها في PHP، لذا لا يتطلب أي فهرسة أو ميزات خاصة بقاعدة بيانات معيّنة. وفيما يتجاوز الحالات البسيطة، ينبغي استخدام <a href="#database-engine">محرك قاعدة البيانات</a> بدلًا منه.</p>
-<p>لاستخدام محرك المجموعة، يمكنك ببساطة ضبط قيمة متغير البيئة <code dir="ltr">SCOUT_DRIVER</code> على <code dir="ltr">collection</code>، أو تحديد المشغّل <code dir="ltr">collection</code> مباشرة في ملف الإعدادات <code dir="ltr">scout</code> بتطبيقك:</p>
+<h3 id="collection-engine">محرك الـ collection<a class="anchor" href="#collection-engine" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>صُمّم المحرك «collection» للنماذج الأولية السريعة، ومجموعات البيانات الصغيرة جدًا (بضع مئات من السجلات)، أو لتشغيل الاختبارات. فهو يجلب جميع السجلات الممكنة من قاعدة بياناتك ويستخدم الـ helper <code dir="ltr">Str::is</code> في Laravel لتصفيتها في PHP، لذا لا يتطلب أي فهرسة أو ميزات خاصة بقاعدة بيانات معيّنة. وفيما يتجاوز الحالات البسيطة، ينبغي استخدام <a href="#database-engine">محرك قاعدة البيانات</a> بدلًا منه.</p>
+<p>لاستخدام محرك الـ collection، يمكنك ببساطة ضبط قيمة متغير البيئة (environment variable) <code dir="ltr">SCOUT_DRIVER</code> على <code dir="ltr">collection</code>، أو تحديد الـ driver <code dir="ltr">collection</code> مباشرة في ملف الإعدادات <code dir="ltr">scout</code> بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">SCOUT_DRIVER</span><span class="k2">=collection</span></span></code></pre></div>
-<p>بعد تحديد مشغّل المجموعة مشغّلًا مفضلًا، يمكنك البدء في <a href="#searching">تنفيذ استعلامات البحث</a> على نماذجك. ولا حاجة إلى فهرسة محرك البحث عند استخدام محرك المجموعة، مثل الفهرسة اللازمة لتعبئة فهارس Algolia أو Meilisearch أو Typesense.</p>
+<p>بعد تحديد الـ collection driver بوصفه الـ driver المفضل لديك، يمكنك البدء في <a href="#searching">تنفيذ queries البحث</a> على الـ models لديك. ولا حاجة إلى فهرسة محرك البحث عند استخدام محرك الـ collection، مثل الفهرسة اللازمة لتعبئة الفهارس (index) في Algolia أو Meilisearch أو Typesense.</p>
 <h4>الفروق عن محرك قاعدة البيانات</h4>
-<p>يستخدم محرك قاعدة البيانات فهارس النص الكامل وعبارات <code dir="ltr">LIKE</code> للعثور على السجلات المطابقة بكفاءة، بينما يجلب محرك المجموعة جميع السجلات ويصفّيها في PHP. ومحرك المجموعة هو الخيار الأكثر قابلية للنقل لأنه يعمل مع جميع قواعد البيانات العلائقية التي يدعمها Laravel (بما فيها SQLite وSQL Server)؛ لكنه أقل كفاءة بكثير من محرك قاعدة البيانات ولا ينبغي استخدامه مع مجموعات البيانات الكبيرة.</p>
+<p>يستخدم محرك قاعدة البيانات فهارس (index) النص الكامل وعبارات <code dir="ltr">LIKE</code> للعثور على السجلات المطابقة بكفاءة، بينما يجلب محرك الـ collection جميع السجلات ويصفّيها في PHP. ومحرك الـ collection هو الخيار الأكثر قابلية للنقل لأنه يعمل مع جميع قواعد البيانات العلائقية التي يدعمها Laravel (بما فيها SQLite وSQL Server)؛ لكنه أقل كفاءة بكثير من محرك قاعدة البيانات ولا ينبغي استخدامه مع مجموعات البيانات الكبيرة.</p>
 
 <h2 id="third-party-engine-configuration">إعدادات المحركات الخارجية<a class="anchor" href="#third-party-engine-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <p>لا تنطبق خيارات الإعداد التالية إلا عند استخدام محرك بحث خارجي مثل Algolia أو Meilisearch أو Typesense. وإذا كنت تستخدم <a href="#database-engine">محرك قاعدة البيانات</a>، فيمكنك تخطي هذا القسم.</p>
 
-<h3 id="configuring-model-indexes">ضبط فهارس النماذج<a class="anchor" href="#configuring-model-indexes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند استخدام محرك خارجي، يُزامَن كل نموذج Eloquent مع «فهرس» بحث معيّن يحتوي جميع السجلات القابلة للبحث لذلك النموذج. افتراضيًا، يُحفظ كل نموذج في فهرس يطابق اسم «الجدول» المعتاد للنموذج. وعادةً يكون ذلك صيغة الجمع لاسم النموذج؛ لكن يمكنك تخصيص فهرس النموذج بتجاوز التابع <code dir="ltr">searchableAs</code> فيه:</p>
+<h3 id="configuring-model-indexes">ضبط فهارس الـ models<a class="anchor" href="#configuring-model-indexes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند استخدام محرك خارجي، يُزامَن كل Eloquent model مع فهرس (index) بحث معيّن يحتوي جميع السجلات القابلة للبحث لذلك الـ model. افتراضيًا، يُحفظ كل model في فهرس يطابق اسم «الجدول» المعتاد للـ model. وعادةً يكون ذلك صيغة الجمع لاسم الـ model؛ لكن يمكنك تخصيص فهرس الـ model بتجاوز (override) الدالة <code dir="ltr">searchableAs</code> فيه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -451,7 +451,7 @@
 <span class="line"><span class="k0">        return</span><span class="k4"> 'posts_index'</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>أو يمكنك تحديد فهرس النموذج باستخدام سمة PHP <code dir="ltr">SearchableAs</code>. وعند استخدام هذه السمة، تظل البادئة <code dir="ltr">prefix</code> المعرَّفة في ملف الإعدادات <code dir="ltr">scout</code> بتطبيقك تُضاف إلى بداية اسم الفهرس:</p>
+<p>أو يمكنك تحديد فهرس الـ model باستخدام سمة PHP <code dir="ltr">SearchableAs</code>. وعند استخدام هذه السمة (attribute)، تظل البادئة <code dir="ltr">prefix</code> المعرَّفة في ملف الإعدادات <code dir="ltr">scout</code> بتطبيقك تُضاف إلى بداية اسم الفهرس:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -466,11 +466,11 @@
 <span class="line"><span class="k0">    use</span><span class="k1"> Searchable</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>لا يكون للتابع <code dir="ltr">searchableAs</code> ولا لسمة PHP <code dir="ltr">SearchableAs</code> أي تأثير عند استخدام محرك قاعدة البيانات، لأنه يبحث دائمًا في جدول النموذج في قاعدة البيانات مباشرة.</p>
+<p>لا يكون للدالة <code dir="ltr">searchableAs</code> ولا لسمة PHP <code dir="ltr">SearchableAs</code> أي تأثير عند استخدام محرك قاعدة البيانات، لأنه يبحث دائمًا في جدول الـ model في قاعدة البيانات مباشرة.</p>
 </div>
 
-<h4 id="configuring-the-model-id">ضبط معرّف النموذج<a class="anchor" href="#configuring-the-model-id" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>افتراضيًا، يستخدم Scout المفتاح الأساسي للنموذج بوصفه المعرّف / المفتاح الفريد للنموذج المخزَّن في فهرس البحث. وإذا احتجت إلى تخصيص هذا السلوك عند استخدام محرك خارجي، فيمكنك تجاوز التوابع <code dir="ltr">getScoutKey</code> و<code dir="ltr">getScoutKeyName</code> و<code dir="ltr">getScoutKeyType</code> في النموذج. ويخبر التابع <code dir="ltr">getScoutKeyType</code> Scout بكيفية الاستعلام عن النماذج المطابقة لنتائج بحثك، لذا ينبغي أن يُرجع <code dir="ltr">string</code> عندما لا يكون مفتاحك المخصص عددًا صحيحًا:</p>
+<h4 id="configuring-the-model-id">ضبط معرّف الـ model<a class="anchor" href="#configuring-the-model-id" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، يستخدم Scout المفتاح الأساسي (primary key) للـ model بوصفه المعرّف / المفتاح الفريد للـ model المخزَّن في فهرس (index) البحث. وإذا احتجت إلى تخصيص هذا السلوك عند استخدام محرك خارجي، فيمكنك تجاوز (override) الدوال <code dir="ltr">getScoutKey</code> و<code dir="ltr">getScoutKeyName</code> و<code dir="ltr">getScoutKeyType</code> في الـ model. وتخبر الدالة <code dir="ltr">getScoutKeyType</code> Scout بكيفية تنفيذ الـ query لجلب الـ models المطابقة لنتائج بحثك، لذا ينبغي أن يُرجع <code dir="ltr">string</code> عندما لا يكون مفتاحك المخصص عددًا صحيحًا (integer):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -510,8 +510,8 @@
 <h3 id="algolia-configuration"><bdi dir="ltr">Algolia</bdi><a class="anchor" href="#algolia-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="algolia-index-settings">إعدادات الفهرس<a class="anchor" href="#algolia-index-settings" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد ترغب أحيانًا في ضبط إعدادات إضافية لفهارس Algolia. ورغم أنه يمكنك إدارة هذه الإعدادات عبر واجهة Algolia، فإن إدارة الحالة المطلوبة لإعدادات الفهرس مباشرةً من ملف الإعدادات <code dir="ltr">config/scout.php</code> في تطبيقك تكون أحيانًا أكثر كفاءة.</p>
-<p>يتيح لك هذا الأسلوب نشر هذه الإعدادات عبر مسار النشر الآلي في تطبيقك، فتتجنب الإعداد اليدوي وتضمن الاتساق بين البيئات المتعددة. ويمكنك ضبط السمات القابلة للتصفية، والترتيب، والتقسيم إلى أوجه (faceting)، أو <a href="https://www.algolia.com/doc/rest-api/search/#tag/Indices/operation/setSettings">أي إعدادات أخرى مدعومة</a>.</p>
+<p>قد ترغب أحيانًا في ضبط إعدادات إضافية للفهارس (index) في Algolia. ورغم أنه يمكنك إدارة هذه الإعدادات عبر واجهة Algolia، فإن إدارة الحالة (state) المطلوبة لإعدادات الفهرس مباشرةً من ملف الإعدادات <code dir="ltr">config/scout.php</code> في تطبيقك تكون أحيانًا أكثر كفاءة.</p>
+<p>يتيح لك هذا الأسلوب نشر هذه الإعدادات عبر مسار النشر الآلي في تطبيقك، فتتجنب الإعداد اليدوي وتضمن الاتساق بين البيئات المتعددة. ويمكنك ضبط السمات (attribute) القابلة للتصفية، والترتيب، والتقسيم إلى أوجه (faceting)، أو <a href="https://www.algolia.com/doc/rest-api/search/#tag/Indices/operation/setSettings">أي إعدادات أخرى مدعومة</a>.</p>
 <p>للبدء، أضف إعدادات كل فهرس إلى ملف الإعدادات <code dir="ltr">config/scout.php</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\Flight</span><span class="k2">;</span></span>
@@ -530,7 +530,7 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وإذا كان النموذج الذي يقوم عليه فهرس معيّن يدعم الحذف الناعم (soft delete) وكان مضمَّنًا في المصفوفة <code dir="ltr">index-settings</code>، فسيضيف Scout تلقائيًا دعم التقسيم إلى أوجه للنماذج المحذوفة حذفًا ناعمًا في ذلك الفهرس. وإذا لم تكن لديك سمات أخرى للتقسيم إلى أوجه لتعرّفها لفهرس نموذج يدعم الحذف الناعم، فيمكنك ببساطة إضافة إدخال فارغ لذلك النموذج في المصفوفة <code dir="ltr">index-settings</code>:</p>
+<p>وإذا كان الـ model الذي يقوم عليه فهرس معيّن يدعم soft delete وكان مضمَّنًا في المصفوفة <code dir="ltr">index-settings</code>، فسيضيف Scout تلقائيًا دعم التقسيم إلى أوجه للـ models المحذوفة بأسلوب soft delete في ذلك الفهرس. وإذا لم تكن لديك سمات أخرى للتقسيم إلى أوجه لتعرّفها لفهرس model يدعم soft delete، فيمكنك ببساطة إضافة إدخال فارغ لذلك الـ model في المصفوفة <code dir="ltr">index-settings</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'index-settings'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    Flight</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> []</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
@@ -538,15 +538,15 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> scout:sync-index-settings</span></span></code></pre></div>
 
 <h4 id="algolia-identifying-users">تعريف المستخدمين<a class="anchor" href="#algolia-identifying-users" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يتيح لك Scout تعريف المستخدمين تلقائيًا عند استخدام Algolia. وقد يفيد ربط المستخدم المصادَق عليه بعمليات البحث عند الاطلاع على تحليلات البحث في لوحة تحكم Algolia. ويمكنك تفعيل تعريف المستخدمين بتعريف متغير البيئة <code dir="ltr">SCOUT_IDENTIFY</code> بالقيمة <code dir="ltr">true</code> في ملف <code dir="ltr">.env</code> بتطبيقك:</p>
+<p>يتيح لك Scout تعريف المستخدمين تلقائيًا عند استخدام Algolia. وقد يفيد ربط المستخدم المصادَق عليه بعمليات البحث عند الاطلاع على تحليلات البحث في لوحة تحكم Algolia. ويمكنك تفعيل تعريف المستخدمين بتعريف متغير البيئة (environment variable) <code dir="ltr">SCOUT_IDENTIFY</code> بالقيمة <code dir="ltr">true</code> في ملف <code dir="ltr">.env</code> بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">SCOUT_IDENTIFY</span><span class="k2">=true</span></span></code></pre></div>
-<p>وسيؤدي تفعيل هذه الميزة أيضًا إلى تمرير عنوان IP الخاص بالطلب والمعرّف الأساسي للمستخدم المصادَق عليه إلى Algolia، ليرتبط هذان المعطيان بأي طلب بحث يجريه المستخدم.</p>
+<p>وسيؤدي تفعيل هذه الميزة أيضًا إلى تمرير عنوان IP الخاص بالطلب (request) والمعرّف الأساسي للمستخدم المصادَق عليه إلى Algolia، ليرتبط هذان المعطيان بأي طلب بحث يجريه المستخدم.</p>
 
 <h3 id="meilisearch-configuration"><bdi dir="ltr">Meilisearch</bdi><a class="anchor" href="#meilisearch-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="meilisearch-index-settings">إعدادات الفهرس<a class="anchor" href="#meilisearch-index-settings" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يتطلب Meilisearch منك تعريف إعدادات البحث في الفهرس مسبقًا، مثل السمات القابلة للتصفية والسمات القابلة للفرز، و<a href="https://docs.meilisearch.com/reference/api/settings.html">حقول الإعدادات الأخرى المدعومة</a>.</p>
-<p>السمات القابلة للتصفية (filterable attributes) هي أي سمات تنوي التصفية عليها عند استدعاء التابع <code dir="ltr">where</code> في Scout، بينما السمات القابلة للفرز هي أي سمات تنوي الفرز بها عند استدعاء التابع <code dir="ltr">orderBy</code> في Scout. ولتعريف إعدادات الفهرس، عدّل الجزء <code dir="ltr">index-settings</code> من مدخل الإعداد <code dir="ltr">meilisearch</code> في ملف الإعدادات <code dir="ltr">scout</code> بتطبيقك:</p>
+<p>يتطلب Meilisearch منك تعريف إعدادات البحث في الفهرس (index) مسبقًا، مثل السمات (attribute) القابلة للتصفية والسمات القابلة للفرز، و<a href="https://docs.meilisearch.com/reference/api/settings.html">حقول الإعدادات الأخرى المدعومة</a>.</p>
+<p>السمات القابلة للتصفية هي أي سمات تنوي التصفية عليها عند استدعاء الدالة <code dir="ltr">where</code> في Scout، بينما السمات القابلة للفرز هي أي سمات تنوي الفرز بها عند استدعاء الدالة <code dir="ltr">orderBy</code> في Scout. ولتعريف إعدادات الفهرس، عدّل الجزء <code dir="ltr">index-settings</code> من مدخل الإعداد <code dir="ltr">meilisearch</code> في ملف الإعدادات <code dir="ltr">scout</code> بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\Flight</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -565,7 +565,7 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وإذا كان النموذج الذي يقوم عليه فهرس معيّن يدعم الحذف الناعم وكان مضمَّنًا في المصفوفة <code dir="ltr">index-settings</code>، فسيضيف Scout تلقائيًا دعم التصفية على النماذج المحذوفة حذفًا ناعمًا في ذلك الفهرس. وإذا لم تكن لديك سمات أخرى قابلة للتصفية أو الفرز لتعرّفها لفهرس نموذج يدعم الحذف الناعم، فيمكنك ببساطة إضافة إدخال فارغ لذلك النموذج في المصفوفة <code dir="ltr">index-settings</code>:</p>
+<p>وإذا كان الـ model الذي يقوم عليه فهرس معيّن يدعم soft delete وكان مضمَّنًا في المصفوفة <code dir="ltr">index-settings</code>، فسيضيف Scout تلقائيًا دعم التصفية على الـ models المحذوفة بأسلوب soft delete في ذلك الفهرس. وإذا لم تكن لديك سمات أخرى قابلة للتصفية أو الفرز لتعرّفها لفهرس model يدعم soft delete، فيمكنك ببساطة إضافة إدخال فارغ لذلك الـ model في المصفوفة <code dir="ltr">index-settings</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'index-settings'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    Flight</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> []</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
@@ -573,7 +573,7 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> scout:sync-index-settings</span></span></code></pre></div>
 
 <h4 id="meilisearch-semantic-and-hybrid-search">البحث الدلالي والهجين<a class="anchor" href="#meilisearch-semantic-and-hybrid-search" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>لاستخدام البحث الدلالي أو الهجين مع Meilisearch، اضبط مُضمِّنًا (embedder) في إعدادات الفهرس، وإعدادات التضمين لكل نموذج قابل للبحث:</p>
+<p>لاستخدام البحث الدلالي أو الهجين مع Meilisearch، اضبط مُضمِّنًا (embedder) في إعدادات الفهرس (index)، وإعدادات الـ embedding لكل model قابل للبحث:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'meilisearch'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k4">    'index-settings'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -595,8 +595,8 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>يمكن للتابع <code dir="ltr">toSearchableEmbedding</code> في النموذج أن يُرجع نصًا مصدرًا يضمّنه Scout باستخدام <a href="/php-docs-ar/docs/ai-sdk/" dir="ltr">Laravel AI SDK</a>، أو مصفوفة تضمين محسوبة مسبقًا. وبعد تحديث الإعدادات، نفّذ الأمر <code dir="ltr">scout:sync-index-settings</code>.</p>
-<p>أو يمكنك استخدام التضمينات الأصلية في Meilisearch بضبط <code dir="ltr">driver</code> الخاص بالتضمين على <code dir="ltr">meilisearch</code>. في هذا الوضع، يولّد Meilisearch تضمينات المستندات والاستعلامات باستخدام المُضمِّن المضبوط، لذا لا حاجة إلى الخيار <code dir="ltr">dimensions</code> ولا إلى التابع <code dir="ltr">toSearchableEmbedding</code>:</p>
+<p>يمكن للدالة <code dir="ltr">toSearchableEmbedding</code> في الـ model أن تُرجع نصًا مصدرًا يحوّله Scout إلى embedding باستخدام <a href="/php-docs-ar/docs/ai-sdk/" dir="ltr">Laravel AI SDK</a>، أو مصفوفة (array) embedding محسوبة مسبقًا. وبعد تحديث الإعدادات، نفّذ الأمر <code dir="ltr">scout:sync-index-settings</code>.</p>
+<p>أو يمكنك استخدام الـ embeddings الأصلية في Meilisearch بضبط <code dir="ltr">driver</code> الخاص بالـ embedding على <code dir="ltr">meilisearch</code>. في هذا الوضع، يولّد Meilisearch embeddings للمستندات والـ queries باستخدام المُضمِّن المضبوط، لذا لا حاجة إلى الخيار <code dir="ltr">dimensions</code> ولا إلى الدالة <code dir="ltr">toSearchableEmbedding</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'meilisearch'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'index-settings'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">        Article</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -619,11 +619,11 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وعند استخدام التضمينات الأصلية، لا يولّد Scout متجهات ولا يضيفها إلى المستندات المفهرسة. ويمكنك مع ذلك تقديم متجه استعلام محسوب مسبقًا باستخدام خيار البحث <code dir="ltr">vector</code>. وكما في إعدادات الفهرس الأخرى، نفّذ الأمر <code dir="ltr">scout:sync-index-settings</code> بعد تحديث إعدادات المُضمِّن.</p>
+<p>وعند استخدام الـ embeddings الأصلية، لا يولّد Scout متجهات ولا يضيفها إلى المستندات المفهرسة. ويمكنك مع ذلك تقديم متجه query محسوب مسبقًا باستخدام خيار البحث <code dir="ltr">vector</code>. وكما في إعدادات الفهرس الأخرى، نفّذ الأمر <code dir="ltr">scout:sync-index-settings</code> بعد تحديث إعدادات المُضمِّن.</p>
 <p>لمزيد من المعلومات حول مصادر المُضمِّنات المتاحة وخياراتها، راجع <a href="https://www.meilisearch.com/docs/capabilities/hybrid_search/getting_started">توثيق البحث الهجين في Meilisearch</a>.</p>
 
 <h4 id="meilisearch-data-types">أنواع البيانات القابلة للبحث<a class="anchor" href="#meilisearch-data-types" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>لا ينفّذ Meilisearch عمليات التصفية (<code dir="ltr">></code> و<code dir="ltr">&lt;</code> وغيرها) إلا على البيانات ذات النوع الصحيح. لذا عند تخصيص بياناتك القابلة للبحث، تأكد من تحويل القيم الرقمية إلى نوعها الصحيح:</p>
+<p>لا ينفّذ Meilisearch عمليات التصفية (<code dir="ltr">></code> و<code dir="ltr">&lt;</code> وغيرها) إلا على البيانات ذات النوع (type) الصحيح. لذا عند تخصيص بياناتك القابلة للبحث، تأكد من تحويل القيم الرقمية إلى نوعها الصحيح:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> toSearchableArray</span><span class="k2">()</span></span>
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
@@ -636,7 +636,7 @@
 <h3 id="typesense-configuration"><bdi dir="ltr">Typesense</bdi><a class="anchor" href="#typesense-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="typesense-searchable-data">تجهيز البيانات القابلة للبحث<a class="anchor" href="#typesense-searchable-data" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند استخدام Typesense، يجب أن تعرّف نماذجك القابلة للبحث التابع <code dir="ltr">toSearchableArray</code> الذي يحوّل المفتاح الأساسي للنموذج إلى سلسلة نصية وتاريخ الإنشاء إلى طابع زمني بصيغة UNIX:</p>
+<p>عند استخدام Typesense، يجب أن تعرّف الـ models القابلة للبحث لديك الدالة <code dir="ltr">toSearchableArray</code> التي تحوّل المفتاح الأساسي (primary key) للـ model إلى سلسلة نصية (string) وتاريخ الإنشاء إلى طابع زمني بصيغة UNIX:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the indexable data array for the model.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -649,9 +649,9 @@
 <span class="line"><span class="k4">        'created_at'</span><span class="k0"> =></span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">created_at</span><span class="k0">-></span><span class="k2">timestamp,</span></span>
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وينبغي لك أيضًا تعريف مخططات مجموعات Typesense (collection schemas) في ملف <code dir="ltr">config/scout.php</code> بتطبيقك. يصف مخطط المجموعة أنواع البيانات لكل حقل قابل للبحث عبر Typesense. ولمزيد من المعلومات عن جميع خيارات المخطط المتاحة، راجع <a href="https://typesense.org/docs/latest/api/collections.html#schema-parameters">توثيق Typesense</a>.</p>
-<p>وإذا احتجت إلى تغيير مخطط مجموعة Typesense بعد تعريفه، فيمكنك تنفيذ <code dir="ltr">scout:flush</code> ثم <code dir="ltr">scout:import</code>، وسيحذف ذلك جميع البيانات المفهرسة الحالية ويعيد إنشاء المخطط. أو يمكنك استخدام واجهة Typesense البرمجية (API) لتعديل مخطط المجموعة دون إزالة أي بيانات مفهرسة.</p>
-<p>وإذا كان نموذجك القابل للبحث يدعم الحذف الناعم، فعرّف الحقل <code dir="ltr">__soft_deleted</code> في مخطط Typesense المقابل للنموذج داخل ملف الإعدادات <code dir="ltr">config/scout.php</code> بتطبيقك:</p>
+<p>وينبغي لك أيضًا تعريف الـ schemas الخاصة بالـ collections في Typesense ضمن ملف <code dir="ltr">config/scout.php</code> بتطبيقك. يصف الـ schema الخاص بالـ collection أنواع (type) البيانات لكل حقل قابل للبحث عبر Typesense. ولمزيد من المعلومات عن جميع خيارات الـ schema المتاحة، راجع <a href="https://typesense.org/docs/latest/api/collections.html#schema-parameters">توثيق Typesense</a>.</p>
+<p>وإذا احتجت إلى تغيير الـ schema الخاص بالـ collection في Typesense بعد تعريفه، فيمكنك تنفيذ <code dir="ltr">scout:flush</code> ثم <code dir="ltr">scout:import</code>، وسيحذف ذلك جميع البيانات المفهرسة الحالية ويعيد إنشاء الـ schema. أو يمكنك استخدام الـ API الخاص بـ Typesense لتعديل الـ schema الخاص بالـ collection دون إزالة أي بيانات مفهرسة.</p>
+<p>وإذا كان الـ model القابل للبحث لديك يدعم soft delete، فعرّف الحقل <code dir="ltr">__soft_deleted</code> في الـ schema المقابل للـ model في Typesense داخل ملف الإعدادات <code dir="ltr">config/scout.php</code> بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">User</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'collection-schema'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'fields'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -665,8 +665,8 @@
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
-<h4 id="typesense-embeddings">التضمينات<a class="anchor" href="#typesense-embeddings" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>لتفعيل البحث الدلالي والهجين، عرّف الإعداد <code dir="ltr">embedding</code> وحقل المتجه في إعدادات Typesense الخاصة بالنموذج. افتراضيًا، يستخدم Scout <a href="/php-docs-ar/docs/ai-sdk/" dir="ltr">Laravel AI SDK</a> لتوليد التضمينات:</p>
+<h4 id="typesense-embeddings">الـ embeddings<a class="anchor" href="#typesense-embeddings" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لتفعيل البحث الدلالي والهجين، عرّف الإعداد <code dir="ltr">embedding</code> وحقل المتجه في إعدادات Typesense الخاصة بالـ model. افتراضيًا، يستخدم Scout <a href="/php-docs-ar/docs/ai-sdk/" dir="ltr">Laravel AI SDK</a> لتوليد الـ embeddings:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Article</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k4">'model-settings'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -684,14 +684,14 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وينبغي أن يُرجع التابع <code dir="ltr">toSearchableEmbedding</code> في نموذجك النص المصدر الذي يجب أن يضمّنه Scout، أو مصفوفة تضمين محسوبة مسبقًا:</p>
+<p>وينبغي أن تُرجع الدالة <code dir="ltr">toSearchableEmbedding</code> في الـ model لديك النص المصدر الذي يجب أن يولّد له Scout الـ embedding، أو مصفوفة (array) embedding محسوبة مسبقًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> toSearchableEmbedding</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> string</span><span class="k2">|</span><span class="k0">array</span></span>
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> $this</span><span class="k0">-></span><span class="k2">title</span><span class="k0">.</span><span class="k4">' '</span><span class="k0">.</span><span class="k1">$this</span><span class="k0">-></span><span class="k2">body;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h4 id="typesense-dynamic-search-parameters">معاملات البحث الديناميكية<a class="anchor" href="#typesense-dynamic-search-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يتيح لك Typesense تعديل <a href="https://typesense.org/docs/latest/api/search.html#search-parameters">معاملات البحث</a> ديناميكيًا عند تنفيذ عملية البحث عبر التابع <code dir="ltr">options</code>:</p>
+<p>يتيح لك Typesense تعديل <a href="https://typesense.org/docs/latest/api/search.html#search-parameters">معاملات (parameter) البحث</a> ديناميكيًا عند تنفيذ عملية البحث عبر الدالة <code dir="ltr">options</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Todo</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Todo</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Groceries'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">options</span><span class="k2">([</span></span>
@@ -699,7 +699,7 @@
 <span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
 
 <h3 id="turbopuffer-configuration"><bdi dir="ltr">Turbopuffer</bdi><a class="anchor" href="#turbopuffer-configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتطلب Turbopuffer مخططًا وسمات قابلة للبحث لكل نموذج. عرّفها في المصفوفة <code dir="ltr">model-settings</code> ضمن إعدادات <code dir="ltr">turbopuffer</code> في ملف الإعدادات <code dir="ltr">scout</code>:</p>
+<p>يتطلب Turbopuffer schema وسمات (attribute) قابلة للبحث لكل model. عرّفها في المصفوفة <code dir="ltr">model-settings</code> ضمن إعدادات <code dir="ltr">turbopuffer</code> في ملف الإعدادات <code dir="ltr">scout</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Article</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k4">'turbopuffer'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -719,7 +719,7 @@
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 <p>القيم الرقمية المسندة إلى <code dir="ltr">searchable-attributes</code> هي أوزان BM25 نسبية. ففي المثال أعلاه، تسهم المطابقات في عنوان المقال بثلاثة أضعاف ما تسهم به المطابقات في المتن.</p>
-<p>ولتفعيل البحث الدلالي والهجين، أضف الإعداد <code dir="ltr">embedding</code> ومخطط المتجه إلى إعدادات النموذج:</p>
+<p>ولتفعيل البحث الدلالي والهجين، أضف الإعداد <code dir="ltr">embedding</code> وschema المتجه إلى إعدادات الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'turbopuffer'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k4">    'model-settings'</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -740,8 +740,8 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وينبغي أن يُرجع التابع <code dir="ltr">toSearchableEmbedding</code> في نموذجك النص المصدر الذي يجب أن يضمّنه Scout، أو مصفوفة تضمين محسوبة مسبقًا. ويولّد Scout تضمينات النص المصدر باستخدام <a href="/php-docs-ar/docs/ai-sdk/" dir="ltr">Laravel AI SDK</a>.</p>
-<p>أو يمكنك استخدام التضمينات الأصلية في Turbopuffer دون تثبيت Laravel AI SDK ودون تعريف التابع <code dir="ltr">toSearchableEmbedding</code>. اضبط مشغّل التضمين على <code dir="ltr">turbopuffer</code> وعرّف مخططًا <code dir="ltr">embed</code> على السمة المصدر القابلة للبحث:</p>
+<p>وينبغي أن تُرجع الدالة <code dir="ltr">toSearchableEmbedding</code> في الـ model لديك النص المصدر الذي يجب أن يولّد له Scout الـ embedding، أو مصفوفة (array) embedding محسوبة مسبقًا. ويولّد Scout الـ embeddings للنص المصدر باستخدام <a href="/php-docs-ar/docs/ai-sdk/" dir="ltr">Laravel AI SDK</a>.</p>
+<p>أو يمكنك استخدام الـ embeddings الأصلية في Turbopuffer دون تثبيت Laravel AI SDK ودون تعريف الدالة <code dir="ltr">toSearchableEmbedding</code>. اضبط driver الـ embedding على <code dir="ltr">turbopuffer</code> وعرّف schema <code dir="ltr">embed</code> على السمة المصدر القابلة للبحث:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'embedding'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'driver'</span><span class="k0"> =></span><span class="k4"> 'turbopuffer'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'attribute'</span><span class="k0"> =></span><span class="k4"> 'embedding_text'</span><span class="k2">,</span></span>
@@ -758,23 +758,23 @@
 <span class="line"><span class="k2">        ],</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>ويجب تضمين السمة المصدر في مخرجات <code dir="ltr">toSearchableArray</code> للنموذج.</p>
+<p>ويجب تضمين السمة المصدر في مخرجات <code dir="ltr">toSearchableArray</code> للـ model.</p>
 
 <h2 id="indexing">فهرسة المحركات الخارجية<a class="anchor" href="#indexing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>ميزات الفهرسة الموصوفة في هذا القسم تهمّ بالدرجة الأولى عند استخدام محرك خارجي (Algolia أو Meilisearch أو Typesense أو Turbopuffer). أما محرك قاعدة البيانات فيبحث في جداول قاعدة بياناتك مباشرة، فلا يحتاج إلى إدارة فهارس يدوية.</p>
+<p>ميزات الفهرسة الموصوفة في هذا القسم تهمّ بالدرجة الأولى عند استخدام محرك خارجي (Algolia أو Meilisearch أو Typesense أو Turbopuffer). أما محرك قاعدة البيانات فيبحث في جداول قاعدة بياناتك مباشرة، فلا يحتاج إلى إدارة فهارس (index) يدوية.</p>
 </div>
 
-<h3 id="batch-import">الاستيراد الدفعي<a class="anchor" href="#batch-import" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كنت تثبّت Scout في مشروع قائم، فقد تكون لديك أصلًا سجلات في قاعدة البيانات تحتاج إلى استيرادها إلى فهارسك. يوفّر Scout أمر Artisan المسمى <code dir="ltr">scout:import</code> الذي يمكنك استخدامه لاستيراد جميع سجلاتك الحالية إلى فهارس البحث:</p>
+<h3 id="batch-import">الاستيراد في batches<a class="anchor" href="#batch-import" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كنت تثبّت Scout في مشروع قائم، فقد تكون لديك أصلًا سجلات في قاعدة البيانات تحتاج إلى استيرادها إلى فهارسك (index). يوفّر Scout أمر Artisan المسمى <code dir="ltr">scout:import</code> الذي يمكنك استخدامه لاستيراد جميع سجلاتك الحالية إلى فهارس البحث:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> scout:import</span><span class="k4"> "App\Models\Post"</span></span></code></pre></div>
-<p>ويمكن استخدام الأمر <code dir="ltr">scout:queue-import</code> لاستيراد جميع سجلاتك الحالية عبر <a href="/php-docs-ar/docs/queues/">مهام في قائمة الانتظار</a>:</p>
+<p>ويمكن استخدام الأمر <code dir="ltr">scout:queue-import</code> لاستيراد جميع سجلاتك الحالية عبر <a href="/php-docs-ar/docs/queues/">jobs في الـ queue</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> scout:queue-import</span><span class="k4"> "App\Models\Post"</span><span class="k1"> --chunk=500</span></span></code></pre></div>
-<p>ويمكن استخدام الأمر <code dir="ltr">flush</code> لإزالة جميع سجلات نموذج ما من فهارس البحث:</p>
+<p>ويمكن استخدام الأمر <code dir="ltr">flush</code> لإزالة جميع سجلات model ما من فهارس البحث:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> scout:flush</span><span class="k4"> "App\Models\Post"</span></span></code></pre></div>
 
-<h4 id="modifying-the-import-query">تعديل استعلام الاستيراد<a class="anchor" href="#modifying-the-import-query" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تعديل الاستعلام المستخدم لجلب جميع نماذجك في الاستيراد الدفعي، فيمكنك تعريف التابع <code dir="ltr">makeAllSearchableUsing</code> في نموذجك. وهو مكان مناسب لإضافة أي تحميل مبكر للعلاقات قد يلزم قبل استيراد نماذجك:</p>
+<h4 id="modifying-the-import-query">تعديل query الاستيراد<a class="anchor" href="#modifying-the-import-query" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تعديل الـ query المستخدم لجلب جميع الـ models لديك لاستيرادها في batches، فيمكنك تعريف الدالة <code dir="ltr">makeAllSearchableUsing</code> في الـ model لديك. وهو مكان مناسب لإضافة أي تحميل للعلاقات (relationship) بأسلوب eager قد يلزم قبل استيراد الـ models لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Builder</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -785,11 +785,11 @@
 <span class="line"><span class="k0">    return</span><span class="k2"> $query</span><span class="k0">-></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'author'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>عند استخدام قائمة انتظار لاستيراد النماذج دفعيًا، تُجلَب العلاقات المحمَّلة تحميلًا مبكرًا بواسطة التابع <code dir="ltr">makeAllSearchableUsing</code> <a href="/php-docs-ar/docs/queues/#handling-relationships">مرة أخرى بالكامل</a> عند معالجة المهمة، لذا تضيع أي قيود طُبّقت عليها. وإذا احتجت إلى تقييد علاقة، فحمّلها تحميلًا مبكرًا في التابع <a href="#modifying-records-before-importing"><code dir="ltr">makeSearchableUsing</code></a> بدلًا من ذلك، لأنه يعمل داخل المهمة.</p>
+<p>عند استخدام queue لاستيراد الـ models في batches، تُجلَب العلاقات المحمَّلة بأسلوب eager بواسطة الدالة <code dir="ltr">makeAllSearchableUsing</code> <a href="/php-docs-ar/docs/queues/#handling-relationships">مرة أخرى بالكامل</a> عند معالجة الـ job، لذا تضيع أي قيود (constraint) طُبّقت عليها. وإذا احتجت إلى تقييد علاقة، فحمّلها بأسلوب eager في الدالة <a href="#modifying-records-before-importing"><code dir="ltr">makeSearchableUsing</code></a> بدلًا من ذلك، لأنها تعمل داخل الـ job.</p>
 </div>
 
 <h3 id="adding-records">إضافة السجلات<a class="anchor" href="#adding-records" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بعد إضافة السمة (trait) <code dir="ltr">Laravel\Scout\Searchable</code> إلى نموذج، كل ما عليك فعله هو حفظ نسخة من النموذج (<code dir="ltr">save</code>) أو إنشاؤها (<code dir="ltr">create</code>)، وستُضاف تلقائيًا إلى فهرس البحث. وإذا ضبطت Scout <a href="#queueing">لاستخدام قوائم الانتظار</a>، فسينفّذ عامل قائمة الانتظار هذه العملية في الخلفية:</p>
+<p>بعد إضافة الـ trait <code dir="ltr">Laravel\Scout\Searchable</code> إلى model، كل ما عليك فعله هو حفظ نسخة (instance) من الـ model (<code dir="ltr">save</code>) أو إنشائها (<code dir="ltr">create</code>)، وستُضاف تلقائيًا إلى فهرس (index) البحث. وإذا ضبطت Scout <a href="#queueing">لاستخدام الـ queues</a>، فسينفّذ الـ queue worker هذه العملية في الخلفية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$order </span><span class="k0">=</span><span class="k0"> new</span><span class="k1"> Order</span><span class="k2">;</span></span>
@@ -798,21 +798,21 @@
 <span class="line"></span>
 <span class="line"><span class="k2">$order</span><span class="k0">-></span><span class="k3">save</span><span class="k2">();</span></span></code></pre></div>
 
-<h4 id="adding-records-via-query">إضافة السجلات عبر استعلام<a class="anchor" href="#adding-records-via-query" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت إضافة مجموعة من النماذج إلى فهرس البحث عبر استعلام Eloquent، فيمكنك إلحاق استدعاء التابع <code dir="ltr">searchable</code> باستعلام Eloquent. سيقسّم التابع <code dir="ltr">searchable</code> <a href="/php-docs-ar/docs/eloquent/#chunking-results">نتائج الاستعلام إلى دفعات</a> ويضيف السجلات إلى فهرس البحث. ومرة أخرى، إذا ضبطت Scout لاستخدام قوائم الانتظار، فستُستورَد جميع الدفعات في الخلفية بواسطة عمّال قوائم الانتظار:</p>
+<h4 id="adding-records-via-query">إضافة السجلات عبر query<a class="anchor" href="#adding-records-via-query" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت إضافة collection من الـ models إلى فهرس (index) البحث عبر query Eloquent، فيمكنك إلحاق استدعاء الدالة <code dir="ltr">searchable</code> بـ query Eloquent. ستقسّم الدالة <code dir="ltr">searchable</code> <a href="/php-docs-ar/docs/eloquent/#chunking-results">نتائج الـ query إلى chunks</a> وتضيف السجلات إلى فهرس البحث. ومرة أخرى، إذا ضبطت Scout لاستخدام الـ queues، فستُستورَد جميع الـ chunks في الخلفية بواسطة الـ queue workers:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Order</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k4">'price'</span><span class="k2">, </span><span class="k4">'>'</span><span class="k2">, </span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">searchable</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك أيضًا استدعاء التابع <code dir="ltr">searchable</code> على نسخة من علاقة Eloquent:</p>
+<p>ويمكنك أيضًا استدعاء الدالة <code dir="ltr">searchable</code> على نسخة (instance) من علاقة (relationship) Eloquent:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">orders</span><span class="k2">()</span><span class="k0">-></span><span class="k3">searchable</span><span class="k2">();</span></span></code></pre></div>
-<p>أو، إذا كانت لديك مجموعة من نماذج Eloquent في الذاكرة بالفعل، فيمكنك استدعاء التابع <code dir="ltr">searchable</code> على نسخة المجموعة لإضافة نسخ النماذج إلى الفهرس المقابل:</p>
+<p>أو، إذا كان لديك collection من Eloquent models في الذاكرة بالفعل، فيمكنك استدعاء الدالة <code dir="ltr">searchable</code> على نسخة الـ collection لإضافة نسخ الـ models إلى الفهرس المقابل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$orders</span><span class="k0">-></span><span class="k3">searchable</span><span class="k2">();</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>يمكن اعتبار التابع <code dir="ltr">searchable</code> عملية «upsert»، أي أنه إذا كان سجل النموذج موجودًا في الفهرس فسيُحدَّث، وإذا لم يكن موجودًا في فهرس البحث فسيُضاف إليه.</p>
+<p>يمكن اعتبار الدالة <code dir="ltr">searchable</code> عملية «upsert»، أي أنه إذا كان سجل الـ model موجودًا في الفهرس فسيُحدَّث، وإذا لم يكن موجودًا في فهرس البحث فسيُضاف إليه.</p>
 </div>
 
 <h3 id="updating-records">تحديث السجلات<a class="anchor" href="#updating-records" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لتحديث نموذج قابل للبحث، يكفي أن تحدّث خصائص نسخة النموذج وتحفظه (<code dir="ltr">save</code>) في قاعدة بياناتك. وسيحفظ Scout التغييرات تلقائيًا في فهرس البحث:</p>
+<p>لتحديث model قابل للبحث، يكفي أن تحدّث خصائص (property) نسخة (instance) الـ model وتحفظه (<code dir="ltr">save</code>) في قاعدة بياناتك. وسيحفظ Scout التغييرات تلقائيًا في فهرس (index) البحث:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$order </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
@@ -820,15 +820,15 @@
 <span class="line"><span class="k5">// Update the order...</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$order</span><span class="k0">-></span><span class="k3">save</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك أيضًا استدعاء التابع <code dir="ltr">searchable</code> على نسخة من استعلام Eloquent لتحديث مجموعة من النماذج. وإذا لم تكن النماذج موجودة في فهرس البحث، فستُنشأ:</p>
+<p>ويمكنك أيضًا استدعاء الدالة <code dir="ltr">searchable</code> على نسخة من query Eloquent لتحديث collection من الـ models. وإذا لم تكن الـ models موجودة في فهرس البحث، فستُنشأ:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Order</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k4">'price'</span><span class="k2">, </span><span class="k4">'>'</span><span class="k2">, </span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">searchable</span><span class="k2">();</span></span></code></pre></div>
-<p>وإذا أردت تحديث سجلات فهرس البحث لجميع النماذج في علاقة ما، فيمكنك استدعاء <code dir="ltr">searchable</code> على نسخة العلاقة:</p>
+<p>وإذا أردت تحديث سجلات فهرس البحث لجميع الـ models في علاقة (relationship) ما، فيمكنك استدعاء <code dir="ltr">searchable</code> على نسخة العلاقة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">orders</span><span class="k2">()</span><span class="k0">-></span><span class="k3">searchable</span><span class="k2">();</span></span></code></pre></div>
-<p>أو، إذا كانت لديك مجموعة من نماذج Eloquent في الذاكرة بالفعل، فيمكنك استدعاء التابع <code dir="ltr">searchable</code> على نسخة المجموعة لتحديث نسخ النماذج في الفهرس المقابل:</p>
+<p>أو، إذا كان لديك collection من Eloquent models في الذاكرة بالفعل، فيمكنك استدعاء الدالة <code dir="ltr">searchable</code> على نسخة الـ collection لتحديث نسخ الـ models في الفهرس المقابل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$orders</span><span class="k0">-></span><span class="k3">searchable</span><span class="k2">();</span></span></code></pre></div>
 
 <h4 id="modifying-records-before-importing">تعديل السجلات قبل الاستيراد<a class="anchor" href="#modifying-records-before-importing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد تحتاج أحيانًا إلى تجهيز مجموعة النماذج قبل جعلها قابلة للبحث. فمثلًا، قد ترغب في تحميل علاقة تحميلًا مبكرًا لتُضاف بيانات العلاقة إلى فهرس البحث بكفاءة. ولتحقيق ذلك، عرّف التابع <code dir="ltr">makeSearchableUsing</code> في النموذج المقابل:</p>
+<p>قد تحتاج أحيانًا إلى تجهيز collection من الـ models قبل جعلها قابلة للبحث. فمثلًا، قد ترغب في تحميل علاقة (relationship) بأسلوب eager لتُضاف بيانات العلاقة إلى فهرس (index) البحث بكفاءة. ولتحقيق ذلك، عرّف الدالة <code dir="ltr">makeSearchableUsing</code> في الـ model المقابل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Collection</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -840,7 +840,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h4 id="conditionally-updating-the-search-index">تحديث فهرس البحث بشروط<a class="anchor" href="#conditionally-updating-the-search-index" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>افتراضيًا، يعيد Scout فهرسة النموذج المحدَّث بغض النظر عن السمات التي تغيّرت. وإذا أردت تخصيص هذا السلوك، فيمكنك تعريف التابع <code dir="ltr">searchIndexShouldBeUpdated</code> في نموذجك:</p>
+<p>افتراضيًا، يعيد Scout فهرسة الـ model المحدَّث بغض النظر عن السمات (attribute) التي تغيّرت. وإذا أردت تخصيص هذا السلوك، فيمكنك تعريف الدالة <code dir="ltr">searchIndexShouldBeUpdated</code> في الـ model لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Determine if the search index should be updated.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -850,31 +850,31 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="removing-records">إزالة السجلات<a class="anchor" href="#removing-records" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لإزالة سجل من فهرسك، يكفي أن تحذف (<code dir="ltr">delete</code>) النموذج من قاعدة البيانات. ويمكن فعل ذلك حتى لو كنت تستخدم نماذج <a href="/php-docs-ar/docs/eloquent/#soft-deleting">محذوفة حذفًا ناعمًا</a>:</p>
+<p>لإزالة سجل من فهرسك (index)، يكفي أن تحذف (<code dir="ltr">delete</code>) الـ model من قاعدة البيانات. ويمكن فعل ذلك حتى لو كنت تستخدم <a href="/php-docs-ar/docs/eloquent/#soft-deleting">الـ models ذات الـ soft delete</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$order </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$order</span><span class="k0">-></span><span class="k3">delete</span><span class="k2">();</span></span></code></pre></div>
-<p>وإذا كنت لا تريد جلب النموذج قبل حذف السجل، فيمكنك استخدام التابع <code dir="ltr">unsearchable</code> على نسخة من استعلام Eloquent:</p>
+<p>وإذا كنت لا تريد جلب الـ model قبل حذف السجل، فيمكنك استخدام الدالة <code dir="ltr">unsearchable</code> على نسخة (instance) من query Eloquent:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Order</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k4">'price'</span><span class="k2">, </span><span class="k4">'>'</span><span class="k2">, </span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">unsearchable</span><span class="k2">();</span></span></code></pre></div>
-<p>وإذا أردت إزالة سجلات فهرس البحث لجميع النماذج في علاقة ما، فيمكنك استدعاء <code dir="ltr">unsearchable</code> على نسخة العلاقة:</p>
+<p>وإذا أردت إزالة سجلات فهرس البحث لجميع الـ models في علاقة (relationship) ما، فيمكنك استدعاء <code dir="ltr">unsearchable</code> على نسخة العلاقة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">orders</span><span class="k2">()</span><span class="k0">-></span><span class="k3">unsearchable</span><span class="k2">();</span></span></code></pre></div>
-<p>أو، إذا كانت لديك مجموعة من نماذج Eloquent في الذاكرة بالفعل، فيمكنك استدعاء التابع <code dir="ltr">unsearchable</code> على نسخة المجموعة لإزالة نسخ النماذج من الفهرس المقابل:</p>
+<p>أو، إذا كان لديك collection من Eloquent models في الذاكرة بالفعل، فيمكنك استدعاء الدالة <code dir="ltr">unsearchable</code> على نسخة الـ collection لإزالة نسخ الـ models من الفهرس المقابل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$orders</span><span class="k0">-></span><span class="k3">unsearchable</span><span class="k2">();</span></span></code></pre></div>
-<p>ولإزالة جميع سجلات النموذج من فهرسه المقابل، يمكنك استدعاء التابع <code dir="ltr">removeAllFromSearch</code>:</p>
+<p>ولإزالة جميع سجلات الـ model من فهرسه المقابل، يمكنك استدعاء الدالة <code dir="ltr">removeAllFromSearch</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Order</span><span class="k0">::</span><span class="k3">removeAllFromSearch</span><span class="k2">();</span></span></code></pre></div>
 
 <h3 id="pausing-indexing">إيقاف الفهرسة مؤقتًا<a class="anchor" href="#pausing-indexing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد تحتاج أحيانًا إلى تنفيذ مجموعة من عمليات Eloquent على نموذج دون مزامنة بياناته مع فهرس البحث. يمكنك فعل ذلك باستخدام التابع <code dir="ltr">withoutSyncingToSearch</code>. يقبل هذا التابع دالة مغلقة (closure) واحدة تُنفَّذ فورًا. ولا تُزامَن أي عمليات على النموذج تجري داخل الدالة المغلقة مع فهرس النموذج:</p>
+<p>قد تحتاج أحيانًا إلى تنفيذ batch من عمليات Eloquent على model دون مزامنة بياناته مع فهرس (index) البحث. يمكنك فعل ذلك باستخدام الدالة <code dir="ltr">withoutSyncingToSearch</code>. تقبل هذه الدالة closure واحدًا يُنفَّذ فورًا. ولا تُزامَن أي عمليات على الـ model تجري داخل الـ closure مع فهرس الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Order</span><span class="k0">::</span><span class="k3">withoutSyncingToSearch</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // Perform model actions...</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="conditionally-searchable-model-instances">نسخ النماذج القابلة للبحث بشروط<a class="anchor" href="#conditionally-searchable-model-instances" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد تحتاج أحيانًا إلى جعل النموذج قابلًا للبحث في ظروف معينة فقط. فمثلًا، تخيّل أن لديك النموذج <code dir="ltr">App\Models\Post</code> الذي قد يكون في إحدى حالتين: «مسودة» و«منشور». وقد ترغب في السماح بالبحث في المنشورات «المنشورة» فقط. ولتحقيق ذلك، يمكنك تعريف التابع <code dir="ltr">shouldBeSearchable</code> في نموذجك:</p>
+<h3 id="conditionally-searchable-model-instances">نُسخ الـ models القابلة للبحث بشروط<a class="anchor" href="#conditionally-searchable-model-instances" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تحتاج أحيانًا إلى جعل الـ model قابلًا للبحث في ظروف معينة فقط. فمثلًا، تخيّل أن لديك الـ model <code dir="ltr">App\Models\Post</code> الذي قد يكون في إحدى حالتين: «مسودة» و«منشور». وقد ترغب في السماح بالبحث في المنشورات «المنشورة» فقط. ولتحقيق ذلك، يمكنك تعريف الدالة <code dir="ltr">shouldBeSearchable</code> في الـ model لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Determine if the model should be searchable.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -882,29 +882,29 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">isPublished</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>لا يُطبَّق التابع <code dir="ltr">shouldBeSearchable</code> إلا عند معالجة النماذج عبر التابعين <code dir="ltr">save</code> و<code dir="ltr">create</code> أو الاستعلامات أو العلاقات. أما جعل النماذج أو المجموعات قابلة للبحث مباشرةً باستخدام التابع <code dir="ltr">searchable</code> فيتجاوز نتيجة التابع <code dir="ltr">shouldBeSearchable</code>.</p>
+<p>لا تُطبَّق الدالة <code dir="ltr">shouldBeSearchable</code> إلا عند معالجة الـ models عبر الدالتين <code dir="ltr">save</code> و<code dir="ltr">create</code> أو الـ queries أو العلاقات (relationship). أما جعل الـ models أو الـ collections قابلة للبحث مباشرةً باستخدام الدالة <code dir="ltr">searchable</code> فيتجاوز نتيجة الدالة <code dir="ltr">shouldBeSearchable</code>.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>لا ينطبق التابع <code dir="ltr">shouldBeSearchable</code> عند استخدام محرك «database» في Scout، لأن جميع البيانات القابلة للبحث تُخزَّن دائمًا في قاعدة البيانات. ولتحقيق سلوك مماثل عند استخدام محرك قاعدة البيانات، استخدم <a href="#where-clauses">عبارات Where</a> بدلًا من ذلك.</p>
+<p>لا تنطبق الدالة <code dir="ltr">shouldBeSearchable</code> عند استخدام محرك «database» في Scout، لأن جميع البيانات القابلة للبحث تُخزَّن دائمًا في قاعدة البيانات. ولتحقيق سلوك مماثل عند استخدام محرك قاعدة البيانات، استخدم <a href="#where-clauses">عبارات Where</a> بدلًا من ذلك.</p>
 </div>
 
 <h2 id="searching">البحث<a class="anchor" href="#searching" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكنك بدء البحث في نموذج باستخدام التابع <code dir="ltr">search</code>. يقبل التابع <code dir="ltr">search</code> سلسلة نصية واحدة تُستخدم للبحث في نماذجك. ثم ألحق استدعاء التابع <code dir="ltr">get</code> باستعلام البحث لجلب نماذج Eloquent المطابقة لاستعلام البحث المعطى:</p>
+<p>يمكنك بدء البحث في model باستخدام الدالة <code dir="ltr">search</code>. تقبل الدالة <code dir="ltr">search</code> سلسلة نصية (string) واحدة تُستخدم للبحث في الـ models لديك. ثم ألحق استدعاء الدالة <code dir="ltr">get</code> بـ query البحث لجلب الـ Eloquent models المطابقة للـ query المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
-<p>ولأن عمليات البحث في Scout تُرجع مجموعة من نماذج Eloquent، يمكنك حتى إرجاع النتائج مباشرةً من مسار أو متحكّم وستُحوَّل تلقائيًا إلى JSON:</p>
+<p>ولأن عمليات البحث في Scout تُرجع collection من الـ Eloquent models، يمكنك حتى إرجاع النتائج مباشرةً من route أو controller وستُحوَّل تلقائيًا إلى JSON:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/search'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">($request</span><span class="k0">-></span><span class="k2">search)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>وإذا أردت الحصول على نتائج البحث الخام قبل تحويلها إلى نماذج Eloquent، فيمكنك استخدام التابع <code dir="ltr">raw</code>:</p>
+<p>وإذا أردت الحصول على نتائج البحث الخام قبل تحويلها إلى Eloquent models، فيمكنك استخدام الدالة <code dir="ltr">raw</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">raw</span><span class="k2">();</span></span></code></pre></div>
 
 <h3 id="semantic-search">البحث الدلالي<a class="anchor" href="#semantic-search" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تدعم محركات database وMeilisearch وTypesense وTurbopuffer البحث الدلالي، وهو يطابق السجلات بحسب معنى الاستعلام. وعندما يولّد Scout التضمينات، يتطلب البحث الدلالي والهجين <a href="/php-docs-ar/docs/ai-sdk/" dir="ltr">Laravel AI SDK</a>. أما <a href="#typesense-embeddings">التضمينات الأصلية في Typesense</a> و<a href="#turbopuffer-configuration">التضمينات الأصلية في Turbopuffer</a> ومتجهات الاستعلام المحسوبة مسبقًا فلا تتطلب Laravel AI SDK.</p>
-<p>بعد ضبط التضمينات للمحرك المختار، استدعِ التابع <code dir="ltr">semantic</code> على استعلام البحث:</p>
+<p>تدعم محركات database وMeilisearch وTypesense وTurbopuffer البحث الدلالي، وهو يطابق السجلات بحسب معنى الـ query. وعندما يولّد Scout الـ embeddings، يتطلب البحث الدلالي والهجين <a href="/php-docs-ar/docs/ai-sdk/" dir="ltr">Laravel AI SDK</a>. أما <a href="#typesense-embeddings">الـ embeddings الأصلية في Typesense</a> و<a href="#turbopuffer-configuration">الـ embeddings الأصلية في Turbopuffer</a> ومتجهات الـ queries المحسوبة مسبقًا فلا تتطلب Laravel AI SDK.</p>
+<p>بعد ضبط الـ embeddings للمحرك المختار، استدعِ الدالة <code dir="ltr">semantic</code> على query البحث:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$articles </span><span class="k0">=</span><span class="k1"> Article</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'staying cool in the summer'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">semantic</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
@@ -912,23 +912,23 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$articles </span><span class="k0">=</span><span class="k1"> Article</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'renewable energy storage'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">semantic</span><span class="k2">(</span><span class="k3">minSimilarity</span><span class="k2">: </span><span class="k1">0.6</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
-<p>وللجمع بين البحث النصي الكامل والبحث الدلالي، استخدم التابع <code dir="ltr">hybrid</code>. ويتحكم وسيطاه الأولان في الأوزان النسبية للنتائج النصية والدلالية:</p>
+<p>وللجمع بين البحث النصي الكامل والبحث الدلالي، استخدم الدالة <code dir="ltr">hybrid</code>. وتتحكم وسيطاها (argument) الأولان في الأوزان النسبية للنتائج النصية والدلالية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$articles </span><span class="k0">=</span><span class="k1"> Article</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'renewable energy storage'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">hybrid</span><span class="k2">(</span><span class="k3">textWeight</span><span class="k2">: </span><span class="k1">1</span><span class="k2">, </span><span class="k3">semanticWeight</span><span class="k2">: </span><span class="k1">2</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
 
 <h4 id="custom-indexes">الفهارس المخصصة<a class="anchor" href="#custom-indexes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند البحث باستخدام محركات خارجية، تُنفَّذ استعلامات البحث عادةً على الفهرس الذي يحدده التابع <a href="#configuring-model-indexes" dir="ltr">searchableAs</a> في النموذج. لكن يمكنك استخدام التابع <code dir="ltr">within</code> لتحديد فهرس مخصص يُبحث فيه بدلًا من ذلك:</p>
+<p>عند البحث باستخدام محركات خارجية، تُنفَّذ queries البحث عادةً على الفهرس (index) الذي تحدده الدالة <a href="#configuring-model-indexes" dir="ltr">searchableAs</a> في الـ model. لكن يمكنك استخدام الدالة <code dir="ltr">within</code> لتحديد فهرس مخصص يُبحث فيه بدلًا من ذلك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">within</span><span class="k2">(</span><span class="k4">'tv_shows_popularity_desc'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
 
 <h3 id="where-clauses">عبارات Where<a class="anchor" href="#where-clauses" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتيح لك Scout إضافة عبارات «where» إلى استعلامات البحث. فمثلًا، تفيد فحوص المساواة البسيطة في حصر استعلامات البحث بمعرّف المالك:</p>
+<p>يتيح لك Scout إضافة عبارات «where» إلى queries البحث. فمثلًا، تفيد فحوص المساواة البسيطة في حصر queries البحث بمعرّف المالك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">, </span><span class="k1">1</span><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك أيضًا استخدام معاملات المقارنة (operators) <code dir="ltr">=</code> و<code dir="ltr">!=</code> و<code dir="ltr">&lt;</code> و<code dir="ltr">></code> و<code dir="ltr">>=</code> و<code dir="ltr">&lt;=</code> لبناء استعلامات أكثر تقدمًا:</p>
+<p>ويمكنك أيضًا استخدام معاملات المقارنة (operator) <code dir="ltr">=</code> و<code dir="ltr">!=</code> و<code dir="ltr">&lt;</code> و<code dir="ltr">></code> و<code dir="ltr">>=</code> و<code dir="ltr">&lt;=</code> لبناء queries أكثر تقدمًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">  -></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'status'</span><span class="k2">, </span><span class="k4">'='</span><span class="k2">, </span><span class="k4">'completed'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">  -></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'is_refunded'</span><span class="k2">, </span><span class="k4">'!='</span><span class="k2">, </span><span class="k1">true</span><span class="k2">)</span></span>
@@ -937,38 +937,38 @@
 <span class="line"><span class="k0">  -></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'discount_percent'</span><span class="k2">, </span><span class="k4">'>='</span><span class="k2">, </span><span class="k1">10</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">  -></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'item_count'</span><span class="k2">, </span><span class="k4">'&#x3C;='</span><span class="k2">, </span><span class="k1">5</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">  -></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
-<p>وإضافة إلى ذلك، يمكن استخدام التابع <code dir="ltr">whereIn</code> للتحقق من أن قيمة عمود ما موجودة ضمن المصفوفة المعطاة:</p>
+<p>وإضافة إلى ذلك، يمكن استخدام الدالة <code dir="ltr">whereIn</code> للتحقق من أن قيمة عمود ما موجودة ضمن المصفوفة (array) المعطاة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">whereIn</span><span class="k2">(</span></span>
 <span class="line"><span class="k4">    'status'</span><span class="k2">, [</span><span class="k4">'open'</span><span class="k2">, </span><span class="k4">'paid'</span><span class="k2">]</span></span>
 <span class="line"><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
-<p>ويتحقق التابع <code dir="ltr">whereNotIn</code> من أن قيمة العمود المعطى غير موجودة في المصفوفة المعطاة:</p>
+<p>وتتحقق الدالة <code dir="ltr">whereNotIn</code> من أن قيمة العمود المعطى غير موجودة في المصفوفة المعطاة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">whereNotIn</span><span class="k2">(</span></span>
 <span class="line"><span class="k4">    'status'</span><span class="k2">, [</span><span class="k4">'closed'</span><span class="k2">]</span></span>
 <span class="line"><span class="k2">)</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>إذا كان تطبيقك يستخدم Meilisearch، فيجب أن تضبط <a href="#meilisearch-index-settings">السمات القابلة للتصفية</a> في تطبيقك قبل استخدام عبارات «where» في Scout.</p>
+<p>إذا كان تطبيقك يستخدم Meilisearch، فيجب أن تضبط <a href="#meilisearch-index-settings">السمات (attribute) القابلة للتصفية</a> في تطبيقك قبل استخدام عبارات «where» في Scout.</p>
 </div>
 
-<h4 id="customizing-the-eloquent-results-query">تخصيص استعلام نتائج Eloquent<a class="anchor" href="#customizing-the-eloquent-results-query" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد أن يجلب Scout قائمة بنماذج Eloquent المطابقة من محرك البحث في تطبيقك، يُستخدم Eloquent لجلب جميع النماذج المطابقة بمفاتيحها الأساسية. ويمكنك تخصيص هذا الاستعلام باستدعاء التابع <code dir="ltr">query</code>. يقبل التابع <code dir="ltr">query</code> دالة مغلقة تستقبل نسخة منشئ استعلامات Eloquent وسيطًا:</p>
+<h4 id="customizing-the-eloquent-results-query">تخصيص query نتائج Eloquent<a class="anchor" href="#customizing-the-eloquent-results-query" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد أن يجلب Scout قائمة بالـ Eloquent models المطابقة من محرك البحث في تطبيقك، يُستخدم Eloquent لجلب جميع الـ models المطابقة بمفاتيحها الأساسية (primary key). ويمكنك تخصيص هذا الـ query باستدعاء الدالة <code dir="ltr">query</code>. تقبل الدالة <code dir="ltr">query</code> closure يستقبل نسخة (instance) من الـ query builder في Eloquent وسيطًا (argument):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Builder</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">query</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Builder</span><span class="k2"> $query) => $query</span><span class="k0">-></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'invoices'</span><span class="k2">))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
-<p>وعند استخدام محرك خارجي، تُستدعى هذه الدالة بعد أن تكون النماذج المعنية قد جُلبت بالفعل من محرك البحث، لذا لا ينبغي استخدامها في «تصفية» النتائج؛ استخدم <a href="#where-clauses">عبارات where في Scout</a> بدلًا من ذلك. أما عند استخدام محرك قاعدة البيانات، فتُطبَّق قيود التابع <code dir="ltr">query</code> مباشرةً على استعلام قاعدة البيانات، لذا يمكنك استخدامه للتصفية أيضًا.</p>
+<p>وعند استخدام محرك خارجي، يُستدعى هذا الـ callback بعد أن تكون الـ models المعنية قد جُلبت بالفعل من محرك البحث، لذا لا ينبغي استخدامه في «تصفية» النتائج؛ استخدم <a href="#where-clauses">عبارات where في Scout</a> بدلًا من ذلك. أما عند استخدام محرك قاعدة البيانات، فتُطبَّق قيود (constraint) الدالة <code dir="ltr">query</code> مباشرةً على query قاعدة البيانات، لذا يمكنك استخدامها للتصفية أيضًا.</p>
 
-<h3 id="pagination">التقسيم إلى صفحات<a class="anchor" href="#pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إضافة إلى جلب مجموعة من النماذج، يمكنك تقسيم نتائج البحث إلى صفحات باستخدام التابع <code dir="ltr">paginate</code>. يُرجع هذا التابع نسخة من <code dir="ltr">Illuminate\Pagination\LengthAwarePaginator</code> تمامًا كما لو <a href="/php-docs-ar/docs/pagination/">قسّمت استعلام Eloquent تقليديًا إلى صفحات</a>:</p>
+<h3 id="pagination">الـ pagination<a class="anchor" href="#pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إضافة إلى جلب collection من الـ models، يمكنك تقسيم نتائج البحث إلى صفحات باستخدام الدالة <code dir="ltr">paginate</code>. تُرجع هذه الدالة نسخة (instance) من <code dir="ltr">Illuminate\Pagination\LengthAwarePaginator</code> تمامًا كما لو <a href="/php-docs-ar/docs/pagination/">قسّمت query Eloquent تقليديًا إلى صفحات</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">paginate</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك تحديد عدد النماذج المطلوب جلبها في كل صفحة بتمرير العدد وسيطًا أول إلى التابع <code dir="ltr">paginate</code>:</p>
+<p>ويمكنك تحديد عدد الـ models المطلوب جلبها في كل صفحة بتمرير العدد وسيطًا (argument) أول إلى الدالة <code dir="ltr">paginate</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">paginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">);</span></span></code></pre></div>
-<p>وعند استخدام محرك قاعدة البيانات، يمكنك أيضًا استخدام التابع <code dir="ltr">simplePaginate</code>. فعلى عكس <code dir="ltr">paginate</code> الذي يجلب العدد الإجمالي للسجلات المطابقة ليتمكن من عرض أرقام الصفحات، يكتفي <code dir="ltr">simplePaginate</code> بتحديد ما إذا كانت هناك نتائج أخرى بعد الصفحة الحالية، مما يجعله أكثر كفاءة مع مجموعات البيانات الكبيرة التي تحتاج فيها إلى رابطي «السابق» و«التالي» فقط:</p>
+<p>وعند استخدام محرك قاعدة البيانات، يمكنك أيضًا استخدام الدالة <code dir="ltr">simplePaginate</code>. فعلى عكس <code dir="ltr">paginate</code> الذي يجلب العدد الإجمالي للسجلات المطابقة لتتمكن من عرض أرقام الصفحات، يكتفي <code dir="ltr">simplePaginate</code> بتحديد ما إذا كانت هناك نتائج أخرى بعد الصفحة الحالية، مما يجعله أكثر كفاءة مع مجموعات البيانات الكبيرة التي تحتاج فيها إلى رابطي «السابق» و«التالي» فقط:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">simplePaginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">);</span></span></code></pre></div>
-<p>وبعد جلب النتائج، يمكنك عرضها وتصيير روابط الصفحات باستخدام <a href="/php-docs-ar/docs/blade/" dir="ltr">Blade</a> تمامًا كما لو قسّمت استعلام Eloquent تقليديًا إلى صفحات:</p>
+<p>وبعد جلب النتائج، يمكنك عرضها وإظهار روابط الصفحات باستخدام <a href="/php-docs-ar/docs/blade/" dir="ltr">Blade</a> تمامًا كما لو قسّمت query Eloquent تقليديًا إلى صفحات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k3"> class</span><span class="k2">=</span><span class="k4">"container"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">    @foreach ($orders as $order)</span></span>
 <span class="line"><span class="k2">        {{ $order->price }}</span></span>
@@ -976,7 +976,7 @@
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">{{ $orders->links() }}</span></span></code></pre></div>
-<p>وبالطبع، إذا أردت جلب نتائج التقسيم إلى صفحات بصيغة JSON، فيمكنك إرجاع نسخة المقسِّم (paginator) مباشرةً من مسار أو متحكّم:</p>
+<p>وبالطبع، إذا أردت جلب نتائج الـ pagination بصيغة JSON، فيمكنك إرجاع نسخة الـ paginator مباشرةً من route أو controller:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -984,13 +984,13 @@
 <span class="line"><span class="k0">    return</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">input</span><span class="k2">(</span><span class="k4">'query'</span><span class="k2">))</span><span class="k0">-></span><span class="k3">paginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>بما أن محركات البحث لا تعرف تعريفات النطاقات العامة (global scopes) في نماذج Eloquent، فلا ينبغي استخدام النطاقات العامة في التطبيقات التي تستخدم التقسيم إلى صفحات في Scout. وإلا فأعد إنشاء قيود النطاق العام عند البحث عبر Scout.</p>
+<p>بما أن محركات البحث لا تعرف تعريفات الـ global scopes في الـ Eloquent models لديك، فلا ينبغي استخدام الـ global scopes في التطبيقات التي تستخدم الـ pagination في Scout. وإلا فأعد إنشاء قيود (constraint) الـ global scope عند البحث عبر Scout.</p>
 </div>
 
-<h3 id="soft-deleting">الحذف الناعم<a class="anchor" href="#soft-deleting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كانت نماذجك المفهرسة تدعم <a href="/php-docs-ar/docs/eloquent/#soft-deleting">الحذف الناعم</a> وتحتاج إلى البحث في النماذج المحذوفة حذفًا ناعمًا، فاضبط الخيار <code dir="ltr">soft_delete</code> في ملف الإعدادات <code dir="ltr">config/scout.php</code> على <code dir="ltr">true</code>:</p>
+<h3 id="soft-deleting">الـ soft delete<a class="anchor" href="#soft-deleting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كانت الـ models المفهرسة لديك <a href="/php-docs-ar/docs/eloquent/#soft-deleting">تستخدم الـ soft delete</a> وتحتاج إلى البحث في الـ models المحذوفة بأسلوب soft delete، فاضبط الخيار <code dir="ltr">soft_delete</code> في ملف الإعدادات <code dir="ltr">config/scout.php</code> على <code dir="ltr">true</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'soft_delete'</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span></code></pre></div>
-<p>وعندما يكون خيار الإعداد هذا <code dir="ltr">true</code>، لا يزيل Scout النماذج المحذوفة حذفًا ناعمًا من فهرس البحث. بل يضبط سمة مخفية اسمها <code dir="ltr">__soft_deleted</code> على السجل المفهرس. وعندئذٍ يمكنك استخدام التابع <code dir="ltr">withTrashed</code> أو <code dir="ltr">onlyTrashed</code> لجلب السجلات المحذوفة حذفًا ناعمًا عند البحث:</p>
+<p>وعندما يكون خيار الإعداد هذا <code dir="ltr">true</code>، لا يزيل Scout الـ models المحذوفة بأسلوب soft delete من فهرس (index) البحث. بل يضبط سمة (attribute) مخفية اسمها <code dir="ltr">__soft_deleted</code> على السجل المفهرس. وعندئذٍ يمكنك استخدام الدالة <code dir="ltr">withTrashed</code> أو <code dir="ltr">onlyTrashed</code> لجلب السجلات المحذوفة بأسلوب soft delete عند البحث:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// Include trashed records when retrieving results...</span></span>
@@ -999,11 +999,11 @@
 <span class="line"><span class="k5">// Only include trashed records when retrieving results...</span></span>
 <span class="line"><span class="k2">$orders </span><span class="k0">=</span><span class="k1"> Order</span><span class="k0">::</span><span class="k3">search</span><span class="k2">(</span><span class="k4">'Star Trek'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">onlyTrashed</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>عندما تستخدم <code dir="ltr">forceDelete</code> لتحذف نهائيًا نموذجًا سبق حذفه حذفًا ناعمًا، يزيله Scout من فهرس البحث تلقائيًا.</p>
+<p>عندما تستخدم <code dir="ltr">forceDelete</code> لتحذف نهائيًا model سبق حذفه بأسلوب soft delete، يزيله Scout من فهرس البحث تلقائيًا.</p>
 </div>
 
 <h3 id="customizing-engine-searches">تخصيص عمليات بحث المحرك<a class="anchor" href="#customizing-engine-searches" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا احتجت إلى تخصيص متقدم لسلوك البحث في محرك ما، فيمكنك تمرير دالة مغلقة وسيطًا ثانيًا إلى التابع <code dir="ltr">search</code>. فمثلًا، يمكنك استخدام دالة رد النداء هذه لإضافة بيانات الموقع الجغرافي إلى خيارات البحث قبل تمرير استعلام البحث إلى Algolia:</p>
+<p>إذا احتجت إلى تخصيص متقدم لسلوك البحث في محرك ما، فيمكنك تمرير closure وسيطًا (argument) ثانيًا إلى الدالة <code dir="ltr">search</code>. فمثلًا، يمكنك استخدام هذا الـ callback لإضافة بيانات الموقع الجغرافي إلى خيارات البحث قبل تمرير query البحث إلى Algolia:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Algolia\AlgoliaSearch\SearchIndex</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\Order</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -1022,7 +1022,7 @@
 <h2 id="custom-engines">المحركات المخصصة<a class="anchor" href="#custom-engines" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h4 id="writing-the-engine">كتابة المحرك<a class="anchor" href="#writing-the-engine" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا لم يلبِّ أيٌّ من محركات البحث المدمجة في Scout احتياجاتك، فيمكنك كتابة محركك المخصص وتسجيله لدى Scout. ينبغي أن يوسّع محركك الصنف المجرّد <code dir="ltr">Laravel\Scout\Engines\Engine</code>. ويحتوي هذا الصنف المجرّد على ثمانية توابع يجب أن ينفّذها محركك المخصص:</p>
+<p>إذا لم يلبِّ أيٌّ من محركات البحث المدمجة في Scout احتياجاتك، فيمكنك كتابة محركك المخصص وتسجيله لدى Scout. ينبغي أن يوسّع محركك الصنف (class) المجرّد <code dir="ltr">Laravel\Scout\Engines\Engine</code>. ويحتوي هذا الصنف المجرّد على ثماني دوال (method) يجب أن ينفّذها (implement) محركك المخصص:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\Builder</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">abstract</span><span class="k0"> public</span><span class="k0"> function</span><span class="k3"> update</span><span class="k2">($models);</span></span>
@@ -1033,10 +1033,10 @@
 <span class="line"><span class="k0">abstract</span><span class="k0"> public</span><span class="k0"> function</span><span class="k3"> map</span><span class="k2">(</span><span class="k1">Builder</span><span class="k2"> $builder, $results, $model);</span></span>
 <span class="line"><span class="k0">abstract</span><span class="k0"> public</span><span class="k0"> function</span><span class="k3"> getTotalCount</span><span class="k2">($results);</span></span>
 <span class="line"><span class="k0">abstract</span><span class="k0"> public</span><span class="k0"> function</span><span class="k3"> flush</span><span class="k2">($model);</span></span></code></pre></div>
-<p>وقد يفيدك الاطلاع على تنفيذ هذه التوابع في الصنف <code dir="ltr">Laravel\Scout\Engines\AlgoliaEngine</code>. سيمنحك هذا الصنف نقطة انطلاق جيدة لتعلّم كيفية تنفيذ كل تابع منها في محركك الخاص.</p>
+<p>وقد يفيدك الاطلاع على تنفيذ هذه الدوال في الصنف <code dir="ltr">Laravel\Scout\Engines\AlgoliaEngine</code>. سيمنحك هذا الصنف نقطة انطلاق جيدة لتعلّم كيفية تنفيذ كل دالة منها في محركك الخاص.</p>
 
 <h4 id="registering-the-engine">تسجيل المحرك<a class="anchor" href="#registering-the-engine" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد كتابة محركك المخصص، يمكنك تسجيله لدى Scout باستخدام التابع <code dir="ltr">extend</code> في مدير محركات Scout. ويمكن استخراج مدير محركات Scout من حاوية الخدمات (service container) في Laravel. استدعِ التابع <code dir="ltr">extend</code> من التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> أو في أي مزوّد خدمة آخر يستخدمه تطبيقك:</p>
+<p>بعد كتابة محركك المخصص، يمكنك تسجيله لدى Scout باستخدام الدالة <code dir="ltr">extend</code> في مدير محركات Scout. ويمكن استخراج مدير محركات Scout من الـ service container في Laravel. استدعِ الدالة <code dir="ltr">extend</code> من الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> أو في أي service provider آخر يستخدمه تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\ScoutExtensions\MySqlSearchEngine</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Scout\EngineManager</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -1049,7 +1049,7 @@
 <span class="line"><span class="k0">        return</span><span class="k0"> new</span><span class="k1"> MySqlSearchEngine</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وبعد تسجيل محركك، يمكنك تحديده بوصفه <code dir="ltr">driver</code> الافتراضي لـScout في ملف الإعدادات <code dir="ltr">config/scout.php</code> بتطبيقك:</p>
+<p>وبعد تسجيل محركك، يمكنك تحديده بوصفه <code dir="ltr">driver</code> الافتراضي لـ Scout في ملف الإعدادات <code dir="ltr">config/scout.php</code> بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'driver'</span><span class="k0"> =></span><span class="k4"> 'mysql'</span><span class="k2">,</span></span></code></pre></div>
 </article>
 <nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/sanctum/"><small>السابق</small><bdi dir="ltr">Laravel Sanctum</bdi></a><a class="next" href="/php-docs-ar/docs/socialite/"><small>التالي</small><bdi dir="ltr">Laravel Socialite</bdi></a></nav>
@@ -1058,10 +1058,10 @@
 <li><a href="#introduction">مقدمة</a></li>
 <li><a href="#installation">التثبيت</a>
 <ul>
-<li><a href="#queueing">استخدام قوائم الانتظار</a></li>
+<li><a href="#queueing">الـ queues</a></li>
 </ul>
 </li>
-<li><a href="#driver-prerequisites">المتطلبات المسبقة للمشغّلات</a>
+<li><a href="#driver-prerequisites">المتطلبات المسبقة للـ drivers</a>
 <ul>
 <li><bdi dir="ltr"><a href="#algolia" dir="ltr">Algolia</a></bdi></li>
 <li><bdi dir="ltr"><a href="#meilisearch" dir="ltr">Meilisearch</a></bdi></li>
@@ -1074,15 +1074,15 @@
 <li><a href="#configuring-searchable-data">ضبط البيانات القابلة للبحث</a></li>
 </ul>
 </li>
-<li><a href="#database-and-collection-engines">محركا قاعدة البيانات والمجموعة</a>
+<li><a href="#database-and-collection-engines">محركا قاعدة البيانات والـ collection</a>
 <ul>
 <li><a href="#database-engine">محرك قاعدة البيانات</a></li>
-<li><a href="#collection-engine">محرك المجموعة</a></li>
+<li><a href="#collection-engine">محرك الـ collection</a></li>
 </ul>
 </li>
 <li><a href="#third-party-engine-configuration">إعدادات المحركات الخارجية</a>
 <ul>
-<li><a href="#configuring-model-indexes">ضبط فهارس النماذج</a></li>
+<li><a href="#configuring-model-indexes">ضبط فهارس الـ models</a></li>
 <li><bdi dir="ltr"><a href="#algolia-configuration" dir="ltr">Algolia</a></bdi></li>
 <li><bdi dir="ltr"><a href="#meilisearch-configuration" dir="ltr">Meilisearch</a></bdi></li>
 <li><bdi dir="ltr"><a href="#typesense-configuration" dir="ltr">Typesense</a></bdi></li>
@@ -1091,20 +1091,20 @@
 </li>
 <li><a href="#indexing">فهرسة المحركات الخارجية</a>
 <ul>
-<li><a href="#batch-import">الاستيراد الدفعي</a></li>
+<li><a href="#batch-import">الاستيراد في batches</a></li>
 <li><a href="#adding-records">إضافة السجلات</a></li>
 <li><a href="#updating-records">تحديث السجلات</a></li>
 <li><a href="#removing-records">إزالة السجلات</a></li>
 <li><a href="#pausing-indexing">إيقاف الفهرسة مؤقتًا</a></li>
-<li><a href="#conditionally-searchable-model-instances">نسخ النماذج القابلة للبحث بشروط</a></li>
+<li><a href="#conditionally-searchable-model-instances">نُسخ الـ models القابلة للبحث بشروط</a></li>
 </ul>
 </li>
 <li><a href="#searching">البحث</a>
 <ul>
 <li><a href="#where-clauses">عبارات Where</a></li>
 <li><a href="#semantic-search">البحث الدلالي</a></li>
-<li><a href="#pagination">التقسيم إلى صفحات</a></li>
-<li><a href="#soft-deleting">الحذف الناعم</a></li>
+<li><a href="#pagination">الـ pagination</a></li>
+<li><a href="#soft-deleting">الـ soft delete</a></li>
 <li><a href="#customizing-engine-searches">تخصيص عمليات بحث المحرك</a></li>
 </ul>
 </li>
@@ -1113,7 +1113,7 @@
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

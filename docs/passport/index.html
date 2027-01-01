@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laravel Passport | توثيق Laravel بالعربية</title>
-<meta name="description" content="يوفّر Laravel Passport تنفيذًا كاملًا لخادم OAuth2 لتطبيق Laravel الخاص بك في دقائق معدودة. بُني Passport فوق خادم League OAuth2 الذي يتولى صيانته Andy Millington وSimon…">
+<meta name="description" content="يوفّر Laravel Passport تنفيذًا كاملًا لخادم (server) OAuth2 لتطبيق Laravel الخاص بك في دقائق معدودة. بُني Passport فوق خادم League OAuth2 الذي يتولى صيانته Andy…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/passport/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/passport/">
 <meta property="og:title" content="Laravel Passport | توثيق Laravel بالعربية">
-<meta property="og:description" content="يوفّر Laravel Passport تنفيذًا كاملًا لخادم OAuth2 لتطبيق Laravel الخاص بك في دقائق معدودة. بُني Passport فوق خادم League OAuth2 الذي يتولى صيانته Andy Millington وSimon…">
+<meta property="og:description" content="يوفّر Laravel Passport تنفيذًا كاملًا لخادم (server) OAuth2 لتطبيق Laravel الخاص بك في دقائق معدودة. بُني Passport فوق خادم League OAuth2 الذي يتولى صيانته Andy…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,10 +28,10 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/" aria-current="page"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details open><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/" aria-current="page"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
-<p class="crumb" data-pagefind-ignore>الحزم</p>
-<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<p class="crumb" data-pagefind-ignore>الـ packages</p>
+<article data-pagefind-body data-pagefind-meta="section:الـ packages">
 <h1><bdi dir="ltr">Laravel Passport</bdi></h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a>
@@ -47,68 +47,68 @@
 </li>
 <li><a href="#configuration">الإعدادات</a>
 <ul>
-<li><a href="#token-lifetimes">مدة صلاحية الرموز</a></li>
-<li><a href="#overriding-default-models">تجاوز النماذج الافتراضية</a></li>
-<li><a href="#overriding-routes">تجاوز المسارات</a></li>
+<li><a href="#token-lifetimes">مدة صلاحية الـ tokens</a></li>
+<li><a href="#overriding-default-models">تجاوز الـ models الافتراضية</a></li>
+<li><a href="#overriding-routes">تجاوز الـ routes</a></li>
 </ul>
 </li>
-<li><a href="#authorization-code-grant">منح رمز التفويض (Authorization Code Grant)</a>
+<li><a href="#authorization-code-grant">منح رمز التفويض</a>
 <ul>
 <li><a href="#managing-clients">إدارة العملاء</a></li>
-<li><a href="#requesting-tokens">طلب الرموز</a></li>
-<li><a href="#managing-tokens">إدارة الرموز</a></li>
-<li><a href="#refreshing-tokens">تجديد الرموز</a></li>
-<li><a href="#revoking-tokens">إلغاء الرموز</a></li>
-<li><a href="#purging-tokens">إزالة الرموز</a></li>
+<li><a href="#requesting-tokens">طلب الـ tokens</a></li>
+<li><a href="#managing-tokens">إدارة الـ tokens</a></li>
+<li><a href="#refreshing-tokens">تجديد الـ tokens</a></li>
+<li><a href="#revoking-tokens">إلغاء الـ tokens</a></li>
+<li><a href="#purging-tokens">إزالة الـ tokens</a></li>
 </ul>
 </li>
 <li><a href="#code-grant-pkce">منح رمز التفويض مع PKCE</a>
 <ul>
 <li><a href="#creating-a-auth-pkce-grant-client">إنشاء العميل</a></li>
-<li><a href="#requesting-auth-pkce-grant-tokens">طلب الرموز</a></li>
+<li><a href="#requesting-auth-pkce-grant-tokens">طلب الـ tokens</a></li>
 </ul>
 </li>
-<li><a href="#device-authorization-grant">منح تفويض الجهاز (Device Authorization Grant)</a>
+<li><a href="#device-authorization-grant">منح تفويض الجهاز</a>
 <ul>
 <li><a href="#creating-a-device-authorization-grant-client">إنشاء عميل لمنح تفويض الجهاز</a></li>
-<li><a href="#requesting-device-authorization-grant-tokens">طلب الرموز</a></li>
+<li><a href="#requesting-device-authorization-grant-tokens">طلب الـ tokens</a></li>
 </ul>
 </li>
-<li><a href="#password-grant">منح كلمة المرور (Password Grant)</a>
+<li><a href="#password-grant">منح كلمة المرور</a>
 <ul>
 <li><a href="#creating-a-password-grant-client">إنشاء عميل لمنح كلمة المرور</a></li>
-<li><a href="#requesting-password-grant-tokens">طلب الرموز</a></li>
-<li><a href="#requesting-all-scopes">طلب جميع النطاقات</a></li>
-<li><a href="#customizing-the-user-provider">تخصيص مزوّد المستخدمين</a></li>
+<li><a href="#requesting-password-grant-tokens">طلب الـ tokens</a></li>
+<li><a href="#requesting-all-scopes">طلب جميع الـ scopes</a></li>
+<li><a href="#customizing-the-user-provider">تخصيص الـ user provider</a></li>
 <li><a href="#customizing-the-username-field">تخصيص حقل اسم المستخدم</a></li>
 <li><a href="#customizing-the-password-validation">تخصيص التحقق من كلمة المرور</a></li>
 </ul>
 </li>
-<li><a href="#implicit-grant">المنح الضمني (Implicit Grant)</a></li>
-<li><a href="#client-credentials-grant">منح بيانات اعتماد العميل (Client Credentials Grant)</a>
+<li><a href="#implicit-grant">المنح الضمني</a></li>
+<li><a href="#client-credentials-grant">منح بيانات اعتماد العميل</a>
 <ul>
-<li><a href="#retrieving-tokens">جلب الرموز</a></li>
+<li><a href="#retrieving-tokens">جلب الـ tokens</a></li>
 </ul>
 </li>
-<li><a href="#personal-access-tokens">رموز الوصول الشخصية</a>
+<li><a href="#personal-access-tokens">الـ personal access tokens</a>
 <ul>
 <li><a href="#creating-a-personal-access-client">إنشاء عميل وصول شخصي</a></li>
-<li><a href="#customizing-the-user-provider-for-pat">تخصيص مزوّد المستخدمين</a></li>
-<li><a href="#managing-personal-access-tokens">إدارة رموز الوصول الشخصية</a></li>
+<li><a href="#customizing-the-user-provider-for-pat">تخصيص الـ user provider</a></li>
+<li><a href="#managing-personal-access-tokens">إدارة الـ personal access tokens</a></li>
 </ul>
 </li>
-<li><a href="#protecting-routes">حماية المسارات</a>
+<li><a href="#protecting-routes">حماية الـ routes</a>
 <ul>
-<li><a href="#via-middleware">عبر البرمجية الوسيطة</a></li>
-<li><a href="#passing-the-access-token">تمرير رمز الوصول</a></li>
+<li><a href="#via-middleware">عبر الـ middleware</a></li>
+<li><a href="#passing-the-access-token">تمرير الـ access token</a></li>
 </ul>
 </li>
-<li><a href="#token-scopes">نطاقات الرموز</a>
+<li><a href="#token-scopes">الـ token scopes</a>
 <ul>
-<li><a href="#defining-scopes">تعريف النطاقات</a></li>
-<li><a href="#default-scope">النطاق الافتراضي</a></li>
-<li><a href="#assigning-scopes-to-tokens">إسناد النطاقات إلى الرموز</a></li>
-<li><a href="#checking-scopes">فحص النطاقات</a></li>
+<li><a href="#defining-scopes">تعريف الـ scopes</a></li>
+<li><a href="#default-scope">الـ scope الافتراضي</a></li>
+<li><a href="#assigning-scopes-to-tokens">إسناد الـ scopes إلى الـ tokens</a></li>
+<li><a href="#checking-scopes">فحص الـ scopes</a></li>
 </ul>
 </li>
 <li><a href="#spa-authentication">مصادقة SPA</a></li>
@@ -119,20 +119,20 @@
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يوفّر <a href="https://github.com/laravel/passport" dir="ltr">Laravel Passport</a> تنفيذًا كاملًا لخادم OAuth2 لتطبيق Laravel الخاص بك في دقائق معدودة. بُني Passport فوق <a href="https://github.com/thephpleague/oauth2-server">خادم League OAuth2</a> الذي يتولى صيانته Andy Millington وSimon Hamp.</p>
+<p>يوفّر <a href="https://github.com/laravel/passport" dir="ltr">Laravel Passport</a> تنفيذًا كاملًا لخادم (server) OAuth2 لتطبيق Laravel الخاص بك في دقائق معدودة. بُني Passport فوق <a href="https://github.com/thephpleague/oauth2-server">خادم League OAuth2</a> الذي يتولى صيانته Andy Millington وSimon Hamp.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>يفترض هذا التوثيق أنك على دراية بـOAuth2. وإن كنت لا تعرف شيئًا عن OAuth2، فننصحك بالتعرّف على <a href="https://oauth2.thephpleague.com/terminology/">المصطلحات</a> والميزات العامة لـOAuth2 قبل أن تتابع.</p>
+<p>يفترض هذا التوثيق أنك على دراية بـ OAuth2. وإن كنت لا تعرف شيئًا عن OAuth2، فننصحك بالتعرّف على <a href="https://oauth2.thephpleague.com/terminology/">المصطلحات</a> والميزات العامة لـ OAuth2 قبل أن تتابع.</p>
 </div>
 
 <h3 id="passport-or-sanctum">Passport أم Sanctum؟<a class="anchor" href="#passport-or-sanctum" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 <p>قبل أن تبدأ، قد ترغب في تحديد ما إذا كان تطبيقك سيستفيد أكثر من Laravel Passport أم من <a href="/php-docs-ar/docs/sanctum/" dir="ltr">Laravel Sanctum</a>. إذا كان تطبيقك يحتاج حتمًا إلى دعم OAuth2، فعليك استخدام Laravel Passport.</p>
-<p>أما إذا كنت تريد مصادقة تطبيق من صفحة واحدة (SPA) أو تطبيق جوال، أو إصدار رموز API، فعليك استخدام <a href="/php-docs-ar/docs/sanctum/" dir="ltr">Laravel Sanctum</a>. لا يدعم Laravel Sanctum بروتوكول OAuth2، لكنه يوفّر تجربة تطوير أبسط بكثير لمصادقة واجهات API.</p>
+<p>أما إذا كنت تريد مصادقة تطبيق من صفحة واحدة (SPA) أو تطبيق جوال، أو إصدار API tokens، فعليك استخدام <a href="/php-docs-ar/docs/sanctum/" dir="ltr">Laravel Sanctum</a>. لا يدعم Laravel Sanctum بروتوكول OAuth2، لكنه يوفّر تجربة تطوير أبسط بكثير لمصادقة (authentication) الـ APIs.</p>
 
 <h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <p>يمكنك تثبيت Laravel Passport عبر أمر Artisan المسمّى <code dir="ltr">install:api</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> install:api</span><span class="k1"> --passport</span></span></code></pre></div>
-<p>ينشر هذا الأمر تهجيرات (migrations) قاعدة البيانات اللازمة لإنشاء الجداول التي يحتاجها تطبيقك لتخزين عملاء OAuth2 ورموز الوصول، ثم يشغّلها. كما ينشئ الأمر مفاتيح التشفير المطلوبة لتوليد رموز وصول آمنة.</p>
-<p>بعد تشغيل الأمر <code dir="ltr">install:api</code>، أضف السمة (trait) <code dir="ltr">Laravel\Passport\HasApiTokens</code> والواجهة (interface) <code dir="ltr">Laravel\Passport\Contracts\OAuthenticatable</code> إلى النموذج <code dir="ltr">App\Models\User</code>. توفّر هذه السمة لنموذجك بعض التوابع المساعدة التي تتيح لك فحص رمز المستخدم المصادَق عليه ونطاقاته (scopes):</p>
+<p>ينشر هذا الأمر الـ migrations الخاصة بقاعدة البيانات اللازمة لإنشاء الجداول التي يحتاجها تطبيقك لتخزين عملاء (client) OAuth2 والـ access tokens، ثم يشغّلها. كما ينشئ الأمر مفاتيح التشفير (encryption) المطلوبة لتوليد access tokens آمنة.</p>
+<p>بعد تشغيل الأمر <code dir="ltr">install:api</code>، أضف الـ trait <code dir="ltr">Laravel\Passport\HasApiTokens</code> والواجهة (interface) <code dir="ltr">Laravel\Passport\Contracts\OAuthenticatable</code> إلى الـ model <code dir="ltr">App\Models\User</code>. يوفّر هذا الـ trait بعض الـ helpers للـ model، التي تتيح لك فحص الـ token والـ scopes الخاصة بالمستخدم المصادَق عليه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -147,7 +147,7 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    use</span><span class="k1"> HasApiTokens</span><span class="k2">, </span><span class="k1">HasFactory</span><span class="k2">, </span><span class="k1">Notifiable</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وأخيرًا، في ملف إعدادات تطبيقك <code dir="ltr">config/auth.php</code>، يجب أن تعرّف حارس مصادقة (guard) باسم <code dir="ltr">api</code> وتضبط الخيار <code dir="ltr">driver</code> على القيمة <code dir="ltr">passport</code>. سيوجّه هذا تطبيقك إلى استخدام <code dir="ltr">TokenGuard</code> الخاص بـPassport عند مصادقة طلبات API الواردة:</p>
+<p>وأخيرًا، في ملف إعدادات تطبيقك <code dir="ltr">config/auth.php</code>، يجب أن تعرّف guard للمصادقة (authentication) باسم <code dir="ltr">api</code> وتضبط الخيار <code dir="ltr">driver</code> على القيمة <code dir="ltr">passport</code>. سيوجّه هذا تطبيقك إلى استخدام <code dir="ltr">TokenGuard</code> الخاص بـ Passport عند مصادقة طلبات (request) الـ API الواردة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'guards'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'web'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'driver'</span><span class="k0"> =></span><span class="k4"> 'session'</span><span class="k2">,</span></span>
@@ -161,9 +161,9 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="deploying-passport">نشر Passport<a class="anchor" href="#deploying-passport" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند نشر Passport على خوادم تطبيقك للمرة الأولى، ستحتاج غالبًا إلى تشغيل الأمر <code dir="ltr">passport:keys</code>. يولّد هذا الأمر مفاتيح التشفير التي يحتاجها Passport لتوليد رموز الوصول. وعادةً لا تُحفظ المفاتيح المولَّدة في نظام التحكم بالإصدارات:</p>
+<p>عند نشر Passport على خوادم (server) تطبيقك للمرة الأولى، ستحتاج غالبًا إلى تشغيل الأمر <code dir="ltr">passport:keys</code>. يولّد هذا الأمر مفاتيح التشفير (encryption) التي يحتاجها Passport لتوليد access tokens. وعادةً لا تُحفظ المفاتيح المولَّدة في نظام التحكم بالإصدارات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> passport:keys</span></span></code></pre></div>
-<p>وعند الحاجة، يمكنك تحديد المسار (path) الذي تُحمَّل منه مفاتيح Passport، وذلك باستخدام التابع <code dir="ltr">Passport::loadKeysFrom</code>. وعادةً يُستدعى هذا التابع من التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<p>وعند الحاجة، يمكنك تحديد المسار (path) الذي تُحمَّل منه مفاتيح Passport، وذلك باستخدام الدالة <code dir="ltr">Passport::loadKeysFrom</code>. وعادةً تُستدعى هذه الدالة من الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -175,7 +175,7 @@
 <h4 id="loading-keys-from-the-environment">تحميل المفاتيح من البيئة<a class="anchor" href="#loading-keys-from-the-environment" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p>وبدلًا من ذلك، يمكنك نشر ملف إعدادات Passport باستخدام أمر Artisan المسمّى <code dir="ltr">vendor:publish</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --tag=passport-config</span></span></code></pre></div>
-<p>بعد نشر ملف الإعدادات، يمكنك تحميل مفاتيح التشفير الخاصة بتطبيقك بتعريفها بوصفها متغيرات بيئة:</p>
+<p>بعد نشر ملف الإعدادات، يمكنك تحميل مفاتيح التشفير (encryption) الخاصة بتطبيقك بتعريفها بوصفها متغيرات البيئة (environment variable):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">PASSPORT_PRIVATE_KEY</span><span class="k2">=</span><span class="k4">"-----BEGIN RSA PRIVATE KEY-----</span></span>
 <span class="line"><span class="k4">&#x3C;private key here></span></span>
 <span class="line"><span class="k4">-----END RSA PRIVATE KEY-----"</span></span>
@@ -189,8 +189,8 @@
 
 <h2 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h3 id="token-lifetimes">مدة صلاحية الرموز<a class="anchor" href="#token-lifetimes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، يُصدر Passport رموز وصول طويلة الأمد تنتهي صلاحيتها بعد سنة واحدة. وإذا أردت ضبط مدة صلاحية أطول أو أقصر، فيمكنك استخدام التوابع <code dir="ltr">tokensExpireIn</code> و<code dir="ltr">refreshTokensExpireIn</code> و<code dir="ltr">personalAccessTokensExpireIn</code>. ويجب استدعاء هذه التوابع من التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<h3 id="token-lifetimes">مدة صلاحية الـ tokens<a class="anchor" href="#token-lifetimes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، يُصدر Passport access tokens طويلة الأمد تنتهي صلاحيتها بعد سنة واحدة. وإذا أردت ضبط مدة صلاحية أطول أو أقصر، فيمكنك استخدام الدوال <code dir="ltr">tokensExpireIn</code> و<code dir="ltr">refreshTokensExpireIn</code> و<code dir="ltr">personalAccessTokensExpireIn</code>. ويجب استدعاء هذه الدوال من الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Carbon\CarbonInterval</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -203,18 +203,18 @@
 <span class="line"><span class="k1">    Passport</span><span class="k0">::</span><span class="k3">personalAccessTokensExpireIn</span><span class="k2">(</span><span class="k1">CarbonInterval</span><span class="k0">::</span><span class="k3">months</span><span class="k2">(</span><span class="k1">6</span><span class="k2">));</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>الأعمدة <code dir="ltr">expires_at</code> في جداول قاعدة بيانات Passport للقراءة فقط وللعرض فحسب. فعند إصدار الرموز، يخزّن Passport معلومات انتهاء الصلاحية داخل الرموز الموقّعة والمشفّرة. وإذا احتجت إلى إبطال رمز ما، فعليك <a href="#revoking-tokens">إلغاءه</a>.</p>
+<p>الأعمدة <code dir="ltr">expires_at</code> في جداول قاعدة بيانات Passport للقراءة فقط وللعرض فحسب. فعند إصدار الـ tokens، يخزّن Passport معلومات انتهاء الصلاحية داخل الـ tokens الموقّعة والمشفّرة. وإذا احتجت إلى إبطال token ما، فعليك <a href="#revoking-tokens">إلغاءه</a>.</p>
 </div>
 
-<h3 id="overriding-default-models">تجاوز النماذج الافتراضية<a class="anchor" href="#overriding-default-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك توسيع النماذج التي يستخدمها Passport داخليًا، وذلك بتعريف نموذج خاص بك يوسّع نموذج Passport المقابل:</p>
+<h3 id="overriding-default-models">تجاوز الـ models الافتراضية<a class="anchor" href="#overriding-default-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك توسيع الـ models التي يستخدمها Passport داخليًا، وذلك بتعريف model خاص بك يوسّع الـ model المقابل في Passport:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Client</span><span class="k0"> as</span><span class="k3"> PassportClient</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">class</span><span class="k3"> Client</span><span class="k0"> extends</span><span class="k3"> PassportClient</span></span>
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد تعريف نموذجك، يمكنك توجيه Passport إلى استخدام نموذجك المخصص عبر الصنف <code dir="ltr">Laravel\Passport\Passport</code>. وينبغي عادةً أن تُعلم Passport بنماذجك المخصصة في التابع <code dir="ltr">boot</code> من الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<p>بعد تعريف الـ model، يمكنك توجيه Passport إلى استخدام الـ model المخصص عبر الصنف <code dir="ltr">Laravel\Passport\Passport</code>. وينبغي عادةً أن تُعلم Passport بالـ models المخصصة في الدالة <code dir="ltr">boot</code> من الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Passport\AuthCode</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\Passport\Client</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\Passport\DeviceCode</span><span class="k2">;</span></span>
@@ -234,8 +234,8 @@
 <span class="line"><span class="k1">    Passport</span><span class="k0">::</span><span class="k3">useDeviceCodeModel</span><span class="k2">(</span><span class="k1">DeviceCode</span><span class="k0">::class</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="overriding-routes">تجاوز المسارات<a class="anchor" href="#overriding-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد ترغب أحيانًا في تخصيص المسارات التي يعرّفها Passport. ولتحقيق ذلك، عليك أولًا تجاهل المسارات التي يسجّلها Passport بإضافة <code dir="ltr">Passport::ignoreRoutes</code> إلى التابع <code dir="ltr">register</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<h3 id="overriding-routes">تجاوز الـ routes<a class="anchor" href="#overriding-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في تخصيص الـ routes التي يعرّفها Passport. ولتحقيق ذلك، عليك أولًا تجاهل الـ routes التي يسجّلها Passport بإضافة <code dir="ltr">Passport::ignoreRoutes</code> إلى الدالة <code dir="ltr">register</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Passport</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -245,7 +245,7 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    Passport</span><span class="k0">::</span><span class="k3">ignoreRoutes</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد ذلك، يمكنك نسخ المسارات التي يعرّفها Passport في <a href="https://github.com/laravel/passport/blob/master/routes/web.php">ملف مساراته</a> إلى ملف <code dir="ltr">routes/web.php</code> في تطبيقك وتعديلها كما تشاء:</p>
+<p>بعد ذلك، يمكنك نسخ الـ routes التي يعرّفها Passport في <a href="https://github.com/laravel/passport/blob/master/routes/web.php">ملف الـ routes الخاص به</a> إلى ملف <code dir="ltr">routes/web.php</code> في تطبيقك وتعديلها كما تشاء:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">group</span><span class="k2">([</span></span>
 <span class="line"><span class="k4">    'as'</span><span class="k0"> =></span><span class="k4"> 'passport.'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'prefix'</span><span class="k0"> =></span><span class="k3"> config</span><span class="k2">(</span><span class="k4">'passport.path'</span><span class="k2">, </span><span class="k4">'oauth'</span><span class="k2">),</span></span>
@@ -254,10 +254,10 @@
 <span class="line"><span class="k5">    // Passport routes...</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h2 id="authorization-code-grant">منح رمز التفويض (Authorization Code Grant)<a class="anchor" href="#authorization-code-grant" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>استخدام OAuth2 عبر رموز التفويض هو الطريقة التي يعرفها معظم المطورين في OAuth2. فعند استخدام رموز التفويض، يعيد تطبيق العميل توجيه المستخدم إلى خادمك حيث يوافق على طلب إصدار رمز وصول للعميل أو يرفضه.</p>
-<p>للبدء، علينا أن نخبر Passport كيف يُرجع عرض «التفويض» (authorization view) الخاص بنا.</p>
-<p>يمكن تخصيص منطق تصيير عرض التفويض بالكامل باستخدام التوابع المناسبة المتاحة عبر الصنف <code dir="ltr">Laravel\Passport\Passport</code>. وينبغي عادةً أن تستدعي هذا التابع من التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<h2 id="authorization-code-grant">منح رمز التفويض<a class="anchor" href="#authorization-code-grant" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>استخدام OAuth2 عبر رموز التفويض هو الطريقة التي يعرفها معظم المطورين في OAuth2. فعند استخدام رموز التفويض، يعمل تطبيق العميل (client) redirect للمستخدم إلى خادمك (server) حيث يوافق على طلب (request) إصدار access token للعميل أو يرفضه.</p>
+<p>للبدء، علينا أن نخبر Passport كيف يُرجع الـ view «التفويض» (authorization) الخاص بنا.</p>
+<p>يمكن تخصيص منطق الـ render الخاص بالـ view «التفويض» بالكامل باستخدام الدوال المناسبة المتاحة عبر الصنف <code dir="ltr">Laravel\Passport\Passport</code>. وينبغي عادةً أن تستدعي هذه الدوال من الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Inertia\Inertia</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Passport</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -280,19 +280,19 @@
 <span class="line"><span class="k2">        ])</span></span>
 <span class="line"><span class="k2">    );</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>سيعرّف Passport تلقائيًا المسار <code dir="ltr">/oauth/authorize</code> الذي يُرجع هذا العرض. ويجب أن يتضمن القالب <code dir="ltr">auth.oauth.authorize</code> نموذج HTML (form) يرسل طلب POST إلى المسار <code dir="ltr">passport.authorizations.approve</code> للموافقة على التفويض، ونموذجًا آخر يرسل طلب DELETE إلى المسار <code dir="ltr">passport.authorizations.deny</code> لرفضه. ويتوقع المساران <code dir="ltr">passport.authorizations.approve</code> و<code dir="ltr">passport.authorizations.deny</code> الحقول <code dir="ltr">state</code> و<code dir="ltr">client_id</code> و<code dir="ltr">auth_token</code>.</p>
+<p>سيعرّف Passport تلقائيًا الـ route <code dir="ltr">/oauth/authorize</code> الذي يُرجع هذا الـ view. ويجب أن يتضمن الـ template <code dir="ltr">auth.oauth.authorize</code> نموذج HTML يرسل طلب POST إلى الـ route <code dir="ltr">passport.authorizations.approve</code> للموافقة على التفويض، ونموذجًا آخر يرسل طلب DELETE إلى الـ route <code dir="ltr">passport.authorizations.deny</code> لرفضه. وتتوقع الـ routes <code dir="ltr">passport.authorizations.approve</code> و<code dir="ltr">passport.authorizations.deny</code> الحقول <code dir="ltr">state</code> و<code dir="ltr">client_id</code> و<code dir="ltr">auth_token</code>.</p>
 
 <h3 id="managing-clients">إدارة العملاء<a class="anchor" href="#managing-clients" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يحتاج المطورون الذين يبنون تطبيقات تتفاعل مع واجهة API الخاصة بتطبيقك إلى تسجيل تطبيقاتهم لديك بإنشاء «عميل» (client). وعادةً يتألف ذلك من تزويدك باسم تطبيقهم ومعرّف URI يمكن لتطبيقك إعادة التوجيه إليه بعد موافقة المستخدمين على طلب التفويض.</p>
+<p>يحتاج المطورون الذين يبنون تطبيقات تتفاعل مع الـ API الخاص بتطبيقك إلى تسجيل تطبيقاتهم لديك بإنشاء «عميل» (client). وعادةً يتألف ذلك من تزويدك باسم تطبيقهم ومعرّف URI يمكن لتطبيقك أن يعمل redirect إليه بعد موافقة المستخدمين على طلب (request) التفويض (authorization).</p>
 
 <h4 id="managing-first-party-clients">عملاء الطرف الأول<a class="anchor" href="#managing-first-party-clients" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>أبسط طريقة لإنشاء عميل هي استخدام أمر Artisan المسمّى <code dir="ltr">passport:client</code>. ويمكن استخدام هذا الأمر لإنشاء عملاء الطرف الأول أو لاختبار وظائف OAuth2 لديك. وعند تشغيل الأمر <code dir="ltr">passport:client</code>، سيطلب منك Passport مزيدًا من المعلومات عن عميلك، ثم يزوّدك بمعرّف العميل (client ID) وسرّه (secret):</p>
+<p>أبسط طريقة لإنشاء عميل (client) هي استخدام أمر Artisan المسمّى <code dir="ltr">passport:client</code>. ويمكن استخدام هذا الأمر لإنشاء عملاء الطرف الأول أو لاختبار وظائف OAuth2 لديك. وعند تشغيل الأمر <code dir="ltr">passport:client</code>، سيطلب منك Passport مزيدًا من المعلومات عن عميلك، ثم يزوّدك بمعرّف العميل (client ID) وسرّه (secret):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> passport:client</span></span></code></pre></div>
-<p>وإذا أردت السماح بعدة معرّفات URI لإعادة التوجيه لعميلك، فيمكنك تحديدها في قائمة مفصولة بفواصل عندما يطلب منك الأمر <code dir="ltr">passport:client</code> إدخال معرّف URI. ويجب ترميز أي معرّفات URI تحتوي على فواصل (URI encoding):</p>
+<p>وإذا أردت السماح بعدة معرّفات URI للـ redirect لعميلك، فيمكنك تحديدها في قائمة مفصولة بفواصل عندما يطلب منك الأمر <code dir="ltr">passport:client</code> إدخال معرّف URI. ويجب ترميز أي معرّفات URI تحتوي على فواصل (URI encoding):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">https://third-party-app.com/callback,https://example.com/oauth/redirect</span></span></code></pre></div>
 
 <h4 id="managing-third-party-clients">عملاء الطرف الثالث<a class="anchor" href="#managing-third-party-clients" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بما أن مستخدمي تطبيقك لن يتمكنوا من استخدام الأمر <code dir="ltr">passport:client</code>، فيمكنك استخدام التابع <code dir="ltr">createAuthorizationCodeGrantClient</code> في الصنف <code dir="ltr">Laravel\Passport\ClientRepository</code> لتسجيل عميل لمستخدم معيّن:</p>
+<p>بما أن مستخدمي تطبيقك لن يتمكنوا من استخدام الأمر <code dir="ltr">passport:client</code>، فيمكنك استخدام الدالة <code dir="ltr">createAuthorizationCodeGrantClient</code> في الصنف <code dir="ltr">Laravel\Passport\ClientRepository</code> لتسجيل عميل (client) لمستخدم معيّن:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\ClientRepository</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -309,12 +309,12 @@
 <span class="line"></span>
 <span class="line"><span class="k5">// Retrieving all the OAuth app clients that belong to the user...</span></span>
 <span class="line"><span class="k2">$clients </span><span class="k0">=</span><span class="k2"> $user</span><span class="k0">-></span><span class="k3">oauthApps</span><span class="k2">()</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
-<p>يُرجع التابع <code dir="ltr">createAuthorizationCodeGrantClient</code> نسخة من <code dir="ltr">Laravel\Passport\Client</code>. ويمكنك عرض <code dir="ltr">$client->id</code> للمستخدم بوصفه معرّف العميل، و<code dir="ltr">$client->plainSecret</code> بوصفه سرّ العميل.</p>
+<p>تُرجع الدالة <code dir="ltr">createAuthorizationCodeGrantClient</code> نسخة (instance) من <code dir="ltr">Laravel\Passport\Client</code>. ويمكنك عرض <code dir="ltr">$client->id</code> للمستخدم بوصفه معرّف العميل، و<code dir="ltr">$client->plainSecret</code> بوصفه سرّ العميل.</p>
 
-<h3 id="requesting-tokens">طلب الرموز<a class="anchor" href="#requesting-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="requesting-tokens">طلب الـ tokens<a class="anchor" href="#requesting-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
-<h4 id="requesting-tokens-redirecting-for-authorization">إعادة التوجيه للتفويض<a class="anchor" href="#requesting-tokens-redirecting-for-authorization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد إنشاء العميل، يمكن للمطورين استخدام معرّف العميل وسرّه لطلب رمز تفويض ورمز وصول من تطبيقك. أولًا، يجب أن يرسل التطبيق المستهلك طلب إعادة توجيه إلى المسار <code dir="ltr">/oauth/authorize</code> في تطبيقك على النحو التالي:</p>
+<h4 id="requesting-tokens-redirecting-for-authorization">الـ redirect للتفويض<a class="anchor" href="#requesting-tokens-redirecting-for-authorization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد إنشاء العميل (client)، يمكن للمطورين استخدام معرّف العميل وسرّه لطلب رمز تفويض (authorization) والـ access token من تطبيقك. أولًا، يجب أن يرسل التطبيق المستهلك طلب (request) redirect إلى الـ route <code dir="ltr">/oauth/authorize</code> في تطبيقك على النحو التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Str</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -332,16 +332,16 @@
 <span class="line"></span>
 <span class="line"><span class="k0">    return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'https://passport-app.test/oauth/authorize?'</span><span class="k0">.</span><span class="k2">$query);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>يمكن استخدام المعامل <code dir="ltr">prompt</code> لتحديد سلوك المصادقة في تطبيق Passport.</p>
-<p>إذا كانت قيمة <code dir="ltr">prompt</code> هي <code dir="ltr">none</code>، فسيرمي Passport دائمًا خطأ مصادقة إذا لم يكن المستخدم مصادَقًا عليه بالفعل في تطبيق Passport. وإذا كانت القيمة <code dir="ltr">consent</code>، فسيعرض Passport دائمًا شاشة الموافقة على التفويض، حتى لو سبق منح جميع النطاقات للتطبيق المستهلك. أما عندما تكون القيمة <code dir="ltr">login</code>، فسيطلب تطبيق Passport دائمًا من المستخدم تسجيل الدخول مجددًا إلى التطبيق، حتى لو كانت لديه جلسة قائمة.</p>
-<p>وإذا لم تُمرَّر قيمة للمعامل <code dir="ltr">prompt</code>، فلن يُطلب من المستخدم التفويض إلا إذا لم يكن قد فوّض سابقًا وصول التطبيق المستهلك إلى النطاقات المطلوبة.</p>
+<p>يمكن استخدام المعامل <code dir="ltr">prompt</code> لتحديد سلوك المصادقة (authentication) في تطبيق Passport.</p>
+<p>إذا كانت قيمة <code dir="ltr">prompt</code> هي <code dir="ltr">none</code>، فسيرمي Passport دائمًا خطأ مصادقة إذا لم يكن المستخدم مصادَقًا عليه بالفعل في تطبيق Passport. وإذا كانت القيمة <code dir="ltr">consent</code>، فسيعرض Passport دائمًا شاشة الموافقة على التفويض، حتى لو سبق منح جميع الـ scopes للتطبيق المستهلك. أما عندما تكون القيمة <code dir="ltr">login</code>، فسيطلب تطبيق Passport دائمًا من المستخدم تسجيل الدخول مجددًا إلى التطبيق، حتى لو كان لديه session قائم.</p>
+<p>وإذا لم تُمرَّر قيمة للمعامل <code dir="ltr">prompt</code>، فلن يُطلب من المستخدم التفويض إلا إذا لم يكن قد فوّض سابقًا وصول التطبيق المستهلك إلى الـ scopes المطلوبة.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>تذكّر أن Passport يعرّف المسار <code dir="ltr">/oauth/authorize</code> بالفعل، فلا حاجة إلى تعريفه يدويًا.</p>
+<p>تذكّر أن Passport يعرّف الـ route <code dir="ltr">/oauth/authorize</code> بالفعل، فلا حاجة إلى تعريفه يدويًا.</p>
 </div>
 
 <h4 id="approving-the-request">الموافقة على الطلب<a class="anchor" href="#approving-the-request" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند استقبال طلبات التفويض، يستجيب Passport تلقائيًا بحسب قيمة المعامل <code dir="ltr">prompt</code> (إن وُجد)، وقد يعرض للمستخدم قالبًا يتيح له الموافقة على طلب التفويض أو رفضه. وإذا وافق على الطلب، فسيُعاد توجيهه إلى <code dir="ltr">redirect_uri</code> الذي حدده التطبيق المستهلك. ويجب أن يطابق <code dir="ltr">redirect_uri</code> رابط <code dir="ltr">redirect</code> الذي حُدد عند إنشاء العميل.</p>
-<p>قد ترغب أحيانًا في تخطي سؤال المستخدم عن التفويض، كما عند تفويض عميل من الطرف الأول. ويمكنك ذلك بـ<a href="#overriding-default-models">توسيع النموذج <code dir="ltr">Client</code></a> وتعريف التابع <code dir="ltr">skipsAuthorization</code>. فإذا أرجع <code dir="ltr">skipsAuthorization</code> القيمة <code dir="ltr">true</code>، فسيُوافَق على العميل ويُعاد توجيه المستخدم فورًا إلى <code dir="ltr">redirect_uri</code>، ما لم يكن التطبيق المستهلك قد ضبط المعامل <code dir="ltr">prompt</code> صراحةً عند إعادة التوجيه للتفويض:</p>
+<p>عند استقبال طلبات (request) التفويض (authorization)، يستجيب Passport تلقائيًا بحسب قيمة المعامل <code dir="ltr">prompt</code> (إن وُجد)، وقد يعرض للمستخدم template يتيح له الموافقة على طلب التفويض أو رفضه. وإذا وافق على الطلب، فسيُعمل redirect له مجددًا إلى <code dir="ltr">redirect_uri</code> الذي حدده التطبيق المستهلك. ويجب أن يطابق <code dir="ltr">redirect_uri</code> الـ URL <code dir="ltr">redirect</code> الذي حُدد عند إنشاء العميل (client).</p>
+<p>قد ترغب أحيانًا في تخطي سؤال المستخدم عن التفويض، كما عند تفويض عميل من الطرف الأول. ويمكنك ذلك بـ<a href="#overriding-default-models">توسيع الـ model <code dir="ltr">Client</code></a> وتعريف الدالة <code dir="ltr">skipsAuthorization</code>. فإذا أرجعت الدالة <code dir="ltr">skipsAuthorization</code> القيمة <code dir="ltr">true</code>، فسيُوافَق على العميل ويُعمل redirect للمستخدم فورًا إلى <code dir="ltr">redirect_uri</code>، ما لم يكن التطبيق المستهلك قد ضبط المعامل <code dir="ltr">prompt</code> صراحةً عند عمل redirect للتفويض:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models\Passport</span><span class="k2">;</span></span>
@@ -362,8 +362,8 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="requesting-tokens-converting-authorization-codes-to-access-tokens">تحويل رموز التفويض إلى رموز وصول<a class="anchor" href="#requesting-tokens-converting-authorization-codes-to-access-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا وافق المستخدم على طلب التفويض، فسيُعاد توجيهه إلى التطبيق المستهلك. وعلى المستهلك أن يتحقق أولًا من المعامل <code dir="ltr">state</code> بمقارنته بالقيمة التي خزّنها قبل إعادة التوجيه. فإذا تطابق المعامل <code dir="ltr">state</code>، فعلى المستهلك إرسال طلب <code dir="ltr">POST</code> إلى تطبيقك لطلب رمز وصول. ويجب أن يتضمن الطلب رمز التفويض الذي أصدره تطبيقك عندما وافق المستخدم على طلب التفويض:</p>
+<h4 id="requesting-tokens-converting-authorization-codes-to-access-tokens">تحويل رموز التفويض إلى access tokens<a class="anchor" href="#requesting-tokens-converting-authorization-codes-to-access-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا وافق المستخدم على طلب (request) التفويض (authorization)، فسيُعمل redirect للمستخدم مجددًا إلى التطبيق المستهلك. وعلى المستهلك أن يتحقق أولًا من المعامل <code dir="ltr">state</code> بمقارنته بالقيمة التي خزّنها قبل الـ redirect. فإذا تطابق المعامل <code dir="ltr">state</code>، فعلى المستهلك إرسال طلب <code dir="ltr">POST</code> إلى تطبيقك لطلب access token. ويجب أن يتضمن الطلب رمز التفويض الذي أصدره تطبيقك عندما وافق المستخدم على طلب التفويض:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -386,13 +386,13 @@
 <span class="line"></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">json</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>سيُرجع المسار <code dir="ltr">/oauth/token</code> استجابة JSON تحتوي على السمات <code dir="ltr">access_token</code> و<code dir="ltr">refresh_token</code> و<code dir="ltr">expires_in</code>. وتحتوي السمة <code dir="ltr">expires_in</code> على عدد الثواني المتبقية حتى تنتهي صلاحية رمز الوصول.</p>
+<p>سيُرجع الـ route <code dir="ltr">/oauth/token</code> استجابة (response) JSON تحتوي على السمات <code dir="ltr">access_token</code> و<code dir="ltr">refresh_token</code> و<code dir="ltr">expires_in</code>. وتحتوي السمة <code dir="ltr">expires_in</code> على عدد الثواني المتبقية حتى تنتهي صلاحية الـ access token.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>كما هي الحال مع المسار <code dir="ltr">/oauth/authorize</code>، يعرّف Passport المسار <code dir="ltr">/oauth/token</code> لك، فلا حاجة إلى تعريفه يدويًا.</p>
+<p>كما هي الحال مع الـ route <code dir="ltr">/oauth/authorize</code>، يعرّف Passport الـ route <code dir="ltr">/oauth/token</code> لك، فلا حاجة إلى تعريفه يدويًا.</p>
 </div>
 
-<h3 id="managing-tokens">إدارة الرموز<a class="anchor" href="#managing-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك جلب رموز المستخدم المفوَّضة باستخدام التابع <code dir="ltr">tokens</code> في السمة (trait) <code dir="ltr">Laravel\Passport\HasApiTokens</code>. ويمكن استخدام ذلك مثلًا لتوفير لوحة تحكم لمستخدميك يتتبعون فيها اتصالاتهم بتطبيقات الأطراف الثالثة:</p>
+<h3 id="managing-tokens">إدارة الـ tokens<a class="anchor" href="#managing-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك جلب الـ tokens المفوَّضة للمستخدم باستخدام الدالة <code dir="ltr">tokens</code> في الـ trait <code dir="ltr">Laravel\Passport\HasApiTokens</code>. ويمكن استخدام ذلك مثلًا لتوفير لوحة تحكم لمستخدميك يتتبعون فيها اتصالاتهم بتطبيقات الأطراف الثالثة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Collection</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Date</span><span class="k2">;</span></span>
@@ -417,8 +417,8 @@
 <span class="line"><span class="k2">    ])</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">values</span><span class="k2">();</span></span></code></pre></div>
 
-<h3 id="refreshing-tokens">تجديد الرموز<a class="anchor" href="#refreshing-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كان تطبيقك يصدر رموز وصول قصيرة الأمد، فسيحتاج المستخدمون إلى تجديد رموز الوصول عبر رمز التجديد (refresh token) الذي زُوّدوا به عند إصدار رمز الوصول:</p>
+<h3 id="refreshing-tokens">تجديد الـ tokens<a class="anchor" href="#refreshing-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان تطبيقك يصدر access tokens قصيرة الأمد، فسيحتاج المستخدمون إلى تجديد الـ access tokens عبر الـ refresh token الذي زُوّدوا به عند إصدار الـ access token:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">asForm</span><span class="k2">()</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'https://passport-app.test/oauth/token'</span><span class="k2">, [</span></span>
@@ -430,10 +430,10 @@
 <span class="line"><span class="k2">]);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">json</span><span class="k2">();</span></span></code></pre></div>
-<p>سيُرجع المسار <code dir="ltr">/oauth/token</code> استجابة JSON تحتوي على السمات <code dir="ltr">access_token</code> و<code dir="ltr">refresh_token</code> و<code dir="ltr">expires_in</code>. وتحتوي السمة <code dir="ltr">expires_in</code> على عدد الثواني المتبقية حتى تنتهي صلاحية رمز الوصول.</p>
+<p>سيُرجع الـ route <code dir="ltr">/oauth/token</code> استجابة (response) JSON تحتوي على السمات <code dir="ltr">access_token</code> و<code dir="ltr">refresh_token</code> و<code dir="ltr">expires_in</code>. وتحتوي السمة <code dir="ltr">expires_in</code> على عدد الثواني المتبقية حتى تنتهي صلاحية الـ access token.</p>
 
-<h3 id="revoking-tokens">إلغاء الرموز<a class="anchor" href="#revoking-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك إلغاء رمز باستخدام التابع <code dir="ltr">revoke</code> في النموذج <code dir="ltr">Laravel\Passport\Token</code>. ويمكنك إلغاء رمز التجديد الخاص بالرمز باستخدام التابع <code dir="ltr">revoke</code> في النموذج <code dir="ltr">Laravel\Passport\RefreshToken</code>:</p>
+<h3 id="revoking-tokens">إلغاء الـ tokens<a class="anchor" href="#revoking-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك إلغاء token باستخدام الدالة <code dir="ltr">revoke</code> في الـ model <code dir="ltr">Laravel\Passport\Token</code>. ويمكنك إلغاء الـ refresh token الخاص بالـ token باستخدام الدالة <code dir="ltr">revoke</code> في الـ model <code dir="ltr">Laravel\Passport\RefreshToken</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Passport</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Token</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -451,8 +451,8 @@
 <span class="line"><span class="k2">    $token</span><span class="k0">-></span><span class="k2">refreshToken</span><span class="k0">?-></span><span class="k3">revoke</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="purging-tokens">إزالة الرموز<a class="anchor" href="#purging-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عندما تُلغى الرموز أو تنتهي صلاحيتها، قد ترغب في إزالتها من قاعدة البيانات. ويمكن لأمر Artisan المسمّى <code dir="ltr">passport:purge</code> المضمَّن في Passport أن يفعل ذلك نيابةً عنك:</p>
+<h3 id="purging-tokens">إزالة الـ tokens<a class="anchor" href="#purging-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عندما تُلغى الـ tokens أو تنتهي صلاحيتها، قد ترغب في إزالتها من قاعدة البيانات. ويمكن لأمر Artisan المسمّى <code dir="ltr">passport:purge</code> المضمَّن في Passport أن يفعل ذلك نيابةً عنك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5"># Purge revoked and expired tokens, auth codes, and device codes...</span></span>
 <span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> passport:purge</span></span>
 <span class="line"></span>
@@ -464,30 +464,30 @@
 <span class="line"></span>
 <span class="line"><span class="k5"># Only purge expired tokens, auth codes, and device codes...</span></span>
 <span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> passport:purge</span><span class="k1"> --expired</span></span></code></pre></div>
-<p>ويمكنك أيضًا ضبط <a href="/php-docs-ar/docs/scheduling/">مهمة مجدولة</a> في الملف <code dir="ltr">routes/console.php</code> الخاص بتطبيقك لتقليم رموزك تلقائيًا وفق جدول زمني:</p>
+<p>ويمكنك أيضًا ضبط <a href="/php-docs-ar/docs/scheduling/" dir="ltr">scheduled job</a> في الملف <code dir="ltr">routes/console.php</code> الخاص بتطبيقك لعمل prune للـ tokens تلقائيًا وفق جدول زمني:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'passport:purge'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">hourly</span><span class="k2">();</span></span></code></pre></div>
 
 <h2 id="code-grant-pkce">منح رمز التفويض مع PKCE<a class="anchor" href="#code-grant-pkce" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>منح رمز التفويض مع «مفتاح الإثبات لتبادل الرمز» (Proof Key for Code Exchange، أي PKCE) طريقة آمنة لمصادقة التطبيقات ذات الصفحة الواحدة أو تطبيقات الجوال للوصول إلى واجهة API الخاصة بك. ويجب استخدام هذا النوع من المنح عندما لا يمكنك ضمان تخزين سرّ العميل بسرية، أو للتخفيف من خطر اعتراض مهاجم لرمز التفويض. ويحلّ مزيج من «مُتحقِّق الرمز» (code verifier) و«تحدّي الرمز» (code challenge) محل سرّ العميل عند استبدال رمز التفويض برمز وصول.</p>
+<p>منح رمز التفويض (authorization) مع «مفتاح الإثبات لتبادل الرمز» (Proof Key for Code Exchange، أي PKCE) طريقة آمنة لمصادقة (authentication) التطبيقات ذات الصفحة الواحدة أو تطبيقات الجوال للوصول إلى الـ API. ويجب استخدام هذا النوع من المنح عندما لا يمكنك ضمان تخزين سرّ العميل (client) بسرية، أو للتخفيف من خطر اعتراض مهاجم لرمز التفويض. ويحلّ مزيج من «مُتحقِّق الرمز» (code verifier) و«تحدّي الرمز» (code challenge) محل سرّ العميل عند استبدال رمز التفويض بـ access token.</p>
 
 <h3 id="creating-a-auth-pkce-grant-client">إنشاء العميل<a class="anchor" href="#creating-a-auth-pkce-grant-client" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قبل أن يتمكن تطبيقك من إصدار رموز عبر منح رمز التفويض مع PKCE، ستحتاج إلى إنشاء عميل يدعم PKCE. ويمكنك ذلك باستخدام أمر Artisan المسمّى <code dir="ltr">passport:client</code> مع الخيار <code dir="ltr">--public</code>:</p>
+<p>قبل أن يتمكن تطبيقك من إصدار tokens عبر منح رمز التفويض (authorization) مع PKCE، ستحتاج إلى إنشاء عميل (client) يدعم PKCE. ويمكنك ذلك باستخدام أمر Artisan المسمّى <code dir="ltr">passport:client</code> مع الخيار <code dir="ltr">--public</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> passport:client</span><span class="k1"> --public</span></span></code></pre></div>
 
-<h3 id="requesting-auth-pkce-grant-tokens">طلب الرموز<a class="anchor" href="#requesting-auth-pkce-grant-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="requesting-auth-pkce-grant-tokens">طلب الـ tokens<a class="anchor" href="#requesting-auth-pkce-grant-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="code-verifier-code-challenge">مُتحقِّق الرمز وتحدّي الرمز<a class="anchor" href="#code-verifier-code-challenge" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بما أن هذا النوع من المنح لا يوفّر سرّ عميل، فسيحتاج المطورون إلى توليد مزيج من مُتحقِّق الرمز وتحدّي الرمز من أجل طلب رمز.</p>
-<p>يجب أن يكون مُتحقِّق الرمز سلسلة نصية عشوائية طولها بين 43 و128 محرفًا، تحتوي على أحرف وأرقام والمحارف <code dir="ltr">"-"</code> و<code dir="ltr">"."</code> و<code dir="ltr">"_"</code> و<code dir="ltr">"~"</code>، كما هو محدد في <a href="https://tools.ietf.org/html/rfc7636">مواصفة RFC 7636</a>.</p>
-<p>ويجب أن يكون تحدّي الرمز سلسلة نصية مرمّزة بـBase64 تستخدم محارف آمنة للروابط وأسماء الملفات. ويجب حذف محارف <code dir="ltr">'='</code> الواقعة في نهايتها، وألّا توجد أي فواصل أسطر أو مسافات بيضاء أو محارف إضافية أخرى.</p>
+<p>بما أن هذا النوع من المنح لا يوفّر سرّ عميل (client)، فسيحتاج المطورون إلى توليد مزيج من مُتحقِّق الرمز وتحدّي الرمز من أجل طلب token.</p>
+<p>يجب أن يكون مُتحقِّق الرمز سلسلة نصية (string) عشوائية طولها بين 43 و128 محرفًا، تحتوي على أحرف وأرقام والمحارف <code dir="ltr">"-"</code> و<code dir="ltr">"."</code> و<code dir="ltr">"_"</code> و<code dir="ltr">"~"</code>، كما هو محدد في <a href="https://tools.ietf.org/html/rfc7636">مواصفة RFC 7636</a>.</p>
+<p>ويجب أن يكون تحدّي الرمز سلسلة نصية مرمّزة بـ Base64 تستخدم محارف آمنة للروابط وأسماء الملفات. ويجب حذف محارف <code dir="ltr">'='</code> الواقعة في نهايتها، وألّا توجد أي فواصل أسطر أو مسافات بيضاء أو محارف إضافية أخرى.</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$encoded </span><span class="k0">=</span><span class="k1"> base64_encode</span><span class="k2">(</span><span class="k1">hash</span><span class="k2">(</span><span class="k4">'sha256'</span><span class="k2">, $codeVerifier, </span><span class="k1">true</span><span class="k2">));</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$codeChallenge </span><span class="k0">=</span><span class="k1"> strtr</span><span class="k2">(</span><span class="k1">rtrim</span><span class="k2">($encoded, </span><span class="k4">'='</span><span class="k2">), </span><span class="k4">'+/'</span><span class="k2">, </span><span class="k4">'-_'</span><span class="k2">);</span></span></code></pre></div>
 
-<h4 id="code-grant-pkce-redirecting-for-authorization">إعادة التوجيه للتفويض<a class="anchor" href="#code-grant-pkce-redirecting-for-authorization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد إنشاء العميل، يمكنك استخدام معرّف العميل ومُتحقِّق الرمز وتحدّي الرمز المولَّدين لطلب رمز تفويض ورمز وصول من تطبيقك. أولًا، يجب أن يرسل التطبيق المستهلك طلب إعادة توجيه إلى المسار <code dir="ltr">/oauth/authorize</code> في تطبيقك:</p>
+<h4 id="code-grant-pkce-redirecting-for-authorization">الـ redirect للتفويض<a class="anchor" href="#code-grant-pkce-redirecting-for-authorization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد إنشاء العميل (client)، يمكنك استخدام معرّف العميل ومُتحقِّق الرمز وتحدّي الرمز المولَّدين لطلب رمز تفويض (authorization) والـ access token من تطبيقك. أولًا، يجب أن يرسل التطبيق المستهلك طلب (request) redirect إلى الـ route <code dir="ltr">/oauth/authorize</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Str</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -516,9 +516,9 @@
 <span class="line"><span class="k0">    return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'https://passport-app.test/oauth/authorize?'</span><span class="k0">.</span><span class="k2">$query);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h4 id="code-grant-pkce-converting-authorization-codes-to-access-tokens">تحويل رموز التفويض إلى رموز وصول<a class="anchor" href="#code-grant-pkce-converting-authorization-codes-to-access-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا وافق المستخدم على طلب التفويض، فسيُعاد توجيهه إلى التطبيق المستهلك. وعلى المستهلك أن يتحقق من المعامل <code dir="ltr">state</code> بمقارنته بالقيمة التي خزّنها قبل إعادة التوجيه، كما في منح رمز التفويض القياسي.</p>
-<p>فإذا تطابق المعامل <code dir="ltr">state</code>، فعلى المستهلك إرسال طلب <code dir="ltr">POST</code> إلى تطبيقك لطلب رمز وصول. ويجب أن يتضمن الطلب رمز التفويض الذي أصدره تطبيقك عندما وافق المستخدم على طلب التفويض، مع مُتحقِّق الرمز الذي وُلّد في الأصل:</p>
+<h4 id="code-grant-pkce-converting-authorization-codes-to-access-tokens">تحويل رموز التفويض إلى access tokens<a class="anchor" href="#code-grant-pkce-converting-authorization-codes-to-access-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا وافق المستخدم على طلب (request) التفويض (authorization)، فسيُعمل redirect للمستخدم مجددًا إلى التطبيق المستهلك. وعلى المستهلك أن يتحقق من المعامل <code dir="ltr">state</code> بمقارنته بالقيمة التي خزّنها قبل الـ redirect، كما في منح رمز التفويض القياسي.</p>
+<p>فإذا تطابق المعامل <code dir="ltr">state</code>، فعلى المستهلك إرسال طلب <code dir="ltr">POST</code> إلى تطبيقك لطلب access token. ويجب أن يتضمن الطلب رمز التفويض الذي أصدره تطبيقك عندما وافق المستخدم على طلب التفويض، مع مُتحقِّق الرمز الذي وُلّد في الأصل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -543,10 +543,10 @@
 <span class="line"><span class="k0">    return</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">json</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h2 id="device-authorization-grant">منح تفويض الجهاز (Device Authorization Grant)<a class="anchor" href="#device-authorization-grant" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يتيح منح تفويض الجهاز في OAuth2 للأجهزة التي لا تملك متصفحًا أو ذات الإدخال المحدود، مثل أجهزة التلفاز وأجهزة الألعاب، الحصول على رمز وصول عبر استبدال «رمز الجهاز» (device code). وعند استخدام تدفق الجهاز، يوجّه عميل الجهاز المستخدم إلى استخدام جهاز ثانٍ، مثل حاسوب أو هاتف ذكي، والاتصال بخادمك حيث يدخل «رمز المستخدم» (user code) المقدَّم له، ثم يوافق على طلب الوصول أو يرفضه.</p>
-<p>للبدء، علينا أن نخبر Passport كيف يُرجع عرضَي «رمز المستخدم» و«التفويض» لدينا.</p>
-<p>يمكن تخصيص منطق تصيير عرض التفويض بالكامل باستخدام التوابع المناسبة المتاحة عبر الصنف <code dir="ltr">Laravel\Passport\Passport</code>. وينبغي عادةً أن تستدعي هذا التابع من التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك.</p>
+<h2 id="device-authorization-grant">منح تفويض الجهاز<a class="anchor" href="#device-authorization-grant" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتيح منح تفويض (authorization) الجهاز في OAuth2 للأجهزة التي لا تملك متصفحًا أو ذات الإدخال المحدود، مثل أجهزة التلفاز وأجهزة الألعاب، الحصول على access token عبر استبدال «رمز الجهاز» (device code). وعند استخدام تدفق الجهاز، يوجّه عميل (client) الجهاز المستخدم إلى استخدام جهاز ثانٍ، مثل حاسوب أو هاتف ذكي، والاتصال بخادمك (server) حيث يدخل «رمز المستخدم» (user code) المقدَّم له، ثم يوافق على طلب (request) الوصول أو يرفضه.</p>
+<p>للبدء، علينا أن نخبر Passport كيف يُرجع الـ views «رمز المستخدم» و«التفويض» لدينا.</p>
+<p>يمكن تخصيص منطق الـ render الخاص بالـ view «التفويض» بالكامل باستخدام الدوال المناسبة المتاحة عبر الصنف <code dir="ltr">Laravel\Passport\Passport</code>. وينبغي عادةً أن تستدعي هذه الدوال من الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك.</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Inertia\Inertia</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Passport</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -576,13 +576,13 @@
 <span class="line"></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>سيعرّف Passport تلقائيًا المسارات التي تُرجع هذه العروض. ويجب أن يتضمن القالب <code dir="ltr">auth.oauth.device.user-code</code> نموذج HTML يرسل طلب GET إلى المسار <code dir="ltr">passport.device.authorizations.authorize</code>. ويتوقع المسار <code dir="ltr">passport.device.authorizations.authorize</code> معاملَ استعلام باسم <code dir="ltr">user_code</code>.</p>
-<p>ويجب أن يتضمن القالب <code dir="ltr">auth.oauth.device.authorize</code> نموذج HTML يرسل طلب POST إلى المسار <code dir="ltr">passport.device.authorizations.approve</code> للموافقة على التفويض، ونموذجًا آخر يرسل طلب DELETE إلى المسار <code dir="ltr">passport.device.authorizations.deny</code> لرفضه. ويتوقع المساران <code dir="ltr">passport.device.authorizations.approve</code> و<code dir="ltr">passport.device.authorizations.deny</code> الحقول <code dir="ltr">state</code> و<code dir="ltr">client_id</code> و<code dir="ltr">auth_token</code>.</p>
+<p>سيعرّف Passport تلقائيًا الـ routes التي تُرجع هذه الـ views. ويجب أن يتضمن الـ template <code dir="ltr">auth.oauth.device.user-code</code> نموذج HTML يرسل طلب GET إلى الـ route <code dir="ltr">passport.device.authorizations.authorize</code>. ويتوقع الـ route <code dir="ltr">passport.device.authorizations.authorize</code> معاملًا (parameter) في الـ query باسم <code dir="ltr">user_code</code>.</p>
+<p>ويجب أن يتضمن الـ template <code dir="ltr">auth.oauth.device.authorize</code> نموذج HTML يرسل طلب POST إلى الـ route <code dir="ltr">passport.device.authorizations.approve</code> للموافقة على التفويض، ونموذجًا آخر يرسل طلب DELETE إلى الـ route <code dir="ltr">passport.device.authorizations.deny</code> لرفضه. وتتوقع الـ routes <code dir="ltr">passport.device.authorizations.approve</code> و<code dir="ltr">passport.device.authorizations.deny</code> الحقول <code dir="ltr">state</code> و<code dir="ltr">client_id</code> و<code dir="ltr">auth_token</code>.</p>
 
 <h3 id="creating-a-device-authorization-grant-client">إنشاء عميل لمنح تفويض الجهاز<a class="anchor" href="#creating-a-device-authorization-grant-client" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قبل أن يتمكن تطبيقك من إصدار رموز عبر منح تفويض الجهاز، ستحتاج إلى إنشاء عميل يدعم تدفق الجهاز. ويمكنك ذلك باستخدام أمر Artisan المسمّى <code dir="ltr">passport:client</code> مع الخيار <code dir="ltr">--device</code>. سينشئ هذا الأمر عميلًا من الطرف الأول يدعم تدفق الجهاز، ويزوّدك بمعرّف العميل وسرّه:</p>
+<p>قبل أن يتمكن تطبيقك من إصدار tokens عبر منح تفويض (authorization) الجهاز، ستحتاج إلى إنشاء عميل (client) يدعم تدفق الجهاز. ويمكنك ذلك باستخدام أمر Artisan المسمّى <code dir="ltr">passport:client</code> مع الخيار <code dir="ltr">--device</code>. سينشئ هذا الأمر عميلًا من الطرف الأول يدعم تدفق الجهاز، ويزوّدك بمعرّف العميل وسرّه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> passport:client</span><span class="k1"> --device</span></span></code></pre></div>
-<p>وبالإضافة إلى ذلك، يمكنك استخدام التابع <code dir="ltr">createDeviceAuthorizationGrantClient</code> في الصنف <code dir="ltr">ClientRepository</code> لتسجيل عميل من طرف ثالث يتبع المستخدم المحدد:</p>
+<p>وبالإضافة إلى ذلك، يمكنك استخدام الدالة <code dir="ltr">createDeviceAuthorizationGrantClient</code> في الصنف <code dir="ltr">ClientRepository</code> لتسجيل عميل من طرف ثالث يتبع المستخدم المحدد:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\ClientRepository</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -594,10 +594,10 @@
 <span class="line"><span class="k3">    confidential</span><span class="k2">: </span><span class="k1">false</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="requesting-device-authorization-grant-tokens">طلب الرموز<a class="anchor" href="#requesting-device-authorization-grant-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="requesting-device-authorization-grant-tokens">طلب الـ tokens<a class="anchor" href="#requesting-device-authorization-grant-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="device-code">طلب رمز الجهاز<a class="anchor" href="#device-code" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد إنشاء العميل، يمكن للمطورين استخدام معرّف العميل لطلب رمز جهاز من تطبيقك. أولًا، يجب أن يرسل الجهاز المستهلك طلب <code dir="ltr">POST</code> إلى المسار <code dir="ltr">/oauth/device/code</code> في تطبيقك لطلب رمز الجهاز:</p>
+<p>بعد إنشاء العميل (client)، يمكن للمطورين استخدام معرّف العميل لطلب رمز جهاز من تطبيقك. أولًا، يجب أن يرسل الجهاز المستهلك طلب (request) <code dir="ltr">POST</code> إلى الـ route <code dir="ltr">/oauth/device/code</code> في تطبيقك لطلب رمز الجهاز:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">asForm</span><span class="k2">()</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'https://passport-app.test/oauth/device/code'</span><span class="k2">, [</span></span>
@@ -606,16 +606,16 @@
 <span class="line"><span class="k2">]);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">json</span><span class="k2">();</span></span></code></pre></div>
-<p>سيُرجع هذا الطلب استجابة JSON تحتوي على السمات <code dir="ltr">device_code</code> و<code dir="ltr">user_code</code> و<code dir="ltr">verification_uri</code> و<code dir="ltr">interval</code> و<code dir="ltr">expires_in</code>. وتحتوي السمة <code dir="ltr">expires_in</code> على عدد الثواني المتبقية حتى تنتهي صلاحية رمز الجهاز. أما السمة <code dir="ltr">interval</code> فتحتوي على عدد الثواني التي يجب أن ينتظرها الجهاز المستهلك بين الطلبات عند استطلاع المسار <code dir="ltr">/oauth/token</code> (polling)، وذلك لتجنب أخطاء تجاوز حد المعدل.</p>
+<p>سيُرجع هذا الطلب استجابة (response) JSON تحتوي على السمات <code dir="ltr">device_code</code> و<code dir="ltr">user_code</code> و<code dir="ltr">verification_uri</code> و<code dir="ltr">interval</code> و<code dir="ltr">expires_in</code>. وتحتوي السمة <code dir="ltr">expires_in</code> على عدد الثواني المتبقية حتى تنتهي صلاحية رمز الجهاز. أما السمة <code dir="ltr">interval</code> فتحتوي على عدد الثواني التي يجب أن ينتظرها الجهاز المستهلك بين الطلبات عند استطلاع الـ route <code dir="ltr">/oauth/token</code> (polling)، وذلك لتجنب أخطاء الـ rate limit.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>تذكّر أن Passport يعرّف المسار <code dir="ltr">/oauth/device/code</code> بالفعل، فلا حاجة إلى تعريفه يدويًا.</p>
+<p>تذكّر أن Passport يعرّف الـ route <code dir="ltr">/oauth/device/code</code> بالفعل، فلا حاجة إلى تعريفه يدويًا.</p>
 </div>
 
 <h4 id="user-code">عرض عنوان التحقق ورمز المستخدم<a class="anchor" href="#user-code" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد الحصول على رمز الجهاز، يجب أن يوجّه الجهاز المستهلك المستخدم إلى استخدام جهاز آخر وزيارة <code dir="ltr">verification_uri</code> المقدَّم، وإدخال <code dir="ltr">user_code</code> للموافقة على طلب التفويض.</p>
+<p>بعد الحصول على رمز الجهاز، يجب أن يوجّه الجهاز المستهلك المستخدم إلى استخدام جهاز آخر وزيارة <code dir="ltr">verification_uri</code> المقدَّم، وإدخال <code dir="ltr">user_code</code> للموافقة على طلب (request) التفويض (authorization).</p>
 
-<h4 id="polling-token-request">استطلاع طلب الرمز<a class="anchor" href="#polling-token-request" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بما أن المستخدم سيستخدم جهازًا منفصلًا لمنح الوصول (أو رفضه)، فيجب أن يستطلع الجهاز المستهلك المسار <code dir="ltr">/oauth/token</code> في تطبيقك ليعرف متى ردّ المستخدم على الطلب. وعلى الجهاز المستهلك أن يستخدم الحد الأدنى لفترة الاستطلاع <code dir="ltr">interval</code> الواردة في استجابة JSON عند طلب رمز الجهاز، لتجنب أخطاء تجاوز حد المعدل:</p>
+<h4 id="polling-token-request">استطلاع طلب الـ token<a class="anchor" href="#polling-token-request" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بما أن المستخدم سيستخدم جهازًا منفصلًا لمنح الوصول (أو رفضه)، فيجب أن يستطلع الجهاز المستهلك الـ route <code dir="ltr">/oauth/token</code> في تطبيقك ليعرف متى ردّ المستخدم على الطلب (request). وعلى الجهاز المستهلك أن يستخدم الحد الأدنى لفترة الاستطلاع <code dir="ltr">interval</code> الواردة في استجابة (response) JSON عند طلب رمز الجهاز، لتجنب أخطاء الـ rate limit:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Sleep</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -637,14 +637,14 @@
 <span class="line"><span class="k2">} </span><span class="k0">while</span><span class="k2"> (</span><span class="k1">in_array</span><span class="k2">($response</span><span class="k0">-></span><span class="k3">json</span><span class="k2">(</span><span class="k4">'error'</span><span class="k2">), [</span><span class="k4">'authorization_pending'</span><span class="k2">, </span><span class="k4">'slow_down'</span><span class="k2">]));</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">json</span><span class="k2">();</span></span></code></pre></div>
-<p>وإذا وافق المستخدم على طلب التفويض، فسيُرجع هذا الطلب استجابة JSON تحتوي على السمات <code dir="ltr">access_token</code> و<code dir="ltr">refresh_token</code> و<code dir="ltr">expires_in</code>. وتحتوي السمة <code dir="ltr">expires_in</code> على عدد الثواني المتبقية حتى تنتهي صلاحية رمز الوصول.</p>
+<p>وإذا وافق المستخدم على طلب التفويض (authorization)، فسيُرجع هذا الطلب استجابة JSON تحتوي على السمات <code dir="ltr">access_token</code> و<code dir="ltr">refresh_token</code> و<code dir="ltr">expires_in</code>. وتحتوي السمة <code dir="ltr">expires_in</code> على عدد الثواني المتبقية حتى تنتهي صلاحية الـ access token.</p>
 
-<h2 id="password-grant">منح كلمة المرور (Password Grant)<a class="anchor" href="#password-grant" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="password-grant">منح كلمة المرور<a class="anchor" href="#password-grant" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>لم نعد نوصي باستخدام رموز منح كلمة المرور. وبدلًا من ذلك، اختر <a href="https://oauth2.thephpleague.com/authorization-server/which-grant/">نوع منح يوصي به خادم OAuth2 حاليًا</a>.</p>
+<p>لم نعد نوصي باستخدام الـ tokens الخاصة بمنح كلمة المرور. وبدلًا من ذلك، اختر <a href="https://oauth2.thephpleague.com/authorization-server/which-grant/">نوع منح يوصي به خادم (server) OAuth2 حاليًا</a>.</p>
 </div>
-<p>يتيح منح كلمة المرور في OAuth2 لعملائك الآخرين من الطرف الأول، مثل تطبيق جوال، الحصول على رمز وصول باستخدام عنوان بريد إلكتروني / اسم مستخدم وكلمة مرور. وهذا يتيح لك إصدار رموز وصول لعملائك من الطرف الأول بأمان دون أن يمر مستخدموك بتدفق إعادة التوجيه الكامل لرمز التفويض في OAuth2.</p>
-<p>لتفعيل منح كلمة المرور، استدعِ التابع <code dir="ltr">enablePasswordGrant</code> في التابع <code dir="ltr">boot</code> من الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<p>يتيح منح كلمة المرور في OAuth2 لعملائك (client) الآخرين من الطرف الأول، مثل تطبيق جوال، الحصول على access token باستخدام عنوان بريد إلكتروني / اسم مستخدم وكلمة مرور. وهذا يتيح لك إصدار access tokens لعملائك من الطرف الأول بأمان دون أن يمر مستخدموك بتدفق الـ redirect الكامل لرمز التفويض (authorization) في OAuth2.</p>
+<p>لتفعيل منح كلمة المرور، استدعِ الدالة <code dir="ltr">enablePasswordGrant</code> في الدالة <code dir="ltr">boot</code> من الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -654,11 +654,11 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="creating-a-password-grant-client">إنشاء عميل لمنح كلمة المرور<a class="anchor" href="#creating-a-password-grant-client" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قبل أن يتمكن تطبيقك من إصدار رموز عبر منح كلمة المرور، ستحتاج إلى إنشاء عميل لمنح كلمة المرور. ويمكنك ذلك باستخدام أمر Artisan المسمّى <code dir="ltr">passport:client</code> مع الخيار <code dir="ltr">--password</code>.</p>
+<p>قبل أن يتمكن تطبيقك من إصدار tokens عبر منح كلمة المرور، ستحتاج إلى إنشاء عميل (client) لمنح كلمة المرور. ويمكنك ذلك باستخدام أمر Artisan المسمّى <code dir="ltr">passport:client</code> مع الخيار <code dir="ltr">--password</code>.</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> passport:client</span><span class="k1"> --password</span></span></code></pre></div>
 
-<h3 id="requesting-password-grant-tokens">طلب الرموز<a class="anchor" href="#requesting-password-grant-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بعد تفعيل نوع المنح وإنشاء عميل لمنح كلمة المرور، يمكنك طلب رمز وصول بإرسال طلب <code dir="ltr">POST</code> إلى المسار <code dir="ltr">/oauth/token</code> مع البريد الإلكتروني للمستخدم وكلمة مروره. تذكّر أن Passport يسجّل هذا المسار بالفعل، فلا حاجة إلى تعريفه يدويًا. وإذا نجح الطلب، فستتلقى <code dir="ltr">access_token</code> و<code dir="ltr">refresh_token</code> في استجابة JSON من الخادم:</p>
+<h3 id="requesting-password-grant-tokens">طلب الـ tokens<a class="anchor" href="#requesting-password-grant-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد تفعيل نوع المنح وإنشاء عميل (client) لمنح كلمة المرور، يمكنك طلب access token بإرسال طلب (request) <code dir="ltr">POST</code> إلى الـ route <code dir="ltr">/oauth/token</code> مع البريد الإلكتروني للمستخدم وكلمة مروره. تذكّر أن Passport يسجّل هذا الـ route بالفعل، فلا حاجة إلى تعريفه يدويًا. وإذا نجح الطلب، فستتلقى <code dir="ltr">access_token</code> و<code dir="ltr">refresh_token</code> في استجابة (response) JSON من الخادم (server):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">asForm</span><span class="k2">()</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'https://passport-app.test/oauth/token'</span><span class="k2">, [</span></span>
@@ -672,11 +672,11 @@
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">json</span><span class="k2">();</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>تذكّر أن رموز الوصول طويلة الأمد افتراضيًا. ومع ذلك، يمكنك <a href="#configuration">ضبط أقصى مدة صلاحية لرمز الوصول</a> إذا لزم الأمر.</p>
+<p>تذكّر أن الـ access tokens طويلة الأمد افتراضيًا. ومع ذلك، يمكنك <a href="#configuration">ضبط أقصى مدة صلاحية للـ access token</a> إذا لزم الأمر.</p>
 </div>
 
-<h3 id="requesting-all-scopes">طلب جميع النطاقات<a class="anchor" href="#requesting-all-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند استخدام منح كلمة المرور أو منح بيانات اعتماد العميل، قد ترغب في تفويض الرمز لجميع النطاقات التي يدعمها تطبيقك. ويمكنك ذلك بطلب النطاق <code dir="ltr">*</code>. وإذا طلبت النطاق <code dir="ltr">*</code>، فسيُرجع التابع <code dir="ltr">can</code> في نسخة الرمز القيمة <code dir="ltr">true</code> دائمًا. ولا يمكن إسناد هذا النطاق إلا إلى رمز صادر عبر منح <code dir="ltr">password</code> أو <code dir="ltr">client_credentials</code>:</p>
+<h3 id="requesting-all-scopes">طلب جميع الـ scopes<a class="anchor" href="#requesting-all-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند استخدام منح كلمة المرور أو منح بيانات اعتماد العميل (client)، قد ترغب في تفويض (authorization) الـ token لجميع الـ scopes التي يدعمها تطبيقك. ويمكنك ذلك بطلب الـ scope <code dir="ltr">*</code>. وإذا طلبت الـ scope <code dir="ltr">*</code>، فستُرجع الدالة <code dir="ltr">can</code> في نسخة (instance) الـ token القيمة <code dir="ltr">true</code> دائمًا. ولا يمكن إسناد هذا الـ scope إلا إلى token صادر عبر منح <code dir="ltr">password</code> أو <code dir="ltr">client_credentials</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">asForm</span><span class="k2">()</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'https://passport-app.test/oauth/token'</span><span class="k2">, [</span></span>
@@ -688,11 +688,11 @@
 <span class="line"><span class="k4">    'scope'</span><span class="k0"> =></span><span class="k4"> '*'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]);</span></span></code></pre></div>
 
-<h3 id="customizing-the-user-provider">تخصيص مزوّد المستخدمين<a class="anchor" href="#customizing-the-user-provider" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كان تطبيقك يستخدم أكثر من <a href="/php-docs-ar/docs/authentication/#introduction">مزوّد مستخدمين للمصادقة</a>، فيمكنك تحديد مزوّد المستخدمين الذي يستخدمه عميل منح كلمة المرور بتمرير الخيار <code dir="ltr">--provider</code> عند إنشاء العميل عبر الأمر <code dir="ltr">artisan passport:client --password</code>. ويجب أن يطابق اسم المزوّد المحدد مزوّدًا صالحًا معرَّفًا في ملف إعدادات تطبيقك <code dir="ltr">config/auth.php</code>. وبعد ذلك يمكنك <a href="#multiple-authentication-guards">حماية مسارك باستخدام برمجية وسيطة (middleware)</a> لضمان ألّا يُفوَّض إلا المستخدمون التابعون للمزوّد المحدد في الحارس.</p>
+<h3 id="customizing-the-user-provider">تخصيص الـ user provider<a class="anchor" href="#customizing-the-user-provider" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان تطبيقك يستخدم أكثر من <a href="/php-docs-ar/docs/authentication/#introduction">user provider للمصادقة (authentication)</a>، فيمكنك تحديد الـ user provider الذي يستخدمه عميل (client) منح كلمة المرور بتمرير الخيار <code dir="ltr">--provider</code> عند إنشاء العميل عبر الأمر <code dir="ltr">artisan passport:client --password</code>. ويجب أن يطابق اسم الـ provider المحدد provider صالحًا معرَّفًا في ملف إعدادات تطبيقك <code dir="ltr">config/auth.php</code>. وبعد ذلك يمكنك <a href="#multiple-authentication-guards">حماية الـ route باستخدام الـ middleware</a> لضمان ألّا يُفوَّض إلا المستخدمون التابعون للـ provider المحدد في الـ guard.</p>
 
 <h3 id="customizing-the-username-field">تخصيص حقل اسم المستخدم<a class="anchor" href="#customizing-the-username-field" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند المصادقة باستخدام منح كلمة المرور، يستخدم Passport السمة <code dir="ltr">email</code> في نموذجك القابل للمصادقة بوصفها «اسم المستخدم». ومع ذلك، يمكنك تخصيص هذا السلوك بتعريف التابع <code dir="ltr">findForPassport</code> في نموذجك:</p>
+<p>عند المصادقة (authentication) باستخدام منح كلمة المرور، يستخدم Passport السمة <code dir="ltr">email</code> في الـ model القابل للمصادقة بوصفها «اسم المستخدم». ومع ذلك، يمكنك تخصيص هذا السلوك بتعريف الدالة <code dir="ltr">findForPassport</code> في الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -717,7 +717,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="customizing-the-password-validation">تخصيص التحقق من كلمة المرور<a class="anchor" href="#customizing-the-password-validation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند المصادقة باستخدام منح كلمة المرور، يستخدم Passport السمة <code dir="ltr">password</code> في نموذجك للتحقق من كلمة المرور المعطاة. وإذا لم تكن لنموذجك السمة <code dir="ltr">password</code> أو أردت تخصيص منطق التحقق من كلمة المرور، فيمكنك تعريف التابع <code dir="ltr">validateForPassportPasswordGrant</code> في نموذجك:</p>
+<p>عند المصادقة (authentication) باستخدام منح كلمة المرور، يستخدم Passport السمة <code dir="ltr">password</code> في الـ model للتحقق (validation) من كلمة المرور المعطاة. وإذا لم يكن لدى الـ model السمة <code dir="ltr">password</code> أو أردت تخصيص منطق التحقق من كلمة المرور، فيمكنك تعريف الدالة <code dir="ltr">validateForPassportPasswordGrant</code> في الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -741,11 +741,11 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="implicit-grant">المنح الضمني (Implicit Grant)<a class="anchor" href="#implicit-grant" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="implicit-grant">المنح الضمني<a class="anchor" href="#implicit-grant" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>لم نعد نوصي باستخدام رموز المنح الضمني. وبدلًا من ذلك، اختر <a href="https://oauth2.thephpleague.com/authorization-server/which-grant/">نوع منح يوصي به خادم OAuth2 حاليًا</a>.</p>
+<p>لم نعد نوصي باستخدام الـ tokens الخاصة بالمنح الضمني. وبدلًا من ذلك، اختر <a href="https://oauth2.thephpleague.com/authorization-server/which-grant/">نوع منح يوصي به خادم (server) OAuth2 حاليًا</a>.</p>
 </div>
-<p>المنح الضمني يشبه منح رمز التفويض، لكن الرمز يُعاد إلى العميل دون استبدال رمز تفويض. ويُستخدم هذا النوع من المنح غالبًا في تطبيقات JavaScript أو تطبيقات الجوال التي لا يمكن فيها تخزين بيانات اعتماد العميل بأمان. ولتفعيل هذا النوع، استدعِ التابع <code dir="ltr">enableImplicitGrant</code> في التابع <code dir="ltr">boot</code> من الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<p>المنح الضمني يشبه منح رمز التفويض (authorization)، لكن الـ token يُعاد إلى العميل (client) دون استبدال رمز تفويض. ويُستخدم هذا النوع من المنح غالبًا في تطبيقات JavaScript أو تطبيقات الجوال التي لا يمكن فيها تخزين بيانات اعتماد العميل بأمان. ولتفعيل هذا النوع، استدعِ الدالة <code dir="ltr">enableImplicitGrant</code> في الدالة <code dir="ltr">boot</code> من الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -753,9 +753,9 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    Passport</span><span class="k0">::</span><span class="k3">enableImplicitGrant</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>قبل أن يتمكن تطبيقك من إصدار رموز عبر المنح الضمني، ستحتاج إلى إنشاء عميل للمنح الضمني. ويمكنك ذلك باستخدام أمر Artisan المسمّى <code dir="ltr">passport:client</code> مع الخيار <code dir="ltr">--implicit</code>.</p>
+<p>قبل أن يتمكن تطبيقك من إصدار tokens عبر المنح الضمني، ستحتاج إلى إنشاء عميل للمنح الضمني. ويمكنك ذلك باستخدام أمر Artisan المسمّى <code dir="ltr">passport:client</code> مع الخيار <code dir="ltr">--implicit</code>.</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> passport:client</span><span class="k1"> --implicit</span></span></code></pre></div>
-<p>بعد تفعيل نوع المنح وإنشاء عميل ضمني، يمكن للمطورين استخدام معرّف العميل لطلب رمز وصول من تطبيقك. ويجب أن يرسل التطبيق المستهلك طلب إعادة توجيه إلى المسار <code dir="ltr">/oauth/authorize</code> في تطبيقك على النحو التالي:</p>
+<p>بعد تفعيل نوع المنح وإنشاء عميل ضمني، يمكن للمطورين استخدام معرّف العميل لطلب access token من تطبيقك. ويجب أن يرسل التطبيق المستهلك طلب (request) redirect إلى الـ route <code dir="ltr">/oauth/authorize</code> في تطبيقك على النحو التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/redirect'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
@@ -773,29 +773,29 @@
 <span class="line"><span class="k0">    return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'https://passport-app.test/oauth/authorize?'</span><span class="k0">.</span><span class="k2">$query);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>تذكّر أن Passport يعرّف المسار <code dir="ltr">/oauth/authorize</code> بالفعل، فلا حاجة إلى تعريفه يدويًا.</p>
+<p>تذكّر أن Passport يعرّف الـ route <code dir="ltr">/oauth/authorize</code> بالفعل، فلا حاجة إلى تعريفه يدويًا.</p>
 </div>
 
-<h2 id="client-credentials-grant">منح بيانات اعتماد العميل (Client Credentials Grant)<a class="anchor" href="#client-credentials-grant" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يناسب منح بيانات اعتماد العميل المصادقة بين الآلات (machine-to-machine). فمثلًا، يمكنك استخدام هذا النوع من المنح في مهمة مجدولة تنفّذ مهام صيانة عبر واجهة API.</p>
-<p>قبل أن يتمكن تطبيقك من إصدار رموز عبر منح بيانات اعتماد العميل، ستحتاج إلى إنشاء عميل لهذا النوع من المنح. ويمكنك ذلك باستخدام الخيار <code dir="ltr">--client</code> في أمر Artisan المسمّى <code dir="ltr">passport:client</code>:</p>
+<h2 id="client-credentials-grant">منح بيانات اعتماد العميل<a class="anchor" href="#client-credentials-grant" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يناسب منح بيانات اعتماد العميل (client) المصادقة (authentication) بين الآلات (machine-to-machine). فمثلًا، يمكنك استخدام هذا النوع من المنح في scheduled job ينفّذ مهام صيانة عبر الـ API.</p>
+<p>قبل أن يتمكن تطبيقك من إصدار tokens عبر منح بيانات اعتماد العميل، ستحتاج إلى إنشاء عميل لهذا النوع من المنح. ويمكنك ذلك باستخدام الخيار <code dir="ltr">--client</code> في أمر Artisan المسمّى <code dir="ltr">passport:client</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> passport:client</span><span class="k1"> --client</span></span></code></pre></div>
-<p>بعد ذلك، أسند البرمجية الوسيطة <code dir="ltr">Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner</code> إلى مسار:</p>
+<p>بعد ذلك، أسند الـ middleware <code dir="ltr">Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner</code> إلى route:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/orders'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
 <span class="line"><span class="k5">    // Access token is valid and the client is resource owner...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k1">EnsureClientIsResourceOwner</span><span class="k0">::class</span><span class="k2">);</span></span></code></pre></div>
-<p>ولتقييد الوصول إلى المسار بنطاقات محددة، يمكنك تمرير قائمة بالنطاقات المطلوبة إلى التابع <code dir="ltr">using</code>:</p>
+<p>ولتقييد الوصول إلى الـ route بـ scopes محددة، يمكنك تمرير قائمة بالـ scopes المطلوبة إلى الدالة <code dir="ltr">using</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/orders'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
 <span class="line"><span class="k5">    // Access token is valid, the client is resource owner, and has both "servers:read" and "servers:create" scopes...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k1">EnsureClientIsResourceOwner</span><span class="k0">::</span><span class="k3">using</span><span class="k2">(</span><span class="k4">'servers:read'</span><span class="k2">, </span><span class="k4">'servers:create'</span><span class="k2">));</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يضبط <a href="https://oauth2.thephpleague.com/database-setup/#:~:text=Please%20note%20that,the%20bearer%20token.">خادم OAuth2 الذي يعتمد عليه Passport</a> المطالبة <code dir="ltr">sub</code> في الرمز على معرّف العميل في رموز بيانات اعتماد العميل. وافتراضيًا يستخدم Passport معرّفات UUID للعملاء، فلا يمكن أن تتعارض مع المفتاح الأساسي للمستخدم حين يكون عددًا صحيحًا. لكن إذا ضبطت <code dir="ltr">Passport::$clientUuids</code> على <code dir="ltr">false</code>، فقد يؤدي رمز بيانات اعتماد العميل عن غير قصد إلى جلب مستخدم يطابق معرّفه معرّف العميل. وفي هذه الحالات، لا يمكن لاستخدام هذه البرمجية الوسيطة أن يضمن أن الرمز الوارد هو رمز بيانات اعتماد عميل.</p>
+<p>يضبط <a href="https://oauth2.thephpleague.com/database-setup/#:~:text=Please%20note%20that,the%20bearer%20token.">خادم (server) OAuth2 الذي يعتمد عليه Passport</a> المطالبة <code dir="ltr">sub</code> في الـ token على معرّف العميل في الـ tokens الخاصة ببيانات اعتماد العميل. وافتراضيًا يستخدم Passport معرّفات UUID للعملاء، فلا يمكن أن تتعارض مع المفتاح الأساسي (primary key) للمستخدم حين يكون عددًا صحيحًا (integer). لكن إذا ضبطت <code dir="ltr">Passport::$clientUuids</code> على <code dir="ltr">false</code>، فقد يؤدي token بيانات اعتماد العميل عن غير قصد إلى جلب مستخدم يطابق معرّفه معرّف العميل. وفي هذه الحالات، لا يمكن لاستخدام هذا الـ middleware أن يضمن أن الـ token الوارد هو token بيانات اعتماد عميل.</p>
 </div>
 
-<h3 id="retrieving-tokens">جلب الرموز<a class="anchor" href="#retrieving-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لجلب رمز باستخدام نوع المنح هذا، أرسل طلبًا إلى نقطة النهاية <code dir="ltr">oauth/token</code>:</p>
+<h3 id="retrieving-tokens">جلب الـ tokens<a class="anchor" href="#retrieving-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لجلب token باستخدام نوع المنح هذا، أرسل طلبًا (request) إلى الـ endpoint <code dir="ltr">oauth/token</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">asForm</span><span class="k2">()</span><span class="k0">-></span><span class="k3">post</span><span class="k2">(</span><span class="k4">'https://passport-app.test/oauth/token'</span><span class="k2">, [</span></span>
@@ -807,21 +807,21 @@
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">json</span><span class="k2">()[</span><span class="k4">'access_token'</span><span class="k2">];</span></span></code></pre></div>
 
-<h2 id="personal-access-tokens">رموز الوصول الشخصية<a class="anchor" href="#personal-access-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>قد يرغب مستخدموك أحيانًا في إصدار رموز وصول لأنفسهم دون المرور بتدفق إعادة التوجيه المعتاد لرمز التفويض. والسماح للمستخدمين بإصدار رموز لأنفسهم عبر واجهة المستخدم في تطبيقك قد يفيدهم في تجربة واجهة API الخاصة بك، وقد يكون أيضًا أسلوبًا أبسط لإصدار رموز الوصول عمومًا.</p>
+<h2 id="personal-access-tokens">الـ personal access tokens<a class="anchor" href="#personal-access-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>قد يرغب مستخدموك أحيانًا في إصدار access tokens لأنفسهم دون المرور بتدفق الـ redirect المعتاد لرمز التفويض (authorization). والسماح للمستخدمين بإصدار tokens لأنفسهم عبر واجهة المستخدم في تطبيقك قد يفيدهم في تجربة الـ API، وقد يكون أيضًا أسلوبًا أبسط لإصدار الـ access tokens عمومًا.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>إذا كان تطبيقك يستخدم Passport بصورة أساسية لإصدار رموز الوصول الشخصية، ففكّر في استخدام <a href="/php-docs-ar/docs/sanctum/" dir="ltr">Laravel Sanctum</a>، وهي مكتبة Laravel الرسمية الخفيفة لإصدار رموز الوصول إلى API.</p>
+<p>إذا كان تطبيقك يستخدم Passport بصورة أساسية لإصدار personal access tokens، ففكّر في استخدام <a href="/php-docs-ar/docs/sanctum/" dir="ltr">Laravel Sanctum</a>، وهي مكتبة Laravel الرسمية الخفيفة لإصدار API access tokens.</p>
 </div>
 
 <h3 id="creating-a-personal-access-client">إنشاء عميل وصول شخصي<a class="anchor" href="#creating-a-personal-access-client" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قبل أن يتمكن تطبيقك من إصدار رموز وصول شخصية، ستحتاج إلى إنشاء عميل وصول شخصي. ويمكنك ذلك بتنفيذ أمر Artisan المسمّى <code dir="ltr">passport:client</code> مع الخيار <code dir="ltr">--personal</code>. وإذا كنت قد شغّلت الأمر <code dir="ltr">passport:install</code> بالفعل، فلا حاجة إلى تشغيل هذا الأمر:</p>
+<p>قبل أن يتمكن تطبيقك من إصدار personal access tokens، ستحتاج إلى إنشاء عميل (client) وصول شخصي. ويمكنك ذلك بتنفيذ أمر Artisan المسمّى <code dir="ltr">passport:client</code> مع الخيار <code dir="ltr">--personal</code>. وإذا كنت قد شغّلت الأمر <code dir="ltr">passport:install</code> بالفعل، فلا حاجة إلى تشغيل هذا الأمر:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> passport:client</span><span class="k1"> --personal</span></span></code></pre></div>
 
-<h3 id="customizing-the-user-provider-for-pat">تخصيص مزوّد المستخدمين<a class="anchor" href="#customizing-the-user-provider-for-pat" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كان تطبيقك يستخدم أكثر من <a href="/php-docs-ar/docs/authentication/#introduction">مزوّد مستخدمين للمصادقة</a>، فيمكنك تحديد مزوّد المستخدمين الذي يستخدمه عميل منح الوصول الشخصي بتمرير الخيار <code dir="ltr">--provider</code> عند إنشاء العميل عبر الأمر <code dir="ltr">artisan passport:client --personal</code>. ويجب أن يطابق اسم المزوّد المحدد مزوّدًا صالحًا معرَّفًا في ملف إعدادات تطبيقك <code dir="ltr">config/auth.php</code>. وبعد ذلك يمكنك <a href="#multiple-authentication-guards">حماية مسارك باستخدام برمجية وسيطة</a> لضمان ألّا يُفوَّض إلا المستخدمون التابعون للمزوّد المحدد في الحارس.</p>
+<h3 id="customizing-the-user-provider-for-pat">تخصيص الـ user provider<a class="anchor" href="#customizing-the-user-provider-for-pat" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان تطبيقك يستخدم أكثر من <a href="/php-docs-ar/docs/authentication/#introduction">user provider للمصادقة (authentication)</a>، فيمكنك تحديد الـ user provider الذي يستخدمه عميل (client) منح الوصول الشخصي بتمرير الخيار <code dir="ltr">--provider</code> عند إنشاء العميل عبر الأمر <code dir="ltr">artisan passport:client --personal</code>. ويجب أن يطابق اسم الـ provider المحدد provider صالحًا معرَّفًا في ملف إعدادات تطبيقك <code dir="ltr">config/auth.php</code>. وبعد ذلك يمكنك <a href="#multiple-authentication-guards">حماية الـ route باستخدام الـ middleware</a> لضمان ألّا يُفوَّض إلا المستخدمون التابعون للـ provider المحدد في الـ guard.</p>
 
-<h3 id="managing-personal-access-tokens">إدارة رموز الوصول الشخصية<a class="anchor" href="#managing-personal-access-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بعد إنشاء عميل وصول شخصي، يمكنك إصدار رموز لمستخدم معيّن باستخدام التابع <code dir="ltr">createToken</code> في نسخة النموذج <code dir="ltr">App\Models\User</code>. يقبل التابع <code dir="ltr">createToken</code> اسم الرمز وسيطًا أول، ومصفوفة اختيارية من <a href="#token-scopes">النطاقات</a> وسيطًا ثانيًا:</p>
+<h3 id="managing-personal-access-tokens">إدارة الـ personal access tokens<a class="anchor" href="#managing-personal-access-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد إنشاء عميل (client) وصول شخصي، يمكنك إصدار tokens لمستخدم معيّن باستخدام الدالة <code dir="ltr">createToken</code> في نسخة (instance) الـ model <code dir="ltr">App\Models\User</code>. تقبل الدالة <code dir="ltr">createToken</code> اسم الـ token وسيطًا (argument) أول، ومصفوفة (array) اختيارية من <a href="#token-scopes">الـ scopes</a> وسيطًا ثانيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Date</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Token</span><span class="k2">;</span></span>
@@ -845,19 +845,19 @@
 <span class="line"><span class="k0">    -></span><span class="k3">get</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">filter</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Token</span><span class="k2"> $token) => $token</span><span class="k0">-></span><span class="k2">client</span><span class="k0">-></span><span class="k3">hasGrantType</span><span class="k2">(</span><span class="k4">'personal_access'</span><span class="k2">));</span></span></code></pre></div>
 
-<h2 id="protecting-routes">حماية المسارات<a class="anchor" href="#protecting-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="protecting-routes">حماية الـ routes<a class="anchor" href="#protecting-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h3 id="via-middleware">عبر البرمجية الوسيطة<a class="anchor" href="#via-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتضمن Passport <a href="/php-docs-ar/docs/authentication/#adding-custom-guards">حارس مصادقة</a> يتحقق من رموز الوصول في الطلبات الواردة. وبعد ضبط الحارس <code dir="ltr">api</code> على استخدام المشغّل <code dir="ltr">passport</code>، لا تحتاج إلا إلى تحديد البرمجية الوسيطة <code dir="ltr">auth:api</code> على أي مسارات تتطلب رمز وصول صالحًا:</p>
+<h3 id="via-middleware">عبر الـ middleware<a class="anchor" href="#via-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتضمن Passport <a href="/php-docs-ar/docs/authentication/#adding-custom-guards">guard للمصادقة (authentication)</a> يتحقق من الـ access tokens في الطلبات (request) الواردة. وبعد ضبط الـ guard <code dir="ltr">api</code> على استخدام الـ driver <code dir="ltr">passport</code>، لا تحتاج إلا إلى تحديد الـ middleware <code dir="ltr">auth:api</code> على أي routes تتطلب access token صالحًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // Only API authenticated users may access this route...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'auth:api'</span><span class="k2">);</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>إذا كنت تستخدم <a href="#client-credentials-grant">منح بيانات اعتماد العميل</a>، فعليك استخدام <a href="#client-credentials-grant">البرمجية الوسيطة <code dir="ltr">Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner</code></a> لحماية مساراتك بدلًا من البرمجية الوسيطة <code dir="ltr">auth:api</code>.</p>
+<p>إذا كنت تستخدم <a href="#client-credentials-grant">منح بيانات اعتماد العميل (client)</a>، فعليك استخدام <a href="#client-credentials-grant">الـ middleware <code dir="ltr">Laravel\Passport\Http\Middleware\EnsureClientIsResourceOwner</code></a> لحماية الـ routes بدلًا من الـ middleware <code dir="ltr">auth:api</code>.</p>
 </div>
 
-<h4 id="multiple-authentication-guards">حرّاس مصادقة متعددون<a class="anchor" href="#multiple-authentication-guards" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كان تطبيقك يصادق أنواعًا مختلفة من المستخدمين قد تستخدم نماذج Eloquent مختلفة تمامًا، فستحتاج غالبًا إلى تعريف إعدادات حارس لكل نوع من مزوّدي المستخدمين في تطبيقك. وهذا يتيح لك حماية الطلبات الموجّهة إلى مزوّدي مستخدمين محددين. فمثلًا، بافتراض إعدادات الحارس التالية في ملف الإعدادات <code dir="ltr">config/auth.php</code>:</p>
+<h4 id="multiple-authentication-guards">عدة guards للمصادقة<a class="anchor" href="#multiple-authentication-guards" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان تطبيقك يصادق أنواعًا مختلفة من المستخدمين قد تستخدم models Eloquent مختلفة تمامًا، فستحتاج غالبًا إلى تعريف إعدادات guard لكل نوع من الـ user providers في تطبيقك. وهذا يتيح لك حماية الطلبات (request) الموجّهة إلى user providers محددة. فمثلًا، بافتراض إعدادات الـ guard التالية في ملف الإعدادات <code dir="ltr">config/auth.php</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'guards'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'api'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'driver'</span><span class="k0"> =></span><span class="k4"> 'passport'</span><span class="k2">,</span></span>
@@ -869,16 +869,16 @@
 <span class="line"><span class="k4">        'provider'</span><span class="k0"> =></span><span class="k4"> 'customers'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>سيستخدم المسار التالي الحارس <code dir="ltr">api-customers</code>، الذي يستخدم مزوّد المستخدمين <code dir="ltr">customers</code>، لمصادقة الطلبات الواردة:</p>
+<p>سيستخدم الـ route التالي الـ guard <code dir="ltr">api-customers</code>، الذي يستخدم الـ user provider <code dir="ltr">customers</code>، لمصادقة (authentication) الطلبات الواردة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/customer'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'auth:api-customers'</span><span class="k2">);</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>لمزيد من المعلومات عن استخدام عدة مزوّدي مستخدمين مع Passport، راجع <a href="#customizing-the-user-provider-for-pat">توثيق رموز الوصول الشخصية</a> و<a href="#customizing-the-user-provider">توثيق منح كلمة المرور</a>.</p>
+<p>لمزيد من المعلومات عن استخدام عدة user providers مع Passport، راجع <a href="#customizing-the-user-provider-for-pat">توثيق الـ personal access tokens</a> و<a href="#customizing-the-user-provider">توثيق منح كلمة المرور</a>.</p>
 </div>
 
-<h3 id="passing-the-access-token">تمرير رمز الوصول<a class="anchor" href="#passing-the-access-token" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند استدعاء المسارات التي يحميها Passport، يجب أن يحدد مستهلكو واجهة API في تطبيقك رمز الوصول بوصفه رمز <code dir="ltr">Bearer</code> في ترويسة <code dir="ltr">Authorization</code> لطلبهم. فمثلًا، عند استخدام الواجهة الساكنة (facade) المسمّاة <code dir="ltr">Http</code>:</p>
+<h3 id="passing-the-access-token">تمرير الـ access token<a class="anchor" href="#passing-the-access-token" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند استدعاء الـ routes التي يحميها Passport، يجب أن يحدد مستهلكو الـ API في تطبيقك الـ access token بوصفه <code dir="ltr">Bearer</code> token في الـ header <code dir="ltr">Authorization</code> لطلبهم (request). فمثلًا، عند استخدام الـ facade <code dir="ltr">Http</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Http</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$response </span><span class="k0">=</span><span class="k1"> Http</span><span class="k0">::</span><span class="k3">withHeaders</span><span class="k2">([</span></span>
@@ -888,11 +888,11 @@
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k2"> $response</span><span class="k0">-></span><span class="k3">json</span><span class="k2">();</span></span></code></pre></div>
 
-<h2 id="token-scopes">نطاقات الرموز<a class="anchor" href="#token-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>تتيح النطاقات (scopes) لعملاء API طلب مجموعة محددة من الصلاحيات عند طلب التفويض بالوصول إلى حساب. فمثلًا، إذا كنت تبني تطبيق تجارة إلكترونية، فلن يحتاج جميع مستهلكي API إلى القدرة على تقديم طلبات الشراء. وبدلًا من ذلك، يمكنك السماح للمستهلكين بطلب التفويض بالوصول إلى حالات شحن طلبات الشراء فقط. وبعبارة أخرى، تتيح النطاقات لمستخدمي تطبيقك تقييد الإجراءات التي يمكن لتطبيق طرف ثالث تنفيذها نيابةً عنهم.</p>
+<h2 id="token-scopes">الـ token scopes<a class="anchor" href="#token-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تتيح الـ scopes لعملاء (client) الـ API طلب مجموعة محددة من الصلاحيات (permission) عند طلب التفويض (authorization) بالوصول إلى حساب. فمثلًا، إذا كنت تبني تطبيق تجارة إلكترونية، فلن يحتاج جميع مستهلكي الـ API إلى القدرة على تقديم طلبات الشراء. وبدلًا من ذلك، يمكنك السماح للمستهلكين بطلب التفويض بالوصول إلى حالات شحن طلبات الشراء فقط. وبعبارة أخرى، تتيح الـ scopes لمستخدمي تطبيقك تقييد الإجراءات التي يمكن لتطبيق طرف ثالث تنفيذها نيابةً عنهم.</p>
 
-<h3 id="defining-scopes">تعريف النطاقات<a class="anchor" href="#defining-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك تعريف نطاقات واجهة API الخاصة بك باستخدام التابع <code dir="ltr">Passport::tokensCan</code> في التابع <code dir="ltr">boot</code> من الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك. يقبل التابع <code dir="ltr">tokensCan</code> مصفوفة من أسماء النطاقات وأوصافها. ويمكن أن يكون وصف النطاق أي نص تريده، وسيُعرض للمستخدمين في شاشة الموافقة على التفويض:</p>
+<h3 id="defining-scopes">تعريف الـ scopes<a class="anchor" href="#defining-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تعريف الـ scopes الخاصة بالـ API لديك باستخدام الدالة <code dir="ltr">Passport::tokensCan</code> في الدالة <code dir="ltr">boot</code> من الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك. تقبل الدالة <code dir="ltr">tokensCan</code> مصفوفة (array) من أسماء الـ scopes وأوصافها. ويمكن أن يكون وصف الـ scope أي نص تريده، وسيُعرض للمستخدمين في شاشة الموافقة على التفويض (authorization):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -905,8 +905,8 @@
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="default-scope">النطاق الافتراضي<a class="anchor" href="#default-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا لم يطلب العميل أي نطاقات محددة، فيمكنك ضبط خادم Passport ليلحق نطاقات افتراضية بالرمز باستخدام التابع <code dir="ltr">defaultScopes</code>. وينبغي عادةً أن تستدعي هذا التابع من التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<h3 id="default-scope">الـ scope الافتراضي<a class="anchor" href="#default-scope" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا لم يطلب العميل (client) أي scopes محددة، فيمكنك ضبط خادم (server) Passport ليلحق scopes افتراضية بالـ token باستخدام الدالة <code dir="ltr">defaultScopes</code>. وينبغي عادةً أن تستدعي هذه الدالة من الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Passport</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Passport</span><span class="k0">::</span><span class="k3">tokensCan</span><span class="k2">([</span></span>
@@ -920,10 +920,10 @@
 <span class="line"><span class="k4">    'orders:create'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]);</span></span></code></pre></div>
 
-<h3 id="assigning-scopes-to-tokens">إسناد النطاقات إلى الرموز<a class="anchor" href="#assigning-scopes-to-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<h3 id="assigning-scopes-to-tokens">إسناد الـ scopes إلى الـ tokens<a class="anchor" href="#assigning-scopes-to-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="when-requesting-authorization-codes">عند طلب رموز التفويض<a class="anchor" href="#when-requesting-authorization-codes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند طلب رمز وصول باستخدام منح رمز التفويض، يجب على المستهلكين تحديد النطاقات التي يريدونها في معامل سلسلة الاستعلام <code dir="ltr">scope</code>. ويجب أن يكون المعامل <code dir="ltr">scope</code> قائمة نطاقات مفصولة بمسافات:</p>
+<p>عند طلب access token باستخدام منح رمز التفويض (authorization)، يجب على المستهلكين تحديد الـ scopes التي يريدونها في معامل (parameter) الـ query string <code dir="ltr">scope</code>. ويجب أن يكون المعامل <code dir="ltr">scope</code> قائمة scopes مفصولة بمسافات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/redirect'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k2">    $query </span><span class="k0">=</span><span class="k1"> http_build_query</span><span class="k2">([</span></span>
 <span class="line"><span class="k4">        'client_id'</span><span class="k0"> =></span><span class="k4"> 'your-client-id'</span><span class="k2">,</span></span>
@@ -935,31 +935,31 @@
 <span class="line"><span class="k0">    return</span><span class="k3"> redirect</span><span class="k2">(</span><span class="k4">'https://passport-app.test/oauth/authorize?'</span><span class="k0">.</span><span class="k2">$query);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h4 id="when-issuing-personal-access-tokens">عند إصدار رموز الوصول الشخصية<a class="anchor" href="#when-issuing-personal-access-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كنت تصدر رموز وصول شخصية باستخدام التابع <code dir="ltr">createToken</code> في النموذج <code dir="ltr">App\Models\User</code>، فيمكنك تمرير مصفوفة النطاقات المطلوبة وسيطًا ثانيًا إلى التابع:</p>
+<h4 id="when-issuing-personal-access-tokens">عند إصدار الـ personal access tokens<a class="anchor" href="#when-issuing-personal-access-tokens" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كنت تصدر personal access tokens باستخدام الدالة <code dir="ltr">createToken</code> في الـ model <code dir="ltr">App\Models\User</code>، فيمكنك تمرير مصفوفة (array) الـ scopes المطلوبة وسيطًا (argument) ثانيًا إلى الدالة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$token </span><span class="k0">=</span><span class="k2"> $user</span><span class="k0">-></span><span class="k3">createToken</span><span class="k2">(</span><span class="k4">'My Token'</span><span class="k2">, [</span><span class="k4">'orders:create'</span><span class="k2">])</span><span class="k0">-></span><span class="k2">accessToken;</span></span></code></pre></div>
 
-<h3 id="checking-scopes">فحص النطاقات<a class="anchor" href="#checking-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتضمن Passport برمجيتين وسيطتين يمكن استخدامهما للتحقق من أن الطلب الوارد مصادَق عليه برمز مُنح نطاقًا معيّنًا.</p>
+<h3 id="checking-scopes">فحص الـ scopes<a class="anchor" href="#checking-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتضمن Passport اثنين من الـ middleware يمكن استخدامها للتحقق من أن الطلب (request) الوارد مصادَق عليه بـ token مُنح scope معيّنًا.</p>
 
-<h4 id="check-for-all-scopes">التحقق من وجود جميع النطاقات<a class="anchor" href="#check-for-all-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن إسناد البرمجية الوسيطة <code dir="ltr">Laravel\Passport\Http\Middleware\CheckToken</code> إلى مسار للتحقق من أن رمز الوصول في الطلب الوارد يملك جميع النطاقات المذكورة:</p>
+<h4 id="check-for-all-scopes">التحقق من وجود جميع الـ scopes<a class="anchor" href="#check-for-all-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن إسناد الـ middleware <code dir="ltr">Laravel\Passport\Http\Middleware\CheckToken</code> إلى route للتحقق من أن الـ access token في الطلب (request) الوارد يملك جميع الـ scopes المذكورة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Http\Middleware\CheckToken</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/orders'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // Access token has both "orders:read" and "orders:create" scopes...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">([</span><span class="k4">'auth:api'</span><span class="k2">, </span><span class="k1">CheckToken</span><span class="k0">::</span><span class="k3">using</span><span class="k2">(</span><span class="k4">'orders:read'</span><span class="k2">, </span><span class="k4">'orders:create'</span><span class="k2">)]);</span></span></code></pre></div>
 
-<h4 id="check-for-any-scopes">التحقق من وجود أي من النطاقات<a class="anchor" href="#check-for-any-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن إسناد البرمجية الوسيطة <code dir="ltr">Laravel\Passport\Http\Middleware\CheckTokenForAnyScope</code> إلى مسار للتحقق من أن رمز الوصول في الطلب الوارد يملك <em>نطاقًا واحدًا على الأقل</em> من النطاقات المذكورة:</p>
+<h4 id="check-for-any-scopes">التحقق من وجود أي من الـ scopes<a class="anchor" href="#check-for-any-scopes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن إسناد الـ middleware <code dir="ltr">Laravel\Passport\Http\Middleware\CheckTokenForAnyScope</code> إلى route للتحقق من أن الـ access token في الطلب (request) الوارد يملك <em>scope واحدًا على الأقل</em> من الـ scopes المذكورة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Http\Middleware\CheckTokenForAnyScope</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/orders'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // Access token has either "orders:read" or "orders:create" scope...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">([</span><span class="k4">'auth:api'</span><span class="k2">, </span><span class="k1">CheckTokenForAnyScope</span><span class="k0">::</span><span class="k3">using</span><span class="k2">(</span><span class="k4">'orders:read'</span><span class="k2">, </span><span class="k4">'orders:create'</span><span class="k2">)]);</span></span></code></pre></div>
 
-<h4 id="scope-attributes">سمات النطاقات<a class="anchor" href="#scope-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كان تطبيقك يستخدم <a href="/php-docs-ar/docs/controllers/#middleware-attributes">سمات البرمجية الوسيطة في المتحكّمات</a>، فيمكنك استخدام سمة PHP (attribute) المسمّاة <code dir="ltr">Laravel\Passport\Attributes\AuthorizeToken</code> اختصارًا مناسبًا للبرمجية الوسيطة الخاصة بالنطاقات في Passport:</p>
+<h4 id="scope-attributes">سمات الـ scopes<a class="anchor" href="#scope-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان تطبيقك يستخدم <a href="/php-docs-ar/docs/controllers/#middleware-attributes">سمات (attribute) الـ middleware في الـ controllers</a>، فيمكنك استخدام سمة PHP المسمّاة <code dir="ltr">Laravel\Passport\Attributes\AuthorizeToken</code> اختصارًا مناسبًا للـ middleware الخاص بالـ scopes في Passport:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
@@ -981,10 +981,10 @@
 <span class="line"><span class="k5">        // Access token has both "orders:read" and "orders:create" scopes...</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>افتراضيًا، تتطلب السمة <code dir="ltr">AuthorizeToken</code> جميع النطاقات المعطاة. وإذا مررت <code dir="ltr">anyScope: true</code>، فسيُفوَّض الطلب عندما يملك الرمز نطاقًا واحدًا على الأقل من النطاقات المعطاة.</p>
+<p>افتراضيًا، تتطلب السمة <code dir="ltr">AuthorizeToken</code> جميع الـ scopes المعطاة. وإذا مررت <code dir="ltr">anyScope: true</code>، فسيُفوَّض الطلب (request) عندما يملك الـ token scope واحدًا على الأقل من الـ scopes المعطاة.</p>
 
-<h4 id="checking-scopes-on-a-token-instance">فحص النطاقات على نسخة رمز<a class="anchor" href="#checking-scopes-on-a-token-instance" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد أن يدخل تطبيقك طلبٌ مصادَق عليه برمز وصول، يظل بإمكانك التحقق مما إذا كان الرمز يملك نطاقًا معيّنًا باستخدام التابع <code dir="ltr">tokenCan</code> في نسخة <code dir="ltr">App\Models\User</code> المصادَق عليها:</p>
+<h4 id="checking-scopes-on-a-token-instance">فحص الـ scopes على نسخة token<a class="anchor" href="#checking-scopes-on-a-token-instance" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد أن يدخل تطبيقك طلبٌ (request) مصادَق عليه بـ access token، يظل بإمكانك التحقق مما إذا كان الـ token يملك scope معيّنًا باستخدام الدالة <code dir="ltr">tokenCan</code> في نسخة <code dir="ltr">App\Models\User</code> المصادَق عليها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/orders'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
@@ -993,21 +993,21 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h4 id="additional-scope-methods">توابع إضافية للنطاقات<a class="anchor" href="#additional-scope-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يُرجع التابع <code dir="ltr">scopeIds</code> مصفوفة بجميع المعرّفات / الأسماء المعرَّفة:</p>
+<h4 id="additional-scope-methods">دوال إضافية للـ scopes<a class="anchor" href="#additional-scope-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تُرجع الدالة <code dir="ltr">scopeIds</code> مصفوفة (array) بجميع المعرّفات / الأسماء المعرَّفة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Passport</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Passport</span><span class="k0">::</span><span class="k3">scopeIds</span><span class="k2">();</span></span></code></pre></div>
-<p>ويُرجع التابع <code dir="ltr">scopes</code> مصفوفة بجميع النطاقات المعرَّفة على هيئة نسخ من <code dir="ltr">Laravel\Passport\Scope</code>:</p>
+<p>وتُرجع الدالة <code dir="ltr">scopes</code> مصفوفة بجميع الـ scopes المعرَّفة على هيئة نسخ (instance) من <code dir="ltr">Laravel\Passport\Scope</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Passport</span><span class="k0">::</span><span class="k3">scopes</span><span class="k2">();</span></span></code></pre></div>
-<p>ويُرجع التابع <code dir="ltr">scopesFor</code> مصفوفة من نسخ <code dir="ltr">Laravel\Passport\Scope</code> المطابقة للمعرّفات / الأسماء المعطاة:</p>
+<p>وتُرجع الدالة <code dir="ltr">scopesFor</code> مصفوفة من نسخ <code dir="ltr">Laravel\Passport\Scope</code> المطابقة للمعرّفات / الأسماء المعطاة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Passport</span><span class="k0">::</span><span class="k3">scopesFor</span><span class="k2">([</span><span class="k4">'user:read'</span><span class="k2">, </span><span class="k4">'orders:create'</span><span class="k2">]);</span></span></code></pre></div>
-<p>ويمكنك معرفة ما إذا كان نطاق معيّن قد عُرّف باستخدام التابع <code dir="ltr">hasScope</code>:</p>
+<p>ويمكنك معرفة ما إذا كان scope معيّن قد عُرّف باستخدام الدالة <code dir="ltr">hasScope</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Passport</span><span class="k0">::</span><span class="k3">hasScope</span><span class="k2">(</span><span class="k4">'orders:create'</span><span class="k2">);</span></span></code></pre></div>
 
 <h2 id="spa-authentication">مصادقة SPA<a class="anchor" href="#spa-authentication" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>عند بناء واجهة API، قد يكون من المفيد جدًا أن تستهلك واجهتك من تطبيق JavaScript الخاص بك. فهذا الأسلوب في تطوير واجهات API يتيح لتطبيقك استهلاك الواجهة نفسها التي تشاركها مع العالم. ويمكن أن يستهلك هذه الواجهة كلٌّ من تطبيق الويب الخاص بك وتطبيقات الجوال وتطبيقات الأطراف الثالثة وأي حزم SDK قد تنشرها على مختلف مديري الحزم.</p>
-<p>عادةً، إذا أردت استهلاك واجهة API الخاصة بك من تطبيق JavaScript، فستحتاج إلى إرسال رمز وصول إلى التطبيق يدويًا وتمريره مع كل طلب يوجَّه إلى تطبيقك. لكن Passport يتضمن برمجية وسيطة يمكنها التعامل مع هذا نيابةً عنك. كل ما عليك فعله هو إلحاق البرمجية الوسيطة <code dir="ltr">CreateFreshApiToken</code> بمجموعة البرمجيات الوسيطة <code dir="ltr">web</code> في ملف <code dir="ltr">bootstrap/app.php</code> الخاص بتطبيقك:</p>
+<p>عند بناء الـ API، قد يكون من المفيد جدًا أن تستهلك الـ API الخاص بك من تطبيق JavaScript الخاص بك. فهذا الأسلوب في تطوير الـ APIs يتيح لتطبيقك استهلاك الـ API نفسه الذي تشاركه مع العالم. ويمكن أن يستهلك هذا الـ API كلٌّ من تطبيق الويب الخاص بك وتطبيقات الجوال وتطبيقات الأطراف الثالثة وأي SDKs قد تنشرها على مختلف الـ package managers.</p>
+<p>عادةً، إذا أردت استهلاك الـ API من تطبيق JavaScript، فستحتاج إلى إرسال access token إلى التطبيق يدويًا وتمريره مع كل طلب (request) يوجَّه إلى تطبيقك. لكن Passport يتضمن middleware يمكنه التعامل مع هذا نيابةً عنك. كل ما عليك فعله هو إلحاق الـ middleware <code dir="ltr">CreateFreshApiToken</code> بالـ middleware group <code dir="ltr">web</code> في ملف <code dir="ltr">bootstrap/app.php</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Http\Middleware\CreateFreshApiToken</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
@@ -1016,16 +1016,16 @@
 <span class="line"><span class="k2">    ]);</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يجب أن تتأكد من أن البرمجية الوسيطة <code dir="ltr">CreateFreshApiToken</code> هي آخر برمجية وسيطة مذكورة في مكدّس البرمجيات الوسيطة لديك.</p>
+<p>يجب أن تتأكد من أن الـ middleware <code dir="ltr">CreateFreshApiToken</code> هو آخر middleware مذكور في الـ stack لديك.</p>
 </div>
-<p>ستُلحق هذه البرمجية الوسيطة ملف تعريف ارتباط (cookie) باسم <code dir="ltr">laravel_token</code> باستجاباتك الصادرة. يحتوي هذا الملف على JWT مشفّر يستخدمه Passport لمصادقة طلبات API الواردة من تطبيق JavaScript الخاص بك. وتساوي مدة صلاحية JWT قيمة الإعداد <code dir="ltr">session.lifetime</code> لديك. والآن، بما أن المتصفح سيرسل ملف تعريف الارتباط تلقائيًا مع جميع الطلبات اللاحقة، فيمكنك إرسال طلبات إلى واجهة API الخاصة بتطبيقك دون تمرير رمز وصول صراحةً:</p>
+<p>سيُلحق هذا الـ middleware cookie باسم <code dir="ltr">laravel_token</code> باستجاباتك (response) الصادرة. يحتوي هذا الـ cookie على JWT مشفّر يستخدمه Passport لمصادقة (authentication) طلبات الـ API الواردة من تطبيق JavaScript الخاص بك. وتساوي مدة صلاحية JWT قيمة الإعداد <code dir="ltr">session.lifetime</code> لديك. والآن، بما أن المتصفح سيرسل الـ cookie تلقائيًا مع جميع الطلبات اللاحقة، فيمكنك إرسال طلبات إلى الـ API الخاص بتطبيقك دون تمرير access token صراحةً:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">axios.</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/api/user'</span><span class="k2">)</span></span>
 <span class="line"><span class="k2">    .</span><span class="k3">then</span><span class="k2">(</span><span class="k7">response</span><span class="k0"> =></span><span class="k2"> {</span></span>
 <span class="line"><span class="k2">        console.</span><span class="k3">log</span><span class="k2">(response.data);</span></span>
 <span class="line"><span class="k2">    });</span></span></code></pre></div>
 
-<h4 id="customizing-the-cookie-name">تخصيص اسم ملف تعريف الارتباط<a class="anchor" href="#customizing-the-cookie-name" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا لزم الأمر، يمكنك تخصيص اسم ملف تعريف الارتباط <code dir="ltr">laravel_token</code> باستخدام التابع <code dir="ltr">Passport::cookie</code>. وينبغي عادةً استدعاء هذا التابع من التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<h4 id="customizing-the-cookie-name">تخصيص اسم الـ cookie<a class="anchor" href="#customizing-the-cookie-name" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا لزم الأمر، يمكنك تخصيص اسم الـ cookie <code dir="ltr">laravel_token</code> باستخدام الدالة <code dir="ltr">Passport::cookie</code>. وينبغي عادةً استدعاء هذه الدالة من الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Bootstrap any application services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -1035,13 +1035,13 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h4 id="csrf-protection">الحماية من CSRF<a class="anchor" href="#csrf-protection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند استخدام هذه الطريقة في المصادقة، ستحتاج إلى التأكد من تضمين ترويسة رمز CSRF صالحة في طلباتك. تتضمن شيفرة JavaScript الأولية الافتراضية في Laravel، المضمَّنة مع التطبيق الهيكلي (skeleton) وجميع حزم البداية (starter kits)، نسخة من <a href="https://github.com/axios/axios" dir="ltr">Axios</a> تستخدم تلقائيًا قيمة ملف تعريف الارتباط المشفَّر <code dir="ltr">XSRF-TOKEN</code> لإرسال ترويسة <code dir="ltr">X-XSRF-TOKEN</code> في الطلبات ذات المصدر نفسه.</p>
+<p>عند استخدام هذه الطريقة في المصادقة (authentication)، ستحتاج إلى التأكد من تضمين header صالح للـ CSRF token في طلباتك (request). تتضمن شيفرة JavaScript الأولية الافتراضية في Laravel، المضمَّنة مع التطبيق الهيكلي (skeleton) وجميع الـ starter kits، نسخة (instance) من <a href="https://github.com/axios/axios" dir="ltr">Axios</a> تستخدم تلقائيًا قيمة الـ cookie المشفَّر <code dir="ltr">XSRF-TOKEN</code> لإرسال الـ header <code dir="ltr">X-XSRF-TOKEN</code> في الطلبات ذات المصدر نفسه.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>إذا اخترت إرسال الترويسة <code dir="ltr">X-CSRF-TOKEN</code> بدلًا من <code dir="ltr">X-XSRF-TOKEN</code>، فستحتاج إلى استخدام الرمز غير المشفَّر الذي توفّره الدالة <code dir="ltr">csrf_token()</code>.</p>
+<p>إذا اخترت إرسال الـ header <code dir="ltr">X-CSRF-TOKEN</code> بدلًا من <code dir="ltr">X-XSRF-TOKEN</code>، فستحتاج إلى استخدام الـ token غير المشفَّر الذي توفّره الدالة <code dir="ltr">csrf_token()</code>.</p>
 </div>
 
 <h2 id="events">الأحداث<a class="anchor" href="#events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يطلق Passport أحداثًا عند إصدار رموز الوصول ورموز التجديد. ويمكنك <a href="/php-docs-ar/docs/events/">الاستماع إلى هذه الأحداث</a> لتقليم رموز وصول أخرى في قاعدة بياناتك أو إلغائها:</p>
+<p>يطلق Passport أحداثًا (event) عند إصدار الـ access tokens والـ refresh tokens. ويمكنك <a href="/php-docs-ar/docs/events/">الاستماع إلى هذه الأحداث</a> لعمل prune للـ access tokens الأخرى في قاعدة بياناتك أو إلغائها:</p>
 
 <div class="table" tabindex="0"><table>
 <thead>
@@ -1064,7 +1064,7 @@
 
 
 <h2 id="testing">الاختبار<a class="anchor" href="#testing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكن استخدام التابع <code dir="ltr">actingAs</code> في Passport لتحديد المستخدم المصادَق عليه حاليًا ونطاقاته. الوسيط الأول الذي يُمرَّر إلى التابع <code dir="ltr">actingAs</code> هو نسخة المستخدم، والثاني مصفوفة النطاقات التي يجب منحها لرمز المستخدم:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">actingAs</code> في Passport لتحديد المستخدم المصادَق عليه حاليًا والـ scopes الخاصة به. الوسيط (argument) الأول الذي يُمرَّر إلى الدالة <code dir="ltr">actingAs</code> هو نسخة (instance) المستخدم، والثاني مصفوفة (array) الـ scopes التي يجب منحها للـ token الخاص بالمستخدم:</p>
 <div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c112t0" aria-controls="c112p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c112t1" aria-controls="c112p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c112p0" aria-labelledby="c112t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Passport</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -1091,7 +1091,7 @@
 <span class="line"></span>
 <span class="line"><span class="k2">    $response</span><span class="k0">-></span><span class="k3">assertStatus</span><span class="k2">(</span><span class="k1">201</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div></div>
-<p>ويمكن استخدام التابع <code dir="ltr">actingAsClient</code> في Passport لتحديد العميل المصادَق عليه حاليًا ونطاقاته. الوسيط الأول الذي يُمرَّر إلى التابع <code dir="ltr">actingAsClient</code> هو نسخة العميل، والثاني مصفوفة النطاقات التي يجب منحها لرمز العميل:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">actingAsClient</code> في Passport لتحديد العميل (client) المصادَق عليه حاليًا والـ scopes الخاصة به. الوسيط الأول الذي يُمرَّر إلى الدالة <code dir="ltr">actingAsClient</code> هو نسخة العميل، والثاني مصفوفة الـ scopes التي يجب منحها للـ token الخاص بالعميل:</p>
 <div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c113t0" aria-controls="c113p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c113t1" aria-controls="c113p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c113p0" aria-labelledby="c113t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Client</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Passport\Passport</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -1135,68 +1135,68 @@
 </li>
 <li><a href="#configuration">الإعدادات</a>
 <ul>
-<li><a href="#token-lifetimes">مدة صلاحية الرموز</a></li>
-<li><a href="#overriding-default-models">تجاوز النماذج الافتراضية</a></li>
-<li><a href="#overriding-routes">تجاوز المسارات</a></li>
+<li><a href="#token-lifetimes">مدة صلاحية الـ tokens</a></li>
+<li><a href="#overriding-default-models">تجاوز الـ models الافتراضية</a></li>
+<li><a href="#overriding-routes">تجاوز الـ routes</a></li>
 </ul>
 </li>
-<li><a href="#authorization-code-grant">منح رمز التفويض (Authorization Code Grant)</a>
+<li><a href="#authorization-code-grant">منح رمز التفويض</a>
 <ul>
 <li><a href="#managing-clients">إدارة العملاء</a></li>
-<li><a href="#requesting-tokens">طلب الرموز</a></li>
-<li><a href="#managing-tokens">إدارة الرموز</a></li>
-<li><a href="#refreshing-tokens">تجديد الرموز</a></li>
-<li><a href="#revoking-tokens">إلغاء الرموز</a></li>
-<li><a href="#purging-tokens">إزالة الرموز</a></li>
+<li><a href="#requesting-tokens">طلب الـ tokens</a></li>
+<li><a href="#managing-tokens">إدارة الـ tokens</a></li>
+<li><a href="#refreshing-tokens">تجديد الـ tokens</a></li>
+<li><a href="#revoking-tokens">إلغاء الـ tokens</a></li>
+<li><a href="#purging-tokens">إزالة الـ tokens</a></li>
 </ul>
 </li>
 <li><a href="#code-grant-pkce">منح رمز التفويض مع PKCE</a>
 <ul>
 <li><a href="#creating-a-auth-pkce-grant-client">إنشاء العميل</a></li>
-<li><a href="#requesting-auth-pkce-grant-tokens">طلب الرموز</a></li>
+<li><a href="#requesting-auth-pkce-grant-tokens">طلب الـ tokens</a></li>
 </ul>
 </li>
-<li><a href="#device-authorization-grant">منح تفويض الجهاز (Device Authorization Grant)</a>
+<li><a href="#device-authorization-grant">منح تفويض الجهاز</a>
 <ul>
 <li><a href="#creating-a-device-authorization-grant-client">إنشاء عميل لمنح تفويض الجهاز</a></li>
-<li><a href="#requesting-device-authorization-grant-tokens">طلب الرموز</a></li>
+<li><a href="#requesting-device-authorization-grant-tokens">طلب الـ tokens</a></li>
 </ul>
 </li>
-<li><a href="#password-grant">منح كلمة المرور (Password Grant)</a>
+<li><a href="#password-grant">منح كلمة المرور</a>
 <ul>
 <li><a href="#creating-a-password-grant-client">إنشاء عميل لمنح كلمة المرور</a></li>
-<li><a href="#requesting-password-grant-tokens">طلب الرموز</a></li>
-<li><a href="#requesting-all-scopes">طلب جميع النطاقات</a></li>
-<li><a href="#customizing-the-user-provider">تخصيص مزوّد المستخدمين</a></li>
+<li><a href="#requesting-password-grant-tokens">طلب الـ tokens</a></li>
+<li><a href="#requesting-all-scopes">طلب جميع الـ scopes</a></li>
+<li><a href="#customizing-the-user-provider">تخصيص الـ user provider</a></li>
 <li><a href="#customizing-the-username-field">تخصيص حقل اسم المستخدم</a></li>
 <li><a href="#customizing-the-password-validation">تخصيص التحقق من كلمة المرور</a></li>
 </ul>
 </li>
-<li><a href="#implicit-grant">المنح الضمني (Implicit Grant)</a></li>
-<li><a href="#client-credentials-grant">منح بيانات اعتماد العميل (Client Credentials Grant)</a>
+<li><a href="#implicit-grant">المنح الضمني</a></li>
+<li><a href="#client-credentials-grant">منح بيانات اعتماد العميل</a>
 <ul>
-<li><a href="#retrieving-tokens">جلب الرموز</a></li>
+<li><a href="#retrieving-tokens">جلب الـ tokens</a></li>
 </ul>
 </li>
-<li><a href="#personal-access-tokens">رموز الوصول الشخصية</a>
+<li><a href="#personal-access-tokens">الـ personal access tokens</a>
 <ul>
 <li><a href="#creating-a-personal-access-client">إنشاء عميل وصول شخصي</a></li>
-<li><a href="#customizing-the-user-provider-for-pat">تخصيص مزوّد المستخدمين</a></li>
-<li><a href="#managing-personal-access-tokens">إدارة رموز الوصول الشخصية</a></li>
+<li><a href="#customizing-the-user-provider-for-pat">تخصيص الـ user provider</a></li>
+<li><a href="#managing-personal-access-tokens">إدارة الـ personal access tokens</a></li>
 </ul>
 </li>
-<li><a href="#protecting-routes">حماية المسارات</a>
+<li><a href="#protecting-routes">حماية الـ routes</a>
 <ul>
-<li><a href="#via-middleware">عبر البرمجية الوسيطة</a></li>
-<li><a href="#passing-the-access-token">تمرير رمز الوصول</a></li>
+<li><a href="#via-middleware">عبر الـ middleware</a></li>
+<li><a href="#passing-the-access-token">تمرير الـ access token</a></li>
 </ul>
 </li>
-<li><a href="#token-scopes">نطاقات الرموز</a>
+<li><a href="#token-scopes">الـ token scopes</a>
 <ul>
-<li><a href="#defining-scopes">تعريف النطاقات</a></li>
-<li><a href="#default-scope">النطاق الافتراضي</a></li>
-<li><a href="#assigning-scopes-to-tokens">إسناد النطاقات إلى الرموز</a></li>
-<li><a href="#checking-scopes">فحص النطاقات</a></li>
+<li><a href="#defining-scopes">تعريف الـ scopes</a></li>
+<li><a href="#default-scope">الـ scope الافتراضي</a></li>
+<li><a href="#assigning-scopes-to-tokens">إسناد الـ scopes إلى الـ tokens</a></li>
+<li><a href="#checking-scopes">فحص الـ scopes</a></li>
 </ul>
 </li>
 <li><a href="#spa-authentication">مصادقة SPA</a></li>
@@ -1206,7 +1206,7 @@
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

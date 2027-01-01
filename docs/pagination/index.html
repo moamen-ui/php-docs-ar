@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قاعدة البيانات: التقسيم إلى صفحات | توثيق Laravel بالعربية</title>
-<meta name="description" content="في أطر العمل الأخرى، قد يكون التقسيم إلى صفحات (pagination) مرهقًا جدًا. نأمل أن يكون نهج Laravel في التقسيم إلى صفحات نسمة هواء منعشة. يتكامل مقسّم الصفحات (paginator)…">
+<title>قاعدة البيانات: الـ pagination | توثيق Laravel بالعربية</title>
+<meta name="description" content="في أطر العمل (framework) الأخرى، قد يكون الـ pagination مرهقًا جدًا. نأمل أن يكون نهج Laravel في الـ pagination نسمة هواء منعشة. يتكامل الـ paginator في Laravel مع الـ…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/pagination/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/pagination/">
-<meta property="og:title" content="قاعدة البيانات: التقسيم إلى صفحات | توثيق Laravel بالعربية">
-<meta property="og:description" content="في أطر العمل الأخرى، قد يكون التقسيم إلى صفحات (pagination) مرهقًا جدًا. نأمل أن يكون نهج Laravel في التقسيم إلى صفحات نسمة هواء منعشة. يتكامل مقسّم الصفحات (paginator)…">
+<meta property="og:title" content="قاعدة البيانات: الـ pagination | توثيق Laravel بالعربية">
+<meta property="og:description" content="في أطر العمل (framework) الأخرى، قد يكون الـ pagination مرهقًا جدًا. نأمل أن يكون نهج Laravel في الـ pagination نسمة هواء منعشة. يتكامل الـ paginator في Laravel مع الـ…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,54 +28,54 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details open><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/" aria-current="page">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details open><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/" aria-current="page">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore>قاعدة البيانات</p>
 <article data-pagefind-body data-pagefind-meta="section:قاعدة البيانات">
-<h1>قاعدة البيانات: التقسيم إلى صفحات</h1>
+<h1>قاعدة البيانات: الـ pagination</h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
 <li><a href="#basic-usage">الاستخدام الأساسي</a>
 <ul>
-<li><a href="#paginating-query-builder-results">تقسيم نتائج منشئ الاستعلامات إلى صفحات</a></li>
+<li><a href="#paginating-query-builder-results">تقسيم نتائج الـ query builder إلى صفحات</a></li>
 <li><a href="#paginating-eloquent-results">تقسيم نتائج Eloquent إلى صفحات</a></li>
-<li><a href="#cursor-pagination">التقسيم إلى صفحات بالمؤشر</a></li>
-<li><a href="#manually-creating-a-paginator">إنشاء مقسّم صفحات يدويًا</a></li>
-<li><a href="#customizing-pagination-urls">تخصيص روابط URL للتقسيم إلى صفحات</a></li>
+<li><a href="#cursor-pagination">الـ cursor pagination</a></li>
+<li><a href="#manually-creating-a-paginator">إنشاء paginator يدويًا</a></li>
+<li><a href="#customizing-pagination-urls">تخصيص روابط URL للـ pagination</a></li>
 </ul>
 </li>
-<li><a href="#displaying-pagination-results">عرض نتائج التقسيم إلى صفحات</a>
+<li><a href="#displaying-pagination-results">عرض نتائج الـ pagination</a>
 <ul>
-<li><a href="#adjusting-the-pagination-link-window">ضبط نافذة روابط التقسيم</a></li>
+<li><a href="#adjusting-the-pagination-link-window">ضبط نافذة روابط الـ pagination</a></li>
 <li><a href="#converting-results-to-json">تحويل النتائج إلى JSON</a></li>
 </ul>
 </li>
-<li><a href="#customizing-the-pagination-view">تخصيص عرض التقسيم إلى صفحات</a>
+<li><a href="#customizing-the-pagination-view">تخصيص الـ pagination view</a>
 <ul>
 <li><a href="#using-bootstrap">استخدام Bootstrap</a></li>
 </ul>
 </li>
-<li><a href="#paginator-instance-methods">توابع نسخة Paginator / LengthAwarePaginator</a></li>
-<li><a href="#cursor-paginator-instance-methods">توابع نسخة Cursor Paginator</a></li>
+<li><a href="#paginator-instance-methods">دوال نسخة Paginator / LengthAwarePaginator</a></li>
+<li><a href="#cursor-paginator-instance-methods">دوال نسخة Cursor Paginator</a></li>
 </ul></details>
 
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>في أطر العمل الأخرى، قد يكون التقسيم إلى صفحات (pagination) مرهقًا جدًا. نأمل أن يكون نهج Laravel في التقسيم إلى صفحات نسمة هواء منعشة. يتكامل مقسّم الصفحات (paginator) في Laravel مع <a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات (query builder)</a> ومع <a href="/php-docs-ar/docs/eloquent/" dir="ltr">Eloquent ORM</a>، ويوفّر تقسيمًا مريحًا وسهل الاستخدام لسجلات قاعدة البيانات دون أي إعداد.</p>
-<p>افتراضيًا، تتوافق شيفرة HTML التي يولّدها مقسّم الصفحات مع <a href="https://tailwindcss.com/">إطار Tailwind CSS</a>، ومع ذلك يتوفر أيضًا دعم للتقسيم إلى صفحات بإطار Bootstrap.</p>
+<p>في أطر العمل (framework) الأخرى، قد يكون الـ pagination مرهقًا جدًا. نأمل أن يكون نهج Laravel في الـ pagination نسمة هواء منعشة. يتكامل الـ paginator في Laravel مع <a href="/php-docs-ar/docs/queries/">الـ query builder</a> ومع <a href="/php-docs-ar/docs/eloquent/" dir="ltr">Eloquent ORM</a>، ويوفّر pagination مريحًا وسهل الاستخدام لسجلات قاعدة البيانات دون أي إعداد.</p>
+<p>افتراضيًا، تتوافق شيفرة HTML التي يولّدها الـ paginator مع <a href="https://tailwindcss.com/">إطار العمل Tailwind CSS</a>، ومع ذلك يتوفر أيضًا دعم للـ pagination في Bootstrap.</p>
 
 <h4 id="tailwind"><bdi dir="ltr">Tailwind</bdi><a class="anchor" href="#tailwind" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كنت تستخدم عروض (views) التقسيم إلى صفحات الافتراضية في Laravel المبنية على Tailwind مع الإصدار 4.x منه، فإن ملف <code dir="ltr">resources/css/app.css</code> في تطبيقك مُعدّ مسبقًا بالشكل الصحيح لاستخدام <code dir="ltr">@source</code> مع عروض التقسيم إلى صفحات في Laravel:</p>
+<p>إذا كنت تستخدم الـ pagination views الافتراضية في Laravel المبنية على Tailwind مع الإصدار 4.x منه، فإن ملف <code dir="ltr">resources/css/app.css</code> في تطبيقك مُعدّ مسبقًا بالشكل الصحيح لاستخدام <code dir="ltr">@source</code> مع الـ pagination views في Laravel:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">@import</span><span class="k4"> 'tailwindcss'</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">@source</span><span class="k2"> '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';</span></span></code></pre></div>
 
 <h2 id="basic-usage">الاستخدام الأساسي<a class="anchor" href="#basic-usage" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h3 id="paginating-query-builder-results">تقسيم نتائج منشئ الاستعلامات إلى صفحات<a class="anchor" href="#paginating-query-builder-results" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>هناك عدة طرق لتقسيم العناصر إلى صفحات. أبسطها استخدام التابع <code dir="ltr">paginate</code> في <a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a> أو في <a href="/php-docs-ar/docs/eloquent/">استعلام Eloquent</a>. يتولى التابع <code dir="ltr">paginate</code> تلقائيًا ضبط «الحد» (limit) و«الإزاحة» (offset) في الاستعلام بحسب الصفحة التي يشاهدها المستخدم حاليًا. افتراضيًا، تُحدَّد الصفحة الحالية من قيمة وسيط سلسلة الاستعلام (query string) <code dir="ltr">page</code> في طلب HTTP. يكتشف Laravel هذه القيمة تلقائيًا، ويُدرجها أيضًا تلقائيًا في الروابط التي يولّدها مقسّم الصفحات.</p>
-<p>في هذا المثال، الوسيط الوحيد الممرَّر إلى التابع <code dir="ltr">paginate</code> هو عدد العناصر التي تريد عرضها «في كل صفحة». وهنا سنحدد أننا نريد عرض <code dir="ltr">15</code> عنصرًا في كل صفحة:</p>
+<h3 id="paginating-query-builder-results">تقسيم نتائج الـ query builder إلى صفحات<a class="anchor" href="#paginating-query-builder-results" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>هناك عدة طرق لتقسيم العناصر إلى صفحات. أبسطها استخدام الدالة <code dir="ltr">paginate</code> في <a href="/php-docs-ar/docs/queries/">الـ query builder</a> أو في <a href="/php-docs-ar/docs/eloquent/">الـ Eloquent query</a>. تتولى الدالة <code dir="ltr">paginate</code> تلقائيًا ضبط «الحد» (limit) و«الإزاحة» (offset) في الـ query بحسب الصفحة التي يشاهدها المستخدم حاليًا. افتراضيًا، تُحدَّد الصفحة الحالية من قيمة الوسيط <code dir="ltr">page</code> في الـ query string الخاص بطلب (request) HTTP. يكتشف Laravel هذه القيمة تلقائيًا، ويُدرجها أيضًا تلقائيًا في الروابط التي يولّدها الـ paginator.</p>
+<p>في هذا المثال، الوسيط (argument) الوحيد الممرَّر إلى الدالة <code dir="ltr">paginate</code> هو عدد العناصر التي تريد عرضها «في كل صفحة». وهنا سنحدد أننا نريد عرض <code dir="ltr">15</code> عنصرًا في كل صفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Http\Controllers</span><span class="k2">;</span></span>
@@ -96,72 +96,72 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="simple-pagination">التقسيم البسيط إلى صفحات<a class="anchor" href="#simple-pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يحسب التابع <code dir="ltr">paginate</code> العدد الإجمالي للسجلات المطابقة للاستعلام قبل جلب السجلات من قاعدة البيانات. يتم ذلك ليعرف مقسّم الصفحات عدد صفحات السجلات الإجمالي. ولكن إذا كنت لا تنوي عرض العدد الإجمالي للصفحات في واجهة تطبيقك، فإن استعلام عدّ السجلات غير ضروري.</p>
-<p>لذلك، إذا احتجت فقط إلى عرض رابطَي «التالي» و«السابق» البسيطين في واجهة تطبيقك، فيمكنك استخدام التابع <code dir="ltr">simplePaginate</code> لتنفيذ استعلام واحد فعّال:</p>
+<h4 id="simple-pagination">الـ pagination البسيط<a class="anchor" href="#simple-pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تحسب الدالة <code dir="ltr">paginate</code> العدد الإجمالي للسجلات المطابقة للـ query قبل جلب السجلات من قاعدة البيانات. يتم ذلك ليعرف الـ paginator عدد صفحات السجلات الإجمالي. ولكن إذا كنت لا تنوي عرض العدد الإجمالي للصفحات في واجهة تطبيقك، فإن الـ query الخاص بعدّ السجلات غير ضروري.</p>
+<p>لذلك، إذا احتجت فقط إلى عرض رابطَي «التالي» و«السابق» البسيطين في واجهة تطبيقك، فيمكنك استخدام الدالة <code dir="ltr">simplePaginate</code> لتنفيذ query واحد فعّال:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">simplePaginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="paginating-eloquent-results">تقسيم نتائج Eloquent إلى صفحات<a class="anchor" href="#paginating-eloquent-results" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك أيضًا تقسيم استعلامات <a href="/php-docs-ar/docs/eloquent/" dir="ltr">Eloquent</a> إلى صفحات. في هذا المثال، سنقسّم نموذج <code dir="ltr">App\Models\User</code> إلى صفحات ونحدد أننا ننوي عرض 15 سجلًا في كل صفحة. كما ترى، الصياغة شبه مطابقة لتقسيم نتائج منشئ الاستعلامات:</p>
+<p>يمكنك أيضًا تقسيم الـ queries في <a href="/php-docs-ar/docs/eloquent/" dir="ltr">Eloquent</a> إلى صفحات. في هذا المثال، سنقسّم الـ model <code dir="ltr">App\Models\User</code> إلى صفحات ونحدد أننا ننوي عرض 15 سجلًا في كل صفحة. كما ترى، الصياغة (syntax) شبه مطابقة لتقسيم نتائج الـ query builder:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">paginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">);</span></span></code></pre></div>
-<p>وبالطبع، يمكنك استدعاء التابع <code dir="ltr">paginate</code> بعد ضبط قيود أخرى على الاستعلام، مثل عبارات <code dir="ltr">where</code>:</p>
+<p>وبالطبع، يمكنك استدعاء الدالة <code dir="ltr">paginate</code> بعد ضبط قيود (constraint) أخرى على الـ query، مثل عبارات <code dir="ltr">where</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">, </span><span class="k4">'>'</span><span class="k2">, </span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">paginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك كذلك استخدام التابع <code dir="ltr">simplePaginate</code> عند تقسيم نماذج Eloquent إلى صفحات:</p>
+<p>ويمكنك كذلك استخدام الدالة <code dir="ltr">simplePaginate</code> عند تقسيم الـ Eloquent models إلى صفحات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">, </span><span class="k4">'>'</span><span class="k2">, </span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">simplePaginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">);</span></span></code></pre></div>
-<p>وبالمثل، يمكنك استخدام التابع <code dir="ltr">cursorPaginate</code> لتقسيم نماذج Eloquent إلى صفحات بالمؤشر (cursor):</p>
+<p>وبالمثل، يمكنك استخدام الدالة <code dir="ltr">cursorPaginate</code> لتقسيم الـ Eloquent models إلى صفحات بالـ cursor:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">, </span><span class="k4">'>'</span><span class="k2">, </span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">cursorPaginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">);</span></span></code></pre></div>
 
-<h4 id="multiple-paginator-instances-per-page">عدة نسخ من مقسّم الصفحات في الصفحة الواحدة<a class="anchor" href="#multiple-paginator-instances-per-page" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد تحتاج أحيانًا إلى عرض مقسّمَي صفحات منفصلين في شاشة واحدة يصيّرها تطبيقك. لكن إذا كانت النسختان تستخدمان معامل سلسلة الاستعلام <code dir="ltr">page</code> لتخزين الصفحة الحالية، فسيتعارض المقسّمان. لحل هذا التعارض، يمكنك تمرير اسم معامل سلسلة الاستعلام الذي تريد استخدامه لتخزين الصفحة الحالية للمقسّم عبر الوسيط الثالث في التوابع <code dir="ltr">paginate</code> و<code dir="ltr">simplePaginate</code> و<code dir="ltr">cursorPaginate</code>:</p>
+<h4 id="multiple-paginator-instances-per-page">عدة نسخ من الـ paginator في الصفحة الواحدة<a class="anchor" href="#multiple-paginator-instances-per-page" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد تحتاج أحيانًا إلى عرض اثنين من الـ paginators المنفصلة في شاشة واحدة يعرضها تطبيقك. لكن إذا كانت النسختان (instance) تستخدمان معامل (parameter) الـ query string <code dir="ltr">page</code> لتخزين الصفحة الحالية، فستتعارض الـ paginators. لحل هذا التعارض، يمكنك تمرير اسم معامل الـ query string الذي تريد استخدامه لتخزين الصفحة الحالية للـ paginator عبر الوسيط (argument) الثالث في الدوال <code dir="ltr">paginate</code> و<code dir="ltr">simplePaginate</code> و<code dir="ltr">cursorPaginate</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k4">'votes'</span><span class="k2">, </span><span class="k4">'>'</span><span class="k2">, </span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">paginate</span><span class="k2">(</span></span>
 <span class="line"><span class="k2">    $perPage </span><span class="k0">=</span><span class="k1"> 15</span><span class="k2">, $columns </span><span class="k0">=</span><span class="k2"> [</span><span class="k4">'*'</span><span class="k2">], $pageName </span><span class="k0">=</span><span class="k4"> 'users'</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="cursor-pagination">التقسيم إلى صفحات بالمؤشر<a class="anchor" href="#cursor-pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بينما يُنشئ <code dir="ltr">paginate</code> و<code dir="ltr">simplePaginate</code> استعلاماتهما باستخدام عبارة «offset» في SQL، يعمل التقسيم بالمؤشر (cursor pagination) ببناء عبارات «where» تقارن قيم أعمدة الترتيب الواردة في الاستعلام، مما يمنح أعلى كفاءة ممكنة لقاعدة البيانات بين جميع طرق التقسيم إلى صفحات في Laravel. وهذه الطريقة مناسبة بصورة خاصة لمجموعات البيانات الكبيرة ولواجهات المستخدم ذات التمرير «اللانهائي».</p>
-<p>على عكس التقسيم المعتمد على الإزاحة، الذي يضع رقم الصفحة في سلسلة الاستعلام لروابط URL التي يولّدها مقسّم الصفحات، يضع التقسيم المعتمد على المؤشر سلسلة «مؤشر» في سلسلة الاستعلام. والمؤشر سلسلة مرمّزة تحتوي على الموضع الذي ينبغي أن يبدأ منه الاستعلام التالي في التقسيم، والاتجاه الذي يتبعه:</p>
+<h3 id="cursor-pagination">الـ cursor pagination<a class="anchor" href="#cursor-pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بينما يُنشئ <code dir="ltr">paginate</code> و<code dir="ltr">simplePaginate</code> الـ queries الخاصة بهما باستخدام عبارة «offset» في SQL، يعمل الـ cursor pagination ببناء عبارات «where» تقارن قيم أعمدة الترتيب الواردة في الـ query، مما يمنح أعلى كفاءة ممكنة لقاعدة البيانات بين جميع طرق الـ pagination في Laravel. وهذه الطريقة مناسبة بصورة خاصة لمجموعات البيانات الكبيرة ولواجهات المستخدم ذات التمرير «اللانهائي».</p>
+<p>على عكس الـ pagination المعتمد على الإزاحة، الذي يضع رقم الصفحة في الـ query string الخاص بروابط URL التي يولّدها الـ paginator، يضع الـ pagination المعتمد على الـ cursor سلسلة نصية (string) «cursor» في الـ query string. والـ cursor سلسلة نصية مرمّزة تحتوي على الموضع الذي ينبغي أن يبدأ منه الـ query التالي في التقسيم، والاتجاه الذي يتبعه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>http://localhost/users?cursor=eyJpZCI6MTUsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0</span></span></code></pre></div>
-<p>يمكنك إنشاء نسخة مقسّم صفحات بالمؤشر عبر التابع <code dir="ltr">cursorPaginate</code> الذي يوفره منشئ الاستعلامات. يُرجع هذا التابع نسخة من <code dir="ltr">Illuminate\Pagination\CursorPaginator</code>:</p>
+<p>يمكنك إنشاء نسخة (instance) من الـ paginator المعتمد على الـ cursor عبر الدالة <code dir="ltr">cursorPaginate</code> التي يوفرها الـ query builder. تُرجع هذه الدالة نسخة من <code dir="ltr">Illuminate\Pagination\CursorPaginator</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> DB</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">orderBy</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">cursorPaginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">);</span></span></code></pre></div>
-<p>بعد الحصول على نسخة مقسّم الصفحات بالمؤشر، يمكنك <a href="#displaying-pagination-results">عرض نتائج التقسيم</a> كما تفعل عادةً عند استخدام التابعين <code dir="ltr">paginate</code> و<code dir="ltr">simplePaginate</code>. لمزيد من المعلومات عن توابع النسخة التي يوفرها مقسّم الصفحات بالمؤشر، راجع <a href="#cursor-paginator-instance-methods">توثيق توابع نسخة مقسّم الصفحات بالمؤشر</a>.</p>
+<p>بعد الحصول على نسخة الـ cursor paginator، يمكنك <a href="#displaying-pagination-results">عرض نتائج الـ pagination</a> كما تفعل عادةً عند استخدام الدالتين <code dir="ltr">paginate</code> و<code dir="ltr">simplePaginate</code>. لمزيد من المعلومات عن دوال الصنف (method) التي توفرها نسخة الـ cursor paginator، راجع <a href="#cursor-paginator-instance-methods">توثيق دوال نسخة الـ cursor paginator</a>.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يجب أن يحتوي استعلامك على عبارة «order by» حتى تستفيد من التقسيم بالمؤشر. بالإضافة إلى ذلك، يجب أن تنتمي الأعمدة التي يُرتَّب بها الاستعلام إلى الجدول الذي تقسّمه إلى صفحات.</p>
+<p>يجب أن يحتوي الـ query على عبارة «order by» حتى تستفيد من الـ cursor pagination. بالإضافة إلى ذلك، يجب أن تنتمي الأعمدة التي يُرتَّب بها الـ query إلى الجدول الذي تقسّمه إلى صفحات.</p>
 </div>
 
-<h4 id="cursor-vs-offset-pagination">التقسيم بالمؤشر مقابل التقسيم بالإزاحة<a class="anchor" href="#cursor-vs-offset-pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>لتوضيح الفروق بين التقسيم بالإزاحة والتقسيم بالمؤشر، لنفحص بعض استعلامات SQL على سبيل المثال. سيعرض الاستعلامان التاليان كلاهما «الصفحة الثانية» من نتائج جدول <code dir="ltr">users</code> مرتّبة بحسب <code dir="ltr">id</code>:</p>
+<h4 id="cursor-vs-offset-pagination">الـ cursor pagination مقابل الـ offset pagination<a class="anchor" href="#cursor-vs-offset-pagination" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>لتوضيح الفروق بين الـ offset pagination والـ cursor pagination، لنفحص بعض الـ queries في SQL على سبيل المثال. سيعرض كل واحد من الـ queries التالية «الصفحة الثانية» من نتائج جدول <code dir="ltr">users</code> مرتّبة بحسب <code dir="ltr">id</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2"># Offset Pagination...</span></span>
 <span class="line"><span class="k0">select</span><span class="k0"> *</span><span class="k0"> from</span><span class="k2"> users </span><span class="k0">order by</span><span class="k2"> id </span><span class="k0">asc</span><span class="k0"> limit</span><span class="k1"> 15</span><span class="k2"> offset </span><span class="k1">15</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2"># </span><span class="k0">Cursor</span><span class="k2"> Pagination...</span></span>
 <span class="line"><span class="k0">select</span><span class="k0"> *</span><span class="k0"> from</span><span class="k2"> users </span><span class="k0">where</span><span class="k2"> id </span><span class="k0">></span><span class="k1"> 15</span><span class="k0"> order by</span><span class="k2"> id </span><span class="k0">asc</span><span class="k0"> limit</span><span class="k1"> 15</span><span class="k2">;</span></span></code></pre></div>
-<p>يوفّر استعلام التقسيم بالمؤشر المزايا التالية مقارنةً بالتقسيم بالإزاحة:</p>
+<p>يوفّر الـ query الخاص بالـ cursor pagination المزايا التالية مقارنةً بالـ offset pagination:</p>
 <ul>
-<li>في مجموعات البيانات الكبيرة، يوفّر التقسيم بالمؤشر أداءً أفضل إذا كانت أعمدة «order by» مفهرسة. والسبب أن عبارة «offset» تمسح جميع البيانات المطابقة سابقًا.</li>
-<li>في مجموعات البيانات كثيرة الكتابة، قد يتخطى التقسيم بالإزاحة بعض السجلات أو يعرض سجلات مكررة إذا أُضيفت نتائج إلى الصفحة التي يشاهدها المستخدم حاليًا أو حُذفت منها حديثًا.</li>
+<li>في مجموعات البيانات الكبيرة، يوفّر الـ cursor pagination أداءً أفضل إذا كانت أعمدة «order by» مفهرسة. والسبب أن عبارة «offset» تمسح جميع البيانات المطابقة سابقًا.</li>
+<li>في مجموعات البيانات كثيرة الكتابة، قد يتخطى الـ offset pagination بعض السجلات أو يعرض سجلات مكررة إذا أُضيفت نتائج إلى الصفحة التي يشاهدها المستخدم حاليًا أو حُذفت منها حديثًا.</li>
 </ul>
-<p>ولكن للتقسيم بالمؤشر القيود التالية:</p>
+<p>ولكن للـ cursor pagination القيود التالية:</p>
 <ul>
-<li>مثل <code dir="ltr">simplePaginate</code>، لا يمكن استخدام التقسيم بالمؤشر إلا لعرض رابطَي «التالي» و«السابق»، ولا يدعم توليد روابط بأرقام الصفحات.</li>
+<li>مثل <code dir="ltr">simplePaginate</code>، لا يمكن استخدام الـ cursor pagination إلا لعرض رابطَي «التالي» و«السابق»، ولا يدعم توليد روابط بأرقام الصفحات.</li>
 <li>يتطلب أن يستند الترتيب إلى عمود فريد واحد على الأقل، أو إلى مجموعة أعمدة فريدة معًا. والأعمدة التي تحتوي على قيم <code dir="ltr">null</code> غير مدعومة.</li>
-<li>التعبيرات (query expressions) في عبارات «order by» مدعومة فقط إذا كانت لها أسماء مستعارة (alias) وأُضيفت أيضًا إلى عبارة «select».</li>
-<li>التعبيرات ذات المعاملات غير مدعومة.</li>
+<li>تعبيرات (expression) الـ query في عبارات «order by» مدعومة فقط إذا كانت لها أسماء مستعارة (alias) وأُضيفت أيضًا إلى عبارة «select».</li>
+<li>تعبيرات الـ query ذات المعاملات (parameter) غير مدعومة.</li>
 </ul>
 
-<h3 id="manually-creating-a-paginator">إنشاء مقسّم صفحات يدويًا<a class="anchor" href="#manually-creating-a-paginator" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد ترغب أحيانًا في إنشاء نسخة تقسيم إلى صفحات يدويًا، بتمرير مصفوفة من العناصر الموجودة لديك في الذاكرة. يمكنك ذلك بإنشاء نسخة من <code dir="ltr">Illuminate\Pagination\Paginator</code> أو <code dir="ltr">Illuminate\Pagination\LengthAwarePaginator</code> أو <code dir="ltr">Illuminate\Pagination\CursorPaginator</code>، بحسب حاجتك.</p>
-<p>لا يحتاج الصنفان <code dir="ltr">Paginator</code> و<code dir="ltr">CursorPaginator</code> إلى معرفة العدد الإجمالي للعناصر في مجموعة النتائج؛ لكن لهذا السبب لا يحتويان على توابع لجلب فهرس الصفحة الأخيرة. أما <code dir="ltr">LengthAwarePaginator</code> فيقبل الوسائط نفسها تقريبًا التي يقبلها <code dir="ltr">Paginator</code>؛ لكنه يتطلب عدد العناصر الإجمالي في مجموعة النتائج.</p>
-<p>بعبارة أخرى، يقابل <code dir="ltr">Paginator</code> التابع <code dir="ltr">simplePaginate</code> في منشئ الاستعلامات، ويقابل <code dir="ltr">CursorPaginator</code> التابع <code dir="ltr">cursorPaginate</code>، ويقابل <code dir="ltr">LengthAwarePaginator</code> التابع <code dir="ltr">paginate</code>.</p>
+<h3 id="manually-creating-a-paginator">إنشاء paginator يدويًا<a class="anchor" href="#manually-creating-a-paginator" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب أحيانًا في إنشاء نسخة (instance) للـ pagination يدويًا، بتمرير مصفوفة (array) من العناصر الموجودة لديك في الذاكرة. يمكنك ذلك بإنشاء نسخة من <code dir="ltr">Illuminate\Pagination\Paginator</code> أو <code dir="ltr">Illuminate\Pagination\LengthAwarePaginator</code> أو <code dir="ltr">Illuminate\Pagination\CursorPaginator</code>، بحسب حاجتك.</p>
+<p>لا يحتاج الصنفان <code dir="ltr">Paginator</code> و<code dir="ltr">CursorPaginator</code> إلى معرفة العدد الإجمالي للعناصر في مجموعة النتائج؛ لكن لهذا السبب لا يحتويان على دوال الصنف (method) لجلب فهرس (index) الصفحة الأخيرة. أما <code dir="ltr">LengthAwarePaginator</code> فيقبل الوسائط (argument) نفسها تقريبًا التي يقبلها <code dir="ltr">Paginator</code>؛ لكنه يتطلب عدد العناصر الإجمالي في مجموعة النتائج.</p>
+<p>بعبارة أخرى، يقابل <code dir="ltr">Paginator</code> الدالة <code dir="ltr">simplePaginate</code> في الـ query builder، ويقابل <code dir="ltr">CursorPaginator</code> الدالة <code dir="ltr">cursorPaginate</code>، ويقابل <code dir="ltr">LengthAwarePaginator</code> الدالة <code dir="ltr">paginate</code>.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>عند إنشاء نسخة مقسّم صفحات يدويًا، ينبغي أن «تقتطع» بنفسك مصفوفة النتائج التي تمررها إلى مقسّم الصفحات. إذا لم تكن متأكدًا من كيفية ذلك، فراجع دالة PHP <a href="https://secure.php.net/manual/en/function.array-slice.php" dir="ltr">array_slice</a>.</p>
+<p>عند إنشاء نسخة من الـ paginator يدويًا، ينبغي أن «تقتطع» بنفسك مصفوفة النتائج التي تمررها إلى الـ paginator. إذا لم تكن متأكدًا من كيفية ذلك، فراجع دالة (function) PHP <a href="https://secure.php.net/manual/en/function.array-slice.php" dir="ltr">array_slice</a>.</p>
 </div>
 
-<h3 id="customizing-pagination-urls">تخصيص روابط URL للتقسيم إلى صفحات<a class="anchor" href="#customizing-pagination-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، تطابق الروابط التي يولّدها مقسّم الصفحات URI الطلب الحالي. ومع ذلك، يتيح لك التابع <code dir="ltr">withPath</code> في مقسّم الصفحات تخصيص URI الذي يستخدمه المقسّم عند توليد الروابط. فمثلًا، إذا أردت أن يولّد المقسّم روابط مثل <code dir="ltr">http://example.com/admin/users?page=N</code>، فمرّر <code dir="ltr">/admin/users</code> إلى التابع <code dir="ltr">withPath</code>:</p>
+<h3 id="customizing-pagination-urls">تخصيص روابط URL للـ pagination<a class="anchor" href="#customizing-pagination-urls" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، تطابق الروابط التي يولّدها الـ paginator الـ URI الخاص بالطلب (request) الحالي. ومع ذلك، تتيح لك الدالة <code dir="ltr">withPath</code> في الـ paginator تخصيص URI الذي يستخدمه الـ paginator عند توليد الروابط. فمثلًا، إذا أردت أن يولّد الـ paginator روابط مثل <code dir="ltr">http://example.com/admin/users?page=N</code>، فمرّر <code dir="ltr">/admin/users</code> إلى الدالة <code dir="ltr">withPath</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
@@ -172,8 +172,8 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h4 id="appending-query-string-values">إلحاق قيم بسلسلة الاستعلام<a class="anchor" href="#appending-query-string-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك إلحاق قيم بسلسلة الاستعلام في روابط التقسيم باستخدام التابع <code dir="ltr">appends</code>. فمثلًا، لإلحاق <code dir="ltr">sort=votes</code> بكل رابط تقسيم، ينبغي أن تستدعي <code dir="ltr">appends</code> على النحو التالي:</p>
+<h4 id="appending-query-string-values">إلحاق قيم بالـ query string<a class="anchor" href="#appending-query-string-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك إلحاق قيم بالـ query string في روابط الـ pagination باستخدام الدالة <code dir="ltr">appends</code>. فمثلًا، لإلحاق <code dir="ltr">sort=votes</code> بكل رابط pagination، ينبغي أن تستدعي <code dir="ltr">appends</code> على النحو التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
@@ -183,16 +183,16 @@
 <span class="line"></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>يمكنك استخدام التابع <code dir="ltr">withQueryString</code> إذا أردت إلحاق جميع قيم سلسلة الاستعلام في الطلب الحالي بروابط التقسيم:</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">withQueryString</code> إذا أردت إلحاق جميع قيم الـ query string في الطلب (request) الحالي بروابط الـ pagination:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">paginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">)</span><span class="k0">-></span><span class="k3">withQueryString</span><span class="k2">();</span></span></code></pre></div>
 
-<h4 id="appending-hash-fragments">إلحاق مقاطع الروابط (hash fragments)<a class="anchor" href="#appending-hash-fragments" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا احتجت إلى إلحاق «مقطع رابط» (hash fragment) بروابط URL التي يولّدها مقسّم الصفحات، فيمكنك استخدام التابع <code dir="ltr">fragment</code>. فمثلًا، لإلحاق <code dir="ltr">#users</code> بنهاية كل رابط تقسيم، ينبغي أن تستدعي التابع <code dir="ltr">fragment</code> هكذا:</p>
+<h4 id="appending-hash-fragments">إلحاق مقاطع الروابط<a class="anchor" href="#appending-hash-fragments" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا احتجت إلى إلحاق «مقطع رابط» (hash fragment) بروابط URL التي يولّدها الـ paginator، فيمكنك استخدام الدالة <code dir="ltr">fragment</code>. فمثلًا، لإلحاق <code dir="ltr">#users</code> بنهاية كل رابط pagination، ينبغي أن تستدعي الدالة <code dir="ltr">fragment</code> هكذا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">paginate</span><span class="k2">(</span><span class="k1">15</span><span class="k2">)</span><span class="k0">-></span><span class="k3">fragment</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">);</span></span></code></pre></div>
 
-<h2 id="displaying-pagination-results">عرض نتائج التقسيم إلى صفحات<a class="anchor" href="#displaying-pagination-results" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>عند استدعاء التابع <code dir="ltr">paginate</code> تحصل على نسخة من <code dir="ltr">Illuminate\Pagination\LengthAwarePaginator</code>، بينما يُرجع استدعاء التابع <code dir="ltr">simplePaginate</code> نسخة من <code dir="ltr">Illuminate\Pagination\Paginator</code>. وأخيرًا، يُرجع استدعاء التابع <code dir="ltr">cursorPaginate</code> نسخة من <code dir="ltr">Illuminate\Pagination\CursorPaginator</code>.</p>
-<p>توفّر هذه الكائنات عدة توابع تصف مجموعة النتائج. وإضافةً إلى هذه التوابع المساعدة، فإن نسخ مقسّم الصفحات قابلة للتكرار (iterators) ويمكن المرور عليها بحلقة كما في المصفوفة. لذا، بعد الحصول على النتائج، يمكنك عرضها وتصيير روابط الصفحات باستخدام <a href="/php-docs-ar/docs/blade/" dir="ltr">Blade</a>:</p>
+<h2 id="displaying-pagination-results">عرض نتائج الـ pagination<a class="anchor" href="#displaying-pagination-results" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند استدعاء الدالة <code dir="ltr">paginate</code> تحصل على نسخة (instance) من <code dir="ltr">Illuminate\Pagination\LengthAwarePaginator</code>، بينما يُرجع استدعاء الدالة <code dir="ltr">simplePaginate</code> نسخة من <code dir="ltr">Illuminate\Pagination\Paginator</code>. وأخيرًا، يُرجع استدعاء الدالة <code dir="ltr">cursorPaginate</code> نسخة من <code dir="ltr">Illuminate\Pagination\CursorPaginator</code>.</p>
+<p>توفّر هذه الكائنات (object) عدة دوال تصف مجموعة النتائج. وإضافةً إلى هذه الدوال المساعدة، فإن نسخ الـ paginator قابلة للتكرار (iterators) ويمكن المرور عليها بحلقة كما في المصفوفة (array). لذا، بعد الحصول على النتائج، يمكنك عرضها وعمل render لروابط الصفحات باستخدام <a href="/php-docs-ar/docs/blade/" dir="ltr">Blade</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">div</span><span class="k3"> class</span><span class="k2">=</span><span class="k4">"container"</span><span class="k2">></span></span>
 <span class="line"><span class="k0">    @foreach </span><span class="k2">($users </span><span class="k0">as</span><span class="k2"> $user)</span></span>
 <span class="line"><span class="k1">        {{</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">name </span><span class="k1">}}</span></span>
@@ -200,20 +200,20 @@
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">div</span><span class="k2">></span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">{{</span><span class="k2"> $users</span><span class="k0">-></span><span class="k3">links</span><span class="k2">() </span><span class="k1">}}</span></span></code></pre></div>
-<p>يصيّر التابع <code dir="ltr">links</code> روابط بقية صفحات مجموعة النتائج. ويحتوي كل رابط منها مسبقًا على متغير سلسلة الاستعلام <code dir="ltr">page</code> الصحيح. تذكّر أن شيفرة HTML التي يولّدها التابع <code dir="ltr">links</code> متوافقة مع <a href="https://tailwindcss.com">إطار Tailwind CSS</a>.</p>
+<p>تعرض الدالة <code dir="ltr">links</code> روابط بقية صفحات مجموعة النتائج. ويحتوي كل رابط منها مسبقًا على متغير (variable) الـ query string <code dir="ltr">page</code> الصحيح. تذكّر أن شيفرة HTML التي تولّدها الدالة <code dir="ltr">links</code> متوافقة مع <a href="https://tailwindcss.com">إطار العمل (framework) Tailwind CSS</a>.</p>
 
-<h3 id="adjusting-the-pagination-link-window">ضبط نافذة روابط التقسيم<a class="anchor" href="#adjusting-the-pagination-link-window" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عندما يعرض مقسّم الصفحات روابط التقسيم، يعرض رقم الصفحة الحالية إضافةً إلى روابط ثلاث صفحات قبل الصفحة الحالية وثلاث صفحات بعدها. وباستخدام التابع <code dir="ltr">onEachSide</code> يمكنك التحكم في عدد الروابط الإضافية المعروضة على كل جانب من الصفحة الحالية، داخل النافذة الوسطى المنزلقة من الروابط التي يولّدها مقسّم الصفحات:</p>
+<h3 id="adjusting-the-pagination-link-window">ضبط نافذة روابط الـ pagination<a class="anchor" href="#adjusting-the-pagination-link-window" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عندما يعرض الـ paginator روابط الـ pagination، يعرض رقم الصفحة الحالية إضافةً إلى روابط ثلاث صفحات قبل الصفحة الحالية وثلاث صفحات بعدها. وباستخدام الدالة <code dir="ltr">onEachSide</code> يمكنك التحكم في عدد الروابط الإضافية المعروضة على كل جانب من الصفحة الحالية، داخل النافذة الوسطى المنزلقة من الروابط التي يولّدها الـ paginator:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">{{</span><span class="k2"> $users</span><span class="k0">-></span><span class="k3">onEachSide</span><span class="k2">(</span><span class="k1">5</span><span class="k2">)</span><span class="k0">-></span><span class="k3">links</span><span class="k2">() </span><span class="k1">}}</span></span></code></pre></div>
 
 <h3 id="converting-results-to-json">تحويل النتائج إلى JSON<a class="anchor" href="#converting-results-to-json" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تنفّذ أصناف مقسّم الصفحات في Laravel العقد (contract) <code dir="ltr">Illuminate\Contracts\Support\Jsonable</code> وتوفّر التابع <code dir="ltr">toJson</code>، لذا من السهل جدًا تحويل نتائج التقسيم إلى JSON. ويمكنك أيضًا تحويل نسخة مقسّم الصفحات إلى JSON بإرجاعها من مسار أو من إجراء في متحكّم (controller):</p>
+<p>تنفّذ (implement) أصناف (class) الـ paginator في Laravel الـ contract <code dir="ltr">Illuminate\Contracts\Support\Jsonable</code> وتوفّر الدالة <code dir="ltr">toJson</code>، لذا من السهل جدًا تحويل نتائج الـ pagination إلى JSON. ويمكنك أيضًا تحويل نسخة (instance) الـ paginator إلى JSON بإرجاعها من route أو من action في controller:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">paginate</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>سيتضمن JSON الصادر عن مقسّم الصفحات معلومات وصفية (meta) مثل <code dir="ltr">total</code> و<code dir="ltr">current_page</code> و<code dir="ltr">last_page</code> وغيرها. وتتوفر سجلات النتائج عبر المفتاح <code dir="ltr">data</code> في مصفوفة JSON. وفيما يلي مثال على JSON الناتج عن إرجاع نسخة مقسّم صفحات من مسار:</p>
+<p>سيتضمن JSON الصادر عن الـ paginator الـ metadata مثل <code dir="ltr">total</code> و<code dir="ltr">current_page</code> و<code dir="ltr">last_page</code> وغيرها. وتتوفر سجلات النتائج عبر المفتاح <code dir="ltr">data</code> في مصفوفة (array) JSON. وفيما يلي مثال على JSON الناتج عن إرجاع نسخة من الـ paginator من route:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">   "total"</span><span class="k2">: </span><span class="k1">50</span><span class="k2">,</span></span>
 <span class="line"><span class="k1">   "per_page"</span><span class="k2">: </span><span class="k1">15</span><span class="k2">,</span></span>
@@ -236,16 +236,16 @@
 <span class="line"><span class="k2">   ]</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="customizing-the-pagination-view">تخصيص عرض التقسيم إلى صفحات<a class="anchor" href="#customizing-the-pagination-view" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>افتراضيًا، تتوافق العروض التي تُصيَّر لعرض روابط التقسيم مع إطار <a href="https://tailwindcss.com" dir="ltr">Tailwind CSS</a>. ومع ذلك، إذا كنت لا تستخدم Tailwind، فيمكنك تعريف عروضك الخاصة لتصيير هذه الروابط. عند استدعاء التابع <code dir="ltr">links</code> على نسخة مقسّم الصفحات، يمكنك تمرير اسم العرض وسيطًا أول إلى التابع:</p>
+<h2 id="customizing-the-pagination-view">تخصيص الـ pagination view<a class="anchor" href="#customizing-the-pagination-view" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>افتراضيًا، تتوافق الـ views التي تُعرض بها روابط الـ pagination مع إطار العمل (framework) <a href="https://tailwindcss.com" dir="ltr">Tailwind CSS</a>. ومع ذلك، إذا كنت لا تستخدم Tailwind، فيمكنك تعريف الـ views الخاصة بك لعمل render لهذه الروابط. عند استدعاء الدالة <code dir="ltr">links</code> على نسخة (instance) الـ paginator، يمكنك تمرير اسم الـ view وسيطًا (argument) أول إلى الدالة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">{{</span><span class="k2"> $paginator</span><span class="k0">-></span><span class="k3">links</span><span class="k2">(</span><span class="k4">'view.name'</span><span class="k2">) </span><span class="k1">}}</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">&#x3C;!-- Passing additional data to the view... --></span></span>
 <span class="line"><span class="k1">{{</span><span class="k2"> $paginator</span><span class="k0">-></span><span class="k3">links</span><span class="k2">(</span><span class="k4">'view.name'</span><span class="k2">, [</span><span class="k4">'foo'</span><span class="k0"> =></span><span class="k4"> 'bar'</span><span class="k2">]) </span><span class="k1">}}</span></span></code></pre></div>
-<p>لكن أسهل طريقة لتخصيص عروض التقسيم هي تصديرها إلى المجلد <code dir="ltr">resources/views/vendor</code> باستخدام الأمر <code dir="ltr">vendor:publish</code>:</p>
+<p>لكن أسهل طريقة لتخصيص الـ pagination views هي تصديرها إلى المجلد <code dir="ltr">resources/views/vendor</code> باستخدام الأمر <code dir="ltr">vendor:publish</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> vendor:publish</span><span class="k1"> --tag=laravel-pagination</span></span></code></pre></div>
-<p>سيضع هذا الأمر العروض في المجلد <code dir="ltr">resources/views/vendor/pagination</code> في تطبيقك. يقابل الملف <code dir="ltr">tailwind.blade.php</code> في هذا المجلد عرض التقسيم الافتراضي. يمكنك تعديل هذا الملف لتغيير شيفرة HTML الخاصة بالتقسيم.</p>
-<p>إذا أردت تعيين ملف آخر ليكون عرض التقسيم الافتراضي، فيمكنك استدعاء التابعين <code dir="ltr">defaultView</code> و<code dir="ltr">defaultSimpleView</code> في مقسّم الصفحات داخل التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code>:</p>
+<p>سيضع هذا الأمر الـ views في المجلد <code dir="ltr">resources/views/vendor/pagination</code> في تطبيقك. يقابل الملف <code dir="ltr">tailwind.blade.php</code> في هذا المجلد الـ pagination view الافتراضي. يمكنك تعديل هذا الملف لتغيير شيفرة HTML الخاصة بالـ pagination.</p>
+<p>إذا أردت تعيين ملف آخر ليكون الـ pagination view الافتراضي، فيمكنك استدعاء الدالتين <code dir="ltr">defaultView</code> و<code dir="ltr">defaultSimpleView</code> في الـ paginator داخل الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -267,7 +267,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="using-bootstrap">استخدام Bootstrap<a class="anchor" href="#using-bootstrap" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتضمن Laravel عروض تقسيم مبنية باستخدام <a href="https://getbootstrap.com/" dir="ltr">Bootstrap CSS</a>. لاستخدام هذه العروض بدلًا من عروض Tailwind الافتراضية، يمكنك استدعاء التابع <code dir="ltr">useBootstrapFour</code> أو التابع <code dir="ltr">useBootstrapFive</code> في مقسّم الصفحات داخل التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code>:</p>
+<p>يتضمن Laravel pagination views مبنية باستخدام <a href="https://getbootstrap.com/" dir="ltr">Bootstrap CSS</a>. لاستخدام هذه الـ views بدلًا من الـ views الافتراضية الخاصة بـ Tailwind، يمكنك استدعاء الدالة <code dir="ltr">useBootstrapFour</code> أو الدالة <code dir="ltr">useBootstrapFive</code> في الـ paginator داخل الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Pagination\Paginator</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -279,13 +279,13 @@
 <span class="line"><span class="k1">    Paginator</span><span class="k0">::</span><span class="k3">useBootstrapFour</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="paginator-instance-methods">توابع نسخة Paginator / LengthAwarePaginator<a class="anchor" href="#paginator-instance-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>توفّر كل نسخة من مقسّم الصفحات معلومات تقسيم إضافية عبر التوابع التالية:</p>
+<h2 id="paginator-instance-methods">دوال نسخة Paginator / LengthAwarePaginator<a class="anchor" href="#paginator-instance-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>توفّر كل نسخة (instance) من الـ paginator معلومات pagination إضافية عبر الدوال التالية:</p>
 
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th>التابع</th>
+<th>الدالة</th>
 <th>الوصف</th>
 </tr>
 </thead>
@@ -304,7 +304,7 @@
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->getOptions()</code></td>
-<td>جلب خيارات مقسّم الصفحات.</td>
+<td>جلب خيارات الـ paginator.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->getUrlRange($start, $end)</code></td>
@@ -336,11 +336,11 @@
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->onFirstPage()</code></td>
-<td>تحديد ما إذا كان مقسّم الصفحات في الصفحة الأولى.</td>
+<td>تحديد ما إذا كان الـ paginator في الصفحة الأولى.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->onLastPage()</code></td>
-<td>تحديد ما إذا كان مقسّم الصفحات في الصفحة الأخيرة.</td>
+<td>تحديد ما إذا كان الـ paginator في الصفحة الأخيرة.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->perPage()</code></td>
@@ -360,27 +360,27 @@
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->getPageName()</code></td>
-<td>جلب متغير سلسلة الاستعلام المستخدم لتخزين الصفحة.</td>
+<td>جلب متغير الـ query string المستخدم لتخزين الصفحة.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->setPageName($name)</code></td>
-<td>ضبط متغير سلسلة الاستعلام المستخدم لتخزين الصفحة.</td>
+<td>ضبط متغير الـ query string المستخدم لتخزين الصفحة.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->through($callback)</code></td>
-<td>تحويل كل عنصر باستخدام دالة رد نداء (callback).</td>
+<td>تحويل كل عنصر باستخدام callback.</td>
 </tr>
 </tbody>
 </table></div>
 
 
-<h2 id="cursor-paginator-instance-methods">توابع نسخة Cursor Paginator<a class="anchor" href="#cursor-paginator-instance-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>توفّر كل نسخة من مقسّم الصفحات بالمؤشر معلومات تقسيم إضافية عبر التوابع التالية:</p>
+<h2 id="cursor-paginator-instance-methods">دوال نسخة Cursor Paginator<a class="anchor" href="#cursor-paginator-instance-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>توفّر كل نسخة (instance) من الـ cursor paginator معلومات pagination إضافية عبر الدوال التالية:</p>
 
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th>التابع</th>
+<th>الدالة</th>
 <th>الوصف</th>
 </tr>
 </thead>
@@ -391,11 +391,11 @@
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->cursor()</code></td>
-<td>جلب نسخة المؤشر الحالية.</td>
+<td>جلب نسخة الـ cursor الحالية.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->getOptions()</code></td>
-<td>جلب خيارات مقسّم الصفحات.</td>
+<td>جلب خيارات الـ paginator.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->hasPages()</code></td>
@@ -407,7 +407,7 @@
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->getCursorName()</code></td>
-<td>جلب متغير سلسلة الاستعلام المستخدم لتخزين المؤشر.</td>
+<td>جلب متغير الـ query string المستخدم لتخزين الـ cursor.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->items()</code></td>
@@ -415,7 +415,7 @@
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->nextCursor()</code></td>
-<td>جلب نسخة المؤشر لمجموعة العناصر التالية.</td>
+<td>جلب نسخة الـ cursor لمجموعة العناصر التالية.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->nextPageUrl()</code></td>
@@ -423,11 +423,11 @@
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->onFirstPage()</code></td>
-<td>تحديد ما إذا كان مقسّم الصفحات في الصفحة الأولى.</td>
+<td>تحديد ما إذا كان الـ paginator في الصفحة الأولى.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->onLastPage()</code></td>
-<td>تحديد ما إذا كان مقسّم الصفحات في الصفحة الأخيرة.</td>
+<td>تحديد ما إذا كان الـ paginator في الصفحة الأخيرة.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->perPage()</code></td>
@@ -435,7 +435,7 @@
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->previousCursor()</code></td>
-<td>جلب نسخة المؤشر لمجموعة العناصر السابقة.</td>
+<td>جلب نسخة الـ cursor لمجموعة العناصر السابقة.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->previousPageUrl()</code></td>
@@ -443,47 +443,47 @@
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->setCursorName()</code></td>
-<td>ضبط متغير سلسلة الاستعلام المستخدم لتخزين المؤشر.</td>
+<td>ضبط متغير الـ query string المستخدم لتخزين الـ cursor.</td>
 </tr>
 <tr>
 <td><code dir="ltr">$paginator->url($cursor)</code></td>
-<td>جلب رابط URL لنسخة مؤشر معيّنة.</td>
+<td>جلب رابط URL لنسخة cursor معيّنة.</td>
 </tr>
 </tbody>
 </table></div>
 
 </article>
-<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/queries/"><small>السابق</small>قاعدة البيانات: منشئ الاستعلامات</a><a class="next" href="/php-docs-ar/docs/migrations/"><small>التالي</small>قاعدة البيانات: التهجيرات</a></nav>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/queries/"><small>السابق</small>قاعدة البيانات: الـ query builder</a><a class="next" href="/php-docs-ar/docs/migrations/"><small>التالي</small>قاعدة البيانات: الـ migrations</a></nav>
 </main>
 <nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
 <li><a href="#introduction">مقدمة</a></li>
 <li><a href="#basic-usage">الاستخدام الأساسي</a>
 <ul>
-<li><a href="#paginating-query-builder-results">تقسيم نتائج منشئ الاستعلامات إلى صفحات</a></li>
+<li><a href="#paginating-query-builder-results">تقسيم نتائج الـ query builder إلى صفحات</a></li>
 <li><a href="#paginating-eloquent-results">تقسيم نتائج Eloquent إلى صفحات</a></li>
-<li><a href="#cursor-pagination">التقسيم إلى صفحات بالمؤشر</a></li>
-<li><a href="#manually-creating-a-paginator">إنشاء مقسّم صفحات يدويًا</a></li>
-<li><a href="#customizing-pagination-urls">تخصيص روابط URL للتقسيم إلى صفحات</a></li>
+<li><a href="#cursor-pagination">الـ cursor pagination</a></li>
+<li><a href="#manually-creating-a-paginator">إنشاء paginator يدويًا</a></li>
+<li><a href="#customizing-pagination-urls">تخصيص روابط URL للـ pagination</a></li>
 </ul>
 </li>
-<li><a href="#displaying-pagination-results">عرض نتائج التقسيم إلى صفحات</a>
+<li><a href="#displaying-pagination-results">عرض نتائج الـ pagination</a>
 <ul>
-<li><a href="#adjusting-the-pagination-link-window">ضبط نافذة روابط التقسيم</a></li>
+<li><a href="#adjusting-the-pagination-link-window">ضبط نافذة روابط الـ pagination</a></li>
 <li><a href="#converting-results-to-json">تحويل النتائج إلى JSON</a></li>
 </ul>
 </li>
-<li><a href="#customizing-the-pagination-view">تخصيص عرض التقسيم إلى صفحات</a>
+<li><a href="#customizing-the-pagination-view">تخصيص الـ pagination view</a>
 <ul>
 <li><a href="#using-bootstrap">استخدام Bootstrap</a></li>
 </ul>
 </li>
-<li><a href="#paginator-instance-methods">توابع نسخة Paginator / LengthAwarePaginator</a></li>
-<li><a href="#cursor-paginator-instance-methods">توابع نسخة Cursor Paginator</a></li>
+<li><a href="#paginator-instance-methods">دوال نسخة Paginator / LengthAwarePaginator</a></li>
+<li><a href="#cursor-paginator-instance-methods">دوال نسخة Cursor Paginator</a></li>
 </ul></div></nav>
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laravel Telescope | توثيق Laravel بالعربية</title>
-<meta name="description" content="يُعدّ Laravel Telescope رفيقًا رائعًا لبيئة تطوير Laravel المحلية لديك. يوفّر Telescope رؤية واضحة للطلبات الواردة إلى تطبيقك، والاستثناءات، وإدخالات السجل، واستعلامات…">
+<meta name="description" content="يُعدّ Laravel Telescope رفيقًا رائعًا لبيئة تطوير Laravel المحلية لديك. يوفّر Telescope رؤية واضحة للطلبات (request) الواردة إلى تطبيقك، والاستثناءات (exception)،…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/telescope/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/telescope/">
 <meta property="og:title" content="Laravel Telescope | توثيق Laravel بالعربية">
-<meta property="og:description" content="يُعدّ Laravel Telescope رفيقًا رائعًا لبيئة تطوير Laravel المحلية لديك. يوفّر Telescope رؤية واضحة للطلبات الواردة إلى تطبيقك، والاستثناءات، وإدخالات السجل، واستعلامات…">
+<meta property="og:description" content="يُعدّ Laravel Telescope رفيقًا رائعًا لبيئة تطوير Laravel المحلية لديك. يوفّر Telescope رؤية واضحة للطلبات (request) الواردة إلى تطبيقك، والاستثناءات (exception)،…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,10 +28,10 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/" aria-current="page"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details open><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/" aria-current="page"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
-<p class="crumb" data-pagefind-ignore>الحزم</p>
-<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<p class="crumb" data-pagefind-ignore>الـ packages</p>
+<article data-pagefind-body data-pagefind-meta="section:الـ packages">
 <h1><bdi dir="ltr">Laravel Telescope</bdi></h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
@@ -39,7 +39,7 @@
 <ul>
 <li><a href="#local-only-installation">التثبيت للبيئة المحلية فقط</a></li>
 <li><a href="#configuration">الإعدادات</a></li>
-<li><a href="#data-pruning">تقليم البيانات</a></li>
+<li><a href="#data-pruning">الـ pruning للبيانات</a></li>
 <li><a href="#dashboard-authorization">تفويض الوصول إلى لوحة التحكم</a></li>
 </ul>
 </li>
@@ -47,30 +47,30 @@
 <li><a href="#filtering">التصفية</a>
 <ul>
 <li><a href="#filtering-entries">الإدخالات</a></li>
-<li><a href="#filtering-batches">الدفعات</a></li>
+<li><a href="#filtering-batches">الـ batches</a></li>
 </ul>
 </li>
 <li><a href="#tagging">الوسم</a></li>
 <li><a href="#available-watchers">المراقبون المتاحون</a>
 <ul>
-<li><a href="#batch-watcher">مراقب الدفعات</a></li>
-<li><a href="#cache-watcher">مراقب ذاكرة التخزين المؤقت</a></li>
+<li><a href="#batch-watcher">مراقب الـ batches</a></li>
+<li><a href="#cache-watcher">مراقب الـ cache</a></li>
 <li><a href="#command-watcher">مراقب الأوامر</a></li>
 <li><a href="#dump-watcher">مراقب التفريغ</a></li>
 <li><a href="#event-watcher">مراقب الأحداث</a></li>
 <li><a href="#exception-watcher">مراقب الاستثناءات</a></li>
-<li><a href="#gate-watcher">مراقب البوابات</a></li>
+<li><a href="#gate-watcher">مراقب الـ gates</a></li>
 <li><a href="#http-client-watcher">مراقب عميل HTTP</a></li>
-<li><a href="#job-watcher">مراقب المهام</a></li>
+<li><a href="#job-watcher">مراقب الـ jobs</a></li>
 <li><a href="#log-watcher">مراقب السجلات</a></li>
 <li><a href="#mail-watcher">مراقب البريد</a></li>
-<li><a href="#model-watcher">مراقب النماذج</a></li>
+<li><a href="#model-watcher">مراقب الـ models</a></li>
 <li><a href="#notification-watcher">مراقب الإشعارات</a></li>
-<li><a href="#query-watcher">مراقب الاستعلامات</a></li>
+<li><a href="#query-watcher">مراقب الـ queries</a></li>
 <li><a href="#redis-watcher">مراقب Redis</a></li>
 <li><a href="#request-watcher">مراقب الطلبات</a></li>
 <li><a href="#schedule-watcher">مراقب الجدولة</a></li>
-<li><a href="#view-watcher">مراقب العروض</a></li>
+<li><a href="#view-watcher">مراقب الـ views</a></li>
 </ul>
 </li>
 <li><a href="#displaying-user-avatars">عرض الصور الرمزية للمستخدمين</a></li>
@@ -79,26 +79,26 @@
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يُعدّ <a href="https://github.com/laravel/telescope" dir="ltr">Laravel Telescope</a> رفيقًا رائعًا لبيئة تطوير Laravel المحلية لديك. يوفّر Telescope رؤية واضحة للطلبات الواردة إلى تطبيقك، والاستثناءات، وإدخالات السجل، واستعلامات قاعدة البيانات، والمهام الموضوعة في قائمة الانتظار، والبريد، والإشعارات، وعمليات ذاكرة التخزين المؤقت، والمهام المجدولة، وعمليات تفريغ المتغيرات، وغير ذلك.</p>
+<p>يُعدّ <a href="https://github.com/laravel/telescope" dir="ltr">Laravel Telescope</a> رفيقًا رائعًا لبيئة تطوير Laravel المحلية لديك. يوفّر Telescope رؤية واضحة للطلبات (request) الواردة إلى تطبيقك، والاستثناءات (exception)، وإدخالات السجل، والـ queries الخاصة بقاعدة البيانات، والـ jobs الموضوعة في الـ queue، والبريد، والإشعارات، وعمليات الـ cache، والمهام المجدولة، وعمليات تفريغ المتغيرات (variable)، وغير ذلك.</p>
 <img src="https://laravel.com/img/docs/telescope-example.png" loading="lazy" alt="لقطة شاشة: Laravel Telescope">
 
 <h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكنك استخدام مدير الحزم Composer لتثبيت Telescope في مشروع Laravel الخاص بك:</p>
+<p>يمكنك استخدام مدير الـ packages Composer لتثبيت Telescope في مشروع Laravel الخاص بك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/telescope</span></span></code></pre></div>
-<p>بعد تثبيت Telescope، انشر أصوله وتهجيراته (migrations) باستخدام أمر Artisan <code dir="ltr">telescope:install</code>. وبعد تثبيت Telescope، ينبغي لك أيضًا تشغيل الأمر <code dir="ltr">migrate</code> لإنشاء الجداول اللازمة لتخزين بيانات Telescope:</p>
+<p>بعد تثبيت Telescope، انشر أصوله والـ migrations الخاصة به باستخدام أمر Artisan <code dir="ltr">telescope:install</code>. وبعد تثبيت Telescope، ينبغي لك أيضًا تشغيل الأمر <code dir="ltr">migrate</code> لإنشاء الجداول اللازمة لتخزين بيانات Telescope:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> telescope:install</span></span>
 <span class="line"></span>
 <span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span></span></code></pre></div>
-<p>أخيرًا، يمكنك الوصول إلى لوحة تحكم Telescope عبر المسار <code dir="ltr">/telescope</code>.</p>
+<p>أخيرًا، يمكنك الوصول إلى لوحة تحكم Telescope عبر الـ route <code dir="ltr">/telescope</code>.</p>
 
 <h3 id="local-only-installation">التثبيت للبيئة المحلية فقط<a class="anchor" href="#local-only-installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كنت تنوي استخدام Telescope للمساعدة في التطوير المحلي فقط، فيمكنك تثبيته باستخدام الراية (flag) <code dir="ltr">--dev</code>:</p>
+<p>إذا كنت تنوي استخدام Telescope للمساعدة في التطوير المحلي فقط، فيمكنك تثبيته باستخدام خيار سطر الأوامر (flag) <code dir="ltr">--dev</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/telescope</span><span class="k1"> --dev</span></span>
 <span class="line"></span>
 <span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> telescope:install</span></span>
 <span class="line"></span>
 <span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> migrate</span></span></code></pre></div>
-<p>بعد تشغيل <code dir="ltr">telescope:install</code>، ينبغي أن تزيل تسجيل مزوّد الخدمة (service provider) <code dir="ltr">TelescopeServiceProvider</code> من ملف الإعدادات <code dir="ltr">bootstrap/providers.php</code> في تطبيقك. وبدلًا من ذلك، سجّل مزوّدي خدمات Telescope يدويًا في التابع <code dir="ltr">register</code> ضمن الصنف <code dir="ltr">App\Providers\AppServiceProvider</code>. وسنتأكد من أن البيئة الحالية هي <code dir="ltr">local</code> قبل تسجيل المزوّدين:</p>
+<p>بعد تشغيل <code dir="ltr">telescope:install</code>، ينبغي أن تزيل تسجيل الـ service provider <code dir="ltr">TelescopeServiceProvider</code> من ملف الإعدادات <code dir="ltr">bootstrap/providers.php</code> في تطبيقك. وبدلًا من ذلك، سجّل الـ service providers الخاصة بـ Telescope يدويًا في الدالة <code dir="ltr">register</code> ضمن الصنف <code dir="ltr">App\Providers\AppServiceProvider</code>. وسنتأكد من أن البيئة الحالية هي <code dir="ltr">local</code> قبل تسجيل الـ service providers:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Register any application services.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -109,7 +109,7 @@
 <span class="line"><span class="k1">        $this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">register</span><span class="k2">(</span><span class="k1">TelescopeServiceProvider</span><span class="k0">::class</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وأخيرًا، ينبغي أيضًا منع <a href="/php-docs-ar/docs/packages/#package-discovery">الاكتشاف التلقائي</a> لحزمة Telescope بإضافة ما يلي إلى ملف <code dir="ltr">composer.json</code>:</p>
+<p>وأخيرًا، ينبغي أيضًا منع <a href="/php-docs-ar/docs/packages/#package-discovery">الاكتشاف التلقائي</a> للـ package الخاص بـ Telescope بإضافة ما يلي إلى ملف <code dir="ltr">composer.json</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">"extra"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">    "laravel"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">        "dont-discover"</span><span class="k2">: [</span></span>
@@ -119,12 +119,12 @@
 <span class="line"><span class="k2">},</span></span></code></pre></div>
 
 <h3 id="configuration">الإعدادات<a class="anchor" href="#configuration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بعد نشر أصول Telescope، سيكون ملف الإعدادات الرئيسي موجودًا في <code dir="ltr">config/telescope.php</code>. يتيح لك هذا الملف ضبط <a href="#available-watchers">خيارات المراقبين</a>. ويتضمن كل خيار وصفًا لغرضه، فاحرص على استكشاف هذا الملف بعناية.</p>
+<p>بعد نشر أصول Telescope، سيكون ملف الإعدادات الرئيسي موجودًا في <code dir="ltr">config/telescope.php</code>. يتيح لك هذا الملف ضبط <a href="#available-watchers">خيارات المراقبين (watcher)</a>. ويتضمن كل خيار وصفًا لغرضه، فاحرص على استكشاف هذا الملف بعناية.</p>
 <p>وإذا رغبت في ذلك، يمكنك تعطيل جمع البيانات في Telescope بالكامل باستخدام خيار الإعدادات <code dir="ltr">enabled</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'enabled'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'TELESCOPE_ENABLED'</span><span class="k2">, </span><span class="k1">true</span><span class="k2">),</span></span></code></pre></div>
 
-<h4 id="content-security-policy-csp-nonce">قيمة nonce لسياسة أمان المحتوى (CSP)<a class="anchor" href="#content-security-policy-csp-nonce" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت استخدام <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce">سمة nonce</a> على وسوم script وstyle المستخدمة في عروض Telescope ضمن <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP">سياسة أمان المحتوى</a> لديك، فيمكنك استخدام التابع <code dir="ltr">Telescope::cspNonce</code> لتحديد قيمة nonce المراد استخدامها. وينبغي عادةً استدعاء هذا التابع داخل برمجية وسيطة (middleware) حتى تُسند قيمة nonce جديدة لكل طلب:</p>
+<h4 id="content-security-policy-csp-nonce">قيمة nonce لسياسة أمان المحتوى CSP<a class="anchor" href="#content-security-policy-csp-nonce" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت استخدام <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce">سمة (attribute) nonce</a> على وسوم script وstyle المستخدمة في الـ views الخاصة بـ Telescope ضمن <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP">سياسة أمان المحتوى</a> لديك، فيمكنك استخدام الدالة <code dir="ltr">Telescope::cspNonce</code> لتحديد قيمة nonce المراد استخدامها. وينبغي عادةً استدعاء هذه الدالة داخل الـ middleware حتى تُسند قيمة nonce جديدة لكل طلب (request):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Closure</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Telescope\Telescope</span><span class="k2">;</span></span>
@@ -136,15 +136,15 @@
 <span class="line"></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $next($request);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يمكنك إضافة هذه البرمجية الوسيطة إلى الخيار <code dir="ltr">middleware</code> في ملف الإعدادات <code dir="ltr">config/telescope.php</code> الخاص بتطبيقك:</p>
+<p>يمكنك إضافة هذا الـ middleware إلى الخيار <code dir="ltr">middleware</code> في ملف الإعدادات <code dir="ltr">config/telescope.php</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'middleware'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'web'</span><span class="k2">,</span></span>
 <span class="line"><span class="k1">    App\Http\Middleware\AddTelescopeCspNonce</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k1">    Authorize</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
-<h3 id="data-pruning">تقليم البيانات<a class="anchor" href="#data-pruning" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>من دون التقليم (pruning)، قد يتراكم في جدول <code dir="ltr">telescope_entries</code> عدد كبير من السجلات بسرعة كبيرة. وللتخفيف من ذلك، ينبغي أن <a href="/php-docs-ar/docs/scheduling/">تجدول</a> تشغيل أمر Artisan <code dir="ltr">telescope:prune</code> يوميًا:</p>
+<h3 id="data-pruning">الـ pruning للبيانات<a class="anchor" href="#data-pruning" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>من دون الـ pruning، قد يتراكم في جدول <code dir="ltr">telescope_entries</code> عدد كبير من السجلات بسرعة كبيرة. وللتخفيف من ذلك، ينبغي أن <a href="/php-docs-ar/docs/scheduling/">تجدول</a> تشغيل أمر Artisan <code dir="ltr">telescope:prune</code> يوميًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Schedule</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'telescope:prune'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span></code></pre></div>
@@ -154,7 +154,7 @@
 <span class="line"><span class="k1">Schedule</span><span class="k0">::</span><span class="k3">command</span><span class="k2">(</span><span class="k4">'telescope:prune --hours=48'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">daily</span><span class="k2">();</span></span></code></pre></div>
 
 <h3 id="dashboard-authorization">تفويض الوصول إلى لوحة التحكم<a class="anchor" href="#dashboard-authorization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن الوصول إلى لوحة تحكم Telescope عبر المسار <code dir="ltr">/telescope</code>. افتراضيًا، لن تتمكن من الوصول إلى هذه اللوحة إلا في بيئة <code dir="ltr">local</code>. وفي الملف <code dir="ltr">app/Providers/TelescopeServiceProvider.php</code> يوجد تعريف <a href="/php-docs-ar/docs/authorization/#gates">لبوابة تفويض</a> (gate). وتتحكم هذه البوابة في الوصول إلى Telescope في البيئات <strong>غير المحلية</strong>. ولك مطلق الحرية في تعديل هذه البوابة حسب الحاجة لتقييد الوصول إلى تثبيت Telescope لديك:</p>
+<p>يمكن الوصول إلى لوحة تحكم Telescope عبر الـ route <code dir="ltr">/telescope</code>. افتراضيًا، لن تتمكن من الوصول إلى هذه اللوحة إلا في بيئة <code dir="ltr">local</code>. وفي الملف <code dir="ltr">app/Providers/TelescopeServiceProvider.php</code> يوجد تعريف <a href="/php-docs-ar/docs/authorization/#gates">لـ gate التفويض (authorization)</a>. ويتحكم هذا الـ gate في الوصول إلى Telescope في البيئات <strong>غير المحلية</strong>. ولك مطلق الحرية في تعديل هذا الـ gate حسب الحاجة لتقييد الوصول إلى تثبيت Telescope لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -190,7 +190,7 @@
 <h2 id="filtering">التصفية<a class="anchor" href="#filtering" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h3 id="filtering-entries">الإدخالات<a class="anchor" href="#filtering-entries" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك تصفية البيانات التي يسجّلها Telescope عبر الدالة المغلقة (closure) <code dir="ltr">filter</code> المعرّفة في الصنف <code dir="ltr">App\Providers\TelescopeServiceProvider</code>. افتراضيًا، تسجّل هذه الدالة المغلقة جميع البيانات في بيئة <code dir="ltr">local</code>، وتسجّل في كل البيئات الأخرى الاستثناءات والمهام الفاشلة والمهام المجدولة والبيانات التي لها وسوم مراقَبة:</p>
+<p>يمكنك تصفية البيانات التي يسجّلها Telescope عبر الـ closure <code dir="ltr">filter</code> المعرّف في الصنف <code dir="ltr">App\Providers\TelescopeServiceProvider</code>. افتراضيًا، يسجّل هذا الـ closure جميع البيانات في بيئة <code dir="ltr">local</code>، ويسجّل في كل البيئات الأخرى الاستثناءات (exception) والـ failed jobs والمهام المجدولة والبيانات التي لها وسوم مراقَبة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Telescope\IncomingEntry</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Telescope\Telescope</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -214,8 +214,8 @@
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="filtering-batches">الدفعات<a class="anchor" href="#filtering-batches" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بينما تصفّي الدالة المغلقة <code dir="ltr">filter</code> البيانات لكل إدخال على حدة، يمكنك استخدام التابع <code dir="ltr">filterBatch</code> لتسجيل دالة مغلقة تصفّي جميع البيانات الخاصة بطلب معيّن أو أمر سطر أوامر معيّن. وإذا أرجعت الدالة المغلقة <code dir="ltr">true</code>، فسيسجّل Telescope جميع الإدخالات:</p>
+<h3 id="filtering-batches">الـ batches<a class="anchor" href="#filtering-batches" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بينما يصفّي الـ closure <code dir="ltr">filter</code> البيانات لكل إدخال على حدة، يمكنك استخدام الدالة <code dir="ltr">filterBatch</code> لتسجيل closure يصفّي جميع البيانات الخاصة بطلب (request) معيّن أو أمر console معيّن. وإذا أرجع الـ closure <code dir="ltr">true</code>، فسيسجّل Telescope جميع الإدخالات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Collection</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Telescope\IncomingEntry</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Telescope\Telescope</span><span class="k2">;</span></span>
@@ -243,7 +243,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h2 id="tagging">الوسم<a class="anchor" href="#tagging" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يتيح لك Telescope البحث في الإدخالات حسب «الوسم». وغالبًا ما تكون الوسوم أسماء أصناف نماذج Eloquent أو معرّفات المستخدمين المصادَق عليهم، وهي وسوم يضيفها Telescope إلى الإدخالات تلقائيًا. وفي بعض الأحيان قد ترغب في إرفاق وسومك المخصصة بالإدخالات. ولتحقيق ذلك، يمكنك استخدام التابع <code dir="ltr">Telescope::tag</code>. يقبل التابع <code dir="ltr">tag</code> دالة مغلقة يجب أن تُرجع مصفوفة من الوسوم. وتُدمج الوسوم التي ترجعها الدالة المغلقة مع أي وسوم كان Telescope سيرفقها بالإدخال تلقائيًا. وينبغي عادةً أن تستدعي التابع <code dir="ltr">tag</code> داخل التابع <code dir="ltr">register</code> في الصنف <code dir="ltr">App\Providers\TelescopeServiceProvider</code>:</p>
+<p>يتيح لك Telescope البحث في الإدخالات حسب «الوسم». وغالبًا ما تكون الوسوم أسماء أصناف (class) الـ Eloquent models أو معرّفات المستخدمين المصادَق عليهم، وهي وسوم يضيفها Telescope إلى الإدخالات تلقائيًا. وفي بعض الأحيان قد ترغب في إرفاق وسومك المخصصة بالإدخالات. ولتحقيق ذلك، يمكنك استخدام الدالة <code dir="ltr">Telescope::tag</code>. تقبل الدالة <code dir="ltr">tag</code> closure يجب أن يُرجع مصفوفة (array) من الوسوم. وتُدمج الوسوم التي يرجعها الـ closure مع أي وسوم كان Telescope سيرفقها بالإدخال تلقائيًا. وينبغي عادةً أن تستدعي الدالة <code dir="ltr">tag</code> داخل الدالة <code dir="ltr">register</code> في الصنف <code dir="ltr">App\Providers\TelescopeServiceProvider</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Telescope\EntryType</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Telescope\IncomingEntry</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Telescope\Telescope</span><span class="k2">;</span></span>
@@ -263,7 +263,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h2 id="available-watchers">المراقبون المتاحون<a class="anchor" href="#available-watchers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يجمع «مراقبو» (watchers) Telescope بيانات التطبيق عند تنفيذ طلب أو أمر سطر أوامر. ويمكنك تخصيص قائمة المراقبين الذين تريد تفعيلهم في ملف الإعدادات <code dir="ltr">config/telescope.php</code>:</p>
+<p>يجمع «مراقبو» (watcher) Telescope بيانات التطبيق عند تنفيذ طلب (request) أو أمر من أوامر الـ console. ويمكنك تخصيص قائمة المراقبين الذين تريد تفعيلهم في ملف الإعدادات <code dir="ltr">config/telescope.php</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'watchers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    Watchers\CacheWatcher</span><span class="k0">::class</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span>
 <span class="line"><span class="k1">    Watchers\CommandWatcher</span><span class="k0">::class</span><span class="k0"> =></span><span class="k1"> true</span><span class="k2">,</span></span>
@@ -278,14 +278,14 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
-<h3 id="batch-watcher">مراقب الدفعات<a class="anchor" href="#batch-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب الدفعات معلومات عن <a href="/php-docs-ar/docs/queues/#job-batching">دفعات المهام</a> الموضوعة في قائمة الانتظار، بما في ذلك معلومات المهام والاتصال.</p>
+<h3 id="batch-watcher">مراقب الـ batches<a class="anchor" href="#batch-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يسجّل مراقب (watcher) الـ batches معلومات عن <a href="/php-docs-ar/docs/queues/#job-batching">الـ batches</a> الموضوعة في الـ queue، بما في ذلك معلومات الـ jobs والاتصال.</p>
 
-<h3 id="cache-watcher">مراقب ذاكرة التخزين المؤقت<a class="anchor" href="#cache-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب ذاكرة التخزين المؤقت البيانات عند العثور على مفتاح في ذاكرة التخزين المؤقت، أو عدم العثور عليه، أو تحديثه، أو حذفه.</p>
+<h3 id="cache-watcher">مراقب الـ cache<a class="anchor" href="#cache-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يسجّل مراقب (watcher) الـ cache البيانات عند العثور على مفتاح في الـ cache، أو عدم العثور عليه، أو تحديثه، أو حذفه.</p>
 
 <h3 id="command-watcher">مراقب الأوامر<a class="anchor" href="#command-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب الأوامر الوسائط والخيارات ورمز الخروج والمخرجات كلما نُفّذ أمر Artisan. وإذا أردت ألا يسجّل المراقب أوامر معيّنة، فيمكنك تحديد الأمر في الخيار <code dir="ltr">ignore</code> ضمن ملف <code dir="ltr">config/telescope.php</code>:</p>
+<p>يسجّل مراقب (watcher) الأوامر الوسائط (argument) والخيارات ورمز الخروج والمخرجات كلما نُفّذ أمر Artisan. وإذا أردت ألا يسجّل المراقب أوامر معيّنة، فيمكنك تحديد الأمر في الخيار <code dir="ltr">ignore</code> ضمن ملف <code dir="ltr">config/telescope.php</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'watchers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    Watchers\CommandWatcher</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'enabled'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'TELESCOPE_COMMAND_WATCHER'</span><span class="k2">, </span><span class="k1">true</span><span class="k2">),</span></span>
@@ -295,16 +295,16 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="dump-watcher">مراقب التفريغ<a class="anchor" href="#dump-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب التفريغ عمليات تفريغ المتغيرات ويعرضها في Telescope. وعند استخدام Laravel، يمكن تفريغ المتغيرات باستخدام الدالة العامة <code dir="ltr">dump</code>. ويجب أن يكون تبويب مراقب التفريغ مفتوحًا في المتصفح حتى يُسجَّل التفريغ، وإلا فسيتجاهل المراقب عمليات التفريغ.</p>
+<p>يسجّل مراقب (watcher) التفريغ عمليات تفريغ المتغيرات (variable) ويعرضها في Telescope. وعند استخدام Laravel، يمكن تفريغ المتغيرات باستخدام الدالة (function) العامة <code dir="ltr">dump</code>. ويجب أن يكون تبويب مراقب التفريغ مفتوحًا في المتصفح حتى يُسجَّل التفريغ، وإلا فسيتجاهل المراقب عمليات التفريغ.</p>
 
 <h3 id="event-watcher">مراقب الأحداث<a class="anchor" href="#event-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب الأحداث الحمولة (payload) والمستمعين وبيانات البث لأي <a href="/php-docs-ar/docs/events/">أحداث</a> يطلقها تطبيقك. ويتجاهل مراقب الأحداث الأحداث الداخلية لإطار عمل Laravel.</p>
+<p>يسجّل مراقب (watcher) الأحداث (event) الـ payload والـ listeners وبيانات الـ broadcast لأي <a href="/php-docs-ar/docs/events/">أحداث</a> يعمل تطبيقك dispatch لها. ويتجاهل مراقب الأحداث الأحداث الداخلية لإطار العمل (framework) Laravel.</p>
 
 <h3 id="exception-watcher">مراقب الاستثناءات<a class="anchor" href="#exception-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب الاستثناءات البيانات وتتبّع المكدّس لأي استثناءات قابلة للإبلاغ يرميها تطبيقك.</p>
+<p>يسجّل مراقب (watcher) الاستثناءات (exception) البيانات والـ stack trace لأي استثناءات قابلة للإبلاغ يرميها تطبيقك.</p>
 
-<h3 id="gate-watcher">مراقب البوابات<a class="anchor" href="#gate-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب البوابات بيانات عمليات التحقق من <a href="/php-docs-ar/docs/authorization/">البوابات والسياسات</a> في تطبيقك ونتائجها. وإذا أردت ألا يسجّل المراقب قدرات (abilities) معيّنة، فيمكنك تحديدها في الخيار <code dir="ltr">ignore_abilities</code> ضمن ملف <code dir="ltr">config/telescope.php</code>:</p>
+<h3 id="gate-watcher">مراقب الـ gates<a class="anchor" href="#gate-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يسجّل مراقب (watcher) الـ gates بيانات عمليات التحقق من <a href="/php-docs-ar/docs/authorization/">الـ gates والـ policies</a> في تطبيقك ونتائجها. وإذا أردت ألا يسجّل المراقب بعض الـ abilities، فيمكنك تحديدها في الخيار <code dir="ltr">ignore_abilities</code> ضمن ملف <code dir="ltr">config/telescope.php</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'watchers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    Watchers\GateWatcher</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'enabled'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'TELESCOPE_GATE_WATCHER'</span><span class="k2">, </span><span class="k1">true</span><span class="k2">),</span></span>
@@ -314,13 +314,13 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="http-client-watcher">مراقب عميل HTTP<a class="anchor" href="#http-client-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب عميل HTTP <a href="/php-docs-ar/docs/http-client/">طلبات عميل HTTP</a> الصادرة التي يرسلها تطبيقك.</p>
+<p>يسجّل مراقب (watcher) عميل (client) HTTP <a href="/php-docs-ar/docs/http-client/">طلبات (request) عميل HTTP</a> الصادرة التي يرسلها تطبيقك.</p>
 
-<h3 id="job-watcher">مراقب المهام<a class="anchor" href="#job-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب المهام بيانات أي <a href="/php-docs-ar/docs/queues/">مهام</a> يرسلها تطبيقك وحالتها.</p>
+<h3 id="job-watcher">مراقب الـ jobs<a class="anchor" href="#job-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يسجّل مراقب (watcher) الـ jobs بيانات أي <a href="/php-docs-ar/docs/queues/" dir="ltr">jobs</a> يعمل تطبيقك dispatch لها وحالتها.</p>
 
 <h3 id="log-watcher">مراقب السجلات<a class="anchor" href="#log-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب السجلات <a href="/php-docs-ar/docs/logging/">بيانات السجل</a> لأي سجلات يكتبها تطبيقك.</p>
+<p>يسجّل مراقب (watcher) السجلات <a href="/php-docs-ar/docs/logging/">بيانات السجل</a> لأي سجلات يكتبها تطبيقك.</p>
 <p>افتراضيًا، لن يسجّل Telescope إلا السجلات من المستوى <code dir="ltr">error</code> وما فوقه. ومع ذلك، يمكنك تعديل الخيار <code dir="ltr">level</code> في ملف الإعدادات <code dir="ltr">config/telescope.php</code> الخاص بتطبيقك لتغيير هذا السلوك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'watchers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    Watchers\LogWatcher</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
@@ -332,10 +332,10 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="mail-watcher">مراقب البريد<a class="anchor" href="#mail-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتيح لك مراقب البريد عرض معاينة داخل المتصفح <a href="/php-docs-ar/docs/mail/">للرسائل الإلكترونية</a> التي يرسلها تطبيقك مع بياناتها المرتبطة. ويمكنك أيضًا تنزيل الرسالة الإلكترونية بصيغة ملف <code dir="ltr">.eml</code>.</p>
+<p>يتيح لك مراقب (watcher) البريد عرض معاينة داخل المتصفح <a href="/php-docs-ar/docs/mail/">للرسائل الإلكترونية</a> التي يرسلها تطبيقك مع بياناتها المرتبطة. ويمكنك أيضًا تنزيل الرسالة الإلكترونية بصيغة ملف <code dir="ltr">.eml</code>.</p>
 
-<h3 id="model-watcher">مراقب النماذج<a class="anchor" href="#model-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب النماذج التغييرات التي تطرأ على النماذج كلما أُطلق <a href="/php-docs-ar/docs/eloquent/#events">حدث نموذج</a> في Eloquent. ويمكنك تحديد أحداث النماذج التي ينبغي تسجيلها عبر الخيار <code dir="ltr">events</code> الخاص بالمراقب:</p>
+<h3 id="model-watcher">مراقب الـ models<a class="anchor" href="#model-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يسجّل مراقب (watcher) الـ models التغييرات التي تطرأ على الـ models كلما جرى dispatch لـ <a href="/php-docs-ar/docs/eloquent/#events">حدث (event) الـ model</a> في Eloquent. ويمكنك تحديد أحداث الـ models التي ينبغي تسجيلها عبر الخيار <code dir="ltr">events</code> الخاص بالمراقب:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'watchers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    Watchers\ModelWatcher</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'enabled'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'TELESCOPE_MODEL_WATCHER'</span><span class="k2">, </span><span class="k1">true</span><span class="k2">),</span></span>
@@ -343,7 +343,7 @@
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وإذا أردت تسجيل عدد النماذج التي جرى ملؤها (hydrated) خلال طلب معيّن، ففعّل الخيار <code dir="ltr">hydrations</code>:</p>
+<p>وإذا أردت تسجيل عدد الـ models التي جرى عمل hydrate لها خلال طلب (request) معيّن، ففعّل الخيار <code dir="ltr">hydrations</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'watchers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    Watchers\ModelWatcher</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'enabled'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'TELESCOPE_MODEL_WATCHER'</span><span class="k2">, </span><span class="k1">true</span><span class="k2">),</span></span>
@@ -354,10 +354,10 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="notification-watcher">مراقب الإشعارات<a class="anchor" href="#notification-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب الإشعارات جميع <a href="/php-docs-ar/docs/notifications/">الإشعارات</a> التي يرسلها تطبيقك. وإذا كان الإشعار يؤدي إلى إرسال بريد إلكتروني وكان مراقب البريد مفعّلًا، فستكون الرسالة متاحة أيضًا للمعاينة في شاشة مراقب البريد.</p>
+<p>يسجّل مراقب (watcher) الإشعارات جميع <a href="/php-docs-ar/docs/notifications/">الإشعارات</a> التي يرسلها تطبيقك. وإذا كان الإشعار يؤدي إلى إرسال بريد إلكتروني وكان مراقب البريد مفعّلًا، فستكون الرسالة متاحة أيضًا للمعاينة في شاشة مراقب البريد.</p>
 
-<h3 id="query-watcher">مراقب الاستعلامات<a class="anchor" href="#query-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب الاستعلامات استعلام SQL الخام والقيم المربوطة (bindings) ووقت التنفيذ لجميع الاستعلامات التي ينفّذها تطبيقك. كما يضع المراقب الوسم <code dir="ltr">slow</code> على أي استعلام يستغرق أكثر من 100 ميلي ثانية. ويمكنك تخصيص حد الاستعلام البطيء باستخدام الخيار <code dir="ltr">slow</code> الخاص بالمراقب:</p>
+<h3 id="query-watcher">مراقب الـ queries<a class="anchor" href="#query-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يسجّل مراقب (watcher) الـ queries نص SQL الخام والـ bindings ووقت التنفيذ لجميع الـ queries التي ينفّذها تطبيقك. كما يضع المراقب الوسم <code dir="ltr">slow</code> على أي query يستغرق أكثر من 100 ميلي ثانية. ويمكنك تخصيص حد الـ query البطيء باستخدام الخيار <code dir="ltr">slow</code> الخاص بالمراقب:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'watchers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    Watchers\QueryWatcher</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'enabled'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'TELESCOPE_QUERY_WATCHER'</span><span class="k2">, </span><span class="k1">true</span><span class="k2">),</span></span>
@@ -367,10 +367,10 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="redis-watcher">مراقب Redis<a class="anchor" href="#redis-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب Redis جميع أوامر <a href="/php-docs-ar/docs/redis/" dir="ltr">Redis</a> التي ينفّذها تطبيقك. وإذا كنت تستخدم Redis للتخزين المؤقت، فسيسجّل مراقب Redis أوامر التخزين المؤقت أيضًا.</p>
+<p>يسجّل مراقب (watcher) Redis جميع أوامر <a href="/php-docs-ar/docs/redis/" dir="ltr">Redis</a> التي ينفّذها تطبيقك. وإذا كنت تستخدم Redis للتخزين في الـ cache، فسيسجّل مراقب Redis أوامر الـ cache أيضًا.</p>
 
 <h3 id="request-watcher">مراقب الطلبات<a class="anchor" href="#request-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب الطلبات الطلب والترويسات والجلسة وبيانات الاستجابة المرتبطة بأي طلبات يعالجها التطبيق. ويمكنك وضع حد لحجم بيانات الاستجابة المسجّلة عبر الخيار <code dir="ltr">size_limit</code> (بالكيلوبايت):</p>
+<p>يسجّل مراقب (watcher) الطلبات الطلب (request) والـ headers والـ session وبيانات الاستجابة (response) المرتبطة بأي طلبات يعالجها التطبيق. ويمكنك وضع حد لحجم بيانات الاستجابة المسجّلة عبر الخيار <code dir="ltr">size_limit</code> (بالكيلوبايت):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'watchers'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">    Watchers\RequestWatcher</span><span class="k0">::class</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'enabled'</span><span class="k0"> =></span><span class="k3"> env</span><span class="k2">(</span><span class="k4">'TELESCOPE_REQUEST_WATCHER'</span><span class="k2">, </span><span class="k1">true</span><span class="k2">),</span></span>
@@ -380,13 +380,13 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h3 id="schedule-watcher">مراقب الجدولة<a class="anchor" href="#schedule-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب الجدولة الأمر والمخرجات لأي <a href="/php-docs-ar/docs/scheduling/">مهام مجدولة</a> يشغّلها تطبيقك.</p>
+<p>يسجّل مراقب (watcher) الجدولة الأمر والمخرجات لأي <a href="/php-docs-ar/docs/scheduling/">مهام مجدولة</a> يشغّلها تطبيقك.</p>
 
-<h3 id="view-watcher">مراقب العروض<a class="anchor" href="#view-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يسجّل مراقب العروض اسم <a href="/php-docs-ar/docs/views/">العرض</a> ومساره وبياناته و«المركّبات» (composers) المستخدمة عند تصيير العروض.</p>
+<h3 id="view-watcher">مراقب الـ views<a class="anchor" href="#view-watcher" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يسجّل مراقب (watcher) الـ views اسم <a href="/php-docs-ar/docs/views/">الـ view</a> ومساره وبياناته و«المركّبات» (composers) المستخدمة عند عمل render للـ views.</p>
 
 <h2 id="displaying-user-avatars">عرض الصور الرمزية للمستخدمين<a class="anchor" href="#displaying-user-avatars" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>تعرض لوحة تحكم Telescope الصورة الرمزية للمستخدم الذي كان مصادَقًا عليه عند حفظ إدخال معيّن. افتراضيًا، يجلب Telescope الصور الرمزية باستخدام خدمة الويب Gravatar. ومع ذلك، يمكنك تخصيص رابط URL للصورة الرمزية بتسجيل دالة رد نداء (callback) في الصنف <code dir="ltr">App\Providers\TelescopeServiceProvider</code>. ستستقبل دالة رد النداء معرّف المستخدم وبريده الإلكتروني، وينبغي أن تُرجع رابط URL لصورته الرمزية:</p>
+<p>تعرض لوحة تحكم Telescope الصورة الرمزية للمستخدم الذي كان مصادَقًا عليه عند حفظ إدخال معيّن. افتراضيًا، يجلب Telescope الصور الرمزية باستخدام خدمة الويب Gravatar. ومع ذلك، يمكنك تخصيص الـ URL الخاص بالصورة الرمزية بتسجيل callback في الصنف <code dir="ltr">App\Providers\TelescopeServiceProvider</code>. سيستقبل الـ callback معرّف المستخدم وبريده الإلكتروني، وينبغي أن يُرجع الـ URL الخاص بالصورة الرمزية للمستخدم:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Telescope\Telescope</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -412,7 +412,7 @@
 <ul>
 <li><a href="#local-only-installation">التثبيت للبيئة المحلية فقط</a></li>
 <li><a href="#configuration">الإعدادات</a></li>
-<li><a href="#data-pruning">تقليم البيانات</a></li>
+<li><a href="#data-pruning">الـ pruning للبيانات</a></li>
 <li><a href="#dashboard-authorization">تفويض الوصول إلى لوحة التحكم</a></li>
 </ul>
 </li>
@@ -420,30 +420,30 @@
 <li><a href="#filtering">التصفية</a>
 <ul>
 <li><a href="#filtering-entries">الإدخالات</a></li>
-<li><a href="#filtering-batches">الدفعات</a></li>
+<li><a href="#filtering-batches">الـ batches</a></li>
 </ul>
 </li>
 <li><a href="#tagging">الوسم</a></li>
 <li><a href="#available-watchers">المراقبون المتاحون</a>
 <ul>
-<li><a href="#batch-watcher">مراقب الدفعات</a></li>
-<li><a href="#cache-watcher">مراقب ذاكرة التخزين المؤقت</a></li>
+<li><a href="#batch-watcher">مراقب الـ batches</a></li>
+<li><a href="#cache-watcher">مراقب الـ cache</a></li>
 <li><a href="#command-watcher">مراقب الأوامر</a></li>
 <li><a href="#dump-watcher">مراقب التفريغ</a></li>
 <li><a href="#event-watcher">مراقب الأحداث</a></li>
 <li><a href="#exception-watcher">مراقب الاستثناءات</a></li>
-<li><a href="#gate-watcher">مراقب البوابات</a></li>
+<li><a href="#gate-watcher">مراقب الـ gates</a></li>
 <li><a href="#http-client-watcher">مراقب عميل HTTP</a></li>
-<li><a href="#job-watcher">مراقب المهام</a></li>
+<li><a href="#job-watcher">مراقب الـ jobs</a></li>
 <li><a href="#log-watcher">مراقب السجلات</a></li>
 <li><a href="#mail-watcher">مراقب البريد</a></li>
-<li><a href="#model-watcher">مراقب النماذج</a></li>
+<li><a href="#model-watcher">مراقب الـ models</a></li>
 <li><a href="#notification-watcher">مراقب الإشعارات</a></li>
-<li><a href="#query-watcher">مراقب الاستعلامات</a></li>
+<li><a href="#query-watcher">مراقب الـ queries</a></li>
 <li><a href="#redis-watcher">مراقب Redis</a></li>
 <li><a href="#request-watcher">مراقب الطلبات</a></li>
 <li><a href="#schedule-watcher">مراقب الجدولة</a></li>
-<li><a href="#view-watcher">مراقب العروض</a></li>
+<li><a href="#view-watcher">مراقب الـ views</a></li>
 </ul>
 </li>
 <li><a href="#displaying-user-avatars">عرض الصور الرمزية للمستخدمين</a></li>
@@ -451,7 +451,7 @@
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

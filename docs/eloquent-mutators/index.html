@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eloquent: توابع التعديل وتحويل الأنواع (Mutators &amp; Casting) | توثيق Laravel بالعربية</title>
-<meta name="description" content="تتيح لك توابع الوصول (accessors) وتوابع التعديل (mutators) وتحويل أنواع السمات (casting) تحويلَ قيم سمات Eloquent عند جلبها أو تعيينها على نسخ النماذج. فمثلًا، قد ترغب…">
+<title>Eloquent: الـ mutators والـ casting | توثيق Laravel بالعربية</title>
+<meta name="description" content="تتيح لك الـ accessors والـ mutators والـ attribute casting تحويلَ قيم سمات (attribute) Eloquent عند جلبها أو تعيينها على نسخ (instance) الـ models. فمثلًا، قد ترغب في…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/eloquent-mutators/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/eloquent-mutators/">
-<meta property="og:title" content="Eloquent: توابع التعديل وتحويل الأنواع (Mutators &amp; Casting) | توثيق Laravel بالعربية">
-<meta property="og:description" content="تتيح لك توابع الوصول (accessors) وتوابع التعديل (mutators) وتحويل أنواع السمات (casting) تحويلَ قيم سمات Eloquent عند جلبها أو تعيينها على نسخ النماذج. فمثلًا، قد ترغب…">
+<meta property="og:title" content="Eloquent: الـ mutators والـ casting | توثيق Laravel بالعربية">
+<meta property="og:description" content="تتيح لك الـ accessors والـ mutators والـ attribute casting تحويلَ قيم سمات (attribute) Eloquent عند جلبها أو تعيينها على نسخ (instance) الـ models. فمثلًا، قد ترغب في…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,38 +28,38 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details open><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/" aria-current="page">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details open><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/" aria-current="page">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore><bdi dir="ltr">Eloquent ORM</bdi></p>
 <article data-pagefind-body data-pagefind-meta="section:Eloquent ORM">
-<h1>Eloquent: توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</h1>
+<h1>Eloquent: الـ mutators والـ casting</h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
-<li><a href="#accessors-and-mutators">توابع الوصول والتعديل</a>
+<li><a href="#accessors-and-mutators">الـ accessors والـ mutators</a>
 <ul>
-<li><a href="#defining-an-accessor">تعريف تابع الوصول</a></li>
-<li><a href="#defining-a-mutator">تعريف تابع التعديل</a></li>
+<li><a href="#defining-an-accessor">تعريف الـ accessor</a></li>
+<li><a href="#defining-a-mutator">تعريف الـ mutator</a></li>
 </ul>
 </li>
-<li><a href="#attribute-casting">تحويل أنواع السمات</a>
+<li><a href="#attribute-casting">الـ casting للسمات</a>
 <ul>
-<li><a href="#array-and-json-casting">التحويل إلى مصفوفة وJSON</a></li>
-<li><a href="#vector-casting">التحويل إلى Vector</a></li>
-<li><a href="#binary-casting">التحويل الثنائي</a></li>
-<li><a href="#date-casting">تحويل التواريخ</a></li>
-<li><a href="#enum-casting">التحويل إلى تعداد (Enum)</a></li>
-<li><a href="#encrypted-casting">التحويل المشفّر</a></li>
-<li><a href="#query-time-casting">التحويل وقت الاستعلام</a></li>
+<li><a href="#array-and-json-casting">الـ casting إلى مصفوفة وJSON</a></li>
+<li><a href="#vector-casting">الـ casting إلى Vector</a></li>
+<li><a href="#binary-casting">الـ casting الثنائي</a></li>
+<li><a href="#date-casting">الـ casting للتواريخ</a></li>
+<li><a href="#enum-casting">الـ casting إلى enum</a></li>
+<li><a href="#encrypted-casting">الـ casting المشفّر</a></li>
+<li><a href="#query-time-casting">الـ casting وقت الـ query</a></li>
 </ul>
 </li>
-<li><a href="#custom-casts">التحويلات المخصصة</a>
+<li><a href="#custom-casts">الـ casts المخصصة</a>
 <ul>
-<li><a href="#value-object-casting">التحويل إلى كائنات القيمة</a></li>
-<li><a href="#array-json-serialization">التسلسل إلى مصفوفة / JSON</a></li>
-<li><a href="#inbound-casting">التحويل الوارد فقط</a></li>
-<li><a href="#cast-parameters">معاملات التحويل</a></li>
+<li><a href="#value-object-casting">الـ casting إلى كائنات القيمة</a></li>
+<li><a href="#array-json-serialization">الـ serialization إلى مصفوفة / JSON</a></li>
+<li><a href="#inbound-casting">الـ casting الوارد فقط</a></li>
+<li><a href="#cast-parameters">معاملات الـ cast</a></li>
 <li><a href="#comparing-cast-values">مقارنة القيم المحوَّلة</a></li>
-<li><a href="#castables">الأصناف القابلة للتحويل (Castables)</a></li>
+<li><a href="#castables">الأصناف القابلة للتحويل</a></li>
 </ul>
 </li>
 </ul></details>
@@ -67,13 +67,13 @@
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>تتيح لك توابع الوصول (accessors) وتوابع التعديل (mutators) وتحويل أنواع السمات (casting) تحويلَ قيم سمات Eloquent عند جلبها أو تعيينها على نسخ النماذج. فمثلًا، قد ترغب في استخدام <a href="/php-docs-ar/docs/encryption/">مشفّر Laravel</a> لتشفير قيمة أثناء تخزينها في قاعدة البيانات، ثم فك تشفير السمة تلقائيًا عند الوصول إليها في نموذج Eloquent. أو قد ترغب في تحويل سلسلة JSON نصية مخزّنة في قاعدة بياناتك إلى مصفوفة عند الوصول إليها عبر نموذج Eloquent.</p>
+<p>تتيح لك الـ accessors والـ mutators والـ attribute casting تحويلَ قيم سمات (attribute) Eloquent عند جلبها أو تعيينها على نسخ (instance) الـ models. فمثلًا، قد ترغب في استخدام <a href="/php-docs-ar/docs/encryption/">مشفّر Laravel</a> لتشفير قيمة أثناء تخزينها في قاعدة البيانات، ثم فك تشفير السمة تلقائيًا عند الوصول إليها في Eloquent model. أو قد ترغب في تحويل سلسلة JSON نصية مخزّنة في قاعدة بياناتك إلى مصفوفة (array) عند الوصول إليها عبر Eloquent model.</p>
 
-<h2 id="accessors-and-mutators">توابع الوصول والتعديل<a class="anchor" href="#accessors-and-mutators" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="accessors-and-mutators">الـ accessors والـ mutators<a class="anchor" href="#accessors-and-mutators" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h3 id="defining-an-accessor">تعريف تابع الوصول<a class="anchor" href="#defining-an-accessor" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يحوّل تابع الوصول (accessor) قيمة سمة Eloquent عند الوصول إليها. ولتعريف تابع وصول، أنشئ تابعًا محميًا (protected) في نموذجك يمثّل السمة التي يمكن الوصول إليها. ينبغي أن يطابق اسم هذا التابع تمثيل «camel case» للسمة الفعلية في النموذج / العمود في قاعدة البيانات عند الاقتضاء.</p>
-<p>في هذا المثال، سنعرّف تابع وصول للسمة <code dir="ltr">first_name</code>. سيستدعي Eloquent هذا التابع تلقائيًا عند محاولة جلب قيمة السمة <code dir="ltr">first_name</code>. يجب أن تعلن جميع توابع الوصول / التعديل الخاصة بالسمات عن نوع قيمة مُرجَعة (return type-hint) هو <code dir="ltr">Illuminate\Database\Eloquent\Casts\Attribute</code>:</p>
+<h3 id="defining-an-accessor">تعريف الـ accessor<a class="anchor" href="#defining-an-accessor" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يحوّل الـ accessor قيمة سمة (attribute) Eloquent عند الوصول إليها. ولتعريف accessor، أنشئ دالة صنف (method) محمية (protected) في الـ model لتمثّل السمة التي يمكن الوصول إليها. ينبغي أن يطابق اسم هذه الدالة تمثيل «camel case» للسمة الفعلية في الـ model / العمود في قاعدة البيانات عند الاقتضاء.</p>
+<p>في هذا المثال، سنعرّف accessor للسمة <code dir="ltr">first_name</code>. سيستدعي Eloquent هذا الـ accessor تلقائيًا عند محاولة جلب قيمة السمة <code dir="ltr">first_name</code>. يجب أن تحدّد جميع دوال الـ accessor / mutator الخاصة بالسمات نوع القيمة المُرجَعة (type-hint) بأنه <code dir="ltr">Illuminate\Database\Eloquent\Casts\Attribute</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -93,19 +93,19 @@
 <span class="line"><span class="k2">        );</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>تُرجع جميع توابع الوصول نسخة من <code dir="ltr">Attribute</code> تحدّد كيفية الوصول إلى السمة، وكيفية تعديلها اختياريًا. في هذا المثال، نحدّد فقط كيفية الوصول إلى السمة. ولفعل ذلك، نمرّر الوسيط <code dir="ltr">get</code> إلى الدالة البانية (constructor) للصنف <code dir="ltr">Attribute</code>.</p>
-<p>كما ترى، تُمرَّر القيمة الأصلية للعمود إلى تابع الوصول، مما يتيح لك معالجتها وإرجاعها. وللوصول إلى قيمة تابع الوصول، يكفي أن تصل إلى السمة <code dir="ltr">first_name</code> على نسخة من النموذج:</p>
+<p>تُرجع جميع الـ accessors نسخة (instance) من <code dir="ltr">Attribute</code> تحدّد كيفية الوصول إلى السمة، وكيفية تعديلها اختياريًا. في هذا المثال، نحدّد فقط كيفية الوصول إلى السمة. ولفعل ذلك، نمرّر الوسيط <code dir="ltr">get</code> إلى الـ constructor الخاص بالصنف <code dir="ltr">Attribute</code>.</p>
+<p>كما ترى، تُمرَّر القيمة الأصلية للعمود إلى الـ accessor، مما يتيح لك معالجتها وإرجاعها. وللوصول إلى قيمة الـ accessor، يكفي أن تصل إلى السمة <code dir="ltr">first_name</code> على نسخة من الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$firstName </span><span class="k0">=</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">first_name;</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>إذا أردت إضافة هذه القيم المحسوبة إلى تمثيلات النموذج على شكل مصفوفة / JSON، <a href="/php-docs-ar/docs/eloquent-serialization/#appending-values-to-json">فستحتاج إلى إلحاقها</a>.</p>
+<p>إذا أردت إضافة هذه القيم المحسوبة إلى تمثيلات الـ model على شكل مصفوفة (array) / JSON، <a href="/php-docs-ar/docs/eloquent-serialization/#appending-values-to-json">فستحتاج إلى إلحاقها</a>.</p>
 </div>
 
 <h4 id="building-value-objects-from-multiple-attributes">بناء كائنات القيمة من عدة سمات<a class="anchor" href="#building-value-objects-from-multiple-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد يحتاج تابع الوصول أحيانًا إلى تحويل عدة سمات في النموذج إلى «كائن قيمة» (value object) واحد. ولفعل ذلك، يمكن لدالة <code dir="ltr">get</code> المغلقة (closure) أن تقبل وسيطًا ثانيًا هو <code dir="ltr">$attributes</code>، وسيُمرَّر إليها تلقائيًا ويحتوي على مصفوفة بجميع سمات النموذج الحالية:</p>
+<p>قد يحتاج الـ accessor أحيانًا إلى تحويل عدة سمات (attribute) في الـ model إلى «كائن قيمة» (value object) واحد. ولفعل ذلك، يمكن للـ closure <code dir="ltr">get</code> أن يقبل وسيطًا (argument) ثانيًا هو <code dir="ltr">$attributes</code>، وسيُمرَّر إليه تلقائيًا ويحتوي على مصفوفة (array) بجميع سمات الـ model الحالية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Support\Address</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Casts\Attribute</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -122,8 +122,8 @@
 <span class="line"><span class="k2">    );</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="accessor-caching">التخزين المؤقت لتوابع الوصول<a class="anchor" href="#accessor-caching" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عندما تُرجع توابع الوصول كائنات قيمة، فإن أي تغييرات تُجرى على كائن القيمة ستُزامَن تلقائيًا مع النموذج قبل حفظه. وهذا ممكن لأن Eloquent يحتفظ بالنسخ التي تُرجعها توابع الوصول ليتمكن من إرجاع النسخة نفسها في كل مرة يُستدعى فيها التابع:</p>
+<h4 id="accessor-caching">الـ caching في الـ accessors<a class="anchor" href="#accessor-caching" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عندما تُرجع الـ accessors كائنات قيمة (value object)، فإن أي تغييرات تُجرى على كائن القيمة ستُزامَن تلقائيًا مع الـ model قبل حفظه. وهذا ممكن لأن Eloquent يحتفظ بالنسخ (instance) التي تُرجعها الـ accessors ليتمكن من إرجاع النسخة نفسها في كل مرة يُستدعى فيها الـ accessor:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
@@ -132,14 +132,14 @@
 <span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k2">address</span><span class="k0">-></span><span class="k2">lineTwo </span><span class="k0">=</span><span class="k4"> 'Updated Address Line 2 Value'</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">save</span><span class="k2">();</span></span></code></pre></div>
-<p>ومع ذلك، قد ترغب أحيانًا في تفعيل التخزين المؤقت للقيم البدائية مثل السلاسل النصية والقيم المنطقية، خاصة إذا كان حسابها مكلفًا. ولتحقيق ذلك، يمكنك استدعاء التابع <code dir="ltr">shouldCache</code> عند تعريف تابع الوصول:</p>
+<p>ومع ذلك، قد ترغب أحيانًا في تفعيل الـ caching للقيم البدائية مثل السلاسل النصية (string) والقيم المنطقية (boolean)، خاصة إذا كان حسابها مكلفًا. ولتحقيق ذلك، يمكنك استدعاء الدالة <code dir="ltr">shouldCache</code> عند تعريف الـ accessor:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">protected</span><span class="k0"> function</span><span class="k3"> hash</span><span class="k2">()</span><span class="k0">:</span><span class="k1"> Attribute</span></span>
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> Attribute</span><span class="k0">::</span><span class="k3">make</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">        get</span><span class="k2">: </span><span class="k0">fn</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $value) => </span><span class="k3">bcrypt</span><span class="k2">(</span><span class="k1">gzuncompress</span><span class="k2">($value)),</span></span>
 <span class="line"><span class="k2">    )</span><span class="k0">-></span><span class="k3">shouldCache</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وإذا أردت تعطيل سلوك التخزين المؤقت للكائنات في السمات، فيمكنك استدعاء التابع <code dir="ltr">withoutObjectCaching</code> عند تعريف السمة:</p>
+<p>وإذا أردت تعطيل سلوك الـ caching للكائنات (object) في السمات (attribute)، فيمكنك استدعاء الدالة <code dir="ltr">withoutObjectCaching</code> عند تعريف السمة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Interact with the user's address.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -153,8 +153,8 @@
 <span class="line"><span class="k2">    )</span><span class="k0">-></span><span class="k3">withoutObjectCaching</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="defining-a-mutator">تعريف تابع التعديل<a class="anchor" href="#defining-a-mutator" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يحوّل تابع التعديل (mutator) قيمة سمة Eloquent عند تعيينها. ولتعريف تابع تعديل، يمكنك تمرير الوسيط <code dir="ltr">set</code> عند تعريف السمة. لنعرّف تابع تعديل للسمة <code dir="ltr">first_name</code>. سيُستدعى هذا التابع تلقائيًا عندما نحاول تعيين قيمة السمة <code dir="ltr">first_name</code> على النموذج:</p>
+<h3 id="defining-a-mutator">تعريف الـ mutator<a class="anchor" href="#defining-a-mutator" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يحوّل الـ mutator قيمة سمة (attribute) Eloquent عند تعيينها. ولتعريف mutator، يمكنك تمرير الوسيط <code dir="ltr">set</code> عند تعريف السمة. لنعرّف mutator للسمة <code dir="ltr">first_name</code>. سيُستدعى هذا الـ mutator تلقائيًا عندما نحاول تعيين قيمة السمة <code dir="ltr">first_name</code> على الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -175,16 +175,16 @@
 <span class="line"><span class="k2">        );</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ستستقبل الدالة المغلقة الخاصة بتابع التعديل القيمة التي تُعيَّن للسمة، مما يتيح لك معالجتها وإرجاع القيمة بعد معالجتها. ولاستخدام تابع التعديل لدينا، يكفي أن نعيّن السمة <code dir="ltr">first_name</code> على نموذج Eloquent:</p>
+<p>سيستقبل الـ closure الخاص بالـ mutator القيمة التي تُعيَّن للسمة، مما يتيح لك معالجتها وإرجاع القيمة بعد معالجتها. ولاستخدام الـ mutator لدينا، يكفي أن نعيّن السمة <code dir="ltr">first_name</code> على Eloquent model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k2">first_name </span><span class="k0">=</span><span class="k4"> 'Sally'</span><span class="k2">;</span></span></code></pre></div>
-<p>في هذا المثال، ستُستدعى دالة رد النداء <code dir="ltr">set</code> بالقيمة <code dir="ltr">Sally</code>. ثم سيطبّق تابع التعديل الدالة <code dir="ltr">strtolower</code> على الاسم ويعيّن القيمة الناتجة في المصفوفة الداخلية <code dir="ltr">$attributes</code> للنموذج.</p>
+<p>في هذا المثال، سيُستدعى الـ callback <code dir="ltr">set</code> بالقيمة <code dir="ltr">Sally</code>. ثم سيطبّق الـ mutator الدالة <code dir="ltr">strtolower</code> على الاسم ويعيّن القيمة الناتجة في المصفوفة (array) الداخلية <code dir="ltr">$attributes</code> للـ model.</p>
 
 <h4 id="mutating-multiple-attributes">تعديل عدة سمات<a class="anchor" href="#mutating-multiple-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد يحتاج تابع التعديل أحيانًا إلى تعيين عدة سمات في النموذج نفسه. ولفعل ذلك، يمكنك إرجاع مصفوفة من الدالة المغلقة <code dir="ltr">set</code>. يجب أن يطابق كل مفتاح في المصفوفة سمة فعلية / عمودًا في قاعدة البيانات مرتبطًا بالنموذج:</p>
+<p>قد يحتاج الـ mutator أحيانًا إلى تعيين عدة سمات (attribute) في الـ model نفسه. ولفعل ذلك، يمكنك إرجاع مصفوفة (array) من الـ closure <code dir="ltr">set</code>. يجب أن يطابق كل مفتاح في المصفوفة سمة فعلية / عمودًا في قاعدة البيانات مرتبطًا بالـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Support\Address</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Casts\Attribute</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -205,9 +205,9 @@
 <span class="line"><span class="k2">    );</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="attribute-casting">تحويل أنواع السمات<a class="anchor" href="#attribute-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يوفّر تحويل أنواع السمات (attribute casting) وظيفة مشابهة لتوابع الوصول والتعديل دون أن تضطر إلى تعريف أي توابع إضافية في نموذجك. وبدلًا من ذلك، يوفّر التابع <code dir="ltr">casts</code> في نموذجك طريقة مريحة لتحويل السمات إلى أنواع البيانات الشائعة.</p>
-<p>يجب أن يُرجع التابع <code dir="ltr">casts</code> مصفوفة يكون فيها المفتاح هو اسم السمة المراد تحويلها، والقيمة هي النوع الذي تريد تحويل العمود إليه. وأنواع التحويل المدعومة هي:</p>
+<h2 id="attribute-casting">الـ casting للسمات<a class="anchor" href="#attribute-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر الـ attribute casting وظيفة مشابهة للـ accessors والـ mutators دون أن تضطر إلى تعريف أي دوال إضافية في الـ model. وبدلًا من ذلك، توفّر الدالة <code dir="ltr">casts</code> في الـ model طريقة مريحة لتحويل السمات (attribute) إلى أنواع البيانات الشائعة.</p>
+<p>يجب أن تُرجع الدالة <code dir="ltr">casts</code> مصفوفة (array) يكون فيها المفتاح هو اسم السمة المراد تحويلها، والقيمة هي النوع الذي تريد تحويل العمود إليه. وأنواع الـ cast المدعومة هي:</p>
 <div class="content-list" markdown="1">
 <ul>
 <li><code dir="ltr">array</code></li>
@@ -236,7 +236,7 @@
 <li><code dir="ltr">timestamp</code></li>
 </ul>
 </div>
-<p>لتوضيح تحويل أنواع السمات، لنحوّل السمة <code dir="ltr">is_admin</code>، المخزّنة في قاعدة بياناتنا كعدد صحيح (<code dir="ltr">0</code> أو <code dir="ltr">1</code>)، إلى قيمة منطقية:</p>
+<p>لتوضيح الـ attribute casting، لنحوّل السمة <code dir="ltr">is_admin</code>، المخزّنة في قاعدة بياناتنا كعدد صحيح (integer) بقيمة <code dir="ltr">0</code> أو <code dir="ltr">1</code>، إلى قيمة منطقية (boolean):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -257,23 +257,23 @@
 <span class="line"><span class="k2">        ];</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد تعريف التحويل، ستُحوَّل السمة <code dir="ltr">is_admin</code> دائمًا إلى قيمة منطقية عند الوصول إليها، حتى لو كانت القيمة الأصلية مخزّنة في قاعدة البيانات كعدد صحيح:</p>
+<p>بعد تعريف الـ cast، ستُحوَّل السمة <code dir="ltr">is_admin</code> دائمًا إلى قيمة منطقية عند الوصول إليها، حتى لو كانت القيمة الأصلية مخزّنة في قاعدة البيانات كعدد صحيح:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> App\Models\User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">if</span><span class="k2"> ($user</span><span class="k0">-></span><span class="k2">is_admin) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>إذا احتجت إلى إضافة تحويل جديد مؤقت أثناء التشغيل، فيمكنك استخدام التابع <code dir="ltr">mergeCasts</code>. ستُضاف تعريفات التحويل هذه إلى أي تحويلات معرّفة مسبقًا في النموذج:</p>
+<p>إذا احتجت إلى إضافة cast جديد مؤقت في وقت التشغيل (runtime)، فيمكنك استخدام الدالة <code dir="ltr">mergeCasts</code>. ستُضاف تعريفات الـ cast هذه إلى أي casts معرّفة مسبقًا في الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">mergeCasts</span><span class="k2">([</span></span>
 <span class="line"><span class="k4">    'is_admin'</span><span class="k0"> =></span><span class="k4"> 'integer'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'options'</span><span class="k0"> =></span><span class="k4"> 'object'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">]);</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>لن تُحوَّل السمات التي قيمتها <code dir="ltr">null</code>. كما ينبغي ألا تعرّف أبدًا تحويلًا (أو سمة) يحمل الاسم نفسه الذي تحمله علاقة، وألا تعيّن تحويلًا للمفتاح الأساسي للنموذج.</p>
+<p>لن تُحوَّل السمات التي قيمتها <code dir="ltr">null</code>. كما ينبغي ألا تعرّف أبدًا cast (أو سمة) يحمل الاسم نفسه الذي تحمله علاقة (relationship)، وألا تعيّن cast للمفتاح الأساسي (primary key) للـ model.</p>
 </div>
 
-<h4 id="stringable-casting">التحويل إلى Stringable<a class="anchor" href="#stringable-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك استخدام صنف التحويل <code dir="ltr">Illuminate\Database\Eloquent\Casts\AsStringable</code> لتحويل سمة في النموذج إلى <a href="/php-docs-ar/docs/strings/#fluent-strings-method-list">كائن Illuminate\Support\Stringable السلس (fluent)</a>:</p>
+<h4 id="stringable-casting">الـ casting إلى Stringable<a class="anchor" href="#stringable-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك استخدام صنف (class) الـ cast <code dir="ltr">Illuminate\Database\Eloquent\Casts\AsStringable</code> لتحويل سمة (attribute) في الـ model إلى <a href="/php-docs-ar/docs/strings/#fluent-strings-method-list">كائن (object) Illuminate\Support\Stringable السلس (fluent)</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -296,8 +296,8 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="array-and-json-casting">التحويل إلى مصفوفة وJSON<a class="anchor" href="#array-and-json-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يفيد التحويل <code dir="ltr">array</code> بصورة خاصة عند التعامل مع أعمدة تُخزَّن بصيغة JSON مُسلسَلة. فمثلًا، إذا كانت قاعدة بياناتك تحتوي على حقل من النوع <code dir="ltr">JSON</code> أو <code dir="ltr">TEXT</code> يحمل JSON مُسلسَلًا، فإن إضافة التحويل <code dir="ltr">array</code> إلى تلك السمة سيفكّ تسلسلها تلقائيًا إلى مصفوفة PHP عند الوصول إليها في نموذج Eloquent:</p>
+<h3 id="array-and-json-casting">الـ casting إلى مصفوفة وJSON<a class="anchor" href="#array-and-json-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يفيد الـ cast <code dir="ltr">array</code> بصورة خاصة عند التعامل مع أعمدة تُخزَّن بصيغة serialized JSON. فمثلًا، إذا كانت قاعدة بياناتك تحتوي على حقل من النوع <code dir="ltr">JSON</code> أو <code dir="ltr">TEXT</code> يحمل serialized JSON، فإن إضافة الـ cast <code dir="ltr">array</code> إلى تلك السمة (attribute) ستجعل Eloquent يعمل deserialize لها تلقائيًا إلى مصفوفة (array) PHP عند الوصول إليها عبر Eloquent model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -318,7 +318,7 @@
 <span class="line"><span class="k2">        ];</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد تعريف التحويل، يمكنك الوصول إلى السمة <code dir="ltr">options</code> وسيُفكّ تسلسلها تلقائيًا من JSON إلى مصفوفة PHP. وعندما تعيّن قيمة السمة <code dir="ltr">options</code>، ستُسلسَل المصفوفة المعطاة تلقائيًا مرة أخرى إلى JSON للتخزين:</p>
+<p>بعد تعريف الـ cast، يمكنك الوصول إلى السمة <code dir="ltr">options</code> وسيجري عمل deserialize لها تلقائيًا من JSON إلى مصفوفة PHP. وعندما تعيّن قيمة السمة <code dir="ltr">options</code>، سيجري عمل serialize للمصفوفة المعطاة تلقائيًا مرة أخرى إلى JSON للتخزين:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
@@ -330,13 +330,13 @@
 <span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k2">options </span><span class="k0">=</span><span class="k2"> $options;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">save</span><span class="k2">();</span></span></code></pre></div>
-<p>ولتحديث حقل واحد من سمة JSON بصياغة أكثر اختصارًا، يمكنك <a href="/php-docs-ar/docs/eloquent/#mass-assignment-json-columns">جعل السمة قابلة للإسناد الجماعي</a> واستخدام معامل العملية (operator) <code dir="ltr">-></code> عند استدعاء التابع <code dir="ltr">update</code>:</p>
+<p>ولتحديث حقل واحد من سمة JSON بصياغة (syntax) أكثر اختصارًا، يمكنك <a href="/php-docs-ar/docs/eloquent/#mass-assignment-json-columns">جعل السمة قابلة للـ mass assignment</a> واستخدام معامل العملية (operator) <code dir="ltr">-></code> عند استدعاء الدالة <code dir="ltr">update</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">update</span><span class="k2">([</span><span class="k4">'options->key'</span><span class="k0"> =></span><span class="k4"> 'value'</span><span class="k2">]);</span></span></code></pre></div>
 
 <h4 id="json-and-unicode">JSON وUnicode<a class="anchor" href="#json-and-unicode" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تخزين سمة المصفوفة بصيغة JSON مع محارف Unicode غير مُهرَّبة، فيمكنك استخدام التحويل <code dir="ltr">json:unicode</code>:</p>
+<p>إذا أردت تخزين سمة (attribute) المصفوفة (array) بصيغة JSON مع محارف Unicode غير مُهرَّبة (escape)، فيمكنك استخدام الـ cast <code dir="ltr">json:unicode</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the attributes that should be cast.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -349,12 +349,12 @@
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="array-object-and-collection-casting">التحويل إلى ArrayObject وCollection<a class="anchor" href="#array-object-and-collection-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>مع أن التحويل القياسي <code dir="ltr">array</code> كافٍ لكثير من التطبيقات، فإن له بعض العيوب. فبما أن التحويل <code dir="ltr">array</code> يُرجع نوعًا بدائيًا، لا يمكن تعديل عنصر من عناصر المصفوفة مباشرة. فمثلًا، ستؤدي الشيفرة التالية إلى خطأ في PHP:</p>
+<h4 id="array-object-and-collection-casting">الـ casting إلى ArrayObject وCollection<a class="anchor" href="#array-object-and-collection-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>مع أن الـ cast القياسي <code dir="ltr">array</code> كافٍ لكثير من التطبيقات، فإن له بعض العيوب. فبما أن الـ cast <code dir="ltr">array</code> يُرجع نوعًا (type) بدائيًا، لا يمكن تعديل عنصر من عناصر المصفوفة (array) مباشرة. فمثلًا، ستؤدي الشيفرة التالية إلى خطأ في PHP:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k2">options[</span><span class="k4">'key'</span><span class="k2">] </span><span class="k0">=</span><span class="k2"> $value;</span></span></code></pre></div>
-<p>ولحل هذه المشكلة، يوفّر Laravel التحويل <code dir="ltr">AsArrayObject</code> الذي يحوّل سمة JSON إلى الصنف <a href="https://www.php.net/manual/en/class.arrayobject.php" dir="ltr">ArrayObject</a>. وتعتمد هذه الميزة على تنفيذ <a href="#custom-casts">التحويلات المخصصة</a> في Laravel، الذي يتيح له تخزين الكائن المعدَّل مؤقتًا وتحويله بذكاء بحيث يمكن تعديل عناصر فردية دون حدوث خطأ في PHP. ولاستخدام التحويل <code dir="ltr">AsArrayObject</code>، أسنده ببساطة إلى سمة:</p>
+<p>ولحل هذه المشكلة، يوفّر Laravel الـ cast <code dir="ltr">AsArrayObject</code> الذي يحوّل سمة (attribute) JSON إلى الصنف (class) <a href="https://www.php.net/manual/en/class.arrayobject.php" dir="ltr">ArrayObject</a>. وتعتمد هذه الميزة على تنفيذ <a href="#custom-casts">الـ casts المخصصة</a> في Laravel، الذي يتيح له حفظ الكائن (object) المعدَّل في الـ cache وتحويله بذكاء بحيث يمكن تعديل عناصر فردية دون حدوث خطأ في PHP. ولاستخدام الـ cast <code dir="ltr">AsArrayObject</code>، أسنده ببساطة إلى سمة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Casts\AsArrayObject</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -368,7 +368,7 @@
 <span class="line"><span class="k4">        'options'</span><span class="k0"> =></span><span class="k1"> AsArrayObject</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وبالمثل، يوفّر Laravel التحويل <code dir="ltr">AsCollection</code> الذي يحوّل سمة JSON إلى نسخة من <a href="/php-docs-ar/docs/collections/" dir="ltr">Collection</a> في Laravel:</p>
+<p>وبالمثل، يوفّر Laravel الـ cast <code dir="ltr">AsCollection</code> الذي يحوّل سمة JSON إلى نسخة (instance) من <a href="/php-docs-ar/docs/collections/" dir="ltr">Collection</a> في Laravel:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Casts\AsCollection</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -382,7 +382,7 @@
 <span class="line"><span class="k4">        'options'</span><span class="k0"> =></span><span class="k1"> AsCollection</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>افتراضيًا، سيؤدي إسناد <code dir="ltr">null</code> إلى سمة محوَّلة بـ<code dir="ltr">AsArrayObject</code> أو <code dir="ltr">AsCollection</code> إلى تخزين القيمة <code dir="ltr">null</code> بصيغة JSON في قاعدة البيانات. وإذا أردت تخزين القيم <code dir="ltr">null</code> كقيم <code dir="ltr">NULL</code> أصلية في SQL، فيمكنك استدعاء التابع <code dir="ltr">nullable</code> عند تعريف التحويل:</p>
+<p>افتراضيًا، سيؤدي إسناد <code dir="ltr">null</code> إلى سمة محوَّلة بـ<code dir="ltr">AsArrayObject</code> أو <code dir="ltr">AsCollection</code> إلى تخزين القيمة <code dir="ltr">null</code> بصيغة JSON في قاعدة البيانات. وإذا أردت تخزين القيم <code dir="ltr">null</code> كقيم <code dir="ltr">NULL</code> أصلية في SQL، فيمكنك استدعاء الدالة <code dir="ltr">nullable</code> عند تعريف الـ cast:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Casts\AsCollection</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -396,10 +396,10 @@
 <span class="line"><span class="k4">        'options'</span><span class="k0"> =></span><span class="k1"> AsCollection</span><span class="k0">::</span><span class="k3">nullable</span><span class="k2">(),</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ويمكن أيضًا دمج التابع <code dir="ltr">nullable</code> مع صنف مجموعة مخصص:</p>
+<p>ويمكن أيضًا دمج الدالة <code dir="ltr">nullable</code> مع صنف collection مخصص:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'options'</span><span class="k0"> =></span><span class="k1"> AsCollection</span><span class="k0">::</span><span class="k3">nullable</span><span class="k2">(</span><span class="k1">OptionCollection</span><span class="k0">::class</span><span class="k2">),</span></span></code></pre></div>
-<p>كما يوفّر التحويل <code dir="ltr">AsArrayObject</code> التابع <code dir="ltr">nullable</code> بالسلوك نفسه.</p>
-<p>وإذا أردت أن ينشئ التحويل <code dir="ltr">AsCollection</code> نسخة من صنف مجموعة مخصص بدلًا من صنف المجموعة الأساسي في Laravel، فيمكنك تمرير اسم صنف المجموعة وسيطًا للتحويل:</p>
+<p>كما يوفّر الـ cast <code dir="ltr">AsArrayObject</code> الدالة <code dir="ltr">nullable</code> بالسلوك نفسه.</p>
+<p>وإذا أردت أن ينشئ الـ cast <code dir="ltr">AsCollection</code> نسخة من صنف collection مخصص بدلًا من صنف الـ collection الأساسي في Laravel، فيمكنك تمرير اسم صنف الـ collection وسيطًا (argument) للـ cast:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Collections\OptionCollection</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Casts\AsCollection</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -414,7 +414,7 @@
 <span class="line"><span class="k4">        'options'</span><span class="k0"> =></span><span class="k1"> AsCollection</span><span class="k0">::</span><span class="k3">using</span><span class="k2">(</span><span class="k1">OptionCollection</span><span class="k0">::class</span><span class="k2">),</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">of</code> للإشارة إلى أن عناصر المجموعة ينبغي تحويلها إلى كائنات من صنف معين عبر <a href="/php-docs-ar/docs/collections/#method-mapinto">التابع mapInto</a> في المجموعة:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">of</code> للإشارة إلى أن عناصر الـ collection ينبغي تحويلها إلى كائنات من صنف معين عبر <a href="/php-docs-ar/docs/collections/#method-mapinto">الدالة mapInto</a> في الـ collection:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\ValueObjects\Option</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Casts\AsCollection</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -429,7 +429,7 @@
 <span class="line"><span class="k4">        'options'</span><span class="k0"> =></span><span class="k1"> AsCollection</span><span class="k0">::</span><span class="k3">of</span><span class="k2">(</span><span class="k1">Option</span><span class="k0">::class</span><span class="k2">)</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>عند تحويل المجموعات إلى كائنات، ينبغي أن تنفّذ (implement) الكائنات الواجهتين <code dir="ltr">Illuminate\Contracts\Support\Arrayable</code> و<code dir="ltr">JsonSerializable</code> لتحديد كيفية تسلسل نسخها إلى JSON في قاعدة البيانات:</p>
+<p>عند تحويل الـ collections إلى كائنات، ينبغي أن تنفّذ (implement) الكائنات الواجهتين <code dir="ltr">Illuminate\Contracts\Support\Arrayable</code> و<code dir="ltr">JsonSerializable</code> لتحديد كيفية عمل serialize لنسخها إلى JSON في قاعدة البيانات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\ValueObjects</span><span class="k2">;</span></span>
@@ -478,8 +478,8 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="vector-casting">التحويل إلى Vector<a class="anchor" href="#vector-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك استخدام صنف التحويل <code dir="ltr">Illuminate\Database\Eloquent\Casts\AsVector</code> لتحويل عمود متجهات (vector) في قاعدة البيانات إلى مصفوفة PHP ومنها:</p>
+<h3 id="vector-casting">الـ casting إلى Vector<a class="anchor" href="#vector-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك استخدام صنف (class) الـ cast <code dir="ltr">Illuminate\Database\Eloquent\Casts\AsVector</code> لتحويل عمود متجهات (vector) في قاعدة البيانات إلى مصفوفة (array) PHP ومنها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Casts\AsVector</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -493,10 +493,10 @@
 <span class="line"><span class="k4">        'embedding'</span><span class="k0"> =></span><span class="k1"> AsVector</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>عند تعيين السمة، يقبل التحويل مصفوفة PHP أو نسخة من <code dir="ltr">Arrayable</code>، مثل مجموعة (collection) في Laravel. وعند جلب السمة، يُرجع التحويل مصفوفة من الأعداد العشرية (floats).</p>
+<p>عند تعيين السمة (attribute)، يقبل الـ cast مصفوفة PHP أو نسخة (instance) من <code dir="ltr">Arrayable</code>، مثل الـ collection في Laravel. وعند جلب السمة، يُرجع الـ cast مصفوفة من الأعداد العشرية (floats).</p>
 
-<h3 id="binary-casting">التحويل الثنائي<a class="anchor" href="#binary-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كان نموذج Eloquent لديك يحتوي على عمود <code dir="ltr">uuid</code> أو <code dir="ltr">ulid</code> من <a href="/php-docs-ar/docs/migrations/#column-method-binary">النوع الثنائي</a> إضافةً إلى عمود المعرّف ذي الزيادة التلقائية، فيمكنك استخدام التحويل <code dir="ltr">AsBinary</code> لتحويل القيمة تلقائيًا من تمثيلها الثنائي وإليه:</p>
+<h3 id="binary-casting">الـ casting الثنائي<a class="anchor" href="#binary-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان Eloquent model يحتوي على عمود <code dir="ltr">uuid</code> أو <code dir="ltr">ulid</code> من <a href="/php-docs-ar/docs/migrations/#column-method-binary">النوع الثنائي</a> إضافةً إلى عمود المعرّف ذي الزيادة التلقائية، فيمكنك استخدام الـ cast <code dir="ltr">AsBinary</code> لتحويل القيمة تلقائيًا من تمثيلها الثنائي وإليه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Casts\AsBinary</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -511,7 +511,7 @@
 <span class="line"><span class="k4">        'ulid'</span><span class="k0"> =></span><span class="k1"> AsBinary</span><span class="k0">::</span><span class="k3">ulid</span><span class="k2">(),</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد تعريف التحويل في النموذج، يمكنك تعيين قيمة سمة UUID / ULID ككائن أو كسلسلة نصية. وسيحوّل Eloquent القيمة تلقائيًا إلى تمثيلها الثنائي. وعند جلب قيمة السمة، ستحصل دائمًا على سلسلة نصية عادية:</p>
+<p>بعد تعريف الـ cast في الـ model، يمكنك تعيين قيمة سمة (attribute) UUID / ULID ككائن (object) أو كسلسلة نصية (string). وسيحوّل Eloquent القيمة تلقائيًا إلى تمثيلها الثنائي. وعند جلب قيمة السمة، ستحصل دائمًا على سلسلة نصية عادية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Str</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k2">uuid </span><span class="k0">=</span><span class="k1"> Str</span><span class="k0">::</span><span class="k3">uuid</span><span class="k2">();</span></span>
@@ -520,9 +520,9 @@
 <span class="line"></span>
 <span class="line"><span class="k5">// "6e8cdeed-2f32-40bd-b109-1e4405be2140"</span></span></code></pre></div>
 
-<h3 id="date-casting">تحويل التواريخ<a class="anchor" href="#date-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، يحوّل Eloquent العمودين <code dir="ltr">created_at</code> و<code dir="ltr">updated_at</code> إلى نسخ من <a href="https://github.com/briannesbitt/Carbon" dir="ltr">Carbon</a>، الذي يوسّع الصنف <code dir="ltr">DateTime</code> في PHP ويوفّر مجموعة متنوعة من التوابع المفيدة. ويمكنك تحويل سمات تواريخ إضافية بتعريف تحويلات تاريخ إضافية في التابع <code dir="ltr">casts</code> في نموذجك. وعادةً ينبغي تحويل التواريخ باستخدام أحد النوعين <code dir="ltr">datetime</code> أو <code dir="ltr">immutable_datetime</code>.</p>
-<p>عند تعريف تحويل <code dir="ltr">date</code> أو <code dir="ltr">datetime</code>، يمكنك أيضًا تحديد صيغة التاريخ. وستُستخدم هذه الصيغة عندما <a href="/php-docs-ar/docs/eloquent-serialization/">يُسلسَل النموذج إلى مصفوفة أو JSON</a>:</p>
+<h3 id="date-casting">الـ casting للتواريخ<a class="anchor" href="#date-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، يحوّل Eloquent العمودين <code dir="ltr">created_at</code> و<code dir="ltr">updated_at</code> إلى نسخ (instance) من <a href="https://github.com/briannesbitt/Carbon" dir="ltr">Carbon</a>، الذي يوسّع الصنف <code dir="ltr">DateTime</code> في PHP ويوفّر مجموعة متنوعة من الدوال المفيدة. ويمكنك تحويل سمات (attribute) تواريخ إضافية بتعريف casts تاريخ إضافية في الدالة <code dir="ltr">casts</code> في الـ model. وعادةً ينبغي تحويل التواريخ باستخدام أحد النوعين <code dir="ltr">datetime</code> أو <code dir="ltr">immutable_datetime</code>.</p>
+<p>عند تعريف cast <code dir="ltr">date</code> أو <code dir="ltr">datetime</code>، يمكنك أيضًا تحديد صيغة التاريخ. وستُستخدم هذه الصيغة عندما <a href="/php-docs-ar/docs/eloquent-serialization/">يجري عمل serialize للـ model إلى مصفوفة (array) أو JSON</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the attributes that should be cast.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -534,8 +534,8 @@
 <span class="line"><span class="k4">        'created_at'</span><span class="k0"> =></span><span class="k4"> 'datetime:Y-m-d'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>عندما يُحوَّل عمود إلى تاريخ، يمكنك تعيين قيمة سمة النموذج المقابلة إلى طابع زمني UNIX، أو سلسلة تاريخ (<code dir="ltr">Y-m-d</code>)، أو سلسلة تاريخ ووقت، أو نسخة من <code dir="ltr">DateTime</code> / <code dir="ltr">Carbon</code>. وستُحوَّل قيمة التاريخ وتُخزَّن في قاعدة بياناتك بشكل صحيح.</p>
-<p>يمكنك تخصيص صيغة التسلسل الافتراضية لجميع تواريخ نموذجك بتعريف التابع <code dir="ltr">serializeDate</code> في النموذج. لا يؤثر هذا التابع في طريقة تنسيق التواريخ للتخزين في قاعدة البيانات:</p>
+<p>عندما يُحوَّل عمود إلى تاريخ، يمكنك تعيين قيمة سمة الـ model المقابلة إلى طابع زمني UNIX، أو سلسلة تاريخ (<code dir="ltr">Y-m-d</code>)، أو سلسلة تاريخ ووقت، أو نسخة من <code dir="ltr">DateTime</code> / <code dir="ltr">Carbon</code>. وستُحوَّل قيمة التاريخ وتُخزَّن في قاعدة بياناتك بشكل صحيح.</p>
+<p>يمكنك تخصيص صيغة الـ serialization الافتراضية لجميع تواريخ الـ model بتعريف الدالة <code dir="ltr">serializeDate</code> في الـ model. لا تؤثر هذه الدالة في طريقة تنسيق التواريخ للتخزين في قاعدة البيانات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Prepare a date for array / JSON serialization.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -543,7 +543,7 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $date</span><span class="k0">-></span><span class="k3">format</span><span class="k2">(</span><span class="k4">'Y-m-d'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ولتحديد الصيغة التي ينبغي استخدامها عند تخزين تواريخ النموذج فعليًا في قاعدة بياناتك، استخدم الوسيط <code dir="ltr">dateFormat</code> في سمة PHP (attribute) <code dir="ltr">Table</code> الخاصة بنموذجك:</p>
+<p>ولتحديد الصيغة التي ينبغي استخدامها عند تخزين تواريخ الـ model فعليًا في قاعدة بياناتك، استخدم الوسيط <code dir="ltr">dateFormat</code> في سمة PHP <code dir="ltr">Table</code> الخاصة بالـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Attributes\Table</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">#[</span><span class="k1">Table</span><span class="k2">(</span><span class="k3">dateFormat</span><span class="k2">: </span><span class="k4">'U'</span><span class="k2">)]</span></span>
@@ -552,12 +552,12 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="date-casting-and-timezones">تحويل التواريخ وتسلسلها والمناطق الزمنية<a class="anchor" href="#date-casting-and-timezones" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>افتراضيًا، يُسلسِل التحويلان <code dir="ltr">date</code> و<code dir="ltr">datetime</code> التواريخ إلى سلسلة تاريخ بصيغة ISO-8601 بالتوقيت العالمي UTC (<code dir="ltr">YYYY-MM-DDTHH:MM:SS.uuuuuuZ</code>)، بغضّ النظر عن المنطقة الزمنية المحددة في خيار الإعدادات <code dir="ltr">timezone</code> في تطبيقك. ونوصيك بشدة باستخدام صيغة التسلسل هذه دائمًا، وبتخزين تواريخ تطبيقك بالمنطقة الزمنية UTC بعدم تغيير خيار الإعدادات <code dir="ltr">timezone</code> عن قيمته الافتراضية <code dir="ltr">UTC</code>. فاستخدام المنطقة الزمنية UTC باستمرار في تطبيقك يوفّر أقصى درجات التوافق مع مكتبات معالجة التواريخ الأخرى المكتوبة بـPHP وJavaScript.</p>
-<p>إذا طُبّقت صيغة مخصصة على التحويل <code dir="ltr">date</code> أو <code dir="ltr">datetime</code>، مثل <code dir="ltr">datetime:Y-m-d H:i:s</code>، فستُستخدم المنطقة الزمنية الداخلية لنسخة Carbon أثناء تسلسل التاريخ. وعادةً ستكون هذه هي المنطقة الزمنية المحددة في خيار الإعدادات <code dir="ltr">timezone</code> في تطبيقك. لكن من المهم ملاحظة أن أعمدة <code dir="ltr">timestamp</code> مثل <code dir="ltr">created_at</code> و<code dir="ltr">updated_at</code> مستثناة من هذا السلوك وتُنسَّق دائمًا بالتوقيت UTC، بغضّ النظر عن إعداد المنطقة الزمنية في التطبيق.</p>
+<h4 id="date-casting-and-timezones">الـ casting للتواريخ والـ serialization والمناطق الزمنية<a class="anchor" href="#date-casting-and-timezones" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، تحوّل الـ casts <code dir="ltr">date</code> و<code dir="ltr">datetime</code> التواريخ عند عمل serialize لها إلى سلسلة تاريخ (string) بصيغة ISO-8601 بالتوقيت العالمي UTC (<code dir="ltr">YYYY-MM-DDTHH:MM:SS.uuuuuuZ</code>)، بغضّ النظر عن المنطقة الزمنية المحددة في خيار الإعدادات <code dir="ltr">timezone</code> في تطبيقك. ونوصيك بشدة باستخدام صيغة الـ serialization هذه دائمًا، وبتخزين تواريخ تطبيقك بالمنطقة الزمنية UTC بعدم تغيير خيار الإعدادات <code dir="ltr">timezone</code> عن قيمته الافتراضية <code dir="ltr">UTC</code>. فاستخدام المنطقة الزمنية UTC باستمرار في تطبيقك يوفّر أقصى درجات التوافق مع مكتبات معالجة التواريخ الأخرى المكتوبة بـ PHP وJavaScript.</p>
+<p>إذا طُبّقت صيغة مخصصة على الـ cast <code dir="ltr">date</code> أو <code dir="ltr">datetime</code>، مثل <code dir="ltr">datetime:Y-m-d H:i:s</code>، فستُستخدم المنطقة الزمنية الداخلية لنسخة (instance) Carbon أثناء الـ serialization للتاريخ. وعادةً ستكون هذه هي المنطقة الزمنية المحددة في خيار الإعدادات <code dir="ltr">timezone</code> في تطبيقك. لكن من المهم ملاحظة أن أعمدة <code dir="ltr">timestamp</code> مثل <code dir="ltr">created_at</code> و<code dir="ltr">updated_at</code> مستثناة من هذا السلوك وتُنسَّق دائمًا بالتوقيت UTC، بغضّ النظر عن إعداد المنطقة الزمنية في التطبيق.</p>
 
-<h3 id="enum-casting">التحويل إلى تعداد (Enum)<a class="anchor" href="#enum-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتيح لك Eloquent أيضًا تحويل قيم سماتك إلى <a href="https://www.php.net/manual/en/language.enumerations.backed.php">تعدادات (Enums)</a> في PHP. ولتحقيق ذلك، يمكنك تحديد السمة والتعداد المراد التحويل إليه في التابع <code dir="ltr">casts</code> في نموذجك:</p>
+<h3 id="enum-casting">الـ casting إلى enum<a class="anchor" href="#enum-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتيح لك Eloquent أيضًا تحويل قيم السمات (attribute) إلى <a href="https://www.php.net/manual/en/language.enumerations.backed.php">الـ enums</a> في PHP. ولتحقيق ذلك، يمكنك تحديد السمة والـ enum المراد التحويل إليه في الدالة <code dir="ltr">casts</code> في الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Enums\ServerStatus</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -571,15 +571,15 @@
 <span class="line"><span class="k4">        'status'</span><span class="k0"> =></span><span class="k1"> ServerStatus</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد تعريف التحويل في نموذجك، ستُحوَّل السمة المحددة تلقائيًا من تعداد وإليه عند التعامل معها:</p>
+<p>بعد تعريف الـ cast في الـ model، ستُحوَّل السمة المحددة تلقائيًا من enum وإليه عند التعامل معها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> ($server</span><span class="k0">-></span><span class="k2">status </span><span class="k0">==</span><span class="k1"> ServerStatus</span><span class="k0">::</span><span class="k1">Provisioned</span><span class="k2">) {</span></span>
 <span class="line"><span class="k2">    $server</span><span class="k0">-></span><span class="k2">status </span><span class="k0">=</span><span class="k1"> ServerStatus</span><span class="k0">::</span><span class="k1">Ready</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">    $server</span><span class="k0">-></span><span class="k3">save</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="casting-arrays-of-enums">تحويل مصفوفات التعدادات<a class="anchor" href="#casting-arrays-of-enums" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد تحتاج أحيانًا إلى أن يخزّن نموذجك مصفوفة من قيم التعدادات في عمود واحد. ولتحقيق ذلك، يمكنك استخدام أحد التحويلين <code dir="ltr">AsEnumArrayObject</code> أو <code dir="ltr">AsEnumCollection</code> اللذين يوفّرهما Laravel:</p>
+<h4 id="casting-arrays-of-enums">تحويل مصفوفات الـ enums<a class="anchor" href="#casting-arrays-of-enums" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>قد تحتاج أحيانًا إلى أن يخزّن الـ model مصفوفة (array) من قيم الـ enums في عمود واحد. ولتحقيق ذلك، يمكنك استخدام أحد الـ casts <code dir="ltr">AsEnumArrayObject</code> أو <code dir="ltr">AsEnumCollection</code> التي يوفّرها Laravel:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Enums\ServerStatus</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Casts\AsEnumCollection</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -595,15 +595,15 @@
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="encrypted-casting">التحويل المشفّر<a class="anchor" href="#encrypted-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يشفّر التحويل <code dir="ltr">encrypted</code> قيمة سمة النموذج باستخدام ميزات <a href="/php-docs-ar/docs/encryption/">التشفير</a> المضمّنة في Laravel. بالإضافة إلى ذلك، تعمل التحويلات <code dir="ltr">encrypted:array</code> و<code dir="ltr">encrypted:collection</code> و<code dir="ltr">encrypted:object</code> و<code dir="ltr">AsEncryptedArrayObject</code> و<code dir="ltr">AsEncryptedCollection</code> مثل نظيراتها غير المشفّرة؛ لكن القيمة الأساسية تُشفَّر عند تخزينها في قاعدة بياناتك، كما تتوقع.</p>
-<p>ولأن الطول النهائي للنص المشفّر لا يمكن التنبؤ به وهو أطول من نظيره النصي العادي، فتأكد من أن العمود المرتبط في قاعدة البيانات من النوع <code dir="ltr">TEXT</code> أو أكبر. بالإضافة إلى ذلك، وبما أن القيم مشفّرة في قاعدة البيانات، فلن تتمكن من الاستعلام عن قيم السمات المشفّرة أو البحث فيها.</p>
+<h3 id="encrypted-casting">الـ casting المشفّر<a class="anchor" href="#encrypted-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يشفّر الـ cast <code dir="ltr">encrypted</code> قيمة سمة (attribute) الـ model باستخدام ميزات <a href="/php-docs-ar/docs/encryption/">التشفير (encryption)</a> المضمّنة في Laravel. بالإضافة إلى ذلك، تعمل الـ casts <code dir="ltr">encrypted:array</code> و<code dir="ltr">encrypted:collection</code> و<code dir="ltr">encrypted:object</code> و<code dir="ltr">AsEncryptedArrayObject</code> و<code dir="ltr">AsEncryptedCollection</code> مثل نظيراتها غير المشفّرة؛ لكن القيمة الأساسية تُشفَّر عند تخزينها في قاعدة بياناتك، كما تتوقع.</p>
+<p>ولأن الطول النهائي للنص المشفّر لا يمكن التنبؤ به وهو أطول من نظيره النصي العادي، فتأكد من أن العمود المرتبط في قاعدة البيانات من النوع <code dir="ltr">TEXT</code> أو أكبر. بالإضافة إلى ذلك، وبما أن القيم مشفّرة في قاعدة البيانات، فلن تتمكن من عمل query عن قيم السمات المشفّرة أو البحث فيها.</p>
 
 <h4 id="key-rotation">تدوير المفتاح<a class="anchor" href="#key-rotation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>كما قد تعلم، يشفّر Laravel السلاسل النصية باستخدام قيمة الإعداد <code dir="ltr">key</code> المحددة في ملف الإعدادات <code dir="ltr">app</code> في تطبيقك. وعادةً تطابق هذه القيمةُ قيمةَ متغير البيئة <code dir="ltr">APP_KEY</code>. وإذا احتجت إلى تدوير مفتاح تشفير تطبيقك، فيمكنك <a href="/php-docs-ar/docs/encryption/#gracefully-rotating-encryption-keys">فعل ذلك بسلاسة</a>.</p>
+<p>كما قد تعلم، يشفّر Laravel السلاسل النصية (string) باستخدام قيمة الإعداد <code dir="ltr">key</code> المحددة في ملف الإعدادات <code dir="ltr">app</code> في تطبيقك. وعادةً تطابق هذه القيمةُ قيمةَ متغير البيئة <code dir="ltr">APP_KEY</code>. وإذا احتجت إلى تدوير مفتاح تشفير تطبيقك، فيمكنك <a href="/php-docs-ar/docs/encryption/#gracefully-rotating-encryption-keys">فعل ذلك بسلاسة</a>.</p>
 
-<h3 id="query-time-casting">التحويل وقت الاستعلام<a class="anchor" href="#query-time-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد تحتاج أحيانًا إلى تطبيق تحويلات أثناء تنفيذ استعلام، كما في حالة اختيار قيمة خام من جدول. فمثلًا، تأمل الاستعلام التالي:</p>
+<h3 id="query-time-casting">الـ casting وقت الـ query<a class="anchor" href="#query-time-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تحتاج أحيانًا إلى تطبيق casts أثناء تنفيذ query، كما في حالة اختيار قيمة خام من جدول. فمثلًا، تأمل الـ query التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -612,7 +612,7 @@
 <span class="line"><span class="k4">    'last_posted_at'</span><span class="k0"> =></span><span class="k1"> Post</span><span class="k0">::</span><span class="k3">selectRaw</span><span class="k2">(</span><span class="k4">'MAX(created_at)'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">        -></span><span class="k3">whereColumn</span><span class="k2">(</span><span class="k4">'user_id'</span><span class="k2">, </span><span class="k4">'users.id'</span><span class="k2">)</span></span>
 <span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
-<p>ستكون السمة <code dir="ltr">last_posted_at</code> في نتائج هذا الاستعلام سلسلة نصية بسيطة. سيكون رائعًا لو استطعنا تطبيق التحويل <code dir="ltr">datetime</code> على هذه السمة أثناء تنفيذ الاستعلام. لحسن الحظ، يمكننا تحقيق ذلك باستخدام التابع <code dir="ltr">withCasts</code>:</p>
+<p>ستكون السمة <code dir="ltr">last_posted_at</code> في نتائج هذا الـ query سلسلة نصية (string) بسيطة. سيكون رائعًا لو استطعنا تطبيق الـ cast <code dir="ltr">datetime</code> على هذه السمة (attribute) أثناء تنفيذ الـ query. لحسن الحظ، يمكننا تحقيق ذلك باستخدام الدالة <code dir="ltr">withCasts</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$users </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">select</span><span class="k2">([</span></span>
 <span class="line"><span class="k4">    'users.*'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">    'last_posted_at'</span><span class="k0"> =></span><span class="k1"> Post</span><span class="k0">::</span><span class="k3">selectRaw</span><span class="k2">(</span><span class="k4">'MAX(created_at)'</span><span class="k2">)</span></span>
@@ -621,10 +621,10 @@
 <span class="line"><span class="k4">    'last_posted_at'</span><span class="k0"> =></span><span class="k4"> 'datetime'</span></span>
 <span class="line"><span class="k2">])</span><span class="k0">-></span><span class="k3">get</span><span class="k2">();</span></span></code></pre></div>
 
-<h2 id="custom-casts">التحويلات المخصصة<a class="anchor" href="#custom-casts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يتضمن Laravel مجموعة متنوعة من أنواع التحويل المفيدة المضمّنة؛ ومع ذلك، قد تحتاج أحيانًا إلى تعريف أنواع تحويل خاصة بك. ولإنشاء تحويل، نفّذ أمر Artisan المسمى <code dir="ltr">make:cast</code>. سيوضع صنف التحويل الجديد في المجلد <code dir="ltr">app/Casts</code>:</p>
+<h2 id="custom-casts">الـ casts المخصصة<a class="anchor" href="#custom-casts" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتضمن Laravel مجموعة متنوعة من أنواع الـ cast المفيدة المضمّنة؛ ومع ذلك، قد تحتاج أحيانًا إلى تعريف أنواع cast خاصة بك. ولإنشاء cast، نفّذ أمر Artisan المسمى <code dir="ltr">make:cast</code>. سيوضع صنف (class) الـ cast الجديد في المجلد <code dir="ltr">app/Casts</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:cast</span><span class="k4"> AsJson</span></span></code></pre></div>
-<p>تنفّذ جميع أصناف التحويل المخصصة الواجهة <code dir="ltr">CastsAttributes</code>. ويجب على الأصناف التي تنفّذ هذه الواجهة أن تعرّف التابعين <code dir="ltr">get</code> و<code dir="ltr">set</code>. يتولى التابع <code dir="ltr">get</code> تحويل قيمة خام من قاعدة البيانات إلى قيمة محوَّلة، بينما ينبغي أن يحوّل التابع <code dir="ltr">set</code> قيمة محوَّلة إلى قيمة خام يمكن تخزينها في قاعدة البيانات. وعلى سبيل المثال، سنعيد تنفيذ نوع التحويل <code dir="ltr">json</code> المضمّن كنوع تحويل مخصص:</p>
+<p>تنفّذ (implement) جميع أصناف الـ cast المخصصة الواجهة <code dir="ltr">CastsAttributes</code>. ويجب على الأصناف التي تنفّذ هذه الواجهة (interface) أن تعرّف الدالتين <code dir="ltr">get</code> و<code dir="ltr">set</code>. تتولى الدالة <code dir="ltr">get</code> تحويل قيمة خام من قاعدة البيانات إلى قيمة محوَّلة، بينما ينبغي أن تحوّل الدالة <code dir="ltr">set</code> قيمة محوَّلة إلى قيمة خام يمكن تخزينها في قاعدة البيانات. وعلى سبيل المثال، سنعيد تنفيذ نوع الـ cast <code dir="ltr">json</code> المضمّن كنوع cast مخصص:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Casts</span><span class="k2">;</span></span>
@@ -663,7 +663,7 @@
 <span class="line"><span class="k0">        return</span><span class="k1"> json_encode</span><span class="k2">($value);</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد تعريف نوع تحويل مخصص، يمكنك ربطه بسمة في النموذج باستخدام اسم صنفه:</p>
+<p>بعد تعريف نوع cast مخصص، يمكنك ربطه بسمة (attribute) في الـ model باستخدام اسم صنفه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Models</span><span class="k2">;</span></span>
@@ -686,9 +686,9 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="value-object-casting">التحويل إلى كائنات القيمة<a class="anchor" href="#value-object-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لست مقيدًا بتحويل القيم إلى أنواع بدائية، فيمكنك أيضًا تحويلها إلى كائنات. وتعريف تحويلات مخصصة تحوّل القيم إلى كائنات يشبه كثيرًا التحويل إلى الأنواع البدائية؛ لكن إذا كان كائن القيمة يشمل أكثر من عمود واحد في قاعدة البيانات، فيجب أن يُرجع التابع <code dir="ltr">set</code> مصفوفة من أزواج مفتاح / قيمة تُستخدم لتعيين قيم خام قابلة للتخزين على النموذج. أما إذا كان كائن القيمة يؤثر في عمود واحد فقط، فيكفي أن تُرجع القيمة القابلة للتخزين.</p>
-<p>على سبيل المثال، سنعرّف صنف تحويل مخصصًا يحوّل عدة قيم في النموذج إلى كائن قيمة واحد هو <code dir="ltr">Address</code>. سنفترض أن كائن القيمة <code dir="ltr">Address</code> يحتوي على خاصيتين عامتين: <code dir="ltr">lineOne</code> و<code dir="ltr">lineTwo</code>:</p>
+<h3 id="value-object-casting">الـ casting إلى كائنات القيمة<a class="anchor" href="#value-object-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لست مقيدًا بتحويل القيم إلى أنواع بدائية، فيمكنك أيضًا تحويلها إلى كائنات (object). وتعريف الـ casts المخصصة التي تحوّل القيم إلى كائنات يشبه كثيرًا التحويل إلى الأنواع البدائية؛ لكن إذا كان كائن القيمة (value object) يشمل أكثر من عمود واحد في قاعدة البيانات، فيجب أن تُرجع الدالة <code dir="ltr">set</code> مصفوفة (array) من أزواج مفتاح / قيمة تُستخدم لتعيين قيم خام قابلة للتخزين على الـ model. أما إذا كان كائن القيمة يؤثر في عمود واحد فقط، فيكفي أن تُرجع القيمة القابلة للتخزين.</p>
+<p>على سبيل المثال، سنعرّف صنف (class) الـ cast مخصصًا يحوّل عدة قيم في الـ model إلى كائن قيمة واحد هو <code dir="ltr">Address</code>. سنفترض أن كائن القيمة <code dir="ltr">Address</code> يحتوي على خاصيتين (property) عامتين: <code dir="ltr">lineOne</code> و<code dir="ltr">lineTwo</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Casts</span><span class="k2">;</span></span>
@@ -739,7 +739,7 @@
 <span class="line"><span class="k2">        ];</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>عند التحويل إلى كائنات قيمة، ستُزامَن أي تغييرات تُجرى على كائن القيمة تلقائيًا مع النموذج قبل حفظه:</p>
+<p>عند التحويل إلى كائنات قيمة، ستُزامَن أي تغييرات تُجرى على كائن القيمة تلقائيًا مع الـ model قبل حفظه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$user </span><span class="k0">=</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">);</span></span>
@@ -748,12 +748,12 @@
 <span class="line"></span>
 <span class="line"><span class="k2">$user</span><span class="k0">-></span><span class="k3">save</span><span class="k2">();</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>إذا كنت تخطط لتسلسل نماذج Eloquent التي تحتوي على كائنات قيمة إلى JSON أو مصفوفات، فينبغي أن تنفّذ الواجهتين <code dir="ltr">Illuminate\Contracts\Support\Arrayable</code> و<code dir="ltr">JsonSerializable</code> في كائن القيمة.</p>
+<p>إذا كنت تخطط لعمل serialize لـ Eloquent models التي تحتوي على كائنات قيمة إلى JSON أو مصفوفات، فينبغي أن تنفّذ (implement) الواجهتين <code dir="ltr">Illuminate\Contracts\Support\Arrayable</code> و<code dir="ltr">JsonSerializable</code> في كائن القيمة.</p>
 </div>
 
-<h4 id="value-object-caching">التخزين المؤقت لكائنات القيمة<a class="anchor" href="#value-object-caching" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عندما تُجلب قيم السمات المحوَّلة إلى كائنات قيمة، يخزّنها Eloquent مؤقتًا. ولذلك ستُرجَع نسخة الكائن نفسها إذا جرى الوصول إلى السمة مرة أخرى.</p>
-<p>وإذا أردت تعطيل سلوك التخزين المؤقت للكائنات في أصناف التحويل المخصصة، فيمكنك تعريف خاصية عامة باسم <code dir="ltr">withoutObjectCaching</code> في صنف التحويل المخصص:</p>
+<h4 id="value-object-caching">الـ caching لكائنات القيمة<a class="anchor" href="#value-object-caching" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عندما تُجلب قيم السمات (attribute) المحوَّلة إلى كائنات قيمة (value object)، يحفظها Eloquent في الـ cache. ولذلك ستُرجَع نسخة (instance) الكائن نفسها إذا جرى الوصول إلى السمة مرة أخرى.</p>
+<p>وإذا أردت تعطيل سلوك الـ caching للكائنات في أصناف (class) الـ cast المخصصة، فيمكنك تعريف خاصية (property) عامة باسم <code dir="ltr">withoutObjectCaching</code> في صنف الـ cast المخصص:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">class</span><span class="k3"> AsAddress</span><span class="k0"> implements</span><span class="k3"> CastsAttributes</span></span>
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    public</span><span class="k0"> bool</span><span class="k2"> $withoutObjectCaching </span><span class="k0">=</span><span class="k1"> true</span><span class="k2">;</span></span>
@@ -761,9 +761,9 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="array-json-serialization">التسلسل إلى مصفوفة / JSON<a class="anchor" href="#array-json-serialization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عندما يُحوَّل نموذج Eloquent إلى مصفوفة أو JSON باستخدام التابعين <code dir="ltr">toArray</code> و<code dir="ltr">toJson</code>، ستُسلسَل عادةً كائنات القيمة في تحويلاتك المخصصة أيضًا ما دامت تنفّذ الواجهتين <code dir="ltr">Illuminate\Contracts\Support\Arrayable</code> و<code dir="ltr">JsonSerializable</code>. لكن عند استخدام كائنات قيمة توفّرها مكتبات خارجية، قد لا تتمكن من إضافة هاتين الواجهتين إلى الكائن.</p>
-<p>لذلك، يمكنك أن تحدّد أن صنف التحويل المخصص هو المسؤول عن تسلسل كائن القيمة. ولفعل ذلك، ينبغي أن ينفّذ صنف التحويل المخصص الواجهة <code dir="ltr">Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes</code>. تنص هذه الواجهة على أن صنفك ينبغي أن يحتوي على تابع <code dir="ltr">serialize</code> يُرجع الصيغة المُسلسَلة لكائن القيمة:</p>
+<h3 id="array-json-serialization">الـ serialization إلى مصفوفة / JSON<a class="anchor" href="#array-json-serialization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عندما يُحوَّل Eloquent model إلى مصفوفة (array) أو JSON باستخدام الدالتين <code dir="ltr">toArray</code> و<code dir="ltr">toJson</code>، سيجري عادةً عمل serialize لكائنات القيمة (value object) في الـ casts المخصصة أيضًا ما دامت تنفّذ (implement) الواجهتين <code dir="ltr">Illuminate\Contracts\Support\Arrayable</code> و<code dir="ltr">JsonSerializable</code>. لكن عند استخدام كائنات قيمة توفّرها مكتبات خارجية، قد لا تتمكن من إضافة هاتين الواجهتين إلى الكائن.</p>
+<p>لذلك، يمكنك أن تحدّد أن صنف (class) الـ cast المخصص هو المسؤول عن عمل serialize لكائن القيمة. ولفعل ذلك، ينبغي أن ينفّذ صنف الـ cast المخصص الواجهة <code dir="ltr">Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes</code>. تنص هذه الواجهة (interface) على أن صنفك ينبغي أن يحتوي على دالة <code dir="ltr">serialize</code> تُرجع شكل كائن القيمة بعد الـ serialization:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the serialized representation of the value.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -778,11 +778,11 @@
 <span class="line"><span class="k0">    return</span><span class="k2"> (</span><span class="k0">string</span><span class="k2">) $value;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="inbound-casting">التحويل الوارد فقط<a class="anchor" href="#inbound-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد تحتاج أحيانًا إلى كتابة صنف تحويل مخصص يحوّل القيم التي تُعيَّن على النموذج فقط، ولا ينفّذ أي عمليات عند جلب السمات من النموذج.</p>
-<p>ينبغي أن تنفّذ التحويلات المخصصة الواردة فقط الواجهة <code dir="ltr">CastsInboundAttributes</code>، التي تتطلب تعريف التابع <code dir="ltr">set</code> فقط. ويمكن استدعاء أمر Artisan المسمى <code dir="ltr">make:cast</code> مع الخيار <code dir="ltr">--inbound</code> لتوليد صنف تحويل وارد فقط:</p>
+<h3 id="inbound-casting">الـ casting الوارد فقط<a class="anchor" href="#inbound-casting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد تحتاج أحيانًا إلى كتابة صنف (class) cast مخصص يحوّل القيم التي تُعيَّن على الـ model فقط، ولا ينفّذ أي عمليات عند جلب السمات (attribute) من الـ model.</p>
+<p>ينبغي أن تنفّذ (implement) الـ casts المخصصة الواردة فقط الواجهة <code dir="ltr">CastsInboundAttributes</code>، التي تتطلب تعريف الدالة <code dir="ltr">set</code> فقط. ويمكن استدعاء أمر Artisan المسمى <code dir="ltr">make:cast</code> مع الخيار <code dir="ltr">--inbound</code> لتوليد صنف cast وارد فقط:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> make:cast</span><span class="k4"> AsHash</span><span class="k1"> --inbound</span></span></code></pre></div>
-<p>ومن الأمثلة التقليدية على التحويل الوارد فقط تحويل «التجزئة» (hashing). فمثلًا، يمكننا تعريف تحويل يجزّئ القيم الواردة بخوارزمية معينة:</p>
+<p>ومن الأمثلة التقليدية على الـ cast الوارد فقط الـ cast الخاص بـ «hashing». فمثلًا، يمكننا تعريف cast يعمل hash للقيم الواردة بخوارزمية معينة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Casts</span><span class="k2">;</span></span>
@@ -816,8 +816,8 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="cast-parameters">معاملات التحويل<a class="anchor" href="#cast-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند ربط تحويل مخصص بنموذج، يمكن تحديد معاملات التحويل بفصلها عن اسم الصنف بالمحرف <code dir="ltr">:</code> وفصل المعاملات المتعددة بفواصل. وستُمرَّر المعاملات إلى الدالة البانية لصنف التحويل:</p>
+<h3 id="cast-parameters">معاملات الـ cast<a class="anchor" href="#cast-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عند ربط cast مخصص بـ model، يمكن تحديد معاملات (parameter) الـ cast بفصلها عن اسم الصنف (class) بالمحرف <code dir="ltr">:</code> وفصل المعاملات المتعددة بفواصل. وستُمرَّر المعاملات إلى الـ constructor الخاص بصنف الـ cast:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the attributes that should be cast.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -831,8 +831,8 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="comparing-cast-values">مقارنة القيم المحوَّلة<a class="anchor" href="#comparing-cast-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا أردت تحديد كيفية مقارنة قيمتين محوَّلتين لمعرفة ما إذا تغيّرتا، فيمكن لصنف التحويل المخصص أن ينفّذ الواجهة <code dir="ltr">Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes</code>. وهذا يمنحك تحكمًا دقيقًا في القيم التي يعدّها Eloquent متغيّرة، ومن ثم يحفظها في قاعدة البيانات عند تحديث النموذج.</p>
-<p>تنص هذه الواجهة على أن صنفك ينبغي أن يحتوي على تابع <code dir="ltr">compare</code> يُرجع <code dir="ltr">true</code> إذا عُدّت القيمتان المعطيتان متساويتين:</p>
+<p>إذا أردت تحديد كيفية مقارنة قيمتين محوَّلتين لمعرفة ما إذا تغيّرتا، فيمكن لصنف (class) الـ cast المخصص أن ينفّذ (implement) الواجهة <code dir="ltr">Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes</code>. وهذا يمنحك تحكمًا دقيقًا في القيم التي يعدّها Eloquent متغيّرة، ومن ثم يحفظها في قاعدة البيانات عند تحديث الـ model.</p>
+<p>تنص هذه الواجهة (interface) على أن صنفك ينبغي أن يحتوي على دالة <code dir="ltr">compare</code> تُرجع <code dir="ltr">true</code> إذا عُدّت القيمتان المعطيتان متساويتين:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Determine if the given values are equal.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -851,8 +851,8 @@
 <span class="line"><span class="k0">    return</span><span class="k2"> $firstValue </span><span class="k0">===</span><span class="k2"> $secondValue;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="castables">الأصناف القابلة للتحويل (Castables)<a class="anchor" href="#castables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد ترغب في السماح لكائنات القيمة في تطبيقك بتعريف أصناف التحويل المخصصة الخاصة بها. فبدلًا من ربط صنف التحويل المخصص بنموذجك، يمكنك ربط صنف كائن قيمة ينفّذ الواجهة <code dir="ltr">Illuminate\Contracts\Database\Eloquent\Castable</code>:</p>
+<h3 id="castables">الأصناف القابلة للتحويل<a class="anchor" href="#castables" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>قد ترغب في السماح لكائنات القيمة (value object) في تطبيقك بتعريف أصناف (class) الـ cast المخصصة الخاصة بها. فبدلًا من ربط صنف الـ cast المخصص بالـ model، يمكنك ربط صنف كائن قيمة ينفّذ (implement) الواجهة <code dir="ltr">Illuminate\Contracts\Database\Eloquent\Castable</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\ValueObjects\Address</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">protected</span><span class="k0"> function</span><span class="k3"> casts</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
@@ -861,7 +861,7 @@
 <span class="line"><span class="k4">        'address'</span><span class="k0"> =></span><span class="k1"> Address</span><span class="k0">::class</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يجب على الكائنات التي تنفّذ الواجهة <code dir="ltr">Castable</code> أن تعرّف تابع <code dir="ltr">castUsing</code> يُرجع اسم صنف المحوِّل المخصص المسؤول عن التحويل من الصنف <code dir="ltr">Castable</code> وإليه:</p>
+<p>يجب على الكائنات (object) التي تنفّذ الواجهة <code dir="ltr">Castable</code> أن تعرّف دالة <code dir="ltr">castUsing</code> تُرجع اسم صنف الـ caster المخصص المسؤول عن التحويل من الصنف <code dir="ltr">Castable</code> وإليه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\ValueObjects</span><span class="k2">;</span></span>
@@ -881,7 +881,7 @@
 <span class="line"><span class="k0">        return</span><span class="k1"> AsAddress</span><span class="k0">::class</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>عند استخدام أصناف <code dir="ltr">Castable</code>، لا يزال بإمكانك تمرير وسائط في تعريف التابع <code dir="ltr">casts</code>. وستُمرَّر هذه الوسائط إلى التابع <code dir="ltr">castUsing</code>:</p>
+<p>عند استخدام أصناف <code dir="ltr">Castable</code>، لا يزال بإمكانك تمرير وسائط (argument) في تعريف الدالة <code dir="ltr">casts</code>. وستُمرَّر هذه الوسائط إلى الدالة <code dir="ltr">castUsing</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\ValueObjects\Address</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">protected</span><span class="k0"> function</span><span class="k3"> casts</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> array</span></span>
@@ -891,8 +891,8 @@
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="anonymous-cast-classes">الأصناف القابلة للتحويل وأصناف التحويل المجهولة<a class="anchor" href="#anonymous-cast-classes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بدمج «الأصناف القابلة للتحويل» مع <a href="https://www.php.net/manual/en/language.oop5.anonymous.php">الأصناف المجهولة</a> في PHP، يمكنك تعريف كائن قيمة ومنطق تحويله ككائن واحد قابل للتحويل. ولتحقيق ذلك، أرجع صنفًا مجهولًا من التابع <code dir="ltr">castUsing</code> في كائن القيمة. وينبغي أن ينفّذ الصنف المجهول الواجهة <code dir="ltr">CastsAttributes</code>:</p>
+<h4 id="anonymous-cast-classes">الأصناف القابلة للتحويل وأصناف الـ cast المجهولة<a class="anchor" href="#anonymous-cast-classes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بدمج «الأصناف القابلة للتحويل» مع <a href="https://www.php.net/manual/en/language.oop5.anonymous.php">الأصناف (class) المجهولة</a> في PHP، يمكنك تعريف كائن قيمة (value object) ومنطق تحويله ككائن واحد قابل للتحويل. ولتحقيق ذلك، أرجع صنفًا مجهولًا من الدالة <code dir="ltr">castUsing</code> في كائن القيمة. وينبغي أن ينفّذ (implement) الصنف المجهول الواجهة <code dir="ltr">CastsAttributes</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\ValueObjects</span><span class="k2">;</span></span>
@@ -940,42 +940,42 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 </article>
-<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/eloquent-collections/"><small>السابق</small>Eloquent: المجموعات (Collections)</a><a class="next" href="/php-docs-ar/docs/eloquent-resources/"><small>التالي</small>Eloquent: موارد API</a></nav>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/eloquent-collections/"><small>السابق</small>Eloquent: الـ collections</a><a class="next" href="/php-docs-ar/docs/eloquent-resources/"><small>التالي</small>Eloquent: الـ API resources</a></nav>
 </main>
 <nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
 <li><a href="#introduction">مقدمة</a></li>
-<li><a href="#accessors-and-mutators">توابع الوصول والتعديل</a>
+<li><a href="#accessors-and-mutators">الـ accessors والـ mutators</a>
 <ul>
-<li><a href="#defining-an-accessor">تعريف تابع الوصول</a></li>
-<li><a href="#defining-a-mutator">تعريف تابع التعديل</a></li>
+<li><a href="#defining-an-accessor">تعريف الـ accessor</a></li>
+<li><a href="#defining-a-mutator">تعريف الـ mutator</a></li>
 </ul>
 </li>
-<li><a href="#attribute-casting">تحويل أنواع السمات</a>
+<li><a href="#attribute-casting">الـ casting للسمات</a>
 <ul>
-<li><a href="#array-and-json-casting">التحويل إلى مصفوفة وJSON</a></li>
-<li><a href="#vector-casting">التحويل إلى Vector</a></li>
-<li><a href="#binary-casting">التحويل الثنائي</a></li>
-<li><a href="#date-casting">تحويل التواريخ</a></li>
-<li><a href="#enum-casting">التحويل إلى تعداد (Enum)</a></li>
-<li><a href="#encrypted-casting">التحويل المشفّر</a></li>
-<li><a href="#query-time-casting">التحويل وقت الاستعلام</a></li>
+<li><a href="#array-and-json-casting">الـ casting إلى مصفوفة وJSON</a></li>
+<li><a href="#vector-casting">الـ casting إلى Vector</a></li>
+<li><a href="#binary-casting">الـ casting الثنائي</a></li>
+<li><a href="#date-casting">الـ casting للتواريخ</a></li>
+<li><a href="#enum-casting">الـ casting إلى enum</a></li>
+<li><a href="#encrypted-casting">الـ casting المشفّر</a></li>
+<li><a href="#query-time-casting">الـ casting وقت الـ query</a></li>
 </ul>
 </li>
-<li><a href="#custom-casts">التحويلات المخصصة</a>
+<li><a href="#custom-casts">الـ casts المخصصة</a>
 <ul>
-<li><a href="#value-object-casting">التحويل إلى كائنات القيمة</a></li>
-<li><a href="#array-json-serialization">التسلسل إلى مصفوفة / JSON</a></li>
-<li><a href="#inbound-casting">التحويل الوارد فقط</a></li>
-<li><a href="#cast-parameters">معاملات التحويل</a></li>
+<li><a href="#value-object-casting">الـ casting إلى كائنات القيمة</a></li>
+<li><a href="#array-json-serialization">الـ serialization إلى مصفوفة / JSON</a></li>
+<li><a href="#inbound-casting">الـ casting الوارد فقط</a></li>
+<li><a href="#cast-parameters">معاملات الـ cast</a></li>
 <li><a href="#comparing-cast-values">مقارنة القيم المحوَّلة</a></li>
-<li><a href="#castables">الأصناف القابلة للتحويل (Castables)</a></li>
+<li><a href="#castables">الأصناف القابلة للتحويل</a></li>
 </ul>
 </li>
 </ul></div></nav>
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>التوجيه | توثيق Laravel بالعربية</title>
-<meta name="description" content="أبسط مسارات Laravel (routes) تقبل URI ودالة مغلقة (closure)، مما يوفّر طريقة بسيطة ومعبّرة جدًا لتعريف المسارات وسلوكها دون ملفات إعدادات توجيه معقدة:">
+<title>الـ routing | توثيق Laravel بالعربية</title>
+<meta name="description" content="تقبل أبسط الـ routes في Laravel URI وclosure، مما يوفّر طريقة بسيطة ومعبّرة جدًا لتعريف الـ routes وسلوكها دون ملفات إعدادات routing معقدة:">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/routing/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/routing/">
-<meta property="og:title" content="التوجيه | توثيق Laravel بالعربية">
-<meta property="og:description" content="أبسط مسارات Laravel (routes) تقبل URI ودالة مغلقة (closure)، مما يوفّر طريقة بسيطة ومعبّرة جدًا لتعريف المسارات وسلوكها دون ملفات إعدادات توجيه معقدة:">
+<meta property="og:title" content="الـ routing | توثيق Laravel بالعربية">
+<meta property="og:description" content="تقبل أبسط الـ routes في Laravel URI وclosure، مما يوفّر طريقة بسيطة ومعبّرة جدًا لتعريف الـ routes وسلوكها دون ملفات إعدادات routing معقدة:">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,92 +28,92 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details open><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/" aria-current="page">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details open><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/" aria-current="page">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore>الأساسيات</p>
 <article data-pagefind-body data-pagefind-meta="section:الأساسيات">
-<h1>التوجيه</h1>
+<h1>الـ routing</h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
-<li><a href="#basic-routing">التوجيه الأساسي</a>
+<li><a href="#basic-routing">الـ routing الأساسي</a>
 <ul>
-<li><a href="#the-default-route-files">ملفات المسارات الافتراضية</a></li>
-<li><a href="#redirect-routes">مسارات إعادة التوجيه</a></li>
-<li><a href="#view-routes">مسارات العروض</a></li>
-<li><a href="#listing-your-routes">عرض قائمة مساراتك</a></li>
-<li><a href="#routing-customization">تخصيص التوجيه</a></li>
+<li><a href="#the-default-route-files">ملفات الـ routes الافتراضية</a></li>
+<li><a href="#redirect-routes">الـ routes الخاصة بالـ redirect</a></li>
+<li><a href="#view-routes">الـ routes الخاصة بالـ views</a></li>
+<li><a href="#listing-your-routes">عرض قائمة الـ routes في تطبيقك</a></li>
+<li><a href="#routing-customization">تخصيص الـ routing</a></li>
 </ul>
 </li>
-<li><a href="#route-parameters">معاملات المسار</a>
+<li><a href="#route-parameters">الـ route parameters</a>
 <ul>
 <li><a href="#required-parameters">المعاملات المطلوبة</a></li>
 <li><a href="#parameters-optional-parameters">المعاملات الاختيارية</a></li>
 <li><a href="#parameters-regular-expression-constraints">قيود التعبيرات النمطية</a></li>
 </ul>
 </li>
-<li><a href="#named-routes">المسارات المسمّاة</a></li>
-<li><a href="#route-groups">مجموعات المسارات</a>
+<li><a href="#named-routes">الـ named routes</a></li>
+<li><a href="#route-groups">الـ route groups</a>
 <ul>
-<li><a href="#route-group-middleware">البرمجيات الوسيطة</a></li>
-<li><a href="#route-group-controllers">المتحكّمات</a></li>
-<li><a href="#route-group-subdomain-routing">توجيه النطاقات الفرعية</a></li>
-<li><a href="#route-group-prefixes">بادئات المسارات</a></li>
-<li><a href="#route-group-name-prefixes">بادئات أسماء المسارات</a></li>
+<li><a href="#route-group-middleware">الـ middleware</a></li>
+<li><a href="#route-group-controllers">الـ controllers</a></li>
+<li><a href="#route-group-subdomain-routing">الـ routing للنطاقات الفرعية</a></li>
+<li><a href="#route-group-prefixes">بادئات الـ routes</a></li>
+<li><a href="#route-group-name-prefixes">بادئات أسماء الـ routes</a></li>
 </ul>
 </li>
-<li><a href="#route-model-binding">ربط النماذج بالمسارات</a>
+<li><a href="#route-model-binding">الـ route model binding</a>
 <ul>
-<li><a href="#implicit-binding">الربط الضمني</a></li>
-<li><a href="#implicit-enum-binding">الربط الضمني للتعدادات</a></li>
-<li><a href="#explicit-binding">الربط الصريح</a></li>
+<li><a href="#implicit-binding">الـ binding الضمني</a></li>
+<li><a href="#implicit-enum-binding">الـ binding الضمني للـ enums</a></li>
+<li><a href="#explicit-binding">الـ binding الصريح</a></li>
 </ul>
 </li>
-<li><a href="#fallback-routes">المسارات الاحتياطية</a></li>
-<li><a href="#rate-limiting">تحديد المعدل</a>
+<li><a href="#fallback-routes">الـ fallback routes</a></li>
+<li><a href="#rate-limiting">الـ rate limiting</a>
 <ul>
-<li><a href="#defining-rate-limiters">تعريف محدّدات المعدل</a></li>
-<li><a href="#attaching-rate-limiters-to-routes">ربط محدّدات المعدل بالمسارات</a></li>
+<li><a href="#defining-rate-limiters">تعريف الـ rate limiters</a></li>
+<li><a href="#attaching-rate-limiters-to-routes">ربط الـ rate limiters بالـ routes</a></li>
 </ul>
 </li>
-<li><a href="#form-method-spoofing">انتحال فعل HTTP في النماذج</a></li>
-<li><a href="#accessing-the-current-route">الوصول إلى المسار الحالي</a></li>
+<li><a href="#form-method-spoofing">انتحال طريقة HTTP في النماذج</a></li>
+<li><a href="#accessing-the-current-route">الوصول إلى الـ route الحالي</a></li>
 <li><a href="#cors">مشاركة الموارد عبر الأصول المختلفة (CORS)</a></li>
-<li><a href="#route-caching">التخزين المؤقت للمسارات</a></li>
+<li><a href="#route-caching">حفظ الـ routes في الـ cache</a></li>
 </ul></details>
 
 
 
-<h2 id="basic-routing">التوجيه الأساسي<a class="anchor" href="#basic-routing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>أبسط مسارات Laravel (routes) تقبل URI ودالة مغلقة (closure)، مما يوفّر طريقة بسيطة ومعبّرة جدًا لتعريف المسارات وسلوكها دون ملفات إعدادات توجيه معقدة:</p>
+<h2 id="basic-routing">الـ routing الأساسي<a class="anchor" href="#basic-routing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تقبل أبسط الـ routes في Laravel URI وclosure، مما يوفّر طريقة بسيطة ومعبّرة جدًا لتعريف الـ routes وسلوكها دون ملفات إعدادات routing معقدة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/greeting'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k4"> 'Hello World'</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="the-default-route-files">ملفات المسارات الافتراضية<a class="anchor" href="#the-default-route-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تُعرَّف جميع مسارات Laravel في ملفات المسارات، الموجودة في المجلد <code dir="ltr">routes</code>. يحمّل Laravel هذه الملفات تلقائيًا باستخدام الإعدادات المحددة في ملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك. يعرّف الملف <code dir="ltr">routes/web.php</code> المسارات الخاصة بواجهة الويب. وتُسند إلى هذه المسارات <a href="/php-docs-ar/docs/middleware/#laravels-default-middleware-groups">مجموعة البرمجيات الوسيطة</a> (middleware group) المسماة <code dir="ltr">web</code>، التي توفّر ميزات مثل حالة الجلسة والحماية من CSRF.</p>
-<p>في معظم التطبيقات، ستبدأ بتعريف المسارات في الملف <code dir="ltr">routes/web.php</code>. ويمكن الوصول إلى المسارات المعرَّفة في <code dir="ltr">routes/web.php</code> بإدخال رابط المسار المعرَّف في متصفحك. فمثلًا، يمكنك الوصول إلى المسار التالي بالتوجّه إلى <code dir="ltr">http://example.com/user</code> في متصفحك:</p>
+<h3 id="the-default-route-files">ملفات الـ routes الافتراضية<a class="anchor" href="#the-default-route-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>تُعرَّف جميع الـ routes في Laravel في ملفات الـ routes، الموجودة في المجلد <code dir="ltr">routes</code>. يحمّل Laravel هذه الملفات تلقائيًا باستخدام الإعدادات المحددة في ملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك. يعرّف الملف <code dir="ltr">routes/web.php</code> الـ routes الخاصة بواجهة الويب. وتُسند إلى هذه الـ routes <a href="/php-docs-ar/docs/middleware/#laravels-default-middleware-groups">الـ middleware group</a> المسمّى <code dir="ltr">web</code>، الذي يوفّر ميزات مثل حالة (state) الـ session والحماية من CSRF.</p>
+<p>في معظم التطبيقات، ستبدأ بتعريف الـ routes في الملف <code dir="ltr">routes/web.php</code>. ويمكن الوصول إلى الـ routes المعرَّفة في <code dir="ltr">routes/web.php</code> بإدخال URL الـ route المعرَّف في متصفحك. فمثلًا، يمكنك الوصول إلى الـ route التالي بالتوجّه إلى <code dir="ltr">http://example.com/user</code> في متصفحك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Controllers\UserController</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user'</span><span class="k2">, [</span><span class="k1">UserController</span><span class="k0">::class</span><span class="k2">, </span><span class="k4">'index'</span><span class="k2">]);</span></span></code></pre></div>
 
-<h4 id="api-routes">مسارات API<a class="anchor" href="#api-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كان تطبيقك سيوفّر أيضًا واجهة API عديمة الحالة (stateless)، فيمكنك تفعيل توجيه API باستخدام أمر Artisan <code dir="ltr">install:api</code>:</p>
+<h4 id="api-routes">الـ routes الخاصة بالـ API<a class="anchor" href="#api-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان تطبيقك سيوفّر أيضًا API عديم الحالة (stateless)، فيمكنك تفعيل routing الـ API باستخدام أمر Artisan <code dir="ltr">install:api</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> install:api</span></span></code></pre></div>
-<p>يثبّت الأمر <code dir="ltr">install:api</code> حزمة <a href="/php-docs-ar/docs/sanctum/" dir="ltr">Laravel Sanctum</a>، التي توفّر حارس (guard) مصادقة برموز API قويًا وبسيطًا في آن واحد، يمكن استخدامه لمصادقة مستهلكي API من الأطراف الثالثة وتطبيقات الصفحة الواحدة (SPA) وتطبيقات الجوال. وبالإضافة إلى ذلك، ينشئ الأمر <code dir="ltr">install:api</code> الملف <code dir="ltr">routes/api.php</code>:</p>
+<p>يثبّت الأمر <code dir="ltr">install:api</code> الـ package <a href="/php-docs-ar/docs/sanctum/" dir="ltr">Laravel Sanctum</a>، الذي يوفّر guard مصادقة (authentication) بـ API token قويًا وبسيطًا في آن واحد، يمكن استخدامه لمصادقة مستهلكي API من الأطراف الثالثة وتطبيقات الصفحة الواحدة (SPA) وتطبيقات الجوال. وبالإضافة إلى ذلك، ينشئ الأمر <code dir="ltr">install:api</code> الملف <code dir="ltr">routes/api.php</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">middleware</span><span class="k2">(</span><span class="k4">'auth:sanctum'</span><span class="k2">);</span></span></code></pre></div>
-<p>وبالطبع يمكنك حذف البرمجية الوسيطة <code dir="ltr">auth:sanctum</code> من المسارات التي يجب أن تكون متاحة للعموم.</p>
-<p>المسارات في <code dir="ltr">routes/api.php</code> عديمة الحالة، وتُسند إلى <a href="/php-docs-ar/docs/middleware/#laravels-default-middleware-groups">مجموعة البرمجيات الوسيطة</a> <code dir="ltr">api</code>. كما تُطبَّق البادئة <code dir="ltr">/api</code> تلقائيًا على هذه المسارات، فلا تحتاج إلى تطبيقها يدويًا على كل مسار في الملف. ويمكنك تغيير البادئة بتعديل ملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
+<p>وبالطبع يمكنك حذف الـ middleware <code dir="ltr">auth:sanctum</code> من الـ routes التي يجب أن تكون متاحة للعموم.</p>
+<p>الـ routes في <code dir="ltr">routes/api.php</code> عديمة الحالة، وتُسند إلى <a href="/php-docs-ar/docs/middleware/#laravels-default-middleware-groups">الـ middleware group</a> <code dir="ltr">api</code>. كما تُطبَّق البادئة <code dir="ltr">/api</code> تلقائيًا على هذه الـ routes، فلا تحتاج إلى تطبيقها يدويًا على كل route في الملف. ويمكنك تغيير البادئة بتعديل ملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withRouting</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">    api</span><span class="k2">: </span><span class="k1">__DIR__</span><span class="k0">.</span><span class="k4">'/../routes/api.php'</span><span class="k2">,</span></span>
 <span class="line"><span class="k3">    apiPrefix</span><span class="k2">: </span><span class="k4">'api/admin'</span><span class="k2">,</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">)</span></span></code></pre></div>
 
-<h4 id="available-router-methods">توابع الموجّه المتاحة<a class="anchor" href="#available-router-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يتيح لك الموجّه (router) تسجيل مسارات تستجيب لأي فعل HTTP:</p>
+<h4 id="available-router-methods">دوال الـ router المتاحة<a class="anchor" href="#available-router-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يتيح لك الـ router تسجيل routes تستجيب لأي طريقة HTTP (HTTP method):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">($uri, $callback);</span></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">($uri, $callback);</span></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">put</span><span class="k2">($uri, $callback);</span></span>
@@ -121,8 +121,8 @@
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">delete</span><span class="k2">($uri, $callback);</span></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">options</span><span class="k2">($uri, $callback);</span></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">query</span><span class="k2">($uri, $callback);</span></span></code></pre></div>
-<p>يسجّل التابع <code dir="ltr">query</code> مسارًا يستجيب لفعل HTTP المسمى <code dir="ltr">QUERY</code>، ويتيح للعملاء إرسال متن طلب لاستعلام ما. وتخضع مسارات <code dir="ltr">QUERY</code> في مجموعة البرمجيات الوسيطة <code dir="ltr">web</code> إلى <a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a>.</p>
-<p>قد تحتاج أحيانًا إلى تسجيل مسار يستجيب لعدة أفعال HTTP. يمكنك ذلك باستخدام التابع <code dir="ltr">match</code>. أو يمكنك حتى تسجيل مسار يستجيب لجميع أفعال HTTP، بما فيها <code dir="ltr">QUERY</code>، باستخدام التابع <code dir="ltr">any</code>:</p>
+<p>تسجّل الدالة <code dir="ltr">query</code> route يستجيب لطريقة HTTP المسمّاة <code dir="ltr">QUERY</code>، ويتيح للعملاء (client) إرسال متن طلب (request) مع query. وتخضع routes <code dir="ltr">QUERY</code> في الـ middleware group <code dir="ltr">web</code> إلى <a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a>.</p>
+<p>قد تحتاج أحيانًا إلى تسجيل route يستجيب لعدة طرق HTTP. يمكنك ذلك باستخدام الدالة <code dir="ltr">match</code>. أو يمكنك حتى تسجيل route يستجيب لجميع طرق HTTP، بما فيها <code dir="ltr">QUERY</code>، باستخدام الدالة <code dir="ltr">any</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">match</span><span class="k2">([</span><span class="k4">'get'</span><span class="k2">, </span><span class="k4">'post'</span><span class="k2">], </span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">});</span></span>
@@ -131,11 +131,11 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>عند تعريف عدة مسارات تشترك في URI نفسه، ينبغي تعريف المسارات التي تستخدم التوابع <code dir="ltr">get</code> و<code dir="ltr">post</code> و<code dir="ltr">put</code> و<code dir="ltr">patch</code> و<code dir="ltr">delete</code> و<code dir="ltr">options</code> و<code dir="ltr">query</code> قبل المسارات التي تستخدم التوابع <code dir="ltr">any</code> و<code dir="ltr">match</code> و<code dir="ltr">redirect</code>. يضمن ذلك مطابقة الطلب الوارد مع المسار الصحيح.</p>
+<p>عند تعريف عدة routes تشترك في URI نفسه، ينبغي تعريف الـ routes التي تستخدم الدوال <code dir="ltr">get</code> و<code dir="ltr">post</code> و<code dir="ltr">put</code> و<code dir="ltr">patch</code> و<code dir="ltr">delete</code> و<code dir="ltr">options</code> و<code dir="ltr">query</code> قبل الـ routes التي تستخدم الدوال <code dir="ltr">any</code> و<code dir="ltr">match</code> و<code dir="ltr">redirect</code>. يضمن ذلك مطابقة الطلب الوارد مع الـ route الصحيح.</p>
 </div>
 
-<h4 id="dependency-injection">حقن التبعيات<a class="anchor" href="#dependency-injection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك تحديد نوع (type-hint) أي تبعيات يحتاجها مسارك في توقيع دالة رد النداء الخاصة بالمسار. وستُستخرج التبعيات المعلنة وتُحقن تلقائيًا في دالة رد النداء بواسطة <a href="/php-docs-ar/docs/container/">حاوية الخدمات</a> (service container) في Laravel. فمثلًا، يمكنك تحديد النوع بالصنف <code dir="ltr">Illuminate\Http\Request</code> ليُحقن طلب HTTP الحالي تلقائيًا في دالة رد نداء المسار:</p>
+<h4 id="dependency-injection">الـ dependency injection<a class="anchor" href="#dependency-injection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكنك تحديد النوع (type-hint) لأي dependencies يحتاجها الـ route في توقيع الـ callback الخاص به. وستُستخرج الـ dependencies المصرَّح عنها وتُحقن تلقائيًا في الـ callback بواسطة <a href="/php-docs-ar/docs/container/">الـ service container</a> في Laravel. فمثلًا، يمكنك تحديد النوع بالصنف <code dir="ltr">Illuminate\Http\Request</code> ليُحقن طلب (request) HTTP الحالي تلقائيًا في callback الـ route:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
@@ -143,49 +143,49 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h4 id="csrf-protection">الحماية من CSRF<a class="anchor" href="#csrf-protection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تذكّر أن أي نماذج HTML (forms) تشير إلى مسارات <code dir="ltr">POST</code> أو <code dir="ltr">PUT</code> أو <code dir="ltr">PATCH</code> أو <code dir="ltr">DELETE</code> المعرَّفة في ملف مسارات <code dir="ltr">web</code> يجب أن تتضمن حقل رمز CSRF. وإلا فسيُرفض الطلب. يمكنك قراءة المزيد عن الحماية من CSRF في <a href="/php-docs-ar/docs/csrf/">توثيق CSRF</a>:</p>
+<p>تذكّر أن أي نماذج HTML تشير إلى routes <code dir="ltr">POST</code> أو <code dir="ltr">PUT</code> أو <code dir="ltr">PATCH</code> أو <code dir="ltr">DELETE</code> المعرَّفة في ملف الـ routes <code dir="ltr">web</code> يجب أن تتضمن حقل CSRF token. وإلا فسيُرفض الطلب (request). يمكنك قراءة المزيد عن الحماية من CSRF في <a href="/php-docs-ar/docs/csrf/">توثيق CSRF</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">form</span><span class="k3"> method</span><span class="k2">=</span><span class="k4">"POST"</span><span class="k3"> action</span><span class="k2">=</span><span class="k4">"/profile"</span><span class="k2">></span></span>
 <span class="line"><span class="k0">    @csrf</span></span>
 <span class="line"><span class="k2">    ...</span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">form</span><span class="k2">></span></span></code></pre></div>
 
-<h3 id="redirect-routes">مسارات إعادة التوجيه<a class="anchor" href="#redirect-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كنت تعرّف مسارًا يعيد التوجيه إلى URI آخر، فيمكنك استخدام التابع <code dir="ltr">Route::redirect</code>. يوفّر هذا التابع اختصارًا مريحًا لئلا تضطر إلى تعريف مسار كامل أو متحكّم (controller) لإجراء إعادة توجيه بسيطة:</p>
+<h3 id="redirect-routes">الـ routes الخاصة بالـ redirect<a class="anchor" href="#redirect-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كنت تعرّف route يعمل redirect إلى URI آخر، فيمكنك استخدام الدالة <code dir="ltr">Route::redirect</code>. توفّر هذه الدالة اختصارًا مريحًا لئلا تضطر إلى تعريف route كامل أو controller لعمل redirect بسيط:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">redirect</span><span class="k2">(</span><span class="k4">'/here'</span><span class="k2">, </span><span class="k4">'/there'</span><span class="k2">);</span></span></code></pre></div>
-<p>افتراضيًا، يُرجع <code dir="ltr">Route::redirect</code> رمز الحالة <code dir="ltr">302</code>. ويمكنك تخصيص رمز الحالة باستخدام المعامل الثالث الاختياري:</p>
+<p>افتراضيًا، يُرجع <code dir="ltr">Route::redirect</code> رمز الحالة <code dir="ltr">302</code>. ويمكنك تخصيص رمز الحالة باستخدام المعامل (parameter) الثالث الاختياري:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">redirect</span><span class="k2">(</span><span class="k4">'/here'</span><span class="k2">, </span><span class="k4">'/there'</span><span class="k2">, </span><span class="k1">301</span><span class="k2">);</span></span></code></pre></div>
-<p>أو يمكنك استخدام التابع <code dir="ltr">Route::permanentRedirect</code> لإرجاع رمز الحالة <code dir="ltr">301</code>:</p>
+<p>أو يمكنك استخدام الدالة <code dir="ltr">Route::permanentRedirect</code> لإرجاع رمز الحالة <code dir="ltr">301</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">permanentRedirect</span><span class="k2">(</span><span class="k4">'/here'</span><span class="k2">, </span><span class="k4">'/there'</span><span class="k2">);</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>عند استخدام معاملات المسار في مسارات إعادة التوجيه، فإن المعاملين التاليين محجوزان في Laravel ولا يمكن استخدامهما: <code dir="ltr">destination</code> و<code dir="ltr">status</code>.</p>
+<p>عند استخدام الـ route parameters في routes الـ redirect، فإن المعاملات التالية محجوزة في Laravel ولا يمكن استخدامها: <code dir="ltr">destination</code> و<code dir="ltr">status</code>.</p>
 </div>
 
-<h3 id="view-routes">مسارات العروض<a class="anchor" href="#view-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كان مسارك يحتاج فقط إلى إرجاع <a href="/php-docs-ar/docs/views/">عرض</a> (view)، فيمكنك استخدام التابع <code dir="ltr">Route::view</code>. وكما في التابع <code dir="ltr">redirect</code>، يوفّر هذا التابع اختصارًا بسيطًا لئلا تضطر إلى تعريف مسار كامل أو متحكّم. يقبل التابع <code dir="ltr">view</code> الـURI وسيطًا أول، واسم العرض وسيطًا ثانيًا. وبالإضافة إلى ذلك، يمكنك تمرير مصفوفة من البيانات إلى العرض وسيطًا ثالثًا اختياريًا:</p>
+<h3 id="view-routes">الـ routes الخاصة بالـ views<a class="anchor" href="#view-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كان الـ route يحتاج فقط إلى إرجاع <a href="/php-docs-ar/docs/views/" dir="ltr">view</a>، فيمكنك استخدام الدالة <code dir="ltr">Route::view</code>. وكما في الدالة <code dir="ltr">redirect</code>، توفّر هذه الدالة اختصارًا بسيطًا لئلا تضطر إلى تعريف route كامل أو controller. تقبل الدالة <code dir="ltr">view</code> الـ URI وسيطًا (argument) أول، واسم الـ view وسيطًا ثانيًا. وبالإضافة إلى ذلك، يمكنك تمرير مصفوفة (array) من البيانات إلى الـ view وسيطًا ثالثًا اختياريًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">view</span><span class="k2">(</span><span class="k4">'/welcome'</span><span class="k2">, </span><span class="k4">'welcome'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">view</span><span class="k2">(</span><span class="k4">'/welcome'</span><span class="k2">, </span><span class="k4">'welcome'</span><span class="k2">, [</span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> 'Taylor'</span><span class="k2">]);</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>عند استخدام معاملات المسار في مسارات العروض، فإن المعاملات التالية محجوزة في Laravel ولا يمكن استخدامها: <code dir="ltr">view</code> و<code dir="ltr">data</code> و<code dir="ltr">status</code> و<code dir="ltr">headers</code>.</p>
+<p>عند استخدام الـ route parameters في routes الـ views، فإن المعاملات (parameter) التالية محجوزة في Laravel ولا يمكن استخدامها: <code dir="ltr">view</code> و<code dir="ltr">data</code> و<code dir="ltr">status</code> و<code dir="ltr">headers</code>.</p>
 </div>
 
-<h3 id="listing-your-routes">عرض قائمة مساراتك<a class="anchor" href="#listing-your-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن لأمر Artisan <code dir="ltr">route:list</code> أن يوفّر بسهولة نظرة عامة على جميع المسارات المعرَّفة في تطبيقك:</p>
+<h3 id="listing-your-routes">عرض قائمة الـ routes في تطبيقك<a class="anchor" href="#listing-your-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن لأمر Artisan <code dir="ltr">route:list</code> أن يوفّر بسهولة نظرة عامة على جميع الـ routes المعرَّفة في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> route:list</span></span></code></pre></div>
-<p>افتراضيًا، لا تُعرض البرمجيات الوسيطة المسندة إلى كل مسار في مخرجات <code dir="ltr">route:list</code>؛ لكن يمكنك توجيه Laravel إلى عرض البرمجيات الوسيطة وأسماء مجموعاتها بإضافة الخيار <code dir="ltr">-v</code> إلى الأمر:</p>
+<p>افتراضيًا، لا تُعرض الـ middleware المسندة إلى كل route في مخرجات <code dir="ltr">route:list</code>؛ لكن يمكنك توجيه Laravel إلى عرض الـ middleware وأسماء الـ middleware groups بإضافة الخيار <code dir="ltr">-v</code> إلى الأمر:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> route:list</span><span class="k1"> -v</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5"># Expand middleware groups...</span></span>
 <span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> route:list</span><span class="k1"> -vv</span></span></code></pre></div>
-<p>ويمكنك أيضًا توجيه Laravel إلى الاقتصار على عرض المسارات التي يحتوي URI الخاص بها على سلسلة نصية معيّنة:</p>
+<p>ويمكنك أيضًا توجيه Laravel إلى الاقتصار على عرض الـ routes التي يحتوي URI الخاص بها على سلسلة نصية (string) معيّنة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> route:list</span><span class="k1"> --path=api</span></span></code></pre></div>
-<p>وبالإضافة إلى ذلك، يمكنك توجيه Laravel إلى إخفاء أي مسارات تعرّفها حزم الأطراف الثالثة بتمرير الخيار <code dir="ltr">--except-vendor</code> عند تنفيذ الأمر <code dir="ltr">route:list</code>:</p>
+<p>وبالإضافة إلى ذلك، يمكنك توجيه Laravel إلى إخفاء أي routes تعرّفها الـ packages الخاصة بالأطراف الثالثة بتمرير الخيار <code dir="ltr">--except-vendor</code> عند تنفيذ الأمر <code dir="ltr">route:list</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> route:list</span><span class="k1"> --except-vendor</span></span></code></pre></div>
-<p>وبالمثل، يمكنك توجيه Laravel إلى الاقتصار على عرض المسارات التي تعرّفها حزم الأطراف الثالثة بتمرير الخيار <code dir="ltr">--only-vendor</code> عند تنفيذ الأمر <code dir="ltr">route:list</code>:</p>
+<p>وبالمثل، يمكنك توجيه Laravel إلى الاقتصار على عرض الـ routes التي تعرّفها الـ packages الخاصة بالأطراف الثالثة بتمرير الخيار <code dir="ltr">--only-vendor</code> عند تنفيذ الأمر <code dir="ltr">route:list</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> route:list</span><span class="k1"> --only-vendor</span></span></code></pre></div>
 
-<h3 id="routing-customization">تخصيص التوجيه<a class="anchor" href="#routing-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، تُهيَّأ مسارات تطبيقك وتُحمَّل بواسطة الملف <code dir="ltr">bootstrap/app.php</code>:</p>
+<h3 id="routing-customization">تخصيص الـ routing<a class="anchor" href="#routing-customization" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، تُهيَّأ الـ routes في تطبيقك وتُحمَّل بواسطة الملف <code dir="ltr">bootstrap/app.php</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Application</span><span class="k2">;</span></span>
@@ -196,7 +196,7 @@
 <span class="line"><span class="k3">        commands</span><span class="k2">: </span><span class="k1">__DIR__</span><span class="k0">.</span><span class="k4">'/../routes/console.php'</span><span class="k2">,</span></span>
 <span class="line"><span class="k3">        health</span><span class="k2">: </span><span class="k4">'/up'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    )</span><span class="k0">-></span><span class="k3">create</span><span class="k2">();</span></span></code></pre></div>
-<p>لكن قد ترغب أحيانًا في تعريف ملف جديد بالكامل ليحتوي مجموعة فرعية من مسارات تطبيقك. ولتحقيق ذلك، يمكنك تمرير دالة مغلقة <code dir="ltr">then</code> إلى التابع <code dir="ltr">withRouting</code>. وداخل هذه الدالة، يمكنك تسجيل أي مسارات إضافية يحتاجها تطبيقك:</p>
+<p>لكن قد ترغب أحيانًا في تعريف ملف جديد بالكامل ليحتوي مجموعة فرعية من الـ routes في تطبيقك. ولتحقيق ذلك، يمكنك تمرير closure <code dir="ltr">then</code> إلى الدالة <code dir="ltr">withRouting</code>. وداخل هذا الـ closure، يمكنك تسجيل أي routes إضافية يحتاجها تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">-></span><span class="k3">withRouting</span><span class="k2">(</span></span>
@@ -210,7 +210,7 @@
 <span class="line"><span class="k0">            -></span><span class="k3">group</span><span class="k2">(</span><span class="k3">base_path</span><span class="k2">(</span><span class="k4">'routes/webhooks.php'</span><span class="k2">));</span></span>
 <span class="line"><span class="k2">    },</span></span>
 <span class="line"><span class="k2">)</span></span></code></pre></div>
-<p>أو يمكنك حتى تولّي التحكم الكامل في تسجيل المسارات بتمرير دالة مغلقة <code dir="ltr">using</code> إلى التابع <code dir="ltr">withRouting</code>. وعند تمرير هذا الوسيط، لن يسجّل إطار العمل أي مسارات HTTP وستكون مسؤولًا عن تسجيل جميع المسارات يدويًا:</p>
+<p>أو يمكنك حتى تولّي التحكم الكامل في تسجيل الـ routes بتمرير closure <code dir="ltr">using</code> إلى الدالة <code dir="ltr">withRouting</code>. وعند تمرير هذا الوسيط (argument)، لن يسجّل إطار العمل (framework) أي HTTP routes وستكون مسؤولًا عن تسجيل جميع الـ routes يدويًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">-></span><span class="k3">withRouting</span><span class="k2">(</span></span>
@@ -225,21 +225,21 @@
 <span class="line"><span class="k2">    },</span></span>
 <span class="line"><span class="k2">)</span></span></code></pre></div>
 
-<h2 id="route-parameters">معاملات المسار<a class="anchor" href="#route-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="route-parameters">الـ route parameters<a class="anchor" href="#route-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h3 id="required-parameters">المعاملات المطلوبة<a class="anchor" href="#required-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>ستحتاج أحيانًا إلى التقاط أجزاء من الـURI داخل مسارك. فمثلًا، قد تحتاج إلى التقاط معرّف المستخدم من الرابط. يمكنك ذلك بتعريف معاملات المسار (route parameters):</p>
+<p>ستحتاج أحيانًا إلى التقاط أجزاء من الـ URI داخل الـ route. فمثلًا، قد تحتاج إلى التقاط معرّف المستخدم من الـ URL. يمكنك ذلك بتعريف الـ route parameters:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $id) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k4"> 'User '</span><span class="k0">.</span><span class="k2">$id;</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>ويمكنك تعريف أي عدد من معاملات المسار يحتاجه مسارك:</p>
+<p>ويمكنك تعريف أي عدد من الـ route parameters يحتاجه الـ route:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/posts/{post}/comments/{comment}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $postId, </span><span class="k0">string</span><span class="k2"> $commentId) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>تُحاط معاملات المسار دائمًا بالأقواس المعقوصة <code dir="ltr">{}</code> وينبغي أن تتكوّن من أحرف أبجدية. والشرطة السفلية (<code dir="ltr">_</code>) مقبولة أيضًا في أسماء معاملات المسار. وتُحقن معاملات المسار في دوال رد النداء / المتحكّمات بحسب ترتيبها - فأسماء وسائط دالة رد نداء المسار / المتحكّم لا تهم.</p>
+<p>تُحاط الـ route parameters دائمًا بالأقواس المعقوصة <code dir="ltr">{}</code> وينبغي أن تتكوّن من أحرف أبجدية. والشرطة السفلية (<code dir="ltr">_</code>) مقبولة أيضًا في أسماء الـ route parameters. وتُحقن الـ route parameters في الـ route callbacks / الـ controllers بحسب ترتيبها - فأسماء وسائط (argument) الـ route callback / الـ controller لا تهم.</p>
 
-<h4 id="parameters-and-dependency-injection">المعاملات وحقن التبعيات<a class="anchor" href="#parameters-and-dependency-injection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كان لمسارك تبعيات تريد أن تحقنها حاوية خدمات Laravel تلقائيًا في دالة رد نداء المسار، فينبغي أن تسرد معاملات المسار بعد تبعياتك:</p>
+<h4 id="parameters-and-dependency-injection">الـ parameters والـ dependency injection<a class="anchor" href="#parameters-and-dependency-injection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا كان لدى الـ route dependencies تريد أن يحقنها الـ service container في Laravel تلقائيًا في الـ callback الخاص به، فينبغي أن تسرد الـ route parameters بعد الـ dependencies:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k0">string</span><span class="k2"> $id) {</span></span>
@@ -247,7 +247,7 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h3 id="parameters-optional-parameters">المعاملات الاختيارية<a class="anchor" href="#parameters-optional-parameters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد تحتاج أحيانًا إلى تحديد معامل مسار قد لا يكون موجودًا دائمًا في الـURI. يمكنك ذلك بوضع علامة <code dir="ltr">?</code> بعد اسم المعامل. وتأكد من إعطاء المتغير المقابل في المسار قيمة افتراضية:</p>
+<p>قد تحتاج أحيانًا إلى تحديد route parameter قد لا يكون موجودًا دائمًا في الـ URI. يمكنك ذلك بوضع علامة <code dir="ltr">?</code> بعد اسم المعامل (parameter). وتأكد من إعطاء المتغير (variable) المقابل في الـ route قيمة افتراضية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{name?}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">?string</span><span class="k2"> $name </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $name;</span></span>
 <span class="line"><span class="k2">});</span></span>
@@ -257,7 +257,7 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h3 id="parameters-regular-expression-constraints">قيود التعبيرات النمطية<a class="anchor" href="#parameters-regular-expression-constraints" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك تقييد صيغة معاملات المسار باستخدام التابع <code dir="ltr">where</code> على نسخة المسار. يقبل التابع <code dir="ltr">where</code> اسم المعامل وتعبيرًا نمطيًا (regular expression) يحدد كيفية تقييد المعامل:</p>
+<p>يمكنك تقييد صيغة الـ route parameters باستخدام الدالة <code dir="ltr">where</code> على نسخة (instance) من الـ route. تقبل الدالة <code dir="ltr">where</code> اسم المعامل (parameter) وتعبيرًا نمطيًا (regular expression) يحدد كيفية تقييد المعامل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{name}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $name) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'[A-Za-z]+'</span><span class="k2">);</span></span>
@@ -269,7 +269,7 @@
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}/{name}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $id, </span><span class="k0">string</span><span class="k2"> $name) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">where</span><span class="k2">([</span><span class="k4">'id'</span><span class="k0"> =></span><span class="k4"> '[0-9]+'</span><span class="k2">, </span><span class="k4">'name'</span><span class="k0"> =></span><span class="k4"> '[a-z]+'</span><span class="k2">]);</span></span></code></pre></div>
-<p>وللتيسير، تضيف التوابع <code dir="ltr">whereNumber</code> و<code dir="ltr">whereAlpha</code> و<code dir="ltr">whereAlphaNumeric</code> و<code dir="ltr">whereUuid</code> و<code dir="ltr">whereUlid</code> و<code dir="ltr">whereIn</code> قيود أنماط شائعة إلى مساراتك:</p>
+<p>وللتيسير، تضيف الدوال <code dir="ltr">whereNumber</code> و<code dir="ltr">whereAlpha</code> و<code dir="ltr">whereAlphaNumeric</code> و<code dir="ltr">whereUuid</code> و<code dir="ltr">whereUlid</code> و<code dir="ltr">whereIn</code> قيود (constraint) أنماط شائعة إلى الـ routes في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}/{name}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $id, </span><span class="k0">string</span><span class="k2"> $name) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">whereNumber</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">whereAlpha</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);</span></span>
@@ -293,10 +293,10 @@
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/category/{category}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $category) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">whereIn</span><span class="k2">(</span><span class="k4">'category'</span><span class="k2">, </span><span class="k1">CategoryEnum</span><span class="k0">::</span><span class="k3">cases</span><span class="k2">());</span></span></code></pre></div>
-<p>وإذا لم يطابق الطلب الوارد قيود نمط المسار، تُرجَع استجابة HTTP برمز 404.</p>
+<p>وإذا لم يطابق الطلب (request) الوارد قيود نمط الـ route، تُرجَع استجابة (response) HTTP برمز 404.</p>
 
 <h4 id="parameters-global-constraints">القيود العامة<a class="anchor" href="#parameters-global-constraints" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت أن يكون معامل المسار مقيّدًا دائمًا بتعبير نمطي معيّن، فيمكنك استخدام التابع <code dir="ltr">pattern</code>. ينبغي أن تعرّف هذه الأنماط في التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<p>إذا أردت أن يكون route parameter مقيّدًا دائمًا بتعبير نمطي (regular expression) معيّن، فيمكنك استخدام الدالة <code dir="ltr">pattern</code>. ينبغي أن تعرّف هذه الأنماط في الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -306,36 +306,36 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">pattern</span><span class="k2">(</span><span class="k4">'id'</span><span class="k2">, </span><span class="k4">'[0-9]+'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وبمجرد تعريف النمط، يُطبَّق تلقائيًا على جميع المسارات التي تستخدم اسم المعامل ذاك:</p>
+<p>وبمجرد تعريف النمط، يُطبَّق تلقائيًا على جميع الـ routes التي تستخدم اسم المعامل (parameter) ذاك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $id) {</span></span>
 <span class="line"><span class="k5">    // Only executed if {id} is numeric...</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h4 id="parameters-encoded-forward-slashes">الشرطات المائلة المرمّزة<a class="anchor" href="#parameters-encoded-forward-slashes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يتيح مكوّن التوجيه في Laravel وجود جميع المحارف في قيم معاملات المسار عدا <code dir="ltr">/</code>. ويجب أن تسمح صراحةً بأن تكون <code dir="ltr">/</code> جزءًا من العنصر النائب باستخدام تعبير نمطي في الشرط <code dir="ltr">where</code>:</p>
+<p>يتيح الـ routing component في Laravel وجود جميع المحارف في قيم الـ route parameters عدا <code dir="ltr">/</code>. ويجب أن تسمح صراحةً بأن تكون <code dir="ltr">/</code> جزءًا من العنصر النائب باستخدام تعبير نمطي (regular expression) في شرط <code dir="ltr">where</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/search/{search}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $search) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $search;</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'search'</span><span class="k2">, </span><span class="k4">'.*'</span><span class="k2">);</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>الشرطات المائلة المرمّزة مدعومة فقط في الجزء الأخير من المسار.</p>
+<p>الشرطات المائلة المرمّزة مدعومة فقط في الجزء الأخير من الـ route.</p>
 </div>
 
-<h2 id="named-routes">المسارات المسمّاة<a class="anchor" href="#named-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>تتيح المسارات المسمّاة (named routes) توليد الروابط أو إعادة التوجيه إلى مسارات محددة بسهولة. يمكنك تحديد اسم لمسار بإلحاق استدعاء التابع <code dir="ltr">name</code> بتعريف المسار:</p>
+<h2 id="named-routes">الـ named routes<a class="anchor" href="#named-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تتيح الـ named routes توليد روابط URL أو redirects لـ routes محددة بسهولة. يمكنك تحديد اسم route بإلحاق استدعاء الدالة <code dir="ltr">name</code> بتعريف الـ route:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/profile'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك أيضًا تحديد أسماء المسارات لإجراءات المتحكّمات:</p>
+<p>ويمكنك أيضًا تحديد أسماء routes للـ controller actions:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span></span>
 <span class="line"><span class="k4">    '/user/profile'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    [</span><span class="k1">UserProfileController</span><span class="k0">::class</span><span class="k2">, </span><span class="k4">'show'</span><span class="k2">]</span></span>
 <span class="line"><span class="k2">)</span><span class="k0">-></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">);</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يجب أن تكون أسماء المسارات فريدة دائمًا.</p>
+<p>يجب أن تكون أسماء الـ routes فريدة دائمًا.</p>
 </div>
 
-<h4 id="generating-urls-to-named-routes">توليد الروابط إلى المسارات المسمّاة<a class="anchor" href="#generating-urls-to-named-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد إسناد اسم إلى مسار معيّن، يمكنك استخدام اسم المسار عند توليد الروابط أو إعادة التوجيه عبر الدالتين المساعدتين <code dir="ltr">route</code> و<code dir="ltr">redirect</code> في Laravel:</p>
+<h4 id="generating-urls-to-named-routes">توليد الروابط إلى الـ named routes<a class="anchor" href="#generating-urls-to-named-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بعد إسناد اسم إلى route معيّن، يمكنك استخدام اسم الـ route عند توليد الروابط أو عمل redirect عبر الدالتين المساعدتين <code dir="ltr">route</code> و<code dir="ltr">redirect</code> في Laravel:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Generating URLs...</span></span>
 <span class="line"><span class="k2">$url </span><span class="k0">=</span><span class="k3"> route</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">);</span></span>
 <span class="line"></span>
@@ -343,13 +343,13 @@
 <span class="line"><span class="k0">return</span><span class="k3"> redirect</span><span class="k2">()</span><span class="k0">-></span><span class="k3">route</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">return</span><span class="k3"> to_route</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">);</span></span></code></pre></div>
-<p>وإذا كان المسار المسمّى يعرّف معاملات، فيمكنك تمريرها وسيطًا ثانيًا إلى الدالة <code dir="ltr">route</code>. وستُدرج المعاملات المعطاة تلقائيًا في الرابط المولَّد في مواضعها الصحيحة:</p>
+<p>وإذا كان الـ named route يعرّف معاملات (parameter)، فيمكنك تمريرها وسيطًا (argument) ثانيًا إلى الدالة <code dir="ltr">route</code>. وستُدرج المعاملات المعطاة تلقائيًا في URL المولَّد في مواضعها الصحيحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}/profile'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $id) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$url </span><span class="k0">=</span><span class="k3"> route</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">, [</span><span class="k4">'id'</span><span class="k0"> =></span><span class="k1"> 1</span><span class="k2">]);</span></span></code></pre></div>
-<p>وإذا مرّرت معاملات إضافية في المصفوفة، فستُضاف أزواج المفتاح / القيمة هذه تلقائيًا إلى سلسلة استعلام الرابط المولَّد:</p>
+<p>وإذا مرّرت معاملات إضافية في المصفوفة (array)، فستُضاف أزواج المفتاح / القيمة هذه تلقائيًا إلى الـ query string الخاص بـ URL المولَّد:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}/profile'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $id) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">);</span></span>
@@ -358,11 +358,11 @@
 <span class="line"></span>
 <span class="line"><span class="k5">// http://example.com/user/1/profile?photos=yes</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>قد ترغب أحيانًا في تحديد قيم افتراضية على مستوى الطلب كله لمعاملات الروابط، مثل اللغة المحلية (locale) الحالية. ولتحقيق ذلك، يمكنك استخدام <a href="/php-docs-ar/docs/urls/#default-values">التابع URL::defaults</a>.</p>
+<p>قد ترغب أحيانًا في تحديد قيم افتراضية على مستوى الطلب (request) كله لمعاملات URL، مثل اللغة المحلية (locale) الحالية. ولتحقيق ذلك، يمكنك استخدام <a href="/php-docs-ar/docs/urls/#default-values">الدالة URL::defaults</a>.</p>
 </div>
 
-<h4 id="inspecting-the-current-route">فحص المسار الحالي<a class="anchor" href="#inspecting-the-current-route" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت معرفة ما إذا كان الطلب الحالي قد وُجّه إلى مسار مسمّى معيّن، فيمكنك استخدام التابع <code dir="ltr">named</code> على نسخة Route. فمثلًا، يمكنك التحقق من اسم المسار الحالي من برمجية وسيطة (middleware) للمسار:</p>
+<h4 id="inspecting-the-current-route">فحص الـ route الحالي<a class="anchor" href="#inspecting-the-current-route" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت معرفة ما إذا كان الطلب (request) الحالي قد وُجّه إلى named route معيّن، فيمكنك استخدام الدالة <code dir="ltr">named</code> على نسخة (instance) من Route. فمثلًا، يمكنك التحقق من اسم الـ route الحالي من route middleware:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Closure</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Symfony\Component\HttpFoundation\Response</span><span class="k2">;</span></span>
@@ -381,12 +381,12 @@
 <span class="line"><span class="k0">    return</span><span class="k2"> $next($request);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="route-groups">مجموعات المسارات<a class="anchor" href="#route-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>تتيح لك مجموعات المسارات (route groups) مشاركة سمات المسار، مثل البرمجيات الوسيطة، عبر عدد كبير من المسارات دون الحاجة إلى تعريف هذه السمات على كل مسار على حدة.</p>
-<p>تحاول المجموعات المتداخلة «دمج» السمات مع مجموعتها الأم بذكاء. تُدمج البرمجيات الوسيطة وشروط <code dir="ltr">where</code> بينما تُلحَق الأسماء والبادئات. وتُضاف فواصل مساحات الأسماء (namespaces) والشرطات المائلة في بادئات الـURI تلقائيًا حيثما يلزم.</p>
+<h2 id="route-groups">الـ route groups<a class="anchor" href="#route-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تتيح لك الـ route groups مشاركة سمات (attribute) الـ routes، مثل الـ middleware، عبر عدد كبير من الـ routes دون الحاجة إلى تعريف هذه السمات على كل route على حدة.</p>
+<p>تحاول المجموعات المتداخلة (nested) «دمج» السمات مع مجموعتها الأم بذكاء. تُدمج الـ middleware وشروط <code dir="ltr">where</code> بينما تُلحَق الأسماء والبادئات. وتُضاف فواصل مساحات الأسماء (namespace) والشرطات المائلة في بادئات URIs الـ routes تلقائيًا حيثما يلزم.</p>
 
-<h3 id="route-group-middleware">البرمجيات الوسيطة<a class="anchor" href="#route-group-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لإسناد <a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة</a> إلى جميع المسارات داخل مجموعة، يمكنك استخدام التابع <code dir="ltr">middleware</code> قبل تعريف المجموعة. وتُنفَّذ البرمجيات الوسيطة بالترتيب الذي وردت به في المصفوفة:</p>
+<h3 id="route-group-middleware">الـ middleware<a class="anchor" href="#route-group-middleware" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإسناد <a href="/php-docs-ar/docs/middleware/">الـ middleware</a> إلى جميع الـ routes داخل مجموعة، يمكنك استخدام الدالة <code dir="ltr">middleware</code> قبل تعريف المجموعة. وتُنفَّذ الـ middleware بالترتيب الذي وردت به في المصفوفة (array):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">middleware</span><span class="k2">([</span><span class="k4">'first'</span><span class="k2">, </span><span class="k4">'second'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">        // Uses first &#x26; second middleware...</span></span>
@@ -397,8 +397,8 @@
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="route-group-controllers">المتحكّمات<a class="anchor" href="#route-group-controllers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كانت مجموعة من المسارات كلها تستخدم <a href="/php-docs-ar/docs/controllers/">المتحكّم</a> نفسه، فيمكنك استخدام التابع <code dir="ltr">controller</code> لتعريف المتحكّم المشترك لجميع المسارات داخل المجموعة. وبعدها، عند تعريف المسارات، تحتاج فقط إلى تحديد تابع المتحكّم الذي تستدعيه:</p>
+<h3 id="route-group-controllers">الـ controllers<a class="anchor" href="#route-group-controllers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا كانت مجموعة من الـ routes تستخدم كلها <a href="/php-docs-ar/docs/controllers/">الـ controller</a> نفسه، فيمكنك استخدام الدالة <code dir="ltr">controller</code> لتعريف الـ controller المشترك لجميع الـ routes داخل المجموعة. وبعدها، عند تعريف الـ routes، تحتاج فقط إلى تحديد دالة الـ controller التي تستدعيها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Controllers\OrderController</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">controller</span><span class="k2">(</span><span class="k1">OrderController</span><span class="k0">::class</span><span class="k2">)</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
@@ -406,42 +406,42 @@
 <span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/orders'</span><span class="k2">, </span><span class="k4">'store'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="route-group-subdomain-routing">توجيه النطاقات الفرعية<a class="anchor" href="#route-group-subdomain-routing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن أيضًا استخدام مجموعات المسارات لمعالجة توجيه النطاقات الفرعية (subdomains). يمكن إسناد معاملات مسار إلى النطاقات الفرعية تمامًا كما في URI المسارات، مما يتيح لك التقاط جزء من النطاق الفرعي لاستخدامه في مسارك أو متحكّمك. ويمكن تحديد النطاق الفرعي باستدعاء التابع <code dir="ltr">domain</code> قبل تعريف المجموعة:</p>
+<h3 id="route-group-subdomain-routing">الـ routing للنطاقات الفرعية<a class="anchor" href="#route-group-subdomain-routing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن أيضًا استخدام الـ route groups لمعالجة الـ routing للنطاقات الفرعية (subdomain). يمكن إسناد route parameters إلى النطاقات الفرعية تمامًا كما في URIs الـ routes، مما يتيح لك التقاط جزء من النطاق الفرعي لاستخدامه في الـ route أو الـ controller. ويمكن تحديد النطاق الفرعي باستدعاء الدالة <code dir="ltr">domain</code> قبل تعريف المجموعة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">domain</span><span class="k2">(</span><span class="k4">'{account}.example.com'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/user/{id}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k0">string</span><span class="k2"> $account, </span><span class="k0">string</span><span class="k2"> $id) {</span></span>
 <span class="line"><span class="k5">        // ...</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="route-group-prefixes">بادئات المسارات<a class="anchor" href="#route-group-prefixes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن استخدام التابع <code dir="ltr">prefix</code> لإضافة بادئة URI معيّنة إلى كل مسار في المجموعة. فمثلًا، قد ترغب في إضافة البادئة <code dir="ltr">admin</code> إلى جميع URI المسارات داخل المجموعة:</p>
+<h3 id="route-group-prefixes">بادئات الـ routes<a class="anchor" href="#route-group-prefixes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام الدالة <code dir="ltr">prefix</code> لإضافة بادئة URI معيّنة إلى كل route في المجموعة. فمثلًا، قد ترغب في إضافة البادئة <code dir="ltr">admin</code> إلى جميع URIs الـ routes داخل المجموعة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">prefix</span><span class="k2">(</span><span class="k4">'admin'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">        // Matches The "/admin/users" URL</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="route-group-name-prefixes">بادئات أسماء المسارات<a class="anchor" href="#route-group-name-prefixes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن استخدام التابع <code dir="ltr">name</code> لإضافة بادئة نصية معيّنة إلى اسم كل مسار في المجموعة. فمثلًا، قد ترغب في إضافة البادئة <code dir="ltr">admin</code> إلى أسماء جميع المسارات في المجموعة. تُضاف السلسلة المعطاة إلى اسم المسار تمامًا كما حُدّدت، لذا سنحرص على تضمين المحرف <code dir="ltr">.</code> في نهاية البادئة:</p>
+<h3 id="route-group-name-prefixes">بادئات أسماء الـ routes<a class="anchor" href="#route-group-name-prefixes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن استخدام الدالة <code dir="ltr">name</code> لإضافة سلسلة نصية (string) معيّنة كبادئة لاسم كل route في المجموعة. فمثلًا، قد ترغب في إضافة البادئة <code dir="ltr">admin</code> إلى أسماء جميع الـ routes في المجموعة. تُضاف السلسلة المعطاة إلى اسم الـ route تمامًا كما حُدّدت، لذا سنحرص على تضمين المحرف <code dir="ltr">.</code> في نهاية البادئة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">name</span><span class="k2">(</span><span class="k4">'admin.'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">        // Route assigned name "admin.users"...</span></span>
 <span class="line"><span class="k2">    })</span><span class="k0">-></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'users'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h2 id="route-model-binding">ربط النماذج بالمسارات<a class="anchor" href="#route-model-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>عند حقن معرّف نموذج في مسار أو إجراء متحكّم، كثيرًا ما تستعلم من قاعدة البيانات لاسترجاع النموذج المقابل لذلك المعرّف. يوفّر ربط النماذج بالمسارات (route model binding) في Laravel طريقة مريحة لحقن نسخ النماذج مباشرةً في مساراتك تلقائيًا. فمثلًا، بدلًا من حقن معرّف المستخدم، يمكنك حقن نسخة النموذج <code dir="ltr">User</code> الكاملة التي تطابق المعرّف المعطى.</p>
+<h2 id="route-model-binding">الـ route model binding<a class="anchor" href="#route-model-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند حقن معرّف model في route أو controller action، كثيرًا ما تنفّذ query على قاعدة البيانات لجلب الـ model المقابل لذلك المعرّف. يوفّر الـ route model binding في Laravel طريقة مريحة لحقن نسخ (instance) الـ models مباشرةً في الـ routes في تطبيقك. فمثلًا، بدلًا من حقن معرّف المستخدم، يمكنك حقن نسخة الـ model <code dir="ltr">User</code> الكاملة التي تطابق المعرّف المعطى.</p>
 
-<h3 id="implicit-binding">الربط الضمني<a class="anchor" href="#implicit-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يستخرج Laravel تلقائيًا نماذج Eloquent المعرَّفة في المسارات أو إجراءات المتحكّمات التي تطابق أسماء متغيراتها المحدَّدة النوع اسم جزء في المسار. فمثلًا:</p>
+<h3 id="implicit-binding">الـ binding الضمني<a class="anchor" href="#implicit-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يستخرج Laravel تلقائيًا الـ Eloquent models المعرَّفة في الـ routes أو الـ controller actions التي تطابق أسماء متغيراتها (variable) المحدَّدة النوع (type-hint) اسم جزء في الـ route. فمثلًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users/{user}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $user</span><span class="k0">-></span><span class="k2">email;</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>بما أن المتغير <code dir="ltr">$user</code> محدَّد النوع بأنه نموذج Eloquent المسمى <code dir="ltr">App\Models\User</code>، وأن اسم المتغير يطابق جزء الـURI المسمى <code dir="ltr">{user}</code>، فسيحقن Laravel تلقائيًا نسخة النموذج التي يطابق معرّفها القيمة المقابلة من URI الطلب. وإذا لم يُعثر على نسخة نموذج مطابقة في قاعدة البيانات، فستُولَّد استجابة HTTP برمز 404 تلقائيًا.</p>
-<p>وبالطبع، يمكن أيضًا استخدام الربط الضمني عند استخدام توابع المتحكّمات. ولاحظ مجددًا أن جزء الـURI المسمى <code dir="ltr">{user}</code> يطابق المتغير <code dir="ltr">$user</code> في المتحكّم الذي يحتوي على تحديد النوع <code dir="ltr">App\Models\User</code>:</p>
+<p>بما أن المتغير <code dir="ltr">$user</code> محدَّد النوع بالـ Eloquent model <code dir="ltr">App\Models\User</code>، وأن اسم المتغير يطابق جزء الـ URI المسمى <code dir="ltr">{user}</code>، فسيحقن Laravel تلقائيًا نسخة (instance) الـ model التي يطابق معرّفها القيمة المقابلة من URI الطلب (request). وإذا لم يُعثر على نسخة model مطابقة في قاعدة البيانات، فستُولَّد استجابة (response) HTTP برمز 404 تلقائيًا.</p>
+<p>وبالطبع، يمكن أيضًا استخدام الـ binding الضمني عند استخدام دوال الـ controller. ولاحظ مجددًا أن جزء الـ URI المسمى <code dir="ltr">{user}</code> يطابق المتغير <code dir="ltr">$user</code> في الـ controller الذي يحتوي على تحديد النوع <code dir="ltr">App\Models\User</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Controllers\UserController</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -454,8 +454,8 @@
 <span class="line"><span class="k0">    return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'user.profile'</span><span class="k2">, [</span><span class="k4">'user'</span><span class="k0"> =></span><span class="k2"> $user]);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="implicit-soft-deleted-models">النماذج المحذوفة حذفًا ناعمًا<a class="anchor" href="#implicit-soft-deleted-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عادةً، لا يسترجع الربط الضمني النماذج التي <a href="/php-docs-ar/docs/eloquent/#soft-deleting">حُذفت حذفًا ناعمًا</a> (soft deleted). لكن يمكنك توجيه الربط الضمني إلى استرجاع هذه النماذج بإلحاق استدعاء التابع <code dir="ltr">withTrashed</code> بتعريف مسارك:</p>
+<h4 id="implicit-soft-deleted-models">الـ models المحذوفة بأسلوب soft delete<a class="anchor" href="#implicit-soft-deleted-models" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عادةً، لا يجلب الـ binding الضمني الـ models التي <a href="/php-docs-ar/docs/eloquent/#soft-deleting">حُذفت بأسلوب soft delete</a>. لكن يمكنك توجيه الـ binding الضمني إلى جلب هذه الـ models بإلحاق استدعاء الدالة <code dir="ltr">withTrashed</code> بتعريف الـ route:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users/{user}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) {</span></span>
@@ -463,13 +463,13 @@
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">withTrashed</span><span class="k2">();</span></span></code></pre></div>
 
 <h4 id="customizing-the-default-key-name">تخصيص المفتاح<a class="anchor" href="#customizing-the-default-key-name" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد ترغب أحيانًا في استخراج نماذج Eloquent باستخدام عمود غير <code dir="ltr">id</code>. ولتحقيق ذلك، يمكنك تحديد العمود في تعريف معامل المسار:</p>
+<p>قد ترغب أحيانًا في استخراج Eloquent models باستخدام عمود غير <code dir="ltr">id</code>. ولتحقيق ذلك، يمكنك تحديد العمود في تعريف الـ route parameter:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/posts/{post:slug}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $post;</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>وإذا أردت أن يستخدم ربط النماذج دائمًا عمود قاعدة بيانات غير <code dir="ltr">id</code> عند استرجاع صنف نموذج معيّن، فيمكنك تطبيق سمة PHP (attribute) المسماة <code dir="ltr">RouteKey</code> على نموذج Eloquent:</p>
+<p>وإذا أردت أن يستخدم model binding عمود قاعدة بيانات غير <code dir="ltr">id</code> دائمًا عند جلب صنف (class) model معيّن، فيمكنك تطبيق سمة (attribute) PHP المسماة <code dir="ltr">RouteKey</code> على الـ Eloquent model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Attributes\RouteKey</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Database\Eloquent\Model</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -479,35 +479,35 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="implicit-model-binding-scoping">المفاتيح المخصصة وتحديد النطاق<a class="anchor" href="#implicit-model-binding-scoping" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند الربط الضمني لعدة نماذج Eloquent في تعريف مسار واحد، قد ترغب في تحديد نطاق (scope) النموذج الثاني بحيث يجب أن يكون ابنًا للنموذج السابق. فمثلًا، تأمل تعريف المسار هذا الذي يسترجع تدوينة بحسب الاسم المختصر (slug) لمستخدم معيّن:</p>
+<h4 id="implicit-model-binding-scoping">المفاتيح المخصصة وتحديد الـ scope<a class="anchor" href="#implicit-model-binding-scoping" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عند الـ binding الضمني لعدة Eloquent models في تعريف route واحد، قد ترغب في تحديد scope الـ model الثاني بحيث يجب أن يكون الـ model الابن (child) للـ model السابق. فمثلًا، تأمل تعريف الـ route هذا الذي يجلب تدوينة بحسب slug لمستخدم معيّن:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users/{user}/posts/{post:slug}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $post;</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>عند استخدام ربط ضمني بمفتاح مخصص في معامل مسار متداخل، سيحدّد Laravel تلقائيًا نطاق الاستعلام لاسترجاع النموذج المتداخل عبر أبيه، مستخدمًا اصطلاحات لتخمين اسم العلاقة في النموذج الأب. وفي هذه الحالة، سيُفترض أن للنموذج <code dir="ltr">User</code> علاقة اسمها <code dir="ltr">posts</code> (صيغة الجمع لاسم معامل المسار) يمكن استخدامها لاسترجاع النموذج <code dir="ltr">Post</code>.</p>
-<p>وإذا أردت، يمكنك توجيه Laravel إلى تحديد نطاق ارتباطات النماذج «الفرعية» حتى عندما لا يُوفَّر مفتاح مخصص. ولتحقيق ذلك، يمكنك استدعاء التابع <code dir="ltr">scopeBindings</code> عند تعريف مسارك:</p>
+<p>عند استخدام binding ضمني بمفتاح مخصص كـ route parameter متداخل (nested)، سيحدّد Laravel تلقائيًا scope الـ query لجلب الـ model المتداخل عبر الـ model الأب (parent)، مستخدمًا اصطلاحات لتخمين اسم العلاقة (relationship) في الـ model الأب. وفي هذه الحالة، سيُفترض أن للـ model <code dir="ltr">User</code> علاقة اسمها <code dir="ltr">posts</code> (صيغة الجمع لاسم الـ route parameter) يمكن استخدامها لجلب الـ model <code dir="ltr">Post</code>.</p>
+<p>وإذا أردت، يمكنك توجيه Laravel إلى تحديد scope للـ bindings الخاصة بالـ model الابن حتى عندما لا يُوفَّر مفتاح مخصص. ولتحقيق ذلك، يمكنك استدعاء الدالة <code dir="ltr">scopeBindings</code> عند تعريف الـ route:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users/{user}/posts/{post}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $post;</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">scopeBindings</span><span class="k2">();</span></span></code></pre></div>
-<p>أو يمكنك توجيه مجموعة كاملة من تعريفات المسارات إلى استخدام الارتباطات محدّدة النطاق:</p>
+<p>أو يمكنك توجيه مجموعة كاملة من تعريفات الـ routes إلى استخدام bindings محدَّدة الـ scope:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">scopeBindings</span><span class="k2">()</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users/{user}/posts/{post}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
 <span class="line"><span class="k0">        return</span><span class="k2"> $post;</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>وبالمثل، يمكنك توجيه Laravel صراحةً إلى عدم تحديد نطاق الارتباطات باستدعاء التابع <code dir="ltr">withoutScopedBindings</code>:</p>
+<p>وبالمثل، يمكنك توجيه Laravel صراحةً إلى عدم تحديد scope للـ bindings باستدعاء الدالة <code dir="ltr">withoutScopedBindings</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users/{user}/posts/{post:slug}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user, </span><span class="k1">Post</span><span class="k2"> $post) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $post;</span></span>
 <span class="line"><span class="k2">})</span><span class="k0">-></span><span class="k3">withoutScopedBindings</span><span class="k2">();</span></span></code></pre></div>
 
-<h4 id="customizing-missing-model-behavior">تخصيص السلوك عند عدم العثور على النموذج<a class="anchor" href="#customizing-missing-model-behavior" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عادةً، تُولَّد استجابة HTTP برمز 404 إذا لم يُعثر على نموذج مربوط ضمنيًا. لكن يمكنك تخصيص هذا السلوك باستدعاء التابع <code dir="ltr">missing</code> عند تعريف مسارك. يقبل التابع <code dir="ltr">missing</code> دالة مغلقة تُستدعى إذا تعذّر العثور على نموذج مربوط ضمنيًا:</p>
+<h4 id="customizing-missing-model-behavior">تخصيص السلوك عند عدم العثور على الـ model<a class="anchor" href="#customizing-missing-model-behavior" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>عادةً، تُولَّد استجابة (response) HTTP برمز 404 إذا لم يُعثر على model مربوط ضمنيًا. لكن يمكنك تخصيص هذا السلوك باستدعاء الدالة <code dir="ltr">missing</code> عند تعريف الـ route. تقبل الدالة <code dir="ltr">missing</code> closure يُستدعى إذا تعذّر العثور على model مربوط ضمنيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Http\Controllers\LocationsController</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Redirect</span><span class="k2">;</span></span>
@@ -518,8 +518,8 @@
 <span class="line"><span class="k0">        return</span><span class="k1"> Redirect</span><span class="k0">::</span><span class="k3">route</span><span class="k2">(</span><span class="k4">'locations.index'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">    });</span></span></code></pre></div>
 
-<h3 id="implicit-enum-binding">الربط الضمني للتعدادات<a class="anchor" href="#implicit-enum-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>أضافت PHP 8.1 دعمًا لـ<a href="https://www.php.net/manual/en/language.enumerations.backed.php">التعدادات (Enums)</a>. ولتكملة هذه الميزة، يتيح لك Laravel تحديد نوع <a href="https://www.php.net/manual/en/language.enumerations.backed.php">تعداد مدعوم بسلسلة نصية</a> في تعريف مسارك، ولن يستدعي Laravel المسار إلا إذا طابق جزء المسار قيمة تعداد صالحة. وإلا فستُرجَع استجابة HTTP برمز 404 تلقائيًا. فمثلًا، إذا كان لدينا التعداد التالي:</p>
+<h3 id="implicit-enum-binding">الـ binding الضمني للـ enums<a class="anchor" href="#implicit-enum-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>أضافت PHP 8.1 دعمًا للـ <a href="https://www.php.net/manual/en/language.enumerations.backed.php" dir="ltr">Enums</a>. ولتكملة هذه الميزة، يتيح لك Laravel تحديد النوع (type-hint) <a href="https://www.php.net/manual/en/language.enumerations.backed.php">enum مدعوم بسلسلة نصية (string)</a> في تعريف الـ route، ولن يستدعي Laravel الـ route إلا إذا طابق جزء الـ route قيمة enum صالحة. وإلا فستُرجَع استجابة (response) HTTP برمز 404 تلقائيًا. فمثلًا، إذا كان لدينا الـ enum التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Enums</span><span class="k2">;</span></span>
@@ -529,7 +529,7 @@
 <span class="line"><span class="k0">    case</span><span class="k1"> Fruits</span><span class="k0"> =</span><span class="k4"> 'fruits'</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">    case</span><span class="k1"> People</span><span class="k0"> =</span><span class="k4"> 'people'</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يمكنك تعريف مسار لن يُستدعى إلا إذا كان جزء المسار <code dir="ltr">{category}</code> هو <code dir="ltr">fruits</code> أو <code dir="ltr">people</code>. وإلا سيُرجع Laravel استجابة HTTP برمز 404:</p>
+<p>يمكنك تعريف route لن يُستدعى إلا إذا كان جزء الـ route <code dir="ltr">{category}</code> هو <code dir="ltr">fruits</code> أو <code dir="ltr">people</code>. وإلا سيُرجع Laravel استجابة HTTP برمز 404:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Enums\Category</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -537,8 +537,8 @@
 <span class="line"><span class="k0">    return</span><span class="k2"> $category</span><span class="k0">-></span><span class="k2">value;</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="explicit-binding">الربط الصريح<a class="anchor" href="#explicit-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لا يُشترط أن تعتمد على استخراج النماذج الضمني القائم على الاصطلاحات في Laravel كي تستخدم ربط النماذج. يمكنك أيضًا تعريف كيفية مطابقة معاملات المسار للنماذج تعريفًا صريحًا. ولتسجيل ربط صريح، استخدم التابع <code dir="ltr">model</code> في الموجّه لتحديد الصنف الخاص بمعامل معيّن. وينبغي أن تعرّف الارتباطات الصريحة للنماذج في بداية التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">AppServiceProvider</code>:</p>
+<h3 id="explicit-binding">الـ binding الصريح<a class="anchor" href="#explicit-binding" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لا يُشترط أن تعتمد على استخراج الـ models الضمني القائم على الاصطلاحات في Laravel كي تستخدم الـ model binding. يمكنك أيضًا تعريف كيفية مطابقة الـ route parameters للـ models تعريفًا صريحًا. ولتسجيل binding صريح، استخدم الدالة <code dir="ltr">model</code> في الـ router لتحديد الصنف (class) الخاص بمعامل (parameter) معيّن. وينبغي أن تعرّف الـ model bindings الصريحة في بداية الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">AppServiceProvider</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -549,17 +549,17 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">model</span><span class="k2">(</span><span class="k4">'user'</span><span class="k2">, </span><span class="k1">User</span><span class="k0">::class</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد ذلك، عرّف مسارًا يحتوي على المعامل <code dir="ltr">{user}</code>:</p>
+<p>بعد ذلك، عرّف route يحتوي على المعامل <code dir="ltr">{user}</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/users/{user}'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">User</span><span class="k2"> $user) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>بما أننا ربطنا جميع المعاملات <code dir="ltr">{user}</code> بالنموذج <code dir="ltr">App\Models\User</code>، ستُحقن نسخة من ذلك الصنف في المسار. فمثلًا، سيحقن طلب إلى <code dir="ltr">users/1</code> نسخة <code dir="ltr">User</code> من قاعدة البيانات التي معرّفها <code dir="ltr">1</code>.</p>
-<p>وإذا لم يُعثر على نسخة نموذج مطابقة في قاعدة البيانات، فستُولَّد استجابة HTTP برمز 404 تلقائيًا.</p>
+<p>بما أننا ربطنا جميع المعاملات <code dir="ltr">{user}</code> بالـ model <code dir="ltr">App\Models\User</code>، ستُحقن نسخة (instance) من ذلك الصنف في الـ route. فمثلًا، سيحقن طلب (request) إلى <code dir="ltr">users/1</code> نسخة <code dir="ltr">User</code> التي معرّفها <code dir="ltr">1</code> من قاعدة البيانات.</p>
+<p>وإذا لم يُعثر على نسخة model مطابقة في قاعدة البيانات، فستُولَّد استجابة (response) HTTP برمز 404 تلقائيًا.</p>
 
 <h4 id="customizing-the-resolution-logic">تخصيص منطق الاستخراج<a class="anchor" href="#customizing-the-resolution-logic" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تعريف منطق خاص بك لاستخراج النماذج في الربط، فيمكنك استخدام التابع <code dir="ltr">Route::bind</code>. ستستلم الدالة المغلقة التي تمرّرها إلى التابع <code dir="ltr">bind</code> قيمة جزء الـURI، وينبغي أن تُرجع نسخة الصنف التي يجب حقنها في المسار. ومجددًا، ينبغي أن يتم هذا التخصيص في التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<p>إذا أردت تعريف منطق خاص بك لاستخراج الـ models في الـ binding، فيمكنك استخدام الدالة <code dir="ltr">Route::bind</code>. سيستلم الـ closure الذي تمرّره إلى الدالة <code dir="ltr">bind</code> قيمة جزء الـ URI، وينبغي أن يُرجع نسخة (instance) الصنف (class) التي يجب حقنها في الـ route. ومجددًا، ينبغي أن يتم هذا التخصيص في الدالة <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -572,7 +572,7 @@
 <span class="line"><span class="k0">        return</span><span class="k1"> User</span><span class="k0">::</span><span class="k3">where</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, $value)</span><span class="k0">-></span><span class="k3">firstOrFail</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>أو يمكنك تجاوز (override) التابع <code dir="ltr">resolveRouteBinding</code> في نموذج Eloquent. سيستلم هذا التابع قيمة جزء الـURI، وينبغي أن يُرجع نسخة الصنف التي يجب حقنها في المسار:</p>
+<p>أو يمكنك تجاوز (override) الدالة <code dir="ltr">resolveRouteBinding</code> في الـ Eloquent model. ستستلم هذه الدالة قيمة جزء الـ URI، وينبغي أن تُرجع نسخة الصنف التي يجب حقنها في الـ route:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Retrieve the model for a bound value.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -584,7 +584,7 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> $this</span><span class="k0">-></span><span class="k3">where</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, $value)</span><span class="k0">-></span><span class="k3">firstOrFail</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وإذا كان المسار يستخدم <a href="#implicit-model-binding-scoping">تحديد نطاق الربط الضمني</a>، فسيُستخدم التابع <code dir="ltr">resolveChildRouteBinding</code> لاستخراج الربط الفرعي للنموذج الأب:</p>
+<p>وإذا كان الـ route يستخدم <a href="#implicit-model-binding-scoping">تحديد scope للـ binding الضمني</a>، فستُستخدم الدالة <code dir="ltr">resolveChildRouteBinding</code> لاستخراج binding الابن (child) الخاص بالـ model الأب (parent):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Retrieve the child model for a bound value.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -598,17 +598,17 @@
 <span class="line"><span class="k0">    return</span><span class="k0"> parent::</span><span class="k3">resolveChildRouteBinding</span><span class="k2">($childType, $value, $field);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h2 id="fallback-routes">المسارات الاحتياطية<a class="anchor" href="#fallback-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>باستخدام التابع <code dir="ltr">Route::fallback</code> يمكنك تعريف مسار يُنفَّذ عندما لا يطابق أي مسار آخر الطلب الوارد. عادةً، تؤدي الطلبات غير المعالَجة تلقائيًا إلى تصيير صفحة «404» عبر معالج الاستثناءات في تطبيقك. لكن بما أنك ستعرّف المسار <code dir="ltr">fallback</code> عادةً في الملف <code dir="ltr">routes/web.php</code>، فستنطبق على المسار جميع البرمجيات الوسيطة في مجموعة <code dir="ltr">web</code>. ويمكنك إضافة برمجيات وسيطة أخرى إلى هذا المسار عند الحاجة:</p>
+<h2 id="fallback-routes">الـ fallback routes<a class="anchor" href="#fallback-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>باستخدام الدالة <code dir="ltr">Route::fallback</code> يمكنك تعريف route يُنفَّذ عندما لا يطابق أي route آخر الطلب (request) الوارد. عادةً، تؤدي الطلبات غير المعالَجة تلقائيًا إلى عرض صفحة «404» عبر معالج الاستثناءات (exception) في تطبيقك. لكن بما أنك ستعرّف الـ route <code dir="ltr">fallback</code> عادةً في الملف <code dir="ltr">routes/web.php</code>، فستنطبق على الـ route جميع الـ middleware في الـ middleware group <code dir="ltr">web</code>. ويمكنك إضافة middleware أخرى إلى هذا الـ route عند الحاجة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">fallback</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h2 id="rate-limiting">تحديد المعدل<a class="anchor" href="#rate-limiting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="rate-limiting">الـ rate limiting<a class="anchor" href="#rate-limiting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
-<h3 id="defining-rate-limiters">تعريف محدّدات المعدل<a class="anchor" href="#defining-rate-limiters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتضمن Laravel خدمات قوية وقابلة للتخصيص لتحديد المعدل (rate limiting) يمكنك استخدامها لتقييد حجم الزيارات إلى مسار معيّن أو مجموعة مسارات. وللبدء، ينبغي أن تعرّف إعدادات محدّدات المعدل التي تلبّي احتياجات تطبيقك.</p>
-<p>يمكن تعريف محدّدات المعدل داخل التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
+<h3 id="defining-rate-limiters">تعريف الـ rate limiters<a class="anchor" href="#defining-rate-limiters" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يتضمن Laravel خدمات rate limiting قوية وقابلة للتخصيص يمكنك استخدامها لتقييد حجم الزيارات إلى route معيّن أو مجموعة routes. وللبدء، ينبغي أن تعرّف إعدادات rate limiters التي تلبّي احتياجات تطبيقك.</p>
+<p>يمكن تعريف الـ rate limiters داخل الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">App\Providers\AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Cache\RateLimiting\Limit</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\RateLimiter</span><span class="k2">;</span></span>
@@ -622,7 +622,7 @@
 <span class="line"><span class="k0">        return</span><span class="k1"> Limit</span><span class="k0">::</span><span class="k3">perMinute</span><span class="k2">(</span><span class="k1">60</span><span class="k2">)</span><span class="k0">-></span><span class="k3">by</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">?-></span><span class="k2">id </span><span class="k0">?:</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">ip</span><span class="k2">());</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>تُعرَّف محدّدات المعدل باستخدام التابع <code dir="ltr">for</code> من الواجهة الساكنة (facade) <code dir="ltr">RateLimiter</code>. يقبل التابع <code dir="ltr">for</code> اسم محدّد المعدل ودالة مغلقة تُرجع إعدادات الحد التي ينبغي أن تنطبق على المسارات المسندة إلى محدّد المعدل. وإعدادات الحد هي نسخ من الصنف <code dir="ltr">Illuminate\Cache\RateLimiting\Limit</code>. يحتوي هذا الصنف على توابع «بناء» مفيدة لتعريف حدّك بسرعة. ويمكن أن يكون اسم محدّد المعدل أي سلسلة نصية تريدها:</p>
+<p>تُعرَّف الـ rate limiters باستخدام الدالة <code dir="ltr">for</code> في الـ facade <code dir="ltr">RateLimiter</code>. تقبل الدالة <code dir="ltr">for</code> اسم rate limiter وclosure يُرجع إعدادات الحد التي ينبغي أن تنطبق على الـ routes المسندة إلى الـ rate limiter. وإعدادات الحد هي نسخ (instance) من الصنف <code dir="ltr">Illuminate\Cache\RateLimiting\Limit</code>. يحتوي هذا الصنف على دوال «بناء» مفيدة لتعريف حدّك بسرعة. ويمكن أن يكون اسم الـ rate limiter أي سلسلة نصية (string) تريدها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Cache\RateLimiting\Limit</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\RateLimiter</span><span class="k2">;</span></span>
@@ -636,13 +636,13 @@
 <span class="line"><span class="k0">        return</span><span class="k1"> Limit</span><span class="k0">::</span><span class="k3">perMinute</span><span class="k2">(</span><span class="k1">1000</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>وإذا تجاوز الطلب الوارد حد المعدل المحدد، فسيُرجع Laravel تلقائيًا استجابة برمز حالة HTTP 429. وإذا أردت تعريف استجابتك الخاصة التي يجب إرجاعها عند تجاوز حد المعدل، فيمكنك استخدام التابع <code dir="ltr">response</code>:</p>
+<p>وإذا تجاوز الطلب (request) الوارد حد المعدل المحدد، فسيُرجع Laravel تلقائيًا استجابة (response) برمز حالة HTTP 429. وإذا أردت تعريف استجابتك الخاصة التي يجب إرجاعها عند تجاوز حد المعدل، فيمكنك استخدام الدالة <code dir="ltr">response</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">RateLimiter</span><span class="k0">::</span><span class="k3">for</span><span class="k2">(</span><span class="k4">'global'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k1"> Limit</span><span class="k0">::</span><span class="k3">perMinute</span><span class="k2">(</span><span class="k1">1000</span><span class="k2">)</span><span class="k0">-></span><span class="k3">response</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request, </span><span class="k0">array</span><span class="k2"> $headers) {</span></span>
 <span class="line"><span class="k0">        return</span><span class="k3"> response</span><span class="k2">(</span><span class="k4">'Custom response...'</span><span class="k2">, </span><span class="k1">429</span><span class="k2">, $headers);</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>وبما أن دوال رد النداء الخاصة بمحدّدات المعدل تستلم نسخة طلب HTTP الوارد، فيمكنك بناء حد المعدل المناسب ديناميكيًا بحسب الطلب الوارد أو المستخدم المصادَق عليه:</p>
+<p>وبما أن callbacks الـ rate limiters تستلم نسخة طلب HTTP الوارد، فيمكنك بناء حد المعدل المناسب ديناميكيًا بحسب الطلب الوارد أو المستخدم المصادَق عليه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">RateLimiter</span><span class="k0">::</span><span class="k3">for</span><span class="k2">(</span><span class="k4">'uploads'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">?-></span><span class="k3">vipCustomer</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">        ?</span><span class="k1"> Limit</span><span class="k0">::</span><span class="k3">none</span><span class="k2">()</span></span>
@@ -650,13 +650,13 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h4 id="segmenting-rate-limits">تقسيم حدود المعدل<a class="anchor" href="#segmenting-rate-limits" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد ترغب أحيانًا في تقسيم حدود المعدل بحسب قيمة تختارها. فمثلًا، قد ترغب في السماح للمستخدمين بالوصول إلى مسار معيّن 100 مرة في الدقيقة لكل عنوان IP. ولتحقيق ذلك، يمكنك استخدام التابع <code dir="ltr">by</code> عند بناء حد المعدل:</p>
+<p>قد ترغب أحيانًا في تقسيم حدود المعدل بحسب قيمة تختارها. فمثلًا، قد ترغب في السماح للمستخدمين بالوصول إلى route معيّن 100 مرة في الدقيقة لكل عنوان IP. ولتحقيق ذلك، يمكنك استخدام الدالة <code dir="ltr">by</code> عند بناء حد المعدل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">RateLimiter</span><span class="k0">::</span><span class="k3">for</span><span class="k2">(</span><span class="k4">'uploads'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k3">vipCustomer</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">        ?</span><span class="k1"> Limit</span><span class="k0">::</span><span class="k3">none</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">        :</span><span class="k1"> Limit</span><span class="k0">::</span><span class="k3">perMinute</span><span class="k2">(</span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">by</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">ip</span><span class="k2">());</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>ولتوضيح هذه الميزة بمثال آخر، يمكننا تحديد الوصول إلى المسار بـ 100 مرة في الدقيقة لكل معرّف مستخدم مصادَق عليه، أو 10 مرات في الدقيقة لكل عنوان IP للزوار:</p>
+<p>ولتوضيح هذه الميزة بمثال آخر، يمكننا تحديد الوصول إلى الـ route بـ 100 مرة في الدقيقة لكل معرّف مستخدم مصادَق عليه، أو 10 مرات في الدقيقة لكل عنوان IP للزوار:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">RateLimiter</span><span class="k0">::</span><span class="k3">for</span><span class="k2">(</span><span class="k4">'uploads'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">        ?</span><span class="k1"> Limit</span><span class="k0">::</span><span class="k3">perMinute</span><span class="k2">(</span><span class="k1">100</span><span class="k2">)</span><span class="k0">-></span><span class="k3">by</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k2">id)</span></span>
@@ -664,14 +664,14 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h4 id="multiple-rate-limits">حدود معدل متعددة<a class="anchor" href="#multiple-rate-limits" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند الحاجة، يمكنك إرجاع مصفوفة من حدود المعدل في إعدادات محدّد معدل معيّن. وسيُقيَّم كل حد معدل على المسار بحسب ترتيبه في المصفوفة:</p>
+<p>عند الحاجة، يمكنك إرجاع مصفوفة (array) من حدود المعدل في إعدادات rate limiter معيّن. وسيُقيَّم كل حد معدل على الـ route بحسب ترتيبه في المصفوفة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">RateLimiter</span><span class="k0">::</span><span class="k3">for</span><span class="k2">(</span><span class="k4">'login'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">        Limit</span><span class="k0">::</span><span class="k3">perMinute</span><span class="k2">(</span><span class="k1">500</span><span class="k2">),</span></span>
 <span class="line"><span class="k1">        Limit</span><span class="k0">::</span><span class="k3">perMinute</span><span class="k2">(</span><span class="k1">3</span><span class="k2">)</span><span class="k0">-></span><span class="k3">by</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">input</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">)),</span></span>
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>وإذا كنت تسند عدة حدود معدل مقسّمة بقيم <code dir="ltr">by</code> متطابقة، فينبغي أن تضمن أن تكون كل قيمة <code dir="ltr">by</code> فريدة. وأسهل طريقة لتحقيق ذلك هي إضافة بادئة إلى القيم المعطاة للتابع <code dir="ltr">by</code>:</p>
+<p>وإذا كنت تسند عدة حدود معدل مقسّمة بقيم <code dir="ltr">by</code> متطابقة، فينبغي أن تضمن أن تكون كل قيمة <code dir="ltr">by</code> فريدة. وأسهل طريقة لتحقيق ذلك هي إضافة بادئة إلى القيم المعطاة للدالة <code dir="ltr">by</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">RateLimiter</span><span class="k0">::</span><span class="k3">for</span><span class="k2">(</span><span class="k4">'uploads'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Request</span><span class="k2"> $request) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> [</span></span>
 <span class="line"><span class="k1">        Limit</span><span class="k0">::</span><span class="k3">perMinute</span><span class="k2">(</span><span class="k1">10</span><span class="k2">)</span><span class="k0">-></span><span class="k3">by</span><span class="k2">(</span><span class="k4">'minute:'</span><span class="k0">.</span><span class="k2">$request</span><span class="k0">-></span><span class="k3">user</span><span class="k2">()</span><span class="k0">-></span><span class="k2">id),</span></span>
@@ -679,9 +679,9 @@
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h4 id="response-base-rate-limiting">تحديد المعدل بحسب الاستجابة<a class="anchor" href="#response-base-rate-limiting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بالإضافة إلى تحديد معدل الطلبات الواردة، يتيح لك Laravel تحديد المعدل بحسب الاستجابة باستخدام التابع <code dir="ltr">after</code>. يفيد هذا عندما تريد احتساب استجابات معينة فقط ضمن حد المعدل، مثل أخطاء التحقق من الصحة أو استجابات 404 أو رموز حالة HTTP محددة أخرى.</p>
-<p>يقبل التابع <code dir="ltr">after</code> دالة مغلقة تستلم الاستجابة، وينبغي أن تُرجع <code dir="ltr">true</code> إذا كان يجب احتساب الاستجابة ضمن حد المعدل، أو <code dir="ltr">false</code> إذا كان يجب تجاهلها. ويفيد هذا خصوصًا في منع هجمات التعداد (enumeration) بتحديد استجابات 404 المتتالية، أو في السماح للمستخدمين بإعادة محاولة الطلبات التي تفشل في التحقق من الصحة دون استنفاد حد المعدل في نقطة نهاية يجب ألا تقيّد إلا العمليات الناجحة:</p>
+<h4 id="response-base-rate-limiting">الـ rate limiting بحسب الاستجابة<a class="anchor" href="#response-base-rate-limiting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>بالإضافة إلى rate limiting للطلبات (request) الواردة، يتيح لك Laravel تطبيق rate limiting بحسب الاستجابة (response) باستخدام الدالة <code dir="ltr">after</code>. يفيد هذا عندما تريد احتساب استجابات معينة فقط ضمن حد المعدل، مثل أخطاء التحقق (validation) أو استجابات 404 أو رموز حالة HTTP محددة أخرى.</p>
+<p>تقبل الدالة <code dir="ltr">after</code> closure يستلم الاستجابة وينبغي أن يُرجع <code dir="ltr">true</code> إذا كان يجب احتساب الاستجابة ضمن حد المعدل، أو <code dir="ltr">false</code> إذا كان يجب تجاهلها. ويفيد هذا خصوصًا في منع هجمات التعداد (enumeration) بتحديد استجابات 404 المتتالية، أو في السماح للمستخدمين بإعادة محاولة الطلبات التي تفشل في التحقق دون استنفاد حد المعدل في endpoint يجب ألا يقيّد إلا العمليات الناجحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Cache\RateLimiting\Limit</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\RateLimiter</span><span class="k2">;</span></span>
@@ -696,8 +696,8 @@
 <span class="line"><span class="k2">        });</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h3 id="attaching-rate-limiters-to-routes">ربط محدّدات المعدل بالمسارات<a class="anchor" href="#attaching-rate-limiters-to-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن ربط محدّدات المعدل بالمسارات أو مجموعات المسارات باستخدام <a href="/php-docs-ar/docs/middleware/">البرمجية الوسيطة</a> <code dir="ltr">throttle</code>. تقبل البرمجية الوسيطة throttle اسم محدّد المعدل الذي تريد إسناده إلى المسار:</p>
+<h3 id="attaching-rate-limiters-to-routes">ربط الـ rate limiters بالـ routes<a class="anchor" href="#attaching-rate-limiters-to-routes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن ربط الـ rate limiters بالـ routes أو بمجموعات الـ routes باستخدام <a href="/php-docs-ar/docs/middleware/">الـ middleware</a> <code dir="ltr">throttle</code>. يقبل الـ middleware throttle اسم الـ rate limiter الذي تريد إسناده إلى الـ route:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">middleware</span><span class="k2">([</span><span class="k4">'throttle:uploads'</span><span class="k2">])</span><span class="k0">-></span><span class="k3">group</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k1">    Route</span><span class="k0">::</span><span class="k3">post</span><span class="k2">(</span><span class="k4">'/audio'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k5">        // ...</span></span>
@@ -708,102 +708,102 @@
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h4 id="throttling-with-redis">التقييد باستخدام Redis<a class="anchor" href="#throttling-with-redis" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>افتراضيًا، تُربط البرمجية الوسيطة <code dir="ltr">throttle</code> بالصنف <code dir="ltr">Illuminate\Routing\Middleware\ThrottleRequests</code>. لكن إذا كنت تستخدم Redis مشغّلًا لذاكرة التخزين المؤقت في تطبيقك، فقد ترغب في توجيه Laravel إلى استخدام Redis لإدارة تحديد المعدل. ولتحقيق ذلك، ينبغي أن تستخدم التابع <code dir="ltr">throttleWithRedis</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك. يربط هذا التابع البرمجية الوسيطة <code dir="ltr">throttle</code> بصنف البرمجية الوسيطة <code dir="ltr">Illuminate\Routing\Middleware\ThrottleRequestsWithRedis</code>:</p>
+<h4 id="throttling-with-redis">الـ throttling باستخدام Redis<a class="anchor" href="#throttling-with-redis" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>افتراضيًا، يُربط الـ middleware <code dir="ltr">throttle</code> بالصنف <code dir="ltr">Illuminate\Routing\Middleware\ThrottleRequests</code>. لكن إذا كنت تستخدم Redis بوصفه الـ cache driver في تطبيقك، فقد ترغب في توجيه Laravel إلى استخدام Redis لإدارة الـ rate limiting. ولتحقيق ذلك، ينبغي أن تستخدم الدالة <code dir="ltr">throttleWithRedis</code> في الملف <code dir="ltr">bootstrap/app.php</code> في تطبيقك. تربط هذه الدالة الـ middleware <code dir="ltr">throttle</code> بصنف الـ middleware <code dir="ltr">Illuminate\Routing\Middleware\ThrottleRequestsWithRedis</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">-></span><span class="k3">withMiddleware</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Middleware</span><span class="k2"> $middleware)</span><span class="k0">:</span><span class="k0"> void</span><span class="k2"> {</span></span>
 <span class="line"><span class="k2">    $middleware</span><span class="k0">-></span><span class="k3">throttleWithRedis</span><span class="k2">();</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">})</span></span></code></pre></div>
 
-<h2 id="form-method-spoofing">انتحال فعل HTTP في النماذج<a class="anchor" href="#form-method-spoofing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>لا تدعم نماذج HTML الإجراءات <code dir="ltr">PUT</code> أو <code dir="ltr">PATCH</code> أو <code dir="ltr">DELETE</code>. لذا عند تعريف مسارات <code dir="ltr">PUT</code> أو <code dir="ltr">PATCH</code> أو <code dir="ltr">DELETE</code> تُستدعى من نموذج HTML، ستحتاج إلى إضافة حقل مخفي <code dir="ltr">_method</code> إلى النموذج. وستُستخدم القيمة المرسلة مع الحقل <code dir="ltr">_method</code> بوصفها فعل HTTP للطلب:</p>
+<h2 id="form-method-spoofing">انتحال طريقة HTTP في النماذج<a class="anchor" href="#form-method-spoofing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>لا تدعم نماذج HTML الإجراءات <code dir="ltr">PUT</code> أو <code dir="ltr">PATCH</code> أو <code dir="ltr">DELETE</code>. لذا عند تعريف routes <code dir="ltr">PUT</code> أو <code dir="ltr">PATCH</code> أو <code dir="ltr">DELETE</code> تُستدعى من نموذج HTML، ستحتاج إلى إضافة حقل مخفي <code dir="ltr">_method</code> إلى النموذج. وستُستخدم القيمة المرسلة مع الحقل <code dir="ltr">_method</code> بوصفها طريقة HTTP (HTTP method) للطلب (request):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">form</span><span class="k3"> action</span><span class="k2">=</span><span class="k4">"/example"</span><span class="k3"> method</span><span class="k2">=</span><span class="k4">"POST"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">    &#x3C;</span><span class="k6">input</span><span class="k3"> type</span><span class="k2">=</span><span class="k4">"hidden"</span><span class="k3"> name</span><span class="k2">=</span><span class="k4">"_method"</span><span class="k3"> value</span><span class="k2">=</span><span class="k4">"PUT"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">    &#x3C;</span><span class="k6">input</span><span class="k3"> type</span><span class="k2">=</span><span class="k4">"hidden"</span><span class="k3"> name</span><span class="k2">=</span><span class="k4">"_token"</span><span class="k3"> value</span><span class="k2">=</span><span class="k4">"</span><span class="k1">{{</span><span class="k3"> csrf_token</span><span class="k4">() </span><span class="k1">}}</span><span class="k4">"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">form</span><span class="k2">></span></span></code></pre></div>
-<p>وللتيسير، يمكنك استخدام <a href="/php-docs-ar/docs/blade/">توجيه Blade</a> (directive) المسمى <code dir="ltr">@method</code> لتوليد حقل المدخلات <code dir="ltr">_method</code>:</p>
+<p>وللتيسير، يمكنك استخدام <a href="/php-docs-ar/docs/blade/">الـ Blade directive</a> المسمى <code dir="ltr">@method</code> لتوليد حقل المدخلات <code dir="ltr">_method</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">form</span><span class="k3"> action</span><span class="k2">=</span><span class="k4">"/example"</span><span class="k3"> method</span><span class="k2">=</span><span class="k4">"POST"</span><span class="k2">></span></span>
 <span class="line"><span class="k0">    @method</span><span class="k2">(</span><span class="k4">'PUT'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    @csrf</span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">form</span><span class="k2">></span></span></code></pre></div>
 
-<h2 id="accessing-the-current-route">الوصول إلى المسار الحالي<a class="anchor" href="#accessing-the-current-route" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكنك استخدام التوابع <code dir="ltr">current</code> و<code dir="ltr">currentRouteName</code> و<code dir="ltr">currentRouteAction</code> في الواجهة الساكنة <code dir="ltr">Route</code> للوصول إلى معلومات عن المسار الذي يعالج الطلب الوارد:</p>
+<h2 id="accessing-the-current-route">الوصول إلى الـ route الحالي<a class="anchor" href="#accessing-the-current-route" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يمكنك استخدام الدوال <code dir="ltr">current</code> و<code dir="ltr">currentRouteName</code> و<code dir="ltr">currentRouteAction</code> في الـ facade <code dir="ltr">Route</code> للوصول إلى معلومات عن الـ route الذي يعالج الطلب (request) الوارد:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Facades\Route</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$route </span><span class="k0">=</span><span class="k1"> Route</span><span class="k0">::</span><span class="k3">current</span><span class="k2">(); </span><span class="k5">// Illuminate\Routing\Route</span></span>
 <span class="line"><span class="k2">$name </span><span class="k0">=</span><span class="k1"> Route</span><span class="k0">::</span><span class="k3">currentRouteName</span><span class="k2">(); </span><span class="k5">// string</span></span>
 <span class="line"><span class="k2">$action </span><span class="k0">=</span><span class="k1"> Route</span><span class="k0">::</span><span class="k3">currentRouteAction</span><span class="k2">(); </span><span class="k5">// string</span></span></code></pre></div>
-<p>ويمكنك الرجوع إلى توثيق API الخاص بكلٍّ من <a href="https://api.laravel.com/docs/13.x/Illuminate/Routing/Router.html">الصنف الذي تستند إليه الواجهة الساكنة Route</a> و<a href="https://api.laravel.com/docs/13.x/Illuminate/Routing/Route.html">نسخة Route</a> لمراجعة جميع التوابع المتاحة في صنفي الموجّه والمسار.</p>
+<p>ويمكنك الرجوع إلى توثيق API الخاص بكلٍّ من <a href="https://api.laravel.com/docs/13.x/Illuminate/Routing/Router.html">الصنف (class) الذي تستند إليه الـ facade Route</a> و<a href="https://api.laravel.com/docs/13.x/Illuminate/Routing/Route.html">نسخة (instance) Route</a> لمراجعة جميع الدوال المتاحة في صنفي الـ router والـ route.</p>
 
 <h2 id="cors">مشاركة الموارد عبر الأصول المختلفة (CORS)<a class="anchor" href="#cors" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يستطيع Laravel الاستجابة تلقائيًا لطلبات CORS من نوع <code dir="ltr">OPTIONS</code> في HTTP بالقيم التي تضبطها. وتُعالَج طلبات <code dir="ltr">OPTIONS</code> تلقائيًا بواسطة <a href="/php-docs-ar/docs/middleware/">البرمجية الوسيطة</a> <code dir="ltr">HandleCors</code> المضمّنة تلقائيًا في مكدّس البرمجيات الوسيطة العام في تطبيقك.</p>
+<p>يستطيع Laravel الاستجابة تلقائيًا لطلبات (request) CORS من نوع <code dir="ltr">OPTIONS</code> في HTTP بالقيم التي تضبطها. وتُعالَج طلبات <code dir="ltr">OPTIONS</code> تلقائيًا بواسطة <a href="/php-docs-ar/docs/middleware/">الـ middleware</a> <code dir="ltr">HandleCors</code> المضمّن تلقائيًا في الـ stack العام للـ middleware في تطبيقك.</p>
 <p>قد تحتاج أحيانًا إلى تخصيص قيم إعدادات CORS لتطبيقك. يمكنك ذلك بنشر ملف إعدادات <code dir="ltr">cors</code> باستخدام أمر Artisan <code dir="ltr">config:publish</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> config:publish</span><span class="k4"> cors</span></span></code></pre></div>
 <p>سيضع هذا الأمر ملف إعدادات <code dir="ltr">cors.php</code> في المجلد <code dir="ltr">config</code> في تطبيقك.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>لمزيد من المعلومات عن CORS وترويسات CORS، راجع <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#The_HTTP_response_headers">توثيق MDN للويب عن CORS</a>.</p>
+<p>لمزيد من المعلومات عن CORS والـ CORS headers، راجع <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#The_HTTP_response_headers">توثيق MDN للويب عن CORS</a>.</p>
 </div>
 
-<h2 id="route-caching">التخزين المؤقت للمسارات<a class="anchor" href="#route-caching" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>عند نشر تطبيقك في بيئة الإنتاج، ينبغي أن تستفيد من التخزين المؤقت للمسارات في Laravel. فاستخدام التخزين المؤقت للمسارات يقلّل كثيرًا من الوقت اللازم لتسجيل جميع مسارات تطبيقك. ولتوليد ذاكرة تخزين مؤقت للمسارات، نفّذ أمر Artisan <code dir="ltr">route:cache</code>:</p>
+<h2 id="route-caching">حفظ الـ routes في الـ cache<a class="anchor" href="#route-caching" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>عند نشر تطبيقك في بيئة الإنتاج، ينبغي أن تستفيد من الـ route cache في Laravel. فاستخدام الـ route cache يقلّل كثيرًا من الوقت اللازم لتسجيل جميع الـ routes في تطبيقك. ولتوليد route cache، نفّذ أمر Artisan <code dir="ltr">route:cache</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> route:cache</span></span></code></pre></div>
-<p>بعد تشغيل هذا الأمر، سيُحمَّل ملف المسارات المخزّن مؤقتًا في كل طلب. تذكّر أنك إذا أضفت أي مسارات جديدة فستحتاج إلى توليد ذاكرة تخزين مؤقت جديدة للمسارات. ولهذا السبب، ينبغي ألا تشغّل الأمر <code dir="ltr">route:cache</code> إلا أثناء نشر مشروعك.</p>
-<p>ويمكنك استخدام الأمر <code dir="ltr">route:clear</code> لمسح ذاكرة التخزين المؤقت للمسارات:</p>
+<p>بعد تشغيل هذا الأمر، سيُحمَّل ملف الـ routes المحفوظ في الـ cache في كل طلب (request). تذكّر أنك إذا أضفت أي routes جديدة فستحتاج إلى توليد route cache جديد. ولهذا السبب، ينبغي ألا تشغّل الأمر <code dir="ltr">route:cache</code> إلا أثناء نشر مشروعك.</p>
+<p>ويمكنك استخدام الأمر <code dir="ltr">route:clear</code> لمسح الـ route cache:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> route:clear</span></span></code></pre></div>
 </article>
-<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/facades/"><small>السابق</small>الواجهات الساكنة (Facades)</a><a class="next" href="/php-docs-ar/docs/middleware/"><small>التالي</small>البرمجيات الوسيطة (Middleware)</a></nav>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/facades/"><small>السابق</small>الـ facades</a><a class="next" href="/php-docs-ar/docs/middleware/"><small>التالي</small>الـ middleware</a></nav>
 </main>
 <nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
-<li><a href="#basic-routing">التوجيه الأساسي</a>
+<li><a href="#basic-routing">الـ routing الأساسي</a>
 <ul>
-<li><a href="#the-default-route-files">ملفات المسارات الافتراضية</a></li>
-<li><a href="#redirect-routes">مسارات إعادة التوجيه</a></li>
-<li><a href="#view-routes">مسارات العروض</a></li>
-<li><a href="#listing-your-routes">عرض قائمة مساراتك</a></li>
-<li><a href="#routing-customization">تخصيص التوجيه</a></li>
+<li><a href="#the-default-route-files">ملفات الـ routes الافتراضية</a></li>
+<li><a href="#redirect-routes">الـ routes الخاصة بالـ redirect</a></li>
+<li><a href="#view-routes">الـ routes الخاصة بالـ views</a></li>
+<li><a href="#listing-your-routes">عرض قائمة الـ routes في تطبيقك</a></li>
+<li><a href="#routing-customization">تخصيص الـ routing</a></li>
 </ul>
 </li>
-<li><a href="#route-parameters">معاملات المسار</a>
+<li><a href="#route-parameters">الـ route parameters</a>
 <ul>
 <li><a href="#required-parameters">المعاملات المطلوبة</a></li>
 <li><a href="#parameters-optional-parameters">المعاملات الاختيارية</a></li>
 <li><a href="#parameters-regular-expression-constraints">قيود التعبيرات النمطية</a></li>
 </ul>
 </li>
-<li><a href="#named-routes">المسارات المسمّاة</a></li>
-<li><a href="#route-groups">مجموعات المسارات</a>
+<li><a href="#named-routes">الـ named routes</a></li>
+<li><a href="#route-groups">الـ route groups</a>
 <ul>
-<li><a href="#route-group-middleware">البرمجيات الوسيطة</a></li>
-<li><a href="#route-group-controllers">المتحكّمات</a></li>
-<li><a href="#route-group-subdomain-routing">توجيه النطاقات الفرعية</a></li>
-<li><a href="#route-group-prefixes">بادئات المسارات</a></li>
-<li><a href="#route-group-name-prefixes">بادئات أسماء المسارات</a></li>
+<li><a href="#route-group-middleware">الـ middleware</a></li>
+<li><a href="#route-group-controllers">الـ controllers</a></li>
+<li><a href="#route-group-subdomain-routing">الـ routing للنطاقات الفرعية</a></li>
+<li><a href="#route-group-prefixes">بادئات الـ routes</a></li>
+<li><a href="#route-group-name-prefixes">بادئات أسماء الـ routes</a></li>
 </ul>
 </li>
-<li><a href="#route-model-binding">ربط النماذج بالمسارات</a>
+<li><a href="#route-model-binding">الـ route model binding</a>
 <ul>
-<li><a href="#implicit-binding">الربط الضمني</a></li>
-<li><a href="#implicit-enum-binding">الربط الضمني للتعدادات</a></li>
-<li><a href="#explicit-binding">الربط الصريح</a></li>
+<li><a href="#implicit-binding">الـ binding الضمني</a></li>
+<li><a href="#implicit-enum-binding">الـ binding الضمني للـ enums</a></li>
+<li><a href="#explicit-binding">الـ binding الصريح</a></li>
 </ul>
 </li>
-<li><a href="#fallback-routes">المسارات الاحتياطية</a></li>
-<li><a href="#rate-limiting">تحديد المعدل</a>
+<li><a href="#fallback-routes">الـ fallback routes</a></li>
+<li><a href="#rate-limiting">الـ rate limiting</a>
 <ul>
-<li><a href="#defining-rate-limiters">تعريف محدّدات المعدل</a></li>
-<li><a href="#attaching-rate-limiters-to-routes">ربط محدّدات المعدل بالمسارات</a></li>
+<li><a href="#defining-rate-limiters">تعريف الـ rate limiters</a></li>
+<li><a href="#attaching-rate-limiters-to-routes">ربط الـ rate limiters بالـ routes</a></li>
 </ul>
 </li>
-<li><a href="#form-method-spoofing">انتحال فعل HTTP في النماذج</a></li>
-<li><a href="#accessing-the-current-route">الوصول إلى المسار الحالي</a></li>
+<li><a href="#form-method-spoofing">انتحال طريقة HTTP في النماذج</a></li>
+<li><a href="#accessing-the-current-route">الوصول إلى الـ route الحالي</a></li>
 <li><a href="#cors">مشاركة الموارد عبر الأصول المختلفة (CORS)</a></li>
-<li><a href="#route-caching">التخزين المؤقت للمسارات</a></li>
+<li><a href="#route-caching">حفظ الـ routes في الـ cache</a></li>
 </ul></div></nav>
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

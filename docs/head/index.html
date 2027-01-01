@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laravel Head | توثيق Laravel بالعربية</title>
-<meta name="description" content="توفّر حزمة Laravel Head واجهة برمجية سلسة (fluent) لإدارة عنصر &lt;head&gt; في مستند تطبيقك، بما في ذلك العنوان ووسوم meta، وبيانات Open Graph الوصفية، وروابط canonical،…">
+<meta name="description" content="يوفّر الـ package Laravel Head API سلسًا (fluent) لإدارة عنصر &lt;head&gt; في مستند تطبيقك، بما في ذلك العنوان ووسوم meta، والـ metadata الخاص بـ Open Graph، وروابط canonical،…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/head/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/head/">
 <meta property="og:title" content="Laravel Head | توثيق Laravel بالعربية">
-<meta property="og:description" content="توفّر حزمة Laravel Head واجهة برمجية سلسة (fluent) لإدارة عنصر &lt;head&gt; في مستند تطبيقك، بما في ذلك العنوان ووسوم meta، وبيانات Open Graph الوصفية، وروابط canonical،…">
+<meta property="og:description" content="يوفّر الـ package Laravel Head API سلسًا (fluent) لإدارة عنصر &lt;head&gt; في مستند تطبيقك، بما في ذلك العنوان ووسوم meta، والـ metadata الخاص بـ Open Graph، وروابط canonical،…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,21 +28,21 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/" aria-current="page"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details open><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/" aria-current="page"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
-<p class="crumb" data-pagefind-ignore>الحزم</p>
-<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<p class="crumb" data-pagefind-ignore>الـ packages</p>
+<article data-pagefind-body data-pagefind-meta="section:الـ packages">
 <h1><bdi dir="ltr">Laravel Head</bdi></h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
 <li><a href="#installation">التثبيت</a></li>
 <li><a href="#quickstart">بداية سريعة</a></li>
 <li><a href="#resolution-precedence">ترتيب الأولوية</a></li>
-<li><a href="#defining-metadata">تعريف البيانات الوصفية</a>
+<li><a href="#defining-metadata">تعريف الـ metadata</a>
 <ul>
 <li><a href="#defaults">القيم الافتراضية</a></li>
-<li><a href="#route-metadata">البيانات الوصفية للمسارات</a></li>
-<li><a href="#runtime-metadata">البيانات الوصفية وقت التنفيذ</a></li>
+<li><a href="#route-metadata">الـ metadata الخاص بالـ route</a></li>
+<li><a href="#runtime-metadata">الـ metadata وقت التشغيل</a></li>
 <li><a href="#error-pages">صفحات الأخطاء</a></li>
 </ul>
 </li>
@@ -52,18 +52,18 @@
 </ul>
 </li>
 <li><a href="#theme-colors">ألوان المظهر</a></li>
-<li><a href="#app-metadata-and-icons">بيانات التطبيق الوصفية والأيقونات</a></li>
+<li><a href="#app-metadata-and-icons">الـ metadata الخاص بالتطبيق والأيقونات</a></li>
 <li><a href="#progressive-web-apps">تطبيقات الويب التقدمية</a></li>
 <li><a href="#performance-and-discovery">الأداء والاكتشاف</a></li>
 <li><a href="#custom-tags">الوسوم المخصصة</a></li>
-<li><a href="#schemas">المخططات</a>
+<li><a href="#schemas">الـ schemas</a>
 <ul>
-<li><a href="#breadcrumbs">مسارات التنقل (Breadcrumbs)</a></li>
+<li><a href="#breadcrumbs">مسارات التنقل</a></li>
 <li><a href="#faqs">الأسئلة الشائعة</a></li>
-<li><a href="#custom-schemas">المخططات المخصصة</a></li>
+<li><a href="#custom-schemas">الـ schemas المخصصة</a></li>
 </ul>
 </li>
-<li><a href="#rendering">التصيير</a>
+<li><a href="#rendering">الـ rendering</a>
 <ul>
 <li><bdi dir="ltr"><a href="#blade" dir="ltr">Blade</a></bdi></li>
 <li><bdi dir="ltr"><a href="#livewire" dir="ltr">Livewire</a></bdi></li>
@@ -75,44 +75,44 @@
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>توفّر حزمة <a href="https://github.com/laravel/head" dir="ltr">Laravel Head</a> واجهة برمجية سلسة (fluent) لإدارة عنصر <code dir="ltr">&lt;head></code> في مستند تطبيقك، بما في ذلك العنوان ووسوم <code dir="ltr">meta</code>، وبيانات Open Graph الوصفية، وروابط canonical، وتوجيهات الروبوتات (robots)، وتلميحات الأداء، والبيانات المنظَّمة. وهي تعمل مع Blade وLivewire وInertia.</p>
+<p>يوفّر الـ package <a href="https://github.com/laravel/head" dir="ltr">Laravel Head</a> API سلسًا (fluent) لإدارة عنصر <code dir="ltr">&lt;head></code> في مستند تطبيقك، بما في ذلك العنوان ووسوم <code dir="ltr">meta</code>، والـ metadata الخاص بـ Open Graph، وروابط canonical، والـ directives الخاصة بالروبوتات (robots)، وتلميحات الأداء، والبيانات المنظَّمة. وهو يعمل مع Blade وLivewire وInertia.</p>
 
 <h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكنك تثبيت Laravel Head باستخدام مدير الحزم Composer:</p>
+<p>يمكنك تثبيت Laravel Head باستخدام الـ package manager Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/head</span></span></code></pre></div>
 
 <h2 id="quickstart">بداية سريعة<a class="anchor" href="#quickstart" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>سجّل القيم الافتراضية العامة للموقع في مزوّد خدمة (service provider):</p>
+<p>سجّل القيم الافتراضية العامة للموقع في الـ service provider:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Head</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\HeadBuilder</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">defaults</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">HeadBuilder</span><span class="k2"> $head) => $head</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">title</span><span class="k2">(</span><span class="k4">'Laravel'</span><span class="k2">, </span><span class="k3">suffix</span><span class="k2">: </span><span class="k4">' - Laravel'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">description</span><span class="k2">(</span><span class="k4">'Build something great.'</span><span class="k2">));</span></span></code></pre></div>
-<p>اضبط البيانات الوصفية الخاصة بالصفحة وقت التنفيذ:</p>
+<p>اضبط الـ metadata الخاص بالصفحة وقت التشغيل (runtime):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">title</span><span class="k2">($post</span><span class="k0">-></span><span class="k2">title)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">description</span><span class="k2">($post</span><span class="k0">-></span><span class="k2">description);</span></span></code></pre></div>
-<p>ثم صيّر الوسوم النهائية في تخطيط (layout) تطبيقك:</p>
+<p>ثم اعمل render للوسوم النهائية في الـ layout الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">head</span><span class="k2">></span></span>
 <span class="line"><span class="k3">    @head</span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">head</span><span class="k2">></span></span></code></pre></div>
 
 <h2 id="resolution-precedence">ترتيب الأولوية<a class="anchor" href="#resolution-precedence" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>تُحدَّد البيانات الوصفية للصفحة من خمس طبقات، مرتبة من الأدنى أولوية إلى الأعلى:</p>
+<p>يُحدَّد الـ metadata الخاص بالصفحة من خمس طبقات، مرتبة من الأدنى أولوية إلى الأعلى:</p>
 <ol>
 <li>القيم الافتراضية للصفحة</li>
-<li>البيانات الوصفية لمجموعة المسارات (routes)</li>
-<li>البيانات الوصفية للمسار</li>
-<li>البيانات الوصفية وقت التنفيذ</li>
-<li>البيانات الوصفية للأخطاء</li>
+<li>الـ metadata الخاص بالـ route group</li>
+<li>الـ metadata الخاص بالـ route</li>
+<li>الـ metadata وقت التشغيل</li>
+<li>الـ metadata الخاص بالأخطاء</li>
 </ol>
-<p>تحلّ الطبقات الأعلى محل الطبقات الأدنى حقلًا بحقل. فعلى سبيل المثال، يحلّ عنوان محدَّد وقت التنفيذ محل عنوان المسار دون أن يحلّ محل وصف المسار. وتشرح الأقسام التالية كيفية ضبط البيانات الوصفية في كل طبقة. وللاطّلاع على كيفية تصيير البيانات الوصفية النهائية في Blade وLivewire وInertia، راجع <a href="#rendering">التصيير</a>.</p>
+<p>تحلّ الطبقات الأعلى محل الطبقات الأدنى حقلًا بحقل. فعلى سبيل المثال، يحلّ عنوان محدَّد وقت التشغيل (runtime) محل عنوان الـ route دون أن يحلّ محل وصف الـ route. وتشرح الأقسام التالية كيفية ضبط الـ metadata في كل طبقة. وللاطّلاع على كيفية عمل render للـ metadata النهائي في Blade وLivewire وInertia، راجع <a href="#rendering">الـ rendering</a>.</p>
 
-<h2 id="defining-metadata">تعريف البيانات الوصفية<a class="anchor" href="#defining-metadata" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يتيح لك Laravel Head تعريف البيانات الوصفية باستخدام القيم الافتراضية العامة للموقع، والبيانات الوصفية للمسارات، والاستدعاءات وقت التنفيذ، وتعريفات صفحات الأخطاء.</p>
+<h2 id="defining-metadata">تعريف الـ metadata<a class="anchor" href="#defining-metadata" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتيح لك Laravel Head تعريف الـ metadata باستخدام القيم الافتراضية العامة للموقع، والـ metadata الخاص بالـ routes، والاستدعاءات التي تتم وقت التشغيل (runtime)، وتعريفات صفحات الأخطاء.</p>
 
 <h3 id="defaults">القيم الافتراضية<a class="anchor" href="#defaults" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>سجّل القيم الافتراضية للصفحات في مزوّد خدمة:</p>
+<p>سجّل القيم الافتراضية للصفحات في الـ service provider:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\OgType</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Head</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\HeadBuilder</span><span class="k2">;</span></span>
@@ -126,22 +126,22 @@
 <span class="line"><span class="k0">        -></span><span class="k3">searchableByRobots</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">        -></span><span class="k3">preconnect</span><span class="k2">(</span><span class="k4">'https://fonts.example.com'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>القيم الافتراضية هي الطبقة الأدنى أولوية بين طبقات البيانات الوصفية للصفحة. فإذا لم يضبط أي مسار أو استدعاء وقت التنفيذ أو بيانات وصفية للأخطاء عنوانًا، فسيُصيَّر <code dir="ltr">Laravel</code> كما هو. وعندما تضبط طبقة أعلى عنوان الصفحة، تُطبَّق اللاحقة الموروثة، فيُصيَّر <code dir="ltr">Head::title('About')</code> على هيئة <code dir="ltr">About - Laravel</code>. مرّر <code dir="ltr">exact: true</code> للعناوين التي ينبغي أن تتجاهل البادئة أو اللاحقة الموروثة.</p>
-<p>يصيّر استدعاء <code dir="ltr">Head::canonical()</code> رابط canonical باستخدام رابط الطلب الحالي. ولتحديد رابط صريح، مرّر سلسلة نصية مثل <code dir="ltr">Head::canonical('/about')</code>. تُحوَّل روابط canonical افتراضيًا إلى صيغة <code dir="ltr">https</code> الموحّدة؛ مرّر <code dir="ltr">forceHttps: false</code> للحفاظ على بروتوكول الطلب (scheme).</p>
-<p>يمكن تمرير توجيهات الروبوتات على هيئة سلسلة نصية خام، أو حالات من التعداد (enum) <code dir="ltr">RobotsRule</code>، أو قائمة تجمع بين الصيغتين. تُصيَّر القوائم توجيهات مفصولة بفواصل، فيُنتج <code dir="ltr">Head::robots([RobotsRule::NoIndex, RobotsRule::NoFollow])</code> القيمة <code dir="ltr">noindex, nofollow</code>.</p>
-<p>وللتسهيل، يصيّر التابع <code dir="ltr">searchableByRobots</code> القيمة <code dir="ltr">all</code>، بينما يصيّر التابع <code dir="ltr">hiddenFromRobots</code> القيمة <code dir="ltr">none</code>.</p>
+<p>القيم الافتراضية هي الطبقة الأدنى أولوية بين طبقات الـ metadata الخاص بالصفحة. فإذا لم يضبط أي route أو استدعاء وقت التشغيل (runtime) أو الـ metadata الخاص بالأخطاء عنوانًا، فسيُعرض <code dir="ltr">Laravel</code> كما هو. وعندما تضبط طبقة أعلى عنوان الصفحة، تُطبَّق اللاحقة الموروثة، فيُعرض <code dir="ltr">Head::title('About')</code> على هيئة <code dir="ltr">About - Laravel</code>. مرّر <code dir="ltr">exact: true</code> للعناوين التي ينبغي أن تتجاهل البادئة أو اللاحقة الموروثة.</p>
+<p>يعرض استدعاء <code dir="ltr">Head::canonical()</code> رابط canonical باستخدام رابط الطلب (request) الحالي. ولتحديد رابط صريح، مرّر سلسلة نصية (string) مثل <code dir="ltr">Head::canonical('/about')</code>. تُحوَّل روابط canonical افتراضيًا إلى صيغة <code dir="ltr">https</code> الموحّدة؛ مرّر <code dir="ltr">forceHttps: false</code> للحفاظ على بروتوكول الطلب (scheme).</p>
+<p>يمكن تمرير الـ directives الخاصة بالروبوتات على هيئة سلسلة نصية خام، أو حالات من الـ enum <code dir="ltr">RobotsRule</code>، أو قائمة تجمع بين الصيغتين. تُعرض القوائم على هيئة directives مفصولة بفواصل، فيُنتج <code dir="ltr">Head::robots([RobotsRule::NoIndex, RobotsRule::NoFollow])</code> القيمة <code dir="ltr">noindex, nofollow</code>.</p>
+<p>وللتسهيل، تعرض الدالة <code dir="ltr">searchableByRobots</code> القيمة <code dir="ltr">all</code>، بينما تعرض الدالة <code dir="ltr">hiddenFromRobots</code> القيمة <code dir="ltr">none</code>.</p>
 
-<h3 id="route-metadata">البيانات الوصفية للمسارات<a class="anchor" href="#route-metadata" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك تعريف البيانات الوصفية مباشرةً على المسارات، وهذا مفيد بصورة خاصة للصفحات شبه الثابتة التي تُعرف بياناتها الوصفية مسبقًا.</p>
+<h3 id="route-metadata">الـ metadata الخاص بالـ route<a class="anchor" href="#route-metadata" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تعريف الـ metadata مباشرةً على الـ routes، وهذا مفيد بصورة خاصة للصفحات شبه الثابتة التي يُعرف الـ metadata الخاص بها مسبقًا.</p>
 
-<h4 id="routes-and-groups">المسارات والمجموعات<a class="anchor" href="#routes-and-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<h4 id="routes-and-groups">الـ routes والـ route groups<a class="anchor" href="#routes-and-groups" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">view</span><span class="k2">(</span><span class="k4">'/contact'</span><span class="k2">, </span><span class="k4">'contact'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'contact'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">withHead</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">        title</span><span class="k2">: </span><span class="k4">'Contact Us'</span><span class="k2">,</span></span>
 <span class="line"><span class="k3">        description</span><span class="k2">: </span><span class="k4">'Get in touch.'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    );</span></span></code></pre></div>
-<p>يمكن تطبيق بيانات وصفية مشتركة للمسارات على مجموعة في أي موضع من سلسلة الاستدعاءات:</p>
+<p>يمكن تطبيق الـ metadata المشترك للـ routes على الـ route group في أي موضع من سلسلة الاستدعاءات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">withHead</span><span class="k2">(</span><span class="k3">robots</span><span class="k2">: </span><span class="k4">'noindex, nofollow'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">prefix</span><span class="k2">(</span><span class="k4">'admin'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'admin.'</span><span class="k2">)</span></span>
@@ -150,7 +150,7 @@
 <span class="line"><span class="k0">            -></span><span class="k3">name</span><span class="k2">(</span><span class="k4">'dashboard'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">            -></span><span class="k3">withHead</span><span class="k2">(</span><span class="k3">title</span><span class="k2">: </span><span class="k4">'Dashboard'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">    });</span></span></code></pre></div>
-<p>ويمكنك أيضًا تعريف البيانات الوصفية لمسارات الموارد والمسارات المفردة (singleton):</p>
+<p>ويمكنك أيضًا تعريف الـ metadata للـ resource routes والـ singleton routes:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">resource</span><span class="k2">(</span><span class="k4">'posts'</span><span class="k2">, </span><span class="k1">PostController</span><span class="k0">::class</span><span class="k2">)</span><span class="k0">-></span><span class="k3">withHead</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">    robots</span><span class="k2">: </span><span class="k4">'index, follow'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">);</span></span>
@@ -158,15 +158,15 @@
 <span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">singleton</span><span class="k2">(</span><span class="k4">'profile'</span><span class="k2">, </span><span class="k1">ProfileController</span><span class="k0">::class</span><span class="k2">)</span><span class="k0">-></span><span class="k3">withHead</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">    title</span><span class="k2">: </span><span class="k4">'Your Profile'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>يخزّن التابع <code dir="ltr">withHead</code> مصفوفات عادية عبر واجهة Laravel البرمجية الأصلية للبيانات الوصفية للمسارات. وهو مكافئ لاستدعاء التابع <code dir="ltr">metadata</code> مع تضمين السمات تحت المفتاح <code dir="ltr">head</code>، ولذلك تبقى البيانات الوصفية متوافقة مع المسارات المخزَّنة مؤقتًا.</p>
-<p>الوسائط المسمّاة محصورة عمدًا في خصائص المسارات المضمَّنة في Laravel Head، حتى تتمكن المحررات وأدوات التحليل الساكن من اكتشاف الأسماء المكتوبة خطأً. أما سمات المسارات التي تسجّلها منشئات الوسوم المخصصة فيمكن تمريرها عبر <code dir="ltr">extensions</code>:</p>
+<p>تخزّن الدالة <code dir="ltr">withHead</code> مصفوفات (array) عادية عبر الـ API الأصلي للـ metadata الخاص بالـ routes في Laravel. وهي مكافئة لاستدعاء الدالة <code dir="ltr">metadata</code> مع تضمين السمات (attribute) تحت المفتاح <code dir="ltr">head</code>، ولذلك يبقى الـ metadata متوافقًا مع الـ routes المحفوظة في الـ cache.</p>
+<p>الوسائط (argument) المسمّاة محصورة عمدًا في خصائص (property) الـ routes المضمَّنة في Laravel Head، حتى تتمكن المحررات وأدوات التحليل الساكن من اكتشاف الأسماء المكتوبة خطأً. أما سمات الـ routes التي تسجّلها منشئات الوسوم المخصصة فيمكن تمريرها عبر <code dir="ltr">extensions</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">get</span><span class="k2">(</span><span class="k4">'/article'</span><span class="k2">, </span><span class="k1">ArticleController</span><span class="k0">::class</span><span class="k2">)</span><span class="k0">-></span><span class="k3">withHead</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">    title</span><span class="k2">: </span><span class="k4">'Article'</span><span class="k2">,</span></span>
 <span class="line"><span class="k3">    extensions</span><span class="k2">: [</span><span class="k4">'readingTime'</span><span class="k0"> =></span><span class="k1"> 4</span><span class="k2">],</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="supported-properties">الخصائص المدعومة<a class="anchor" href="#supported-properties" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تتطابق خصائص المسارات المدعومة مع أسماء توابع المنشئ السلس (fluent builder):</p>
+<p>تتطابق خصائص (property) الـ routes المدعومة مع أسماء دوال الصنف (method) في المنشئ السلس (fluent):</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -180,7 +180,7 @@
 <td><code dir="ltr">title</code>, <code dir="ltr">description</code>, <code dir="ltr">canonical</code>, <code dir="ltr">robots</code></td>
 </tr>
 <tr>
-<td>بيانات التطبيق الوصفية</td>
+<td>الـ metadata الخاص بالتطبيق</td>
 <td><code dir="ltr">themeColor</code>, <code dir="ltr">applicationName</code>, <code dir="ltr">colorScheme</code>, <code dir="ltr">referrer</code>, <code dir="ltr">viewport</code>, <code dir="ltr">appleWebAppTitle</code>, <code dir="ltr">webAppCapable</code>, <code dir="ltr">appleWebAppStatusBarStyle</code></td>
 </tr>
 <tr>
@@ -205,11 +205,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>تستخدم أسماء الخيارات المتداخلة نمط <code dir="ltr">camelCase</code> نفسه المستخدم في الواجهة السلسة، مثل <code dir="ltr">forceHttps</code> و<code dir="ltr">siteName</code> و<code dir="ltr">secureUrl</code>.</p>
+<p>تستخدم أسماء الخيارات المتداخلة (nested) نمط <code dir="ltr">camelCase</code> نفسه المستخدم في الـ API السلس، مثل <code dir="ltr">forceHttps</code> و<code dir="ltr">siteName</code> و<code dir="ltr">secureUrl</code>.</p>
 <p>تقبل الخصائص القابلة للتكرار، مثل <code dir="ltr">ogImage</code> و<code dir="ltr">preload</code> و<code dir="ltr">feed</code> و<code dir="ltr">schema</code> و<code dir="ltr">icon</code> و<code dir="ltr">appleTouchStartupImage</code>، قيمة واحدة أو قائمة.</p>
 
-<h3 id="runtime-metadata">البيانات الوصفية وقت التنفيذ<a class="anchor" href="#runtime-metadata" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عندما لا تكون القيمة معروفة حتى يصل الطلب، مثل عنوان مقال يجري عرضه، يمكنك ضبطها وقت التنفيذ:</p>
+<h3 id="runtime-metadata">الـ metadata وقت التشغيل<a class="anchor" href="#runtime-metadata" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>عندما لا تكون القيمة معروفة حتى يصل الطلب (request)، مثل عنوان مقال يجري عرضه، يمكنك ضبطها وقت التشغيل (runtime):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Head</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k1"> __invoke</span><span class="k2">(</span><span class="k1">Post</span><span class="k2"> $post)</span><span class="k0">:</span><span class="k1"> Response</span></span>
@@ -218,7 +218,7 @@
 <span class="line"></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>تتجاوز الاستدعاءات وقت التنفيذ عبر الواجهة الساكنة (facade) <code dir="ltr">Head</code> البيانات الوصفية للمسار عندما تعتمد البيانات على الطلب. وأكثر الأماكن شيوعًا لهذه الاستدعاءات هي المتحكّمات (controllers) والإجراءات:</p>
+<p>تتجاوز (override) استدعاءات وقت التشغيل التي تتم عبر الـ facade <code dir="ltr">Head</code> الـ metadata الخاص بالـ route في البيانات التي تعتمد على الطلب. وأكثر الأماكن شيوعًا لهذه الاستدعاءات هي الـ controllers والـ actions:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\Post</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Head</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -229,7 +229,7 @@
 <span class="line"></span>
 <span class="line"><span class="k0">    return</span><span class="k3"> view</span><span class="k2">(</span><span class="k4">'posts.show'</span><span class="k2">, [</span><span class="k4">'post'</span><span class="k0"> =></span><span class="k2"> $post]);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>تُدمج الاستدعاءات المتعددة وقت التنفيذ بحسب ترتيب تنفيذها. وفي الحقول ذات القيمة الواحدة مثل العنوان والوصف ورابط canonical وتوجيهات الروبوتات، يكون للاستدعاء اللاحق الأسبقية. أما الحقول القابلة للتكرار فتحتفظ بعدة مدخلات، لكن إضافة المفتاح نفسه مرة أخرى تحدّث المدخل السابق. وفي التابع <code dir="ltr">ogImage</code> يكون الرابط هو المفتاح:</p>
+<p>تُدمج استدعاءات وقت التشغيل المتعددة بحسب ترتيب تنفيذها. وفي الحقول ذات القيمة الواحدة مثل العنوان والوصف ورابط canonical والـ directives الخاصة بالروبوتات، يكون للاستدعاء اللاحق الأسبقية. أما الحقول القابلة للتكرار فتحتفظ بعدة مدخلات، لكن إضافة المفتاح نفسه مرة أخرى تحدّث المدخل السابق. وفي الدالة <code dir="ltr">ogImage</code> يكون الرابط هو المفتاح:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">ogImage</span><span class="k2">(</span><span class="k4">'/images/cover.jpg'</span><span class="k2">, </span><span class="k3">alt</span><span class="k2">: </span><span class="k4">'Draft cover'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">ogImage</span><span class="k2">(</span><span class="k4">'/images/gallery.jpg'</span><span class="k2">, </span><span class="k3">alt</span><span class="k2">: </span><span class="k4">'Gallery image'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">ogImage</span><span class="k2">(</span><span class="k4">'/images/cover.jpg'</span><span class="k2">, </span><span class="k3">alt</span><span class="k2">: </span><span class="k4">'Final cover'</span><span class="k2">, </span><span class="k3">width</span><span class="k2">: </span><span class="k1">1200</span><span class="k2">, </span><span class="k3">height</span><span class="k2">: </span><span class="k1">630</span><span class="k2">);</span></span></code></pre></div>
@@ -239,13 +239,13 @@
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> property</span><span class="k2">=</span><span class="k4">"og:image:alt"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"Final cover"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> property</span><span class="k2">=</span><span class="k4">"og:image"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"/images/gallery.jpg"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> property</span><span class="k2">=</span><span class="k4">"og:image:alt"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"Gallery image"</span><span class="k2">></span></span></code></pre></div>
-<p>تعمل ملفات وسائط Open Graph (media) الموروثة من قيمك الافتراضية بوصفها قيمة احتياطية. وعندما تعرّف بيانات المسار الوصفية أو بيانات وقت التنفيذ أو بيانات الأخطاء ملفات وسائطها الخاصة من النوع نفسه، تُستبدل ملفات الوسائط الافتراضية بدلًا من دمجها، فتكون لـ<code dir="ltr">og:image</code> الخاصة بالصفحة الأسبقية على الصورة الافتراضية العامة للموقع.</p>
-<p>يمكنك تعريف بيانات وصفية شرطية بأسلوب سلس باستخدام التابعين <code dir="ltr">when</code> و<code dir="ltr">unless</code>:</p>
+<p>تعمل ملفات وسائط Open Graph (media) الموروثة من قيمك الافتراضية بوصفها قيمة احتياطية. وعندما يعرّف الـ metadata الخاص بالـ route أو الـ metadata وقت التشغيل أو الـ metadata الخاص بالأخطاء ملفات وسائط خاصة به من النوع (type) نفسه، تُستبدل ملفات الوسائط الافتراضية بدلًا من دمجها، فتكون لـ <code dir="ltr">og:image</code> الخاصة بالصفحة الأسبقية على الصورة الافتراضية العامة للموقع.</p>
+<p>يمكنك تعريف الـ metadata الشرطي بأسلوب سلس (fluent) باستخدام الدالتين <code dir="ltr">when</code> و<code dir="ltr">unless</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">title</span><span class="k2">($post</span><span class="k0">-></span><span class="k2">title)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">when</span><span class="k2">($post</span><span class="k0">-></span><span class="k3">isDraft</span><span class="k2">(), </span><span class="k0">fn</span><span class="k2"> ($head) => $head</span><span class="k0">-></span><span class="k3">hiddenFromRobots</span><span class="k2">());</span></span></code></pre></div>
 
 <h3 id="error-pages">صفحات الأخطاء<a class="anchor" href="#error-pages" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عادةً ما ينبغي أن تسجّل البيانات الوصفية للأخطاء داخل التابع <code dir="ltr">boot</code> في الصنف <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<p>عادةً ما ينبغي أن تسجّل الـ metadata الخاص بالأخطاء داخل الدالة <code dir="ltr">boot</code> في الصنف <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\ErrorPages</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Head</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -264,7 +264,7 @@
 <span class="line"><span class="k2">        );</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>يقبل التابعان <code dir="ltr">defaults</code> و<code dir="ltr">status</code> أيضًا دالة رد النداء (callback) نفسها الخاصة بالمنشئ السلس المستخدمة في <code dir="ltr">Head::defaults()</code>:</p>
+<p>تقبل الدالتان <code dir="ltr">defaults</code> و<code dir="ltr">status</code> أيضًا الـ callback نفسه الخاص بالمنشئ السلس (fluent) المستخدم في <code dir="ltr">Head::defaults()</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\ErrorPages</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Head</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\HeadBuilder</span><span class="k2">;</span></span>
@@ -274,11 +274,11 @@
 <span class="line"><span class="k0">        -></span><span class="k3">title</span><span class="k2">(</span><span class="k4">'Page Not Found'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">        -></span><span class="k3">description</span><span class="k2">(</span><span class="k4">'The page you are looking for could not be found.'</span><span class="k2">));</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>عندما تُصيَّر استجابة لحالة خطأ مسجَّلة، تكون لتلك البيانات الوصفية الأسبقية على كل الطبقات الأخرى.</p>
-<p>يكتشف Laravel حالة الاستجابة تلقائيًا عند تصيير عرض (view) الخطأ أو عند تنفيذ خطّاف (hook) في مرحلة الاستجابة مثل التابع <code dir="ltr">handleExceptionsUsing()</code> في Inertia. وإذا صيّرت استجابة خطأ داخل دالة رد النداء <code dir="ltr">$exceptions->render()</code>، فاستدعِ <code dir="ltr">Head::status(404)</code> قبل التصيير حتى تُطبَّق البيانات الوصفية للأخطاء.</p>
+<p>عندما تُعرض استجابة (response) لحالة خطأ مسجَّلة، تكون لذلك الـ metadata الأسبقية على كل الطبقات الأخرى.</p>
+<p>يكتشف Laravel حالة الاستجابة تلقائيًا عند عمل render للـ view الخاص بالخطأ أو عند تنفيذ الـ hook الخاص بمرحلة الاستجابة مثل الدالة <code dir="ltr">handleExceptionsUsing()</code> في Inertia. وإذا عملت render لاستجابة خطأ داخل الـ callback <code dir="ltr">$exceptions->render()</code>، فاستدعِ <code dir="ltr">Head::status(404)</code> قبل الـ render حتى يُطبَّق الـ metadata الخاص بالأخطاء.</p>
 
 <h2 id="open-graph"><bdi dir="ltr">Open Graph</bdi><a class="anchor" href="#open-graph" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكنك ضبط خصائص Open Graph باستخدام التابع <code dir="ltr">og</code>. ويمكن إضافة ملفات وسائط Open Graph (media) القابلة للتكرار عبر التوابع ذات المستوى الأعلى، وهي تقبل الوسائط المسمّاة (named arguments) مباشرةً:</p>
+<p>يمكنك ضبط خصائص (property) Open Graph باستخدام الدالة <code dir="ltr">og</code>. ويمكن إضافة ملفات وسائط Open Graph (media) القابلة للتكرار عبر الدوال ذات المستوى الأعلى، وهي تقبل الوسائط (argument) المسمّاة مباشرةً:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\ImageType</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\OgType</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -291,20 +291,20 @@
 <span class="line"><span class="k3">        height</span><span class="k2">: </span><span class="k1">630</span><span class="k2">,</span></span>
 <span class="line"><span class="k3">        type</span><span class="k2">: </span><span class="k1">ImageType</span><span class="k0">::</span><span class="k1">Jpeg</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    );</span></span></code></pre></div>
-<p>تقبل التوابع <code dir="ltr">ogImage</code> و<code dir="ltr">ogVideo</code> و<code dir="ltr">ogAudio</code> رابط URL وسيطًا أول، إضافةً إلى وسائط مسمّاة اختيارية مثل <code dir="ltr">alt</code> و<code dir="ltr">width</code> و<code dir="ltr">height</code> و<code dir="ltr">type</code> و<code dir="ltr">secureUrl</code> حيثما تدعمها مواصفة Open Graph.</p>
-<p>يمكنك تمرير أنواع MIME للصور على هيئة حالات التعداد <code dir="ltr">ImageType</code> في أي موضع تقبل فيه الواجهة البرمجية نوع صورة <code dir="ltr">type</code>، مثل <code dir="ltr">ImageType::Svg</code> و<code dir="ltr">ImageType::Png</code> و<code dir="ltr">ImageType::Jpeg</code> و<code dir="ltr">ImageType::Webp</code>.</p>
-<p>وللحصول على صورة Open Graph واحدة دون سمات أخرى، يمكنك تمرير الوسيط المسمّى <code dir="ltr">image</code> إلى التابع <code dir="ltr">og</code>:</p>
+<p>تقبل الدوال <code dir="ltr">ogImage</code> و<code dir="ltr">ogVideo</code> و<code dir="ltr">ogAudio</code> رابط URL وسيطًا أول، إضافةً إلى وسائط مسمّاة اختيارية مثل <code dir="ltr">alt</code> و<code dir="ltr">width</code> و<code dir="ltr">height</code> و<code dir="ltr">type</code> و<code dir="ltr">secureUrl</code> حيثما تدعمها مواصفة Open Graph.</p>
+<p>يمكنك تمرير أنواع (type) MIME للصور على هيئة حالات الـ enum <code dir="ltr">ImageType</code> في أي موضع يقبل فيه الـ API نوع صورة <code dir="ltr">type</code>، مثل <code dir="ltr">ImageType::Svg</code> و<code dir="ltr">ImageType::Png</code> و<code dir="ltr">ImageType::Jpeg</code> و<code dir="ltr">ImageType::Webp</code>.</p>
+<p>وللحصول على صورة Open Graph واحدة دون سمات (attribute) أخرى، يمكنك تمرير الوسيط المسمّى <code dir="ltr">image</code> إلى الدالة <code dir="ltr">og</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">og</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">    type</span><span class="k2">: </span><span class="k1">OgType</span><span class="k0">::</span><span class="k1">Website</span><span class="k2">,</span></span>
 <span class="line"><span class="k3">    title</span><span class="k2">: $page</span><span class="k0">-></span><span class="k2">title,</span></span>
 <span class="line"><span class="k3">    description</span><span class="k2">: $page</span><span class="k0">-></span><span class="k2">description,</span></span>
 <span class="line"><span class="k3">    image</span><span class="k2">: $page</span><span class="k0">-></span><span class="k2">og_image_url,</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>يكتب الاستدعاءان <code dir="ltr">og(image: ...)</code> و<code dir="ltr">ogImage(...)</code> في قائمة الصور الداخلية نفسها، فاستخدم ما هو أوضح تعبيرًا في موضع الاستدعاء. ويمكنك استخدام التابع <a href="#custom-tags"><code dir="ltr">meta</code></a> لإضافات Open Graph المخصصة مثل خصائص المنتج أو المقال.</p>
+<p>يكتب الاستدعاءان <code dir="ltr">og(image: ...)</code> و<code dir="ltr">ogImage(...)</code> في قائمة الصور الداخلية نفسها، فاستخدم ما هو أوضح تعبيرًا في موضع الاستدعاء. ويمكنك استخدام الدالة <a href="#custom-tags"><code dir="ltr">meta</code></a> لإضافات Open Graph المخصصة مثل خصائص المنتج أو المقال.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
 <p>يملأ <code dir="ltr">title</code> و<code dir="ltr">description</code> الخاصان بالمستند تلقائيًا قيمتي <code dir="ltr">og:title</code> و<code dir="ltr">og:description</code> إذا كانتا غير موجودتين.</p>
 </div>
-<p>عندما تصيّر صفحة وسوم Open Graph دون <code dir="ltr">url</code>، يستخدم Laravel Head <a href="#defaults">رابط canonical</a> الخاص بالصفحة قيمةً لـ<code dir="ltr">og:url</code>. ولأن رابط canonical يُحدَّد لكل طلب، يمكنك تسجيل الاثنين معًا في قيمك الافتراضية:</p>
+<p>عندما تعرض صفحة وسوم Open Graph دون <code dir="ltr">url</code>، يستخدم Laravel Head <a href="#defaults">رابط canonical</a> الخاص بالصفحة قيمةً لـ <code dir="ltr">og:url</code>. ولأن رابط canonical يُحدَّد لكل طلب (request)، يمكنك تسجيل الاثنين معًا في قيمك الافتراضية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\OgType</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Head</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\HeadBuilder</span><span class="k2">;</span></span>
@@ -317,10 +317,10 @@
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> property</span><span class="k2">=</span><span class="k4">"og:type"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"website"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> property</span><span class="k2">=</span><span class="k4">"og:site_name"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"Laravel"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> property</span><span class="k2">=</span><span class="k4">"og:url"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"https://example.com/pricing"</span><span class="k2">></span></span></code></pre></div>
-<p>إذا لم يُضبط رابط canonical، يُحذف <code dir="ltr">og:url</code>. وتكون للقيمة <code dir="ltr">url</code> الصريحة الممرَّرة إلى التابع <code dir="ltr">og</code> الأسبقية دائمًا على رابط canonical.</p>
+<p>إذا لم يُضبط رابط canonical، يُحذف <code dir="ltr">og:url</code>. وتكون للقيمة <code dir="ltr">url</code> الصريحة الممرَّرة إلى الدالة <code dir="ltr">og</code> الأسبقية دائمًا على رابط canonical.</p>
 
 <h3 id="twitter-cards">بطاقات X / Twitter<a class="anchor" href="#twitter-cards" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لتصيير بطاقات X / Twitter من العنوان والوصف والصورة نفسها المستخدمة في Open Graph، سجّل <code dir="ltr">twitter()</code> في قيمك الافتراضية:</p>
+<p>لعرض بطاقات X / Twitter من العنوان والوصف والصورة نفسها المستخدمة في Open Graph، سجّل <code dir="ltr">twitter()</code> في قيمك الافتراضية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\TwitterCard</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Head</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\HeadBuilder</span><span class="k2">;</span></span>
@@ -328,11 +328,11 @@
 <span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">defaults</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">HeadBuilder</span><span class="k2"> $head) => $head</span><span class="k0">-></span><span class="k3">twitter</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">    card</span><span class="k2">: </span><span class="k1">TwitterCard</span><span class="k0">::</span><span class="k1">SummaryWithLargeImage</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">));</span></span></code></pre></div>
-<p>ثم اضبط البيانات الوصفية على مستوى الصفحة:</p>
+<p>ثم اضبط الـ metadata على مستوى الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">title</span><span class="k2">(</span><span class="k4">'Introducing Laravel Head'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">description</span><span class="k2">(</span><span class="k4">'A fluent API for Laravel document head metadata.'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">ogImage</span><span class="k2">(</span><span class="k4">'https://example.com/social.jpg'</span><span class="k2">, </span><span class="k3">alt</span><span class="k2">: </span><span class="k4">'Introducing Laravel Head'</span><span class="k2">);</span></span></code></pre></div>
-<p>يصيّر هذا وسوم Twitter المطابقة:</p>
+<p>يعرض هذا وسوم Twitter المطابقة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> name</span><span class="k2">=</span><span class="k4">"twitter:card"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"summary_large_image"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> name</span><span class="k2">=</span><span class="k4">"twitter:title"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"Introducing Laravel Head"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> name</span><span class="k2">=</span><span class="k4">"twitter:description"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"A fluent API for Laravel document head metadata."</span><span class="k2">></span></span>
@@ -341,24 +341,24 @@
 <p>ويمكنك تخصيص صفحات بعينها بقيم Twitter صريحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">twitter</span><span class="k2">(</span><span class="k3">title</span><span class="k2">: $post</span><span class="k0">-></span><span class="k2">social_title)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">twitterImage</span><span class="k2">($post</span><span class="k0">-></span><span class="k2">social_image_url, </span><span class="k3">alt</span><span class="k2">: $post</span><span class="k0">-></span><span class="k2">title);</span></span></code></pre></div>
-<p>تقبل البيانات الوصفية للمسار <code dir="ltr">twitter</code> و<code dir="ltr">twitterImage</code>.</p>
+<p>يقبل الـ metadata الخاص بالـ route <code dir="ltr">twitter</code> و<code dir="ltr">twitterImage</code>.</p>
 
 <h2 id="theme-colors">ألوان المظهر<a class="anchor" href="#theme-colors" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكنك ضبط ألوان المظهر (theme colors) على المستوى العام، أو لكل مسار، أو وقت التنفيذ:</p>
+<p>يمكنك ضبط ألوان المظهر (theme colors) على المستوى العام، أو لكل route، أو وقت التشغيل (runtime):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">themeColor</span><span class="k2">(</span><span class="k4">'#0f172a'</span><span class="k2">);</span></span></code></pre></div>
-<p>يصيّر هذا وسم <code dir="ltr">&lt;meta name="theme-color"></code>. ولألوان المظهر الخاصة بوسائط عرض معينة (media)، يمكنك استخدام التعداد <code dir="ltr">Media</code>:</p>
+<p>يعرض هذا وسم <code dir="ltr">&lt;meta name="theme-color"></code>. ولألوان المظهر الخاصة بوسائط عرض معينة (media)، يمكنك استخدام الـ enum <code dir="ltr">Media</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\Media</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">themeColor</span><span class="k2">(</span><span class="k4">'#ffffff'</span><span class="k2">, </span><span class="k3">media</span><span class="k2">: </span><span class="k1">Media</span><span class="k0">::</span><span class="k1">Light</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">themeColor</span><span class="k2">(</span><span class="k4">'#111827'</span><span class="k2">, </span><span class="k3">media</span><span class="k2">: </span><span class="k1">Media</span><span class="k0">::</span><span class="k1">Dark</span><span class="k2">);</span></span></code></pre></div>
-<p>يتضمن التعداد <code dir="ltr">Media</code> أيضًا <code dir="ltr">Portrait</code> و<code dir="ltr">Landscape</code>. ويقبل الوسيط <code dir="ltr">media</code> كذلك سلسلة استعلام وسائط (media query) مخصصة.</p>
-<p>تدعم البيانات الوصفية للمسار لون مظهر واحدًا عبر المفتاح <code dir="ltr">camelCase</code> نفسه:</p>
+<p>يتضمن الـ enum <code dir="ltr">Media</code> أيضًا <code dir="ltr">Portrait</code> و<code dir="ltr">Landscape</code>. ويقبل الوسيط (argument) <code dir="ltr">media</code> كذلك سلسلة نصية (string) مخصصة من نوع media query.</p>
+<p>يدعم الـ metadata الخاص بالـ route لون مظهر واحدًا عبر المفتاح <code dir="ltr">camelCase</code> نفسه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Route</span><span class="k0">::</span><span class="k3">view</span><span class="k2">(</span><span class="k4">'/dashboard'</span><span class="k2">, </span><span class="k4">'dashboard'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">withHead</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">    themeColor</span><span class="k2">: </span><span class="k4">'#0f172a'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
-<h2 id="app-metadata-and-icons">بيانات التطبيق الوصفية والأيقونات<a class="anchor" href="#app-metadata-and-icons" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يتضمن Laravel Head توابع للبيانات الوصفية الشائعة للمتصفح والتطبيق:</p>
+<h2 id="app-metadata-and-icons">الـ metadata الخاص بالتطبيق والأيقونات<a class="anchor" href="#app-metadata-and-icons" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يتضمن Laravel Head دوال للـ metadata الشائع الخاص بالمتصفح والتطبيق:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\ImageType</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\Media</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -375,8 +375,8 @@
 <span class="line"><span class="k0">    -></span><span class="k3">appleTouchStartupImage</span><span class="k2">(</span><span class="k4">'/launch.png'</span><span class="k2">, </span><span class="k3">media</span><span class="k2">: </span><span class="k1">Media</span><span class="k0">::</span><span class="k1">Portrait</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">maskIcon</span><span class="k2">(</span><span class="k4">'/safari-pinned-tab.svg'</span><span class="k2">, </span><span class="k3">color</span><span class="k2">: </span><span class="k4">'#111827'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">manifest</span><span class="k2">(</span><span class="k4">'/site.webmanifest'</span><span class="k2">);</span></span></code></pre></div>
-<p>التابع <code dir="ltr">favicon</code> اسم مستعار للتابع <code dir="ltr">icon</code>، ويقبل وسائط <code dir="ltr">type</code> و<code dir="ltr">sizes</code> و<code dir="ltr">media</code> نفسها.</p>
-<p>تستخدم البيانات الوصفية للمسار الأسماء نفسها:</p>
+<p>الدالة <code dir="ltr">favicon</code> اسم مستعار (alias) للدالة <code dir="ltr">icon</code>، وتقبل الوسائط (argument) <code dir="ltr">type</code> و<code dir="ltr">sizes</code> و<code dir="ltr">media</code> نفسها.</p>
+<p>يستخدم الـ metadata الخاص بالـ route الأسماء نفسها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\ImageType</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\Media</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -396,7 +396,7 @@
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
 <h2 id="progressive-web-apps">تطبيقات الويب التقدمية<a class="anchor" href="#progressive-web-apps" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يضبط التابع <code dir="ltr">pwa</code> وسوم <code dir="ltr">&lt;head></code> الشائعة في المستند اللازمة لتطبيق ويب قابل للتثبيت:</p>
+<p>تضبط الدالة <code dir="ltr">pwa</code> وسوم <code dir="ltr">&lt;head></code> الشائعة في المستند اللازمة لتطبيق ويب قابل للتثبيت:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">pwa</span><span class="k2">(</span></span>
 <span class="line"><span class="k3">    name</span><span class="k2">: </span><span class="k4">'Laravel'</span><span class="k2">,</span></span>
 <span class="line"><span class="k3">    manifest</span><span class="k2">: </span><span class="k4">'/site.webmanifest'</span><span class="k2">,</span></span>
@@ -404,11 +404,11 @@
 <span class="line"><span class="k3">    appleTouchIcon</span><span class="k2">: </span><span class="k4">'/apple-touch-icon.png'</span><span class="k2">,</span></span>
 <span class="line"><span class="k3">    appleWebAppStatusBarStyle</span><span class="k2">: </span><span class="k4">'black'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>يصيّر هذا اسم التطبيق، ورابط بيان تطبيق الويب (web application manifest)، والبيانات الوصفية الخاصة بوضع التشغيل المستقل في iOS. ويُصيَّر أيضًا لون المظهر، ونمط شريط الحالة في Apple، وأيقونة اللمس في Apple، إذا وُفّرت. أما إنشاء بيان تطبيق الويب وتسجيل service worker فيبقيان من مسؤولية تطبيقك.</p>
-<p>يمكنك استخدام التابع <code dir="ltr">pwa</code> في القيم الافتراضية أو في البيانات الوصفية وقت التنفيذ. وتدعم البيانات الوصفية للمسار الخصائص المفردة الموضحة أعلاه.</p>
+<p>يعرض هذا اسم التطبيق، ورابط بيان تطبيق الويب (web application manifest)، والـ metadata الخاص بوضع التشغيل المستقل في iOS. ويُعرض أيضًا لون المظهر، ونمط شريط الحالة في Apple، وأيقونة اللمس في Apple، إذا وُفّرت. أما إنشاء بيان تطبيق الويب وتسجيل service worker فيبقيان من مسؤولية تطبيقك.</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">pwa</code> في القيم الافتراضية أو في الـ metadata وقت التشغيل (runtime). ويدعم الـ metadata الخاص بالـ route الخصائص (property) المفردة الموضحة أعلاه.</p>
 
 <h2 id="performance-and-discovery">الأداء والاكتشاف<a class="anchor" href="#performance-and-discovery" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يصيّر Laravel Head تلميحات الأداء، وروابط التقسيم إلى صفحات، وبدائل اللغات المحلية (locale alternates)، وروابط اكتشاف الخلاصات (feeds):</p>
+<p>يعرض Laravel Head تلميحات الأداء، وروابط الـ pagination، وبدائل اللغات المحلية (locale)، وروابط اكتشاف الخلاصات (feeds):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">preload</span><span class="k2">(</span><span class="k3">asset</span><span class="k2">(</span><span class="k4">'fonts/inter.woff2'</span><span class="k2">), </span><span class="k3">as</span><span class="k2">: </span><span class="k4">'font'</span><span class="k2">, </span><span class="k3">crossorigin</span><span class="k2">: </span><span class="k1">true</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">prefetch</span><span class="k2">(</span><span class="k3">asset</span><span class="k2">(</span><span class="k4">'images/next.webp'</span><span class="k2">))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">preconnect</span><span class="k2">(</span><span class="k4">'https://cdn.example.com'</span><span class="k2">)</span></span>
@@ -421,15 +421,15 @@
 <span class="line"><span class="k2">    ])</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">feed</span><span class="k2">(</span><span class="k4">'/feed'</span><span class="k2">, </span><span class="k3">title</span><span class="k2">: </span><span class="k4">'Laravel RSS'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">feed</span><span class="k2">(</span><span class="k4">'/feed.atom'</span><span class="k2">, </span><span class="k3">type</span><span class="k2">: </span><span class="k4">'atom'</span><span class="k2">, </span><span class="k3">title</span><span class="k2">: </span><span class="k4">'Laravel Atom'</span><span class="k2">);</span></span></code></pre></div>
-<p>في الأصول المحلية، يحدّد التابعان <code dir="ltr">preloadAsset()</code> و<code dir="ltr">prefetchAsset()</code> الرابط عبر الدالة المساعدة <code dir="ltr">asset()</code>، ويكتشفان السمة <code dir="ltr">as</code> من امتداد الملف. وتتضمن عمليات التحميل المسبق للخطوط السمة <code dir="ltr">crossorigin</code> تلقائيًا، وهي مطلوبة بموجب مواصفة التحميل المسبق حتى للخطوط من المصدر نفسه:</p>
+<p>في الأصول المحلية، تحدّد الدالتان <code dir="ltr">preloadAsset()</code> و<code dir="ltr">prefetchAsset()</code> الرابط عبر الـ helper <code dir="ltr">asset()</code>، وتكتشفان السمة <code dir="ltr">as</code> من امتداد الملف. وتتضمن عمليات التحميل المسبق للخطوط السمة <code dir="ltr">crossorigin</code> تلقائيًا، وهي مطلوبة بموجب مواصفة التحميل المسبق حتى للخطوط من المصدر نفسه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">preloadAsset</span><span class="k2">(</span><span class="k4">'fonts/inter.woff2'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">prefetchAsset</span><span class="k2">(</span><span class="k4">'images/next.webp'</span><span class="k2">);</span></span></code></pre></div>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">link</span><span class="k3"> rel</span><span class="k2">=</span><span class="k4">"preload"</span><span class="k3"> href</span><span class="k2">=</span><span class="k4">"https://example.com/fonts/inter.woff2"</span><span class="k3"> as</span><span class="k2">=</span><span class="k4">"font"</span><span class="k3"> crossorigin</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">link</span><span class="k3"> rel</span><span class="k2">=</span><span class="k4">"prefetch"</span><span class="k3"> href</span><span class="k2">=</span><span class="k4">"https://example.com/images/next.webp"</span><span class="k3"> as</span><span class="k2">=</span><span class="k4">"image"</span><span class="k2">></span></span></code></pre></div>
-<p>يمكنك تمرير <code dir="ltr">as</code> صراحةً لتجاوز الاكتشاف. وسيرمي التابع <code dir="ltr">preloadAsset</code> استثناءً عندما يتعذر اكتشاف السمة <code dir="ltr">as</code> من الامتداد، لأن المتصفحات تتجاهل التحميل المسبق الذي لا يحمل هذه السمة؛ أما التابع <code dir="ltr">prefetchAsset</code> فيكتفي بعدم إدراجها.</p>
+<p>يمكنك تمرير <code dir="ltr">as</code> صراحةً لتجاوز (override) الاكتشاف. وسترمي الدالة <code dir="ltr">preloadAsset</code> استثناءً (exception) عندما يتعذر اكتشاف السمة <code dir="ltr">as</code> من الامتداد، لأن المتصفحات تتجاهل التحميل المسبق الذي لا يحمل هذه السمة (attribute)؛ أما الدالة <code dir="ltr">prefetchAsset</code> فتكتفي بعدم إدراجها.</p>
 
 <h2 id="custom-tags">الوسوم المخصصة<a class="anchor" href="#custom-tags" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>للوسوم التي لا يوجد لها تابع مخصص، استخدم <code dir="ltr">meta()</code> و<code dir="ltr">link()</code>:</p>
+<p>للوسوم التي لا توجد لها دالة مخصصة، استخدم <code dir="ltr">meta()</code> و<code dir="ltr">link()</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">meta</span><span class="k2">(</span><span class="k4">'format-detection'</span><span class="k2">, </span><span class="k4">'telephone=no'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">meta</span><span class="k2">(</span><span class="k4">'article:author'</span><span class="k2">, $post</span><span class="k0">-></span><span class="k2">author</span><span class="k0">-></span><span class="k2">name)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">link</span><span class="k2">(</span><span class="k4">'search'</span><span class="k2">, </span><span class="k4">'/opensearch.xml'</span><span class="k2">, [</span></span>
@@ -437,20 +437,20 @@
 <span class="line"><span class="k4">        'title'</span><span class="k0"> =></span><span class="k4"> 'Laravel Search'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ])</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">link</span><span class="k2">(</span><span class="k4">'me'</span><span class="k2">, </span><span class="k4">'https://social.example.com/@laravel'</span><span class="k2">);</span></span></code></pre></div>
-<p>يمكنك إضافة استعلام وسائط إلى وسم meta عندما ينبغي أن يطبّق المتصفح الوسم فقط عند تحقق شروط معينة:</p>
+<p>يمكنك إضافة media query إلى وسم meta عندما ينبغي أن يطبّق المتصفح الوسم فقط عند تحقق شروط معينة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\Media</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">meta</span><span class="k2">(</span><span class="k4">'theme-color'</span><span class="k2">, </span><span class="k4">'#ffffff'</span><span class="k2">, </span><span class="k3">media</span><span class="k2">: </span><span class="k1">Media</span><span class="k0">::</span><span class="k1">Light</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">meta</span><span class="k2">(</span><span class="k4">'theme-color'</span><span class="k2">, </span><span class="k4">'#111827'</span><span class="k2">, </span><span class="k3">media</span><span class="k2">: </span><span class="k1">Media</span><span class="k0">::</span><span class="k1">Dark</span><span class="k2">);</span></span></code></pre></div>
-<p>يستخدم التابع <code dir="ltr">meta</code> السمة <code dir="ltr">name</code> لوسوم meta العادية. أما مع المفاتيح التي تستخدم عادةً السمة <code dir="ltr">property</code>، مثل Open Graph (<code dir="ltr">og:</code>) أو بيانات المقال الوصفية (<code dir="ltr">article:</code>)، فينتقل التابع إلى هذه السمة تلقائيًا:</p>
+<p>تستخدم الدالة <code dir="ltr">meta</code> السمة <code dir="ltr">name</code> لوسوم meta العادية. أما مع المفاتيح التي تستخدم عادةً السمة <code dir="ltr">property</code>، مثل Open Graph (<code dir="ltr">og:</code>) أو الـ metadata الخاص بالمقال (<code dir="ltr">article:</code>)، فتنتقل الدالة إلى هذه السمة (attribute) تلقائيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">meta</span><span class="k2">(</span><span class="k4">'description'</span><span class="k2">, </span><span class="k4">'About Laravel'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">meta</span><span class="k2">(</span><span class="k4">'og:title'</span><span class="k2">, </span><span class="k4">'About Laravel'</span><span class="k2">);</span></span></code></pre></div>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> name</span><span class="k2">=</span><span class="k4">"description"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"About Laravel"</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">meta</span><span class="k3"> property</span><span class="k2">=</span><span class="k4">"og:title"</span><span class="k3"> content</span><span class="k2">=</span><span class="k4">"About Laravel"</span><span class="k2">></span></span></code></pre></div>
 <p>يمكنك تمرير <code dir="ltr">property: true</code> أو <code dir="ltr">property: false</code> لاختيار إحدى السمتين صراحةً.</p>
 
-<h2 id="schemas">المخططات<a class="anchor" href="#schemas" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>تغطي منشئات المخططات (schemas) المضمَّنة أنواع JSON-LD الشائعة:</p>
+<h2 id="schemas">الـ schemas<a class="anchor" href="#schemas" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>تغطي منشئات الـ schemas المضمَّنة أنواع (type) JSON-LD الشائعة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Enums\OfferAvailability</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Schema</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -464,11 +464,11 @@
 <span class="line"><span class="k0">                -></span><span class="k3">availability</span><span class="k2">(</span><span class="k1">OfferAvailability</span><span class="k0">::</span><span class="k1">InStock</span><span class="k2">)</span></span>
 <span class="line"><span class="k2">        )</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>توابع المصنع المضمَّنة هي <code dir="ltr">article</code> و<code dir="ltr">blogPosting</code> و<code dir="ltr">product</code> و<code dir="ltr">offer</code> و<code dir="ltr">brand</code> و<code dir="ltr">breadcrumbs</code> و<code dir="ltr">faq</code> و<code dir="ltr">organization</code> و<code dir="ltr">person</code> و<code dir="ltr">webPage</code> و<code dir="ltr">webSite</code>. وأي تابع مصنع غير معروف ينشئ كائن مخطط عامًا، فيمكنك مع ذلك التعبير عن أنواع schema.org المخصصة.</p>
-<p>عندما تكون بيانات مخطط JSON-LD غير صالحة، يرمي Laravel Head استثناءً في البيئات غير الإنتاجية، ويسجّل تحذيرًا في بيئة الإنتاج.</p>
+<p>دوال الـ factory المضمَّنة هي <code dir="ltr">article</code> و<code dir="ltr">blogPosting</code> و<code dir="ltr">product</code> و<code dir="ltr">offer</code> و<code dir="ltr">brand</code> و<code dir="ltr">breadcrumbs</code> و<code dir="ltr">faq</code> و<code dir="ltr">organization</code> و<code dir="ltr">person</code> و<code dir="ltr">webPage</code> و<code dir="ltr">webSite</code>. وأي دالة factory غير معروفة تنشئ كائن (object) schema عامًا، فيمكنك مع ذلك التعبير عن أنواع schema.org المخصصة.</p>
+<p>عندما تكون بيانات الـ schema الخاص بـ JSON-LD غير صالحة، يرمي Laravel Head استثناءً (exception) في البيئات غير الإنتاجية، ويسجّل تحذيرًا في بيئة الإنتاج.</p>
 
-<h3 id="breadcrumbs">مسارات التنقل (Breadcrumbs)<a class="anchor" href="#breadcrumbs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن إضافة عناصر مسار التنقل واحدًا واحدًا أو دفعة واحدة. وتُسند المواضع تلقائيًا بحسب ترتيب إضافة العناصر:</p>
+<h3 id="breadcrumbs">مسارات التنقل<a class="anchor" href="#breadcrumbs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكن إضافة عناصر مسار التنقل (breadcrumb) واحدًا واحدًا أو دفعة واحدة. وتُسند المواضع تلقائيًا بحسب ترتيب إضافة العناصر:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">schema</span><span class="k2">(</span></span>
 <span class="line"><span class="k1">    Schema</span><span class="k0">::</span><span class="k3">breadcrumbs</span><span class="k2">()</span><span class="k0">-></span><span class="k3">items</span><span class="k2">([</span></span>
 <span class="line"><span class="k4">        'Home'</span><span class="k0"> =></span><span class="k3"> route</span><span class="k2">(</span><span class="k4">'home'</span><span class="k2">),</span></span>
@@ -476,13 +476,13 @@
 <span class="line"><span class="k4">        'Shoes'</span><span class="k0"> =></span><span class="k3"> route</span><span class="k2">(</span><span class="k4">'shop.category'</span><span class="k2">, </span><span class="k4">'shoes'</span><span class="k2">),</span></span>
 <span class="line"><span class="k2">    ])</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
-<p>يمكنك استخدام التابع <code dir="ltr">item</code> لإلحاق عنصر واحد من مسار التنقل:</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">item</code> لإلحاق عنصر واحد من مسار التنقل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Schema</span><span class="k0">::</span><span class="k3">breadcrumbs</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">item</span><span class="k2">(</span><span class="k4">'Home'</span><span class="k2">, </span><span class="k3">route</span><span class="k2">(</span><span class="k4">'home'</span><span class="k2">))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">item</span><span class="k2">(</span><span class="k4">'Shop'</span><span class="k2">, </span><span class="k3">route</span><span class="k2">(</span><span class="k4">'shop.index'</span><span class="k2">));</span></span></code></pre></div>
 
 <h3 id="faqs">الأسئلة الشائعة<a class="anchor" href="#faqs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تتبع مدخلات الأسئلة الشائعة النمط نفسه. يمكنك إضافتها واحدة تلو الأخرى باستخدام التابع <code dir="ltr">question</code>، أو دفعة واحدة باستخدام التابع <code dir="ltr">questions</code>:</p>
+<p>تتبع مدخلات الأسئلة الشائعة النمط نفسه. يمكنك إضافتها واحدة تلو الأخرى باستخدام الدالة <code dir="ltr">question</code>، أو دفعة واحدة باستخدام الدالة <code dir="ltr">questions</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Head</span><span class="k0">::</span><span class="k3">schema</span><span class="k2">(</span></span>
 <span class="line"><span class="k1">    Schema</span><span class="k0">::</span><span class="k3">faq</span><span class="k2">()</span><span class="k0">-></span><span class="k3">questions</span><span class="k2">([</span></span>
 <span class="line"><span class="k4">        'What is Laravel Head?'</span><span class="k0"> =></span><span class="k4"> 'A fluent API for managing the document head.'</span><span class="k2">,</span></span>
@@ -490,8 +490,8 @@
 <span class="line"><span class="k2">    ])</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="custom-schemas">المخططات المخصصة<a class="anchor" href="#custom-schemas" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك تسجيل أنواع مخططات مخصصة صراحةً:</p>
+<h3 id="custom-schemas">الـ schemas المخصصة<a class="anchor" href="#custom-schemas" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك تسجيل أنواع (type) schema مخصصة صراحةً:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> DateTimeInterface</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Schema</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Schema\SchemaObject</span><span class="k2">;</span></span>
@@ -519,20 +519,20 @@
 <span class="line"><span class="k0">        -></span><span class="k3">datePosted</span><span class="k2">(</span><span class="k3">now</span><span class="k2">())</span></span>
 <span class="line"><span class="k2">);</span></span></code></pre></div>
 
-<h2 id="rendering">التصيير<a class="anchor" href="#rendering" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يحوّل Laravel Head البيانات الوصفية للصفحة إلى وسوم للاستجابة الحالية. وتعتمد طريقة تصيير هذه الوسوم على حزمة التقنيات التي يستخدمها تطبيقك.</p>
-<p>يعتمد التوجيه (directive) <code dir="ltr">@head</code> والعناصر المصيَّرة التي يشاركها Laravel Head مع Inertia عبر الخاصية <code dir="ltr">head</code> على مصيّر HTML. أما <code dir="ltr">Head::toArray()</code> فيعتمد على مصيّر المصفوفات، وهو مخصص للتطبيقات التي تحتاج إلى البيانات الوصفية النهائية في صورة بيانات منظَّمة.</p>
+<h2 id="rendering">الـ rendering<a class="anchor" href="#rendering" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يحوّل Laravel Head الـ metadata الخاص بالصفحة إلى وسوم للاستجابة (response) الحالية. وتعتمد طريقة عرض هذه الوسوم على حزمة التقنيات التي يستخدمها تطبيقك.</p>
+<p>يشغّل الـ renderer الخاص بـ HTML الـ directive <code dir="ltr">@head</code> والعناصر المعروضة التي يشاركها Laravel Head مع Inertia عبر الـ prop <code dir="ltr">head</code>. ويشغّل الـ renderer الخاص بالمصفوفات (array) الدالة <code dir="ltr">Head::toArray()</code> للتطبيقات التي تحتاج إلى الـ metadata النهائي في صورة بيانات منظَّمة.</p>
 
 <h3 id="blade"><bdi dir="ltr">Blade</bdi><a class="anchor" href="#blade" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>صيّر الوسوم المتراكمة داخل <code dir="ltr">&lt;head></code> في تخطيطك باستخدام التوجيه <code dir="ltr">@head</code>:</p>
+<p>اعمل render للوسوم المتراكمة داخل <code dir="ltr">&lt;head></code> في الـ layout باستخدام الـ directive <code dir="ltr">@head</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">head</span><span class="k2">></span></span>
 <span class="line"><span class="k2">    &#x3C;</span><span class="k6">meta</span><span class="k3"> charset</span><span class="k2">=</span><span class="k4">"utf-8"</span><span class="k2">></span></span>
 <span class="line"><span class="k3">    @head</span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">head</span><span class="k2">></span></span></code></pre></div>
-<p>يصيّر التوجيه <code dir="ltr">@head</code> بصورة متزامنة (synchronous)، لذلك ينبغي أن تعرّف البيانات الوصفية للصفحة قبل تصيير التخطيط.</p>
+<p>يعرض الـ directive <code dir="ltr">@head</code> الوسوم بصورة متزامنة (synchronous)، لذلك ينبغي أن تعرّف الـ metadata الخاص بالصفحة قبل عمل render للـ layout.</p>
 
 <h3 id="livewire"><bdi dir="ltr">Livewire</bdi><a class="anchor" href="#livewire" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تستخدم تطبيقات Livewire التوجيه <code dir="ltr">@head</code> نفسه في تخطيط المستند:</p>
+<p>تستخدم تطبيقات Livewire الـ directive <code dir="ltr">@head</code> نفسه في الـ layout الخاص بالمستند:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">head</span><span class="k2">></span></span>
 <span class="line"><span class="k3">    @head</span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">head</span><span class="k2">></span></span>
@@ -542,10 +542,10 @@
 <span class="line"></span>
 <span class="line"><span class="k0">    @livewireScripts</span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">body</span><span class="k2">></span></span></code></pre></div>
-<p>لا يلزم أي إعداد خاص بـLivewire. تُحدَّد البيانات الوصفية في Laravel Head لكل طلب، ويقتصر نطاق الكائن الذي يحدّدها (resolver) على الطلب الواحد. ولذلك يجلب كل انتقال عبر <code dir="ltr">wire:navigate</code> مستندًا جديدًا يعكس ناتج <code dir="ltr">@head</code> فيه البيانات الوصفية لمسار الوجهة. وتتلقى الصفحات التي يُنتقل إليها باستخدام <code dir="ltr">wire:navigate</code> البيانات الوصفية المناسبة للمسار ووقت التنفيذ والأخطاء دون الحاجة إلى شيفرة head على مستوى المكوّن.</p>
+<p>لا يلزم أي إعداد خاص بـ Livewire. يُحدَّد الـ metadata في Laravel Head لكل طلب (request)، ويقتصر الـ scope الخاص بالكائن (object) الذي يحدّده (resolver) على الطلب الواحد. ولذلك يجلب كل انتقال عبر <code dir="ltr">wire:navigate</code> مستندًا جديدًا يعكس ناتج <code dir="ltr">@head</code> فيه الـ metadata الخاص بالـ route الوجهة. وتتلقى الصفحات التي يُنتقل إليها باستخدام <code dir="ltr">wire:navigate</code> الـ metadata المناسب للـ route ولوقت التشغيل (runtime) وللأخطاء دون الحاجة إلى شيفرة head على مستوى الـ component.</p>
 
 <h3 id="inertia"><bdi dir="ltr">Inertia</bdi><a class="anchor" href="#inertia" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>استخدم التوجيه <code dir="ltr">@head</code> نفسه في القالب الجذري لتطبيق Inertia، إلى جانب مكوّنات Inertia نفسه:</p>
+<p>استخدم الـ directive <code dir="ltr">@head</code> نفسه في الـ root template لتطبيق Inertia، إلى جانب الـ components الخاصة بـ Inertia نفسه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">&#x3C;</span><span class="k6">html</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">head</span><span class="k2">></span></span>
 <span class="line"><span class="k2">    &#x3C;</span><span class="k6">meta</span><span class="k3"> charset</span><span class="k2">=</span><span class="k4">"utf-8"</span><span class="k2">></span></span>
@@ -559,7 +559,7 @@
 <span class="line"><span class="k2">    &#x3C;</span><span class="k6">x-inertia::app</span><span class="k2"> /></span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">body</span><span class="k2">></span></span>
 <span class="line"><span class="k2">&#x3C;/</span><span class="k6">html</span><span class="k2">></span></span></code></pre></div>
-<p>عندما يكون Inertia مثبّتًا، يشارك Laravel Head تلقائيًا قسم head الذي تديره الصفحة على هيئة مصفوفة من سلاسل نصية لعناصر مصيَّرة، تحت الخاصية <code dir="ltr">head</code> في كل كائن صفحة:</p>
+<p>عندما يكون Inertia مثبّتًا، يشارك Laravel Head تلقائيًا قسم head الذي تديره الصفحة على هيئة مصفوفة (array) من سلاسل نصية (string) لعناصر معروضة، تحت الـ prop <code dir="ltr">head</code> في كل كائن (object) صفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    "props"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">        "head"</span><span class="k2">: [</span></span>
@@ -573,23 +573,23 @@
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">    serverHead: </span><span class="k1">true</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>لكل عنصر تديره الصفحة مفتاح <code dir="ltr">data-inertia</code> ثابت. يصيّر التوجيه <code dir="ltr">@head</code> المستند الأولي، ثم يتبنّى Inertia هذه العناصر ويُبقيها متزامنة أثناء الزيارات العادية، و<a href="https://inertiajs.com/docs/v3/the-basics/instant-visits">الزيارات الفورية</a>، والتنقل للخلف وللأمام. وتكون العناصر موجودة في استجابة HTML الأولية، فيمكن لزواحف محركات البحث وروبوتات معاينة الروابط قراءتها دون تنفيذ JavaScript. ولا حاجة إلى مكوّن <code dir="ltr">&lt;Head></code> من جهة العميل.</p>
-<p>يعمل هذا مع <a href="https://inertiajs.com/docs/v3/advanced/server-side-rendering">التصيير من جهة الخادم (SSR)</a> أو بدونه. وإذا كان لتطبيقك نقطة دخول SSR منفصلة، ففعّل <code dir="ltr">serverHead</code> هناك أيضًا. ويزيل Laravel Head تلقائيًا تكرار العناصر التي تديرها الصفحة بين <code dir="ltr">@head</code> و<code dir="ltr">&lt;x-inertia::head /></code>، بغض النظر عن ترتيبها، مع الحفاظ على عناصر head الأخرى التي ينتجها SSR في JavaScript.</p>
+<p>لكل عنصر تديره الصفحة مفتاح <code dir="ltr">data-inertia</code> ثابت. يعرض الـ directive <code dir="ltr">@head</code> المستند الأولي، ثم يتبنّى Inertia هذه العناصر ويُبقيها متزامنة أثناء الزيارات العادية، و<a href="https://inertiajs.com/docs/v3/the-basics/instant-visits">الزيارات الفورية</a>، والتنقل للخلف وللأمام. وتكون العناصر موجودة في استجابة (response) HTML الأولية، فيمكن لزواحف محركات البحث وروبوتات معاينة الروابط قراءتها دون تنفيذ JavaScript. ولا حاجة إلى الـ component <code dir="ltr">&lt;Head></code> من جهة العميل (client).</p>
+<p>يعمل هذا مع <a href="https://inertiajs.com/docs/v3/advanced/server-side-rendering">الـ server-side rendering (SSR)</a> أو بدونه. وإذا كان لتطبيقك نقطة دخول SSR منفصلة، ففعّل <code dir="ltr">serverHead</code> هناك أيضًا. ويزيل Laravel Head تلقائيًا تكرار العناصر التي تديرها الصفحة بين <code dir="ltr">@head</code> و<code dir="ltr">&lt;x-inertia::head /></code>، بغض النظر عن ترتيبها، مع الحفاظ على عناصر head الأخرى التي ينتجها SSR في JavaScript.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>عند إضافة Laravel Head إلى تطبيق Inertia قائم، أزل أي دوال رد نداء (callbacks) خاصة بالعنوان من <code dir="ltr">resources/js/app.tsx</code> و<code dir="ltr">resources/js/ssr.tsx</code> حتى يتمكن Laravel Head من إدارة عنوان المستند النهائي، وانقل الوسوم التي يديرها <a href="https://inertiajs.com/docs/v3/the-basics/title-and-meta">مكوّن <code dir="ltr">&lt;Head></code></a> في Inertia إلى Laravel Head كي لا يعرّف الاثنان العنصر نفسه.</p>
+<p>عند إضافة Laravel Head إلى تطبيق Inertia قائم، أزل أي callbacks خاصة بالعنوان من <code dir="ltr">resources/js/app.tsx</code> و<code dir="ltr">resources/js/ssr.tsx</code> حتى يتمكن Laravel Head من إدارة عنوان المستند النهائي، وانقل الوسوم التي يديرها <a href="https://inertiajs.com/docs/v3/the-basics/title-and-meta">الـ component <code dir="ltr">&lt;Head></code></a> في Inertia إلى Laravel Head كي لا يعرّف الاثنان العنصر نفسه.</p>
 </div>
-<p>تُحذف الخاصية <code dir="ltr">head</code> من استجابات إعادة التحميل الجزئي، فيحتفظ Inertia بقسم head لآخر صفحة كاملة. وبالمثل تحتفظ الزيارات الفورية بقسم head الحالي حتى تصل الاستجابة المطلوبة في الخلفية. وإذا كان تطبيقك يستخدم الخاصية <code dir="ltr">head</code> بالفعل، فغيّر اسمها في مزوّد خدمة:</p>
+<p>يُحذف الـ prop <code dir="ltr">head</code> من استجابات إعادة التحميل الجزئي، فيحتفظ Inertia بقسم head لآخر صفحة كاملة. وبالمثل تحتفظ الزيارات الفورية بقسم head الحالي حتى تصل الاستجابة المطلوبة في الخلفية. وإذا كان تطبيقك يستخدم الـ prop <code dir="ltr">head</code> بالفعل، فغيّر اسمه في الـ service provider:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Head</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">public</span><span class="k0"> function</span><span class="k3"> boot</span><span class="k2">()</span><span class="k0">:</span><span class="k0"> void</span></span>
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">    Head</span><span class="k0">::</span><span class="k3">inertia</span><span class="k2">(</span><span class="k3">prop</span><span class="k2">: </span><span class="k4">'_head'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>ثم وجّه Inertia إلى الخاصية نفسها باستخدام <code dir="ltr">serverHead: '_head'</code>.</p>
+<p>ثم وجّه Inertia إلى الـ prop نفسه باستخدام <code dir="ltr">serverHead: '_head'</code>.</p>
 
 <h4 id="static-inertia-tags">وسوم Inertia الثابتة<a class="anchor" href="#static-inertia-tags" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>ينبغي أن تُعرَّف معظم الوسوم في القيم الافتراضية أو البيانات الوصفية للمسار أو البيانات الوصفية وقت التنفيذ، حتى يتمكن Laravel Head من تحديد القيمة الصحيحة لكل صفحة. استخدم الوسوم العامة لـInertia (Inertia globals) فقط لوسوم المستند التي تُصيَّر في استجابة HTML الأولى ولا يغيّرها Inertia بقية الجلسة.</p>
-<p>سجّلها في مزوّد خدمة باستخدام <code dir="ltr">Head::inertiaGlobals()</code>:</p>
+<p>ينبغي أن تُعرَّف معظم الوسوم في القيم الافتراضية أو الـ metadata الخاص بالـ route أو الـ metadata وقت التشغيل (runtime)، حتى يتمكن Laravel Head من تحديد القيمة الصحيحة لكل صفحة. استخدم الوسوم العامة الخاصة بـ Inertia (Inertia globals) فقط لوسوم المستند التي تُعرض في استجابة (response) HTML الأولى ولا يغيّرها Inertia بقية الـ session.</p>
+<p>سجّلها في الـ service provider باستخدام <code dir="ltr">Head::inertiaGlobals()</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\Facades\Head</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Head\HeadBuilder</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -601,8 +601,8 @@
 <span class="line"><span class="k0">        -></span><span class="k3">appleTouchIcon</span><span class="k2">(</span><span class="k4">'/apple-touch-icon.png'</span><span class="k2">, </span><span class="k3">sizes</span><span class="k2">: </span><span class="k4">'180x180'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">        -></span><span class="k3">manifest</span><span class="k2">(</span><span class="k4">'/site.webmanifest'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>تُستبعد الوسوم العامة لـInertia من الخاصية <code dir="ltr">head</code>، وتُصيَّر دون سمات الملكية <code dir="ltr">data-inertia</code>، ولا تُحدَّث أبدًا بعد الاستجابة الأولى. وهي مناسبة لتلميحات المتصفح الثابتة مثل viewport ونمط الألوان والأيقونات المصغّرة (favicons) وأيقونات اللمس وملفات البيان (manifests). أما إذا كان الوسم خاصًا بصفحة معينة، أو مهمًا لتحسين محركات البحث، أو قد يُتجاوز لاحقًا، فضعه في <code dir="ltr">defaults</code> أو البيانات الوصفية للمسار أو البيانات الوصفية وقت التنفيذ بدلًا من ذلك.</p>
-<p>يمكن للتطبيقات التي تحتاج إلى البيانات الوصفية النهائية في صورة بيانات منظَّمة بدلًا من الوسوم المصيَّرة استدعاء <code dir="ltr">Head::toArray()</code>. وتتضمن البيانات المُرجَعة العناوين، وقيم Open Graph، ومخططات JSON-LD، وغيرها من البيانات الوصفية النهائية.</p>
+<p>تُستبعد الوسوم العامة الخاصة بـ Inertia من الـ prop <code dir="ltr">head</code>، وتُعرض دون سمات (attribute) الملكية <code dir="ltr">data-inertia</code>، ولا تُحدَّث أبدًا بعد الاستجابة الأولى. وهي مناسبة لتلميحات المتصفح الثابتة مثل viewport ونمط الألوان والأيقونات المصغّرة (favicons) وأيقونات اللمس وملفات البيان (manifests). أما إذا كان الوسم خاصًا بصفحة معينة، أو مهمًا لتحسين محركات البحث، أو قد يُتجاوز (override) لاحقًا، فضعه في <code dir="ltr">defaults</code> أو الـ metadata الخاص بالـ route أو الـ metadata وقت التشغيل بدلًا من ذلك.</p>
+<p>يمكن للتطبيقات التي تحتاج إلى الـ metadata النهائي في صورة بيانات منظَّمة بدلًا من الوسوم المعروضة استدعاء <code dir="ltr">Head::toArray()</code>. وتتضمن البيانات المُرجَعة العناوين، وقيم Open Graph، والـ JSON-LD schemas، وغيرها من الـ metadata النهائي.</p>
 </article>
 <nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/folio/"><small>السابق</small><bdi dir="ltr">Laravel Folio</bdi></a><a class="next" href="/php-docs-ar/docs/homestead/"><small>التالي</small><bdi dir="ltr">Laravel Homestead</bdi></a></nav>
 </main>
@@ -611,11 +611,11 @@
 <li><a href="#installation">التثبيت</a></li>
 <li><a href="#quickstart">بداية سريعة</a></li>
 <li><a href="#resolution-precedence">ترتيب الأولوية</a></li>
-<li><a href="#defining-metadata">تعريف البيانات الوصفية</a>
+<li><a href="#defining-metadata">تعريف الـ metadata</a>
 <ul>
 <li><a href="#defaults">القيم الافتراضية</a></li>
-<li><a href="#route-metadata">البيانات الوصفية للمسارات</a></li>
-<li><a href="#runtime-metadata">البيانات الوصفية وقت التنفيذ</a></li>
+<li><a href="#route-metadata">الـ metadata الخاص بالـ route</a></li>
+<li><a href="#runtime-metadata">الـ metadata وقت التشغيل</a></li>
 <li><a href="#error-pages">صفحات الأخطاء</a></li>
 </ul>
 </li>
@@ -625,18 +625,18 @@
 </ul>
 </li>
 <li><a href="#theme-colors">ألوان المظهر</a></li>
-<li><a href="#app-metadata-and-icons">بيانات التطبيق الوصفية والأيقونات</a></li>
+<li><a href="#app-metadata-and-icons">الـ metadata الخاص بالتطبيق والأيقونات</a></li>
 <li><a href="#progressive-web-apps">تطبيقات الويب التقدمية</a></li>
 <li><a href="#performance-and-discovery">الأداء والاكتشاف</a></li>
 <li><a href="#custom-tags">الوسوم المخصصة</a></li>
-<li><a href="#schemas">المخططات</a>
+<li><a href="#schemas">الـ schemas</a>
 <ul>
-<li><a href="#breadcrumbs">مسارات التنقل (Breadcrumbs)</a></li>
+<li><a href="#breadcrumbs">مسارات التنقل</a></li>
 <li><a href="#faqs">الأسئلة الشائعة</a></li>
-<li><a href="#custom-schemas">المخططات المخصصة</a></li>
+<li><a href="#custom-schemas">الـ schemas المخصصة</a></li>
 </ul>
 </li>
-<li><a href="#rendering">التصيير</a>
+<li><a href="#rendering">الـ rendering</a>
 <ul>
 <li><bdi dir="ltr"><a href="#blade" dir="ltr">Blade</a></bdi></li>
 <li><bdi dir="ltr"><a href="#livewire" dir="ltr">Livewire</a></bdi></li>
@@ -647,7 +647,7 @@
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

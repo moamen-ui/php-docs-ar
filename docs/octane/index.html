@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laravel Octane | توثيق Laravel بالعربية</title>
-<meta name="description" content="يعزّز Laravel Octane أداء تطبيقك تعزيزًا كبيرًا عبر تشغيله على خوادم تطبيقات عالية الأداء، منها FrankenPHP وOpen Swoole وSwoole وRoadRunner. يهيّئ Octane تطبيقك مرة…">
+<meta name="description" content="يعزّز Laravel Octane أداء تطبيقك تعزيزًا كبيرًا عبر تشغيله على خوادم (server) تطبيقات عالية الأداء، منها FrankenPHP وOpen Swoole وSwoole وRoadRunner. يهيّئ Octane تطبيقك…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/octane/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/octane/">
 <meta property="og:title" content="Laravel Octane | توثيق Laravel بالعربية">
-<meta property="og:description" content="يعزّز Laravel Octane أداء تطبيقك تعزيزًا كبيرًا عبر تشغيله على خوادم تطبيقات عالية الأداء، منها FrankenPHP وOpen Swoole وSwoole وRoadRunner. يهيّئ Octane تطبيقك مرة…">
+<meta property="og:description" content="يعزّز Laravel Octane أداء تطبيقك تعزيزًا كبيرًا عبر تشغيله على خوادم (server) تطبيقات عالية الأداء، منها FrankenPHP وOpen Swoole وSwoole وRoadRunner. يهيّئ Octane تطبيقك…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,10 +28,10 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details open><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/" aria-current="page"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details open><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/" aria-current="page"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
-<p class="crumb" data-pagefind-ignore>الحزم</p>
-<article data-pagefind-body data-pagefind-meta="section:الحزم">
+<p class="crumb" data-pagefind-ignore>الـ packages</p>
+<article data-pagefind-body data-pagefind-meta="section:الـ packages">
 <h1><bdi dir="ltr">Laravel Octane</bdi></h1>
 <details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
 <li><a href="#introduction">مقدمة</a></li>
@@ -48,26 +48,26 @@
 <li><a href="#serving-your-application-via-https">تشغيل تطبيقك عبر HTTPS</a></li>
 <li><a href="#serving-your-application-via-nginx">تشغيل تطبيقك عبر Nginx</a></li>
 <li><a href="#watching-for-file-changes">مراقبة تغيّرات الملفات</a></li>
-<li><a href="#specifying-the-worker-count">تحديد عدد العمّال</a></li>
+<li><a href="#specifying-the-worker-count">تحديد عدد الـ workers</a></li>
 <li><a href="#specifying-the-max-request-count">تحديد الحد الأقصى لعدد الطلبات</a></li>
 <li><a href="#specifying-the-max-execution-time">تحديد الحد الأقصى لوقت التنفيذ</a></li>
-<li><a href="#reloading-the-workers">إعادة تحميل العمّال</a></li>
+<li><a href="#reloading-the-workers">إعادة تحميل الـ workers</a></li>
 <li><a href="#stopping-the-server">إيقاف الخادم</a></li>
 </ul>
 </li>
-<li><a href="#dependency-injection-and-octane">حقن التبعيات (dependency injection) وOctane</a>
+<li><a href="#dependency-injection-and-octane">حقن الـ dependencies وOctane</a>
 <ul>
-<li><a href="#container-injection">حقن الحاوية</a></li>
+<li><a href="#container-injection">حقن الـ container</a></li>
 <li><a href="#request-injection">حقن الطلب</a></li>
 <li><a href="#configuration-repository-injection">حقن مستودع الإعدادات</a></li>
 </ul>
 </li>
 <li><a href="#managing-memory-leaks">إدارة تسرّبات الذاكرة</a></li>
-<li><a href="#concurrent-tasks">المهام المتزامنة</a></li>
+<li><a href="#concurrent-tasks">المهام التي تُنفَّذ في الوقت نفسه</a></li>
 <li><a href="#ticks-and-intervals">النبضات الدورية والفواصل الزمنية</a></li>
-<li><a href="#the-octane-cache">ذاكرة التخزين المؤقت في Octane</a>
+<li><a href="#the-octane-cache">الـ cache في Octane</a>
 <ul>
-<li><a href="#cache-intervals">فواصل التخزين المؤقت</a></li>
+<li><a href="#cache-intervals">فواصل الـ cache</a></li>
 </ul>
 </li>
 <li><a href="#tables">الجداول</a></li>
@@ -76,10 +76,10 @@
 
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يعزّز <a href="https://github.com/laravel/octane" dir="ltr">Laravel Octane</a> أداء تطبيقك تعزيزًا كبيرًا عبر تشغيله على خوادم تطبيقات عالية الأداء، منها <a href="https://frankenphp.dev/" dir="ltr">FrankenPHP</a> و<a href="https://openswoole.com/" dir="ltr">Open Swoole</a> و<a href="https://github.com/swoole/swoole-src" dir="ltr">Swoole</a> و<a href="https://roadrunner.dev" dir="ltr">RoadRunner</a>. يهيّئ Octane تطبيقك مرة واحدة، ويُبقيه في الذاكرة، ثم يمرّر إليه الطلبات بسرعة فائقة.</p>
+<p>يعزّز <a href="https://github.com/laravel/octane" dir="ltr">Laravel Octane</a> أداء تطبيقك تعزيزًا كبيرًا عبر تشغيله على خوادم (server) تطبيقات عالية الأداء، منها <a href="https://frankenphp.dev/" dir="ltr">FrankenPHP</a> و<a href="https://openswoole.com/" dir="ltr">Open Swoole</a> و<a href="https://github.com/swoole/swoole-src" dir="ltr">Swoole</a> و<a href="https://roadrunner.dev" dir="ltr">RoadRunner</a>. يهيّئ Octane تطبيقك مرة واحدة، ويُبقيه في الذاكرة، ثم يمرّر إليه الطلبات (request) بسرعة فائقة.</p>
 
 <h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكن تثبيت Octane عبر مدير الحزم Composer:</p>
+<p>يمكن تثبيت Octane عبر مدير الـ packages Composer:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/octane</span></span></code></pre></div>
 <p>بعد تثبيت Octane، يمكنك تنفيذ أمر Artisan المسمى <code dir="ltr">octane:install</code>، الذي يثبّت ملف إعدادات Octane في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:install</span></span></code></pre></div>
@@ -87,9 +87,9 @@
 <h2 id="server-prerequisites">المتطلبات المسبقة للخادم<a class="anchor" href="#server-prerequisites" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h3 id="frankenphp"><bdi dir="ltr">FrankenPHP</bdi><a class="anchor" href="#frankenphp" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p><a href="https://frankenphp.dev" dir="ltr">FrankenPHP</a> خادم تطبيقات PHP مكتوب بلغة Go، ويدعم ميزات الويب الحديثة مثل التلميحات المبكرة (early hints) وضغط Brotli وZstandard. وعند تثبيت Octane واختيار FrankenPHP خادمًا، سينزّل Octane الملف التنفيذي لـFrankenPHP ويثبّته لك تلقائيًا.</p>
+<p><a href="https://frankenphp.dev" dir="ltr">FrankenPHP</a> خادم (server) تطبيقات PHP مكتوب بلغة Go، ويدعم ميزات الويب الحديثة مثل التلميحات المبكرة (early hints) وضغط Brotli وZstandard. وعند تثبيت Octane واختيار FrankenPHP خادمًا، سينزّل Octane الملف التنفيذي لـ FrankenPHP ويثبّته لك تلقائيًا.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يتضمن الملف التنفيذي الثابت لـFrankenPHP نسخته الخاصة من PHP، لذا فإن تحديث PHP المثبّت في نظامك لن يحدّث إصدار PHP الذي يستخدمه Octane. يمكنك التحقق من إصدار PHP المضمّن باستخدام الأمر <code dir="ltr">./frankenphp version</code>. ولتطبيق التحديثات الأمنية لـPHP، احذف الملف التنفيذي <code dir="ltr">frankenphp</code> من المجلد الجذري لمشروعك ثم شغّل أمر Artisan المسمى <code dir="ltr">php artisan octane:install --server=frankenphp</code> لتنزيل أحدث إصدار، ثم أعد تشغيل Octane. وإذا كان FrankenPHP مثبّتًا على مستوى النظام، فحدّثه بالطريقة نفسها التي ثبّتّه بها.</p>
+<p>يتضمن الملف التنفيذي الثابت لـ FrankenPHP نسخته الخاصة من PHP، لذا فإن تحديث PHP المثبّت في نظامك لن يحدّث إصدار PHP الذي يستخدمه Octane. يمكنك التحقق من إصدار PHP المضمّن باستخدام الأمر <code dir="ltr">./frankenphp version</code>. ولتطبيق التحديثات الأمنية لـ PHP، احذف الملف التنفيذي <code dir="ltr">frankenphp</code> من المجلد الجذري لمشروعك ثم شغّل أمر Artisan المسمى <code dir="ltr">php artisan octane:install --server=frankenphp</code> لتنزيل أحدث إصدار، ثم أعد تشغيل Octane. وإذا كان FrankenPHP مثبّتًا على مستوى النظام، فحدّثه بالطريقة نفسها التي ثبّتّه بها.</p>
 </div>
 
 <h4 id="frankenphp-via-laravel-sail">FrankenPHP عبر Laravel Sail<a class="anchor" href="#frankenphp-via-laravel-sail" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
@@ -97,9 +97,9 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">./vendor/bin/sail</span><span class="k4"> up</span></span>
 <span class="line"></span>
 <span class="line"><span class="k3">./vendor/bin/sail</span><span class="k4"> composer</span><span class="k4"> require</span><span class="k4"> laravel/octane</span></span></code></pre></div>
-<p>بعد ذلك، استخدم أمر Artisan المسمى <code dir="ltr">octane:install</code> لتثبيت الملف التنفيذي لـFrankenPHP:</p>
+<p>بعد ذلك، استخدم أمر Artisan المسمى <code dir="ltr">octane:install</code> لتثبيت الملف التنفيذي لـ FrankenPHP:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">./vendor/bin/sail</span><span class="k4"> artisan</span><span class="k4"> octane:install</span><span class="k1"> --server=frankenphp</span></span></code></pre></div>
-<p>وأخيرًا، أضِف متغير البيئة <code dir="ltr">SUPERVISOR_PHP_COMMAND</code> إلى تعريف الخدمة <code dir="ltr">laravel.test</code> في ملف <code dir="ltr">docker-compose.yml</code> الخاص بتطبيقك. يحتوي متغير البيئة هذا على الأمر الذي سيستخدمه Sail لتشغيل تطبيقك عبر Octane بدلًا من خادم التطوير المدمج في PHP:</p>
+<p>وأخيرًا، أضِف متغير البيئة <code dir="ltr">SUPERVISOR_PHP_COMMAND</code> إلى تعريف الخدمة <code dir="ltr">laravel.test</code> في ملف <code dir="ltr">docker-compose.yml</code> الخاص بتطبيقك. يحتوي متغير البيئة (environment variable) هذا على الأمر الذي سيستخدمه Sail لتشغيل تطبيقك عبر Octane بدلًا من خادم (server) التطوير المدمج في PHP:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k6">services</span><span class="k2">:</span></span>
 <span class="line"><span class="k6">  laravel.test</span><span class="k2">:</span></span>
 <span class="line"><span class="k6">    environment</span><span class="k2">:</span></span>
@@ -121,8 +121,8 @@
 <p>عادةً، ينبغي أن تصل إلى تطبيق FrankenPHP الذي يعمل عبر Sail من خلال <code dir="ltr">https://localhost</code>، لأن استخدام <code dir="ltr">https://127.0.0.1</code> يتطلب إعدادات إضافية و<a href="https://frankenphp.dev/docs/known-issues/#using-https127001-with-docker">لا يُنصح به</a>.</p>
 
 <h4 id="frankenphp-via-docker">FrankenPHP عبر Docker<a class="anchor" href="#frankenphp-via-docker" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد يوفّر استخدام صور Docker الرسمية لـFrankenPHP أداءً أفضل، ويتيح استخدام امتدادات إضافية غير مضمّنة في نسخ FrankenPHP الثابتة (static). كما تدعم صور Docker الرسمية تشغيل FrankenPHP على منصات لا يدعمها أصلًا، مثل Windows. والصور الرسمية لـFrankenPHP مناسبة للتطوير المحلي ولبيئة الإنتاج معًا.</p>
-<p>يمكنك استخدام ملف Dockerfile التالي نقطة بداية لتغليف تطبيق Laravel الذي يعمل بـFrankenPHP في حاوية:</p>
+<p>قد يوفّر استخدام صور Docker الرسمية لـ FrankenPHP أداءً أفضل، ويتيح استخدام امتدادات إضافية غير مضمّنة في نسخ FrankenPHP الثابتة (static). كما تدعم صور Docker الرسمية تشغيل FrankenPHP على منصات لا يدعمها أصلًا، مثل Windows. والصور الرسمية لـ FrankenPHP مناسبة للتطوير المحلي ولبيئة الإنتاج معًا.</p>
+<p>يمكنك استخدام ملف Dockerfile التالي نقطة بداية لتغليف تطبيق Laravel الذي يعمل بـ FrankenPHP في حاوية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">FROM</span><span class="k2"> dunglas/frankenphp</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">RUN</span><span class="k2"> install-php-extensions \</span></span>
@@ -149,10 +149,10 @@
 <h4 id="frankenphp-caddyfile">ضبط ملف Caddyfile مخصص<a class="anchor" href="#frankenphp-caddyfile" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p>عند استخدام FrankenPHP، يمكنك تحديد ملف Caddyfile مخصص باستخدام الخيار <code dir="ltr">--caddyfile</code> عند تشغيل Octane:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:start</span><span class="k1"> --server=frankenphp</span><span class="k1"> --caddyfile=/path/to/your/Caddyfile</span></span></code></pre></div>
-<p>يتيح لك ذلك تخصيص إعدادات FrankenPHP بما يتجاوز الإعدادات الافتراضية، مثل إضافة برمجيات وسيطة (middleware) مخصصة، أو ضبط توجيه متقدم، أو إعداد توجيهات (directives) مخصصة. ويمكنك الرجوع إلى <a href="https://caddyserver.com/docs/caddyfile">توثيق Caddy الرسمي</a> لمزيد من المعلومات حول صياغة Caddyfile وخيارات الإعدادات.</p>
+<p>يتيح لك ذلك تخصيص إعدادات FrankenPHP بما يتجاوز الإعدادات الافتراضية، مثل إضافة middleware مخصص، أو ضبط routing متقدم، أو إعداد directives مخصصة. ويمكنك الرجوع إلى <a href="https://caddyserver.com/docs/caddyfile">توثيق Caddy الرسمي</a> لمزيد من المعلومات حول صياغة (syntax) Caddyfile وخيارات الإعدادات.</p>
 
 <h3 id="roadrunner"><bdi dir="ltr">RoadRunner</bdi><a class="anchor" href="#roadrunner" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يعتمد <a href="https://roadrunner.dev" dir="ltr">RoadRunner</a> على ملف RoadRunner التنفيذي المبني بلغة Go. عند تشغيل خادم Octane يعتمد على RoadRunner للمرة الأولى، سيعرض Octane تنزيل الملف التنفيذي لـRoadRunner وتثبيته لك.</p>
+<p>يعتمد <a href="https://roadrunner.dev" dir="ltr">RoadRunner</a> على ملف RoadRunner التنفيذي المبني بلغة Go. عند تشغيل خادم (server) Octane يعتمد على RoadRunner للمرة الأولى، سيعرض Octane تنزيل الملف التنفيذي لـ RoadRunner وتثبيته لك.</p>
 
 <h4 id="roadrunner-via-laravel-sail">RoadRunner عبر Laravel Sail<a class="anchor" href="#roadrunner-via-laravel-sail" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <p>إذا كنت تخطط لتطوير تطبيقك باستخدام <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a>، فشغّل الأوامر التالية لتثبيت Octane وRoadRunner:</p>
@@ -164,7 +164,7 @@
 <span class="line"></span>
 <span class="line"><span class="k5"># Within the Sail shell...</span></span>
 <span class="line"><span class="k3">./vendor/bin/rr</span><span class="k4"> get-binary</span></span></code></pre></div>
-<p>ثم أضِف متغير البيئة <code dir="ltr">SUPERVISOR_PHP_COMMAND</code> إلى تعريف الخدمة <code dir="ltr">laravel.test</code> في ملف <code dir="ltr">docker-compose.yml</code> الخاص بتطبيقك. يحتوي متغير البيئة هذا على الأمر الذي سيستخدمه Sail لتشغيل تطبيقك عبر Octane بدلًا من خادم التطوير المدمج في PHP:</p>
+<p>ثم أضِف متغير البيئة <code dir="ltr">SUPERVISOR_PHP_COMMAND</code> إلى تعريف الخدمة <code dir="ltr">laravel.test</code> في ملف <code dir="ltr">docker-compose.yml</code> الخاص بتطبيقك. يحتوي متغير البيئة (environment variable) هذا على الأمر الذي سيستخدمه Sail لتشغيل تطبيقك عبر Octane بدلًا من خادم (server) التطوير المدمج في PHP:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k6">services</span><span class="k2">:</span></span>
 <span class="line"><span class="k6">  laravel.test</span><span class="k2">:</span></span>
 <span class="line"><span class="k6">    environment</span><span class="k2">:</span></span>
@@ -175,20 +175,20 @@
 <span class="line"><span class="k3">./vendor/bin/sail</span><span class="k4"> build</span><span class="k1"> --no-cache</span></span></code></pre></div>
 
 <h3 id="swoole"><bdi dir="ltr">Swoole</bdi><a class="anchor" href="#swoole" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كنت تخطط لاستخدام خادم التطبيقات Swoole لتشغيل تطبيق Laravel Octane، فيجب تثبيت امتداد Swoole لـPHP. ويمكن ذلك عادةً عبر PECL:</p>
+<p>إذا كنت تخطط لاستخدام خادم (server) التطبيقات Swoole لتشغيل تطبيق Laravel Octane، فيجب تثبيت امتداد Swoole لـ PHP. ويمكن ذلك عادةً عبر PECL:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">pecl</span><span class="k4"> install</span><span class="k4"> swoole</span></span></code></pre></div>
 
 <h4 id="openswoole"><bdi dir="ltr">Open Swoole</bdi><a class="anchor" href="#openswoole" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت استخدام خادم التطبيقات Open Swoole لتشغيل تطبيق Laravel Octane، فيجب تثبيت امتداد Open Swoole لـPHP. ويمكن ذلك عادةً عبر PECL:</p>
+<p>إذا أردت استخدام خادم (server) التطبيقات Open Swoole لتشغيل تطبيق Laravel Octane، فيجب تثبيت امتداد Open Swoole لـ PHP. ويمكن ذلك عادةً عبر PECL:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">pecl</span><span class="k4"> install</span><span class="k4"> openswoole</span></span></code></pre></div>
-<p>يمنحك استخدام Laravel Octane مع Open Swoole الوظائف نفسها التي يوفّرها Swoole، مثل المهام المتزامنة (concurrent tasks) والنبضات الدورية (ticks) والفواصل الزمنية (intervals).</p>
+<p>يمنحك استخدام Laravel Octane مع Open Swoole الوظائف نفسها التي يوفّرها Swoole، مثل تنفيذ المهام في الوقت نفسه (concurrent) والنبضات الدورية (ticks) والفواصل الزمنية (intervals).</p>
 
 <h4 id="swoole-via-laravel-sail">Swoole عبر Laravel Sail<a class="anchor" href="#swoole-via-laravel-sail" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
 <p>قبل تشغيل تطبيق Octane عبر Sail، تأكّد من أن لديك أحدث إصدار من Laravel Sail، ونفّذ <code dir="ltr">./vendor/bin/sail build --no-cache</code> داخل المجلد الجذري لتطبيقك.</p>
 </div>
-<p>وبدلًا من ذلك، يمكنك تطوير تطبيق Octane المعتمد على Swoole باستخدام <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a>، وهي بيئة التطوير الرسمية لـLaravel المبنية على Docker. يتضمن Laravel Sail امتداد Swoole افتراضيًا. ومع ذلك، ستحتاج إلى تعديل ملف <code dir="ltr">docker-compose.yml</code> الذي يستخدمه Sail.</p>
-<p>للبدء، أضِف متغير البيئة <code dir="ltr">SUPERVISOR_PHP_COMMAND</code> إلى تعريف الخدمة <code dir="ltr">laravel.test</code> في ملف <code dir="ltr">docker-compose.yml</code> الخاص بتطبيقك. يحتوي متغير البيئة هذا على الأمر الذي سيستخدمه Sail لتشغيل تطبيقك عبر Octane بدلًا من خادم التطوير المدمج في PHP:</p>
+<p>وبدلًا من ذلك، يمكنك تطوير تطبيق Octane المعتمد على Swoole باستخدام <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a>، وهي بيئة التطوير الرسمية لـ Laravel المبنية على Docker. يتضمن Laravel Sail امتداد Swoole افتراضيًا. ومع ذلك، ستحتاج إلى تعديل ملف <code dir="ltr">docker-compose.yml</code> الذي يستخدمه Sail.</p>
+<p>للبدء، أضِف متغير البيئة <code dir="ltr">SUPERVISOR_PHP_COMMAND</code> إلى تعريف الخدمة <code dir="ltr">laravel.test</code> في ملف <code dir="ltr">docker-compose.yml</code> الخاص بتطبيقك. يحتوي متغير البيئة (environment variable) هذا على الأمر الذي سيستخدمه Sail لتشغيل تطبيقك عبر Octane بدلًا من خادم (server) التطوير المدمج في PHP:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0" class="diff"><code><span class="line"><span class="k6">services</span><span class="k2">:</span></span>
 <span class="line"><span class="k6">  laravel.test</span><span class="k2">:</span></span>
 <span class="line"><span class="k6">    environment</span><span class="k2">:</span></span>
@@ -206,12 +206,12 @@
 <span class="line"><span class="k2">],</span></span></code></pre></div>
 
 <h2 id="serving-your-application">تشغيل تطبيقك<a class="anchor" href="#serving-your-application" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يمكن تشغيل خادم Octane عبر أمر Artisan المسمى <code dir="ltr">octane:start</code>. وافتراضيًا، سيستخدم هذا الأمر الخادم المحدد في خيار الإعدادات <code dir="ltr">server</code> في ملف الإعدادات <code dir="ltr">octane</code> الخاص بتطبيقك:</p>
+<p>يمكن تشغيل خادم (server) Octane عبر أمر Artisan المسمى <code dir="ltr">octane:start</code>. وافتراضيًا، سيستخدم هذا الأمر الخادم المحدد في خيار الإعدادات <code dir="ltr">server</code> في ملف الإعدادات <code dir="ltr">octane</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:start</span></span></code></pre></div>
 <p>افتراضيًا، سيشغّل Octane الخادم على المنفذ 8000، لذا يمكنك الوصول إلى تطبيقك في المتصفح عبر <code dir="ltr">http://localhost:8000</code>.</p>
 
 <h4 id="keeping-octane-running-in-production">إبقاء Octane قيد التشغيل في بيئة الإنتاج<a class="anchor" href="#keeping-octane-running-in-production" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا كنت تنشر تطبيق Octane في بيئة الإنتاج، فاستخدم مراقب عمليات (process monitor) مثل Supervisor لضمان بقاء خادم Octane قيد التشغيل. وقد يبدو ملف إعدادات نموذجي لـSupervisor مع Octane على النحو التالي:</p>
+<p>إذا كنت تنشر تطبيق Octane في بيئة الإنتاج، فاستخدم مراقب عمليات (process monitor) مثل Supervisor لضمان بقاء خادم (server) Octane قيد التشغيل. وقد يبدو ملف إعدادات نموذجي لـ Supervisor مع Octane على النحو التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">[program:octane]</span></span>
 <span class="line"><span class="k0">process_name</span><span class="k2">=%(program_name)s_%(process_num)02d</span></span>
 <span class="line"><span class="k0">command</span><span class="k2">=php /home/forge/example.com/artisan octane:start --</span><span class="k0">server</span><span class="k2">=frankenphp --</span><span class="k0">host</span><span class="k2">=127.0.0.1 --</span><span class="k0">port</span><span class="k2">=8000</span></span>
@@ -228,10 +228,10 @@
 
 <h3 id="serving-your-application-via-nginx">تشغيل تطبيقك عبر Nginx<a class="anchor" href="#serving-your-application-via-nginx" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>إذا لم تكن مستعدًا بعد لإدارة إعدادات خادمك بنفسك، أو لا ترتاح إلى إعداد جميع الخدمات المختلفة اللازمة لتشغيل تطبيق Laravel Octane متين، فاطّلع على <a href="https://cloud.laravel.com" dir="ltr">Laravel Cloud</a>، الذي يقدّم دعمًا مُدارًا بالكامل لـLaravel Octane.</p>
+<p>إذا لم تكن مستعدًا بعد لإدارة إعدادات الخادم (server) بنفسك، أو لا ترتاح إلى إعداد جميع الخدمات المختلفة اللازمة لتشغيل تطبيق Laravel Octane متين، فاطّلع على <a href="https://cloud.laravel.com" dir="ltr">Laravel Cloud</a>، الذي يقدّم دعمًا مُدارًا بالكامل لـ Laravel Octane.</p>
 </div>
 <p>في بيئات الإنتاج، ينبغي تشغيل تطبيق Octane خلف خادم ويب تقليدي مثل Nginx أو Apache. يتيح ذلك لخادم الويب تقديم أصولك الثابتة (static assets) مثل الصور وأوراق الأنماط، وتولّي إنهاء اتصالات SSL (SSL certificate termination).</p>
-<p>في مثال إعدادات Nginx أدناه، يقدّم Nginx الأصول الثابتة للموقع ويمرّر الطلبات (proxy) إلى خادم Octane الذي يعمل على المنفذ 8000:</p>
+<p>في مثال إعدادات Nginx أدناه، يقدّم Nginx الأصول الثابتة للموقع ويمرّر (proxy) الطلبات (request) إلى خادم Octane الذي يعمل على المنفذ 8000:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">map</span><span class="k2"> $</span><span class="k7">http_upgrade</span><span class="k2"> $connection_upgrade {</span></span>
 <span class="line"><span class="k1">    default</span><span class="k2"> upgrade;</span></span>
 <span class="line"><span class="k4">    ''</span><span class="k2">      close;</span></span>
@@ -286,49 +286,49 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="watching-for-file-changes">مراقبة تغيّرات الملفات<a class="anchor" href="#watching-for-file-changes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لأن تطبيقك يُحمَّل في الذاكرة مرة واحدة عند بدء خادم Octane، فلن تظهر أي تغييرات تجريها على ملفات تطبيقك عند تحديث المتصفح. فعلى سبيل المثال، لن تظهر تعريفات المسارات المضافة إلى ملف <code dir="ltr">routes/web.php</code> حتى يُعاد تشغيل الخادم. وللتسهيل، يمكنك استخدام الراية <code dir="ltr">--watch</code> لتوجيه Octane إلى إعادة تشغيل الخادم تلقائيًا عند أي تغيير في ملفات تطبيقك:</p>
+<p>لأن تطبيقك يُحمَّل في الذاكرة مرة واحدة عند بدء خادم (server) Octane، فلن تظهر أي تغييرات تجريها على ملفات تطبيقك عند تحديث المتصفح. فعلى سبيل المثال، لن تظهر تعريفات الـ routes المضافة إلى ملف <code dir="ltr">routes/web.php</code> حتى يُعاد تشغيل الخادم. وللتسهيل، يمكنك استخدام خيار سطر الأوامر <code dir="ltr">--watch</code> لتوجيه Octane إلى إعادة تشغيل الخادم تلقائيًا عند أي تغيير في ملفات تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:start</span><span class="k1"> --watch</span></span></code></pre></div>
 <p>قبل استخدام هذه الميزة، تأكّد من تثبيت <a href="https://nodejs.org" dir="ltr">Node</a> في بيئة التطوير المحلية لديك. وعليك أيضًا تثبيت مكتبة مراقبة الملفات <a href="https://github.com/paulmillr/chokidar" dir="ltr">Chokidar</a> داخل مشروعك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">npm</span><span class="k4"> install</span><span class="k1"> --save-dev</span><span class="k4"> chokidar</span></span></code></pre></div>
 <p>يمكنك ضبط المجلدات والملفات التي ينبغي مراقبتها عبر خيار الإعدادات <code dir="ltr">watch</code> في ملف الإعدادات <code dir="ltr">config/octane.php</code> لتطبيقك.</p>
 
-<h3 id="specifying-the-worker-count">تحديد عدد العمّال<a class="anchor" href="#specifying-the-worker-count" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، سيشغّل Octane عامل طلبات (worker) للتطبيق لكل نواة معالج يوفّرها جهازك. ويُستخدم هؤلاء العمّال بعد ذلك لخدمة طلبات HTTP الواردة إلى تطبيقك. ويمكنك تحديد عدد العمّال الذين تريد تشغيلهم يدويًا باستخدام الخيار <code dir="ltr">--workers</code> عند استدعاء الأمر <code dir="ltr">octane:start</code>:</p>
+<h3 id="specifying-the-worker-count">تحديد عدد الـ workers<a class="anchor" href="#specifying-the-worker-count" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>افتراضيًا، سيشغّل Octane worker لطلبات (request) التطبيق لكل نواة معالج يوفّرها جهازك. وتُستخدم هذه الـ workers بعد ذلك لخدمة طلبات HTTP الواردة إلى تطبيقك. ويمكنك تحديد عدد الـ workers التي تريد تشغيلها يدويًا باستخدام الخيار <code dir="ltr">--workers</code> عند استدعاء الأمر <code dir="ltr">octane:start</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:start</span><span class="k1"> --workers=4</span></span></code></pre></div>
-<p>وإذا كنت تستخدم خادم التطبيقات Swoole، فيمكنك أيضًا تحديد عدد <a href="#concurrent-tasks">«عمّال المهام»</a> الذين تريد تشغيلهم:</p>
+<p>وإذا كنت تستخدم خادم (server) التطبيقات Swoole، فيمكنك أيضًا تحديد عدد <a href="#concurrent-tasks">الـ task workers</a> التي تريد تشغيلها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:start</span><span class="k1"> --workers=4</span><span class="k1"> --task-workers=6</span></span></code></pre></div>
 
 <h3 id="specifying-the-max-request-count">تحديد الحد الأقصى لعدد الطلبات<a class="anchor" href="#specifying-the-max-request-count" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>للمساعدة في منع تسرّبات الذاكرة العارضة، يعيد Octane تشغيل أي عامل بسلاسة بعد أن يعالج 500 طلب. ولتعديل هذا الرقم، يمكنك استخدام الخيار <code dir="ltr">--max-requests</code>:</p>
+<p>للمساعدة في منع تسرّبات الذاكرة العارضة، يعيد Octane تشغيل أي worker بسلاسة بعد أن يعالج 500 طلب (request). ولتعديل هذا الرقم، يمكنك استخدام الخيار <code dir="ltr">--max-requests</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:start</span><span class="k1"> --max-requests=250</span></span></code></pre></div>
 
 <h3 id="specifying-the-max-execution-time">تحديد الحد الأقصى لوقت التنفيذ<a class="anchor" href="#specifying-the-max-execution-time" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، يضبط Laravel Octane حدًا أقصى لوقت التنفيذ قدره 30 ثانية للطلبات الواردة، عبر الخيار <code dir="ltr">max_execution_time</code> في ملف الإعدادات <code dir="ltr">config/octane.php</code> لتطبيقك:</p>
+<p>افتراضيًا، يضبط Laravel Octane حدًا أقصى لوقت التنفيذ قدره 30 ثانية للطلبات (request) الواردة، عبر الخيار <code dir="ltr">max_execution_time</code> في ملف الإعدادات <code dir="ltr">config/octane.php</code> لتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'max_execution_time'</span><span class="k0"> =></span><span class="k1"> 30</span><span class="k2">,</span></span></code></pre></div>
 <p>يحدد هذا الإعداد أقصى عدد من الثواني يُسمح خلاله بتنفيذ الطلب الوارد قبل إنهائه. وضبط هذه القيمة على <code dir="ltr">0</code> يعطّل حد وقت التنفيذ تمامًا. ويفيد خيار الإعدادات هذا خصوصًا في التطبيقات التي تعالج طلبات طويلة التشغيل، مثل رفع الملفات أو معالجة البيانات أو استدعاءات API إلى خدمات خارجية.</p>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>عند تعديل الإعداد <code dir="ltr">max_execution_time</code>، يجب إعادة تشغيل خادم Octane لتسري التغييرات.</p>
+<p>عند تعديل الإعداد <code dir="ltr">max_execution_time</code>، يجب إعادة تشغيل خادم (server) Octane لتسري التغييرات.</p>
 </div>
 
-<h3 id="reloading-the-workers">إعادة تحميل العمّال<a class="anchor" href="#reloading-the-workers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك إعادة تشغيل عمّال التطبيق في خادم Octane بسلاسة باستخدام الأمر <code dir="ltr">octane:reload</code>. وعادةً ينبغي فعل ذلك بعد النشر، حتى تُحمَّل الشيفرة المنشورة حديثًا في الذاكرة وتُستخدم لخدمة الطلبات اللاحقة:</p>
+<h3 id="reloading-the-workers">إعادة تحميل الـ workers<a class="anchor" href="#reloading-the-workers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك إعادة تشغيل الـ workers الخاصة بالتطبيق في خادم (server) Octane بسلاسة باستخدام الأمر <code dir="ltr">octane:reload</code>. وعادةً ينبغي فعل ذلك بعد النشر، حتى تُحمَّل الشيفرة المنشورة حديثًا في الذاكرة وتُستخدم لخدمة الطلبات (request) اللاحقة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:reload</span></span></code></pre></div>
 
 <h3 id="stopping-the-server">إيقاف الخادم<a class="anchor" href="#stopping-the-server" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك إيقاف خادم Octane باستخدام أمر Artisan المسمى <code dir="ltr">octane:stop</code>:</p>
+<p>يمكنك إيقاف خادم (server) Octane باستخدام أمر Artisan المسمى <code dir="ltr">octane:stop</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:stop</span></span></code></pre></div>
 
 <h4 id="checking-the-server-status">التحقق من حالة الخادم<a class="anchor" href="#checking-the-server-status" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكنك التحقق من الحالة الحالية لخادم Octane باستخدام أمر Artisan المسمى <code dir="ltr">octane:status</code>:</p>
+<p>يمكنك التحقق من الحالة الحالية لخادم (server) Octane باستخدام أمر Artisan المسمى <code dir="ltr">octane:status</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:status</span></span></code></pre></div>
 
-<h2 id="dependency-injection-and-octane">حقن التبعيات (dependency injection) وOctane<a class="anchor" href="#dependency-injection-and-octane" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>بما أن Octane يهيّئ تطبيقك مرة واحدة ويُبقيه في الذاكرة أثناء خدمة الطلبات، فهناك بعض المحاذير التي ينبغي أن تراعيها عند بناء تطبيقك. فعلى سبيل المثال، لن يُنفَّذ التابعان <code dir="ltr">register</code> و<code dir="ltr">boot</code> في مزوّدي الخدمات (service providers) في تطبيقك إلا مرة واحدة عند تهيئة عامل الطلبات أول مرة. وفي الطلبات اللاحقة، سيُعاد استخدام نسخة التطبيق نفسها.</p>
-<p>وبناءً على ذلك، ينبغي أن تنتبه بشكل خاص عند حقن حاوية خدمات التطبيق (service container) أو الطلب في الدالة البانية (constructor) لأي كائن. فبذلك قد يحتفظ ذلك الكائن بنسخة قديمة من الحاوية أو الطلب في الطلبات اللاحقة.</p>
-<p>يتولّى Octane تلقائيًا إعادة ضبط أي حالة تخص مكوّنات الإطار نفسه بين الطلبات. لكنه لا يعرف دائمًا كيف يعيد ضبط الحالة العامة التي ينشئها تطبيقك. لذلك ينبغي أن تعرف كيف تبني تطبيقك بطريقة تلائم Octane. سنناقش فيما يلي أكثر الحالات شيوعًا التي قد تسبب مشكلات عند استخدام Octane.</p>
+<h2 id="dependency-injection-and-octane">حقن الـ dependencies وOctane<a class="anchor" href="#dependency-injection-and-octane" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>بما أن Octane يهيّئ تطبيقك مرة واحدة ويُبقيه في الذاكرة أثناء خدمة الطلبات (request)، فهناك بعض المحاذير التي ينبغي أن تراعيها عند بناء تطبيقك. فعلى سبيل المثال، لن تُنفَّذ الدالتان <code dir="ltr">register</code> و<code dir="ltr">boot</code> في الـ service providers الخاصة بتطبيقك إلا مرة واحدة عند تهيئة الـ worker الخاص بالطلبات أول مرة. وفي الطلبات اللاحقة، سيُعاد استخدام نسخة (instance) التطبيق نفسها.</p>
+<p>وبناءً على ذلك، ينبغي أن تنتبه بشكل خاص عند حقن الـ service container الخاص بالتطبيق أو الطلب في الـ constructor الخاص بأي كائن (object). فبذلك قد يحتفظ ذلك الكائن بنسخة قديمة من الـ container أو من الطلب في الطلبات اللاحقة.</p>
+<p>يتولّى Octane تلقائيًا إعادة ضبط أي حالة (state) تخص إطار العمل (framework) نفسه بين الطلبات. لكنه لا يعرف دائمًا كيف يعيد ضبط الحالة العامة التي ينشئها تطبيقك. لذلك ينبغي أن تعرف كيف تبني تطبيقك بطريقة تلائم Octane. سنناقش فيما يلي أكثر الحالات شيوعًا التي قد تسبب مشكلات عند استخدام Octane.</p>
 
-<h3 id="container-injection">حقن الحاوية<a class="anchor" href="#container-injection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بوجه عام، ينبغي أن تتجنب حقن حاوية خدمات التطبيق أو نسخة طلب HTTP في الدوال البانية للكائنات الأخرى. فعلى سبيل المثال، يحقن الربط التالي حاوية خدمات التطبيق بأكملها في كائن مربوط بوصفه نسخة وحيدة (singleton):</p>
+<h3 id="container-injection">حقن الـ container<a class="anchor" href="#container-injection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بوجه عام، ينبغي أن تتجنب حقن الـ service container الخاص بالتطبيق أو نسخة (instance) طلب (request) HTTP في الـ constructors الخاصة بالكائنات (object) الأخرى. فعلى سبيل المثال، يحقن الـ binding التالي الـ service container الخاص بالتطبيق بأكمله في كائن مربوط بوصفه singleton:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -341,8 +341,8 @@
 <span class="line"><span class="k0">        return</span><span class="k0"> new</span><span class="k1"> Service</span><span class="k2">($app);</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>في هذا المثال، إذا استُخرجت نسخة <code dir="ltr">Service</code> من الحاوية (resolve) أثناء عملية تهيئة التطبيق، فستُحقن الحاوية في الخدمة، وستحتفظ نسخة <code dir="ltr">Service</code> بالحاوية نفسها في الطلبات اللاحقة. وقد <strong>لا</strong> تمثّل هذه مشكلة في تطبيقك؛ لكنها قد تؤدي إلى أن تفتقد الحاوية بشكل غير متوقع عمليات ربط أُضيفت لاحقًا في دورة التهيئة أو في طلب لاحق.</p>
-<p>وكحل بديل، يمكنك إما أن تتوقف عن تسجيل الربط بوصفه نسخة وحيدة، وإما أن تحقن في الخدمة دالة مغلقة (closure) تستخرج دائمًا نسخة الحاوية الحالية:</p>
+<p>في هذا المثال، إذا استُخرجت نسخة <code dir="ltr">Service</code> من الـ container أثناء عملية تهيئة التطبيق، فسيُحقن الـ container في الخدمة، وستحتفظ نسخة <code dir="ltr">Service</code> بالـ container نفسه في الطلبات اللاحقة. وقد <strong>لا</strong> تمثّل هذه مشكلة في تطبيقك؛ لكنها قد تؤدي إلى أن يفتقد الـ container بشكل غير متوقع الـ bindings التي أُضيفت لاحقًا في دورة التهيئة أو في طلب لاحق.</p>
+<p>وكحل بديل، يمكنك إما أن تتوقف عن تسجيل الـ binding بوصفه singleton، وإما أن تحقن في الخدمة closure تستخرج دائمًا نسخة الـ container الحالية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Container</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
@@ -354,10 +354,10 @@
 <span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">singleton</span><span class="k2">(</span><span class="k1">Service</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Service</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> () => </span><span class="k1">Container</span><span class="k0">::</span><span class="k3">getInstance</span><span class="k2">());</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>وستُرجع الدالة المساعدة العامة <code dir="ltr">app</code> والتابع <code dir="ltr">Container::getInstance()</code> دائمًا أحدث نسخة من حاوية التطبيق.</p>
+<p>وسيُرجع الـ helper العام <code dir="ltr">app</code> والدالة <code dir="ltr">Container::getInstance()</code> دائمًا أحدث نسخة من الـ container الخاص بالتطبيق.</p>
 
 <h3 id="request-injection">حقن الطلب<a class="anchor" href="#request-injection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بوجه عام، ينبغي أن تتجنب حقن حاوية خدمات التطبيق أو نسخة طلب HTTP في الدوال البانية للكائنات الأخرى. فعلى سبيل المثال، يحقن الربط التالي نسخة الطلب بأكملها في كائن مربوط بوصفه نسخة وحيدة:</p>
+<p>بوجه عام، ينبغي أن تتجنب حقن الـ service container الخاص بالتطبيق أو نسخة (instance) طلب (request) HTTP في الـ constructors الخاصة بالكائنات (object) الأخرى. فعلى سبيل المثال، يحقن الـ binding التالي نسخة الطلب بأكملها في كائن مربوط بوصفه singleton:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -370,8 +370,8 @@
 <span class="line"><span class="k0">        return</span><span class="k0"> new</span><span class="k1"> Service</span><span class="k2">($app[</span><span class="k4">'request'</span><span class="k2">]);</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>في هذا المثال، إذا استُخرجت نسخة <code dir="ltr">Service</code> من الحاوية أثناء عملية تهيئة التطبيق، فسيُحقن طلب HTTP في الخدمة، وستحتفظ نسخة <code dir="ltr">Service</code> بالطلب نفسه في الطلبات اللاحقة. وبالتالي ستكون جميع الترويسات والمدخلات وبيانات سلسلة الاستعلام (query string) غير صحيحة، وكذلك بقية بيانات الطلب.</p>
-<p>وكحل بديل، يمكنك إما أن تتوقف عن تسجيل الربط بوصفه نسخة وحيدة، وإما أن تحقن في الخدمة دالة مغلقة تستخرج دائمًا نسخة الطلب الحالية. أما الأسلوب الذي يُنصح به أكثر من غيره فهو أن تمرّر ببساطة معلومات الطلب المحددة التي يحتاجها كائنك إلى أحد توابعه وقت التشغيل:</p>
+<p>في هذا المثال، إذا استُخرجت نسخة <code dir="ltr">Service</code> من الـ container أثناء عملية تهيئة التطبيق، فسيُحقن طلب HTTP في الخدمة، وستحتفظ نسخة <code dir="ltr">Service</code> بالطلب نفسه في الطلبات اللاحقة. وبالتالي ستكون جميع الـ headers والمدخلات وبيانات الـ query string غير صحيحة، وكذلك بقية بيانات الطلب.</p>
+<p>وكحل بديل، يمكنك إما أن تتوقف عن تسجيل الـ binding بوصفه singleton، وإما أن تحقن في الخدمة closure تستخرج دائمًا نسخة الطلب الحالية. أما الأسلوب الذي يُنصح به أكثر من غيره فهو أن تمرّر ببساطة معلومات الطلب المحددة التي يحتاجها كائنك إلى إحدى دوال الصنف (method) الخاصة به وقت التشغيل (runtime):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -386,13 +386,13 @@
 <span class="line"><span class="k5">// Or...</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$service</span><span class="k0">-></span><span class="k3">method</span><span class="k2">($request</span><span class="k0">-></span><span class="k3">input</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">));</span></span></code></pre></div>
-<p>وستُرجع الدالة المساعدة العامة <code dir="ltr">request</code> دائمًا الطلب الذي يعالجه التطبيق حاليًا، ولذلك فاستخدامها آمن داخل تطبيقك.</p>
+<p>وسيُرجع الـ helper العام <code dir="ltr">request</code> دائمًا الطلب الذي يعالجه التطبيق حاليًا، ولذلك فاستخدامه آمن داخل تطبيقك.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>لا بأس بتحديد النوع (type-hint) لنسخة <code dir="ltr">Illuminate\Http\Request</code> في توابع المتحكّمات وفي الدوال المغلقة للمسارات.</p>
+<p>لا بأس بتحديد النوع (type-hint) لنسخة <code dir="ltr">Illuminate\Http\Request</code> في دوال الـ controllers وفي الـ closures الخاصة بالـ routes.</p>
 </div>
 
 <h3 id="configuration-repository-injection">حقن مستودع الإعدادات<a class="anchor" href="#configuration-repository-injection" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بوجه عام، ينبغي أن تتجنب حقن نسخة مستودع الإعدادات في الدوال البانية للكائنات الأخرى. فعلى سبيل المثال، يحقن الربط التالي مستودع الإعدادات في كائن مربوط بوصفه نسخة وحيدة:</p>
+<p>بوجه عام، ينبغي أن تتجنب حقن نسخة (instance) مستودع الإعدادات في الـ constructors الخاصة بالكائنات (object) الأخرى. فعلى سبيل المثال، يحقن الـ binding التالي مستودع الإعدادات في كائن مربوط بوصفه singleton:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -405,8 +405,8 @@
 <span class="line"><span class="k0">        return</span><span class="k0"> new</span><span class="k1"> Service</span><span class="k2">($app</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k4">'config'</span><span class="k2">));</span></span>
 <span class="line"><span class="k2">    });</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>في هذا المثال، إذا تغيّرت قيم الإعدادات بين الطلبات، فلن تتمكن تلك الخدمة من الوصول إلى القيم الجديدة، لأنها تعتمد على نسخة المستودع الأصلية.</p>
-<p>وكحل بديل، يمكنك إما أن تتوقف عن تسجيل الربط بوصفه نسخة وحيدة، وإما أن تحقن في الصنف دالة مغلقة تستخرج مستودع الإعدادات:</p>
+<p>في هذا المثال، إذا تغيّرت قيم الإعدادات بين الطلبات (request)، فلن تتمكن تلك الخدمة من الوصول إلى القيم الجديدة، لأنها تعتمد على نسخة المستودع الأصلية.</p>
+<p>وكحل بديل، يمكنك إما أن تتوقف عن تسجيل الـ binding بوصفه singleton، وإما أن تحقن closure تستخرج مستودع الإعدادات في الصنف (class):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Container\Container</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Contracts\Foundation\Application</span><span class="k2">;</span></span>
@@ -418,10 +418,10 @@
 <span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k2">app</span><span class="k0">-></span><span class="k3">singleton</span><span class="k2">(</span><span class="k1">Service</span><span class="k0">::class</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k0"> new</span><span class="k1"> Service</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> () => </span><span class="k1">Container</span><span class="k0">::</span><span class="k3">getInstance</span><span class="k2">()</span><span class="k0">-></span><span class="k3">make</span><span class="k2">(</span><span class="k4">'config'</span><span class="k2">));</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>وسترجع الدالة المساعدة العامة <code dir="ltr">config</code> دائمًا أحدث نسخة من مستودع الإعدادات، ولذلك فاستخدامها آمن داخل تطبيقك.</p>
+<p>وسيُرجع الـ helper العام <code dir="ltr">config</code> دائمًا أحدث نسخة من مستودع الإعدادات، ولذلك فاستخدامه آمن داخل تطبيقك.</p>
 
 <h3 id="managing-memory-leaks">إدارة تسرّبات الذاكرة<a class="anchor" href="#managing-memory-leaks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تذكّر أن Octane يُبقي تطبيقك في الذاكرة بين الطلبات؛ لذلك فإضافة بيانات إلى مصفوفة ثابتة (static) ستسبب تسرّبًا في الذاكرة. فعلى سبيل المثال، يعاني المتحكّم التالي من تسرّب في الذاكرة لأن كل طلب إلى التطبيق سيواصل إضافة بيانات إلى المصفوفة الثابتة <code dir="ltr">$data</code>:</p>
+<p>تذكّر أن Octane يُبقي تطبيقك في الذاكرة بين الطلبات (request)؛ لذلك فإضافة بيانات إلى مصفوفة (array) ثابتة (static) ستسبب تسرّبًا في الذاكرة. فعلى سبيل المثال، يعاني الـ controller التالي من تسرّب في الذاكرة لأن كل طلب إلى التطبيق سيواصل إضافة بيانات إلى المصفوفة الثابتة <code dir="ltr">$data</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Service</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Http\Request</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Str</span><span class="k2">;</span></span>
@@ -439,11 +439,11 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <p>أثناء بناء تطبيقك، ينبغي أن تنتبه بشكل خاص لتجنّب إنشاء هذا النوع من تسرّبات الذاكرة. ويُنصح بمراقبة استهلاك تطبيقك للذاكرة أثناء التطوير المحلي، للتأكد من أنك لا تُدخل تسرّبات جديدة إلى تطبيقك.</p>
 
-<h2 id="concurrent-tasks">المهام المتزامنة<a class="anchor" href="#concurrent-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="concurrent-tasks">المهام التي تُنفَّذ في الوقت نفسه<a class="anchor" href="#concurrent-tasks" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
 <p>تتطلب هذه الميزة <a href="#swoole" dir="ltr">Swoole</a>.</p>
 </div>
-<p>عند استخدام Swoole، يمكنك تنفيذ العمليات بالتزامن عبر مهام خلفية خفيفة. ويمكنك ذلك باستخدام التابع <code dir="ltr">concurrently</code> في Octane. ويمكنك دمج هذا التابع مع تفكيك المصفوفات (array destructuring) في PHP لاسترجاع نتيجة كل عملية:</p>
+<p>عند استخدام Swoole، يمكنك تنفيذ العمليات في الوقت نفسه (concurrently) عبر مهام خلفية خفيفة. ويمكنك ذلك باستخدام الدالة <code dir="ltr">concurrently</code> في Octane. ويمكنك دمج هذه الدالة مع تفكيك المصفوفات (array destructuring) في PHP لاسترجاع نتيجة كل عملية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\Server</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Octane\Facades\Octane</span><span class="k2">;</span></span>
@@ -452,36 +452,36 @@
 <span class="line"><span class="k0">    fn</span><span class="k2"> () => </span><span class="k1">User</span><span class="k0">::</span><span class="k3">all</span><span class="k2">(),</span></span>
 <span class="line"><span class="k0">    fn</span><span class="k2"> () => </span><span class="k1">Server</span><span class="k0">::</span><span class="k3">all</span><span class="k2">(),</span></span>
 <span class="line"><span class="k2">]);</span></span></code></pre></div>
-<p>تستخدم المهام المتزامنة التي يعالجها Octane «عمّال المهام» (task workers) في Swoole، وتُنفَّذ في عملية مختلفة تمامًا عن عملية الطلب الوارد. ويُحدَّد عدد العمّال المتاحين لمعالجة المهام المتزامنة بالخيار <code dir="ltr">--task-workers</code> في الأمر <code dir="ltr">octane:start</code>:</p>
+<p>تستخدم المهام التي تُنفَّذ في الوقت نفسه عبر Octane الـ task workers في Swoole، وتُنفَّذ في عملية مختلفة تمامًا عن عملية الطلب (request) الوارد. ويُحدَّد عدد الـ workers المتاحة لمعالجة هذه المهام بالخيار <code dir="ltr">--task-workers</code> في الأمر <code dir="ltr">octane:start</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> octane:start</span><span class="k1"> --workers=4</span><span class="k1"> --task-workers=6</span></span></code></pre></div>
-<p>عند استدعاء التابع <code dir="ltr">concurrently</code>، لا ينبغي أن تمرّر أكثر من 1024 مهمة بسبب القيود التي يفرضها نظام المهام في Swoole.</p>
+<p>عند استدعاء الدالة <code dir="ltr">concurrently</code>، لا ينبغي أن تمرّر أكثر من 1024 مهمة بسبب القيود التي يفرضها نظام المهام في Swoole.</p>
 
 <h2 id="ticks-and-intervals">النبضات الدورية والفواصل الزمنية<a class="anchor" href="#ticks-and-intervals" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
 <p>تتطلب هذه الميزة <a href="#swoole" dir="ltr">Swoole</a>.</p>
 </div>
-<p>عند استخدام Swoole، يمكنك تسجيل عمليات «نبضة دورية» (tick) تُنفَّذ كل عدد محدد من الثواني. ويمكنك تسجيل دوال رد النداء (callbacks) الخاصة بالنبضات عبر التابع <code dir="ltr">tick</code>. ينبغي أن يكون الوسيط الأول الممرَّر إلى التابع <code dir="ltr">tick</code> سلسلة نصية تمثّل اسم النبضة. أما الوسيط الثاني فينبغي أن يكون دالة قابلة للاستدعاء تُستدعى عند كل فاصل زمني محدد.</p>
-<p>في هذا المثال، سنسجّل دالة مغلقة تُستدعى كل 10 ثوانٍ. وعادةً ينبغي استدعاء التابع <code dir="ltr">tick</code> داخل التابع <code dir="ltr">boot</code> في أحد مزوّدي الخدمات في تطبيقك:</p>
+<p>عند استخدام Swoole، يمكنك تسجيل عمليات «نبضة دورية» (tick) تُنفَّذ كل عدد محدد من الثواني. ويمكنك تسجيل الـ callbacks الخاصة بالنبضات عبر الدالة <code dir="ltr">tick</code>. ينبغي أن يكون الوسيط (argument) الأول الممرَّر إلى الدالة <code dir="ltr">tick</code> سلسلة نصية (string) تمثّل اسم النبضة. أما الوسيط الثاني فينبغي أن يكون دالة قابلة للاستدعاء تُستدعى عند كل فاصل زمني محدد.</p>
+<p>في هذا المثال، سنسجّل closure تُستدعى كل 10 ثوانٍ. وعادةً ينبغي استدعاء الدالة <code dir="ltr">tick</code> داخل الدالة <code dir="ltr">boot</code> في أحد الـ service providers الخاصة بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Octane</span><span class="k0">::</span><span class="k3">tick</span><span class="k2">(</span><span class="k4">'simple-ticker'</span><span class="k2">, </span><span class="k0">fn</span><span class="k2"> () => </span><span class="k3">ray</span><span class="k2">(</span><span class="k4">'Ticking...'</span><span class="k2">))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">seconds</span><span class="k2">(</span><span class="k1">10</span><span class="k2">);</span></span></code></pre></div>
-<p>وباستخدام التابع <code dir="ltr">immediate</code>، يمكنك توجيه Octane إلى استدعاء دالة رد النداء الخاصة بالنبضة فور إقلاع خادم Octane أول مرة، ثم كل N ثانية بعد ذلك:</p>
+<p>وباستخدام الدالة <code dir="ltr">immediate</code>، يمكنك توجيه Octane إلى استدعاء الـ callback الخاص بالنبضة فور إقلاع خادم (server) Octane أول مرة، ثم كل N ثانية بعد ذلك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Octane</span><span class="k0">::</span><span class="k3">tick</span><span class="k2">(</span><span class="k4">'simple-ticker'</span><span class="k2">, </span><span class="k0">fn</span><span class="k2"> () => </span><span class="k3">ray</span><span class="k2">(</span><span class="k4">'Ticking...'</span><span class="k2">))</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">seconds</span><span class="k2">(</span><span class="k1">10</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">immediate</span><span class="k2">();</span></span></code></pre></div>
 
-<h2 id="the-octane-cache">ذاكرة التخزين المؤقت في Octane<a class="anchor" href="#the-octane-cache" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<h2 id="the-octane-cache">الـ cache في Octane<a class="anchor" href="#the-octane-cache" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
 <p>تتطلب هذه الميزة <a href="#swoole" dir="ltr">Swoole</a>.</p>
 </div>
-<p>عند استخدام Swoole، يمكنك الاستفادة من مشغّل ذاكرة التخزين المؤقت الخاص بـOctane، الذي يوفّر سرعات قراءة وكتابة تصل إلى مليوني عملية في الثانية. لذلك يُعدّ هذا المشغّل خيارًا ممتازًا للتطبيقات التي تحتاج إلى سرعات قراءة / كتابة فائقة من طبقة التخزين المؤقت لديها.</p>
-<p>يعتمد هذا المشغّل على <a href="https://www.swoole.co.uk/docs/modules/swoole-table">جداول Swoole</a>. وتتاح جميع البيانات المخزّنة في ذاكرة التخزين المؤقت لجميع العمّال في الخادم. لكن البيانات المخزّنة مؤقتًا ستُمسح عند إعادة تشغيل الخادم:</p>
+<p>عند استخدام Swoole، يمكنك الاستفادة من الـ cache driver الخاص بـ Octane، الذي يوفّر سرعات قراءة وكتابة تصل إلى مليوني عملية في الثانية. لذلك يُعدّ هذا الـ driver خيارًا ممتازًا للتطبيقات التي تحتاج إلى سرعات قراءة / كتابة فائقة من طبقة الـ cache لديها.</p>
+<p>يعتمد هذا الـ driver على <a href="https://www.swoole.co.uk/docs/modules/swoole-table">جداول Swoole</a>. وتتاح جميع البيانات المحفوظة في الـ cache لجميع الـ workers في الخادم (server). لكن البيانات المحفوظة في الـ cache ستُمسح عند إعادة تشغيل الخادم:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">store</span><span class="k2">(</span><span class="k4">'octane'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">put</span><span class="k2">(</span><span class="k4">'framework'</span><span class="k2">, </span><span class="k4">'Laravel'</span><span class="k2">, </span><span class="k1">30</span><span class="k2">);</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>يمكن تحديد الحد الأقصى لعدد العناصر المسموح بها في ذاكرة التخزين المؤقت الخاصة بـOctane في ملف الإعدادات <code dir="ltr">octane</code> الخاص بتطبيقك.</p>
+<p>يمكن تحديد الحد الأقصى لعدد العناصر المسموح بها في الـ cache الخاص بـ Octane في ملف الإعدادات <code dir="ltr">octane</code> الخاص بتطبيقك.</p>
 </div>
 
-<h3 id="cache-intervals">فواصل التخزين المؤقت<a class="anchor" href="#cache-intervals" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إضافةً إلى التوابع المعتادة التي يوفّرها نظام التخزين المؤقت في Laravel، يتميز مشغّل ذاكرة التخزين المؤقت الخاص بـOctane بذاكرات تخزين مؤقت قائمة على الفواصل الزمنية. تُحدَّث هذه الذاكرات تلقائيًا عند كل فاصل زمني محدد، وينبغي تسجيلها داخل التابع <code dir="ltr">boot</code> في أحد مزوّدي الخدمات في تطبيقك. فعلى سبيل المثال، ستُحدَّث ذاكرة التخزين المؤقت التالية كل خمس ثوانٍ:</p>
+<h3 id="cache-intervals">فواصل الـ cache<a class="anchor" href="#cache-intervals" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إضافةً إلى الدوال المعتادة التي يوفّرها نظام الـ cache في Laravel، يتميز الـ cache driver الخاص بـ Octane بوجود caches قائمة على الفواصل الزمنية. تُحدَّث هذه الـ caches تلقائيًا عند كل فاصل زمني محدد، وينبغي تسجيلها داخل الدالة <code dir="ltr">boot</code> في أحد الـ service providers الخاصة بتطبيقك. فعلى سبيل المثال، سيُحدَّث الـ cache التالي كل خمس ثوانٍ:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Support\Str</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Cache</span><span class="k0">::</span><span class="k3">store</span><span class="k2">(</span><span class="k4">'octane'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">interval</span><span class="k2">(</span><span class="k4">'random'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
@@ -492,15 +492,15 @@
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
 <p>تتطلب هذه الميزة <a href="#swoole" dir="ltr">Swoole</a>.</p>
 </div>
-<p>عند استخدام Swoole، يمكنك تعريف <a href="https://www.swoole.co.uk/docs/modules/swoole-table">جداول Swoole</a> خاصة بك والتعامل معها كما تشاء. توفّر جداول Swoole أداءً فائقًا في معدل المعالجة، ويمكن لجميع العمّال في الخادم الوصول إلى البيانات فيها. لكن البيانات الموجودة فيها ستُفقد عند إعادة تشغيل الخادم.</p>
-<p>ينبغي تعريف الجداول داخل مصفوفة الإعدادات <code dir="ltr">tables</code> في ملف الإعدادات <code dir="ltr">octane</code> الخاص بتطبيقك. وقد أُعدّ لك مسبقًا جدول نموذجي يسمح بحد أقصى قدره 1000 صف. ويمكن ضبط الحجم الأقصى للأعمدة النصية بتحديد حجم العمود بعد نوع العمود كما يلي:</p>
+<p>عند استخدام Swoole، يمكنك تعريف <a href="https://www.swoole.co.uk/docs/modules/swoole-table">جداول Swoole</a> خاصة بك والتعامل معها كما تشاء. توفّر جداول Swoole أداءً فائقًا في معدل المعالجة، ويمكن لجميع الـ workers في الخادم (server) الوصول إلى البيانات فيها. لكن البيانات الموجودة فيها ستُفقد عند إعادة تشغيل الخادم.</p>
+<p>ينبغي تعريف الجداول داخل مصفوفة (array) الإعدادات <code dir="ltr">tables</code> في ملف الإعدادات <code dir="ltr">octane</code> الخاص بتطبيقك. وقد أُعدّ لك مسبقًا جدول نموذجي يسمح بحد أقصى قدره 1000 صف. ويمكن ضبط الحجم الأقصى للأعمدة النصية بتحديد حجم العمود بعد نوع العمود كما يلي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k4">'tables'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">    'example:1000'</span><span class="k0"> =></span><span class="k2"> [</span></span>
 <span class="line"><span class="k4">        'name'</span><span class="k0"> =></span><span class="k4"> 'string:1000'</span><span class="k2">,</span></span>
 <span class="line"><span class="k4">        'votes'</span><span class="k0"> =></span><span class="k4"> 'int'</span><span class="k2">,</span></span>
 <span class="line"><span class="k2">    ],</span></span>
 <span class="line"><span class="k2">],</span></span></code></pre></div>
-<p>وللوصول إلى جدول، يمكنك استخدام التابع <code dir="ltr">Octane::table</code>:</p>
+<p>وللوصول إلى جدول، يمكنك استخدام الدالة <code dir="ltr">Octane::table</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Octane\Facades\Octane</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Octane</span><span class="k0">::</span><span class="k3">table</span><span class="k2">(</span><span class="k4">'example'</span><span class="k2">)</span><span class="k0">-></span><span class="k3">set</span><span class="k2">(</span><span class="k4">'uuid'</span><span class="k2">, [</span></span>
@@ -530,26 +530,26 @@
 <li><a href="#serving-your-application-via-https">تشغيل تطبيقك عبر HTTPS</a></li>
 <li><a href="#serving-your-application-via-nginx">تشغيل تطبيقك عبر Nginx</a></li>
 <li><a href="#watching-for-file-changes">مراقبة تغيّرات الملفات</a></li>
-<li><a href="#specifying-the-worker-count">تحديد عدد العمّال</a></li>
+<li><a href="#specifying-the-worker-count">تحديد عدد الـ workers</a></li>
 <li><a href="#specifying-the-max-request-count">تحديد الحد الأقصى لعدد الطلبات</a></li>
 <li><a href="#specifying-the-max-execution-time">تحديد الحد الأقصى لوقت التنفيذ</a></li>
-<li><a href="#reloading-the-workers">إعادة تحميل العمّال</a></li>
+<li><a href="#reloading-the-workers">إعادة تحميل الـ workers</a></li>
 <li><a href="#stopping-the-server">إيقاف الخادم</a></li>
 </ul>
 </li>
-<li><a href="#dependency-injection-and-octane">حقن التبعيات (dependency injection) وOctane</a>
+<li><a href="#dependency-injection-and-octane">حقن الـ dependencies وOctane</a>
 <ul>
-<li><a href="#container-injection">حقن الحاوية</a></li>
+<li><a href="#container-injection">حقن الـ container</a></li>
 <li><a href="#request-injection">حقن الطلب</a></li>
 <li><a href="#configuration-repository-injection">حقن مستودع الإعدادات</a></li>
 </ul>
 </li>
 <li><a href="#managing-memory-leaks">إدارة تسرّبات الذاكرة</a></li>
-<li><a href="#concurrent-tasks">المهام المتزامنة</a></li>
+<li><a href="#concurrent-tasks">المهام التي تُنفَّذ في الوقت نفسه</a></li>
 <li><a href="#ticks-and-intervals">النبضات الدورية والفواصل الزمنية</a></li>
-<li><a href="#the-octane-cache">ذاكرة التخزين المؤقت في Octane</a>
+<li><a href="#the-octane-cache">الـ cache في Octane</a>
 <ul>
-<li><a href="#cache-intervals">فواصل التخزين المؤقت</a></li>
+<li><a href="#cache-intervals">فواصل الـ cache</a></li>
 </ul>
 </li>
 <li><a href="#tables">الجداول</a></li>
@@ -557,7 +557,7 @@
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

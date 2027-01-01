@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laravel Dusk | توثيق Laravel بالعربية</title>
-<meta name="description" content="يوفّر Laravel Dusk واجهة برمجية معبّرة وسهلة الاستخدام لأتمتة المتصفح واختباره. افتراضيًا، لا يتطلب Dusk تثبيت JDK أو Selenium على جهازك المحلي. وبدلًا من ذلك، يستخدم…">
+<meta name="description" content="يوفّر Laravel Dusk API معبّرًا وسهل الاستخدام لأتمتة المتصفح واختباره. افتراضيًا، لا يتطلب Dusk تثبيت JDK أو Selenium على جهازك المحلي. وبدلًا من ذلك، يستخدم Dusk نسخة…">
 <link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/dusk/">
 <meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/dusk/">
 <meta property="og:title" content="Laravel Dusk | توثيق Laravel بالعربية">
-<meta property="og:description" content="يوفّر Laravel Dusk واجهة برمجية معبّرة وسهلة الاستخدام لأتمتة المتصفح واختباره. افتراضيًا، لا يتطلب Dusk تثبيت JDK أو Selenium على جهازك المحلي. وبدلًا من ذلك، يستخدم…">
+<meta property="og:description" content="يوفّر Laravel Dusk API معبّرًا وسهل الاستخدام لأتمتة المتصفح واختباره. افتراضيًا، لا يتطلب Dusk تثبيت JDK أو Selenium على جهازك المحلي. وبدلًا من ذلك، يستخدم Dusk نسخة…">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar">
 <link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@
 <button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
 </header>
 <div class="docs">
-<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الواجهة الأمامية</a></li><li><a href="/php-docs-ar/docs/starter-kits/">حزم البداية</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">حاوية الخدمات (Service Container)</a></li><li><a href="/php-docs-ar/docs/providers/">مزوّدو الخدمات</a></li><li><a href="/php-docs-ar/docs/facades/">الواجهات الساكنة (Facades)</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">التوجيه</a></li><li><a href="/php-docs-ar/docs/middleware/">البرمجيات الوسيطة (Middleware)</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">المتحكّمات (Controllers)</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">العروض</a></li><li><a href="/php-docs-ar/docs/blade/">قوالب Blade</a></li><li><a href="/php-docs-ar/docs/vite/">تحزيم الأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الروابط</a></li><li><a href="/php-docs-ar/docs/session/">جلسة HTTP</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">سطر أوامر Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">البث (Broadcasting)</a></li><li><a href="/php-docs-ar/docs/cache/">التخزين المؤقت</a></li><li><a href="/php-docs-ar/docs/collections/">المجموعات</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق (Context)</a></li><li><a href="/php-docs-ar/docs/contracts/">العقود (Contracts)</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التعريب والترجمة (Localization)</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الحزم</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">قوائم الانتظار</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">تحديد المعدل</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">التجزئة (Hashing)</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">منشئ الاستعلامات</a></li><li><a href="/php-docs-ar/docs/pagination/">التقسيم إلى صفحات</a></li><li><a href="/php-docs-ar/docs/migrations/">التهجيرات</a></li><li><a href="/php-docs-ar/docs/seeding/">بذر البيانات (Seeding)</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">المجموعات (Collections)</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">توابع التعديل وتحويل الأنواع (Mutators &amp; Casting)</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">موارد API</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">التسلسل (Serialization)</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">المصانع (Factories)</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details open><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات سطر الأوامر</a></li><li><a href="/php-docs-ar/docs/dusk/" aria-current="page">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">المحاكاة (Mocking)</a></li></ul></details><details><summary>الحزم</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/" aria-current="page"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق API</a></p></nav></aside>
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details open><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/" aria-current="page">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/" aria-current="page"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
 <main id="main">
 <p class="crumb" data-pagefind-ignore>الاختبار</p>
 <article data-pagefind-body data-pagefind-meta="section:الاختبار">
@@ -54,13 +54,13 @@
 <li><a href="#creating-browsers">إنشاء المتصفحات</a></li>
 <li><a href="#navigation">التنقل</a></li>
 <li><a href="#resizing-browser-windows">تغيير حجم نوافذ المتصفح</a></li>
-<li><a href="#browser-macros">ماكروهات المتصفح</a></li>
+<li><a href="#browser-macros">الـ macros في المتصفح</a></li>
 <li><a href="#authentication">المصادقة</a></li>
-<li><a href="#cookies">ملفات تعريف الارتباط</a></li>
+<li><a href="#cookies">الـ cookies</a></li>
 <li><a href="#executing-javascript">تنفيذ JavaScript</a></li>
 <li><a href="#taking-a-screenshot">التقاط لقطة شاشة</a></li>
-<li><a href="#storing-console-output-to-disk">حفظ مخرجات وحدة التحكم على القرص</a></li>
-<li><a href="#storing-page-source-to-disk">حفظ مصدر الصفحة على القرص</a></li>
+<li><a href="#storing-console-output-to-disk">حفظ مخرجات الـ console على الـ disk</a></li>
+<li><a href="#storing-page-source-to-disk">حفظ مصدر الصفحة على الـ disk</a></li>
 </ul>
 </li>
 <li><a href="#interacting-with-elements">التفاعل مع العناصر</a>
@@ -80,20 +80,20 @@
 <li><a href="#scrolling-an-element-into-view">تمرير عنصر إلى منطقة العرض</a></li>
 </ul>
 </li>
-<li><a href="#available-assertions">التأكيدات المتاحة</a></li>
+<li><a href="#available-assertions">الـ assertions المتاحة</a></li>
 <li><a href="#pages">الصفحات</a>
 <ul>
 <li><a href="#generating-pages">إنشاء الصفحات</a></li>
 <li><a href="#configuring-pages">إعداد الصفحات</a></li>
 <li><a href="#navigating-to-pages">الانتقال إلى الصفحات</a></li>
 <li><a href="#shorthand-selectors">المحددات المختصرة</a></li>
-<li><a href="#page-methods">توابع الصفحة</a></li>
+<li><a href="#page-methods">دوال الصفحة</a></li>
 </ul>
 </li>
-<li><a href="#components">المكوّنات</a>
+<li><a href="#components">الـ components</a>
 <ul>
-<li><a href="#generating-components">إنشاء المكوّنات</a></li>
-<li><a href="#using-components">استخدام المكوّنات</a></li>
+<li><a href="#generating-components">إنشاء الـ components</a></li>
+<li><a href="#using-components">استخدام الـ components</a></li>
 </ul>
 </li>
 <li><a href="#continuous-integration">التكامل المستمر</a>
@@ -110,19 +110,19 @@
 
 <h2 id="introduction">مقدمة<a class="anchor" href="#introduction" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>يتضمّن <a href="https://pestphp.com/" dir="ltr">Pest 4</a> الآن اختبار المتصفح الآلي، وهو يوفّر تحسينات كبيرة في الأداء وسهولة الاستخدام مقارنةً بـLaravel Dusk. لذا نوصي باستخدام Pest لاختبار المتصفح في المشاريع الجديدة.</p>
+<p>يتضمّن <a href="https://pestphp.com/" dir="ltr">Pest 4</a> الآن اختبار المتصفح الآلي، وهو يوفّر تحسينات كبيرة في الأداء وسهولة الاستخدام مقارنةً بـ Laravel Dusk. لذا نوصي باستخدام Pest لاختبار المتصفح في المشاريع الجديدة.</p>
 </div>
-<p>يوفّر <a href="https://github.com/laravel/dusk" dir="ltr">Laravel Dusk</a> واجهة برمجية معبّرة وسهلة الاستخدام لأتمتة المتصفح واختباره. افتراضيًا، لا يتطلب Dusk تثبيت JDK أو Selenium على جهازك المحلي. وبدلًا من ذلك، يستخدم Dusk نسخة مستقلة من <a href="https://sites.google.com/chromium.org/driver" dir="ltr">ChromeDriver</a>. ومع ذلك، يمكنك استخدام أي مشغّل (driver) آخر متوافق مع Selenium إن شئت.</p>
+<p>يوفّر <a href="https://github.com/laravel/dusk" dir="ltr">Laravel Dusk</a> API معبّرًا وسهل الاستخدام لأتمتة المتصفح واختباره. افتراضيًا، لا يتطلب Dusk تثبيت JDK أو Selenium على جهازك المحلي. وبدلًا من ذلك، يستخدم Dusk نسخة مستقلة من <a href="https://sites.google.com/chromium.org/driver" dir="ltr">ChromeDriver</a>. ومع ذلك، يمكنك استخدام أي driver آخر متوافق مع Selenium إن شئت.</p>
 
 <h2 id="installation">التثبيت<a class="anchor" href="#installation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>للبدء، ثبّت <a href="https://www.google.com/chrome" dir="ltr">Google Chrome</a> وأضف التبعية <code dir="ltr">laravel/dusk</code> عبر Composer إلى مشروعك:</p>
+<p>للبدء، ثبّت <a href="https://www.google.com/chrome" dir="ltr">Google Chrome</a> وأضف الـ dependency <code dir="ltr">laravel/dusk</code> عبر Composer إلى مشروعك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">composer</span><span class="k4"> require</span><span class="k4"> laravel/dusk</span><span class="k1"> --dev</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>إذا كنت تسجّل مزوّد خدمة Dusk (service provider) يدويًا، فيجب ألا تسجّله <strong>أبدًا</strong> في بيئة الإنتاج، لأن ذلك قد يتيح لأي مستخدم المصادقة في تطبيقك.</p>
+<p>إذا كنت تسجّل الـ service provider الخاص بـ Dusk يدويًا، فيجب ألا تسجّله <strong>أبدًا</strong> في بيئة الإنتاج، لأن ذلك قد يتيح لأي مستخدم المصادقة (authentication) في تطبيقك.</p>
 </div>
-<p>بعد تثبيت حزمة Dusk، نفّذ أمر Artisan <code dir="ltr">dusk:install</code>. سينشئ هذا الأمر المجلد <code dir="ltr">tests/Browser</code> واختبارًا تجريبيًا لـDusk، ويثبّت الملف التنفيذي لـChrome Driver المناسب لنظام التشغيل لديك:</p>
+<p>بعد تثبيت الـ package الخاص بـ Dusk، نفّذ أمر Artisan <code dir="ltr">dusk:install</code>. سينشئ هذا الأمر المجلد <code dir="ltr">tests/Browser</code> واختبارًا تجريبيًا لـ Dusk، ويثبّت الملف التنفيذي لـ Chrome Driver المناسب لنظام التشغيل لديك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> dusk:install</span></span></code></pre></div>
-<p>بعد ذلك، عيّن متغير البيئة <code dir="ltr">APP_URL</code> في ملف <code dir="ltr">.env</code> الخاص بتطبيقك. يجب أن تطابق قيمته رابط URL الذي تستخدمه للوصول إلى تطبيقك في المتصفح.</p>
+<p>بعد ذلك، عيّن متغير البيئة (environment variable) <code dir="ltr">APP_URL</code> في ملف <code dir="ltr">.env</code> الخاص بتطبيقك. يجب أن تطابق قيمته رابط URL الذي تستخدمه للوصول إلى تطبيقك في المتصفح.</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
 <p>إذا كنت تستخدم <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a> لإدارة بيئة التطوير المحلية، فراجع أيضًا توثيق Sail الخاص بـ<a href="/php-docs-ar/docs/sail/#laravel-dusk">إعداد اختبارات Dusk وتشغيلها</a>.</p>
 </div>
@@ -145,8 +145,8 @@
 </div>
 
 <h3 id="using-other-browsers">استخدام متصفحات أخرى<a class="anchor" href="#using-other-browsers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، يستخدم Dusk متصفح Google Chrome ونسخة مستقلة من <a href="https://sites.google.com/chromium.org/driver" dir="ltr">ChromeDriver</a> لتشغيل اختبارات المتصفح. ومع ذلك، يمكنك تشغيل خادم Selenium خاص بك وتشغيل اختباراتك على أي متصفح تريده.</p>
-<p>للبدء، افتح الملف <code dir="ltr">tests/DuskTestCase.php</code>، وهو صنف الاختبار الأساسي لـDusk في تطبيقك. يمكنك داخل هذا الملف إزالة استدعاء التابع <code dir="ltr">startChromeDriver</code>. سيمنع ذلك Dusk من تشغيل ChromeDriver تلقائيًا:</p>
+<p>افتراضيًا، يستخدم Dusk متصفح Google Chrome ونسخة مستقلة من <a href="https://sites.google.com/chromium.org/driver" dir="ltr">ChromeDriver</a> لتشغيل اختبارات المتصفح. ومع ذلك، يمكنك تشغيل خادم (server) Selenium خاص بك وتشغيل اختباراتك على أي متصفح تريده.</p>
+<p>للبدء، افتح الملف <code dir="ltr">tests/DuskTestCase.php</code>، وهو صنف (class) الاختبار الأساسي لـ Dusk في تطبيقك. يمكنك داخل هذا الملف إزالة استدعاء الدالة <code dir="ltr">startChromeDriver</code>. سيمنع ذلك Dusk من تشغيل ChromeDriver تلقائيًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Prepare for Dusk test execution.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -156,7 +156,7 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k5">    // static::startChromeDriver();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد ذلك، يمكنك تعديل التابع <code dir="ltr">driver</code> ليتصل برابط URL والمنفذ اللذين تختارهما. كما يمكنك تعديل «القدرات المطلوبة» (desired capabilities) التي تُمرَّر إلى WebDriver:</p>
+<p>بعد ذلك، يمكنك تعديل الدالة <code dir="ltr">driver</code> ليتصل برابط URL والمنفذ اللذين تختارهما. كما يمكنك تعديل «القدرات المطلوبة» (desired capabilities) التي تُمرَّر إلى WebDriver:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Facebook\WebDriver\Remote\RemoteWebDriver</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -176,10 +176,10 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> dusk:make</span><span class="k4"> LoginTest</span></span></code></pre></div>
 
 <h3 id="resetting-the-database-after-each-test">إعادة ضبط قاعدة البيانات بعد كل اختبار<a class="anchor" href="#resetting-the-database-after-each-test" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>تتفاعل معظم الاختبارات التي تكتبها مع صفحات تجلب البيانات من قاعدة بيانات تطبيقك؛ ومع ذلك، يجب ألا تستخدم اختبارات Dusk السمة (trait) <code dir="ltr">RefreshDatabase</code> أبدًا. تعتمد السمة <code dir="ltr">RefreshDatabase</code> على معاملات (transactions) قاعدة البيانات، وهذه لا تنطبق ولا تتوفر عبر طلبات HTTP. وبدلًا من ذلك، لديك خياران: السمة <code dir="ltr">DatabaseMigrations</code> والسمة <code dir="ltr">DatabaseTruncation</code>.</p>
+<p>تتفاعل معظم الاختبارات التي تكتبها مع صفحات تجلب البيانات من قاعدة بيانات تطبيقك؛ ومع ذلك، يجب ألا تستخدم اختبارات Dusk الـ trait <code dir="ltr">RefreshDatabase</code> أبدًا. يعتمد الـ trait <code dir="ltr">RefreshDatabase</code> على الـ transactions في قاعدة البيانات، وهذه لا تنطبق ولا تتوفر عبر طلبات (request) HTTP. وبدلًا من ذلك، لديك خياران: الـ trait <code dir="ltr">DatabaseMigrations</code> والـ trait <code dir="ltr">DatabaseTruncation</code>.</p>
 
-<h4 id="reset-migrations">استخدام تهجيرات قاعدة البيانات<a class="anchor" href="#reset-migrations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تشغّل السمة (trait) <code dir="ltr">DatabaseMigrations</code> تهجيرات (migrations) قاعدة بياناتك قبل كل اختبار. لكن حذف جداول قاعدة البيانات وإعادة إنشائها لكل اختبار أبطأ عادةً من تفريغ الجداول:</p>
+<h4 id="reset-migrations">استخدام الـ migrations في قاعدة البيانات<a class="anchor" href="#reset-migrations" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يشغّل الـ trait <code dir="ltr">DatabaseMigrations</code> الـ migrations الخاصة بقاعدة بياناتك قبل كل اختبار. لكن حذف جداول قاعدة البيانات وإعادة إنشائها لكل اختبار أبطأ عادةً من تفريغ الجداول:</p>
 <div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c99t0" aria-controls="c99p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c99t1" aria-controls="c99p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c99p0" aria-labelledby="c99t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Testing\DatabaseMigrations</span><span class="k2">;</span></span>
@@ -205,7 +205,7 @@
 </div>
 
 <h4 id="reset-truncation">استخدام تفريغ قاعدة البيانات<a class="anchor" href="#reset-truncation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تشغّل السمة (trait) <code dir="ltr">DatabaseTruncation</code> تهجيرات قاعدة بياناتك في أول اختبار للتأكد من إنشاء جداولها بشكل صحيح. أما في الاختبارات اللاحقة، فتُفرَّغ جداول قاعدة البيانات فقط، مما يوفّر سرعة أكبر من إعادة تشغيل جميع التهجيرات:</p>
+<p>يشغّل الـ trait <code dir="ltr">DatabaseTruncation</code> الـ migrations الخاصة بقاعدة بياناتك في أول اختبار للتأكد من إنشاء جداولها بشكل صحيح. أما في الاختبارات اللاحقة، فتُفرَّغ جداول قاعدة البيانات فقط، مما يوفّر سرعة أكبر من إعادة تشغيل جميع الـ migrations:</p>
 <div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c100t0" aria-controls="c100p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c100t1" aria-controls="c100p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c100p0" aria-labelledby="c100t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Testing\DatabaseTruncation</span><span class="k2">;</span></span>
@@ -227,9 +227,9 @@
 <span class="line"></span>
 <span class="line"><span class="k5">    //</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div></div>
-<p>افتراضيًا، تفرّغ هذه السمة (trait) جميع الجداول باستثناء الجدول <code dir="ltr">migrations</code>. وإذا أردت تخصيص الجداول التي يجب تفريغها، فيمكنك تعريف الخاصية <code dir="ltr">$tablesToTruncate</code> في صنف الاختبار:</p>
+<p>افتراضيًا، يفرّغ هذا الـ trait جميع الجداول باستثناء الجدول <code dir="ltr">migrations</code>. وإذا أردت تخصيص الجداول التي يجب تفريغها، فيمكنك تعريف الخاصية <code dir="ltr">$tablesToTruncate</code> في صنف (class) الاختبار:</p>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>إذا كنت تستخدم Pest، فعرّف الخصائص أو التوابع في الصنف الأساسي <code dir="ltr">DuskTestCase</code> أو في أي صنف يرثه ملف الاختبار.</p>
+<p>إذا كنت تستخدم Pest، فعرّف الخصائص (property) أو الدوال في الصنف الأساسي <code dir="ltr">DuskTestCase</code> أو في أي صنف يرثه ملف الاختبار.</p>
 </div>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Indicates which tables should be truncated.</span></span>
@@ -251,7 +251,7 @@
 <span class="line"><span class="k5"> * </span><span class="k0">@var</span><span class="k0"> array</span></span>
 <span class="line"><span class="k5"> */</span></span>
 <span class="line"><span class="k0">protected</span><span class="k2"> $connectionsToTruncate </span><span class="k0">=</span><span class="k2"> [</span><span class="k4">'mysql'</span><span class="k2">];</span></span></code></pre></div>
-<p>وإذا أردت تنفيذ شيفرة قبل تفريغ قاعدة البيانات أو بعده، فيمكنك تعريف التابع <code dir="ltr">beforeTruncatingDatabase</code> أو <code dir="ltr">afterTruncatingDatabase</code> في صنف الاختبار:</p>
+<p>وإذا أردت تنفيذ شيفرة قبل تفريغ قاعدة البيانات أو بعده، فيمكنك تعريف الدالة <code dir="ltr">beforeTruncatingDatabase</code> أو <code dir="ltr">afterTruncatingDatabase</code> في صنف الاختبار:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Perform any work that should take place before the database has started truncating.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -273,7 +273,7 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> dusk</span></span></code></pre></div>
 <p>إذا فشلت بعض الاختبارات في آخر مرة شغّلت فيها الأمر <code dir="ltr">dusk</code>، فيمكنك توفير الوقت بإعادة تشغيل الاختبارات الفاشلة أولًا باستخدام الأمر <code dir="ltr">dusk:fails</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> dusk:fails</span></span></code></pre></div>
-<p>يقبل الأمر <code dir="ltr">dusk</code> أي وسيط يقبله عادةً مشغّل اختبارات Pest / PHPUnit، مثل تشغيل اختبارات <a href="https://docs.phpunit.de/en/10.5/annotations.html#group">مجموعة</a> معينة فقط:</p>
+<p>يقبل الأمر <code dir="ltr">dusk</code> أي وسيط (argument) يقبله عادةً مشغّل اختبارات Pest / PHPUnit، مثل تشغيل اختبارات <a href="https://docs.phpunit.de/en/10.5/annotations.html#group">مجموعة</a> معينة فقط:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> dusk</span><span class="k1"> --group=foo</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
 <p>إذا كنت تستخدم <a href="/php-docs-ar/docs/sail/" dir="ltr">Laravel Sail</a> لإدارة بيئة التطوير المحلية، فراجع توثيق Sail الخاص بـ<a href="/php-docs-ar/docs/sail/#laravel-dusk">إعداد اختبارات Dusk وتشغيلها</a>.</p>
@@ -290,7 +290,7 @@
 <span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k5">    // static::startChromeDriver();</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بالإضافة إلى ذلك، إذا شغّلت ChromeDriver على منفذ غير 9515، فعدّل التابع <code dir="ltr">driver</code> في الصنف نفسه ليعكس المنفذ الصحيح:</p>
+<p>بالإضافة إلى ذلك، إذا شغّلت ChromeDriver على منفذ غير 9515، فعدّل الدالة <code dir="ltr">driver</code> في الصنف (class) نفسه ليعكس المنفذ الصحيح:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Facebook\WebDriver\Remote\RemoteWebDriver</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">/**</span></span>
@@ -310,7 +310,7 @@
 <h2 id="browser-basics">أساسيات المتصفح<a class="anchor" href="#browser-basics" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h3 id="creating-browsers">إنشاء المتصفحات<a class="anchor" href="#creating-browsers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>للبدء، لنكتب اختبارًا يتحقق من إمكانية تسجيل الدخول إلى تطبيقنا. بعد إنشاء الاختبار، يمكننا تعديله ليتنقل إلى صفحة تسجيل الدخول، ثم يدخل بعض بيانات الاعتماد، وينقر الزر «Login». لإنشاء نسخة متصفح، يمكنك استدعاء التابع <code dir="ltr">browse</code> من داخل اختبار Dusk:</p>
+<p>للبدء، لنكتب اختبارًا يتحقق من إمكانية تسجيل الدخول إلى تطبيقنا. بعد إنشاء الاختبار، يمكننا تعديله ليتنقل إلى صفحة تسجيل الدخول، ثم يدخل بعض بيانات الاعتماد، وينقر الزر «Login». لإنشاء نسخة (instance) متصفح، يمكنك استدعاء الدالة <code dir="ltr">browse</code> من داخل اختبار Dusk:</p>
 <div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c101t0" aria-controls="c101p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c101t1" aria-controls="c101p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c101p0" aria-labelledby="c101t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
@@ -361,10 +361,10 @@
 <span class="line"><span class="k2">        });</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div></div>
-<p>كما ترى في المثال أعلاه، يقبل التابع <code dir="ltr">browse</code> دالة مغلقة (closure). سيمرّر Dusk نسخة المتصفح تلقائيًا إلى هذه الدالة، وهي الكائن الرئيسي الذي تتفاعل به مع تطبيقك وتجري عليه التأكيدات (assertions).</p>
+<p>كما ترى في المثال أعلاه، تقبل الدالة <code dir="ltr">browse</code> closure. سيمرّر Dusk نسخة المتصفح تلقائيًا إلى هذا الـ closure، وهي الكائن (object) الرئيسي الذي تتفاعل به مع تطبيقك وتجري عليه الـ assertions.</p>
 
 <h4 id="creating-multiple-browsers">إنشاء عدة متصفحات<a class="anchor" href="#creating-multiple-browsers" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد تحتاج أحيانًا إلى عدة متصفحات لتنفيذ اختبار ما بشكل صحيح. فمثلًا، قد تحتاج إلى عدة متصفحات لاختبار شاشة دردشة تتفاعل مع websockets. لإنشاء عدة متصفحات، أضف ببساطة مزيدًا من وسائط المتصفح إلى توقيع الدالة المغلقة الممرَّرة إلى التابع <code dir="ltr">browse</code>:</p>
+<p>قد تحتاج أحيانًا إلى عدة متصفحات لتنفيذ اختبار ما بشكل صحيح. فمثلًا، قد تحتاج إلى عدة متصفحات لاختبار شاشة دردشة تتفاعل مع websockets. لإنشاء عدة متصفحات، أضف ببساطة مزيدًا من وسائط (argument) المتصفح إلى توقيع الـ closure الممرَّر إلى الدالة <code dir="ltr">browse</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">browse</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Browser</span><span class="k2"> $first, </span><span class="k1">Browser</span><span class="k2"> $second) {</span></span>
 <span class="line"><span class="k2">    $first</span><span class="k0">-></span><span class="k3">loginAs</span><span class="k2">(</span><span class="k1">User</span><span class="k0">::</span><span class="k3">find</span><span class="k2">(</span><span class="k1">1</span><span class="k2">))</span></span>
 <span class="line"><span class="k0">        -></span><span class="k3">visit</span><span class="k2">(</span><span class="k4">'/home'</span><span class="k2">)</span></span>
@@ -381,31 +381,31 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h3 id="navigation">التنقل<a class="anchor" href="#navigation" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن استخدام التابع <code dir="ltr">visit</code> للانتقال إلى URI معين داخل تطبيقك:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">visit</code> للانتقال إلى URI معين داخل تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">visit</span><span class="k2">(</span><span class="k4">'/login'</span><span class="k2">);</span></span></code></pre></div>
-<p>يمكنك استخدام التابع <code dir="ltr">visitRoute</code> للانتقال إلى <a href="/php-docs-ar/docs/routing/#named-routes">مسار مسمّى</a>:</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">visitRoute</code> للانتقال إلى الـ <a href="/php-docs-ar/docs/routing/#named-routes" dir="ltr">named route</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">visitRoute</span><span class="k2">($routeName, $parameters);</span></span></code></pre></div>
-<p>يمكنك التنقل «للخلف» و«للأمام» باستخدام التابعين <code dir="ltr">back</code> و<code dir="ltr">forward</code>:</p>
+<p>يمكنك التنقل «للخلف» و«للأمام» باستخدام الدالتين <code dir="ltr">back</code> و<code dir="ltr">forward</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">back</span><span class="k2">();</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">forward</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكنك استخدام التابع <code dir="ltr">refresh</code> لتحديث الصفحة:</p>
+<p>ويمكنك استخدام الدالة <code dir="ltr">refresh</code> لتحديث الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">refresh</span><span class="k2">();</span></span></code></pre></div>
 
 <h3 id="resizing-browser-windows">تغيير حجم نوافذ المتصفح<a class="anchor" href="#resizing-browser-windows" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك استخدام التابع <code dir="ltr">resize</code> لضبط حجم نافذة المتصفح:</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">resize</code> لضبط حجم نافذة المتصفح:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">resize</span><span class="k2">(</span><span class="k1">1920</span><span class="k2">, </span><span class="k1">1080</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">maximize</code> لتكبير نافذة المتصفح إلى أقصى حجم:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">maximize</code> لتكبير نافذة المتصفح إلى أقصى حجم:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">maximize</span><span class="k2">();</span></span></code></pre></div>
-<p>ويغيّر التابع <code dir="ltr">fitContent</code> حجم نافذة المتصفح ليطابق حجم محتواها:</p>
+<p>وتغيّر الدالة <code dir="ltr">fitContent</code> حجم نافذة المتصفح ليطابق حجم محتواها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">fitContent</span><span class="k2">();</span></span></code></pre></div>
-<p>عند فشل اختبار ما، سيغيّر Dusk حجم المتصفح تلقائيًا ليناسب المحتوى قبل التقاط لقطة الشاشة. ويمكنك تعطيل هذه الميزة باستدعاء التابع <code dir="ltr">disableFitOnFailure</code> داخل اختبارك:</p>
+<p>عند فشل اختبار ما، سيغيّر Dusk حجم المتصفح تلقائيًا ليناسب المحتوى قبل التقاط لقطة الشاشة. ويمكنك تعطيل هذه الميزة باستدعاء الدالة <code dir="ltr">disableFitOnFailure</code> داخل اختبارك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">disableFitOnFailure</span><span class="k2">();</span></span></code></pre></div>
-<p>يمكنك استخدام التابع <code dir="ltr">move</code> لنقل نافذة المتصفح إلى موضع مختلف على شاشتك:</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">move</code> لنقل نافذة المتصفح إلى موضع مختلف على شاشتك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">move</span><span class="k2">($x </span><span class="k0">=</span><span class="k1"> 100</span><span class="k2">, $y </span><span class="k0">=</span><span class="k1"> 100</span><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="browser-macros">ماكروهات المتصفح<a class="anchor" href="#browser-macros" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا أردت تعريف تابع متصفح مخصص يمكنك إعادة استخدامه في اختبارات متنوعة، فيمكنك استخدام التابع <code dir="ltr">macro</code> في الصنف <code dir="ltr">Browser</code>. وعادةً يجب استدعاء هذا التابع من التابع <code dir="ltr">boot</code> في <a href="/php-docs-ar/docs/providers/">مزوّد خدمة</a>:</p>
+<h3 id="browser-macros">الـ macros في المتصفح<a class="anchor" href="#browser-macros" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>إذا أردت تعريف دالة (method) متصفح مخصصة يمكنك إعادة استخدامها في اختبارات متنوعة، فيمكنك استخدام الدالة <code dir="ltr">macro</code> في الصنف <code dir="ltr">Browser</code>. وعادةً يجب استدعاء هذه الدالة من الدالة <code dir="ltr">boot</code> في الـ <a href="/php-docs-ar/docs/providers/" dir="ltr">service provider</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -427,7 +427,7 @@
 <span class="line"><span class="k2">        });</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>تقبل الدالة <code dir="ltr">macro</code> اسمًا وسيطًا أول ودالة مغلقة وسيطًا ثانيًا. ستُنفَّذ الدالة المغلقة الخاصة بالماكرو عند استدعاء الماكرو كتابع على نسخة من <code dir="ltr">Browser</code>:</p>
+<p>تقبل الدالة <code dir="ltr">macro</code> الاسم وسيطًا (argument) أول والـ closure وسيطًا ثانيًا. سيُنفَّذ الـ closure الخاص بالـ macro عند استدعاء الـ macro كدالة على نسخة (instance) من <code dir="ltr">Browser</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k1">$this</span><span class="k0">-></span><span class="k3">browse</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Browser</span><span class="k2"> $browser) </span><span class="k0">use</span><span class="k2"> ($user) {</span></span>
 <span class="line"><span class="k2">    $browser</span><span class="k0">-></span><span class="k3">visit</span><span class="k2">(</span><span class="k4">'/pay'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">        -></span><span class="k3">scrollToElement</span><span class="k2">(</span><span class="k4">'#credit-card-details'</span><span class="k2">)</span></span>
@@ -435,7 +435,7 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h3 id="authentication">المصادقة<a class="anchor" href="#authentication" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>غالبًا ما ستختبر صفحات تتطلب المصادقة. يمكنك استخدام التابع <code dir="ltr">loginAs</code> في Dusk لتجنّب التفاعل مع شاشة تسجيل الدخول في تطبيقك في كل اختبار. يقبل التابع <code dir="ltr">loginAs</code> مفتاحًا أساسيًا مرتبطًا بنموذجك القابل للمصادقة، أو نسخة من هذا النموذج:</p>
+<p>غالبًا ما ستختبر صفحات تتطلب المصادقة (authentication). يمكنك استخدام الدالة <code dir="ltr">loginAs</code> في Dusk لتجنّب التفاعل مع شاشة تسجيل الدخول في تطبيقك في كل اختبار. تقبل الدالة <code dir="ltr">loginAs</code> مفتاحًا أساسيًا مرتبطًا بالـ model القابل للمصادقة، أو نسخة (instance) من هذا الـ model:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> App\Models\User</span><span class="k2">;</span></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Laravel\Dusk\Browser</span><span class="k2">;</span></span>
 <span class="line"></span>
@@ -444,23 +444,23 @@
 <span class="line"><span class="k0">        -></span><span class="k3">visit</span><span class="k2">(</span><span class="k4">'/home'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>بعد استخدام التابع <code dir="ltr">loginAs</code>، ستبقى جلسة المستخدم محفوظة في جميع الاختبارات داخل الملف.</p>
+<p>بعد استخدام الدالة <code dir="ltr">loginAs</code>، سيبقى الـ session الخاص بالمستخدم محفوظًا في جميع الاختبارات داخل الملف.</p>
 </div>
 
-<h3 id="cookies">ملفات تعريف الارتباط<a class="anchor" href="#cookies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك استخدام التابع <code dir="ltr">cookie</code> لجلب قيمة ملف تعريف ارتباط (cookie) مشفّر أو تعيينها. افتراضيًا، تكون جميع ملفات تعريف الارتباط التي ينشئها Laravel مشفّرة:</p>
+<h3 id="cookies">الـ cookies<a class="anchor" href="#cookies" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك استخدام الدالة <code dir="ltr">cookie</code> لجلب قيمة cookie مشفّر أو تعيينها. افتراضيًا، تكون جميع الـ cookies التي ينشئها Laravel مشفّرة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">cookie</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">cookie</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'Taylor'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك استخدام التابع <code dir="ltr">plainCookie</code> لجلب قيمة ملف تعريف ارتباط غير مشفّر أو تعيينها:</p>
+<p>ويمكنك استخدام الدالة <code dir="ltr">plainCookie</code> لجلب قيمة cookie غير مشفّر أو تعيينها:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">plainCookie</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">plainCookie</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">, </span><span class="k4">'Taylor'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك استخدام التابع <code dir="ltr">deleteCookie</code> لحذف ملف تعريف الارتباط المحدد:</p>
+<p>ويمكنك استخدام الدالة <code dir="ltr">deleteCookie</code> لحذف الـ cookie المحدد:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">deleteCookie</span><span class="k2">(</span><span class="k4">'name'</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="executing-javascript">تنفيذ JavaScript<a class="anchor" href="#executing-javascript" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك استخدام التابع <code dir="ltr">script</code> لتنفيذ أي عبارات JavaScript تريدها داخل المتصفح:</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">script</code> لتنفيذ أي عبارات JavaScript تريدها داخل المتصفح:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">script</span><span class="k2">(</span><span class="k4">'document.documentElement.scrollTop = 0'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">script</span><span class="k2">([</span></span>
@@ -471,25 +471,25 @@
 <span class="line"><span class="k2">$output </span><span class="k0">=</span><span class="k2"> $browser</span><span class="k0">-></span><span class="k3">script</span><span class="k2">(</span><span class="k4">'return window.location.pathname'</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="taking-a-screenshot">التقاط لقطة شاشة<a class="anchor" href="#taking-a-screenshot" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك استخدام التابع <code dir="ltr">screenshot</code> لالتقاط لقطة شاشة وحفظها بالاسم المحدد. تُحفظ جميع لقطات الشاشة في المجلد <code dir="ltr">tests/Browser/screenshots</code>:</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">screenshot</code> لالتقاط لقطة شاشة وحفظها بالاسم المحدد. تُحفظ جميع لقطات الشاشة في المجلد <code dir="ltr">tests/Browser/screenshots</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">screenshot</span><span class="k2">(</span><span class="k4">'filename'</span><span class="k2">);</span></span></code></pre></div>
-<p>يمكن استخدام التابع <code dir="ltr">responsiveScreenshots</code> لالتقاط سلسلة من لقطات الشاشة عند نقاط توقف (breakpoints) مختلفة:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">responsiveScreenshots</code> لالتقاط سلسلة من لقطات الشاشة عند نقاط توقف (breakpoints) مختلفة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">responsiveScreenshots</span><span class="k2">(</span><span class="k4">'filename'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">screenshotElement</code> لالتقاط لقطة شاشة لعنصر محدد في الصفحة:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">screenshotElement</code> لالتقاط لقطة شاشة لعنصر محدد في الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">screenshotElement</span><span class="k2">(</span><span class="k4">'#selector'</span><span class="k2">, </span><span class="k4">'filename'</span><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="storing-console-output-to-disk">حفظ مخرجات وحدة التحكم على القرص<a class="anchor" href="#storing-console-output-to-disk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك استخدام التابع <code dir="ltr">storeConsoleLog</code> لكتابة مخرجات وحدة تحكم المتصفح الحالي على القرص بالاسم المحدد. تُحفظ مخرجات وحدة التحكم في المجلد <code dir="ltr">tests/Browser/console</code>:</p>
+<h3 id="storing-console-output-to-disk">حفظ مخرجات الـ console على الـ disk<a class="anchor" href="#storing-console-output-to-disk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك استخدام الدالة <code dir="ltr">storeConsoleLog</code> لكتابة مخرجات الـ console في المتصفح الحالي على الـ disk بالاسم المحدد. تُحفظ مخرجات الـ console في المجلد <code dir="ltr">tests/Browser/console</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">storeConsoleLog</span><span class="k2">(</span><span class="k4">'filename'</span><span class="k2">);</span></span></code></pre></div>
 
-<h3 id="storing-page-source-to-disk">حفظ مصدر الصفحة على القرص<a class="anchor" href="#storing-page-source-to-disk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكنك استخدام التابع <code dir="ltr">storeSource</code> لكتابة مصدر الصفحة الحالية على القرص بالاسم المحدد. يُحفظ مصدر الصفحة في المجلد <code dir="ltr">tests/Browser/source</code>:</p>
+<h3 id="storing-page-source-to-disk">حفظ مصدر الصفحة على الـ disk<a class="anchor" href="#storing-page-source-to-disk" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>يمكنك استخدام الدالة <code dir="ltr">storeSource</code> لكتابة مصدر الصفحة الحالية على الـ disk بالاسم المحدد. يُحفظ مصدر الصفحة في المجلد <code dir="ltr">tests/Browser/source</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">storeSource</span><span class="k2">(</span><span class="k4">'filename'</span><span class="k2">);</span></span></code></pre></div>
 
 <h2 id="interacting-with-elements">التفاعل مع العناصر<a class="anchor" href="#interacting-with-elements" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 
 <h3 id="dusk-selectors">محددات Dusk<a class="anchor" href="#dusk-selectors" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يُعدّ اختيار محددات CSS جيدة للتفاعل مع العناصر من أصعب أجزاء كتابة اختبارات Dusk. فمع مرور الوقت، قد تتسبب تغييرات الواجهة الأمامية في كسر اختباراتك إذا كانت تعتمد على محددات CSS مثل التالي:</p>
+<p>يُعدّ اختيار محددات CSS جيدة للتفاعل مع العناصر من أصعب أجزاء كتابة اختبارات Dusk. فمع مرور الوقت، قد تتسبب تغييرات الـ frontend في كسر اختباراتك إذا كانت تعتمد على محددات CSS مثل التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">// HTML...</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">&#x3C;</span><span class="k6">button</span><span class="k2">>Login&#x3C;/</span><span class="k6">button</span><span class="k2">></span></span></code></pre></div>
@@ -503,7 +503,7 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Test...</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">click</span><span class="k2">(</span><span class="k4">'@login-button'</span><span class="k2">);</span></span></code></pre></div>
-<p>وإذا رغبت، يمكنك تخصيص سمة HTML التي يستخدمها محدد Dusk عبر التابع <code dir="ltr">selectorHtmlAttribute</code>. وعادةً يجب استدعاء هذا التابع من التابع <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
+<p>وإذا رغبت، يمكنك تخصيص سمة (attribute) HTML التي يستخدمها محدد Dusk عبر الدالة <code dir="ltr">selectorHtmlAttribute</code>. وعادةً يجب استدعاء هذه الدالة من الدالة <code dir="ltr">boot</code> في <code dir="ltr">AppServiceProvider</code> الخاص بتطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Dusk\Dusk</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k1">Dusk</span><span class="k0">::</span><span class="k3">selectorHtmlAttribute</span><span class="k2">(</span><span class="k4">'data-dusk'</span><span class="k2">);</span></span></code></pre></div>
@@ -511,71 +511,71 @@
 <h3 id="text-values-and-attributes">النصوص والقيم والسمات<a class="anchor" href="#text-values-and-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="retrieving-setting-values">جلب القيم وتعيينها<a class="anchor" href="#retrieving-setting-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يوفّر Dusk عدة توابع للتفاعل مع القيمة الحالية للعناصر في الصفحة ونصها المعروض وسماتها. فمثلًا، للحصول على «قيمة» عنصر يطابق محدد CSS أو محدد Dusk معينًا، استخدم التابع <code dir="ltr">value</code>:</p>
+<p>يوفّر Dusk عدة دوال للتفاعل مع القيمة الحالية للعناصر في الصفحة ونصها المعروض وسماتها (attribute). فمثلًا، للحصول على «قيمة» عنصر يطابق محدد CSS أو محدد Dusk معينًا، استخدم الدالة <code dir="ltr">value</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Retrieve the value...</span></span>
 <span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k2"> $browser</span><span class="k0">-></span><span class="k3">value</span><span class="k2">(</span><span class="k4">'selector'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// Set the value...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">value</span><span class="k2">(</span><span class="k4">'selector'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك استخدام التابع <code dir="ltr">inputValue</code> للحصول على «قيمة» عنصر إدخال له اسم حقل معين:</p>
+<p>ويمكنك استخدام الدالة <code dir="ltr">inputValue</code> للحصول على «قيمة» عنصر إدخال له اسم حقل معين:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$value </span><span class="k0">=</span><span class="k2"> $browser</span><span class="k0">-></span><span class="k3">inputValue</span><span class="k2">(</span><span class="k4">'field'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="retrieving-text">جلب النص<a class="anchor" href="#retrieving-text" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن استخدام التابع <code dir="ltr">text</code> لجلب النص المعروض لعنصر يطابق المحدد المعطى:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">text</code> لجلب النص المعروض لعنصر يطابق المحدد المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$text </span><span class="k0">=</span><span class="k2"> $browser</span><span class="k0">-></span><span class="k3">text</span><span class="k2">(</span><span class="k4">'selector'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="retrieving-attributes">جلب السمات<a class="anchor" href="#retrieving-attributes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>أخيرًا، يمكن استخدام التابع <code dir="ltr">attribute</code> لجلب قيمة سمة لعنصر يطابق المحدد المعطى:</p>
+<p>أخيرًا، يمكن استخدام الدالة <code dir="ltr">attribute</code> لجلب قيمة سمة (attribute) لعنصر يطابق المحدد المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$attribute </span><span class="k0">=</span><span class="k2"> $browser</span><span class="k0">-></span><span class="k3">attribute</span><span class="k2">(</span><span class="k4">'selector'</span><span class="k2">, </span><span class="k4">'value'</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="interacting-with-forms">التفاعل مع النماذج<a class="anchor" href="#interacting-with-forms" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="typing-values">كتابة القيم<a class="anchor" href="#typing-values" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يوفّر Dusk مجموعة متنوعة من التوابع للتفاعل مع النماذج (forms) وعناصر الإدخال. لنبدأ بمثال على كتابة نص في حقل إدخال:</p>
+<p>يوفّر Dusk مجموعة متنوعة من الدوال للتفاعل مع النماذج (forms) وعناصر الإدخال. لنبدأ بمثال على كتابة نص في حقل إدخال:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">type</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">, </span><span class="k4">'taylor@laravel.com'</span><span class="k2">);</span></span></code></pre></div>
-<p>لاحظ أنه رغم أن التابع <code dir="ltr">type</code> يقبل محدد CSS عند الحاجة، فإننا لسنا ملزمين بتمريره إليه. فإذا لم يُمرَّر محدد CSS، سيبحث Dusk عن حقل <code dir="ltr">input</code> أو <code dir="ltr">textarea</code> يحمل السمة <code dir="ltr">name</code> المعطاة.</p>
-<p>لإلحاق نص بحقل دون مسح محتواه، يمكنك استخدام التابع <code dir="ltr">append</code>:</p>
+<p>لاحظ أنه رغم أن الدالة <code dir="ltr">type</code> تقبل محدد CSS عند الحاجة، فإننا لسنا ملزمين بتمريره إليه. فإذا لم يُمرَّر محدد CSS، سيبحث Dusk عن حقل <code dir="ltr">input</code> أو <code dir="ltr">textarea</code> يحمل السمة <code dir="ltr">name</code> المعطاة.</p>
+<p>لإلحاق نص بحقل دون مسح محتواه، يمكنك استخدام الدالة <code dir="ltr">append</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">type</span><span class="k2">(</span><span class="k4">'tags'</span><span class="k2">, </span><span class="k4">'foo'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">append</span><span class="k2">(</span><span class="k4">'tags'</span><span class="k2">, </span><span class="k4">', bar, baz'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك مسح قيمة حقل إدخال باستخدام التابع <code dir="ltr">clear</code>:</p>
+<p>ويمكنك مسح قيمة حقل إدخال باستخدام الدالة <code dir="ltr">clear</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">clear</span><span class="k2">(</span><span class="k4">'email'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك أن تطلب من Dusk الكتابة ببطء باستخدام التابع <code dir="ltr">typeSlowly</code>. افتراضيًا، يتوقف Dusk 100 مللي ثانية بين كل ضغطة مفتاح وأخرى. ولتخصيص المدة بين الضغطات، مرّر عدد المللي ثانية المناسب وسيطًا ثالثًا إلى التابع:</p>
+<p>ويمكنك أن تطلب من Dusk الكتابة ببطء باستخدام الدالة <code dir="ltr">typeSlowly</code>. افتراضيًا، يتوقف Dusk 100 مللي ثانية بين كل ضغطة مفتاح وأخرى. ولتخصيص المدة بين الضغطات، مرّر عدد المللي ثانية المناسب وسيطًا (argument) ثالثًا إلى الدالة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">typeSlowly</span><span class="k2">(</span><span class="k4">'mobile'</span><span class="k2">, </span><span class="k4">'+1 (202) 555-5555'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">typeSlowly</span><span class="k2">(</span><span class="k4">'mobile'</span><span class="k2">, </span><span class="k4">'+1 (202) 555-5555'</span><span class="k2">, </span><span class="k1">300</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك استخدام التابع <code dir="ltr">appendSlowly</code> لإلحاق النص ببطء:</p>
+<p>ويمكنك استخدام الدالة <code dir="ltr">appendSlowly</code> لإلحاق النص ببطء:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">type</span><span class="k2">(</span><span class="k4">'tags'</span><span class="k2">, </span><span class="k4">'foo'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">appendSlowly</span><span class="k2">(</span><span class="k4">'tags'</span><span class="k2">, </span><span class="k4">', bar, baz'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="dropdowns">القوائم المنسدلة<a class="anchor" href="#dropdowns" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>لاختيار قيمة متاحة في عنصر <code dir="ltr">select</code>، يمكنك استخدام التابع <code dir="ltr">select</code>. وكما هو الحال مع التابع <code dir="ltr">type</code>، لا يتطلب التابع <code dir="ltr">select</code> محدد CSS كاملًا. وعند تمرير قيمة إلى التابع <code dir="ltr">select</code>، يجب أن تمرّر قيمة الخيار الفعلية لا النص المعروض:</p>
+<p>لاختيار قيمة متاحة في عنصر <code dir="ltr">select</code>، يمكنك استخدام الدالة <code dir="ltr">select</code>. وكما هو الحال مع الدالة <code dir="ltr">type</code>، لا تتطلب الدالة <code dir="ltr">select</code> محدد CSS كاملًا. وعند تمرير قيمة إلى الدالة <code dir="ltr">select</code>، يجب أن تمرّر قيمة الخيار الفعلية لا النص المعروض:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">select</span><span class="k2">(</span><span class="k4">'size'</span><span class="k2">, </span><span class="k4">'Large'</span><span class="k2">);</span></span></code></pre></div>
-<p>يمكنك اختيار خيار عشوائي بحذف الوسيط الثاني:</p>
+<p>يمكنك اختيار خيار عشوائي بحذف الوسيط (argument) الثاني:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">select</span><span class="k2">(</span><span class="k4">'size'</span><span class="k2">);</span></span></code></pre></div>
-<p>وبتمرير مصفوفة وسيطًا ثانيًا إلى التابع <code dir="ltr">select</code>، يمكنك أن تطلب منه اختيار عدة خيارات:</p>
+<p>وبتمرير مصفوفة (array) وسيطًا ثانيًا إلى الدالة <code dir="ltr">select</code>، يمكنك أن تطلب منه اختيار عدة خيارات:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">select</span><span class="k2">(</span><span class="k4">'categories'</span><span class="k2">, [</span><span class="k4">'Art'</span><span class="k2">, </span><span class="k4">'Music'</span><span class="k2">]);</span></span></code></pre></div>
 
 <h4 id="checkboxes">مربعات الاختيار<a class="anchor" href="#checkboxes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>لتحديد مربع اختيار (checkbox)، يمكنك استخدام التابع <code dir="ltr">check</code>. وكما في كثير من توابع الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن مربع اختيار له السمة <code dir="ltr">name</code> المطابقة:</p>
+<p>لتحديد مربع اختيار (checkbox)، يمكنك استخدام الدالة <code dir="ltr">check</code>. وكما في كثير من دوال الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن مربع اختيار له السمة <code dir="ltr">name</code> المطابقة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">check</span><span class="k2">(</span><span class="k4">'terms'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">uncheck</code> لإلغاء تحديد مربع الاختيار:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">uncheck</code> لإلغاء تحديد مربع الاختيار:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">uncheck</span><span class="k2">(</span><span class="k4">'terms'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="radio-buttons">أزرار الاختيار<a class="anchor" href="#radio-buttons" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>لاختيار أحد خيارات حقل <code dir="ltr">radio</code>، يمكنك استخدام التابع <code dir="ltr">radio</code>. وكما في كثير من توابع الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن حقل <code dir="ltr">radio</code> له السمتان <code dir="ltr">name</code> و<code dir="ltr">value</code> المطابقتان:</p>
+<p>لاختيار أحد خيارات حقل <code dir="ltr">radio</code>، يمكنك استخدام الدالة <code dir="ltr">radio</code>. وكما في كثير من دوال الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن حقل <code dir="ltr">radio</code> له السمتان <code dir="ltr">name</code> و<code dir="ltr">value</code> المطابقتان:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">radio</span><span class="k2">(</span><span class="k4">'size'</span><span class="k2">, </span><span class="k4">'large'</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="attaching-files">إرفاق الملفات<a class="anchor" href="#attaching-files" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن استخدام التابع <code dir="ltr">attach</code> لإرفاق ملف بعنصر إدخال من نوع <code dir="ltr">file</code>. وكما في كثير من توابع الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن حقل <code dir="ltr">file</code> له السمة <code dir="ltr">name</code> المطابقة:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">attach</code> لإرفاق ملف بعنصر إدخال من نوع <code dir="ltr">file</code>. وكما في كثير من دوال الإدخال الأخرى، لا يلزم محدد CSS كامل. وإذا لم يُعثر على عنصر يطابق محدد CSS، فسيبحث Dusk عن حقل <code dir="ltr">file</code> له السمة <code dir="ltr">name</code> المطابقة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">attach</span><span class="k2">(</span><span class="k4">'photo'</span><span class="k2">, </span><span class="k1">__DIR__</span><span class="k0">.</span><span class="k4">'/photos/mountains.png'</span><span class="k2">);</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>تتطلب دالة الإرفاق تثبيت امتداد PHP المسمى <code dir="ltr">Zip</code> وتفعيله على خادمك.</p>
+<p>تتطلب دالة (function) الإرفاق تثبيت امتداد PHP المسمى <code dir="ltr">Zip</code> وتفعيله على خادمك (server).</p>
 </div>
 
 <h3 id="pressing-buttons">الضغط على الأزرار<a class="anchor" href="#pressing-buttons" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يمكن استخدام التابع <code dir="ltr">press</code> للنقر على عنصر زر في الصفحة. يمكن أن يكون الوسيط الممرَّر إلى التابع <code dir="ltr">press</code> النص المعروض على الزر أو محدد CSS / Dusk:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">press</code> للنقر على عنصر زر في الصفحة. يمكن أن يكون الوسيط (argument) الممرَّر إلى الدالة <code dir="ltr">press</code> النص المعروض على الزر أو محدد CSS / Dusk:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">press</span><span class="k2">(</span><span class="k4">'Login'</span><span class="k2">);</span></span></code></pre></div>
-<p>عند إرسال النماذج، تعطّل كثير من التطبيقات زر الإرسال بعد الضغط عليه ثم تعيد تفعيله عند اكتمال طلب HTTP الخاص بإرسال النموذج. وللضغط على زر ثم انتظار إعادة تفعيله، يمكنك استخدام التابع <code dir="ltr">pressAndWaitFor</code>:</p>
+<p>عند إرسال النماذج، تعطّل كثير من التطبيقات زر الإرسال بعد الضغط عليه ثم تعيد تفعيله عند اكتمال طلب (request) HTTP الخاص بإرسال النموذج. وللضغط على زر ثم انتظار إعادة تفعيله، يمكنك استخدام الدالة <code dir="ltr">pressAndWaitFor</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Press the button and wait a maximum of 5 seconds for it to be enabled...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">pressAndWaitFor</span><span class="k2">(</span><span class="k4">'Save'</span><span class="k2">);</span></span>
 <span class="line"></span>
@@ -583,27 +583,27 @@
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">pressAndWaitFor</span><span class="k2">(</span><span class="k4">'Save'</span><span class="k2">, </span><span class="k1">1</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="clicking-links">النقر على الروابط<a class="anchor" href="#clicking-links" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>للنقر على رابط، يمكنك استخدام التابع <code dir="ltr">clickLink</code> في نسخة المتصفح. ينقر التابع <code dir="ltr">clickLink</code> على الرابط الذي يحمل النص المعروض المعطى:</p>
+<p>للنقر على رابط، يمكنك استخدام الدالة <code dir="ltr">clickLink</code> في نسخة (instance) المتصفح. تنقر الدالة <code dir="ltr">clickLink</code> على الرابط الذي يحمل النص المعروض المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">clickLink</span><span class="k2">($linkText);</span></span></code></pre></div>
-<p>يمكنك استخدام التابع <code dir="ltr">seeLink</code> لمعرفة ما إذا كان رابط يحمل النص المعروض المعطى ظاهرًا في الصفحة:</p>
+<p>يمكنك استخدام الدالة <code dir="ltr">seeLink</code> لمعرفة ما إذا كان رابط يحمل النص المعروض المعطى ظاهرًا في الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">if</span><span class="k2"> ($browser</span><span class="k0">-></span><span class="k3">seeLink</span><span class="k2">($linkText)) {</span></span>
 <span class="line"><span class="k5">    // ...</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>تتفاعل هذه التوابع مع jQuery. وإذا لم يكن jQuery متاحًا في الصفحة، فسيحقنه Dusk فيها تلقائيًا ليكون متاحًا طوال مدة الاختبار.</p>
+<p>تتفاعل هذه الدوال مع jQuery. وإذا لم يكن jQuery متاحًا في الصفحة، فسيحقنه Dusk فيها تلقائيًا ليكون متاحًا طوال مدة الاختبار.</p>
 </div>
 
 <h3 id="using-the-keyboard">استخدام لوحة المفاتيح<a class="anchor" href="#using-the-keyboard" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتيح لك التابع <code dir="ltr">keys</code> تمرير تسلسلات إدخال أكثر تعقيدًا إلى عنصر معين مما يسمح به التابع <code dir="ltr">type</code> عادةً. فمثلًا، يمكنك أن تطلب من Dusk إبقاء مفاتيح التعديل (modifier keys) مضغوطة أثناء إدخال القيم. في هذا المثال، سيبقى المفتاح <code dir="ltr">shift</code> مضغوطًا أثناء إدخال <code dir="ltr">taylor</code> في العنصر الذي يطابق المحدد المعطى. وبعد كتابة <code dir="ltr">taylor</code>، ستُكتب <code dir="ltr">swift</code> دون أي مفاتيح تعديل:</p>
+<p>تتيح لك الدالة <code dir="ltr">keys</code> تمرير تسلسلات إدخال أكثر تعقيدًا إلى عنصر معين مما تسمح به الدالة <code dir="ltr">type</code> عادةً. فمثلًا، يمكنك أن تطلب من Dusk إبقاء مفاتيح التعديل (modifier keys) مضغوطة أثناء إدخال القيم. في هذا المثال، سيبقى المفتاح <code dir="ltr">shift</code> مضغوطًا أثناء إدخال <code dir="ltr">taylor</code> في العنصر الذي يطابق المحدد المعطى. وبعد كتابة <code dir="ltr">taylor</code>، ستُكتب <code dir="ltr">swift</code> دون أي مفاتيح تعديل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">keys</span><span class="k2">(</span><span class="k4">'selector'</span><span class="k2">, [</span><span class="k4">'{shift}'</span><span class="k2">, </span><span class="k4">'taylor'</span><span class="k2">], </span><span class="k4">'swift'</span><span class="k2">);</span></span></code></pre></div>
-<p>ومن حالات الاستخدام القيّمة الأخرى للتابع <code dir="ltr">keys</code> إرسال تركيبة «اختصار لوحة مفاتيح» إلى محدد CSS الرئيسي في تطبيقك:</p>
+<p>ومن حالات الاستخدام القيّمة الأخرى للدالة <code dir="ltr">keys</code> إرسال تركيبة «اختصار لوحة مفاتيح» إلى محدد CSS الرئيسي في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">keys</span><span class="k2">(</span><span class="k4">'.app'</span><span class="k2">, [</span><span class="k4">'{command}'</span><span class="k2">, </span><span class="k4">'j'</span><span class="k2">]);</span></span></code></pre></div>
 <div class="box note" role="note"><p class="label" lang="ar" dir="rtl">ملاحظة</p>
-<p>توضع جميع مفاتيح التعديل مثل <code dir="ltr">{command}</code> بين المحرفين <code dir="ltr">{}</code>، وتطابق الثوابت المعرّفة في الصنف <code dir="ltr">Facebook\WebDriver\WebDriverKeys</code>، ويمكنك <a href="https://github.com/php-webdriver/php-webdriver/blob/master/lib/WebDriverKeys.php">الاطلاع عليه في GitHub</a>.</p>
+<p>توضع جميع مفاتيح التعديل مثل <code dir="ltr">{command}</code> بين المحرفين <code dir="ltr">{}</code>، وتطابق الثوابت (constant) المعرّفة في الصنف <code dir="ltr">Facebook\WebDriver\WebDriverKeys</code>، ويمكنك <a href="https://github.com/php-webdriver/php-webdriver/blob/master/lib/WebDriverKeys.php">الاطلاع عليه في GitHub</a>.</p>
 </div>
 
 <h4 id="fluent-keyboard-interactions">تفاعلات لوحة المفاتيح السلسة<a class="anchor" href="#fluent-keyboard-interactions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يوفّر Dusk أيضًا التابع <code dir="ltr">withKeyboard</code>، الذي يتيح لك تنفيذ تفاعلات لوحة مفاتيح معقدة بأسلوب سلس (fluent) عبر الصنف <code dir="ltr">Laravel\Dusk\Keyboard</code>. يوفّر الصنف <code dir="ltr">Keyboard</code> التوابع <code dir="ltr">press</code> و<code dir="ltr">release</code> و<code dir="ltr">type</code> و<code dir="ltr">pause</code>:</p>
+<p>يوفّر Dusk أيضًا الدالة <code dir="ltr">withKeyboard</code>، التي تتيح لك تنفيذ تفاعلات لوحة مفاتيح معقدة بأسلوب سلس (fluent) عبر الصنف <code dir="ltr">Laravel\Dusk\Keyboard</code>. يوفّر الصنف <code dir="ltr">Keyboard</code> الدوال <code dir="ltr">press</code> و<code dir="ltr">release</code> و<code dir="ltr">type</code> و<code dir="ltr">pause</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Dusk\Keyboard</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">withKeyboard</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Keyboard</span><span class="k2"> $keyboard) {</span></span>
@@ -613,8 +613,8 @@
 <span class="line"><span class="k0">        -></span><span class="k3">type</span><span class="k2">([</span><span class="k4">'c'</span><span class="k2">, </span><span class="k4">'e'</span><span class="k2">, </span><span class="k4">'o'</span><span class="k2">]);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
-<h4 id="keyboard-macros">ماكروهات لوحة المفاتيح<a class="anchor" href="#keyboard-macros" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت تعريف تفاعلات لوحة مفاتيح مخصصة يمكنك إعادة استخدامها بسهولة في مجموعة اختباراتك، فيمكنك استخدام التابع <code dir="ltr">macro</code> الذي يوفّره الصنف <code dir="ltr">Keyboard</code>. وعادةً يجب استدعاء هذا التابع من التابع <code dir="ltr">boot</code> في <a href="/php-docs-ar/docs/providers/">مزوّد خدمة</a>:</p>
+<h4 id="keyboard-macros">الـ macros في لوحة المفاتيح<a class="anchor" href="#keyboard-macros" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>إذا أردت تعريف تفاعلات لوحة مفاتيح مخصصة يمكنك إعادة استخدامها بسهولة في الـ test suite، فيمكنك استخدام الدالة <code dir="ltr">macro</code> التي يوفّرها الصنف <code dir="ltr">Keyboard</code>. وعادةً يجب استدعاء هذه الدالة من الدالة <code dir="ltr">boot</code> في الـ <a href="/php-docs-ar/docs/providers/" dir="ltr">service provider</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> App\Providers</span><span class="k2">;</span></span>
@@ -648,7 +648,7 @@
 <span class="line"><span class="k2">        });</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>تقبل الدالة <code dir="ltr">macro</code> اسمًا وسيطًا أول ودالة مغلقة وسيطًا ثانيًا. ستُنفَّذ الدالة المغلقة الخاصة بالماكرو عند استدعاء الماكرو كتابع على نسخة من <code dir="ltr">Keyboard</code>:</p>
+<p>تقبل الدالة <code dir="ltr">macro</code> الاسم وسيطًا (argument) أول والـ closure وسيطًا ثانيًا. سيُنفَّذ الـ closure الخاص بالـ macro عند استدعاء الـ macro كدالة على نسخة (instance) من <code dir="ltr">Keyboard</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">click</span><span class="k2">(</span><span class="k4">'@textarea'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">withKeyboard</span><span class="k2">(</span><span class="k0">fn</span><span class="k2"> (</span><span class="k1">Keyboard</span><span class="k2"> $keyboard) => $keyboard</span><span class="k0">-></span><span class="k3">copy</span><span class="k2">())</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">click</span><span class="k2">(</span><span class="k4">'@another-textarea'</span><span class="k2">)</span></span>
@@ -657,40 +657,40 @@
 <h3 id="using-the-mouse">استخدام الفأرة<a class="anchor" href="#using-the-mouse" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
 
 <h4 id="clicking-on-elements">النقر على العناصر<a class="anchor" href="#clicking-on-elements" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن استخدام التابع <code dir="ltr">click</code> للنقر على عنصر يطابق محدد CSS أو Dusk المعطى:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">click</code> للنقر على عنصر يطابق محدد CSS أو Dusk المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">click</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">clickAtXPath</code> للنقر على عنصر يطابق تعبير XPath المعطى:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">clickAtXPath</code> للنقر على عنصر يطابق تعبير (expression) XPath المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">clickAtXPath</span><span class="k2">(</span><span class="k4">'//div[@class = "selector"]'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">clickAtPoint</code> للنقر على العنصر الأعلى عند زوج من الإحداثيات بالنسبة إلى المنطقة المرئية من المتصفح:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">clickAtPoint</code> للنقر على العنصر الأعلى عند زوج من الإحداثيات بالنسبة إلى المنطقة المرئية من المتصفح:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">clickAtPoint</span><span class="k2">($x </span><span class="k0">=</span><span class="k1"> 0</span><span class="k2">, $y </span><span class="k0">=</span><span class="k1"> 0</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">doubleClick</code> لمحاكاة النقر المزدوج بالفأرة:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">doubleClick</code> لمحاكاة النقر المزدوج بالفأرة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">doubleClick</span><span class="k2">();</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">doubleClick</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">rightClick</code> لمحاكاة النقر بزر الفأرة الأيمن:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">rightClick</code> لمحاكاة النقر بزر الفأرة الأيمن:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">rightClick</span><span class="k2">();</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">rightClick</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">clickAndHold</code> لمحاكاة النقر على زر الفأرة مع إبقائه مضغوطًا. واستدعاء التابع <code dir="ltr">releaseMouse</code> بعد ذلك يلغي هذا السلوك ويحرّر زر الفأرة:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">clickAndHold</code> لمحاكاة النقر على زر الفأرة مع إبقائه مضغوطًا. واستدعاء الدالة <code dir="ltr">releaseMouse</code> بعد ذلك يلغي هذا السلوك ويحرّر زر الفأرة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">clickAndHold</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">clickAndHold</span><span class="k2">()</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">pause</span><span class="k2">(</span><span class="k1">1000</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">releaseMouse</span><span class="k2">();</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">controlClick</code> لمحاكاة حدث <code dir="ltr">ctrl+click</code> داخل المتصفح:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">controlClick</code> لمحاكاة حدث <code dir="ltr">ctrl+click</code> داخل المتصفح:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">controlClick</span><span class="k2">();</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">controlClick</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">clickWhenVisible</code> أو <code dir="ltr">clickWhenEnabled</code> لانتظار جاهزية العنصر قبل النقر عليه مرة واحدة بالضبط:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">clickWhenVisible</code> أو <code dir="ltr">clickWhenEnabled</code> لانتظار جاهزية العنصر قبل النقر عليه مرة واحدة بالضبط:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">clickWhenVisible</span><span class="k2">(</span><span class="k4">'@save-button'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">clickWhenEnabled</span><span class="k2">(</span><span class="k4">'@submit-button'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="mouseover">تمرير الفأرة فوق العنصر<a class="anchor" href="#mouseover" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن استخدام التابع <code dir="ltr">mouseover</code> عندما تحتاج إلى تحريك الفأرة فوق عنصر يطابق محدد CSS أو Dusk المعطى:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">mouseover</code> عندما تحتاج إلى تحريك الفأرة فوق عنصر يطابق محدد CSS أو Dusk المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">mouseover</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="drag-drop">السحب والإفلات<a class="anchor" href="#drag-drop" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن استخدام التابع <code dir="ltr">drag</code> لسحب عنصر يطابق المحدد المعطى إلى عنصر آخر:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">drag</code> لسحب عنصر يطابق المحدد المعطى إلى عنصر آخر:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">drag</span><span class="k2">(</span><span class="k4">'.from-selector'</span><span class="k2">, </span><span class="k4">'.to-selector'</span><span class="k2">);</span></span></code></pre></div>
 <p>أو يمكنك سحب عنصر في اتجاه واحد:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">dragLeft</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">, $pixels </span><span class="k0">=</span><span class="k1"> 10</span><span class="k2">);</span></span>
@@ -701,19 +701,19 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">dragOffset</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">, $x </span><span class="k0">=</span><span class="k1"> 10</span><span class="k2">, $y </span><span class="k0">=</span><span class="k1"> 10</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="javascript-dialogs">مربعات حوار JavaScript<a class="anchor" href="#javascript-dialogs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يوفّر Dusk توابع متعددة للتفاعل مع مربعات حوار JavaScript. فمثلًا، يمكنك استخدام التابع <code dir="ltr">waitForDialog</code> لانتظار ظهور مربع حوار JavaScript. يقبل هذا التابع وسيطًا اختياريًا يحدد عدد الثواني التي يُنتظر فيها ظهور مربع الحوار:</p>
+<p>يوفّر Dusk دوال متعددة للتفاعل مع مربعات حوار JavaScript. فمثلًا، يمكنك استخدام الدالة <code dir="ltr">waitForDialog</code> لانتظار ظهور مربع حوار JavaScript. تقبل هذه الدالة وسيطًا (argument) اختياريًا يحدد عدد الثواني التي يُنتظر فيها ظهور مربع الحوار:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForDialog</span><span class="k2">($seconds </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن استخدام التابع <code dir="ltr">assertDialogOpened</code> للتأكد من ظهور مربع حوار يحتوي على الرسالة المعطاة:</p>
+<p>ويمكن استخدام الدالة <code dir="ltr">assertDialogOpened</code> للتأكد من ظهور مربع حوار يحتوي على الرسالة المعطاة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertDialogOpened</span><span class="k2">(</span><span class="k4">'Dialog message'</span><span class="k2">);</span></span></code></pre></div>
-<p>وإذا كان مربع حوار JavaScript يحتوي على حقل إدخال (prompt)، فيمكنك استخدام التابع <code dir="ltr">typeInDialog</code> لكتابة قيمة فيه:</p>
+<p>وإذا كان مربع حوار JavaScript يحتوي على prompt، فيمكنك استخدام الدالة <code dir="ltr">typeInDialog</code> لكتابة قيمة فيه:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">typeInDialog</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">);</span></span></code></pre></div>
-<p>ولإغلاق مربع حوار JavaScript مفتوح بالنقر على الزر «OK»، يمكنك استدعاء التابع <code dir="ltr">acceptDialog</code>:</p>
+<p>ولإغلاق مربع حوار JavaScript مفتوح بالنقر على الزر «OK»، يمكنك استدعاء الدالة <code dir="ltr">acceptDialog</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">acceptDialog</span><span class="k2">();</span></span></code></pre></div>
-<p>ولإغلاق مربع حوار JavaScript مفتوح بالنقر على الزر «Cancel»، يمكنك استدعاء التابع <code dir="ltr">dismissDialog</code>:</p>
+<p>ولإغلاق مربع حوار JavaScript مفتوح بالنقر على الزر «Cancel»، يمكنك استدعاء الدالة <code dir="ltr">dismissDialog</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">dismissDialog</span><span class="k2">();</span></span></code></pre></div>
 
 <h3 id="interacting-with-iframes">التفاعل مع الإطارات المضمّنة<a class="anchor" href="#interacting-with-iframes" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا احتجت إلى التفاعل مع عناصر داخل iframe، فيمكنك استخدام التابع <code dir="ltr">withinFrame</code>. ستنحصر جميع التفاعلات مع العناصر داخل الدالة المغلقة الممرَّرة إلى التابع <code dir="ltr">withinFrame</code> في سياق الإطار المحدد:</p>
+<p>إذا احتجت إلى التفاعل مع عناصر داخل iframe، فيمكنك استخدام الدالة <code dir="ltr">withinFrame</code>. ستنحصر جميع التفاعلات مع العناصر داخل الـ closure الممرَّر إلى الدالة <code dir="ltr">withinFrame</code> في سياق الإطار المحدد:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">withinFrame</span><span class="k2">(</span><span class="k4">'#credit-card-details'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> ($browser) {</span></span>
 <span class="line"><span class="k2">    $browser</span><span class="k0">-></span><span class="k3">type</span><span class="k2">(</span><span class="k4">'input[name="cardnumber"]'</span><span class="k2">, </span><span class="k4">'4242424242424242'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">        -></span><span class="k3">type</span><span class="k2">(</span><span class="k4">'input[name="exp-date"]'</span><span class="k2">, </span><span class="k4">'1224'</span><span class="k2">)</span></span>
@@ -722,12 +722,12 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h3 id="scoping-selectors">حصر نطاق المحددات<a class="anchor" href="#scoping-selectors" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد ترغب أحيانًا في تنفيذ عدة عمليات مع حصر نطاقها جميعًا داخل محدد معين. فمثلًا، قد ترغب في التأكد من وجود نص معين داخل جدول فقط، ثم النقر على زر داخل هذا الجدول. يمكنك استخدام التابع <code dir="ltr">with</code> لتحقيق ذلك. ستنحصر جميع العمليات المنفَّذة داخل الدالة المغلقة الممرَّرة إلى التابع <code dir="ltr">with</code> في نطاق المحدد الأصلي:</p>
+<p>قد ترغب أحيانًا في تنفيذ عدة عمليات مع حصر نطاقها جميعًا داخل محدد معين. فمثلًا، قد ترغب في التأكد من وجود نص معين داخل جدول فقط، ثم النقر على زر داخل هذا الجدول. يمكنك استخدام الدالة <code dir="ltr">with</code> لتحقيق ذلك. ستنحصر جميع العمليات المنفَّذة داخل الـ closure الممرَّر إلى الدالة <code dir="ltr">with</code> في نطاق المحدد الأصلي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'.table'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Browser</span><span class="k2"> $table) {</span></span>
 <span class="line"><span class="k2">    $table</span><span class="k0">-></span><span class="k3">assertSee</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">        -></span><span class="k3">clickLink</span><span class="k2">(</span><span class="k4">'Delete'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>وقد تحتاج أحيانًا إلى تنفيذ تأكيدات خارج النطاق الحالي. يمكنك استخدام التابعين <code dir="ltr">elsewhere</code> و<code dir="ltr">elsewhereWhenAvailable</code> لتحقيق ذلك:</p>
+<p>وقد تحتاج أحيانًا إلى تنفيذ assertions خارج النطاق الحالي. يمكنك استخدام الدالتين <code dir="ltr">elsewhere</code> و<code dir="ltr">elsewhereWhenAvailable</code> لتحقيق ذلك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'.table'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Browser</span><span class="k2"> $table) {</span></span>
 <span class="line"><span class="k5">    // Current scope is `body .table`...</span></span>
 <span class="line"></span>
@@ -743,18 +743,18 @@
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h3 id="waiting-for-elements">انتظار العناصر<a class="anchor" href="#waiting-for-elements" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>عند اختبار التطبيقات التي تعتمد كثيرًا على JavaScript، يصبح من الضروري غالبًا «انتظار» توفّر عناصر أو بيانات معينة قبل متابعة الاختبار. يجعل Dusk ذلك سهلًا للغاية. فبمجموعة من التوابع، يمكنك انتظار ظهور العناصر في الصفحة، أو حتى انتظار أن تصبح نتيجة تعبير JavaScript معين <code dir="ltr">true</code>.</p>
+<p>عند اختبار التطبيقات التي تعتمد كثيرًا على JavaScript، يصبح من الضروري غالبًا «انتظار» توفّر عناصر أو بيانات معينة قبل متابعة الاختبار. يجعل Dusk ذلك سهلًا للغاية. فبمجموعة من الدوال، يمكنك انتظار ظهور العناصر في الصفحة، أو حتى انتظار أن تصبح نتيجة تعبير (expression) JavaScript معين <code dir="ltr">true</code>.</p>
 
 <h4 id="waiting">الانتظار<a class="anchor" href="#waiting" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا أردت فقط إيقاف الاختبار مؤقتًا لعدد معين من المللي ثانية، فاستخدم التابع <code dir="ltr">pause</code>:</p>
+<p>إذا أردت فقط إيقاف الاختبار مؤقتًا لعدد معين من المللي ثانية، فاستخدم الدالة <code dir="ltr">pause</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">pause</span><span class="k2">(</span><span class="k1">1000</span><span class="k2">);</span></span></code></pre></div>
-<p>وإذا أردت إيقاف الاختبار مؤقتًا فقط عندما يكون شرط معين <code dir="ltr">true</code>، فاستخدم التابع <code dir="ltr">pauseIf</code>:</p>
+<p>وإذا أردت إيقاف الاختبار مؤقتًا فقط عندما يكون شرط معين <code dir="ltr">true</code>، فاستخدم الدالة <code dir="ltr">pauseIf</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">pauseIf</span><span class="k2">(</span><span class="k1">App</span><span class="k0">::</span><span class="k3">environment</span><span class="k2">(</span><span class="k4">'production'</span><span class="k2">), </span><span class="k1">1000</span><span class="k2">);</span></span></code></pre></div>
-<p>وبالمثل، إذا أردت إيقاف الاختبار مؤقتًا ما لم يكن شرط معين <code dir="ltr">true</code>، فيمكنك استخدام التابع <code dir="ltr">pauseUnless</code>:</p>
+<p>وبالمثل، إذا أردت إيقاف الاختبار مؤقتًا ما لم يكن شرط معين <code dir="ltr">true</code>، فيمكنك استخدام الدالة <code dir="ltr">pauseUnless</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">pauseUnless</span><span class="k2">(</span><span class="k1">App</span><span class="k0">::</span><span class="k3">environment</span><span class="k2">(</span><span class="k4">'testing'</span><span class="k2">), </span><span class="k1">1000</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="waiting-for-selectors">انتظار المحددات<a class="anchor" href="#waiting-for-selectors" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن استخدام التابع <code dir="ltr">waitFor</code> لإيقاف تنفيذ الاختبار مؤقتًا حتى يظهر في الصفحة العنصر الذي يطابق محدد CSS أو Dusk المعطى. افتراضيًا، سيوقف التابع الاختبار خمس ثوانٍ كحد أقصى قبل أن يرمي استثناءً. وعند الحاجة، يمكنك تمرير حد مهلة مخصص وسيطًا ثانيًا إلى التابع:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">waitFor</code> لإيقاف تنفيذ الاختبار مؤقتًا حتى يظهر في الصفحة العنصر الذي يطابق محدد CSS أو Dusk المعطى. افتراضيًا، ستوقف الدالة الاختبار خمس ثوانٍ كحد أقصى قبل أن يرمي استثناءً (exception). وعند الحاجة، يمكنك تمرير حد مهلة مخصص وسيطًا (argument) ثانيًا إلى الدالة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Wait a maximum of five seconds for the selector...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitFor</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">);</span></span>
 <span class="line"></span>
@@ -786,20 +786,20 @@
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitUntilDisabled</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">, </span><span class="k1">1</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="scoping-selectors-when-available">حصر نطاق المحددات عند توفر العنصر<a class="anchor" href="#scoping-selectors-when-available" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد ترغب أحيانًا في انتظار ظهور عنصر يطابق محددًا معينًا ثم التفاعل معه. فمثلًا، قد ترغب في الانتظار حتى تتوفر نافذة منبثقة (modal) ثم الضغط على الزر «OK» داخلها. يمكن استخدام التابع <code dir="ltr">whenAvailable</code> لتحقيق ذلك. ستنحصر جميع عمليات العناصر المنفَّذة داخل الدالة المغلقة المعطاة في نطاق المحدد الأصلي:</p>
+<p>قد ترغب أحيانًا في انتظار ظهور عنصر يطابق محددًا معينًا ثم التفاعل معه. فمثلًا، قد ترغب في الانتظار حتى تتوفر نافذة منبثقة (modal) ثم الضغط على الزر «OK» داخلها. يمكن استخدام الدالة <code dir="ltr">whenAvailable</code> لتحقيق ذلك. ستنحصر جميع عمليات العناصر المنفَّذة داخل الـ closure المعطى في نطاق المحدد الأصلي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">whenAvailable</span><span class="k2">(</span><span class="k4">'.modal'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Browser</span><span class="k2"> $modal) {</span></span>
 <span class="line"><span class="k2">    $modal</span><span class="k0">-></span><span class="k3">assertSee</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">        -></span><span class="k3">press</span><span class="k2">(</span><span class="k4">'OK'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
 
 <h4 id="waiting-for-text">انتظار النص<a class="anchor" href="#waiting-for-text" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن استخدام التابع <code dir="ltr">waitForText</code> للانتظار حتى يظهر النص المعطى في الصفحة:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">waitForText</code> للانتظار حتى يظهر النص المعطى في الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Wait a maximum of five seconds for the text...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForText</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k5">// Wait a maximum of one second for the text...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForText</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">, </span><span class="k1">1</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك استخدام التابع <code dir="ltr">waitUntilMissingText</code> للانتظار حتى يُزال النص المعروض من الصفحة:</p>
+<p>ويمكنك استخدام الدالة <code dir="ltr">waitUntilMissingText</code> للانتظار حتى يُزال النص المعروض من الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Wait a maximum of five seconds for the text to be removed...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitUntilMissingText</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">);</span></span>
 <span class="line"></span>
@@ -807,7 +807,7 @@
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitUntilMissingText</span><span class="k2">(</span><span class="k4">'Hello World'</span><span class="k2">, </span><span class="k1">1</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="waiting-for-links">انتظار الروابط<a class="anchor" href="#waiting-for-links" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن استخدام التابع <code dir="ltr">waitForLink</code> للانتظار حتى يظهر نص الرابط المعطى في الصفحة:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">waitForLink</code> للانتظار حتى يظهر نص الرابط المعطى في الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Wait a maximum of five seconds for the link...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForLink</span><span class="k2">(</span><span class="k4">'Create'</span><span class="k2">);</span></span>
 <span class="line"></span>
@@ -815,7 +815,7 @@
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForLink</span><span class="k2">(</span><span class="k4">'Create'</span><span class="k2">, </span><span class="k1">1</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="waiting-for-inputs">انتظار حقول الإدخال<a class="anchor" href="#waiting-for-inputs" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن استخدام التابع <code dir="ltr">waitForInput</code> للانتظار حتى يصبح حقل الإدخال المعطى مرئيًا في الصفحة:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">waitForInput</code> للانتظار حتى يصبح حقل الإدخال المعطى مرئيًا في الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Wait a maximum of five seconds for the input...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForInput</span><span class="k2">($field);</span></span>
 <span class="line"></span>
@@ -823,27 +823,27 @@
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForInput</span><span class="k2">($field, </span><span class="k1">1</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="waiting-on-the-page-location">انتظار موقع الصفحة<a class="anchor" href="#waiting-on-the-page-location" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>عند إجراء تأكيد للمسار مثل <code dir="ltr">$browser->assertPathIs('/home')</code>، قد يفشل التأكيد إذا كانت القيمة <code dir="ltr">window.location.pathname</code> تُحدَّث بشكل غير متزامن (asynchronously). يمكنك استخدام التابع <code dir="ltr">waitForLocation</code> لانتظار أن يصبح الموقع مساويًا لقيمة معينة:</p>
+<p>عند إجراء assertion للمسار مثل <code dir="ltr">$browser->assertPathIs('/home')</code>، قد يفشل الـ assertion إذا كانت القيمة <code dir="ltr">window.location.pathname</code> تُحدَّث بشكل غير متزامن (asynchronous). يمكنك استخدام الدالة <code dir="ltr">waitForLocation</code> لانتظار أن يصبح الموقع مساويًا لقيمة معينة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForLocation</span><span class="k2">(</span><span class="k4">'/secret'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكن أيضًا استخدام التابع <code dir="ltr">waitForLocation</code> لانتظار أن يصبح موقع النافذة الحالي رابط URL كاملًا:</p>
+<p>ويمكن أيضًا استخدام الدالة <code dir="ltr">waitForLocation</code> لانتظار أن يصبح موقع النافذة الحالي رابط URL كاملًا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForLocation</span><span class="k2">(</span><span class="k4">'https://example.com/path'</span><span class="k2">);</span></span></code></pre></div>
-<p>ويمكنك أيضًا انتظار موقع <a href="/php-docs-ar/docs/routing/#named-routes">مسار مسمّى</a>:</p>
+<p>ويمكنك أيضًا انتظار موقع الـ <a href="/php-docs-ar/docs/routing/#named-routes" dir="ltr">named route</a>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForRoute</span><span class="k2">($routeName, $parameters);</span></span></code></pre></div>
 
 <h4 id="waiting-for-page-reloads">انتظار إعادة تحميل الصفحة<a class="anchor" href="#waiting-for-page-reloads" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>إذا احتجت إلى انتظار إعادة تحميل الصفحة بعد تنفيذ إجراء ما، فاستخدم التابع <code dir="ltr">waitForReload</code>:</p>
+<p>إذا احتجت إلى انتظار إعادة تحميل الصفحة بعد تنفيذ إجراء ما، فاستخدم الدالة <code dir="ltr">waitForReload</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Laravel\Dusk\Browser</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForReload</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Browser</span><span class="k2"> $browser) {</span></span>
 <span class="line"><span class="k2">    $browser</span><span class="k0">-></span><span class="k3">press</span><span class="k2">(</span><span class="k4">'Submit'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">})</span></span>
 <span class="line"><span class="k0">-></span><span class="k3">assertSee</span><span class="k2">(</span><span class="k4">'Success!'</span><span class="k2">);</span></span></code></pre></div>
-<p>وبما أن الحاجة إلى انتظار إعادة تحميل الصفحة تنشأ عادةً بعد النقر على زر، فيمكنك استخدام التابع <code dir="ltr">clickAndWaitForReload</code> للتسهيل:</p>
+<p>وبما أن الحاجة إلى انتظار إعادة تحميل الصفحة تنشأ عادةً بعد النقر على زر، فيمكنك استخدام الدالة <code dir="ltr">clickAndWaitForReload</code> للتسهيل:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">clickAndWaitForReload</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">assertSee</span><span class="k2">(</span><span class="k4">'something'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="waiting-on-javascript-expressions">انتظار تعبيرات JavaScript<a class="anchor" href="#waiting-on-javascript-expressions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>قد ترغب أحيانًا في إيقاف تنفيذ الاختبار مؤقتًا حتى تصبح نتيجة تعبير JavaScript معين <code dir="ltr">true</code>. يمكنك تحقيق ذلك بسهولة باستخدام التابع <code dir="ltr">waitUntil</code>. وعند تمرير تعبير إلى هذا التابع، لا حاجة إلى تضمين الكلمة <code dir="ltr">return</code> ولا الفاصلة المنقوطة في النهاية:</p>
+<p>قد ترغب أحيانًا في إيقاف تنفيذ الاختبار مؤقتًا حتى تصبح نتيجة تعبير (expression) JavaScript معين <code dir="ltr">true</code>. يمكنك تحقيق ذلك بسهولة باستخدام الدالة <code dir="ltr">waitUntil</code>. وعند تمرير تعبير إلى هذه الدالة، لا حاجة إلى تضمين الكلمة <code dir="ltr">return</code> ولا الفاصلة المنقوطة في النهاية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Wait a maximum of five seconds for the expression to be true...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitUntil</span><span class="k2">(</span><span class="k4">'App.data.servers.length > 0'</span><span class="k2">);</span></span>
 <span class="line"></span>
@@ -851,7 +851,7 @@
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitUntil</span><span class="k2">(</span><span class="k4">'App.data.servers.length > 0'</span><span class="k2">, </span><span class="k1">1</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="waiting-on-vue-expressions">انتظار تعبيرات Vue<a class="anchor" href="#waiting-on-vue-expressions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن استخدام التابعين <code dir="ltr">waitUntilVue</code> و<code dir="ltr">waitUntilVueIsNot</code> للانتظار حتى تصبح قيمة سمة في <a href="https://vuejs.org">مكوّن Vue</a> مساوية لقيمة معينة:</p>
+<p>يمكن استخدام الدالتين <code dir="ltr">waitUntilVue</code> و<code dir="ltr">waitUntilVueIsNot</code> للانتظار حتى تصبح قيمة سمة (attribute) في <a href="https://vuejs.org" dir="ltr">Vue component</a> مساوية لقيمة معينة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Wait until the component attribute contains the given value...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitUntilVue</span><span class="k2">(</span><span class="k4">'user.name'</span><span class="k2">, </span><span class="k4">'Taylor'</span><span class="k2">, </span><span class="k4">'@user'</span><span class="k2">);</span></span>
 <span class="line"></span>
@@ -859,14 +859,14 @@
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitUntilVueIsNot</span><span class="k2">(</span><span class="k4">'user.name'</span><span class="k2">, </span><span class="k1">null</span><span class="k2">, </span><span class="k4">'@user'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="waiting-for-javascript-events">انتظار أحداث JavaScript<a class="anchor" href="#waiting-for-javascript-events" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن استخدام التابع <code dir="ltr">waitForEvent</code> لإيقاف تنفيذ الاختبار مؤقتًا حتى يقع حدث JavaScript معين:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">waitForEvent</code> لإيقاف تنفيذ الاختبار مؤقتًا حتى يقع حدث (event) JavaScript معين:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForEvent</span><span class="k2">(</span><span class="k4">'load'</span><span class="k2">);</span></span></code></pre></div>
-<p>يُربط مستمع الحدث بالنطاق الحالي، وهو افتراضيًا العنصر <code dir="ltr">body</code>. وعند استخدام محدد ذي نطاق، سيُربط مستمع الحدث بالعنصر المطابق:</p>
+<p>يُربط الـ event listener بالنطاق الحالي، وهو افتراضيًا العنصر <code dir="ltr">body</code>. وعند استخدام محدد ذي نطاق، سيُربط الـ event listener بالعنصر المطابق:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">with</span><span class="k2">(</span><span class="k4">'iframe'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Browser</span><span class="k2"> $iframe) {</span></span>
 <span class="line"><span class="k5">    // Wait for the iframe's load event...</span></span>
 <span class="line"><span class="k2">    $iframe</span><span class="k0">-></span><span class="k3">waitForEvent</span><span class="k2">(</span><span class="k4">'load'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">});</span></span></code></pre></div>
-<p>ويمكنك أيضًا تمرير محدد وسيطًا ثانيًا إلى التابع <code dir="ltr">waitForEvent</code> لربط مستمع الحدث بعنصر معين:</p>
+<p>ويمكنك أيضًا تمرير محدد وسيطًا (argument) ثانيًا إلى الدالة <code dir="ltr">waitForEvent</code> لربط الـ event listener بعنصر معين:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForEvent</span><span class="k2">(</span><span class="k4">'load'</span><span class="k2">, </span><span class="k4">'.selector'</span><span class="k2">);</span></span></code></pre></div>
 <p>ويمكنك أيضًا انتظار أحداث الكائنين <code dir="ltr">document</code> و<code dir="ltr">window</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">// Wait until the document is scrolled...</span></span>
@@ -875,19 +875,19 @@
 <span class="line"><span class="k5">// Wait a maximum of five seconds until the window is resized...</span></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitForEvent</span><span class="k2">(</span><span class="k4">'resize'</span><span class="k2">, </span><span class="k4">'window'</span><span class="k2">, </span><span class="k1">5</span><span class="k2">);</span></span></code></pre></div>
 
-<h4 id="waiting-with-a-callback">الانتظار باستخدام دالة رد نداء<a class="anchor" href="#waiting-with-a-callback" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تعتمد كثير من توابع «الانتظار» في Dusk على التابع الأساسي <code dir="ltr">waitUsing</code>. يمكنك استخدام هذا التابع مباشرةً لانتظار أن تُرجع دالة مغلقة معينة <code dir="ltr">true</code>. يقبل التابع <code dir="ltr">waitUsing</code> أقصى عدد من الثواني للانتظار، والفاصل الزمني الذي تُقيَّم عنده الدالة المغلقة، والدالة المغلقة نفسها، ورسالة فشل اختيارية:</p>
+<h4 id="waiting-with-a-callback">الانتظار باستخدام callback<a class="anchor" href="#waiting-with-a-callback" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>تعتمد كثير من دوال «الانتظار» في Dusk على الدالة الأساسية <code dir="ltr">waitUsing</code>. يمكنك استخدام هذه الدالة مباشرةً لانتظار أن يُرجع closure معين <code dir="ltr">true</code>. تقبل الدالة <code dir="ltr">waitUsing</code> أقصى عدد من الثواني للانتظار، والفاصل الزمني الذي يُقيَّم عنده الـ closure، والـ closure نفسه، ورسالة فشل اختيارية:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">waitUsing</span><span class="k2">(</span><span class="k1">10</span><span class="k2">, </span><span class="k1">1</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () </span><span class="k0">use</span><span class="k2"> ($something) {</span></span>
 <span class="line"><span class="k0">    return</span><span class="k2"> $something</span><span class="k0">-></span><span class="k3">isReady</span><span class="k2">();</span></span>
 <span class="line"><span class="k2">}, </span><span class="k4">"Something wasn't ready in time."</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="scrolling-an-element-into-view">تمرير عنصر إلى منطقة العرض<a class="anchor" href="#scrolling-an-element-into-view" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>قد لا تتمكن أحيانًا من النقر على عنصر لأنه خارج المنطقة المرئية من المتصفح. سيمرّر التابع <code dir="ltr">scrollIntoView</code> نافذة المتصفح حتى يصبح العنصر الذي يطابق المحدد المعطى داخل منطقة العرض:</p>
+<p>قد لا تتمكن أحيانًا من النقر على عنصر لأنه خارج المنطقة المرئية من المتصفح. ستمرّر الدالة <code dir="ltr">scrollIntoView</code> نافذة المتصفح حتى يصبح العنصر الذي يطابق المحدد المعطى داخل منطقة العرض:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">scrollIntoView</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">click</span><span class="k2">(</span><span class="k4">'.selector'</span><span class="k2">);</span></span></code></pre></div>
 
-<h2 id="available-assertions">التأكيدات المتاحة<a class="anchor" href="#available-assertions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>يوفّر Dusk مجموعة متنوعة من التأكيدات التي يمكنك إجراؤها على تطبيقك. وجميع التأكيدات المتاحة موثّقة في القائمة التالية:</p>
+<h2 id="available-assertions">الـ assertions المتاحة<a class="anchor" href="#available-assertions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>يوفّر Dusk مجموعة متنوعة من الـ assertions التي يمكنك إجراؤها على تطبيقك. وجميع الـ assertions المتاحة موثّقة في القائمة التالية:</p>
 
 <div class="collection-method-list" markdown="1" dir="ltr">
 <p><bdi dir="ltr"><a href="#assert-title" dir="ltr">assertTitle</a>
@@ -980,7 +980,7 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertTitleContains</span><span class="k2">($title);</span></span></code></pre></div>
 
 <h4 id="assert-url-is"><bdi dir="ltr">assertUrlIs</bdi><a class="anchor" href="#assert-url-is" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن رابط URL الحالي (دون سلسلة الاستعلام) يطابق السلسلة النصية المعطاة:</p>
+<p>تأكّد من أن رابط URL الحالي (دون الـ query string) يطابق السلسلة النصية (string) المعطاة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertUrlIs</span><span class="k2">($url);</span></span></code></pre></div>
 
 <h4 id="assert-scheme-is"><bdi dir="ltr">assertSchemeIs</bdi><a class="anchor" href="#assert-scheme-is" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
@@ -1028,17 +1028,17 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertPathIsNot</span><span class="k2">(</span><span class="k4">'/home'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="assert-route-is"><bdi dir="ltr">assertRouteIs</bdi><a class="anchor" href="#assert-route-is" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن رابط URL الحالي يطابق رابط URL الخاص بـ<a href="/php-docs-ar/docs/routing/#named-routes">المسار المسمّى</a> المعطى:</p>
+<p>تأكّد من أن رابط URL الحالي يطابق رابط URL الخاص بالـ <a href="/php-docs-ar/docs/routing/#named-routes" dir="ltr">named route</a> المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertRouteIs</span><span class="k2">($name, $parameters);</span></span></code></pre></div>
 
 <h4 id="assert-query-string-has"><bdi dir="ltr">assertQueryStringHas</bdi><a class="anchor" href="#assert-query-string-has" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من وجود معامل سلسلة الاستعلام (query string) المعطى:</p>
+<p>تأكّد من وجود معامل (parameter) الـ query string المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertQueryStringHas</span><span class="k2">($name);</span></span></code></pre></div>
-<p>تأكّد من وجود معامل سلسلة الاستعلام المعطى ومن أن له قيمة معينة:</p>
+<p>تأكّد من وجود معامل الـ query string المعطى ومن أن له قيمة معينة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertQueryStringHas</span><span class="k2">($name, $value);</span></span></code></pre></div>
 
 <h4 id="assert-query-string-missing"><bdi dir="ltr">assertQueryStringMissing</bdi><a class="anchor" href="#assert-query-string-missing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من غياب معامل سلسلة الاستعلام المعطى:</p>
+<p>تأكّد من غياب معامل (parameter) الـ query string المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertQueryStringMissing</span><span class="k2">($name);</span></span></code></pre></div>
 
 <h4 id="assert-fragment-is"><bdi dir="ltr">assertFragmentIs</bdi><a class="anchor" href="#assert-fragment-is" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
@@ -1054,27 +1054,27 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertFragmentIsNot</span><span class="k2">(</span><span class="k4">'anchor'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="assert-has-cookie"><bdi dir="ltr">assertHasCookie</bdi><a class="anchor" href="#assert-has-cookie" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من وجود ملف تعريف الارتباط المشفّر المعطى:</p>
+<p>تأكّد من وجود الـ cookie المشفّر المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertHasCookie</span><span class="k2">($name);</span></span></code></pre></div>
 
 <h4 id="assert-has-plain-cookie"><bdi dir="ltr">assertHasPlainCookie</bdi><a class="anchor" href="#assert-has-plain-cookie" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من وجود ملف تعريف الارتباط غير المشفّر المعطى:</p>
+<p>تأكّد من وجود الـ cookie غير المشفّر المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertHasPlainCookie</span><span class="k2">($name);</span></span></code></pre></div>
 
 <h4 id="assert-cookie-missing"><bdi dir="ltr">assertCookieMissing</bdi><a class="anchor" href="#assert-cookie-missing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من غياب ملف تعريف الارتباط المشفّر المعطى:</p>
+<p>تأكّد من غياب الـ cookie المشفّر المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertCookieMissing</span><span class="k2">($name);</span></span></code></pre></div>
 
 <h4 id="assert-plain-cookie-missing"><bdi dir="ltr">assertPlainCookieMissing</bdi><a class="anchor" href="#assert-plain-cookie-missing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من غياب ملف تعريف الارتباط غير المشفّر المعطى:</p>
+<p>تأكّد من غياب الـ cookie غير المشفّر المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertPlainCookieMissing</span><span class="k2">($name);</span></span></code></pre></div>
 
 <h4 id="assert-cookie-value"><bdi dir="ltr">assertCookieValue</bdi><a class="anchor" href="#assert-cookie-value" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن ملف تعريف ارتباط مشفّرًا له قيمة معينة:</p>
+<p>تأكّد من أن cookie مشفّرًا له قيمة معينة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertCookieValue</span><span class="k2">($name, $value);</span></span></code></pre></div>
 
 <h4 id="assert-plain-cookie-value"><bdi dir="ltr">assertPlainCookieValue</bdi><a class="anchor" href="#assert-plain-cookie-value" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن ملف تعريف ارتباط غير مشفّر له قيمة معينة:</p>
+<p>تأكّد من أن cookie غير مشفّر له قيمة معينة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertPlainCookieValue</span><span class="k2">($name, $value);</span></span></code></pre></div>
 
 <h4 id="assert-see"><bdi dir="ltr">assertSee</bdi><a class="anchor" href="#assert-see" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
@@ -1106,7 +1106,7 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertCount</span><span class="k2">($selector, $count);</span></span></code></pre></div>
 
 <h4 id="assert-script"><bdi dir="ltr">assertScript</bdi><a class="anchor" href="#assert-script" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن نتيجة تعبير JavaScript المعطى هي القيمة المعطاة:</p>
+<p>تأكّد من أن نتيجة تعبير (expression) JavaScript المعطى هي القيمة المعطاة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertScript</span><span class="k2">(</span><span class="k4">'window.isLoaded'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">assertScript</span><span class="k2">(</span><span class="k4">'document.readyState'</span><span class="k2">, </span><span class="k4">'complete'</span><span class="k2">);</span></span></code></pre></div>
 
@@ -1163,11 +1163,11 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertNotSelected</span><span class="k2">($field, $value);</span></span></code></pre></div>
 
 <h4 id="assert-select-has-options"><bdi dir="ltr">assertSelectHasOptions</bdi><a class="anchor" href="#assert-select-has-options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن مصفوفة القيم المعطاة متاحة للاختيار:</p>
+<p>تأكّد من أن مصفوفة (array) القيم المعطاة متاحة للاختيار:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertSelectHasOptions</span><span class="k2">($field, $values);</span></span></code></pre></div>
 
 <h4 id="assert-select-missing-options"><bdi dir="ltr">assertSelectMissingOptions</bdi><a class="anchor" href="#assert-select-missing-options" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن مصفوفة القيم المعطاة غير متاحة للاختيار:</p>
+<p>تأكّد من أن مصفوفة (array) القيم المعطاة غير متاحة للاختيار:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertSelectMissingOptions</span><span class="k2">($field, $values);</span></span></code></pre></div>
 
 <h4 id="assert-select-has-option"><bdi dir="ltr">assertSelectHasOption</bdi><a class="anchor" href="#assert-select-has-option" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
@@ -1187,31 +1187,31 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertValueIsNot</span><span class="k2">($selector, $value);</span></span></code></pre></div>
 
 <h4 id="assert-attribute"><bdi dir="ltr">assertAttribute</bdi><a class="anchor" href="#assert-attribute" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في السمة المحددة:</p>
+<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في السمة (attribute) المحددة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertAttribute</span><span class="k2">($selector, $attribute, $value);</span></span></code></pre></div>
 
 <h4 id="assert-attribute-missing"><bdi dir="ltr">assertAttributeMissing</bdi><a class="anchor" href="#assert-attribute-missing" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى لا يحتوي على السمة المحددة:</p>
+<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى لا يحتوي على السمة (attribute) المحددة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertAttributeMissing</span><span class="k2">($selector, $attribute);</span></span></code></pre></div>
 
 <h4 id="assert-attribute-contains"><bdi dir="ltr">assertAttributeContains</bdi><a class="anchor" href="#assert-attribute-contains" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى يحتوي على القيمة المعطاة في السمة المحددة:</p>
+<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى يحتوي على القيمة المعطاة في السمة (attribute) المحددة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertAttributeContains</span><span class="k2">($selector, $attribute, $value);</span></span></code></pre></div>
 
 <h4 id="assert-attribute-doesnt-contain"><bdi dir="ltr">assertAttributeDoesntContain</bdi><a class="anchor" href="#assert-attribute-doesnt-contain" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى لا يحتوي على القيمة المعطاة في السمة المحددة:</p>
+<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى لا يحتوي على القيمة المعطاة في السمة (attribute) المحددة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertAttributeDoesntContain</span><span class="k2">($selector, $attribute, $value);</span></span></code></pre></div>
 
 <h4 id="assert-aria-attribute"><bdi dir="ltr">assertAriaAttribute</bdi><a class="anchor" href="#assert-aria-attribute" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في سمة aria المحددة:</p>
+<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في سمة (attribute) aria المحددة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertAriaAttribute</span><span class="k2">($selector, $attribute, $value);</span></span></code></pre></div>
-<p>فمثلًا، بافتراض الشيفرة <code dir="ltr">&lt;button aria-label="Add">&lt;/button></code>، يمكنك إجراء التأكيد على السمة <code dir="ltr">aria-label</code> هكذا:</p>
+<p>فمثلًا، بافتراض الشيفرة <code dir="ltr">&lt;button aria-label="Add">&lt;/button></code>، يمكنك إجراء الـ assertion على السمة <code dir="ltr">aria-label</code> هكذا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertAriaAttribute</span><span class="k2">(</span><span class="k4">'button'</span><span class="k2">, </span><span class="k4">'label'</span><span class="k2">, </span><span class="k4">'Add'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="assert-data-attribute"><bdi dir="ltr">assertDataAttribute</bdi><a class="anchor" href="#assert-data-attribute" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في سمة data المحددة:</p>
+<p>تأكّد من أن العنصر الذي يطابق المحدد المعطى له القيمة المعطاة في سمة (attribute) data المحددة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertDataAttribute</span><span class="k2">($selector, $attribute, $value);</span></span></code></pre></div>
-<p>فمثلًا، بافتراض الشيفرة <code dir="ltr">&lt;tr id="row-1" data-content="attendees">&lt;/tr></code>، يمكنك إجراء التأكيد على السمة <code dir="ltr">data-content</code> هكذا:</p>
+<p>فمثلًا، بافتراض الشيفرة <code dir="ltr">&lt;tr id="row-1" data-content="attendees">&lt;/tr></code>، يمكنك إجراء الـ assertion على السمة <code dir="ltr">data-content</code> هكذا:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertDataAttribute</span><span class="k2">(</span><span class="k4">'#row-1'</span><span class="k2">, </span><span class="k4">'content'</span><span class="k2">, </span><span class="k4">'attendees'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="assert-visible"><bdi dir="ltr">assertVisible</bdi><a class="anchor" href="#assert-visible" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
@@ -1279,7 +1279,7 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertAuthenticatedAs</span><span class="k2">($user);</span></span></code></pre></div>
 
 <h4 id="assert-vue"><bdi dir="ltr">assertVue</bdi><a class="anchor" href="#assert-vue" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بل يتيح لك Dusk أيضًا إجراء تأكيدات على حالة بيانات <a href="https://vuejs.org">مكوّن Vue</a>. فمثلًا، تخيّل أن تطبيقك يحتوي على مكوّن Vue التالي:</p>
+<p>بل يتيح لك Dusk أيضًا إجراء assertions على حالة (state) بيانات <a href="https://vuejs.org" dir="ltr">Vue component</a>. فمثلًا، تخيّل أن تطبيقك يحتوي على Vue component التالي:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span>// HTML...</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>&#x3C;profile dusk="profile-component">&#x3C;/profile></span></span>
@@ -1297,7 +1297,7 @@
 <span class="line"><span>        };</span></span>
 <span class="line"><span>    }</span></span>
 <span class="line"><span>});</span></span></code></pre></div>
-<p>يمكنك إجراء تأكيد على حالة مكوّن Vue هكذا:</p>
+<p>يمكنك إجراء assertion على حالة الـ Vue component هكذا:</p>
 <div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c102t0" aria-controls="c102p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c102t1" aria-controls="c102p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c102p0" aria-labelledby="c102t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">test</span><span class="k2">(</span><span class="k4">'vue'</span><span class="k2">, </span><span class="k0">function</span><span class="k2"> () {</span></span>
 <span class="line"><span class="k1">    $this</span><span class="k0">-></span><span class="k3">browse</span><span class="k2">(</span><span class="k0">function</span><span class="k2"> (</span><span class="k1">Browser</span><span class="k2"> $browser) {</span></span>
 <span class="line"><span class="k2">        $browser</span><span class="k0">-></span><span class="k3">visit</span><span class="k2">(</span><span class="k4">'/'</span><span class="k2">)</span></span>
@@ -1315,29 +1315,29 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div></div>
 
 <h4 id="assert-vue-is-not"><bdi dir="ltr">assertVueIsNot</bdi><a class="anchor" href="#assert-vue-is-not" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن خاصية بيانات معينة في مكوّن Vue لا تطابق القيمة المعطاة:</p>
+<p>تأكّد من أن خاصية (property) بيانات معينة في الـ Vue component لا تطابق القيمة المعطاة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertVueIsNot</span><span class="k2">($property, $value, $componentSelector </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="assert-vue-contains"><bdi dir="ltr">assertVueContains</bdi><a class="anchor" href="#assert-vue-contains" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن خاصية بيانات معينة في مكوّن Vue مصفوفة وتحتوي على القيمة المعطاة:</p>
+<p>تأكّد من أن خاصية (property) بيانات معينة في الـ Vue component مصفوفة (array) وتحتوي على القيمة المعطاة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertVueContains</span><span class="k2">($property, $value, $componentSelector </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="assert-vue-doesnt-contain"><bdi dir="ltr">assertVueDoesntContain</bdi><a class="anchor" href="#assert-vue-doesnt-contain" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>تأكّد من أن خاصية بيانات معينة في مكوّن Vue مصفوفة ولا تحتوي على القيمة المعطاة:</p>
+<p>تأكّد من أن خاصية (property) بيانات معينة في الـ Vue component مصفوفة (array) ولا تحتوي على القيمة المعطاة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">assertVueDoesntContain</span><span class="k2">($property, $value, $componentSelector </span><span class="k0">=</span><span class="k1"> null</span><span class="k2">);</span></span></code></pre></div>
 
 <h2 id="pages">الصفحات<a class="anchor" href="#pages" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>تتطلب الاختبارات أحيانًا تنفيذ عدة إجراءات معقدة بالتسلسل، مما قد يجعل اختباراتك أصعب قراءةً وفهمًا. تتيح لك صفحات Dusk (Pages) تعريف إجراءات معبّرة يمكن تنفيذها بعد ذلك على صفحة معينة عبر تابع واحد. كما تتيح لك الصفحات تعريف اختصارات لمحددات شائعة في تطبيقك أو في صفحة واحدة.</p>
+<p>تتطلب الاختبارات أحيانًا تنفيذ عدة إجراءات معقدة بالتسلسل، مما قد يجعل اختباراتك أصعب قراءةً وفهمًا. تتيح لك صفحات Dusk (Pages) تعريف إجراءات معبّرة يمكن تنفيذها بعد ذلك على صفحة معينة عبر دالة واحدة. كما تتيح لك الصفحات تعريف اختصارات لمحددات شائعة في تطبيقك أو في صفحة واحدة.</p>
 
 <h3 id="generating-pages">إنشاء الصفحات<a class="anchor" href="#generating-pages" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لإنشاء كائن صفحة، نفّذ أمر Artisan <code dir="ltr">dusk:page</code>. توضع جميع كائنات الصفحات في المجلد <code dir="ltr">tests/Browser/Pages</code> في تطبيقك:</p>
+<p>لإنشاء كائن (object) صفحة، نفّذ أمر Artisan <code dir="ltr">dusk:page</code>. توضع جميع كائنات الصفحات في المجلد <code dir="ltr">tests/Browser/Pages</code> في تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> dusk:page</span><span class="k4"> Login</span></span></code></pre></div>
 
 <h3 id="configuring-pages">إعداد الصفحات<a class="anchor" href="#configuring-pages" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>افتراضيًا، تحتوي الصفحات على ثلاثة توابع: <code dir="ltr">url</code> و<code dir="ltr">assert</code> و<code dir="ltr">elements</code>. سنناقش التابعين <code dir="ltr">url</code> و<code dir="ltr">assert</code> الآن، أما التابع <code dir="ltr">elements</code> فسيُشرح <a href="#shorthand-selectors">بمزيد من التفصيل لاحقًا</a>.</p>
+<p>افتراضيًا، تحتوي الصفحات على ثلاث دوال: <code dir="ltr">url</code> و<code dir="ltr">assert</code> و<code dir="ltr">elements</code>. سنناقش الدالتين <code dir="ltr">url</code> و<code dir="ltr">assert</code> الآن، أما الدالة <code dir="ltr">elements</code> فستُشرح <a href="#shorthand-selectors">بمزيد من التفصيل لاحقًا</a>.</p>
 
-<h4 id="the-url-method">التابع <code dir="ltr">url</code><a class="anchor" href="#the-url-method" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يجب أن يُرجع التابع <code dir="ltr">url</code> مسار رابط URL الذي يمثّل الصفحة. سيستخدم Dusk هذا الرابط عند الانتقال إلى الصفحة في المتصفح:</p>
+<h4 id="the-url-method">الدالة <code dir="ltr">url</code><a class="anchor" href="#the-url-method" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يجب أن تُرجع الدالة <code dir="ltr">url</code> مسار رابط URL الذي يمثّل الصفحة. سيستخدم Dusk هذا الرابط عند الانتقال إلى الصفحة في المتصفح:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the URL for the page.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -1346,8 +1346,8 @@
 <span class="line"><span class="k0">    return</span><span class="k4"> '/login'</span><span class="k2">;</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h4 id="the-assert-method">التابع <code dir="ltr">assert</code><a class="anchor" href="#the-assert-method" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>يمكن للتابع <code dir="ltr">assert</code> إجراء أي تأكيدات لازمة للتحقق من أن المتصفح موجود فعلًا في الصفحة المعنية. ليس من الضروري وضع أي شيء داخل هذا التابع، لكن يمكنك إجراء هذه التأكيدات إن شئت. ستُنفَّذ هذه التأكيدات تلقائيًا عند الانتقال إلى الصفحة:</p>
+<h4 id="the-assert-method">الدالة <code dir="ltr">assert</code><a class="anchor" href="#the-assert-method" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
+<p>يمكن للدالة <code dir="ltr">assert</code> إجراء أي assertions لازمة للتحقق من أن المتصفح موجود فعلًا في الصفحة المعنية. ليس من الضروري وضع أي شيء داخل هذه الدالة، لكن يمكنك إجراء هذه الـ assertions إن شئت. ستُنفَّذ هذه الـ assertions تلقائيًا عند الانتقال إلى الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Assert that the browser is on the page.</span></span>
 <span class="line"><span class="k5"> */</span></span>
@@ -1357,11 +1357,11 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="navigating-to-pages">الانتقال إلى الصفحات<a class="anchor" href="#navigating-to-pages" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بعد تعريف الصفحة، يمكنك الانتقال إليها باستخدام التابع <code dir="ltr">visit</code>:</p>
+<p>بعد تعريف الصفحة، يمكنك الانتقال إليها باستخدام الدالة <code dir="ltr">visit</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Tests\Browser\Pages\Login</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">visit</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> Login</span><span class="k2">);</span></span></code></pre></div>
-<p>قد تكون أحيانًا موجودًا بالفعل في صفحة معينة وتحتاج إلى «تحميل» محددات الصفحة وتوابعها في سياق الاختبار الحالي. يحدث هذا عادةً عند الضغط على زر وإعادة التوجيه إلى صفحة معينة دون الانتقال إليها صراحةً. في هذه الحالة، يمكنك استخدام التابع <code dir="ltr">on</code> لتحميل الصفحة:</p>
+<p>قد تكون أحيانًا موجودًا بالفعل في صفحة معينة وتحتاج إلى «تحميل» محددات الصفحة ودوالها في سياق الاختبار الحالي. يحدث هذا عادةً عند الضغط على زر وعمل redirect للمستخدم إلى صفحة معينة دون الانتقال إليها صراحةً. في هذه الحالة، يمكنك استخدام الدالة <code dir="ltr">on</code> لتحميل الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Tests\Browser\Pages\CreatePlaylist</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">visit</span><span class="k2">(</span><span class="k4">'/dashboard'</span><span class="k2">)</span></span>
@@ -1370,7 +1370,7 @@
 <span class="line"><span class="k0">    -></span><span class="k3">assertSee</span><span class="k2">(</span><span class="k4">'@create'</span><span class="k2">);</span></span></code></pre></div>
 
 <h3 id="shorthand-selectors">المحددات المختصرة<a class="anchor" href="#shorthand-selectors" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>يتيح لك التابع <code dir="ltr">elements</code> في أصناف الصفحات تعريف اختصارات سريعة وسهلة التذكر لأي محدد CSS في صفحتك. فمثلًا، لنعرّف اختصارًا لحقل الإدخال «email» في صفحة تسجيل الدخول بالتطبيق:</p>
+<p>تتيح لك الدالة <code dir="ltr">elements</code> في أصناف (class) الصفحات تعريف اختصارات سريعة وسهلة التذكر لأي محدد CSS في صفحتك. فمثلًا، لنعرّف اختصارًا لحقل الإدخال «email» في صفحة تسجيل الدخول بالتطبيق:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the element shortcuts for the page.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -1386,7 +1386,7 @@
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">type</span><span class="k2">(</span><span class="k4">'@email'</span><span class="k2">, </span><span class="k4">'taylor@laravel.com'</span><span class="k2">);</span></span></code></pre></div>
 
 <h4 id="global-shorthand-selectors">المحددات المختصرة العامة<a class="anchor" href="#global-shorthand-selectors" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h4>
-<p>بعد تثبيت Dusk، يوضع صنف <code dir="ltr">Page</code> أساسي في المجلد <code dir="ltr">tests/Browser/Pages</code>. يحتوي هذا الصنف على التابع <code dir="ltr">siteElements</code> الذي يمكن استخدامه لتعريف محددات مختصرة عامة تكون متاحة في كل صفحة من صفحات تطبيقك:</p>
+<p>بعد تثبيت Dusk، يوضع صنف <code dir="ltr">Page</code> أساسي في المجلد <code dir="ltr">tests/Browser/Pages</code>. يحتوي هذا الصنف (class) على الدالة <code dir="ltr">siteElements</code> التي يمكن استخدامها لتعريف محددات مختصرة عامة تكون متاحة في كل صفحة من صفحات تطبيقك:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5">/**</span></span>
 <span class="line"><span class="k5"> * Get the global element shortcuts for the site.</span></span>
 <span class="line"><span class="k5"> *</span></span>
@@ -1399,8 +1399,8 @@
 <span class="line"><span class="k2">    ];</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="page-methods">توابع الصفحة<a class="anchor" href="#page-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بالإضافة إلى التوابع الافتراضية المعرّفة في الصفحات، يمكنك تعريف توابع إضافية تُستخدم في اختباراتك. فمثلًا، لنتخيّل أننا نبني تطبيقًا لإدارة الموسيقى. قد يكون من الإجراءات الشائعة في إحدى صفحات التطبيق إنشاء قائمة تشغيل. وبدلًا من إعادة كتابة منطق إنشاء قائمة التشغيل في كل اختبار، يمكنك تعريف التابع <code dir="ltr">createPlaylist</code> في صنف الصفحة:</p>
+<h3 id="page-methods">دوال الصفحة<a class="anchor" href="#page-methods" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بالإضافة إلى الدوال الافتراضية المعرّفة في الصفحات، يمكنك تعريف دوال إضافية تُستخدم في اختباراتك. فمثلًا، لنتخيّل أننا نبني تطبيقًا لإدارة الموسيقى. قد يكون من الإجراءات الشائعة في إحدى صفحات التطبيق إنشاء قائمة تشغيل. وبدلًا من إعادة كتابة منطق إنشاء قائمة التشغيل في كل اختبار، يمكنك تعريف الدالة <code dir="ltr">createPlaylist</code> في صنف (class) الصفحة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> Tests\Browser\Pages</span><span class="k2">;</span></span>
@@ -1422,20 +1422,20 @@
 <span class="line"><span class="k0">            -></span><span class="k3">press</span><span class="k2">(</span><span class="k4">'Create Playlist'</span><span class="k2">);</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
-<p>بعد تعريف التابع، يمكنك استخدامه في أي اختبار يستخدم هذه الصفحة. وستُمرَّر نسخة المتصفح تلقائيًا وسيطًا أول إلى توابع الصفحة المخصصة:</p>
+<p>بعد تعريف الدالة، يمكنك استخدامها في أي اختبار يستخدم هذه الصفحة. وستُمرَّر نسخة (instance) المتصفح تلقائيًا وسيطًا (argument) أول إلى دوال الصفحة المخصصة:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">use</span><span class="k1"> Tests\Browser\Pages\Dashboard</span><span class="k2">;</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$browser</span><span class="k0">-></span><span class="k3">visit</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> Dashboard</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">createPlaylist</span><span class="k2">(</span><span class="k4">'My Playlist'</span><span class="k2">)</span></span>
 <span class="line"><span class="k0">    -></span><span class="k3">assertSee</span><span class="k2">(</span><span class="k4">'My Playlist'</span><span class="k2">);</span></span></code></pre></div>
 
-<h2 id="components">المكوّنات<a class="anchor" href="#components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
-<p>المكوّنات (Components) شبيهة بـ«كائنات الصفحات» في Dusk، لكنها مخصصة لأجزاء الواجهة ووظائفها التي يُعاد استخدامها في أنحاء تطبيقك، مثل شريط التنقل أو نافذة الإشعارات. ولذلك لا ترتبط المكوّنات بروابط URL محددة.</p>
+<h2 id="components">الـ components<a class="anchor" href="#components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<p>الـ components شبيهة بـ«كائنات (object) الصفحات» في Dusk، لكنها مخصصة لأجزاء الواجهة ووظائفها التي يُعاد استخدامها في أنحاء تطبيقك، مثل شريط التنقل أو نافذة الإشعارات. ولذلك لا ترتبط الـ components بروابط URL محددة.</p>
 
-<h3 id="generating-components">إنشاء المكوّنات<a class="anchor" href="#generating-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لإنشاء مكوّن، نفّذ أمر Artisan <code dir="ltr">dusk:component</code>. توضع المكوّنات الجديدة في المجلد <code dir="ltr">tests/Browser/Components</code>:</p>
+<h3 id="generating-components">إنشاء الـ components<a class="anchor" href="#generating-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>لإنشاء component، نفّذ أمر Artisan <code dir="ltr">dusk:component</code>. توضع الـ components الجديدة في المجلد <code dir="ltr">tests/Browser/Components</code>:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k3">php</span><span class="k4"> artisan</span><span class="k4"> dusk:component</span><span class="k4"> DatePicker</span></span></code></pre></div>
-<p>كما هو موضّح أعلاه، يُعدّ «منتقي التاريخ» (date picker) مثالًا على مكوّن قد يوجد في صفحات متنوعة من تطبيقك. وقد تصبح كتابة منطق أتمتة المتصفح لاختيار تاريخ في عشرات الاختبارات في مجموعة اختباراتك أمرًا مرهقًا. وبدلًا من ذلك، يمكننا تعريف مكوّن Dusk يمثّل منتقي التاريخ، مما يتيح لنا تغليف هذا المنطق داخل المكوّن:</p>
+<p>كما هو موضّح أعلاه، يُعدّ «منتقي التاريخ» (date picker) مثالًا على component قد يوجد في صفحات متنوعة من تطبيقك. وقد تصبح كتابة منطق أتمتة المتصفح لاختيار تاريخ في عشرات الاختبارات في الـ test suite أمرًا مرهقًا. وبدلًا من ذلك، يمكننا تعريف component في Dusk يمثّل منتقي التاريخ، مما يتيح لنا تغليف هذا المنطق داخل الـ component:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">namespace</span><span class="k3"> Tests\Browser\Components</span><span class="k2">;</span></span>
@@ -1494,8 +1494,8 @@
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
-<h3 id="using-components">استخدام المكوّنات<a class="anchor" href="#using-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>بعد تعريف المكوّن، يمكننا بسهولة اختيار تاريخ في منتقي التاريخ من أي اختبار. وإذا تغيّر المنطق اللازم لاختيار تاريخ، فلن نحتاج إلا إلى تحديث المكوّن:</p>
+<h3 id="using-components">استخدام الـ components<a class="anchor" href="#using-components" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
+<p>بعد تعريف الـ component، يمكننا بسهولة اختيار تاريخ في منتقي التاريخ من أي اختبار. وإذا تغيّر المنطق اللازم لاختيار تاريخ، فلن نحتاج إلا إلى تحديث الـ component:</p>
 <div class="code" data-tabs><div class="bar" data-pagefind-ignore><div class="tabs" role="tablist" aria-label="اختر نسخة المثال"><button type="button" role="tab" id="c103t0" aria-controls="c103p0" aria-selected="true" data-value="Pest">Pest</button><button type="button" role="tab" id="c103t1" aria-controls="c103p1" aria-selected="false" tabindex="-1" data-value="PHPUnit">PHPUnit</button></div><button type="button" class="copy" data-copy>نسخ</button></div><div role="tabpanel" id="c103p0" aria-labelledby="c103t0" data-value="Pest"><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k0">&#x3C;?</span><span class="k1">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k0">use</span><span class="k1"> Illuminate\Foundation\Testing\DatabaseMigrations</span><span class="k2">;</span></span>
@@ -1536,7 +1536,7 @@
 <span class="line"><span class="k2">        });</span></span>
 <span class="line"><span class="k2">    }</span></span>
 <span class="line"><span class="k2">}</span></span></code></pre></div></div>
-<p>يمكن استخدام التابع <code dir="ltr">component</code> لجلب نسخة متصفح محصورة في نطاق المكوّن المعطى:</p>
+<p>يمكن استخدام الدالة <code dir="ltr">component</code> لجلب نسخة (instance) متصفح محصورة في نطاق الـ component المعطى:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">$datePicker </span><span class="k0">=</span><span class="k2"> $browser</span><span class="k0">-></span><span class="k3">component</span><span class="k2">(</span><span class="k0">new</span><span class="k1"> DatePickerComponent</span><span class="k2">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="k2">$datePicker</span><span class="k0">-></span><span class="k3">selectDate</span><span class="k2">(</span><span class="k1">2019</span><span class="k2">, </span><span class="k1">1</span><span class="k2">, </span><span class="k1">30</span><span class="k2">);</span></span>
@@ -1545,11 +1545,11 @@
 
 <h2 id="continuous-integration">التكامل المستمر<a class="anchor" href="#continuous-integration" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
 <div class="box warn" role="note"><p class="label" lang="ar" dir="rtl">تنبيه</p>
-<p>تتوقع معظم إعدادات التكامل المستمر الخاصة بـDusk أن يُقدَّم تطبيق Laravel باستخدام خادم التطوير المدمج في PHP على المنفذ 8000. لذلك، قبل المتابعة، تأكّد من أن بيئة التكامل المستمر لديك تحتوي على متغير البيئة <code dir="ltr">APP_URL</code> بالقيمة <code dir="ltr">http://127.0.0.1:8000</code>.</p>
+<p>تتوقع معظم إعدادات التكامل المستمر الخاصة بـ Dusk أن يُقدَّم تطبيق Laravel باستخدام خادم (server) التطوير المدمج في PHP على المنفذ 8000. لذلك، قبل المتابعة، تأكّد من أن بيئة التكامل المستمر لديك تحتوي على متغير البيئة (environment variable) <code dir="ltr">APP_URL</code> بالقيمة <code dir="ltr">http://127.0.0.1:8000</code>.</p>
 </div>
 
 <h3 id="running-tests-on-heroku-ci"><bdi dir="ltr">Heroku CI</bdi><a class="anchor" href="#running-tests-on-heroku-ci" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لتشغيل اختبارات Dusk على <a href="https://www.heroku.com/continuous-integration" dir="ltr">Heroku CI</a>، أضف حزمة البناء (buildpack) الخاصة بـGoogle Chrome والسكربتات التالية إلى ملف <code dir="ltr">app.json</code> في Heroku:</p>
+<p>لتشغيل اختبارات Dusk على <a href="https://www.heroku.com/continuous-integration" dir="ltr">Heroku CI</a>، أضف حزمة البناء (buildpack) الخاصة بـ Google Chrome والسكربتات التالية إلى ملف <code dir="ltr">app.json</code> في Heroku:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k2">{</span></span>
 <span class="line"><span class="k1">  "environments"</span><span class="k2">: {</span></span>
 <span class="line"><span class="k1">    "test"</span><span class="k2">: {</span></span>
@@ -1566,7 +1566,7 @@
 <span class="line"><span class="k2">}</span></span></code></pre></div>
 
 <h3 id="running-tests-on-travis-ci"><bdi dir="ltr">Travis CI</bdi><a class="anchor" href="#running-tests-on-travis-ci" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>لتشغيل اختبارات Dusk على <a href="https://travis-ci.org" dir="ltr">Travis CI</a>، استخدم إعدادات <code dir="ltr">.travis.yml</code> التالية. وبما أن Travis CI ليست بيئة رسومية، سنحتاج إلى خطوات إضافية لتشغيل متصفح Chrome. بالإضافة إلى ذلك، سنستخدم الأمر <code dir="ltr">php artisan serve</code> لتشغيل خادم الويب المدمج في PHP:</p>
+<p>لتشغيل اختبارات Dusk على <a href="https://travis-ci.org" dir="ltr">Travis CI</a>، استخدم إعدادات <code dir="ltr">.travis.yml</code> التالية. وبما أن Travis CI ليست بيئة رسومية، سنحتاج إلى خطوات إضافية لتشغيل متصفح Chrome. بالإضافة إلى ذلك، سنستخدم الأمر <code dir="ltr">php artisan serve</code> لتشغيل خادم (server) الويب المدمج في PHP:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">language</span><span class="k2">: </span><span class="k4">php</span></span>
 <span class="line"></span>
 <span class="line"><span class="k6">php</span><span class="k2">:</span></span>
@@ -1589,7 +1589,7 @@
 <span class="line"><span class="k2">  - </span><span class="k4">php artisan dusk</span></span></code></pre></div>
 
 <h3 id="running-tests-on-github-actions"><bdi dir="ltr">GitHub Actions</bdi><a class="anchor" href="#running-tests-on-github-actions" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كنت تستخدم <a href="https://github.com/features/actions" dir="ltr">GitHub Actions</a> لتشغيل اختبارات Dusk، فيمكنك استخدام ملف الإعدادات التالي نقطة انطلاق. وكما في Travis CI، سنستخدم الأمر <code dir="ltr">php artisan serve</code> لتشغيل خادم الويب المدمج في PHP:</p>
+<p>إذا كنت تستخدم <a href="https://github.com/features/actions" dir="ltr">GitHub Actions</a> لتشغيل اختبارات Dusk، فيمكنك استخدام ملف الإعدادات التالي نقطة انطلاق. وكما في Travis CI، سنستخدم الأمر <code dir="ltr">php artisan serve</code> لتشغيل خادم (server) الويب المدمج في PHP:</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k6">name</span><span class="k2">: </span><span class="k4">CI</span></span>
 <span class="line"><span class="k1">on</span><span class="k2">: [</span><span class="k4">push</span><span class="k2">]</span></span>
 <span class="line"><span class="k6">jobs</span><span class="k2">:</span></span>
@@ -1635,7 +1635,7 @@
 <span class="line"><span class="k6">          path</span><span class="k2">: </span><span class="k4">tests/Browser/console</span></span></code></pre></div>
 
 <h3 id="running-tests-on-chipper-ci"><bdi dir="ltr">Chipper CI</bdi><a class="anchor" href="#running-tests-on-chipper-ci" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h3>
-<p>إذا كنت تستخدم <a href="https://chipperci.com" dir="ltr">Chipper CI</a> لتشغيل اختبارات Dusk، فيمكنك استخدام ملف الإعدادات التالي نقطة انطلاق. سنستخدم الخادم المدمج في PHP لتشغيل Laravel حتى نتمكن من الاستماع إلى الطلبات:</p>
+<p>إذا كنت تستخدم <a href="https://chipperci.com" dir="ltr">Chipper CI</a> لتشغيل اختبارات Dusk، فيمكنك استخدام ملف الإعدادات التالي نقطة انطلاق. سنستخدم الخادم (server) المدمج في PHP لتشغيل Laravel حتى نتمكن من الاستماع إلى الطلبات (request):</p>
 <div class="code bare"><div class="bar" data-pagefind-ignore><button type="button" class="copy" data-copy>نسخ</button></div><pre dir="ltr" tabindex="0"><code><span class="line"><span class="k5"># file .chipperci.yml</span></span>
 <span class="line"><span class="k6">version</span><span class="k2">: </span><span class="k1">1</span></span>
 <span class="line"></span>
@@ -1676,7 +1676,7 @@
 <span class="line"><span class="k4">      php artisan dusk --env=ci</span></span></code></pre></div>
 <p>لمعرفة المزيد عن تشغيل اختبارات Dusk على Chipper CI، بما في ذلك كيفية استخدام قواعد البيانات، راجع <a href="https://chipperci.com/docs/testing/laravel-dusk-new/">توثيق Chipper CI الرسمي</a>.</p>
 </article>
-<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/console-tests/"><small>السابق</small>اختبارات سطر الأوامر</a><a class="next" href="/php-docs-ar/docs/database-testing/"><small>التالي</small>اختبار قاعدة البيانات</a></nav>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/console-tests/"><small>السابق</small>اختبارات الـ console</a><a class="next" href="/php-docs-ar/docs/database-testing/"><small>التالي</small>اختبار قاعدة البيانات</a></nav>
 </main>
 <nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
 <li><a href="#introduction">مقدمة</a></li>
@@ -1699,13 +1699,13 @@
 <li><a href="#creating-browsers">إنشاء المتصفحات</a></li>
 <li><a href="#navigation">التنقل</a></li>
 <li><a href="#resizing-browser-windows">تغيير حجم نوافذ المتصفح</a></li>
-<li><a href="#browser-macros">ماكروهات المتصفح</a></li>
+<li><a href="#browser-macros">الـ macros في المتصفح</a></li>
 <li><a href="#authentication">المصادقة</a></li>
-<li><a href="#cookies">ملفات تعريف الارتباط</a></li>
+<li><a href="#cookies">الـ cookies</a></li>
 <li><a href="#executing-javascript">تنفيذ JavaScript</a></li>
 <li><a href="#taking-a-screenshot">التقاط لقطة شاشة</a></li>
-<li><a href="#storing-console-output-to-disk">حفظ مخرجات وحدة التحكم على القرص</a></li>
-<li><a href="#storing-page-source-to-disk">حفظ مصدر الصفحة على القرص</a></li>
+<li><a href="#storing-console-output-to-disk">حفظ مخرجات الـ console على الـ disk</a></li>
+<li><a href="#storing-page-source-to-disk">حفظ مصدر الصفحة على الـ disk</a></li>
 </ul>
 </li>
 <li><a href="#interacting-with-elements">التفاعل مع العناصر</a>
@@ -1725,20 +1725,20 @@
 <li><a href="#scrolling-an-element-into-view">تمرير عنصر إلى منطقة العرض</a></li>
 </ul>
 </li>
-<li><a href="#available-assertions">التأكيدات المتاحة</a></li>
+<li><a href="#available-assertions">الـ assertions المتاحة</a></li>
 <li><a href="#pages">الصفحات</a>
 <ul>
 <li><a href="#generating-pages">إنشاء الصفحات</a></li>
 <li><a href="#configuring-pages">إعداد الصفحات</a></li>
 <li><a href="#navigating-to-pages">الانتقال إلى الصفحات</a></li>
 <li><a href="#shorthand-selectors">المحددات المختصرة</a></li>
-<li><a href="#page-methods">توابع الصفحة</a></li>
+<li><a href="#page-methods">دوال الصفحة</a></li>
 </ul>
 </li>
-<li><a href="#components">المكوّنات</a>
+<li><a href="#components">الـ components</a>
 <ul>
-<li><a href="#generating-components">إنشاء المكوّنات</a></li>
-<li><a href="#using-components">استخدام المكوّنات</a></li>
+<li><a href="#generating-components">إنشاء الـ components</a></li>
+<li><a href="#using-components">استخدام الـ components</a></li>
 </ul>
 </li>
 <li><a href="#continuous-integration">التكامل المستمر</a>
@@ -1753,7 +1753,7 @@
 </div>
 <footer class="foot">
 <p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
-<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون ملفات تعريف ارتباط.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
 </footer>
 <script defer src="/php-docs-ar/assets/stats.js"></script>
 </body>

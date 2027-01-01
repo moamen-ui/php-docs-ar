@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-base="/php-docs-ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المصطلحات | توثيق Laravel بالعربية</title>
+<meta name="description" content="تبقى المصطلحات التقنية في هذا التوثيق بالإنجليزية، أما كلمات البرمجة العامة فتُكتب بالعربية مع الإنجليزية بين قوسين عند أول استخدام لها في كل قسم. تعطيك هذه الصفحة…">
+<link rel="canonical" href="https://moamen-ui.github.io/php-docs-ar/docs/glossary/">
+<meta property="og:url" content="https://moamen-ui.github.io/php-docs-ar/docs/glossary/">
+<meta property="og:title" content="المصطلحات | توثيق Laravel بالعربية">
+<meta property="og:description" content="تبقى المصطلحات التقنية في هذا التوثيق بالإنجليزية، أما كلمات البرمجة العامة فتُكتب بالعربية مع الإنجليزية بين قوسين عند أول استخدام لها في كل قسم. تعطيك هذه الصفحة…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<link rel="icon" href="/php-docs-ar/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/php-docs-ar/assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/php-docs-ar/assets/style.css?v=7452341d">
+<script>(()=>{let t;try{t=localStorage.getItem('/php-docs-ar:theme')}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<script src="/php-docs-ar/assets/client.js?v=7452341d" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<p class="unofficial">ترجمة عربية غير رسمية من المجتمع، مبنية على نسخة <a href="https://github.com/laravel/docs/tree/e53aa7b71f4c66be6412ee2f7c64c09819a607b6">22 ديسمبر 2026 (<bdi dir="ltr">e53aa7b7</bdi>)</a>. الأصل على <a href="https://laravel.com/docs/13.x" dir="ltr">laravel.com</a></p>
+<header class="top">
+<button type="button" class="icon menu" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="name" href="/php-docs-ar/">توثيق Laravel بالعربية</a>
+<span class="release" dir="ltr">13.x</span>
+<button type="button" class="search" data-search aria-label="ابحث في التوثيق"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>ابحث في التوثيق</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button type="button" class="icon" data-theme-toggle aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="docs">
+<aside id="sidebar" class="sidebar" aria-label="صفحات التوثيق"><nav aria-label="الصفحات"><details open><summary>مدخل</summary><ul><li><a href="/php-docs-ar/docs/releases/">ملاحظات الإصدار</a></li><li><a href="/php-docs-ar/docs/upgrade/">دليل الترقية</a></li><li><a href="/php-docs-ar/docs/contributions/">دليل المساهمة</a></li><li><a href="/php-docs-ar/docs/glossary/" aria-current="page">المصطلحات</a></li></ul></details><details><summary>البداية</summary><ul><li><a href="/php-docs-ar/docs/installation/">التثبيت</a></li><li><a href="/php-docs-ar/docs/configuration/">الإعدادات</a></li><li><a href="/php-docs-ar/docs/ai/">التطوير بمساعدة الذكاء الاصطناعي</a></li><li><a href="/php-docs-ar/docs/structure/">بنية المجلدات</a></li><li><a href="/php-docs-ar/docs/frontend/">الـ frontend</a></li><li><a href="/php-docs-ar/docs/starter-kits/">الـ starter kits</a></li><li><a href="/php-docs-ar/docs/deployment/">النشر</a></li></ul></details><details><summary>مفاهيم البنية</summary><ul><li><a href="/php-docs-ar/docs/lifecycle/">دورة حياة الطلب</a></li><li><a href="/php-docs-ar/docs/container/">الـ service container</a></li><li><a href="/php-docs-ar/docs/providers/">الـ service providers</a></li><li><a href="/php-docs-ar/docs/facades/">الـ facades</a></li></ul></details><details><summary>الأساسيات</summary><ul><li><a href="/php-docs-ar/docs/routing/">الـ routing</a></li><li><a href="/php-docs-ar/docs/middleware/">الـ middleware</a></li><li><a href="/php-docs-ar/docs/csrf/">الحماية من CSRF</a></li><li><a href="/php-docs-ar/docs/controllers/">الـ controllers</a></li><li><a href="/php-docs-ar/docs/requests/">طلبات HTTP</a></li><li><a href="/php-docs-ar/docs/responses/">استجابات HTTP</a></li><li><a href="/php-docs-ar/docs/views/">الـ views</a></li><li><a href="/php-docs-ar/docs/blade/">الـ Blade templates</a></li><li><a href="/php-docs-ar/docs/vite/">الـ bundling للأصول (Vite)</a></li><li><a href="/php-docs-ar/docs/urls/">توليد الـ URLs</a></li><li><a href="/php-docs-ar/docs/session/">الـ HTTP session</a></li><li><a href="/php-docs-ar/docs/validation/">التحقق من الصحة</a></li><li><a href="/php-docs-ar/docs/errors/">معالجة الأخطاء</a></li><li><a href="/php-docs-ar/docs/logging/">التسجيل</a></li></ul></details><details><summary>التعمّق</summary><ul><li><a href="/php-docs-ar/docs/artisan/">الـ console في Artisan</a></li><li><a href="/php-docs-ar/docs/broadcasting/">الـ broadcasting</a></li><li><a href="/php-docs-ar/docs/cache/">الـ cache</a></li><li><a href="/php-docs-ar/docs/collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/concurrency/">التزامن</a></li><li><a href="/php-docs-ar/docs/context/">السياق</a></li><li><a href="/php-docs-ar/docs/contracts/">الـ contracts</a></li><li><a href="/php-docs-ar/docs/events/">الأحداث</a></li><li><a href="/php-docs-ar/docs/filesystem/">تخزين الملفات</a></li><li><a href="/php-docs-ar/docs/helpers/">الدوال المساعدة</a></li><li><a href="/php-docs-ar/docs/http-client/">عميل HTTP</a></li><li><a href="/php-docs-ar/docs/images/">معالجة الصور</a></li><li><a href="/php-docs-ar/docs/localization/">التوطين</a></li><li><a href="/php-docs-ar/docs/mail/">البريد</a></li><li><a href="/php-docs-ar/docs/notifications/">الإشعارات</a></li><li><a href="/php-docs-ar/docs/packages/">تطوير الـ packages</a></li><li><a href="/php-docs-ar/docs/processes/">العمليات</a></li><li><a href="/php-docs-ar/docs/queues/">الـ queues</a></li><li><a href="/php-docs-ar/docs/rate-limiting/">الـ rate limiting</a></li><li><a href="/php-docs-ar/docs/search/">البحث</a></li><li><a href="/php-docs-ar/docs/strings/">السلاسل النصية</a></li><li><a href="/php-docs-ar/docs/scheduling/">جدولة المهام</a></li></ul></details><details><summary>الأمان</summary><ul><li><a href="/php-docs-ar/docs/authentication/">المصادقة</a></li><li><a href="/php-docs-ar/docs/authorization/">التفويض</a></li><li><a href="/php-docs-ar/docs/verification/">التحقق من البريد الإلكتروني</a></li><li><a href="/php-docs-ar/docs/encryption/">التشفير</a></li><li><a href="/php-docs-ar/docs/hashing/">الـ hashing</a></li><li><a href="/php-docs-ar/docs/passwords/">إعادة تعيين كلمات المرور</a></li></ul></details><details><summary>قاعدة البيانات</summary><ul><li><a href="/php-docs-ar/docs/database/">البداية</a></li><li><a href="/php-docs-ar/docs/queries/">الـ query builder</a></li><li><a href="/php-docs-ar/docs/pagination/">الـ pagination</a></li><li><a href="/php-docs-ar/docs/migrations/">الـ migrations</a></li><li><a href="/php-docs-ar/docs/seeding/">الـ seeding</a></li><li><a href="/php-docs-ar/docs/redis/"><bdi dir="ltr">Redis</bdi></a></li><li><a href="/php-docs-ar/docs/mongodb/"><bdi dir="ltr">MongoDB</bdi></a></li></ul></details><details><summary><bdi dir="ltr">Eloquent ORM</bdi></summary><ul><li><a href="/php-docs-ar/docs/eloquent/">البداية</a></li><li><a href="/php-docs-ar/docs/eloquent-relationships/">العلاقات</a></li><li><a href="/php-docs-ar/docs/eloquent-collections/">الـ collections</a></li><li><a href="/php-docs-ar/docs/eloquent-mutators/">الـ mutators والـ casts</a></li><li><a href="/php-docs-ar/docs/eloquent-resources/">الـ API resources</a></li><li><a href="/php-docs-ar/docs/eloquent-serialization/">الـ serialization</a></li><li><a href="/php-docs-ar/docs/eloquent-factories/">الـ factories</a></li></ul></details><details><summary>الذكاء الاصطناعي</summary><ul><li><a href="/php-docs-ar/docs/ai-getting-started/">البداية</a></li><li><a href="/php-docs-ar/docs/ai-sdk/"><bdi dir="ltr">AI SDK</bdi></a></li><li><a href="/php-docs-ar/docs/converse/"><bdi dir="ltr">Converse</bdi></a></li><li><a href="/php-docs-ar/docs/mcp/"><bdi dir="ltr">MCP</bdi></a></li><li><a href="/php-docs-ar/docs/boost/"><bdi dir="ltr">Boost</bdi></a></li><li><a href="/php-docs-ar/docs/agent-kit/"><bdi dir="ltr">Agent Kit</bdi></a></li></ul></details><details><summary>الاختبار</summary><ul><li><a href="/php-docs-ar/docs/testing/">البداية</a></li><li><a href="/php-docs-ar/docs/http-tests/">اختبارات HTTP</a></li><li><a href="/php-docs-ar/docs/console-tests/">اختبارات الـ console</a></li><li><a href="/php-docs-ar/docs/dusk/">اختبارات المتصفح</a></li><li><a href="/php-docs-ar/docs/database-testing/">اختبار قاعدة البيانات</a></li><li><a href="/php-docs-ar/docs/mocking/">الـ mocking</a></li></ul></details><details><summary>الـ packages</summary><ul><li><a href="/php-docs-ar/docs/billing/"><bdi dir="ltr">Cashier (Stripe)</bdi></a></li><li><a href="/php-docs-ar/docs/cashier-paddle/"><bdi dir="ltr">Cashier (Paddle)</bdi></a></li><li><a href="/php-docs-ar/docs/dusk/"><bdi dir="ltr">Dusk</bdi></a></li><li><a href="/php-docs-ar/docs/envoy/"><bdi dir="ltr">Envoy</bdi></a></li><li><a href="/php-docs-ar/docs/fortify/"><bdi dir="ltr">Fortify</bdi></a></li><li><a href="/php-docs-ar/docs/folio/"><bdi dir="ltr">Folio</bdi></a></li><li><a href="/php-docs-ar/docs/head/"><bdi dir="ltr">Head</bdi></a></li><li><a href="/php-docs-ar/docs/homestead/"><bdi dir="ltr">Homestead</bdi></a></li><li><a href="/php-docs-ar/docs/horizon/"><bdi dir="ltr">Horizon</bdi></a></li><li><a href="/php-docs-ar/docs/mix/"><bdi dir="ltr">Mix</bdi></a></li><li><a href="/php-docs-ar/docs/octane/"><bdi dir="ltr">Octane</bdi></a></li><li><a href="/php-docs-ar/docs/passport/"><bdi dir="ltr">Passport</bdi></a></li><li><a href="/php-docs-ar/docs/pennant/"><bdi dir="ltr">Pennant</bdi></a></li><li><a href="/php-docs-ar/docs/pint/"><bdi dir="ltr">Pint</bdi></a></li><li><a href="/php-docs-ar/docs/precognition/"><bdi dir="ltr">Precognition</bdi></a></li><li><a href="/php-docs-ar/docs/prompts/"><bdi dir="ltr">Prompts</bdi></a></li><li><a href="/php-docs-ar/docs/pulse/"><bdi dir="ltr">Pulse</bdi></a></li><li><a href="/php-docs-ar/docs/reverb/"><bdi dir="ltr">Reverb</bdi></a></li><li><a href="/php-docs-ar/docs/sail/"><bdi dir="ltr">Sail</bdi></a></li><li><a href="/php-docs-ar/docs/sanctum/"><bdi dir="ltr">Sanctum</bdi></a></li><li><a href="/php-docs-ar/docs/scout/"><bdi dir="ltr">Scout</bdi></a></li><li><a href="/php-docs-ar/docs/socialite/"><bdi dir="ltr">Socialite</bdi></a></li><li><a href="/php-docs-ar/docs/telescope/"><bdi dir="ltr">Telescope</bdi></a></li><li><a href="/php-docs-ar/docs/valet/"><bdi dir="ltr">Valet</bdi></a></li></ul></details><p><a href="https://api.laravel.com/docs/13.x/">توثيق الـ API</a></p></nav></aside>
+<main id="main">
+<p class="crumb" data-pagefind-ignore>مدخل</p>
+<article data-pagefind-body data-pagefind-meta="section:مدخل">
+<h1>المصطلحات</h1>
+<details class="toc-small" data-pagefind-ignore><summary lang="ar" dir="rtl">في هذه الصفحة</summary><ul>
+<li><a href="#laravel-terms">مصطلحات Laravel</a></li>
+<li><a href="#general-terms">مصطلحات عامة</a></li>
+<li><a href="#programming-words">كلمات البرمجة العامة</a></li>
+</ul></details>
+
+
+<p>تبقى المصطلحات التقنية في هذا التوثيق بالإنجليزية، أما كلمات البرمجة العامة فتُكتب بالعربية مع الإنجليزية بين قوسين عند أول استخدام لها في كل قسم. تعطيك هذه الصفحة المقابل العربي للنوعين مع معنى مختصر لكل مصطلح، لتربط المصطلح الذي اعتدت عليه بكلمته العربية.</p>
+<p>هذه الصفحة جزء من الترجمة العربية وليست من توثيق Laravel الأصلي.</p>
+
+<h2 id="laravel-terms">مصطلحات Laravel<a class="anchor" href="#laravel-terms" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>المقابل العربي</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi dir="ltr">ability</bdi></td>
+<td>قدرة</td>
+<td>اسم إجراء يُفحص هل يملكه المستخدم، كـ <code dir="ltr">update</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">accessor</bdi></td>
+<td>دالة وصول</td>
+<td>دالة تعدّل قيمة الخاصية عند قراءتها من الـ model.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">action</bdi></td>
+<td>إجراء</td>
+<td>دالة في الـ controller تعالج طلبًا واحدًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">API token</bdi></td>
+<td>رمز API</td>
+<td>رمز يستخدمه العميل ليثبت هويته عند استدعاء الـ API.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">atomic lock</bdi></td>
+<td>قفل ذري</td>
+<td>قفل يضمن ألا ينفّذ العملية نفسها أكثر من عملية في وقت واحد.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">backoff</bdi></td>
+<td>تأخير تصاعدي</td>
+<td>مدة انتظار تزداد بين محاولات إعادة تنفيذ job فاشل.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">batch</bdi></td>
+<td>دفعة</td>
+<td>مجموعة jobs تُنفَّذ معًا ويمكن متابعة اكتمالها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">binding</bdi></td>
+<td>ربط</td>
+<td>تسجيل صنف في الـ container ليستخرجه Laravel عند الحاجة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">Blade component</bdi></td>
+<td>مكوّن Blade</td>
+<td>component في Blade يُستخدم بوسم يبدأ بـ <code dir="ltr">x-</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">broadcast</bdi></td>
+<td>إذاعة</td>
+<td>إرسال حدث إلى المتصفح عبر WebSockets ليتحدث العميل فورًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">broadcasting</bdi></td>
+<td>الإذاعة</td>
+<td>إرسال أحداث الخادم إلى المتصفح في الوقت الفعلي.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">cache</bdi></td>
+<td>ذاكرة التخزين المؤقت</td>
+<td>مكان يحفظ نتائج جاهزة لتسريع الوصول إليها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">cache store</bdi></td>
+<td>مخزن الذاكرة المؤقتة</td>
+<td>المكان الذي تُحفظ فيه عناصر الـ cache، كالملفات أو Redis.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">cache tag</bdi></td>
+<td>وسم الذاكرة المؤقتة</td>
+<td>اسم يجمع عدة عناصر في الـ cache لمسحها معًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">callback</bdi></td>
+<td>دالة رد النداء</td>
+<td>دالة تُمرَّر إلى دالة أخرى لتستدعيها لاحقًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">cast</bdi></td>
+<td>تحويل النوع</td>
+<td>تحويل قيمة خاصية إلى نوع محدد عند قراءتها من الـ model.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">casting</bdi></td>
+<td>تحويل الأنواع</td>
+<td>تحويل قيم خصائص الـ model تلقائيًا إلى أنواع محددة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">chain</bdi></td>
+<td>سلسلة</td>
+<td>jobs تُنفَّذ بالترتيب، ولا تبدأ التالية قبل نجاح السابقة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">channel</bdi></td>
+<td>قناة</td>
+<td>مسار تُرسل عبره الأحداث المذاعة ويستمع إليه العملاء.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">chunk</bdi></td>
+<td>قطعة</td>
+<td>جزء من النتائج يُعالَج دفعة واحدة لتوفير الذاكرة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">closure</bdi></td>
+<td>دالة مجهولة</td>
+<td>دالة بلا اسم تُمرَّر كقيمة ويمكنها استخدام متغيرات من خارجها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">collection</bdi></td>
+<td>مجموعة</td>
+<td>صنف في Laravel يغلّف مصفوفة بدوال سلسة للتعامل معها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">component</bdi></td>
+<td>مكوّن</td>
+<td>جزء واجهة قابل لإعادة الاستخدام له شيفرته وعرضه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">constructor</bdi></td>
+<td>دالة بانية</td>
+<td>دالة خاصة في الصنف تُنفَّذ عند إنشاء كائن جديد منه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">container</bdi></td>
+<td>حاوية</td>
+<td>اختصار الـ service container.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">contract</bdi></td>
+<td>عقد</td>
+<td>واجهة تحدد ما تقدمه الخدمة دون تنفيذها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">controller</bdi></td>
+<td>متحكّم</td>
+<td>صنف يجمع منطق معالجة الطلبات المرتبطة ببعضها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">cookie</bdi></td>
+<td>ملف تعريف الارتباط</td>
+<td>بيانات صغيرة يحفظها المتصفح ويرسلها مع كل طلب.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">cron</bdi></td>
+<td>كرون</td>
+<td>خدمة في Linux تشغّل الأوامر في مواعيد دورية.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">CSRF</bdi></td>
+<td>تزوير الطلبات عبر المواقع</td>
+<td>هجوم ينفّذ فيه موقع خبيث طلبًا باسم مستخدم مسجّل دخوله.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">cursor</bdi></td>
+<td>مؤشر</td>
+<td>يمرّ على السجلات واحدًا بعد الآخر دون تحميلها كلها في الذاكرة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">deadlock</bdi></td>
+<td>جمود متبادل</td>
+<td>حالة تنتظر فيها معاملتان كل منهما انتهاء الأخرى فتتعطلان.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">dependency</bdi></td>
+<td>اعتمادية</td>
+<td>كائن أو حزمة يحتاجها صنف أو مشروع ليعمل.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">dependency injection</bdi></td>
+<td>حقن الاعتماديات</td>
+<td>تمرير ما يحتاجه الصنف من كائنات إليه بدل أن ينشئها بنفسه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">directive</bdi></td>
+<td>توجيه</td>
+<td>تعليمة في Blade تبدأ بـ <code dir="ltr">@</code>، مثل <code dir="ltr">@if</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">dispatch</bdi></td>
+<td>إرسال</td>
+<td>إرسال حدث أو job ليبدأ تنفيذه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">driver</bdi></td>
+<td>مشغّل</td>
+<td>شيفرة تربط Laravel بخدمة معينة، كمخزن الـ cache أو البريد.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">eager loading</bdi></td>
+<td>تحميل مسبق</td>
+<td>جلب العلاقات مع الـ models في استعلام واحد لتجنب الاستعلامات الكثيرة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">endpoint</bdi></td>
+<td>نقطة نهاية</td>
+<td>عنوان محدد في الخادم يستقبل الطلبات ويردّ عليها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">enum</bdi></td>
+<td>تعداد</td>
+<td>نوع يحصر القيم الممكنة في مجموعة ثابتة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">error bag</bdi></td>
+<td>مجموعة الأخطاء</td>
+<td>كائن يجمع رسائل أخطاء التحقق لتعرضها في الـ view.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">facade</bdi></td>
+<td>واجهة ساكنة</td>
+<td>صنف يتيح استدعاء خدمة من الـ container كأنها دالة ساكنة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">factory</bdi></td>
+<td>مصنع</td>
+<td>صنف يولّد models ببيانات وهمية للاختبار.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">failed job</bdi></td>
+<td>مهمة فاشلة</td>
+<td>job توقف بخطأ بعد استنفاد محاولاته.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">flash data</bdi></td>
+<td>بيانات مؤقتة</td>
+<td>بيانات تُحفظ في الجلسة للطلب التالي فقط ثم تُحذف.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">form request</bdi></td>
+<td>طلب نموذج</td>
+<td>صنف يضم قواعد التحقق والتفويض لطلب نموذج.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">gate</bdi></td>
+<td>بوابة</td>
+<td>دالة تقرر هل يحق للمستخدم تنفيذ إجراء معين.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">guard</bdi></td>
+<td>حارس</td>
+<td>يحدد كيف يتعرّف Laravel على المستخدم في كل طلب.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">has many through</bdi></td>
+<td>متعدد عبر وسيط</td>
+<td>علاقة تصل إلى عدة سجلات عبر model وسيط.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">has one through</bdi></td>
+<td>واحد عبر وسيط</td>
+<td>علاقة تصل إلى سجل واحد عبر model وسيط.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">hash</bdi></td>
+<td>تجزئة</td>
+<td>ناتج تحويل نص إلى قيمة ثابتة لا يمكن عكسها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">hashing</bdi></td>
+<td>التجزئة</td>
+<td>تحويل النص، كلمة المرور مثلًا، إلى hash لا يمكن عكسه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">header</bdi></td>
+<td>ترويسة</td>
+<td>سطر في طلب HTTP أو استجابته يحمل معلومة، مثل <code dir="ltr">Content-Type</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">helper</bdi></td>
+<td>دالة مساعدة</td>
+<td>دالة عامة جاهزة في Laravel، مثل <code dir="ltr">route</code> و<code dir="ltr">config</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">hook</bdi></td>
+<td>خطّاف</td>
+<td>نقطة يمكن ربط شيفرتك بها لتُنفَّذ في وقت معين.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">job</bdi></td>
+<td>مهمة</td>
+<td>صنف يمثل عملًا يُنفَّذ في الـ queue بدل الطلب الحالي.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">layout</bdi></td>
+<td>تخطيط</td>
+<td>واجهة مشتركة بين عدة صفحات.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">lazy collection</bdi></td>
+<td>مجموعة كسولة</td>
+<td>collection يقرأ بياناته على دفعات صغيرة بدل تحميلها كلها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">lazy loading</bdi></td>
+<td>تحميل كسول</td>
+<td>جلب العلاقة من قاعدة البيانات عند الوصول إليها لأول مرة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">listener</bdi></td>
+<td>مستمع</td>
+<td>صنف ينتظر حدثًا معينًا وينفّذ شيفرة عند وقوعه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">macro</bdi></td>
+<td>ماكرو</td>
+<td>طريقة لإضافة دالة جديدة إلى صنف في Laravel وقت التشغيل.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">many to many</bdi></td>
+<td>متعدد لمتعدد</td>
+<td>علاقة ترتبط فيها عدة سجلات بعدة سجلات عبر جدول وسيط.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">mass assignment</bdi></td>
+<td>الإسناد الجماعي</td>
+<td>تعيين عدة خصائص للـ model معًا من مصفوفة واحدة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">middleware</bdi></td>
+<td>برمجية وسيطة</td>
+<td>شيفرة تفحص الطلب أو تعدّله قبل وصوله إلى الـ controller.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">middleware group</bdi></td>
+<td>مجموعة برمجيات وسيطة</td>
+<td>اسم يجمع عدة middleware لتُطبَّق معًا على الـ routes.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">migration</bdi></td>
+<td>ترحيل قاعدة البيانات</td>
+<td>ملف يصف تغييرًا في بنية قاعدة البيانات ويمكن تنفيذه أو التراجع عنه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">model</bdi></td>
+<td>نموذج</td>
+<td>صنف في Eloquent يمثل جدولًا ويتعامل مع سجلاته.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">mutator</bdi></td>
+<td>دالة تعديل</td>
+<td>دالة تعدّل قيمة الخاصية عند حفظها في الـ model.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">named route</bdi></td>
+<td>مسار مسمّى</td>
+<td>route له اسم تنشئ به الروابط وإعادة التوجيه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">observer</bdi></td>
+<td>مراقب</td>
+<td>صنف يستمع لأحداث الـ model، مثل الإنشاء والحذف.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">one to many</bdi></td>
+<td>واحد لمتعدد</td>
+<td>علاقة يرتبط فيها سجل واحد بعدة سجلات.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">one to one</bdi></td>
+<td>واحد لواحد</td>
+<td>علاقة يرتبط فيها سجل واحد بسجل واحد فقط.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">package</bdi></td>
+<td>حزمة</td>
+<td>مكتبة تُثبَّت من مدير الحزم.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">pagination</bdi></td>
+<td>ترقيم الصفحات</td>
+<td>تقسيم النتائج الكثيرة إلى صفحات يتنقل بينها المستخدم.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">paginator</bdi></td>
+<td>مرقّم الصفحات</td>
+<td>كائن يحمل نتائج صفحة واحدة مع بيانات الصفحات.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">partial</bdi></td>
+<td>قالب جزئي</td>
+<td>ملف view صغير يُضمَّن داخل view آخر.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">payload</bdi></td>
+<td>حمولة</td>
+<td>البيانات التي يحملها طلب أو استجابة أو مهمة في الـ queue.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">pivot</bdi></td>
+<td>جدول وسيط</td>
+<td>جدول يربط سجلات جدولين في علاقة many to many.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">plugin</bdi></td>
+<td>إضافة</td>
+<td>برنامج يضيف إمكانات إلى أداة موجودة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">policy</bdi></td>
+<td>سياسة</td>
+<td>صنف ينظّم قواعد التفويض الخاصة بـ model معين.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">polymorphic</bdi></td>
+<td>متعدد الأشكال</td>
+<td>علاقة يمكن أن يرتبط فيها الـ model بأكثر من نوع من الـ models.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">prop</bdi></td>
+<td>خاصية</td>
+<td>قيمة يمرّرها الـ component الأب إلى الـ component الابن.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">provider</bdi></td>
+<td>مزوّد</td>
+<td>اختصار الـ service provider.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">pruning</bdi></td>
+<td>تنظيف السجلات القديمة</td>
+<td>حذف السجلات القديمة أو غير المطلوبة آليًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">query</bdi></td>
+<td>استعلام</td>
+<td>طلب يُرسل إلى قاعدة البيانات لجلب بيانات أو تعديلها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">query builder</bdi></td>
+<td>منشئ الاستعلامات</td>
+<td>واجهة سلسة تبني استعلامات SQL بدوال PHP.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">queue</bdi></td>
+<td>طابور</td>
+<td>قائمة مهام تُنفَّذ لاحقًا في الخلفية.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">rate limiter</bdi></td>
+<td>محدِّد المعدل</td>
+<td>تعريف يحدد حد الطلبات المسموح بها لكل مستخدم أو عنوان.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">rate limiting</bdi></td>
+<td>تحديد المعدل</td>
+<td>تقييد عدد الطلبات المسموح بها خلال مدة معينة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">redirect</bdi></td>
+<td>إعادة توجيه</td>
+<td>استجابة تنقل المتصفح إلى عنوان URL آخر.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">render</bdi></td>
+<td>تصيير</td>
+<td>تحويل الـ view إلى HTML جاهز للإرسال.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">resource controller</bdi></td>
+<td>متحكّم موارد</td>
+<td>controller يضم إجراءات الإنشاء والقراءة والتعديل والحذف لمورد واحد.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">route</bdi></td>
+<td>مسار</td>
+<td>عنوان في التطبيق يربطه Laravel بدالة أو controller.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">route group</bdi></td>
+<td>مجموعة مسارات</td>
+<td>تطبيق إعدادات مشتركة، كالـ middleware، على عدة routes معًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">route model binding</bdi></td>
+<td>ربط المسار بالنموذج</td>
+<td>جلب الـ model تلقائيًا من قاعدة البيانات بمعرّفه في الـ route.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">route parameter</bdi></td>
+<td>معامل المسار</td>
+<td>جزء متغير من عنوان الـ route، مثل <code dir="ltr">{id}</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">router</bdi></td>
+<td>موجّه</td>
+<td>الجزء الذي يوجّه كل طلب إلى الـ route المناسب.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">routing</bdi></td>
+<td>التوجيه</td>
+<td>ربط عناوين URL بالشيفرة التي تعالجها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">scheduler</bdi></td>
+<td>مجدوِل</td>
+<td>أداة تنفّذ المهام في أوقات محددة بجدول واحد في الشيفرة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">schema</bdi></td>
+<td>مخطط</td>
+<td>وصف لشكل البيانات وأنواع حقولها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">scope</bdi></td>
+<td>نطاق</td>
+<td>قيد جاهز على استعلام، أو صلاحية يُمنحها رمز الوصول.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">SDK</bdi></td>
+<td>حزمة تطوير</td>
+<td>مجموعة مكتبات وأدوات جاهزة لتطوير تطبيقات على منصة معينة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">seeder</bdi></td>
+<td>باذر البيانات</td>
+<td>صنف يملأ قاعدة البيانات ببيانات أولية أو تجريبية.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">seeding</bdi></td>
+<td>زرع البيانات</td>
+<td>ملء قاعدة البيانات ببيانات أولية أو تجريبية.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">serializable</bdi></td>
+<td>قابل للتسلسل</td>
+<td>يمكن تحويله إلى نص وإعادته كما كان.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">serialization</bdi></td>
+<td>التسلسل</td>
+<td>تحويل الـ model إلى مصفوفة أو JSON.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">service container</bdi></td>
+<td>حاوية الخدمات</td>
+<td>أداة تدير الـ dependencies وتنشئ الكائنات وتحقنها عند الحاجة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">service provider</bdi></td>
+<td>مزوّد الخدمة</td>
+<td>صنف يسجّل خدمات التطبيق ويهيّئها عند بدء التشغيل.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">session</bdi></td>
+<td>جلسة</td>
+<td>بيانات يحفظها التطبيق للمستخدم بين طلباته المتتابعة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">signed URL</bdi></td>
+<td>رابط موقّع</td>
+<td>رابط يحمل توقيعًا يكشف أي تعديل على عنوانه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">singleton</bdi></td>
+<td>نسخة وحيدة</td>
+<td>binding ينشئ الكائن مرة واحدة ويعيد النسخة نفسها دائمًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">slot</bdi></td>
+<td>فتحة</td>
+<td>مكان في الـ component يُملأ بمحتوى من خارجه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">slug</bdi></td>
+<td>معرّف نصي</td>
+<td>نص مقروء في الرابط يدل على المحتوى، مثل <code dir="ltr">my-first-post</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">soft delete</bdi></td>
+<td>حذف ناعم</td>
+<td>تعليم السجل بأنه محذوف دون إزالته فعليًا من الجدول.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">starter kit</bdi></td>
+<td>حزمة بداية</td>
+<td>تطبيق Laravel جاهز بتسجيل الدخول وواجهة أولية تبدأ منه مشروعك.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">stub</bdi></td>
+<td>قالب مبدئي</td>
+<td>ملف قالب يولّد منه أمر <code dir="ltr">make</code> الصنف الجديد، أو بديل في الاختبار.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">subscriber</bdi></td>
+<td>مشترك في الأحداث</td>
+<td>صنف يسجّل عدة listeners لعدة أحداث في مكان واحد.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">template</bdi></td>
+<td>قالب</td>
+<td>ملف يحدد بنية الصفحة وتُملأ أجزاؤه بالبيانات.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">throttle</bdi></td>
+<td>تقييد الطلبات</td>
+<td>منع تجاوز حد معين من الطلبات في مدة محددة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">timeout</bdi></td>
+<td>مهلة</td>
+<td>أقصى وقت يُسمح به لعملية قبل إيقافها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">token</bdi></td>
+<td>رمز</td>
+<td>قيمة نصية تمثل هوية المستخدم أو صلاحياته.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">trait</bdi></td>
+<td>سمة مشتركة</td>
+<td>شيفرة PHP قابلة لإعادة الاستخدام تُضاف إلى عدة أصناف.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">transaction</bdi></td>
+<td>معاملة</td>
+<td>مجموعة عمليات في قاعدة البيانات تنجح كلها أو تُلغى كلها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">TTL</bdi></td>
+<td>مدة الصلاحية</td>
+<td>المدة التي يبقى فيها العنصر في الـ cache قبل أن ينتهي.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">URI</bdi></td>
+<td>معرّف الموارد الموحّد</td>
+<td>نص يحدد مواردًا بمسارها، وURL نوع منه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">URL</bdi></td>
+<td>عنوان ويب</td>
+<td>عنوان يحدد موقع صفحة أو مورد على الويب.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">user provider</bdi></td>
+<td>مزوّد المستخدمين</td>
+<td>يحدد من أين يجلب الـ guard بيانات المستخدمين.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">validator</bdi></td>
+<td>مُتحقِّق</td>
+<td>كائن يفحص البيانات المدخلة وفق قواعد محددة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">view</bdi></td>
+<td>عرض</td>
+<td>ملف Blade ينتج الـ HTML الذي يُعرض للمستخدم.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">webhook</bdi></td>
+<td>خطّاف ويب</td>
+<td>عنوان URL يستدعيه نظام خارجي ليبلغ تطبيقك بحدث وقع.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">worker</bdi></td>
+<td>عامل</td>
+<td>عملية تعمل في الخلفية وتنفّذ الـ jobs من الـ queue.</td>
+</tr>
+</tbody>
+</table></div>
+
+<h2 id="general-terms">مصطلحات عامة<a class="anchor" href="#general-terms" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>المقابل العربي</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi dir="ltr">agent</bdi></td>
+<td>وكيل ذكي</td>
+<td>برنامج ذكاء اصطناعي ينفّذ مهام بتعليمات وأدوات.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">API</bdi></td>
+<td>واجهة برمجية</td>
+<td>مجموعة دوال وقواعد يستخدمها برنامج للتعامل مع آخر.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">assertion</bdi></td>
+<td>تأكيد</td>
+<td>فحص في الاختبار يتحقق من أن النتيجة هي المتوقعة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">backend</bdi></td>
+<td>الخلفية</td>
+<td>الجزء من النظام الذي يعمل على الخادم.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">boilerplate</bdi></td>
+<td>شيفرة متكررة</td>
+<td>شيفرة جاهزة تتكرر في أماكن كثيرة دون إضافة منطق جديد.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">bootstrap</bdi></td>
+<td>تهيئة أولية</td>
+<td>الخطوات التي تُجهّز التطبيق عند بدء تشغيله.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">bundle</bdi></td>
+<td>حزمة مجمّعة</td>
+<td>ملف ناتج عن دمج الشيفرة وما تستورده لإرساله إلى المتصفح.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">bundler</bdi></td>
+<td>مجمِّع</td>
+<td>أداة تدمج الملفات في bundles، مثل Vite.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">bundling</bdi></td>
+<td>التجميع</td>
+<td>دمج ملفات الشيفرة في ملفات قليلة جاهزة للمتصفح.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">CLI</bdi></td>
+<td>واجهة سطر الأوامر</td>
+<td>أداة تُستخدم بكتابة الأوامر في الطرفية.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">console</bdi></td>
+<td>وحدة التحكم</td>
+<td>واجهة نصية تُشغَّل منها الأوامر، مثل أوامر Artisan، أو تظهر فيها رسائل المتصفح.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">disk</bdi></td>
+<td>قرص</td>
+<td>موقع تخزين ملفات في Laravel، محلي أو سحابي.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">DOM</bdi></td>
+<td>نموذج كائنات المستند</td>
+<td>شجرة كائنات يبنيها المتصفح للصفحة وتعدّلها JavaScript.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">embedding</bdi></td>
+<td>تضمين</td>
+<td>تمثيل رقمي لمعنى النص يُستخدم في البحث عن المعاني المتشابهة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">fake</bdi></td>
+<td>بديل وهمي</td>
+<td>بديل جاهز لخدمة في Laravel يسجّل ما استُدعي دون تنفيذه فعليًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">frontend</bdi></td>
+<td>الواجهة الأمامية</td>
+<td>الجزء من التطبيق الذي يراه المستخدم ويتعامل معه في المتصفح.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">hot reload</bdi></td>
+<td>إعادة تحميل ساخنة</td>
+<td>تحديث الصفحة في المتصفح فور تعديل الشيفرة دون تدخل منك.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">IDE</bdi></td>
+<td>بيئة تطوير متكاملة</td>
+<td>برنامج لكتابة الشيفرة وتشغيلها وتصحيحها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">immutability</bdi></td>
+<td>عدم القابلية للتغيير</td>
+<td>ألا تتغير القيمة بعد إنشائها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">immutable</bdi></td>
+<td>غير قابل للتغيير</td>
+<td>لا يمكن تعديله بعد إنشائه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">log channel</bdi></td>
+<td>قناة السجل</td>
+<td>وجهة تُكتب فيها رسائل السجل، كملف أو خدمة خارجية.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">mailable</bdi></td>
+<td>صنف البريد</td>
+<td>صنف يصف رسالة بريد إلكتروني واحدة بمحتواها ومرسلها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">metadata</bdi></td>
+<td>بيانات وصفية</td>
+<td>بيانات تصف شيئًا آخر، كعنوان الصفحة ووصفها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">mock</bdi></td>
+<td>كائن محاكاة</td>
+<td>كائن بديل يحاكي جزءًا حقيقيًا في الاختبار.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">module</bdi></td>
+<td>وحدة</td>
+<td>جزء مستقل من الشيفرة يُستورد ويُصدَّر.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">notification channel</bdi></td>
+<td>قناة الإشعار</td>
+<td>الوسيلة التي يصل بها الإشعار، كالبريد أو SMS.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">promise</bdi></td>
+<td>وعد</td>
+<td>كائن يمثل نتيجة عملية غير متزامنة ستنتهي لاحقًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">prompt</bdi></td>
+<td>تعليمة نصية</td>
+<td>نص تكتبه لنموذج الذكاء الاصطناعي ليطلب منه مهمة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">serverless</bdi></td>
+<td>بلا خادم</td>
+<td>نموذج استضافة تُشغَّل فيه الدوال عند الطلب دون إدارة خوادم.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">side effect</bdi></td>
+<td>أثر جانبي</td>
+<td>عمل يغيّر شيئًا خارج الدالة، كالكتابة في قاعدة البيانات.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">spy</bdi></td>
+<td>كائن مراقِب</td>
+<td>كائن بديل يسجّل استدعاءاته لتتحقق منها بعد التنفيذ.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">stack</bdi></td>
+<td>مكدّس</td>
+<td>قناة سجل تجمع عدة قنوات وتكتب فيها معًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">stream</bdi></td>
+<td>تدفق</td>
+<td>تتابع بيانات تصل قطعة بعد قطعة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">streaming</bdi></td>
+<td>بث</td>
+<td>إرسال البيانات على أجزاء كلما جهزت.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">subscribe</bdi></td>
+<td>يشترك</td>
+<td>يبدأ استقبال التحديثات من قناة أو مصدر.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">subscription</bdi></td>
+<td>اشتراك</td>
+<td>اتصال يستقبل التحديثات من قناة، أو خطة دفع دورية للعميل.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">test suite</bdi></td>
+<td>مجموعة اختبارات</td>
+<td>مجموعة منظّمة من الاختبارات تُشغَّل معًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">wrapper</bdi></td>
+<td>غلاف</td>
+<td>صنف أو دالة تحيط بآخر لتضيف إليه سلوكًا.</td>
+</tr>
+</tbody>
+</table></div>
+
+<h2 id="programming-words">كلمات البرمجة العامة<a class="anchor" href="#programming-words" aria-label="رابط هذا القسم" data-pagefind-ignore="">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>المقابل العربي</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi dir="ltr">argument</bdi></td>
+<td>وسيط</td>
+<td>قيمة تُمرَّر إلى دالة عند استدعائها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">array</bdi></td>
+<td>مصفوفة</td>
+<td>قائمة مرتبة من القيم.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">asynchronous</bdi></td>
+<td>غير متزامن</td>
+<td>ينفَّذ دون أن يوقف باقي البرنامج عن العمل.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">attribute</bdi></td>
+<td>سمة</td>
+<td>معلومة تُلحق بصنف أو دالة، أو عمود في الـ model.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">authentication</bdi></td>
+<td>المصادقة</td>
+<td>التحقق من هوية المستخدم.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">authorization</bdi></td>
+<td>التفويض</td>
+<td>تحديد ما يُسمح للمستخدم الذي تحقّقت هويته بفعله.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">boolean</bdi></td>
+<td>قيمة منطقية</td>
+<td>قيمة إما <code dir="ltr">true</code> أو <code dir="ltr">false</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">breaking change</bdi></td>
+<td>تغيير كاسر</td>
+<td>تغيير قد يعطّل شيفرة تعمل مع الإصدار السابق.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">browser test</bdi></td>
+<td>اختبار المتصفح</td>
+<td>اختبار يشغّل متصفحًا حقيقيًا ويتفاعل مع الصفحة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">class</bdi></td>
+<td>صنف</td>
+<td>قالب لإنشاء كائنات بخصائص ودوال.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">client</bdi></td>
+<td>العميل</td>
+<td>البرنامج الذي يطلب الخدمة، كالمتصفح.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">column</bdi></td>
+<td>عمود</td>
+<td>حقل واحد في الجدول له اسم ونوع.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">command</bdi></td>
+<td>أمر</td>
+<td>تعليمة تُكتب في الطرفية لتنفيذ مهمة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">commit</bdi></td>
+<td>اعتماد</td>
+<td>تثبيت تغييرات المعاملة في قاعدة البيانات نهائيًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">compile</bdi></td>
+<td>يصرّف</td>
+<td>يحوّل الشيفرة إلى صيغة أخرى جاهزة للتشغيل.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">concurrent</bdi></td>
+<td>في الوقت نفسه</td>
+<td>يعمل مع غيره في الفترة نفسها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">constant</bdi></td>
+<td>ثابت</td>
+<td>اسم لقيمة لا تتغير.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">constraint</bdi></td>
+<td>قيد</td>
+<td>قاعدة في قاعدة البيانات تمنع إدخال بيانات غير صالحة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">deprecated</bdi></td>
+<td>مهمل</td>
+<td>لا يُنصح باستخدامه وقد يُحذف لاحقًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">encryption</bdi></td>
+<td>التشفير</td>
+<td>تحويل البيانات إلى شكل لا يقرؤه إلا من يملك المفتاح.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">environment variable</bdi></td>
+<td>متغير البيئة</td>
+<td>قيمة إعداد تُقرأ من خارج الشيفرة، كمفاتيح الوصول.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">escape</bdi></td>
+<td>يهرّب المحارف</td>
+<td>يعطّل المعنى الخاص لمحرف ليُعامل كنص عادي.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">event</bdi></td>
+<td>حدث</td>
+<td>شيء يقع ويمكن للبرنامج الاستجابة له.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">exception</bdi></td>
+<td>استثناء</td>
+<td>خطأ يوقف التنفيذ العادي ويمكن التقاطه ومعالجته.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">expression</bdi></td>
+<td>تعبير</td>
+<td>جزء من الشيفرة ينتج قيمة عند تقييمه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">feature test</bdi></td>
+<td>اختبار الميزة</td>
+<td>اختبار يفحص ميزة كاملة عبر طلب HTTP إلى التطبيق.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">flag</bdi></td>
+<td>خيار سطر الأوامر</td>
+<td>علامة تُضاف إلى الأمر لتغيير سلوكه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">fluent</bdi></td>
+<td>سلس</td>
+<td>أسلوب تُسلسل فيه الدوال واحدة بعد أخرى في تعبير واحد.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">foreign key</bdi></td>
+<td>مفتاح أجنبي</td>
+<td>عمود يشير إلى المفتاح الأساسي في جدول آخر.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">framework</bdi></td>
+<td>إطار العمل</td>
+<td>بنية جاهزة تحدد كيف يُبنى التطبيق، مثل Laravel.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">function</bdi></td>
+<td>دالة</td>
+<td>كتلة شيفرة تُستدعى لتنفيذ مهمة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">helper function</bdi></td>
+<td>دالة مساعدة</td>
+<td>دالة عامة جاهزة تؤدي مهمة شائعة، مثل <code dir="ltr">route</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">implement</bdi></td>
+<td>ينفّذ</td>
+<td>يكتب صنف الدوال التي تطلبها واجهة ما.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">index</bdi></td>
+<td>فهرس</td>
+<td>بنية تسرّع البحث في عمود من الجدول.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">instance</bdi></td>
+<td>نسخة</td>
+<td>كائن أُنشئ من صنف معين.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">integer</bdi></td>
+<td>عدد صحيح</td>
+<td>رقم بلا كسور.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">interface</bdi></td>
+<td>واجهة</td>
+<td>تعريف يحدد شكل صنف دون تنفيذه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">lifecycle</bdi></td>
+<td>دورة الحياة</td>
+<td>مراحل وجود الكائن أو الطلب من بدايته إلى نهايته.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">locale</bdi></td>
+<td>اللغة المحلية</td>
+<td>لغة المستخدم وإعداداته الإقليمية، مثل <code dir="ltr">ar</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">localization</bdi></td>
+<td>التوطين</td>
+<td>تهيئة التطبيق لعدة لغات وأعراف إقليمية.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">method</bdi></td>
+<td>دالة الصنف</td>
+<td>دالة تنتمي إلى صنف أو كائن.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">namespace</bdi></td>
+<td>مساحة الأسماء</td>
+<td>اسم يجمع أصنافًا مرتبطة ويمنع تعارض أسمائها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">nested</bdi></td>
+<td>متداخل</td>
+<td>موجود داخل بنية أخرى من النوع نفسه.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">object</bdi></td>
+<td>كائن</td>
+<td>نسخة من صنف تحمل خصائص ودوال.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">option</bdi></td>
+<td>خيار</td>
+<td>إعداد يغيّر سلوك أداة أو أمر.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">override</bdi></td>
+<td>يتجاوز</td>
+<td>يعيد تعريف دالة موروثة في صنف فرعي لتغيير سلوكها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">parallel</bdi></td>
+<td>بالتوازي</td>
+<td>تنفيذ عدة عمليات معًا بدل الواحدة بعد الأخرى.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">parameter</bdi></td>
+<td>معامل</td>
+<td>اسم في تعريف الدالة يستقبل القيمة الممررة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">permission</bdi></td>
+<td>صلاحية</td>
+<td>إذن يسمح للمستخدم بتنفيذ إجراء معين.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">primary key</bdi></td>
+<td>مفتاح أساسي</td>
+<td>عمود يميّز كل صف في الجدول بقيمة فريدة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">property</bdi></td>
+<td>خاصية</td>
+<td>قيمة مسماة داخل كائن.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">race condition</bdi></td>
+<td>حالة تسابق</td>
+<td>خطأ تتوقف نتيجته على أي عملية تنتهي أولًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">record</bdi></td>
+<td>سجل</td>
+<td>مجموعة بيانات عن عنصر واحد في قاعدة البيانات.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">regular expression</bdi></td>
+<td>تعبير نمطي</td>
+<td>نمط نصي يُستخدم للبحث في النصوص ومطابقتها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">relationship</bdi></td>
+<td>علاقة</td>
+<td>ارتباط بين جدولين أو بين model وآخر.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">request</bdi></td>
+<td>طلب</td>
+<td>رسالة يرسلها العميل إلى الخادم.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">response</bdi></td>
+<td>استجابة</td>
+<td>ما يردّ به الخادم على الطلب.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">rollback</bdi></td>
+<td>تراجع</td>
+<td>إلغاء تغييرات المعاملة والعودة إلى الحالة السابقة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">row</bdi></td>
+<td>صف</td>
+<td>سجل واحد في الجدول.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">runtime</bdi></td>
+<td>وقت التشغيل</td>
+<td>المرحلة التي يعمل فيها البرنامج فعليًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">server</bdi></td>
+<td>الخادم</td>
+<td>البرنامج الذي يستقبل الطلبات ويردّ عليها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">state</bdi></td>
+<td>الحالة</td>
+<td>البيانات التي تصف التطبيق في لحظة معينة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">string</bdi></td>
+<td>سلسلة نصية</td>
+<td>قيمة تمثل نصًا.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">synchronous</bdi></td>
+<td>متزامن</td>
+<td>ينفَّذ خطوة بعد أخرى وينتظر كل خطوة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">syntax</bdi></td>
+<td>الصياغة</td>
+<td>قواعد كتابة الشيفرة في لغة ما.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">table</bdi></td>
+<td>جدول</td>
+<td>بنية في قاعدة البيانات تخزّن السجلات في أعمدة وصفوف.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">type</bdi></td>
+<td>نوع</td>
+<td>يحدد ما تحمله القيمة، كنص أو رقم.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">type-hint</bdi></td>
+<td>يحدّد النوع</td>
+<td>يكتب نوع المعامل أو القيمة المُرجعة في تعريف الدالة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">unit test</bdi></td>
+<td>اختبار الوحدة</td>
+<td>اختبار يفحص جزءًا صغيرًا معزولًا من الشيفرة.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">validation</bdi></td>
+<td>التحقق</td>
+<td>فحص البيانات المدخلة قبل قبولها.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">validation rule</bdi></td>
+<td>قاعدة تحقق</td>
+<td>شرط تُفحص به قيمة واحدة، مثل <code dir="ltr">required</code>.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">value</bdi></td>
+<td>قيمة</td>
+<td>البيانات التي يحملها متغير أو خاصية.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">variable</bdi></td>
+<td>متغير</td>
+<td>اسم يحمل قيمة قابلة للتغيير.</td>
+</tr>
+<tr>
+<td><bdi dir="ltr">wildcard</bdi></td>
+<td>محرف بديل</td>
+<td>رمز يطابق أي جزء من النص، مثل <code dir="ltr">*</code>.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<nav class="steps" aria-label="الصفحة السابقة والتالية"><a class="prev" href="/php-docs-ar/docs/contributions/"><small>السابق</small>دليل المساهمة</a><a class="next" href="/php-docs-ar/docs/installation/"><small>التالي</small>التثبيت</a></nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><h2>في هذه الصفحة</h2><div><ul>
+<li><a href="#laravel-terms">مصطلحات Laravel</a></li>
+<li><a href="#general-terms">مصطلحات عامة</a></li>
+<li><a href="#programming-words">كلمات البرمجة العامة</a></li>
+</ul></div></nav>
+</div>
+<footer class="foot">
+<p>مشروع مستقل لا يتبع Laravel ولم يعتمده فريقه. Laravel علامة تجارية لمالكها. النص الأصلي من إعداد Taylor Otwell والمساهمين، بموجب رخصة <a href="/php-docs-ar/LICENSE.txt">MIT</a>. خط ثمانية ملك لثمانية ولا تشمله هذه الرخصة.</p>
+<p>تُرجم بأدوات الذكاء الاصطناعي ضمن مشروع <a href="https://github.com/moamen-ui/taareeb">تعريب</a>. وجدت خطأ؟ <a href="https://github.com/moamen-ui/php-docs-ar/issues">أبلغنا به</a>. نعدّ الزيارات بأداة GoatCounter دون cookies.</p>
+</footer>
+<script defer src="/php-docs-ar/assets/stats.js"></script>
+</body>
+</html>
